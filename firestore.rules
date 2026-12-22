@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// The database holds only invitation codes, teacher accounts and unfinished lessons.
+// The database holds only invitation codes, requests for them, teacher accounts and unfinished lessons.
 // Published lessons are files in the Git repository. The admin script bypasses these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -20,6 +20,19 @@ service cloud.firestore {
         && request.resource.data.usedAt == request.time
         && !exists(teacherAt(request.auth.uid))
         && getAfter(teacherAt(request.auth.uid)).data.inviteCode == code;
+    }
+
+    // Anyone may ask for an invitation. Only the admin script reads or deletes requests.
+    match /requests/{id} {
+      allow create: if validRequest(request.resource.data);
+    }
+    function validRequest(r) {
+      return r.keys().hasOnly(['name', 'email', 'role', 'interests', 'askedAt'])
+        && r.name is string && r.name.size() > 0 && r.name.size() <= 100
+        && r.email is string && r.email.size() <= 200 && r.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+        && r.role in ['teacher', 'retired-teacher', 'reviewer', 'specialist', 'other']
+        && r.interests is string && r.interests.size() > 0 && r.interests.size() <= 500
+        && r.askedAt == request.time;
     }
 
     match /teachers/{uid} {

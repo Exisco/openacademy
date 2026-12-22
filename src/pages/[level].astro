@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ExamCard from '../components/ExamCard.astro';
+import Contribute from '../components/Contribute.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { plannedLessons, subjectsFor } from '../curriculum/catalogue';
 import { levels, type Level } from '../curriculum/levels';
@@ -64,4 +65,5 @@ const groups = subjectsFor(level.id).map((subject) => ({
       </div>
     </section>
   )}
+  <Contribute level={level} />
 </Base>

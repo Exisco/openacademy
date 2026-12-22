@@ -6,6 +6,7 @@ import { findProblems } from '../src/lessons/checks';
 import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
 import { renderPicture } from '../src/lessons/pictures';
 import { renderLessonText } from '../src/lessons/render';
+import { chooseVoice, speechChunks } from '../src/lessons/speech';
 
 const text = (value = 'Some text') => Object.fromEntries(parts.map((p) => [p.key, value])) as LessonParts;
 const bodyOf = (file: string) => file.replace(/^---\n[\s\S]*?\n---\n/, '');
@@ -71,8 +72,30 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
+});
+
+describe('reading aloud', () => {
+  const voice = (lang: string, name = lang) => ({ lang, name });
+  it('never reads Filipino in another language', () => {
+    expect(chooseVoice([voice('en-US'), voice('es-ES'), voice('fi-FI')], 'fil')).toBeUndefined();
+  });
+  it.each(['fil-PH', 'fil_PH', 'tl-PH', 'fil-PH-f000'])('knows "%s" is Filipino', (lang) => expect(chooseVoice([voice('en-US'), voice(lang)], 'fil')?.lang).toBe(lang));
+  it('prefers a real voice to a joke one, and a Philippine one to both', () => {
+    const apple = [voice('en-US', 'Albert'), voice('en-US', 'Bubbles'), voice('en-US', 'Samantha')];
+    expect(chooseVoice(apple, 'en')?.name).toBe('Samantha');
+    expect(chooseVoice([...apple, voice('en-PH', 'Rosa Online (Natural)')], 'en')?.name).toContain('Rosa');
+  });
+  it('says signs and blanks as words', () => {
+    expect(speechChunks('5 : 6 = 20 : ___', 'en')).toEqual(['5 to 6 equals 20 to blank']);
+    expect(speechChunks('9:45 p.m. to 3 × 4', 'en')).toEqual(['9:45 p.m. to 3 times 4']);
+  });
+  it('keeps pieces short', () => {
+    const chunks = speechChunks('This is a sentence of ordinary length. '.repeat(20), 'en');
+    expect(chunks.every((c) => c.length <= 121)).toBe(true);
+    expect(chunks.join(' ').match(/ordinary/g)).toHaveLength(20);
+  });
 });

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Listen from '../../components/Listen.astro';
 import Icon from '../../components/Icon.astro';
 import { getSubject } from '../../curriculum/catalogue';
 import { getLevel, languageNames } from '../../curriculum/levels';
@@ -33,7 +34,7 @@ const verdicts = [
 ] as const;
 ---
 <Base title={`${facts.title}, ${level.name} practice exam`} description={`A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`} noindex={facts.review.status !== 'approved'}>
-  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id}>
+  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-language={language}>
     <p class="no-print text-ui"><a class="link" href="/exams/">All practice exams</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{facts.title}</h1>
     <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
@@ -50,6 +51,7 @@ const verdicts = [
         <button type="button" class="btn btn-ghost exam-btn" id="restart" hidden>{words.again}</button>
       </div>
       <p class="mt-4 text-small">No name and no account. Your marks stay on this device, and you can take the exam as many times as you like.</p>
+      <p id="listen-note" class="mt-3 max-w-[50ch] text-ui text-ink-3" role="status" lang={language} data-none={words.noVoice} data-install={words.installVoice} data-failed={words.voiceFailed} hidden></p>
       <div class="lesson-adult mt-8"><h2>For the parent or facilitator</h2><p class="lesson-text">{facts.adultNote}</p></div>
     </div>
 
@@ -83,7 +85,7 @@ const verdicts = [
       <div class="lesson-scroll" id="step-scroll">
         {questions.map((q, i) => (
           <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-plan={q.plan}>
-            <h2 tabindex="-1">{fill(words.question, i + 1)}</h2>
+            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
             <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
             <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>
               {q.choices.map((choice, c) => (
@@ -101,7 +103,7 @@ const verdicts = [
           </section>
         ))}
         <section class="lesson-part exam-check no-print" data-step>
-          <h2 tabindex="-1">{words.check}</h2>
+          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2></div>
           <p class="lesson-text" id="all-answered">{words.allAnswered}</p>
           <div id="skipped">
             <p class="lesson-text">{words.skipped}</p>
@@ -116,7 +118,7 @@ const verdicts = [
     </div>
 
     <section class="lesson-part exam-key" lang={language}>
-      <h2>{words.key}</h2>
+      <div class="lesson-head"><h2>{words.key}</h2></div>
       <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={html(q.answer)} /><Fragment set:html={html(q.why)} /></li>)}</ol></details>
     </section>
 

@@ -16,6 +16,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import {
+  addDoc,
   collection,
   connectFirestoreEmulator,
   doc,
@@ -105,6 +106,10 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
   const draftRef = (uid: string, planId: string) => doc(db, 'drafts', `${uid}_${planId}`);
 
   return {
+    async requestInvite({ name, email, role, interests }) {
+      const request = { name: name.trim(), email: email.trim(), role, interests: interests.trim(), askedAt: serverTimestamp() };
+      await friendly(addDoc(collection(db, 'requests'), request));
+    },
     watchSession(onChange) {
       let stopTeacher = () => {};
       const stopAuth = onAuthStateChanged(auth, (user) => {

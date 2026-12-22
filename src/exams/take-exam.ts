@@ -4,6 +4,7 @@
  * this script the page is still a worksheet with a folded answer key.
  */
 import { hideRestOfPage } from '../lessons/cover-page';
+import { stopListening } from '../lessons/listen';
 import { loadProgress, saveMarks, saveProgress, type Progress } from './device-memory';
 import { bandFor, countRight, markAnswers } from './marking';
 
@@ -27,6 +28,7 @@ const fill = (element: HTMLElement, n: number, total: number) =>
   (element.textContent = element.dataset.text!.replace('{n}', String(n)).replace('{total}', String(total)));
 
 function showStep(index: number) {
+  stopListening();
   current = index;
   const checking = index === checkStep;
   steps.forEach((step, i) => step.toggleAttribute('data-current', i === index));
@@ -47,6 +49,7 @@ function showStep(index: number) {
 }
 
 function setCovering(covering: boolean) {
+  stopListening();
   if (covering) {
     exam.dataset.mode = 'steps';
     overlay.setAttribute('role', 'dialog');

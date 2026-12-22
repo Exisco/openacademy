@@ -34,6 +34,7 @@ export function createDemoBackend(): Backend {
   };
 
   return {
+    async requestInvite() {},
     watchSession(onChange) {
       notify = onChange;
       onChange(session());

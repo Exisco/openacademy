@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { emptyParts } from '../../src/lessons/format';
 
@@ -69,6 +69,18 @@ describe('invitation codes', () => {
     await assertFails(updateDoc(doc(as('dan'), 'invites/GOODCODE22'), { usedBy: 'dan', usedAt: serverTimestamp() }));
     await assertFails(updateDoc(doc(as('ben'), 'invites/GOODCODE22'), { usedBy: 'ben', usedAt: serverTimestamp() }));
     await assertFails(join('ben', 'GOODCODE22'));
+  });
+});
+
+describe('requests for an invitation', () => {
+  const ask = (more = {}) => addDoc(collection(stranger(), 'requests'), { name: 'Flor', email: 'flor@example.com', role: 'reviewer', interests: 'Grade 4', askedAt: serverTimestamp(), ...more });
+  it('can be sent without an account, but never read', async () => {
+    const sent = await assertSucceeds(ask());
+    await assertFails(getDoc(doc(stranger(), sent.path)));
+    await assertFails(getDocs(collection(as('ana'), 'requests')));
+  });
+  it('must have the right shape', async () => {
+    for (const more of [{ email: 'nope' }, { role: 'admin' }, { interests: 'x'.repeat(501) }, { name: '' }, { extra: 1 }]) await assertFails(ask(more));
   });
 });
 

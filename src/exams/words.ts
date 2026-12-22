@@ -25,6 +25,9 @@ export interface ExamWords {
   lesson: string;
   key: string;
   showKey: string;
+  noVoice: string;
+  installVoice: string;
+  voiceFailed: string;
 }
 
 const plainEn: ExamWords = {
@@ -54,6 +57,9 @@ const plainEn: ExamWords = {
   lesson: 'Read the lesson',
   key: 'Answer key',
   showKey: 'Show the answers',
+  noVoice: "This device has no English voice, so it can't read the questions aloud.",
+  installVoice: '',
+  voiceFailed: "We can't read the question aloud right now. Try again.",
 };
 const earlyEn: ExamWords = {
   ...plainEn,
@@ -101,6 +107,9 @@ const plainFil: ExamWords = {
   lesson: 'Basahin ang aralin',
   key: 'Mga sagot',
   showKey: 'Ipakita ang mga sagot',
+  noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang mga tanong.',
+  installVoice: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.',
+  voiceFailed: 'Hindi mabasa nang malakas ang tanong ngayon. Subukan ulit.',
 };
 const earlyFil: ExamWords = {
   ...plainFil,

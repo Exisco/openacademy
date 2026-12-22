@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import type { Backend, Profile, TeachingStatus } from './backend/types';
+import type { Backend, InviteRequest, Profile, TeachingStatus } from './backend/types';
+import type { Level } from '../curriculum/levels';
+import { isDemo } from '../config/site';
 import { Field, Form } from './ui';
 
 const regions = [
@@ -64,7 +66,7 @@ export function Join({ backend }: { backend: Backend }) {
   return (
     <>
       <h1 className="masthead-title">Join as a teacher</h1>
-      <p className="mt-3 mb-8 text-body">Already have an account? <a className="link" href="#login">Log in</a>.</p>
+      <p className="mt-3 mb-8 text-body">Already have an account? <a className="link" href="#login">Log in</a>. No code yet? <a className="link" href="#request">Ask for an invitation</a>.</p>
       <Form submit="Create my account" action={(data) => backend.signUp({ ...profileFrom(data), email: field(data, 'email'), password: field(data, 'password') })}>
         <Code />
         <Email />
@@ -72,6 +74,49 @@ export function Join({ backend }: { backend: Backend }) {
           {(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="new-password" minLength={8} required />}
         </Field>
         <ProfileFields />
+      </Form>
+    </>
+  );
+}
+
+export function RequestInvite({ backend, level }: { backend: Backend; level?: Level }) {
+  const [sent, setSent] = useState(false);
+  if (sent)
+    return (
+      <div role="status">
+        <h1 className="masthead-title">{isDemo ? 'This is where your request would be sent' : 'We got your request'}</h1>
+        <p className="mt-4 text-lede">{isDemo ? 'This is a preview, so nothing was sent or saved.' : 'A person reads each request. If we can invite you, the code will come by email.'}</p>
+        <p className="mt-6"><a className="btn btn-ghost" href="../">See the lessons</a></p>
+      </div>
+    );
+  return (
+    <>
+      <h1 className="masthead-title">Ask for an invitation</h1>
+      <p className="mt-3 mb-8 max-w-[55ch] text-body">For teachers, reviewers and other education professionals who want to help. Already have a code? <a className="link" href="#join">Join here</a>.</p>
+      <Form submit="Send my request" action={async (data) => {
+        await backend.requestInvite({ name: field(data, 'name'), email: field(data, 'email'), role: field(data, 'role') as InviteRequest['role'], interests: field(data, 'interests') });
+        setSent(true);
+      }}>
+        <Field label="Full name">
+          {(ids) => <input {...ids} className="input" name="name" autoComplete="name" maxLength={100} required />}
+        </Field>
+        <Email />
+        <Field label="What do you do?">
+          {(ids) => (
+            <select {...ids} className="select" name="role" required defaultValue="">
+              <option value="" disabled>Choose one</option>
+              <option value="teacher">I teach now</option>
+              <option value="retired-teacher">I'm a retired teacher</option>
+              <option value="reviewer">I review or supervise lessons</option>
+              <option value="specialist">I'm a subject or curriculum specialist</option>
+              <option value="other">Other work in education</option>
+            </select>
+          )}
+        </Field>
+        <Field label="Which grades or subjects can you help with?" hint="For example: Grade 2 Filipino, or checking Grade 5 Mathematics.">
+          {(ids) => <textarea {...ids} className="textarea" name="interests" maxLength={500} rows={3} defaultValue={level && `${level.name}: `} required />}
+        </Field>
+        <p className="text-ui text-ink-3">We use these details only to answer you about OpenAcademy.</p>
       </Form>
     </>
   );
@@ -94,7 +139,7 @@ export function LogIn({ backend }: { backend: Backend }) {
   return (
     <>
       <h1 className="masthead-title">Log in</h1>
-      <p className="mt-3 mb-8 text-body">New here? <a className="link" href="#join">Join with your invitation code</a>.</p>
+      <p className="mt-3 mb-8 text-body">New here? <a className="link" href="#join">Join with your invitation code</a>, or <a className="link" href="#request">ask for one</a>.</p>
       <Form submit="Log in" action={(data) => backend.logIn(field(data, 'email'), field(data, 'password'))}>
         <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
         <Field label="Password">{(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="current-password" required />}</Field>

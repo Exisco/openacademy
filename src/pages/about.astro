@@ -4,7 +4,7 @@
  * no partners, endorsements, registrations or results that don't exist (docs/PRODUCT.md).
  */
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
+import Contribute from '../components/Contribute.astro';
 
 const promises = [
   ['Always free', 'No account, no fees and no ads. We don\'t track learners or ask for their names.'],
@@ -65,14 +65,11 @@ const promises = [
       <h2 id="now-title" class="text-section font-semibold">Where we are now</h2>
       <div>
         <div class="prose-oa">
-          <p>We are just starting, with a few lessons in reading, language and mathematics for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.</p>
-          <p>Next, we are inviting teachers to write and review.</p>
+          <p>We are just starting, with a few lessons in reading, language, mathematics and science for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.</p>
         </div>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn" href="/#grades">See the lessons</a>
-          <a class="btn btn-ghost" href="/teachers/">For teachers<Icon name="arrow-right" /></a>
-        </div>
+        <a class="btn btn-ghost mt-6" href="/#grades">See the lessons</a>
       </div>
     </div>
   </section>
+  <Contribute />
 </Base>

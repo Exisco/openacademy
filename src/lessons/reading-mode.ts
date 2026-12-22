@@ -4,6 +4,7 @@
  * the same words.
  */
 import { hideRestOfPage } from './cover-page';
+import { stopListening } from './listen';
 
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -14,11 +15,14 @@ const count = byId('step-count');
 const bar = byId<HTMLProgressElement>('step-bar');
 const back = byId<HTMLButtonElement>('step-back');
 const next = byId<HTMLButtonElement>('step-next');
+const again = byId<HTMLButtonElement>('step-again');
+const done = byId<HTMLButtonElement>('step-done');
 const memory = 'reading-mode';
 type Mode = 'full' | 'steps';
 let current = 0;
 
 function showStep(index: number) {
+  stopListening();
   current = index;
   steps.forEach((step, i) => step.toggleAttribute('data-current', i === index));
   const last = index === steps.length - 1;
@@ -28,6 +32,7 @@ function showStep(index: number) {
   bar.value = index + 1;
   back.style.visibility = index === 0 ? 'hidden' : 'visible';
   next.hidden = last;
+  again.hidden = done.hidden = !last;
   byId('step-scroll').scrollTop = 0;
   steps[index].querySelector('h2')!.focus({ preventScroll: true });
 }
@@ -35,6 +40,7 @@ function showStep(index: number) {
 function setMode(mode: Mode) {
   const opening = mode === 'steps';
   if (article.dataset.mode === mode) return;
+  stopListening();
   article.dataset.mode = mode;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.setMode === mode));
   hideRestOfPage(overlay, opening);
@@ -85,6 +91,8 @@ addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && article.dataset.mode === 'steps') close();
 });
 byId('step-close').addEventListener('click', close);
+done.addEventListener('click', close);
+again.addEventListener('click', () => showStep(0));
 back.addEventListener('click', () => showStep(current - 1));
 next.addEventListener('click', () => showStep(current + 1));
 

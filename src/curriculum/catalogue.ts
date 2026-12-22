@@ -10,7 +10,7 @@
  *   the official PDFs, so pages say "based on" and never quote it as DepEd's words.
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
- * the child's first language. English and Filipino start in Grade 2.
+ * the child's first language. English and Filipino start in Grade 2, Science in Grade 3.
  */
 import type { Language } from './levels';
 
@@ -33,6 +33,7 @@ export interface PlannedLesson {
 
 export const subjects: Subject[] = [
   { id: 'mathematics', name: 'Mathematics' },
+  { id: 'science', name: 'Science' },
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
   { id: 'english', name: 'English' },
   { id: 'filipino', name: 'Filipino' },
@@ -47,6 +48,7 @@ const lesson =
   });
 
 const math = lesson('mathematics', 'en');
+const science = lesson('science', 'en');
 const reading = lesson('reading-and-literacy', 'fil');
 const english = lesson('english', 'en');
 const filipino = lesson('filipino', 'fil');
@@ -77,21 +79,29 @@ export const plannedLessons: PlannedLesson[] = [
 
   math(3, 'area-with-tiles', 'Find the area with tiles', 'Illustrate and estimate the area of a square or rectangle using square tile units.', { term: 1 }),
   math(3, 'numbers-to-10000', 'Numbers up to 10 000', 'Read and write numbers up to 10 000 in numerals and in words.', { term: 1 }),
+  science(3, 'what-living-things-need', 'What living things need', 'Identify the basic needs of all living things, such as air, food, water, and shelter.', { term: 2 }),
+  science(3, 'hard-shiny-stretchy', 'Hard, shiny or stretchy?', 'Describe the physical properties of solid materials, such as hard, shiny, or stretchable.', { term: 1 }),
   english(3, 'high-frequency-words', 'Words you see often', 'Identify high-frequency words accurately.', { guideQuarter: 1 }, 'EN3VWK-I-1'),
   filipino(3, 'madalas-gamiting-salita', 'Mga salitang madalas gamitin', 'Natutukoy nang wasto ang mga salitang madalas gamitin.', { guideQuarter: 1 }),
 
   math(4, 'kinds-of-angles', 'Right, acute and obtuse angles', 'Illustrate different angles (right, acute, and obtuse) using models.', { guideQuarter: 1 }),
   math(4, 'quadrilaterals', 'Shapes with four sides', 'Differentiate different quadrilaterals.', { guideQuarter: 1 }),
+  science(4, 'roots-and-shoots', 'Roots and shoots', 'Observe the root and shoot system in plants and describe why they are important.', { term: 1 }),
+  science(4, 'scientists-and-inventions', 'Scientists and their inventions', 'Use information from secondary sources to identify a famous Filipino and/or foreign scientist and their invention/s.', { term: 1 }),
   english(4, 'literal-and-implied', 'What a word says and what it suggests', 'Use words with literal (denotative) and implied (connotative) meanings in sentences.', { guideQuarter: 1 }, 'EN4SW-I-1'),
   filipino(4, 'akda-at-karanasan', 'Ang kuwento at ang karanasan ko', 'Naiuugnay ang kaisipan ng akda sa sariling karanasan.', { guideQuarter: 1 }),
 
   math(5, '24-hour-time', '12-hour and 24-hour time', 'Convert 12-hour time to 24-hour time, and vice-versa.', { term: 1 }),
   math(5, 'multiply-fractions', 'Multiply a fraction by a fraction', 'Multiply a fraction by a fraction.', { term: 1 }),
+  science(5, 'solid-liquid-gas', 'Solid, liquid or gas', 'Identify objects at home and in the classroom as solid, liquid or gas.', { term: 1 }),
+  science(5, 'water-cycle', 'The water cycle', 'Explain the role of the water cycle in the environment.', { term: 3 }),
   english(5, 'find-the-main-idea', 'Find the main idea', 'Identifying the main idea.', t1q1, 'EN5LR-I-1.9'),
   filipino(5, 'teksto-at-karanasan', 'Ang teksto at ang karanasan ko', 'Naiuugnay ang mga pangyayari sa teksto sa sariling karanasan.', { term: 1 }),
 
   math(6, 'equivalent-ratios', 'Equivalent ratios', 'Identify and write equivalent ratios.', { term: 1 }),
   math(6, 'tessellation', 'Shapes that tile', 'Explore whether or not a shape tessellates.', { term: 1 }),
+  science(6, 'how-plants-reproduce', 'How plants reproduce', 'Describe the different ways that plants reproduce, such as pollination, seed production, and plant propagation.', { term: 1 }),
+  science(6, 'reversible-changes', 'Changes you can and cannot undo', 'Explain why physical changes are reversible, and chemical changes are irreversible.', { term: 1 }),
   english(6, 'summarize-a-story', 'Summarize a story', 'Summarizing story events.', { term: 1 }),
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
 ];

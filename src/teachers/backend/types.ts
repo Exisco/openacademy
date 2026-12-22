@@ -15,6 +15,14 @@ export interface Teacher extends Profile {
   status: TeacherStatus;
 }
 
+/** Someone without a code asking for one. A person reads each request. */
+export interface InviteRequest {
+  name: string;
+  email: string;
+  role: 'teacher' | 'retired-teacher' | 'reviewer' | 'specialist' | 'other';
+  interests: string;
+}
+
 export type Session =
   | { state: 'loading' }
   | { state: 'signed-out' }
@@ -33,6 +41,7 @@ export interface Draft {
 }
 
 export interface Backend {
+  requestInvite(request: InviteRequest): Promise<void>;
   watchSession(onChange: (session: Session) => void): () => void;
   signUp(input: Profile & { code: string; email: string; password: string }): Promise<void>;
   useInvite(input: Profile & { code: string }): Promise<void>;

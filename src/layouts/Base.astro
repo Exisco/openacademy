@@ -32,7 +32,7 @@ const nav = [
           <span class="font-display text-wordmark font-bold">{site.name}</span>
         </a>
         <nav aria-label="Main" class="site-nav">
-          <ul class="flex items-center gap-6 text-ui font-medium text-ink">
+          <ul class="flex flex-wrap items-center gap-x-5 whitespace-nowrap md:gap-x-6 text-ui font-medium text-ink">
             {nav.map((item) => (
               <li><a class="inline-block py-2.5 hover:text-navy" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
             ))}
