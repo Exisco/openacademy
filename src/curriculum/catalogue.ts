@@ -11,7 +11,8 @@
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
  * the child's first language. English and Filipino start in Grade 2, Science in Grade 3. Life Skills joins DepEd's
- * Good Manners and Right Conduct, taught in Filipino, with topics of our own.
+ * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
+ * Filipino; ours is in English by choice, so its competencies are our translations.
  */
 import { getLevel, type Language } from './levels';
 import { topics } from './topics';
@@ -23,6 +24,8 @@ export interface Subject {
   about?: string;
   /** DepEd's name for the subject, when ours differs. */
   officialName?: string;
+  /** DepEd's competencies are in Filipino, and we show our own English translation. */
+  translated?: true;
 }
 
 export interface PlannedLesson {
@@ -48,8 +51,9 @@ export const subjects: Subject[] = [
   {
     id: 'life-skills',
     name: 'Life Skills',
-    about: "Good manners and values, from DepEd's Good Manners and Right Conduct (GMRC), and financial literacy topics of our own.",
+    about: "Good manners and values, based on DepEd's Good Manners and Right Conduct (GMRC), and financial literacy topics of our own.",
     officialName: 'Good Manners and Right Conduct (GMRC)',
+    translated: true,
   },
 ];
 
@@ -67,7 +71,7 @@ const reading = lesson('reading-and-literacy', 'fil');
 const english = lesson('english', 'en');
 const filipino = lesson('filipino', 'fil');
 
-const values = lesson('life-skills', 'fil');
+const values = lesson('life-skills', 'en');
 const money = (grade: number, id: string, title: string, aim: string): PlannedLesson => ({
   ...lesson('life-skills', 'en')(grade, id, title, aim, {}), ownTopic: true,
 });
@@ -124,12 +128,12 @@ export const plannedLessons: PlannedLesson[] = [
   english(6, 'summarize-a-story', 'Summarize a story', 'Summarizing story events.', { term: 1 }),
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
 
-  values(1, 'ang-meryenda-ni-tala', 'Ang meryenda ni Tala', 'Naipakikita ang pagiging mapagbigay sa pamamagitan ng kusang-loob na pagbabahagi ng anumang mayroon siya.', { term: 2, guideQuarter: 3 }),
-  values(2, 'ang-basag-na-paso', 'Ang basag na paso', "Naipakikita ang katapatan sa pamamagitan ng pagsasabi ng katotohanan sa iba't ibang sitwasyon.", { term: 2, guideQuarter: 2 }),
-  values(3, 'ang-bagong-kapitbahay', 'Ang bagong kapitbahay', "Nakapagsasanay sa pagiging magalang sa pamamagitan ng wastong pakikitungo sa kapwa sa iba't ibang sitwasyon.", { term: 1 }),
-  values(4, 'lahat-kasali', 'Lahat kasali', 'Nakabubuo ng mga paraan upang itaguyod ang pagkapantay-pantay ng bawat isa sa kabila ng pagkakaiba-iba.', { term: 2 }),
-  values(5, 'kumusta-po-lolo-isko', 'Kumusta po, Lolo Isko?', "Nakapagpapahayag ng iba't ibang paraan ng pagkalinga sa kapwa.", { term: 2 }),
-  values(6, 'kapag-may-binubulas', 'Kapag may binubulas', 'Natutukoy ang mga wastong paraan ng pagtugon sa pambubulas ng kapuwa.', { term: 2 }),
+  values(1, 'talas-snack', "Tala's snack", 'Show generosity by willingly sharing what one has.', { term: 2, guideQuarter: 3 }),
+  values(2, 'the-broken-pot', 'The broken pot', 'Show honesty by telling the truth in different situations.', { term: 2, guideQuarter: 2 }),
+  values(3, 'the-new-neighbor', 'The new neighbor', 'Practice respect by treating others properly in different situations.', { term: 1 }),
+  values(4, 'everyone-can-join', 'Everyone can join', 'Think of ways to promote the equality of each person despite differences.', { term: 2 }),
+  values(5, 'how-are-you-lolo-isko', 'How are you, Lolo Isko?', 'Express different ways of caring for others.', { term: 2 }),
+  values(6, 'when-someone-is-bullied', 'When someone is bullied', 'Identify the right ways to respond to bullying.', { term: 2 }),
 
   money(1, 'needs-and-wants', 'Things we need, things we want', 'Tell the difference between needs and wants.'),
   money(2, 'do-i-have-enough', 'Do I have enough?', 'Add coins and compare the total with a price.'),
@@ -195,12 +199,12 @@ const lessonTopics: Record<string, string> = {
   'how-plants-reproduce': 'g6-science-plant-reproduction',
   'reversible-changes': 'g6-science-matter-changes',
   'summarize-a-story': 'g6-english-stories',
-  'ang-meryenda-ni-tala': 'g1-gmrc-pagbabahagi',
-  'ang-basag-na-paso': 'g2-gmrc-katapatan',
-  'ang-bagong-kapitbahay': 'g3-gmrc-paggalang',
-  'lahat-kasali': 'g4-gmrc-paggalang',
-  'kumusta-po-lolo-isko': 'g5-gmrc-malasakit',
-  'kapag-may-binubulas': 'g6-gmrc-lakas-ng-loob',
+  'talas-snack': 'g1-gmrc-pagbabahagi',
+  'the-broken-pot': 'g2-gmrc-katapatan',
+  'the-new-neighbor': 'g3-gmrc-paggalang',
+  'everyone-can-join': 'g4-gmrc-paggalang',
+  'how-are-you-lolo-isko': 'g5-gmrc-malasakit',
+  'when-someone-is-bullied': 'g6-gmrc-lakas-ng-loob',
   'needs-and-wants': 'g1-money-needs-wants',
   'do-i-have-enough': 'g2-money-paying',
   'save-little-by-little': 'g3-money-saving',
@@ -217,7 +221,7 @@ export const groupOf = (planId: string): string | undefined => topics.find((t) =
 /** Where a lesson's aim comes from. Our own topics never claim DepEd's curriculum. */
 export function basisOf({ level, subject, term, competency, ownTopic }: PlannedLesson): string {
   if (ownTopic) return "This is our own topic. It isn't matched to a DepEd competency.";
-  const { name, officialName = name } = getSubject(subject);
+  const { name, officialName = name, translated } = getSubject(subject);
   const details = [term && `Term ${term}`, competency.code].filter(Boolean).map((d) => `, ${d}`).join('');
-  return `Based on DepEd's MATATAG curriculum for ${getLevel(level).name} ${officialName}${details}.`;
+  return `Based on DepEd's MATATAG curriculum for ${getLevel(level).name} ${officialName}${details}.${translated ? ' DepEd writes this competency in Filipino. The English here is our translation.' : ''}`;
 }

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
+import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
 import { basisOf, getSubject, plannedLessons } from '../../curriculum/catalogue';
@@ -31,6 +32,7 @@ const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedEx
 const ui = plan.language === 'fil'
   ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Hindi mabasa nang malakas ang aralin ngayon. Subukan ulit.' }
   : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device has no English voice, so it can't read the lesson aloud.", install: '', failed: "We can't read the lesson aloud right now. Try again." };
+const named = nameCredits(facts, await getContributors());
 const reviewed = facts.review.status === 'approved';
 ---
 <Base title={plan.title} description={parts.objective} noindex={!reviewed}>
@@ -41,6 +43,7 @@ const reviewed = facts.review.status === 'approved';
       <span>{level.name}, {subject.name}</span><span>{languageNames[plan.language]}</span>
       <span lang={plan.language}>{facts.minutes} {ui.minutes}</span><span lang={plan.language}>{facts.materials}</span>
     </p>
+    {named.author.ai && <DraftedByAi class="mb-8" author={named.author} review={facts.review} what="lesson" language={plan.language} />}
     <div class="no-print mb-8" id="modes" role="group" aria-label={ui.choose} lang={plan.language} hidden>
       <div class="lesson-modes">
         <button type="button" data-set-mode="full" aria-pressed="true"><Icon name="book" />{ui.full}</button>
@@ -81,7 +84,7 @@ const reviewed = facts.review.status === 'approved';
 
     <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
     <dl class="record mt-4">
-      <CreditRows {...nameCredits(facts, await getContributors())} what="lesson" />
+      <CreditRows {...named} what="lesson" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">{basisOf(plan)}</span></dd></div>
     </dl>

@@ -2,7 +2,7 @@
 plan: roots-and-shoots
 minutes: 20
 materials: "Paper, pencil and a small weed"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending
