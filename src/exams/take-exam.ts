@@ -115,8 +115,10 @@ function leaveQuestions() {
   } else byId('start').focus();
 }
 
-/** Going back in history closes the questions, through the popstate listener. */
-const close = () => (history.state?.exam ? history.back() : leaveQuestions());
+function close() {
+  leaveQuestions();
+  if (history.state?.exam) history.back();
+}
 
 function finish() {
   progress.finished = true;
