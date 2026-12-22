@@ -4,7 +4,7 @@ Status: plan only. It changes no code. Written 2026-12-23 against the Cloudflare
 
 ## Result
 
-One Cloudflare Worker serves the whole site. A Worker is code that runs on the Cloudflare network. Lessons and exams stay static HTML files. Teacher accounts, drafts and totals move to D1, the Cloudflare SQL database. Teachers sign in with Google first. After Cloudflare can send our email, we add sign-in by email code.
+One Cloudflare Worker serves the whole site. A Worker is code that runs on the Cloudflare network. Lessons and exams stay static HTML files. Teacher accounts, drafts and totals move to D1, the Cloudflare SQL database. Sign-up stays as it is today: an approved invitation, an email address and a password. After Cloudflare can send our email, the site sends the codes and reset links itself.
 
 ```text
 Browser
@@ -13,7 +13,6 @@ Browser
   |
   +-- /api/*                      ->  Worker  ->  D1
                                         |
-                                        +-- Google sign-in (now)
                                         +-- Email Service (later)
 ```
 
@@ -23,7 +22,7 @@ Browser
 | --- | --- |
 | Firebase Hosting | Workers Static Assets |
 | Headers in `firebase.json` | `public/_headers` for pages, Worker code for `/api/*` |
-| Firebase Authentication with a password | Google sign-in, with sessions in D1 |
+| Firebase Authentication with a password | Better Auth with a password, with users and sessions in D1 |
 | Firestore | D1 |
 | `firestore.rules` | Permission checks in the Worker |
 | Direct Firestore calls in `src/usage/count.ts` | `POST /api/count` |
@@ -42,21 +41,32 @@ The public pages do not need server rendering, so the Astro output stays static.
 
 Cloudflare recommends `cf` for projects that have no Wrangler configuration. It supports Astro 7, which this project uses. It keeps its configuration in `cloudflare.config.ts`. `cf` is in beta. If it does not build this project, use the manual Wrangler setup in the Astro guide.
 
-### Sign in with Google first
+### Keep the current sign-up
 
-This plan reads "email signups with Gmail" as "Sign in with Google".
+The steps do not change for teachers or approvers:
 
-- We store no passwords and send no password reset emails.
-- The Workers Free plan allows 10 ms of CPU time per request. Safe password hashing can exceed that limit.
-- A teacher without a Gmail address can create a Google account with their current email address.
+1. A person asks for an invitation with their name, email, type of work, and the grades or subjects they can help with.
+2. An approver logs in at `/teachers/#login`, checks who the person is, and chooses "Approve" or "Decline".
+3. The site makes a code of 10 characters. It works once, for 30 days, and only with the approved email.
+4. The approver chooses "Email the code". A ready message opens in their own mail app, for example Gmail.
+5. The person creates an account with the code, name, email, region, type of teaching and a password, and accepts the terms.
+6. The teacher can write lessons. Without a valid code, there is no account.
 
-Invitations stay. A Google account alone gives no access. The verified Google email must match the approved email, and the code must be valid.
+Use the Better Auth library for passwords and sessions. This is our choice, not a Cloudflare recommendation. Before Phase 3, make sure that its current release supports D1.
 
-Use the Better Auth library for Google sign-in and sessions. This is our choice, not a Cloudflare recommendation. Before Phase 3, make sure that its current release supports D1, Google and email codes.
+Better Auth protects passwords with scrypt, a hash that is slow by design. The Workers Free plan allows only 10 ms of CPU time per request, and scrypt can exceed that. Plan for the Workers Paid plan from Phase 3. It costs at least $5 per month. Do not weaken the hash to stay on the free plan.
 
-### Send invitations from Gmail until Email Service is ready
+### Send email from Gmail until Email Service is ready
 
-The approver page already opens a ready message in the approver's own mail app. Keep that button. The approver can send the message from Gmail. The Worker does not connect to Gmail, so there is no Gmail password to protect.
+The approver page already opens a ready invitation in the approver's own mail app. Keep that button. The Worker does not connect to Gmail, so there is no Gmail password to protect.
+
+Password reset needs a new step, because Firebase sends those emails today:
+
+1. The teacher asks for a reset on the site.
+2. The request appears on the approver page.
+3. The approver chooses "Email a reset link". The site makes a link that works once, for one hour, and opens a ready message.
+
+An approver can see that link, so this step is temporary. Phase 6 removes it. An approver who forgets their own password gets a link from `scripts/admin.mjs`.
 
 ## Database
 
@@ -65,10 +75,11 @@ Create one D1 database with the `apac` location hint. Keep the schema in numbere
 | Table | Main columns | Rules |
 | --- | --- | --- |
 | Better Auth tables | users, accounts, sessions, verification | Created by the library |
-| `approvers` | `user_id` | Added by hand only |
+| `approvers` | `user_id` | Added by the admin script only |
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `name`, `email`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique |
+| `reset_requests` | `user_id`, `asked_at` | Until Phase 6 only. Holds no link |
 | `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `updated_at` | One per teacher and plan |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
@@ -79,10 +90,10 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 
 | Route | Who | Replaces |
 | --- | --- | --- |
-| `/api/auth/*` | Anyone | `signUp`, `logIn`, `logOut`, `resetPassword` |
+| `/api/auth/*` | Anyone | `logIn`, `logOut`, `resetPassword` |
 | `GET /api/session` | Anyone | `watchSession` |
 | `POST /api/requests` | Anyone | `requestInvite` |
-| `POST /api/invites/redeem` | Signed in | `useInvite` |
+| `POST /api/join` | Anyone with a valid code | `signUp`, `useInvite` |
 | `GET /api/drafts` | Teacher | `listDrafts` |
 | `PUT /api/drafts/:planId` | Active teacher | `saveDraft` |
 | `/api/approvals/*` | Approver | `approvals` |
@@ -102,7 +113,10 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - An approver can change only a teacher's status, and not their own.
 - No route can create an approver.
 - An invitation works once, before it expires, and for one email address. Mark it used and create the teacher in one D1 `batch()`, which is a transaction.
+- Turn off open sign-up in Better Auth. Only `/api/join` creates an account. If the invitation step fails, delete the new account.
 - A failed code returns the same message for every cause.
+- A reset request returns the same message for known and unknown email addresses.
+- Passwords have at least 8 characters. A password reset ends all other sessions.
 - Keep every length and value limit from the rules file.
 - Accept only known lesson and exam IDs in `/api/count`, and add exactly 1.
 
@@ -111,8 +125,8 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Add a rate limit to `/api/requests`, `/api/invites/redeem` and `/api/auth/*`.
-- Store the Google client secret and the session secret as Worker secrets.
+- Add a rate limit to `/api/requests`, `/api/join` and `/api/auth/*`.
+- Store the session secret as a Worker secret.
 
 ## Privacy
 
@@ -122,7 +136,7 @@ Also add these controls:
 - Turn on Workers Logs and Traces, as Cloudflare recommends, but keep `/api/count` out of both. A log entry for each count makes a list of those times. If one route cannot be excluded, turn off automatic request logs and traces, and log errors only.
 - Never log names, email addresses, codes or draft text.
 - Leave Cloudflare Web Analytics off.
-- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host and Google as the teacher sign-in service.
+- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host.
 
 ## Phases
 
@@ -130,8 +144,6 @@ Also add these controls:
 
 1. Get the answers to the questions at the end of this plan.
 2. Create the Cloudflare account and add the domain to Cloudflare DNS. Email Service needs Cloudflare DNS.
-3. Create a Google OAuth client for the web. Request only `openid`, `email` and `profile`.
-4. Add the callback URLs for local development and production.
 
 ### Phase 1: host the static site
 
@@ -147,7 +159,7 @@ Exit test: `npm run test:site` passes. A lesson, an exam and a missing page work
 ### Phase 2: add D1 and the counts
 
 1. Add the Worker entry file and the D1 binding.
-2. Send `/api/*` to the Worker before static files, with `run_worker_first`. Without it, the Google callback can receive the 404 page.
+2. Send `/api/*` to the Worker before static files, with `run_worker_first`. Without it, a link that opens an API address can show the 404 page.
 3. Write the first migration.
 4. Build `/api/count` and update `src/usage/count.ts`. Keep the retry after a lost connection.
 
@@ -155,12 +167,12 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 
 ### Phase 3: move the teacher area
 
-1. Add Google sign-in and sessions.
+1. Move the account to the Workers Paid plan. Add password login and sessions.
 2. Build the remaining routes with their permission checks.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend.
-4. Replace the password forms in `Account.tsx` with a "Continue with Google" button.
+4. Keep the forms in `Account.tsx`. Add the reset requests to the approver page.
 5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
-6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`.
+6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. Add commands to create an approver and to make a reset link.
 
 Exit test: every rule in the old test file has a passing API test.
 
@@ -170,8 +182,8 @@ If there is no live Firebase project, skip steps 1 to 3.
 
 1. Pause teacher changes and export Firestore.
 2. Import the data into D1. Compare the number of records in each table.
-3. Link each old teacher to their new account by verified Google email. Passwords do not move.
-4. Add the first approver by hand.
+3. Create an account for each old teacher with the same email. Passwords do not move, so send each teacher a reset link.
+4. Create the first approver with `scripts/admin.mjs`.
 5. Point the domain to the Worker.
 6. Connect the GitHub repository to Workers Builds. Run the tests before each deployment.
 7. Give branch previews their own D1 database, so that tests never change live data.
@@ -187,38 +199,37 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 
 ### Phase 6: send email with Cloudflare
 
-Before this phase, move the account to the Workers Paid plan and set up the domain for sending. On the free plan, Email Service sends only to addresses that you verified in your own account.
+Before this phase, set up the domain for sending. This also needs the Workers Paid plan from Phase 3. On the free plan, Email Service sends only to addresses that you verified in your own account.
 
 1. Add a `send_email` binding named `EMAIL`. It needs no API key.
 2. After an approver chooses "Approve", send the invitation. Include text and HTML versions.
-3. Keep the Gmail button for failed sends.
-4. Add sign-in by a one-time email code for teachers who do not want Google.
+3. Send password reset links directly to teachers. Remove the reset step from the approver page.
+4. Keep the Gmail button for failed invitation sends.
 5. Handle the daily limit error, `E_DAILY_LIMIT_EXCEEDED`. New accounts start with a low limit.
 
 The paid plan includes 3,000 emails per month. More emails cost $0.35 per 1,000.
 
 ## Handover to the owner
 
-The code for Phases 1 to 3 comes first. A developer builds it on a branch and tests most of it locally, before the owner creates any account. Real Google sign-in needs the owner's client ID and secret.
+The code for Phases 1 to 3 comes first. A developer builds it on a branch and tests most of it locally, before the owner creates any account.
 
-The owner holds the Cloudflare account, the Google Cloud project and the domain. The owner can invite a developer to the Cloudflare account to do the technical steps.
+The owner holds the Cloudflare account and the domain. The owner can invite a developer to the Cloudflare account to do the technical steps.
 
 ### Owner setup, one time
 
 1. Create the Cloudflare account and add the domain to it.
-2. Create the Google sign-in client in Google Cloud. Copy the client ID and the client secret.
+2. Move the account to the Workers Paid plan.
 3. Create the D1 database and run the migrations. The migrations create the tables.
 4. Connect the GitHub repository to the Worker in the Cloudflare dashboard. Each push to `main` then builds and deploys the site.
-5. Add two secrets to the Worker: the Google client secret and a random session secret. Never put them in the repository, chat or email.
-6. Sign in once with Google on the new site.
-7. Add your user ID to the `approvers` table by hand.
+5. Add one secret to the Worker: a random session secret. Never put it in the repository, chat or email.
+6. Create the first approver with `scripts/admin.mjs`. The site cannot create one.
 
 ### Switch day
 
 1. Test the full site on the `workers.dev` address. If Firebase is live, leave it running.
 2. If there is live data, pause teacher changes and copy the data to D1. Phase 4 gives the steps.
 3. Point the domain to the Worker.
-4. Test a lesson, an exam, Google sign-in and an approval on the real domain.
+4. Test a lesson, an exam, a login and an approval on the real domain.
 
 If the new site fails, point the domain back to Firebase. Changes made in D1 after the switch do not copy back.
 
@@ -228,7 +239,7 @@ The owner does not need a copy of the repository for normal deployments. Command
 
 ## Cost and limits
 
-The free plan can cover Phases 1 to 5 at low traffic.
+The free plan can cover Phases 1 and 2 at low traffic. Phase 3 needs the paid plan because of password hashing.
 
 | Item | Workers Free limit |
 | --- | --- |
@@ -238,13 +249,12 @@ The free plan can cover Phases 1 to 5 at low traffic.
 | D1 database size | 500 MB |
 | D1 recovery | Any minute in the last 7 days |
 
-Each lesson start, lesson finish and exam finish uses one Worker request. Measure the CPU time of sign-in in Phase 3. If it exceeds 10 ms, move to the paid plan.
+Each lesson start, lesson finish and exam finish uses one Worker request. Measure the CPU time of login in Phase 3.
 
 ## Questions to answer first
 
-1. Does "email signups with Gmail" mean "Sign in with Google"? This plan assumes yes.
-2. Is there a live Firebase project with real teachers or drafts? This repository does not show one.
-3. Which domain will the site use?
+1. Is there a live Firebase project with real teachers or drafts? This repository does not show one.
+2. Which domain will the site use?
 
 ## Sources
 
@@ -256,4 +266,4 @@ Each lesson start, lesson finish and exam finish uses one Worker request. Measur
 - [D1 limits](https://developers.cloudflare.com/d1/platform/limits/)
 - [Email Service pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
 - [Email Service limits](https://developers.cloudflare.com/email-service/platform/limits/)
-- [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect)
+- [Better Auth: email and password](https://www.better-auth.com/docs/authentication/email-password)
