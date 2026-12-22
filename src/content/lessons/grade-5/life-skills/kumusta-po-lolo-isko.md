@@ -2,7 +2,7 @@
 plan: kumusta-po-lolo-isko
 minutes: 20
 materials: "Papel at lapis"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

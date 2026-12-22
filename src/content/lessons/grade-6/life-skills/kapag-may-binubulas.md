@@ -2,7 +2,7 @@
 plan: kapag-may-binubulas
 minutes: 25
 materials: "Papel at lapis"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

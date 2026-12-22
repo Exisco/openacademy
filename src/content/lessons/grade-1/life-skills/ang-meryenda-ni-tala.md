@@ -2,7 +2,7 @@
 plan: ang-meryenda-ni-tala
 minutes: 15
 materials: "Papel at krayola"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending
