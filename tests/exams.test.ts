@@ -72,6 +72,18 @@ describe.each(files)('%s', (file) => {
     expect(first).toBeGreaterThan(all.length / 6);
     expect(first).toBeLessThan(all.length / 1.8);
   });
+  it('shows correct sums in the explanations', () => {
+    for (const q of all) {
+      for (const [sum, left, right] of q.why.replace(/(\d),(?=\d{3})/g, '$1').matchAll(/(?<![\d/] ?[+−×÷] ?|[\d/])(\d+(?: [+−×÷] \d+)+) = (\d+)(?![\d/])/g)) {
+        const [first, ...rest] = left.split(/ (?=[+−×÷])/);
+        const total = rest.reduce((n, part) => {
+          const by = Number(part.slice(2));
+          return { '+': n + by, '−': n - by, '×': n * by, '÷': n / by }[part[0]]!;
+        }, Number(first));
+        expect(`${sum} is ${total}`).toBe(`${sum} is ${right}`);
+      }
+    }
+  });
   it('has the right answer wherever it can be worked out', () => {
     for (const q of all) {
       const worked = workOut(q.plan, q.ask, q.choices);

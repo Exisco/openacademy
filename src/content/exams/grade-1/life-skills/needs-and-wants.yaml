@@ -1,0 +1,91 @@
+plan: needs-and-wants
+minutes: 5
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the need"
+    questions:
+      - ask: "Which one is a need?"
+        choices: ["a balloon", "water", "a toy car"]
+        answer: "water"
+        why: "We must drink water to live and stay well. Water is a need."
+      - ask: |
+          Which one is a need?
+
+          ```picture
+          words ball house star
+          ```
+        choices: ["the ball", "the house", "the star"]
+        answer: "the house"
+        why: "A safe home is a need. We can live without the ball and the star."
+      - ask: "Which one is a need?"
+        choices: ["food", "candy", "a sticker"]
+        answer: "food"
+        why: "We must eat to live and stay well. Food is a need."
+      - ask: "Which one is a need?"
+        choices: ["a kite", "a doll", "clothes"]
+        answer: "clothes"
+        why: "Clothes keep us safe from sun, rain and cold. They are a need."
+      - ask: "Which one is **not** a need?"
+        choices: ["water", "a toy ring", "a safe home"]
+        answer: "a toy ring"
+        why: "A toy ring is nice to have. We can live without it."
+      - ask: "Ana sees three things at the market. Which one is a need?"
+        choices: ["rice", "a balloon", "a toy drum"]
+        answer: "rice"
+        why: "Rice is food. We must eat, so rice is a need."
+  - name: "Find the want"
+    questions:
+      - ask: "Which one is a want?"
+        choices: ["food", "water", "a ball"]
+        answer: "a ball"
+        why: "A ball is nice to have. We can live without it."
+      - ask: "Which one is a want?"
+        choices: ["a star sticker", "clothes", "water"]
+        answer: "a star sticker"
+        why: "A star sticker is nice to have. We can live without it."
+      - ask: "Which one is a want?"
+        choices: ["a safe home", "candy", "food for lunch"]
+        answer: "candy"
+        why: "Candy is nice to have. We can live without it."
+      - ask: "Which one is a want?"
+        choices: ["clothes", "rice", "a toy car"]
+        answer: "a toy car"
+        why: "A toy car is fun, but we can live without it."
+      - ask: "What is a want?"
+        choices: ["Something we must have to live", "Something nice to have", "Something we never use"]
+        answer: "Something nice to have"
+        why: "A want is nice to have. We can live without it."
+      - ask: "Is it okay to want things?"
+        choices: ["Yes, and we take care of our needs first", "No, never", "Yes, and wants come before food"]
+        answer: "Yes, and we take care of our needs first"
+        why: "It is okay to want things. Needs come first."
+  - name: "Needs come first"
+    questions:
+      - ask: "Ben is thirsty. What should he get first?"
+        choices: ["a sticker", "a toy", "water"]
+        answer: "water"
+        why: "Ben needs water to stay well."
+      - ask: "Mia is hungry. What should she get first?"
+        choices: ["food", "a balloon", "a ball"]
+        answer: "food"
+        why: "Mia needs food. The balloon and the ball can wait."
+      - ask: "It is raining and Lito has no roof over him. What does he need first?"
+        choices: ["a kite", "a safe, dry place", "a toy car"]
+        answer: "a safe, dry place"
+        why: "A safe place to stay is a need."
+      - ask: "Nanay can buy only one thing today. There is no food at home. What should she buy first?"
+        choices: ["a doll", "candy", "rice"]
+        answer: "rice"
+        why: "The family needs food. Rice is food."
+      - ask: "Why is food a need?"
+        choices: ["We must eat to live and stay well", "Food is fun to play with", "Food is always red"]
+        answer: "We must eat to live and stay well"
+        why: "We must have food to live and stay well."
+      - ask: "Lena's clothes are too small now. Which one does she need?"
+        choices: ["a new toy", "clothes that fit", "a star sticker"]
+        answer: "clothes that fit"
+        why: "Clothes are a need. The toy and the sticker are wants."

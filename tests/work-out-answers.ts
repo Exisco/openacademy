@@ -171,6 +171,24 @@ const solvers: Record<string, Solver> = {
     const asksForFirst = /How much juice|How many red/.test(ask);
     return pick(choices, (choice) => parseInt(choice) === (asksForFirst ? (a * c) / b : (b * c) / a));
   },
+  'do-i-have-enough': (ask, choices) => {
+    const [kind, ...coins] = picture(ask);
+    const money = coins.reduce((a, b) => a + Number(b), 0);
+    if (/enough\?/.test(ask)) return money >= wholeNumbers(ask)[0] ? 'yes' : 'no';
+    const [have, price] = wholeNumbers(ask);
+    if (kind || /How much change/.test(ask)) return pick(choices, (c) => parseInt(c) === (kind ? money : have - price));
+    return undefined;
+  },
+  'save-little-by-little': (ask, choices) => {
+    const [a, b, c] = wholeNumbers(ask);
+    const answer =
+      /How much does/.test(ask) ? a * b
+      : /How many more weeks/.test(ask) ? (a - b) / c
+      : /How much more/.test(ask) ? b - a
+      : /How many (weeks|days) will it take\?/.test(ask) ? a / b
+      : undefined;
+    return answer === undefined ? undefined : pick(choices, (choice) => parseInt(choice) === answer);
+  },
   // Every Filipino syllable has exactly one vowel.
   'mga-pantig': (ask, choices) => {
     const [kind, parts] = picture(ask);

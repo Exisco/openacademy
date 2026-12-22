@@ -1,0 +1,86 @@
+plan: lahat-kasali
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unawain ang kuwento"
+    questions:
+      - ask: "Anong wika ang nakasanayan ni Banna?"
+        choices: ["Bisaya", "Ilokano", "Ingles"]
+        answer: "Ilokano"
+        why: "Galing si Banna sa ibang probinsiya, at Ilokano ang wikang nakasanayan niya."
+      - ask: "Ano ang ambag ni Banna sa grupo?"
+        choices: ["Iginuhit niya ang bandila", "Nagluto siya", "Tumakbo siya nang mabilis"]
+        answer: "Iginuhit niya ang bandila"
+        why: "Si Banna ang gumuhit ng bandila ng grupo."
+      - ask: "Bakit ayaw siyang isali ng isang kaklase?"
+        choices: ["Maingay siya", "Ayaw niyang maglaro", "Mabagal siyang sumagot sa Filipino"]
+        answer: "Mabagal siyang sumagot sa Filipino"
+        why: "\"Mabagal siyang sumagot sa Filipino,\" bulong ng isa."
+      - ask: "Bakit nilapitan ni Dino si Banna?"
+        choices: ["Inutusan siya ng guro", "Naalala niyang wala rin siyang kakilala noon", "Gusto niyang humiram ng lapis"]
+        answer: "Naalala niyang wala rin siyang kakilala noon"
+        why: "Naalala ni Dino noong una siyang pumasok sa paaralan."
+      - ask: "Ano ang ibig sabihin ng \"Agbiag!\" sa kuwento?"
+        choices: ["Mabuhay!", "Paalam!", "Salamat!"]
+        answer: "Mabuhay!"
+        why: "Itinuro ni Banna na ang ibig sabihin ng \"Agbiag!\" ay \"Mabuhay!\""
+      - ask: "Ano ang isinigaw ng grupo sa araw ng palaro?"
+        choices: ["\"Takbo!\"", "\"Panalo!\"", "\"Agbiag!\""]
+        answer: "\"Agbiag!\""
+        why: "Iyon ang salitang itinuro ni Banna sa kanila."
+  - name: "Ang ibig sabihin ng pagkakapantay-pantay"
+    questions:
+      - ask: "Ano ang pagkakapantay-pantay?"
+        choices: ["Pagpili sa pinakamagaling", "Pagbibigay sa lahat ng pagkakataong makasali at igalang", "Pagbibigay ng premyo sa iisang tao"]
+        answer: "Pagbibigay sa lahat ng pagkakataong makasali at igalang"
+        why: "Lahat ay dapat may pagkakataong makasali, matuto at igalang."
+      - ask: "Dapat bang laging pare-pareho ang ibibigay sa lahat?"
+        choices: ["Hindi, dahil minsan ay magkakaiba ang tulong na kailangan", "Oo, kahit hindi ito makatulong", "Oo, dahil pare-pareho ang lahat ng tao"]
+        answer: "Hindi, dahil minsan ay magkakaiba ang tulong na kailangan"
+        why: "Minsan, magkakaiba ang tulong na kailangan ng bawat isa para makasali."
+      - ask: "Malabo ang mata ni Ana kaya may salamin siya. Pantay pa rin ba ito sa iba?"
+        choices: ["Hindi, dapat may salamin ang lahat", "Hindi, dapat tanggalin ang salamin niya", "Oo, dahil kailangan niya ito para makabasa"]
+        answer: "Oo, dahil kailangan niya ito para makabasa"
+        why: "Tinutulungan siya ng salamin na makasali sa pagbabasa."
+      - ask: "Alin ang nagpapakita ng pantay na pagtrato?"
+        choices: ["Mga lalaki lang ang puwedeng sumagot", "Lahat ay may pagkakataong magsalita", "Ang mabilis lang ang tinatawag"]
+        answer: "Lahat ay may pagkakataong magsalita"
+        why: "Pantay ang pagtrato kapag may pagkakataon ang lahat."
+      - ask: "Alin ang paghusga sa tao bago siya makilala?"
+        choices: ["\"Huwag siya, iba siya magsalita.\"", "\"Ano ang gusto mong gawin?\"", "\"Halika, sali ka.\""]
+        answer: "\"Huwag siya, iba siya magsalita.\""
+        why: "Hinusgahan ang tao dahil lang sa paraan ng pagsasalita niya."
+      - ask: "Magkakaiba ang wika at hitsura ng mga tao. Ano ang dapat nating gawin?"
+        choices: ["Pagtawanan ang naiiba", "Iwasan ang naiiba", "Igalang ang bawat isa"]
+        answer: "Igalang ang bawat isa"
+        why: "Magkakaiba tayo, at lahat ay dapat igalang."
+  - name: "Paano isasali ang lahat?"
+    questions:
+      - ask: "Bago ang kaklase mo at wala siyang kasama sa recess. Paano mo siya maisasali?"
+        choices: ["Hayaan siyang mag-isa", "Anyayahan siyang sumama", "Titigan siya mula sa malayo"]
+        answer: "Anyayahan siyang sumama"
+        why: "Tulad ni Dino, puwede natin siyang lapitan at anyayahan."
+      - ask: "May saklay ang kaibigan mo at habulan ang laro. Ano ang mabuting gawin?"
+        choices: ["Tanungin siya kung ano ang gusto niyang laruin", "Sabihing manood na lang siya", "Magtago sa kaniya"]
+        answer: "Tanungin siya kung ano ang gusto niyang laruin"
+        why: "Nagtatanong muna tayo. Puwede ring baguhin ang laro para makasali siya."
+      - ask: "Hindi marinig ng kaklase mo ang guro dahil nasa likod siya. Ano ang makatutulong?"
+        choices: ["Sabihing makinig siyang mabuti", "Kausapin siya habang may klase", "Magpalit ng upuan para mas malapit siya"]
+        answer: "Magpalit ng upuan para mas malapit siya"
+        why: "Kapag mas malapit siya, mas maririnig niya ang guro."
+      - ask: "Laging iisang tao ang nagsasalita sa grupo ninyo. Ano ang mabuting gawin?"
+        choices: ["Hayaan lang siya", "Bigyan ng pagkakataon ang bawat isa", "Huwag nang magpulong"]
+        answer: "Bigyan ng pagkakataon ang bawat isa"
+        why: "Dapat may pagkakataong magsalita ang bawat isa."
+      - ask: "May gustong tumulong sa batang may kapansanan. Ano ang dapat gawin muna?"
+        choices: ["Itanong: \"Gusto mo ba ng tulong?\"", "Hilahin siya agad", "Magpasiya para sa kaniya"]
+        answer: "Itanong: \"Gusto mo ba ng tulong?\""
+        why: "Siya ang nakaaalam kung anong tulong ang kailangan niya."
+      - ask: "Ayaw isali ng mga kaibigan mo ang isang bata. Ano ang puwede mong sabihin?"
+        choices: ["\"Sige, huwag na siya.\"", "\"Kayo ang bahala.\"", "\"Isali natin siya. Mas masaya kung lahat kasali.\""]
+        answer: "\"Isali natin siya. Mas masaya kung lahat kasali.\""
+        why: "Tinutulungan natin ang iba na makasali."

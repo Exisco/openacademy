@@ -1,0 +1,86 @@
+plan: kumusta-po-lolo-isko
+minutes: 10
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unawain ang kuwento"
+    questions:
+      - ask: "Ano ang napansin ni Jessa?"
+        choices: ["May bagong walis si Lolo Isko", "Hindi na nagwawalis si Lolo Isko", "Maingay ang bahay ni Lolo Isko", "Umalis si Lolo Isko sakay ng bus"]
+        answer: "Hindi na nagwawalis si Lolo Isko"
+        why: "Isang linggo, walang nagwalis at nakasara ang bintana."
+      - ask: "Ano ang unang akala ni Paolo?"
+        choices: ["May sakit si Lolo Isko", "Galit si Lolo Isko", "Nagbakasyon lang si Lolo Isko", "Lumipat na si Lolo Isko"]
+        answer: "Nagbakasyon lang si Lolo Isko"
+        why: "\"Baka nagbakasyon lang,\" sabi ni Paolo."
+      - ask: "Bakit hindi nagwawalis si Lolo Isko?"
+        choices: ["Nilalagnat siya", "Nawala ang walis niya", "Tinatamad siya", "Umuulan araw-araw"]
+        answer: "Nilalagnat siya"
+        why: "\"Nilalagnat ako nitong mga araw,\" sabi niya."
+      - ask: "Bakit hindi agad humingi ng tulong si Lolo Isko?"
+        choices: ["Wala siyang telepono", "Ayaw niya kay Jessa", "Hindi niya alam na may sakit siya", "Ayaw niyang makaabala"]
+        answer: "Ayaw niyang makaabala"
+        why: "\"Ayaw ko sanang makaabala,\" sabi niya."
+      - ask: "Sino ang tumawag sa health center?"
+        choices: ["si Paolo", "ang nanay ni Jessa", "ang guro", "si Lolo Isko"]
+        answer: "ang nanay ni Jessa"
+        why: "Tinawagan ng nanay ni Jessa ang health center."
+      - ask: "Ano ang nagpakita na magaling na si Lolo Isko?"
+        choices: ["Nakasara ang bintana niya", "Naipon ang mga dahon", "Narinig muli ang walis niya sa umaga", "Nagpadala siya ng liham"]
+        answer: "Narinig muli ang walis niya sa umaga"
+        why: "Makaraan ang ilang araw, narinig nila ang walis ni Lolo Isko."
+  - name: "Mga paraan ng pagkalinga"
+    questions:
+      - ask: "Tinabihan mo ang malungkot na kaibigan mo hanggang gumaan ang loob niya. Anong paraan ito ng pagkalinga?"
+        choices: ["Oras", "Salita", "Paghingi ng tulong"]
+        answer: "Oras"
+        why: "Ibinigay mo ang oras mo para samahan siya."
+      - ask: "Binuhat mo ang mga aklat ng kaklase mong may pilay. Anong paraan ito?"
+        choices: ["Salita", "Gawa", "Paghingi ng tulong"]
+        answer: "Gawa"
+        why: "Tumulong ka sa isang gawain."
+      - ask: "Sinabi mo sa guro na matagal nang hindi kumakain ang kaklase mo. Anong paraan ito?"
+        choices: ["Oras", "Gawa", "Paghingi ng tulong"]
+        answer: "Paghingi ng tulong"
+        why: "Nagsabi ka sa nakatatandang makatutulong."
+      - ask: "Sinulatan mo ng \"Kaya mo iyan!\" ang kapatid mong may pagsusulit. Anong paraan ito?"
+        choices: ["Salita", "Gawa", "Paghingi ng tulong"]
+        answer: "Salita"
+        why: "Pinalakas mo ang loob niya gamit ang salita."
+      - ask: "Winalis nina Jessa at Paolo ang mga dahon. Anong paraan ito?"
+        choices: ["Salita", "Paghingi ng tulong", "Gawa"]
+        answer: "Gawa"
+        why: "Tumulong sila sa isang gawain."
+      - ask: "Sinabi ni Jessa sa kaniyang ina na nag-aalala siya. Anong paraan ito?"
+        choices: ["Oras", "Paghingi ng tulong", "Gawa"]
+        answer: "Paghingi ng tulong"
+        why: "Nagsabi siya sa nakatatanda dahil hindi niya ito kayang mag-isa."
+  - name: "Kumalinga nang ligtas"
+    questions:
+      - ask: "Ano ang pagkalinga?"
+        choices: ["Pagbibigay ng pera sa lahat", "Pagpansin sa kailangan ng iba at paggawa ng makatutulong", "Paggawa ng lahat nang mag-isa", "Pagsunod sa uso"]
+        answer: "Pagpansin sa kailangan ng iba at paggawa ng makatutulong"
+        why: "Napapansin natin ang kailangan ng iba, saka tayo tumutulong."
+      - ask: "Kailangan ba ng pera para kumalinga?"
+        choices: ["Oo, dahil lahat ng tulong ay binibili", "Oo, pero kaunti lang", "Hindi, dahil puwedeng magbigay ng oras, salita o gawa", "Hindi, dahil walang nangangailangan"]
+        answer: "Hindi, dahil puwedeng magbigay ng oras, salita o gawa"
+        why: "Hindi kailangan ng pera para makinig, mangumusta o tumulong."
+      - ask: "Bakit mabuting may kasamang nakatatanda si Jessa sa pagdalaw?"
+        choices: ["Mas ligtas, at may makatutulong sa hindi niya kaya", "Para hindi siya mainip", "Dahil hindi niya alam ang daan", "Para may magbuhat ng bag niya"]
+        answer: "Mas ligtas, at may makatutulong sa hindi niya kaya"
+        why: "Hindi dapat pumasok ang bata nang mag-isa sa bahay ng iba."
+      - ask: "May nagsabi sa iyo na may nananakit sa kaniya, at ipinangako mong ililihim ito. Ano ang dapat mong gawin?"
+        choices: ["Itago ang lihim", "Kalimutan ito", "Ikuwento ito sa buong klase", "Sabihin agad sa pinagkakatiwalaang nakatatanda"]
+        answer: "Sabihin agad sa pinagkakatiwalaang nakatatanda"
+        why: "Mas mahalaga ang kaligtasan niya kaysa sa lihim. Kailangan ng tulong ng nakatatanda."
+      - ask: "Tahimik ang kaibigan mo nang ilang araw. Alin ang nagpapakita ng pagkalinga?"
+        choices: ["Iwasan siya hanggang magsalita siya", "Sabihing handa kang makinig", "Pilitin siyang magkuwento sa harap ng iba", "Biruin siya"]
+        answer: "Sabihing handa kang makinig"
+        why: "Puwede kang sumama at makinig nang hindi siya pinipilit."
+      - ask: "Ano ang unang hakbang ni Jessa sa pagkalinga?"
+        choices: ["Nagluto siya ng sabaw", "Tumawag siya sa ospital", "Napansin niyang may nagbago", "Bumili siya ng gamot"]
+        answer: "Napansin niyang may nagbago"
+        why: "Nagsimula ito sa pagpansin na walang nagwawalis."

@@ -1,0 +1,86 @@
+plan: ang-bagong-kapitbahay
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unawain ang kuwento"
+    questions:
+      - ask: "Bakit natutulog si Mang Nestor sa hapon?"
+        choices: ["May sakit siya", "Gabi ang trabaho niya", "Mainit sa labas"]
+        answer: "Gabi ang trabaho niya"
+        why: "Nars si Mang Nestor at gabi ang trabaho niya."
+      - ask: "Ano ang hiningi ni Mang Nestor?"
+        choices: ["Hinaan ang tugtog", "Lakasan ang tugtog", "Sumayaw kasama niya"]
+        answer: "Hinaan ang tugtog"
+        why: "\"Puwede bang hinaan nang kaunti ang tugtog?\" sabi niya."
+      - ask: "Ano ang trabaho ni Mang Nestor?"
+        choices: ["guro", "tsuper", "nars"]
+        answer: "nars"
+        why: "\"Nars ako at gabi ang trabaho ko,\" sabi niya."
+      - ask: "Ano ang sinabi ni Ella kay Mang Nestor?"
+        choices: ["\"Bahay po namin ito.\"", "\"Paumanhin po, hindi po namin alam.\"", "\"Umalis na po kayo.\""]
+        answer: "\"Paumanhin po, hindi po namin alam.\""
+        why: "Humingi ng paumanhin si Ella at sinabing hihinaan nila ang tugtog."
+      - ask: "Kailan na sila sumasayaw sa dulo ng kuwento?"
+        choices: ["sa umaga", "sa hapon", "sa gabi"]
+        answer: "sa umaga"
+        why: "Gising si Mang Nestor sa umaga, kaya noon na sila sumasayaw."
+      - ask: "Alin ang nauna sa kuwento?"
+        choices: ["Hininaan nila ang tugtog", "Nagpasalamat si Mang Nestor", "Kumatok si Mang Nestor"]
+        answer: "Kumatok si Mang Nestor"
+        why: "Kumatok muna si Mang Nestor habang malakas ang tugtog."
+  - name: "Magalang o hindi?"
+    questions:
+      - ask: "Alin ang magalang?"
+        choices: ["Sumingit sa pila dahil nagmamadali", "Hintaying matapos magsalita ang kaklase", "Pagtawanan ang maling sagot"]
+        answer: "Hintaying matapos magsalita ang kaklase"
+        why: "Magalang ang makinig habang may nagsasalita."
+      - ask: "Alin ang magalang bago pumasok sa silid ng kapatid mo?"
+        choices: ["Kumatok muna", "Sumigaw", "Buksan agad ang pinto"]
+        answer: "Kumatok muna"
+        why: "Kumakatok tayo dahil iniisip natin ang kailangan ng iba."
+      - ask: "Alin ang **hindi** magalang?"
+        choices: ["Magpasalamat", "Humingi ng paumanhin", "Sumigaw sa kausap"]
+        answer: "Sumigaw sa kausap"
+        why: "Ang sumisigaw ay hindi nakikitungo nang mahinahon."
+      - ask: "Nagkamali ng sagot ang kaibigan mo. Ano ang magalang na gawin?"
+        choices: ["Pagtawanan siya", "Hayaan siyang sumubok muli", "Sabihan siya ng masakit"]
+        answer: "Hayaan siyang sumubok muli"
+        why: "Tinutulungan natin ang nagkamali. Hindi natin siya pinagtatawanan."
+      - ask: "Mahaba ang pila sa tindahan at nagmamadali ka. Ano ang magalang na gawin?"
+        choices: ["Pumila at maghintay", "Sumingit sa unahan", "Itulak ang nasa harap"]
+        answer: "Pumila at maghintay"
+        why: "Naghihintay rin ang ibang nasa pila."
+      - ask: "Nabangga mo ang isang ale. Ano ang magalang na sabihin?"
+        choices: ["\"Tumabi kayo!\"", "\"Bakit po kayo nariyan?\"", "\"Paumanhin po.\""]
+        answer: "\"Paumanhin po.\""
+        why: "Humihingi tayo ng paumanhin kapag nakaabala tayo."
+  - name: "Ang ibig sabihin ng paggalang"
+    questions:
+      - ask: "Ano ang paggalang?"
+        choices: ["Pagsunod kahit mali ang ipinagagawa", "Pagtrato sa iba bilang mahalagang tao", "Pagsasabi lang ng \"po\""]
+        answer: "Pagtrato sa iba bilang mahalagang tao"
+        why: "Higit ang paggalang sa magagalang na salita. Pagtrato ito sa iba bilang mahalagang tao."
+      - ask: "Hindi ka sang-ayon sa kagrupo mo. Alin ang magalang na sabihin?"
+        choices: ["\"Mali ka na naman!\"", "\"Tumahimik ka!\"", "\"Naiintindihan ko. Puwede ko bang sabihin ang naiisip ko?\""]
+        answer: "\"Naiintindihan ko. Puwede ko bang sabihin ang naiisip ko?\""
+        why: "Puwedeng hindi sumang-ayon nang mahinahon."
+      - ask: "Paano naging magalang si Mang Nestor?"
+        choices: ["Bumati siya, nakiusap at nagpasalamat", "Sinigawan niya ang mga bata", "Pinatay niya ang tugtog"]
+        answer: "Bumati siya, nakiusap at nagpasalamat"
+        why: "Bumati siya ng \"Magandang hapon\", nakiusap at nagpasalamat."
+      - ask: "Paano ipinakita ni Ella na iniisip niya ang kailangan ng iba?"
+        choices: ["Nilakasan niya ang tugtog", "Hininaan niya ang tugtog para makatulog si Mang Nestor", "Isinara niya ang pinto"]
+        answer: "Hininaan niya ang tugtog para makatulog si Mang Nestor"
+        why: "Kailangang magpahinga ni Mang Nestor, kaya hininaan nila ang tugtog."
+      - ask: "May nagpapagawa sa iyo ng hindi ligtas. Ano ang dapat mong gawin?"
+        choices: ["Tumanggi at humingi ng tulong", "Sumunod agad", "Ilihim ito"]
+        answer: "Tumanggi at humingi ng tulong"
+        why: "Ang paggalang ay hindi laging pagsunod. Puwede kang tumanggi kapag hindi ligtas."
+      - ask: "Nagsasalita ang guro at may gusto kang sabihin. Ano ang magalang na gawin?"
+        choices: ["Sumabat agad", "Makipagkuwentuhan sa katabi", "Makinig muna at magtaas ng kamay"]
+        answer: "Makinig muna at magtaas ng kamay"
+        why: "Nakikinig tayo habang may nagsasalita."

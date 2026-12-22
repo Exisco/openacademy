@@ -1,0 +1,86 @@
+plan: save-little-by-little
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "How much will you save?"
+    questions:
+      - ask: "Ramon saves 2 pesos each day. How much does he have after 10 days?"
+        choices: ["12 pesos", "20 pesos", "10 pesos"]
+        answer: "20 pesos"
+        why: "Multiply the amount by the number of days. 2 × 10 = 20."
+      - ask: "Tess saves 5 pesos each week. How much does she have after 6 weeks?"
+        choices: ["30 pesos", "11 pesos", "25 pesos"]
+        answer: "30 pesos"
+        why: "Multiply the amount by the number of weeks. 5 × 6 = 30."
+      - ask: "Jun saves 10 pesos each week. How much does he have after 7 weeks?"
+        choices: ["17 pesos", "60 pesos", "70 pesos"]
+        answer: "70 pesos"
+        why: "Multiply the amount by the number of weeks. 10 × 7 = 70."
+      - ask: "Mira saves 3 pesos each day. How much does she have after 5 days?"
+        choices: ["8 pesos", "15 pesos", "12 pesos"]
+        answer: "15 pesos"
+        why: "Multiply the amount by the number of days. 3 × 5 = 15."
+      - ask: "Lia saves 4 pesos each week. How much does she have after 8 weeks?"
+        choices: ["32 pesos", "12 pesos", "28 pesos"]
+        answer: "32 pesos"
+        why: "Multiply the amount by the number of weeks. 4 × 8 = 32."
+      - ask: "Ben saves 20 pesos each week. How much does he have after 4 weeks?"
+        choices: ["24 pesos", "60 pesos", "80 pesos"]
+        answer: "80 pesos"
+        why: "Multiply the amount by the number of weeks. 20 × 4 = 80."
+  - name: "How long will it take?"
+    questions:
+      - ask: "A ball costs 60 pesos. Tess saves 10 pesos each week. How many weeks will it take?"
+        choices: ["10 weeks", "6 weeks", "7 weeks"]
+        answer: "6 weeks"
+        why: "Count by 10s until you reach 60. That is 6 jumps. 10 × 6 = 60."
+      - ask: "A book costs 40 pesos. Mira saves 5 pesos each week. How many weeks will it take?"
+        choices: ["8 weeks", "5 weeks", "9 weeks"]
+        answer: "8 weeks"
+        why: "Count by 5s until you reach 40. That is 8 jumps. 5 × 8 = 40."
+      - ask: "A cap costs 80 pesos. Ben saves 20 pesos each week. How many weeks will it take?"
+        choices: ["20 weeks", "5 weeks", "4 weeks"]
+        answer: "4 weeks"
+        why: "Count by 20s until you reach 80. That is 4 jumps. 20 × 4 = 80."
+      - ask: "A pen costs 18 pesos. Lia saves 2 pesos each day. How many days will it take?"
+        choices: ["16 days", "9 days", "8 days"]
+        answer: "9 days"
+        why: "Count by 2s until you reach 18. That is 9 jumps. 2 × 9 = 18."
+      - ask: "A 45-peso notebook is Lia's goal. She has 15 pesos and saves 10 pesos each week. How many more weeks will it take?"
+        choices: ["3 weeks", "5 weeks", "4 weeks"]
+        answer: "3 weeks"
+        why: "She needs 45 − 15 = 30 pesos more. 10 × 3 = 30, so it will take 3 weeks."
+      - ask: "Jun has 35 pesos. He wants a 50-peso kite. How much more does he need?"
+        choices: ["85 pesos", "25 pesos", "15 pesos"]
+        answer: "15 pesos"
+        why: "Take away what he has from the price. 50 − 35 = 15."
+  - name: "Plan your savings"
+    questions:
+      - ask: "What does it mean to save?"
+        choices: ["To spend all your money today", "To keep some money now so you can use it later", "To ask for more money"]
+        answer: "To keep some money now so you can use it later"
+        why: "When you save, you keep some money now to use later."
+      - ask: "What is a savings goal?"
+        choices: ["What you are saving for", "The coins you lost", "The store you like"]
+        answer: "What you are saving for"
+        why: "A goal is what you are saving for, such as a book or a gift."
+      - ask: "What should you do first when you plan to save?"
+        choices: ["Spend a little", "Count the weeks", "Choose your goal and find out its price"]
+        answer: "Choose your goal and find out its price"
+        why: "You need to know the price before you can count how long it will take."
+      - ask: "In the third week, Mira had nothing to save. What can she do?"
+        choices: ["Stop saving forever", "Start again the next week", "Throw away her savings"]
+        answer: "Start again the next week"
+        why: "Some weeks you may save nothing. That is all right. You can start again."
+      - ask: "Mira needs 8 weeks of saving. She misses 1 week. How many weeks will it take in all?"
+        choices: ["9 weeks", "7 weeks", "8 weeks"]
+        answer: "9 weeks"
+        why: "She needs one more week for the week she missed. 8 + 1 = 9."
+      - ask: "Which one is saving for a day when something goes wrong?"
+        choices: ["Buying candy every day", "Buying a new toy", "Keeping money in case your slippers break"]
+        answer: "Keeping money in case your slippers break"
+        why: "Some people save so they are ready when something breaks or a pet gets sick."

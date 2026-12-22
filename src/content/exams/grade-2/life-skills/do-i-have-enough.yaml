@@ -1,0 +1,146 @@
+plan: do-i-have-enough
+minutes: 7
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count the money"
+    questions:
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 10 5 1
+          ```
+        choices: ["15 pesos", "16 pesos", "3 pesos"]
+        answer: "16 pesos"
+        why: "Start with the biggest. 10, 15, 16. That is 16 pesos."
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 10 10 5
+          ```
+        choices: ["25 pesos", "20 pesos", "15 pesos"]
+        answer: "25 pesos"
+        why: "Start with the biggest. 10, 20, 25. That is 25 pesos."
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 5 5 1 1
+          ```
+        choices: ["4 pesos", "11 pesos", "12 pesos"]
+        answer: "12 pesos"
+        why: "Start with the biggest. 5, 10, 11, 12. That is 12 pesos."
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 20 10 1
+          ```
+        choices: ["30 pesos", "31 pesos", "21 pesos"]
+        answer: "31 pesos"
+        why: "Start with the biggest. 20, 30, 31. That is 31 pesos."
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 20 5 5
+          ```
+        choices: ["30 pesos", "25 pesos", "35 pesos"]
+        answer: "30 pesos"
+        why: "Start with the biggest. 20, 25, 30. That is 30 pesos."
+      - ask: |
+          How much money is this?
+
+          ```picture
+          coins 10 5 5 1 1 1
+          ```
+        choices: ["21 pesos", "6 pesos", "23 pesos"]
+        answer: "23 pesos"
+        why: "Start with the biggest. 10, 15, 20, 21, 22, 23. That is 23 pesos."
+  - name: "Is it enough?"
+    questions:
+      - ask: |
+          You have these coins. A banana costs 12 pesos. Do you have enough?
+
+          ```picture
+          coins 10 5
+          ```
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "10 + 5 = 15. 15 is more than 12, so you have enough."
+      - ask: |
+          You have these coins. A pencil costs 14 pesos. Do you have enough?
+
+          ```picture
+          coins 5 5 1
+          ```
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "5 + 5 + 1 = 11. 11 is less than 14, so it is not enough."
+      - ask: |
+          You have these coins. A notebook costs 25 pesos. Do you have enough?
+
+          ```picture
+          coins 20 5
+          ```
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "20 + 5 = 25. 25 is the same as the price, so you have enough."
+      - ask: |
+          You have these coins. A toy costs 35 pesos. Do you have enough?
+
+          ```picture
+          coins 10 10 10 1
+          ```
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "10 + 10 + 10 + 1 = 31. 31 is less than 35, so it is not enough."
+      - ask: |
+          You have these coins. Bread costs 18 pesos. Do you have enough?
+
+          ```picture
+          coins 10 5 1 1
+          ```
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "10 + 5 + 1 + 1 = 17. 17 is less than 18, so it is not enough."
+      - ask: |
+          You have these coins. An egg costs 9 pesos. Do you have enough?
+
+          ```picture
+          coins 5 5
+          ```
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "5 + 5 = 10. 10 is more than 9, so you have enough."
+  - name: "Find the change"
+    questions:
+      - ask: "You have 20 pesos. Bread costs 15 pesos. How much change will you get?"
+        choices: ["15 pesos", "5 pesos", "35 pesos"]
+        answer: "5 pesos"
+        why: "20 − 15 = 5. You will get 5 pesos back."
+      - ask: "You have 10 pesos. An egg costs 9 pesos. How much change will you get?"
+        choices: ["1 peso", "9 pesos", "19 pesos"]
+        answer: "1 peso"
+        why: "10 − 9 = 1. You will get 1 peso back."
+      - ask: "You have 50 pesos. A notebook costs 30 pesos. How much change will you get?"
+        choices: ["30 pesos", "80 pesos", "20 pesos"]
+        answer: "20 pesos"
+        why: "50 − 30 = 20. You will get 20 pesos back."
+      - ask: "You have 16 pesos. A banana costs 12 pesos. How much change will you get?"
+        choices: ["12 pesos", "4 pesos", "5 pesos"]
+        answer: "4 pesos"
+        why: "16 − 12 = 4. You will get 4 pesos back."
+      - ask: "You have 25 pesos. A pencil costs 14 pesos. How much change will you get?"
+        choices: ["11 pesos", "10 pesos", "14 pesos"]
+        answer: "11 pesos"
+        why: "25 − 14 = 11. You will get 11 pesos back."
+      - ask: "The seller gives you 10 pesos too much change. What is the honest thing to do?"
+        choices: ["Keep it and run", "Hide it", "Give back the extra 10 pesos"]
+        answer: "Give back the extra 10 pesos"
+        why: "The extra 10 pesos belongs to the seller. Example: \"You gave me too much change. Here it is.\""

@@ -1,0 +1,86 @@
+plan: spot-a-scam
+minutes: 12
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the warning sign"
+    questions:
+      - ask: "\"You won 50,000 pesos in our contest!\" You never joined a contest. What is the warning sign?"
+        choices: ["It is too short", "It sounds too good to be true", "It uses numbers", "It is polite"]
+        answer: "It sounds too good to be true"
+        why: "You can't win a contest that you never joined."
+      - ask: "\"Send the money in the next 5 minutes, or you will lose your account!\" What is the warning sign?"
+        choices: ["It rushes you", "It is from a bank", "It is in English", "It has a number in it"]
+        answer: "It rushes you"
+        why: "Scammers rush people so they don't stop, think or ask someone."
+      - ask: "\"Pay 300 pesos first, then you can start your new job.\" What is the warning sign?"
+        choices: ["It offers a uniform", "It tells you to rest", "It gives you time to think", "It asks for money first"]
+        answer: "It asks for money first"
+        why: "Asking for a fee before you get a prize or a job is a warning sign."
+      - ask: "\"To get free game coins, just type your password.\" What is the warning sign?"
+        choices: ["It is about a game", "The coins are not real money", "It asks for a secret", "It uses the word \"free\""]
+        answer: "It asks for a secret"
+        why: "A password is a secret. No one who asks for it should get it."
+      - ask: "\"Don't tell your parents about this gift.\" What is the warning sign?"
+        choices: ["The gift may be small", "It asks you to keep quiet", "It talks about parents", "It is a short message"]
+        answer: "It asks you to keep quiet"
+        why: "A scammer wants you to keep quiet so that no one can stop the trick."
+      - ask: "Which message has **no** warning sign?"
+        choices: ["\"Send your PIN to unlock your prize.\"", "\"Hurry! Pay now or lose your place.\"", "\"Keep this secret and send 200 pesos.\"", "\"Our teacher told us in class to bring art paper on Friday.\""]
+        answer: "\"Our teacher told us in class to bring art paper on Friday.\""
+        why: "It asks for no money or secret, and you heard it from your teacher."
+  - name: "Decide what to do"
+    questions:
+      - ask: "You get a strange message that asks for a code. What should you do first?"
+        choices: ["Send the code quickly", "Reply and ask who it is", "Stop, and do not reply", "Send it to all your friends"]
+        answer: "Stop, and do not reply"
+        why: "Stop. Do not reply, tap or send anything. Then tell an adult you trust."
+      - ask: "A message says, \"This is your cousin. New number. Send 500 pesos now.\" How can you check?"
+        choices: ["Reply to the new number", "Call your cousin's old number", "Send 100 pesos first", "Ask the sender for a photo"]
+        answer: "Call your cousin's old number"
+        why: "Use a number you already know. The person at the new number could be a scammer."
+      - ask: "You already sent your password to a stranger. What should you do?"
+        choices: ["Tell an adult you trust right away and change the password", "Keep it a secret", "Wait to see what happens", "Send a new password to the stranger"]
+        answer: "Tell an adult you trust right away and change the password"
+        why: "Telling someone quickly helps you stay safe. It is not your fault."
+      - ask: "A message says your family's bank account is locked and gives a number to call. What is the safest way to check?"
+        choices: ["Call the number in the message", "Reply with the account number", "Tap the link in the message", "Have an adult call the bank's official number"]
+        answer: "Have an adult call the bank's official number"
+        why: "The number in the message could belong to the scammer. Use an official number that your family finds itself."
+      - ask: "Your friend was tricked and is afraid to tell anyone. What is the most helpful thing to say?"
+        choices: ["\"You should have known better.\"", "\"Don't tell anyone.\"", "\"It's not your fault. Let's tell an adult you trust.\"", "\"Ask the stranger to give it back.\""]
+        answer: "\"It's not your fault. Let's tell an adult you trust.\""
+        why: "Being tricked is not your friend's fault. An adult can help."
+      - ask: "Who should you give your OTP to when someone asks for it?"
+        choices: ["A caller who says they are from the bank", "No one who asks for it", "A new friend online", "Anyone who sounds kind"]
+        answer: "No one who asks for it"
+        why: "Never share a password, PIN or OTP with anyone who asks for it."
+  - name: "Know how scams work"
+    questions:
+      - ask: "What is a scam?"
+        choices: ["A trick to get someone's money or private information", "A game with prizes", "A kind of phone", "A message from a friend"]
+        answer: "A trick to get someone's money or private information"
+        why: "A scammer tricks people to get money or private information."
+      - ask: "Why do scammers rush people?"
+        choices: ["They have many friends", "They want to be polite", "Phones run out of power", "They don't want people to stop, think or ask someone"]
+        answer: "They don't want people to stop, think or ask someone"
+        why: "When people stop and ask, the trick often fails."
+      - ask: "What is an OTP?"
+        choices: ["A prize code from a store", "A kind of phone number", "A one-time code sent to a phone", "A name for a scammer"]
+        answer: "A one-time code sent to a phone"
+        why: "An OTP is a one-time code. Keep it secret, like a password."
+      - ask: "How can a scam reach you?"
+        choices: ["Only by text", "By text, call, chat, a game or face to face", "Only by letter", "Only from people far away"]
+        answer: "By text, call, chat, a game or face to face"
+        why: "A scam can come in many ways, so watch for the warning signs everywhere."
+      - ask: "Who did wrong when someone is tricked by a scam?"
+        choices: ["The scammer", "The person who was tricked", "The person's family", "The phone company"]
+        answer: "The scammer"
+        why: "Being tricked is not your fault. The scammer is the one who did wrong."
+      - ask: "Which of these is private and should be kept secret?"
+        choices: ["Your favorite color", "The day of the week", "The weather today", "The PIN of your family's bank card"]
+        answer: "The PIN of your family's bank card"
+        why: "A PIN protects money, so it must stay secret."
