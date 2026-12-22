@@ -4,72 +4,73 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
-adultNote: >-
-  Sit with your child and read each question aloud. Let your child point to the answer,
-  and use stones or bottle caps to count. There is no timer, so take breaks when you need them.
-questions:
+concepts:
   - plan: shapes-around-us
-    ask: |
-      Which one is a triangle?
+    questions:
+      - ask: |
+          Which one is a triangle?
 
-      ```picture
-      shapes square triangle-turned circle
-      ```
-    choices: ["A", "B", "C"]
-    answer: "B"
-    why: B is a triangle. It has 3 sides and 3 corners. It is turned, but it is still a triangle.
-  - plan: shapes-around-us
-    ask: |
-      Which one is a square?
+          ```picture
+          shapes square triangle-turned circle
+          ```
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: B is a triangle. It has 3 sides and 3 corners. It is turned, but it is still a triangle.
+      - ask: |
+          Which one is a square?
 
-      ```picture
-      shapes rectangle circle square-turned
-      ```
-    choices: ["A", "B", "C"]
-    answer: "C"
-    why: C is a square. Its 4 sides are the same length. It is turned, but it is still a square.
+          ```picture
+          shapes rectangle circle square-turned
+          ```
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: C is a square. Its 4 sides are the same length. It is turned, but it is still a square.
   - plan: count-to-100
-    ask: |
-      How many mangoes are there?
+    questions:
+      - ask: |
+          How many mangoes are there?
 
-      ```picture
-      count mango 14
-      ```
-    choices: ["13", "14", "15"]
-    answer: "14"
-    why: Two full rows make 10. Then count the last row. 11, 12, 13, 14.
-  - plan: count-to-100
-    ask: What number comes after 39?
-    choices: ["38", "40", "49"]
-    answer: "40"
-    why: When we count, we say 38, 39, 40.
+          ```picture
+          count mango 14
+          ```
+        choices: ["13", "14", "15"]
+        answer: "14"
+        why: Two full rows make 10. Then count the last row. 11, 12, 13, 14.
+      - ask: What number comes after 39?
+        choices: ["38", "40", "49"]
+        answer: "40"
+        why: When we count, we say 38, 39, 40.
   - plan: read-and-write-numbers
-    ask: Which number is fifty-three?
-    choices: ["35", "50", "53"]
-    answer: "53"
-    why: Fifty-three is 50 and 3 more. We write 53.
+    questions:
+      - ask: Which number is fifty-three?
+        choices: ["35", "50", "53"]
+        answer: "53"
+        why: Fifty-three is 50 and 3 more. We write 53.
   - plan: which-has-more
-    ask: Which number is more?
-    choices: ["17", "12"]
-    answer: "17"
-    why: When we count, we say 17 after 12. So 17 is more.
+    questions:
+      - ask: Which number is more?
+        choices: ["17", "12"]
+        answer: "17"
+        why: When we count, we say 17 after 12. So 17 is more.
   - plan: make-ten
-    ask: |
-      Here are 6 stars. How many more stars make 10?
+    questions:
+      - ask: |
+          Here are 6 stars. How many more stars make 10?
 
-      ```picture
-      count star 6
-      ```
-    choices: ["3", "4", "5"]
-    answer: "4"
-    why: Start at 6 and count on. 7, 8, 9, 10. That is 4 more.
+          ```picture
+          count star 6
+          ```
+        choices: ["3", "4", "5"]
+        answer: "4"
+        why: Start at 6 and count on. 7, 8, 9, 10. That is 4 more.
   - plan: put-together
-    ask: |
-      Put the eggs together. How many eggs are there in all?
+    questions:
+      - ask: |
+          Put the eggs together. How many eggs are there in all?
 
-      ```picture
-      groups egg 5 3
-      ```
-    choices: ["7", "8", "9"]
-    answer: "8"
-    why: Start at 5 and count 3 more. 6, 7, 8. So 5 + 3 = 8.
+          ```picture
+          groups egg 5 3
+          ```
+        choices: ["7", "8", "9"]
+        answer: "8"
+        why: Start at 5 and count 3 more. 6, 7, 8. So 5 + 3 = 8.

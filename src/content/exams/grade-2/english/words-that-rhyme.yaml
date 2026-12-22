@@ -1,0 +1,127 @@
+plan: words-that-rhyme
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Do they rhyme?"
+    questions:
+      - ask: |
+          Say the words out loud. **pan**, **man**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "Pan and man both end with -an. They rhyme!"
+      - ask: |
+          Say the words out loud. **dog**, **sun**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "Dog and sun have different ending sounds. They do not rhyme."
+      - ask: |
+          Say the words out loud. **bed**, **bag**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "Bed and bag start the same way, but they do not end the same way."
+      - ask: |
+          Say the words out loud. **ring**, **king**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "Ring and king both end with -ing. They rhyme!"
+      - ask: |
+          Say the words out loud. **sun**, **star**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "Sun and star start the same way, but they do not end the same way."
+      - ask: |
+          Say the words out loud. **tree**, **me**
+          Do they rhyme?
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "The spelling is different, but the ending sound is the same. They rhyme!"
+  - name: "Find the rhyme"
+    questions:
+      - ask: "Which word rhymes with **cat**?"
+        choices: ["cup", "hat", "can"]
+        answer: "hat"
+        why: "Cat and hat both end with -at."
+      - ask: "Which word rhymes with **ball**?"
+        choices: ["tall", "bell", "book"]
+        answer: "tall"
+        why: "Ball and tall have the same ending sound."
+      - ask: "Which word rhymes with **fish**?"
+        choices: ["fan", "fin", "dish"]
+        answer: "dish"
+        why: "Fish and dish both end with -ish."
+      - ask: "Which word rhymes with **hen**?"
+        choices: ["hat", "pen", "hop"]
+        answer: "pen"
+        why: "Hen and pen both end with -en."
+      - ask: |
+          Which word rhymes with **sun**?
+
+          ```picture
+          words sun
+          ```
+        choices: ["run", "sand", "sit"]
+        answer: "run"
+        why: "Sun and run both end with -un."
+      - ask: "Which word does **not** rhyme with the others?"
+        choices: ["hop", "top", "hat"]
+        answer: "hat"
+        why: "Hop and top end with -op. Hat ends with -at."
+  - name: "Rhymes in a poem"
+    questions:
+      - ask: |
+          > A little brown **goat**
+          > sat in a **boat**.
+
+          Which word rhymes with **goat**?
+        choices: ["little", "boat", "sat"]
+        answer: "boat"
+        why: "Goat and boat have the same ending sound."
+      - ask: |
+          > I see a red **kite**.
+          > It is up in the **light**.
+
+          Which word rhymes with **kite**?
+        choices: ["light", "red", "see"]
+        answer: "light"
+        why: "Kite and light have the same ending sound. The spelling is different."
+      - ask: |
+          > The mouse ran **fast**.
+          > It ran right **past**.
+
+          Which word rhymes with **fast**?
+        choices: ["mouse", "right", "past"]
+        answer: "past"
+        why: "Fast and past both end with -ast."
+      - ask: |
+          > I have a **pet**.
+          > It fell and got ___.
+
+          Which word makes the poem rhyme?
+        choices: ["big", "wet", "happy"]
+        answer: "wet"
+        why: "Pet and wet both end with -et."
+      - ask: |
+          > Look at the **bug**.
+          > It sits on the ___.
+
+          Which word makes the poem rhyme?
+        choices: ["rug", "bag", "leaf"]
+        answer: "rug"
+        why: "Bug and rug both end with -ug."
+      - ask: |
+          > We walk up the **hill**.
+          > The wind is ___.
+
+          Which word makes the poem rhyme?
+        choices: ["cold", "soft", "still"]
+        answer: "still"
+        why: "Hill and still both end with -ill."

@@ -21,7 +21,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
-| Practice exams, one YAML file each | `src/content/exams/`, rules in `src/exams/format.ts` |
+| Practice exams, one YAML file each. A lesson's exam is named after the lesson and holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/` |

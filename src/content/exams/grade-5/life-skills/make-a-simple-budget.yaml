@@ -1,0 +1,86 @@
+plan: make-a-simple-budget
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Parts of a budget"
+    questions:
+      - ask: "What is a budget?"
+        choices: ["A list of toys", "A kind of bank", "A plan for how to use money", "Money that you owe"]
+        answer: "A plan for how to use money"
+        why: "A budget is a plan. It shows how much you have and how you will use it."
+      - ask: "What should you take away from the total first?"
+        choices: ["Wants", "Needs", "Gifts for friends", "Nothing"]
+        answer: "Needs"
+        why: "Needs come first because they are things we can't do without."
+      - ask: "Which one is a want in a class program budget?"
+        choices: ["Balloons", "Drinking water", "Paper for the program", "Fare to the venue"]
+        answer: "Balloons"
+        why: "The program can go on without balloons."
+      - ask: "How do you check a budget?"
+        choices: ["The wants must be the biggest part", "The savings must be zero", "The list must be long", "The parts must add up to the total, and no more"]
+        answer: "The parts must add up to the total, and no more"
+        why: "If the parts add up to more than the total, you don't have enough money for the plan."
+      - ask: "Why do people set aside money in a budget?"
+        choices: ["To make the list longer", "To hide it from family", "To be ready for surprises or for later", "To buy wants before needs"]
+        answer: "To be ready for surprises or for later"
+        why: "Money set aside helps when something unexpected happens."
+      - ask: "Your needs cost more than you have. How does the budget still help?"
+        choices: ["It shows the problem early, so you can look for a way", "It makes the money grow", "It turns needs into wants", "It hides the problem"]
+        answer: "It shows the problem early, so you can look for a way"
+        why: "You can look for a lower price, share the cost or ask for help."
+  - name: "Work out the needs"
+    questions:
+      - ask: "Nena has 200 pesos. Fare costs 100 pesos and bond paper costs 35 pesos. How much is left after these needs?"
+        choices: ["135 pesos", "65 pesos", "75 pesos", "100 pesos"]
+        answer: "65 pesos"
+        why: "100 + 35 = 135, and 200 − 135 = 65."
+      - ask: "A class has 500 pesos. Water costs 120 pesos and paper costs 150 pesos. How much is left after these needs?"
+        choices: ["270 pesos", "330 pesos", "350 pesos", "230 pesos"]
+        answer: "230 pesos"
+        why: "120 + 150 = 270, and 500 − 270 = 230."
+      - ask: "Paolo has 300 pesos. His fare is 20 pesos a day for 5 days, and his lunch is 30 pesos a day for 5 days. How much do these needs cost?"
+        choices: ["250 pesos", "50 pesos", "150 pesos", "300 pesos"]
+        answer: "250 pesos"
+        why: "20 × 5 = 100 and 30 × 5 = 150. Then 100 + 150 = 250."
+      - ask: "Fare goes up from 20 pesos to 24 pesos a day. How much more is that for 5 days?"
+        choices: ["4 pesos", "44 pesos", "20 pesos", "120 pesos"]
+        answer: "20 pesos"
+        why: "It goes up by 4 pesos a day. 4 × 5 = 20."
+      - ask: "A family has 1,000 pesos for food and soap. Food costs 850 pesos and soap costs 90 pesos. How much is left?"
+        choices: ["150 pesos", "60 pesos", "940 pesos", "160 pesos"]
+        answer: "60 pesos"
+        why: "850 + 90 = 940, and 1,000 − 940 = 60."
+      - ask: "A group has 150 pesos, but the materials cost 180 pesos. How much more do they need?"
+        choices: ["50 pesos", "20 pesos", "330 pesos", "30 pesos"]
+        answer: "30 pesos"
+        why: "180 − 150 = 30."
+  - name: "Savings, wants and good buys"
+    questions:
+      - ask: "Nena has 65 pesos left after her needs. She sets aside 20 pesos. How much can she use for wants?"
+        choices: ["85 pesos", "20 pesos", "45 pesos", "65 pesos"]
+        answer: "45 pesos"
+        why: "65 − 20 = 45."
+      - ask: "A class has 230 pesos left after its needs. It sets aside 50 pesos. Snacks cost 180 pesos and balloons cost 100 pesos. What can it buy?"
+        choices: ["Snacks and balloons", "Snacks only", "Neither one", "Snacks, with 50 pesos left for balloons"]
+        answer: "Snacks only"
+        why: "230 − 50 = 180. The snacks cost all of the 180 pesos."
+      - ask: "A budget has 200 pesos. Needs cost 155 pesos and 20 pesos is set aside. How much is left for wants?"
+        choices: ["25 pesos", "45 pesos", "35 pesos", "20 pesos"]
+        answer: "25 pesos"
+        why: "155 + 20 = 175, and 200 − 175 = 25."
+      - ask: "A 100 mL soap costs 20 pesos. A 300 mL soap costs 45 pesos. Which gives more soap for each peso?"
+        choices: ["The 100 mL soap", "They are the same", "You cannot tell", "The 300 mL soap"]
+        answer: "The 300 mL soap"
+        why: "Three small ones give 300 mL and cost 20 × 3 = 60 pesos. The big one costs only 45 pesos."
+      - ask: "One pencil costs 8 pesos. A pack of 5 costs 35 pesos. How much do you save by buying the pack instead of 5 single pencils?"
+        choices: ["27 pesos", "5 pesos", "8 pesos", "3 pesos"]
+        answer: "5 pesos"
+        why: "8 × 5 = 40, and 40 − 35 = 5."
+      - ask: "When is a bigger pack **not** a good buy?"
+        choices: ["When it costs less for each piece", "When you will use it all", "When you will not use it all", "When you can share the cost"]
+        answer: "When you will not use it all"
+        why: "If part of it is wasted, you paid for something you did not use."

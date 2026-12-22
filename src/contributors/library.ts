@@ -14,7 +14,7 @@ export async function getProfiles() {
     kind: 'lesson', title: plan.title, language: plan.language, level: plan.level, subject: plan.subject, href: lessonUrl(plan.id), credits: facts,
   }));
   const exams = (await getExams()).map((exam): Work => ({
-    kind: 'exam', title: exam.facts.title, language: exam.language, level: exam.level, subject: exam.subject, href: examUrl(exam.id), credits: exam.facts,
+    kind: 'exam', title: exam.title, language: exam.language, level: exam.level, subject: exam.subject, href: examUrl(exam.id), credits: exam.facts,
   }));
   return profilesFrom([...lessons, ...exams], await getContributors());
 }

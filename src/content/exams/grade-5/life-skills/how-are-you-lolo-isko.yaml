@@ -1,0 +1,86 @@
+plan: how-are-you-lolo-isko
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Understand the story"
+    questions:
+      - ask: "What change did Jessa notice?"
+        choices: ["Lolo Isko had a new broom", "No one was sweeping in front of Lolo Isko's house", "Lolo Isko's house was noisy", "Lolo Isko left on a bus"]
+        answer: "No one was sweeping in front of Lolo Isko's house"
+        why: "For a week, no one swept and the windows stayed closed."
+      - ask: "What did Paolo think at first?"
+        choices: ["Lolo Isko was sick", "Lolo Isko was angry", "Lolo Isko was on vacation", "Lolo Isko had moved away"]
+        answer: "Lolo Isko was on vacation"
+        why: "\"Maybe he's on vacation,\" said Paolo."
+      - ask: "Why had Lolo Isko stopped sweeping?"
+        choices: ["He had a fever", "He lost his broom", "He was tired of the leaves", "It rained every day"]
+        answer: "He had a fever"
+        why: "\"I've had a fever these past few days,\" he said."
+      - ask: "Why had Lolo Isko not asked for help?"
+        choices: ["He had no neighbors", "He did not like Jessa", "He did not know that he was sick", "He did not want to bother anyone"]
+        answer: "He did not want to bother anyone"
+        why: "\"I didn't want to bother anyone,\" he said."
+      - ask: "Who called the health center?"
+        choices: ["Paolo", "Jessa's mother", "The teacher", "Lolo Isko"]
+        answer: "Jessa's mother"
+        why: "Jessa's mother called the health center and brought soup."
+      - ask: "What showed that Lolo Isko was feeling better?"
+        choices: ["His windows stayed closed", "Dry leaves piled up", "They heard his broom in the morning", "He sent a letter"]
+        answer: "They heard his broom in the morning"
+        why: "A few days later, they heard the familiar sound of his broom."
+  - name: "Ways of caring"
+    questions:
+      - ask: "You sat with a sad friend until your friend felt better. Which way of caring is this?"
+        choices: ["Time", "Words", "Getting help"]
+        answer: "Time"
+        why: "You kept your friend company. You gave your time."
+      - ask: "You carried the books of a classmate with an injured foot. Which way of caring is this?"
+        choices: ["Words", "Actions", "Getting help"]
+        answer: "Actions"
+        why: "You helped with a task."
+      - ask: "You told your teacher that a classmate had not been eating for some time. Which way of caring is this?"
+        choices: ["Time", "Actions", "Getting help"]
+        answer: "Getting help"
+        why: "You told an adult who can help."
+      - ask: "You wrote \"You can do it!\" to your brother before his test. Which way of caring is this?"
+        choices: ["Words", "Time", "Getting help"]
+        answer: "Words"
+        why: "You encouraged your brother with your words."
+      - ask: "Jessa and Paolo swept up the leaves. Which way of caring is this?"
+        choices: ["Words", "Getting help", "Actions"]
+        answer: "Actions"
+        why: "They helped with a task."
+      - ask: "Jessa told her mother that she was worried. Which way of caring is this?"
+        choices: ["Time", "Getting help", "Actions"]
+        answer: "Getting help"
+        why: "She told an adult because she could not do it alone."
+  - name: "Care in a safe way"
+    questions:
+      - ask: "What does it mean to care for someone?"
+        choices: ["To give money to everyone", "To notice what they need and do something that helps", "To do everything alone", "To do what others do"]
+        answer: "To notice what they need and do something that helps"
+        why: "We notice what someone needs, and then we help."
+      - ask: "Do you need money to care for someone?"
+        choices: ["Yes, because all help must be bought", "Yes, but only a little", "No, because you can give time, words or actions", "No, because no one needs help"]
+        answer: "No, because you can give time, words or actions"
+        why: "Listening, asking how someone is and helping with a task are free."
+      - ask: "Why was it a good idea for Jessa to go with her mother?"
+        choices: ["It was safer, and an adult can do things a child can't do alone", "It was less boring", "Jessa did not know the way", "Her mother could carry her bag"]
+        answer: "It was safer, and an adult can do things a child can't do alone"
+        why: "A child should not go into someone's house alone."
+      - ask: "A friend tells you that someone is hurting them. You promised to keep it a secret. What should you do?"
+        choices: ["Keep the secret", "Forget about it", "Tell the whole class", "Tell an adult you trust right away"]
+        answer: "Tell an adult you trust right away"
+        why: "Your friend's safety matters more than the secret. An adult can help."
+      - ask: "Your friend has been quiet for days. Which one shows that you care?"
+        choices: ["Stay away until your friend talks", "Say that you are ready to listen", "Make your friend talk in front of others", "Tease your friend"]
+        answer: "Say that you are ready to listen"
+        why: "You can keep your friend company and listen without forcing them to talk."
+      - ask: "What was the first thing Jessa did to care for Lolo Isko?"
+        choices: ["She cooked soup", "She called a hospital", "She noticed that something had changed", "She bought medicine"]
+        answer: "She noticed that something had changed"
+        why: "Caring started when she saw that no one was sweeping."

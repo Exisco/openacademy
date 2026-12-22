@@ -1,0 +1,86 @@
+plan: ang-payong-ni-lena
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sino at ano?"
+    questions:
+      - ask: "Ano ang dinala ni Lena?"
+        choices: ["bola", "payong", "mangga"]
+        answer: "payong"
+        why: "Sabi sa kuwento: \"Dinala ni Lena ang payong.\""
+      - ask: "Sino ang nagsabing dalhin ang payong?"
+        choices: ["si Nanay", "si Ben", "si Lena"]
+        answer: "si Nanay"
+        why: "\"Dalhin mo ang payong,\" sabi ni Nanay."
+      - ask: "Sino ang walang payong?"
+        choices: ["si Nanay", "si Lena", "si Ben"]
+        answer: "si Ben"
+        why: "Nakita ni Lena si Ben. Wala siyang payong."
+      - ask: "Sino ang papasok sa paaralan?"
+        choices: ["si Nanay", "si Lena", "si Tatay"]
+        answer: "si Lena"
+        why: "Sabi sa kuwento: \"Papasok si Lena sa paaralan.\""
+      - ask: "Saan pupunta si Lena sa umaga?"
+        choices: ["sa paaralan", "sa palengke", "sa dagat"]
+        answer: "sa paaralan"
+        why: "Umaga na. Papasok si Lena sa paaralan."
+      - ask: "Sino ang kasabay ni Lena na umuwi?"
+        choices: ["si Nanay", "ang guro", "si Ben"]
+        answer: "si Ben"
+        why: "Sabay na umuwi sina Lena at Ben."
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Ano ang langit noong umaga?"
+        choices: ["maliwanag", "madilim", "maraming bituin"]
+        answer: "madilim"
+        why: "Sabi sa kuwento: \"Madilim ang langit.\""
+      - ask: "Ano ang nangyari noong uwian?"
+        choices: ["Umulan nang malakas", "Lumabas ang araw", "Nawala ang payong"]
+        answer: "Umulan nang malakas"
+        why: "Uwian na. Malakas ang ulan!"
+      - ask: "Alin ang nauna sa kuwento?"
+        choices: ["Umulan nang malakas", "Sabay na umuwi sina Lena at Ben", "Dinala ni Lena ang payong"]
+        answer: "Dinala ni Lena ang payong"
+        why: "Dinala muna ni Lena ang payong. Umulan noong uwian."
+      - ask: "Alin ang huling nangyari sa kuwento?"
+        choices: ["Dinala ni Lena ang payong", "Sabay na umuwi sina Lena at Ben", "Nakita ni Lena si Ben"]
+        answer: "Sabay na umuwi sina Lena at Ben"
+        why: "Sa dulo ng kuwento, sabay silang umuwi."
+      - ask: "Ano ang ginawa ni Lena para kay Ben?"
+        choices: ["Pinasukob niya si Ben sa payong", "Binigyan niya si Ben ng bola", "Iniwan niya si Ben"]
+        answer: "Pinasukob niya si Ben sa payong"
+        why: "\"Sumukob ka sa payong ko,\" sabi ni Lena."
+      - ask: "Ano ang sumunod nang makita ni Lena si Ben?"
+        choices: ["Umuwi si Lena nang mag-isa", "Itinago ni Lena ang payong", "Tinawag ni Lena si Ben"]
+        answer: "Tinawag ni Lena si Ben"
+        why: "\"Halika, Ben!\" sabi ni Lena."
+  - name: "Bakit at paano?"
+    questions:
+      - ask: "Bakit sinabi ni Nanay na dalhin ang payong?"
+        choices: ["Mainit ang araw", "Madilim ang langit", "Luma ang payong"]
+        answer: "Madilim ang langit"
+        why: "Madilim ang langit, kaya baka umulan."
+      - ask: "Bakit pinasukob ni Lena si Ben?"
+        choices: ["Walang payong si Ben at umuulan", "Gusto ni Ben ng laruan", "Nawala ang bag ni Ben"]
+        answer: "Walang payong si Ben at umuulan"
+        why: "Malakas ang ulan at walang payong si Ben."
+      - ask: "Anong uri ng bata si Lena?"
+        choices: ["madamot", "antukin", "matulungin"]
+        answer: "matulungin"
+        why: "Tinulungan ni Lena si Ben. Matulungin siya."
+      - ask: "Ano ang naramdaman nina Lena at Ben sa dulo?"
+        choices: ["malungkot", "masaya", "galit"]
+        answer: "masaya"
+        why: "Sabi sa kuwento: \"Masaya silang dalawa.\""
+      - ask: "Ano ang maaaring mangyari kay Ben kung walang payong si Lena?"
+        choices: ["Mababasa siya ng ulan", "Makakakita siya ng araw", "Magkakaroon siya ng payong"]
+        answer: "Mababasa siya ng ulan"
+        why: "Malakas ang ulan. Kung walang payong, mababasa si Ben."
+      - ask: "May kaklase kang walang payong. Umuulan. Ano ang gagawin mo para maging tulad ni Lena?"
+        choices: ["Tatawanan ko siya", "Iiwan ko siya", "Pasusukubin ko siya sa payong ko"]
+        answer: "Pasusukubin ko siya sa payong ko"
+        why: "Tinulungan ni Lena si Ben. Kaya mo ring tumulong!"

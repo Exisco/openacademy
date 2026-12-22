@@ -1,0 +1,112 @@
+plan: how-plants-reproduce
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pollination"
+    questions:
+      - ask: "What is pollination?"
+        choices: ["The growth of roots from a stem", "The movement of pollen to the part of a flower that can form seeds", "The sprouting of a seed in soil", "The falling of ripe fruit"]
+        answer: "The movement of pollen to the part of a flower that can form seeds"
+        why: "In pollination, pollen moves to the part of a flower that can form seeds."
+      - ask: "Which of these is an example of pollination?"
+        choices: ["Lola plants a piece of ginger.", "A monggo seed sprouts.", "Seeds form inside a papaya.", "A butterfly carries pollen from one flower to another."]
+        answer: "A butterfly carries pollen from one flower to another."
+        why: "The butterfly moves pollen between flowers."
+      - ask: "What is pollen?"
+        choices: ["A fine powder made by a flower", "A young seed", "Sweet juice in a fruit", "A kind of leaf"]
+        answer: "A fine powder made by a flower"
+        why: "Pollen is a fine powder made by the flower."
+      - ask: "Which of these can carry pollen?"
+        choices: ["Only bees", "Only the wind", "Wind, bees, birds and people", "Only people with tools"]
+        answer: "Wind, bees, birds and people"
+        why: "Pollen can be carried by wind, bees, butterflies, birds and people."
+      - ask: "Someone sprays a garden with poison that kills all the bees. What is most likely to happen to the squash plants there?"
+        choices: ["They will form more fruit", "They will form fewer fruits and seeds", "Their leaves will turn into flowers", "They will grow from cuttings"]
+        answer: "They will form fewer fruits and seeds"
+        why: "Bees carry squash pollen. With fewer flowers pollinated, fewer fruits and seeds form."
+      - ask: "There are no bees near a squash plant. What can a farmer do to help it make fruit?"
+        choices: ["Remove all the flowers", "Cover the flowers", "Cut the roots", "Move the pollen by hand"]
+        answer: "Move the pollen by hand"
+        why: "A person can move pollen from flower to flower when bees do not."
+  - name: "From flower to new plant"
+    questions:
+      - ask: "What happens after a flower is pollinated?"
+        choices: ["The roots turn into leaves", "The flower makes soil", "Parts of the flower join and seeds form", "The plant always dies"]
+        answer: "Parts of the flower join and seeds form"
+        why: "Parts of the flower join and seeds form. This is seed production."
+      - ask: "What grows around the seeds in many plants?"
+        choices: ["A fruit", "A root", "A leaf", "Pollen"]
+        answer: "A fruit"
+        why: "In many plants, a fruit grows around the seeds."
+      - ask: "Which is the correct order?"
+        choices: ["Seed production, pollination, growth", "Pollination, seed production, growth", "Growth, seed production, pollination", "Pollination, growth, seed production"]
+        answer: "Pollination, seed production, growth"
+        why: "Pollen moves first. Then seeds form. Then a seed can grow into a new plant."
+      - ask: "What does a seed need to sprout?"
+        choices: ["Pollen and bees", "Only darkness", "Leaves and flowers", "Water, air and the right warmth"]
+        answer: "Water, air and the right warmth"
+        why: "A seed in a good place, with water, air and the right warmth, can sprout."
+      - ask: "Seeds form inside a young papaya fruit. What is this called?"
+        choices: ["Pollination", "Seed production", "Vegetative propagation", "Watering"]
+        answer: "Seed production"
+        why: "Seed production is when seeds form after pollination."
+      - ask: "A seed falls into a hot, dry place with no water. What is most likely to happen?"
+        choices: ["It will turn into pollen", "It will grow twice as fast", "It will not sprout there", "It will grow from a leaf"]
+        answer: "It will not sprout there"
+        why: "A seed needs water, air and the right warmth to sprout."
+  - name: "From a part of the plant"
+    questions:
+      - ask: "What is vegetative propagation?"
+        choices: ["Growing a new plant from a stem, root or leaf", "Growing a new plant from a seed", "Moving pollen between flowers", "Growing only vegetables"]
+        answer: "Growing a new plant from a stem, root or leaf"
+        why: "Vegetative propagation uses a part of the parent plant. No seed is needed."
+      - ask: "Which plant can grow a new plant from its leaf?"
+        choices: ["Banana", "Ginger", "Katakataka", "Papaya"]
+        answer: "Katakataka"
+        why: "New katakataka plants can grow from a leaf."
+      - ask: "Which part of a ginger plant is used to grow a new one?"
+        choices: ["Its flower", "Its seed", "Its leaf", "Its underground stem"]
+        answer: "Its underground stem"
+        why: "The piece of ginger that we plant is an underground stem."
+      - ask: "How can you grow a new kamote plant without seeds?"
+        choices: ["Plant one of its flowers", "Plant a stem cutting in moist soil", "Put its pollen in water", "Bury a dry leaf in sand"]
+        answer: "Plant a stem cutting in moist soil"
+        why: "Kamote grows from stem cuttings."
+      - ask: "Which part is used to grow a new banana plant?"
+        choices: ["A young shoot, or sucker", "A leaf", "A flower", "A peel"]
+        answer: "A young shoot, or sucker"
+        why: "A banana plant makes young shoots called suckers. Each one can grow into a new plant."
+      - ask: "Which one is **not** vegetative propagation?"
+        choices: ["Planting a malunggay branch", "Planting a piece of ginger", "Planting a monggo seed", "Planting a kamote cutting"]
+        answer: "Planting a monggo seed"
+        why: "A monggo seed is not a stem, root or leaf. The others use a part of the parent plant."
+  - name: "Compare the two ways"
+    questions:
+      - ask: "How is a plant grown from a cutting different from one grown from a seed?"
+        choices: ["It never needs water", "It cannot have leaves", "It always has flowers", "It is almost the same as its parent"]
+        answer: "It is almost the same as its parent"
+        why: "A plant from a cutting is almost the same as its parent. A plant from a seed can be different."
+      - ask: "A farmer wants larger malunggay trees soon. Why might the farmer plant cuttings?"
+        choices: ["Cuttings need no soil or water", "A cutting already has a stem, so it often becomes a larger plant sooner", "Malunggay has no seeds", "Seeds can only grow at night"]
+        answer: "A cutting already has a stem, so it often becomes a larger plant sooner"
+        why: "Malunggay can grow from seeds or cuttings. A cutting already has a stem, so it often grows larger sooner."
+      - ask: "Which way of growing plants needs pollination first?"
+        choices: ["Growing from seeds", "Growing from a stem cutting", "Growing from a leaf", "Growing from a sucker"]
+        answer: "Growing from seeds"
+        why: "In flowering plants, seeds form after pollination. Cuttings, leaves and suckers need no seeds."
+      - ask: "Ana's plant gives very sweet fruit. She wants a new plant that is almost the same. What should she do?"
+        choices: ["Plant any seed from the market", "Wait for the wind", "Grow one from a cutting of her plant", "Pick all its flowers"]
+        answer: "Grow one from a cutting of her plant"
+        why: "A plant grown from a part of its parent is almost the same as the parent."
+      - ask: "Two seeds come from the same papaya. Will the new plants be exactly the same as their parent?"
+        choices: ["Yes, always", "Not always, because plants from seeds can differ", "Yes, if they get water", "No, because they will be ginger plants"]
+        answer: "Not always, because plants from seeds can differ"
+        why: "Plants grown from seeds can differ from their parents."
+      - ask: "What do both ways of reproducing have in common?"
+        choices: ["Both need bees", "Both need a seed", "Both start with a leaf", "Both make new plants of the same kind"]
+        answer: "Both make new plants of the same kind"
+        why: "To reproduce is to make new living things of the same kind."

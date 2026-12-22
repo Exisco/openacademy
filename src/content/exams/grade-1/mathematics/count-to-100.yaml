@@ -1,0 +1,101 @@
+plan: count-to-100
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "What comes after?"
+    questions:
+      - ask: "What comes after 15?"
+        choices: ["14", "16", "17"]
+        answer: "16"
+        why: "When we count, we say 14, 15, 16."
+      - ask: "What comes after 29?"
+        choices: ["30", "28", "39"]
+        answer: "30"
+        why: "When we count, we say 28, 29, 30."
+      - ask: "What comes after 48?"
+        choices: ["47", "58", "49"]
+        answer: "49"
+        why: "When we count, we say 47, 48, 49."
+      - ask: "What comes after 60?"
+        choices: ["59", "61", "70"]
+        answer: "61"
+        why: "When we count, we say 59, 60, 61."
+      - ask: "What comes after 79?"
+        choices: ["78", "70", "80"]
+        answer: "80"
+        why: "When we count, we say 78, 79, 80."
+      - ask: "What comes after 99?"
+        choices: ["100", "90", "98"]
+        answer: "100"
+        why: "When we count, we say 98, 99, 100."
+  - name: "What comes before?"
+    questions:
+      - ask: "What comes before 12?"
+        choices: ["13", "11", "10"]
+        answer: "11"
+        why: "When we count, we say 10, 11, 12. So 11 is before 12."
+      - ask: "What comes before 20?"
+        choices: ["19", "21", "10"]
+        answer: "19"
+        why: "When we count, we say 18, 19, 20. So 19 is before 20."
+      - ask: "What comes before 45?"
+        choices: ["46", "35", "44"]
+        answer: "44"
+        why: "When we count, we say 43, 44, 45. So 44 is before 45."
+      - ask: "What comes before 70?"
+        choices: ["71", "69", "60"]
+        answer: "69"
+        why: "When we count, we say 68, 69, 70. So 69 is before 70."
+      - ask: "What comes before 81?"
+        choices: ["80", "82", "71"]
+        answer: "80"
+        why: "When we count, we say 79, 80, 81. So 80 is before 81."
+      - ask: "We count down. 33, 32, 31. What comes next?"
+        choices: ["34", "29", "30"]
+        answer: "30"
+        why: "When we count down, we say 33, 32, 31, 30."
+  - name: "Find the missing number"
+    questions:
+      - ask: |
+          Which number is missing?
+          7, 8, ___, 10
+        choices: ["6", "9", "11"]
+        answer: "9"
+        why: "Count. 7, 8, 9, 10."
+      - ask: |
+          Which number is missing?
+          23, ___, 25, 26
+        choices: ["24", "22", "27"]
+        answer: "24"
+        why: "Count. 23, 24, 25, 26."
+      - ask: |
+          Which number is missing?
+          48, 49, ___, 51
+        choices: ["40", "52", "50"]
+        answer: "50"
+        why: "Count. 48, 49, 50, 51."
+      - ask: |
+          Which number is missing?
+          66, 67, 68, ___
+        choices: ["70", "69", "60"]
+        answer: "69"
+        why: "Count. 66, 67, 68, 69."
+      - ask: |
+          Which number is missing?
+          ___, 90, 91, 92
+        choices: ["88", "93", "89"]
+        answer: "89"
+        why: "Count. 89, 90, 91, 92."
+      - ask: |
+          Look at the end of each row. 10, 20, 30, ___, 50. Which number is missing?
+
+          ```picture
+          chart 1 30
+          ```
+        choices: ["40", "31", "35"]
+        answer: "40"
+        why: "We count by 10s. 10, 20, 30, 40, 50."

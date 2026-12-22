@@ -1,0 +1,91 @@
+plan: talas-snack
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Who and what?"
+    questions:
+      - ask: |
+          How many mangoes does Tala have?
+
+          ```picture
+          count mango 2
+          ```
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "The story says, \"Tala has two mangoes.\""
+      - ask: "Who has no snack?"
+        choices: ["Tala", "Nanay", "Omar"]
+        answer: "Omar"
+        why: "The story says, \"Omar has no snack.\""
+      - ask: "What does Tala give to Omar?"
+        choices: ["a mango", "an egg", "a ball"]
+        answer: "a mango"
+        why: "\"Omar, this one is for you,\" says Tala. She gives him a mango."
+      - ask: "What does Tala love?"
+        choices: ["fish", "mangoes", "bread"]
+        answer: "mangoes"
+        why: "The story says, \"She loves mangoes!\""
+      - ask: "What does Omar say to Tala?"
+        choices: ["\"No, Tala!\"", "\"Goodbye, Tala!\"", "\"Thank you, Tala!\""]
+        answer: "\"Thank you, Tala!\""
+        why: "Omar says thank you."
+      - ask: "What time is it in the story?"
+        choices: ["snack time", "bath time", "bedtime"]
+        answer: "snack time"
+        why: "The story says, \"It is snack time.\""
+  - name: "What happens?"
+    questions:
+      - ask: "What happens first?"
+        choices: ["They eat together", "Tala sees Omar", "Omar says thank you"]
+        answer: "Tala sees Omar"
+        why: "First, Tala sees Omar. Then she gives him a mango."
+      - ask: "What happens at the end?"
+        choices: ["They fight", "They sleep", "They eat together"]
+        answer: "They eat together"
+        why: "At the end, Tala and Omar eat together. Yum!"
+      - ask: "Tala has 2 mangoes. She gives 1 away. How many are left?"
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "2 − 1 = 1. Tala has 1 mango left."
+      - ask: "What does Tala do before she shares?"
+        choices: ["She cries", "She thinks", "She goes home"]
+        answer: "She thinks"
+        why: "The story says, \"Tala thinks. Then she smiles.\""
+      - ask: "Does anyone make Tala share?"
+        choices: ["Yes, Omar does", "Yes, a teacher does", "No, she wants to share"]
+        answer: "No, she wants to share"
+        why: "No one makes Tala share. She wants to."
+      - ask: "Why does Tala give Omar a mango?"
+        choices: ["Omar has no snack", "Tala does not like mangoes", "The mango is bad"]
+        answer: "Omar has no snack"
+        why: "Omar has no snack, so Tala shares."
+  - name: "About sharing"
+    questions:
+      - ask: "What is sharing?"
+        choices: ["hiding what we have", "giving some of what we have", "taking what is not ours"]
+        answer: "giving some of what we have"
+        why: "Sharing is giving some of what we have."
+      - ask: "Which one is sharing?"
+        choices: ["Ana hides her crayons", "Ana takes Ben's crayons", "Ana lets Ben use her crayons"]
+        answer: "Ana lets Ben use her crayons"
+        why: "Ana lets Ben use what she has. That is sharing."
+      - ask: "You have five crayons. Your friend has none. Which one is sharing?"
+        choices: ["I let my friend use some", "I laugh at my friend", "I hide my crayons"]
+        answer: "I let my friend use some"
+        why: "We can share things like crayons."
+      - ask: "You want to share, but you have no food. What else can you share?"
+        choices: ["nothing", "your toy", "a toy that is not yours"]
+        answer: "your toy"
+        why: "You can share a toy, a story, your time or your help."
+      - ask: "Someone shares with you. What is a kind thing to say?"
+        choices: ["\"I want more!\"", "\"All mine!\"", "\"Thank you!\""]
+        answer: "\"Thank you!\""
+        why: "We say thank you, just like Omar."
+      - ask: "Why do we share?"
+        choices: ["because we want to", "because we are angry", "because someone makes us"]
+        answer: "because we want to"
+        why: "We share because we want to. No one makes us do it."

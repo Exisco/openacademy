@@ -8,6 +8,7 @@ import Listen from '../../components/Listen.astro';
 import { basisOf, getSubject, plannedLessons } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
+import { examForLesson, examUrl } from '../../exams/library';
 import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
@@ -32,6 +33,8 @@ const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedEx
 const ui = plan.language === 'fil'
   ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Hindi mabasa nang malakas ang aralin ngayon. Subukan ulit.' }
   : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device has no English voice, so it can't read the lesson aloud.", install: '', failed: "We can't read the lesson aloud right now. Try again." };
+const exam = await examForLesson(plan.id);
+const takeExam = plan.language === 'fil' ? 'Subukan ang pagsusulit' : level.reading === 'early' ? 'Try the practice exam' : 'Take the practice exam';
 const named = nameCredits(facts, await getContributors());
 const reviewed = facts.review.status === 'approved';
 ---
@@ -64,6 +67,7 @@ const reviewed = facts.review.status === 'approved';
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>
         <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={html('answerKey')} /></details>
         <p class="lesson-done lesson-text">{ui.done}</p>
+        {exam && <p class="lesson-done no-print"><a class="btn lesson-exam" href={examUrl(exam.id)}>{takeExam}<Icon name="arrow-right" /></a></p>}
         {next && <p class="lesson-done no-print"><a class="link" href={lessonUrl(next.plan.id)}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
       </section>
       <p id="listen-note" class="no-print mt-6 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
@@ -78,8 +82,9 @@ const reviewed = facts.review.status === 'approved';
     </div>
 
     <div class="lesson-after">
+    {exam && <p class="no-print mt-8" lang={plan.language}><a class="btn lesson-exam" href={examUrl(exam.id)}>{takeExam}<Icon name="arrow-right" /></a></p>}
     {next && (
-      <p class="no-print mt-8"><a class="btn h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
+      <p class="no-print mt-4"><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
     )}
 
     <h2 class="mt-10 text-section font-semibold">About this lesson</h2>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ExamCard from '../components/ExamCard.astro';
+import ExamList from '../components/ExamList.astro';
 import Contribute from '../components/Contribute.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
@@ -14,6 +15,8 @@ export function getStaticPaths() {
 const { level } = Astro.props as { level: Level };
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
 const exams = (await getExams()).filter((e) => e.level === level.id);
+const lessonExams = exams.filter((e) => e.lesson);
+const mixedExams = exams.filter((e) => !e.lesson);
 const order = plannedLessons.map((p) => p.id);
 /** By topic group where a subject has them, otherwise by school term. */
 function partsOf(plans: PlannedLesson[]) {
@@ -69,7 +72,8 @@ const groups = subjectsFor(level.id).map((subject) => ({
     <section id="exams" aria-labelledby="exams-title" class="border-t border-rule py-10 md:py-12">
       <div class="container-page">
         <h2 id="exams-title" class="font-display text-[2rem] leading-tight font-bold">Practice exams</h2>
-        <ul class="lesson-grid mt-4">{exams.map((exam) => <ExamCard exam={exam} />)}</ul>
+        {lessonExams.length > 0 && <div class="mt-4"><ExamList exams={lessonExams} /></div>}
+        {mixedExams.length > 0 && <ul class="lesson-grid mt-4">{mixedExams.map((exam) => <ExamCard exam={exam} />)}</ul>}
       </div>
     </section>
   )}

@@ -1,0 +1,152 @@
+plan: mga-pantig
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ilan ang pantig?"
+    questions:
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **puno**?
+
+          ```picture
+          words tree
+          ```
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "pu-no. Dalawang palakpak. May 2 pantig."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **bituin**?
+
+          ```picture
+          words star
+          ```
+        choices: ["1", "2", "3"]
+        answer: "3"
+        why: "bi-tu-in. Tatlong palakpak. May 3 pantig."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **mangga**?
+
+          ```picture
+          words mango
+          ```
+        choices: ["2", "3", "4"]
+        answer: "2"
+        why: "mang-ga. Dalawang palakpak. May 2 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **sapatos**?"
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "sa-pa-tos. Tatlong palakpak. May 3 pantig."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **itlog**?
+
+          ```picture
+          words egg
+          ```
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "it-log. Dalawang palakpak. May 2 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **kutsara**?"
+        choices: ["1", "2", "3"]
+        answer: "3"
+        why: "kut-sa-ra. Tatlong palakpak. May 3 pantig."
+  - name: "Hatiin ang salita"
+    questions:
+      - ask: |
+          Alin ang tamang hati ng **bola**?
+
+          ```picture
+          words ball
+          ```
+        choices: ["b-ola", "bo-la", "bol-a"]
+        answer: "bo-la"
+        why: "Sabihin nang mabagal: bo, la."
+      - ask: |
+          Alin ang tamang hati ng **bahay**?
+
+          ```picture
+          words house
+          ```
+        choices: ["ba-hay", "bah-ay", "b-ahay"]
+        answer: "ba-hay"
+        why: "Sabihin nang mabagal: ba, hay."
+      - ask: |
+          Alin ang tamang hati ng **isda**?
+
+          ```picture
+          words fish
+          ```
+        choices: ["i-sda", "isd-a", "is-da"]
+        answer: "is-da"
+        why: "Sabihin nang mabagal: is, da."
+      - ask: |
+          Alin ang tamang hati ng **payong**?
+
+          ```picture
+          words umbrella
+          ```
+        choices: ["pay-ong", "pa-yong", "p-ayong"]
+        answer: "pa-yong"
+        why: "Sabihin nang mabagal: pa, yong."
+      - ask: |
+          Alin ang tamang hati ng **araw**?
+
+          ```picture
+          words sun
+          ```
+        choices: ["a-raw", "ar-aw", "ara-w"]
+        answer: "a-raw"
+        why: "Sabihin nang mabagal: a, raw."
+      - ask: "Alin ang tamang hati ng **sapatos**?"
+        choices: ["sap-atos", "sapa-tos", "sa-pa-tos"]
+        answer: "sa-pa-tos"
+        why: "Sabihin nang mabagal: sa, pa, tos."
+  - name: "Buuin ang salita"
+    questions:
+      - ask: |
+          Pagsamahin ang mga pantig. Anong salita ito?
+
+          ```picture
+          boxes pu-no
+          ```
+        choices: ["puno", "bola", "pusa"]
+        answer: "puno"
+        why: "pu, no. Ang salita ay puno."
+      - ask: |
+          Pagsamahin ang mga pantig. Anong salita ito?
+
+          ```picture
+          boxes me-sa
+          ```
+        choices: ["masa", "mesa", "mata"]
+        answer: "mesa"
+        why: "me, sa. Ang salita ay mesa."
+      - ask: |
+          Pagsamahin ang mga pantig. Anong salita ito?
+
+          ```picture
+          boxes tu-big
+          ```
+        choices: ["tuhod", "bigas", "tubig"]
+        answer: "tubig"
+        why: "tu, big. Ang salita ay tubig."
+      - ask: |
+          Alin ang nawawalang pantig? Ang salita ay **bola**.
+          bo-___
+        choices: ["la", "lo", "ba"]
+        answer: "la"
+        why: "bo, la. Ang salita ay bola."
+      - ask: |
+          Alin ang nawawalang pantig? Ang salita ay **mangga**.
+          ___-ga
+        choices: ["man", "mang", "ma"]
+        answer: "mang"
+        why: "mang, ga. Ang salita ay mangga."
+      - ask: |
+          Alin ang nawawalang pantig? Ang salita ay **bituin**.
+          bi-___-in
+        choices: ["ti", "ta", "tu"]
+        answer: "tu"
+        why: "bi, tu, in. Ang salita ay bituin."

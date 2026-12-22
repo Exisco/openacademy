@@ -1,0 +1,86 @@
+plan: everyone-can-join
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Understand the story"
+    questions:
+      - ask: "Which language was Banna used to speaking?"
+        choices: ["Cebuano", "Ilokano", "English"]
+        answer: "Ilokano"
+        why: "Banna had just moved from another province, and he was used to speaking Ilokano."
+      - ask: "What did Banna do for the group?"
+        choices: ["He drew the flag", "He cooked food", "He won a race"]
+        answer: "He drew the flag"
+        why: "Banna drew the group's flag."
+      - ask: "Why did someone say, \"Don't pick Banna\"?"
+        choices: ["He was noisy", "He did not like games", "He took a long time to answer in Filipino"]
+        answer: "He took a long time to answer in Filipino"
+        why: "Someone judged Banna because of his language."
+      - ask: "Why did Dino walk over to Banna?"
+        choices: ["The teacher told him to", "He remembered his own first day at school", "He wanted to borrow a pencil"]
+        answer: "He remembered his own first day at school"
+        why: "Dino had not known anyone on his first day either."
+      - ask: "What does \"Agbiag!\" mean in the story?"
+        choices: ["Long live!", "Goodbye!", "Thank you!"]
+        answer: "Long live!"
+        why: "Banna taught the group that \"Agbiag!\" means \"Long live!\""
+      - ask: "What did the group shout on sports day?"
+        choices: ["\"Run!\"", "\"We won!\"", "\"Agbiag!\""]
+        answer: "\"Agbiag!\""
+        why: "They shouted the word that Banna taught them."
+  - name: "What fairness means"
+    questions:
+      - ask: "What is fairness?"
+        choices: ["Picking only the best players", "Giving everyone a chance to join, to learn and to be respected", "Giving a prize to one person"]
+        answer: "Giving everyone a chance to join, to learn and to be respected"
+        why: "Fairness means that everyone gets a chance."
+      - ask: "Does being fair always mean giving everyone the same thing?"
+        choices: ["No, because people sometimes need different kinds of help", "Yes, even if it does not help", "Yes, because all people are the same"]
+        answer: "No, because people sometimes need different kinds of help"
+        why: "Sometimes people need different kinds of help so that they can all join."
+      - ask: "Ana needs glasses to read. Her classmates do not. Is it fair that only Ana has glasses?"
+        choices: ["No, everyone should wear glasses", "No, Ana should take hers off", "Yes, because she needs them to read"]
+        answer: "Yes, because she needs them to read"
+        why: "The glasses give Ana the same chance to read as her classmates."
+      - ask: "Which one shows fairness?"
+        choices: ["Only the boys may answer", "Everyone gets a turn to speak", "Only the fastest child is called"]
+        answer: "Everyone gets a turn to speak"
+        why: "It is fair when everyone gets a chance."
+      - ask: "Which one judges a person before getting to know them?"
+        choices: ["\"Don't pick her. She talks differently.\"", "\"What would you like to do?\"", "\"Come and join us.\""]
+        answer: "\"Don't pick her. She talks differently.\""
+        why: "It judges the child only because of the way she speaks."
+      - ask: "People have different languages and looks. What should we do?"
+        choices: ["Laugh at those who are different", "Stay away from them", "Respect each person"]
+        answer: "Respect each person"
+        why: "We are all different, and everyone should be respected."
+  - name: "Help everyone join"
+    questions:
+      - ask: "Your classmate is new and has no one to sit with at recess. How can you help?"
+        choices: ["Leave your classmate alone", "Invite your classmate to sit with you", "Stare from far away"]
+        answer: "Invite your classmate to sit with you"
+        why: "Like Dino, you can walk over and invite someone."
+      - ask: "Your friend uses crutches, and your group is playing a chasing game. What is a good thing to do?"
+        choices: ["Ask what your friend would like to play", "Tell your friend to just watch", "Hide from your friend"]
+        answer: "Ask what your friend would like to play"
+        why: "Ask first. You can also change the game so your friend can join."
+      - ask: "Your classmate sits at the back and can't hear the teacher well. What can help?"
+        choices: ["Say, \"Listen harder.\"", "Talk during the lesson", "Trade seats so your classmate can sit closer"]
+        answer: "Trade seats so your classmate can sit closer"
+        why: "It is easier to hear the teacher from a closer seat."
+      - ask: "In your group, the same person always does the talking. What is a good thing to do?"
+        choices: ["Let it go on", "Give each person a turn to speak", "Stop meeting"]
+        answer: "Give each person a turn to speak"
+        why: "Everyone should get a chance to speak."
+      - ask: "You want to help a child who has a disability. What should you do first?"
+        choices: ["Ask, \"Would you like some help?\"", "Pull the child along", "Decide for the child"]
+        answer: "Ask, \"Would you like some help?\""
+        why: "The child knows best what help is needed, so ask first."
+      - ask: "Your friends don't want a child to join. What could you say?"
+        choices: ["\"All right, leave them out.\"", "\"I don't care.\"", "\"Let's ask them to join. It's more fun when everyone can play.\""]
+        answer: "\"Let's ask them to join. It's more fun when everyone can play.\""
+        why: "We can speak up so that everyone gets a chance."

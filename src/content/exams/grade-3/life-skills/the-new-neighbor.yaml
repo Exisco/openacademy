@@ -1,0 +1,86 @@
+plan: the-new-neighbor
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Understand the story"
+    questions:
+      - ask: "Why does Mang Nestor sleep in the afternoon?"
+        choices: ["He is sick", "He works at night", "It is hot outside"]
+        answer: "He works at night"
+        why: "Mang Nestor is a nurse, and he works at night."
+      - ask: "What does Mang Nestor ask for?"
+        choices: ["He asks them to turn the music down", "He asks them to play it louder", "He asks them to dance with him"]
+        answer: "He asks them to turn the music down"
+        why: "\"Could you please turn the music down a little?\" he says."
+      - ask: "What is Mang Nestor's job?"
+        choices: ["teacher", "driver", "nurse"]
+        answer: "nurse"
+        why: "\"I'm a nurse, and I work at night,\" he says."
+      - ask: "What does Ella say to Mang Nestor?"
+        choices: ["\"This is our house.\"", "\"We're sorry. We didn't know.\"", "\"Please go away.\""]
+        answer: "\"We're sorry. We didn't know.\""
+        why: "Ella says sorry and turns the music down."
+      - ask: "When do they dance at the end of the story?"
+        choices: ["in the morning", "in the afternoon", "at night"]
+        answer: "in the morning"
+        why: "Mang Nestor is awake in the morning, so they dance then."
+      - ask: "What happens first?"
+        choices: ["They turn the music down", "Mang Nestor says thank you", "Mang Nestor knocks"]
+        answer: "Mang Nestor knocks"
+        why: "Mang Nestor knocks while the music is loud."
+  - name: "Respectful or not?"
+    questions:
+      - ask: "Which one is respectful?"
+        choices: ["Cutting in line because you are in a hurry", "Waiting for a classmate to finish speaking", "Laughing at a wrong answer"]
+        answer: "Waiting for a classmate to finish speaking"
+        why: "We show respect when we listen while someone is speaking."
+      - ask: "You want to go into your sister's room. What is the respectful thing to do?"
+        choices: ["Knock first", "Shout", "Open the door right away"]
+        answer: "Knock first"
+        why: "Knocking shows that you think about what your sister needs."
+      - ask: "Which one is **not** respectful?"
+        choices: ["Saying thank you", "Saying sorry", "Shouting at someone"]
+        answer: "Shouting at someone"
+        why: "Shouting is not a calm way to speak to someone."
+      - ask: "Your friend gives a wrong answer. What is the respectful thing to do?"
+        choices: ["Laugh", "Let your friend try again", "Say something mean"]
+        answer: "Let your friend try again"
+        why: "We help people who make a mistake. We do not laugh at them."
+      - ask: "The line at the store is long, and you are in a hurry. What is the respectful thing to do?"
+        choices: ["Go to the end of the line and wait", "Cut in front", "Push the person ahead of you"]
+        answer: "Go to the end of the line and wait"
+        why: "The other people in the line are waiting too."
+      - ask: "You bump into someone by accident. What is the respectful thing to say?"
+        choices: ["\"Move!\"", "\"Why are you here?\"", "\"I'm sorry.\""]
+        answer: "\"I'm sorry.\""
+        why: "We say sorry when we disturb someone."
+  - name: "What respect means"
+    questions:
+      - ask: "What is respect?"
+        choices: ["Doing what people say, even when it is wrong", "Treating other people as important", "Only saying \"please\""]
+        answer: "Treating other people as important"
+        why: "Respect is more than polite words. It is treating other people as important."
+      - ask: "You don't agree with a groupmate. Which is the respectful thing to say?"
+        choices: ["\"You're wrong again!\"", "\"Be quiet!\"", "\"I understand your idea. May I share mine?\""]
+        answer: "\"I understand your idea. May I share mine?\""
+        why: "We can disagree in a calm way."
+      - ask: "How did Mang Nestor show respect?"
+        choices: ["He greeted them, asked nicely and said thank you", "He shouted at the children", "He turned off the music himself"]
+        answer: "He greeted them, asked nicely and said thank you"
+        why: "He said \"Good afternoon\", asked nicely and thanked them."
+      - ask: "How did Ella show that she thought about what someone else needed?"
+        choices: ["She played the music louder", "She turned the music down so Mang Nestor could sleep", "She closed the door"]
+        answer: "She turned the music down so Mang Nestor could sleep"
+        why: "Mang Nestor needed to rest, so Ella turned the music down."
+      - ask: "Someone asks you to do something that is not safe. What should you do?"
+        choices: ["Say no and ask an adult you trust for help", "Do it right away", "Keep it a secret"]
+        answer: "Say no and ask an adult you trust for help"
+        why: "Respect does not mean always obeying. You can say no when something is not safe."
+      - ask: "Your teacher is speaking, and you want to say something. What is the respectful thing to do?"
+        choices: ["Speak at the same time", "Talk to your seatmate", "Listen first, then raise your hand"]
+        answer: "Listen first, then raise your hand"
+        why: "We listen while someone is speaking."

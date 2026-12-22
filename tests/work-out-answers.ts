@@ -1,0 +1,213 @@
+/**
+ * Works out the answers to exam questions from the question alone, never from the answer
+ * key, so a wrong key fails the tests. Returns undefined for what a program can't judge.
+ */
+type Solver = (ask: string, choices: string[]) => string | number | undefined;
+
+const picture = (ask: string) => /```picture\n(.+)\n```/.exec(ask)?.[1].split(' ') ?? [];
+const wholeNumbers = (text: string) => (text.replace(/```[\s\S]*```/g, '').match(/\d+/g) ?? []).map(Number);
+const pick = (choices: string[], fits: (choice: string) => boolean) => {
+  const fitting = choices.filter(fits);
+  return fitting.length === 1 ? fitting[0] : `${fitting.length} choices fit`;
+};
+const extreme = (choices: string[], most: boolean) => String((most ? Math.max : Math.min)(...choices.map(Number)));
+
+/** 7, 8, ___, 10: the missing number in equal steps. */
+function missing(ask: string): number | undefined {
+  const row = /(?:(?:\d+|___), )+(?:\d+|___)/.exec(ask.replace(/```[\s\S]*```/g, ''))?.[0].match(/\d+|___/g);
+  if (!row?.includes('___')) return undefined;
+  const known = row.flatMap((n, i) => (n === '___' ? [] : [{ i, n: Number(n) }]));
+  const step = (known[1].n - known[0].n) / (known[1].i - known[0].i);
+  if (known.some((k) => k.n !== known[0].n + step * (k.i - known[0].i))) return NaN;
+  return known[0].n + step * (row.indexOf('___') - known[0].i);
+}
+
+const sum: Solver = (ask) => {
+  if (/Which one tells/.test(ask)) return undefined;
+  const [kind, , a, b] = picture(ask);
+  if (kind === 'groups') return Number(a) + Number(b);
+  if (kind === 'takeaway') return Number(a) - Number(b);
+  const written = /(\d+) ([+−]) (\d+) = ___/.exec(ask);
+  if (written) return Number(written[1]) + (written[2] === '+' ? 1 : -1) * Number(written[3]);
+  return undefined;
+};
+
+const sides: Record<string, number> = { triangle: 3, square: 4, rectangle: 4, circle: 0 };
+const kindOf = (shape: string) => shape.replace(/-(turned|tall)$/, '');
+
+/** "5 rows with 4 tiles in each row" or "5 rows of 4 tiles". */
+const rowsOfTiles = (text: string) => [...text.matchAll(/(\d+) rows? (?:with|of) (\d+) tiles/g)].map((m) => Number(m[1]) * Number(m[2]));
+
+const kindOfAngle = (degrees: number) => (degrees < 90 ? 'acute' : degrees === 90 ? 'right' : 'obtuse');
+
+type Moment = { minutes: number; twelve: boolean };
+/** Reads "4:20 p.m." and "16:20" as minutes after midnight. */
+function readTime(text: string): Moment | undefined {
+  const m = /(\d{1,2}):(\d\d)(?: ([ap])\.m)?/.exec(text);
+  if (!m) return undefined;
+  const hour = m[3] ? (Number(m[1]) % 12) + (m[3] === 'p' ? 12 : 0) : Number(m[1]);
+  return { minutes: hour * 60 + Number(m[2]), twelve: !!m[3] };
+}
+
+const ratioIn = (text: string) => {
+  const m = /(\d+) : (\d+)/.exec(text)!;
+  return [Number(m[1]), Number(m[2])];
+};
+const sameRatio = ([a, b]: number[], [c, d]: number[]) => a * d === b * c;
+const isSimplest = ([a, b]: number[]) => !Array.from({ length: Math.min(a, b) - 1 }, (_, i) => i + 2).some((n) => a % n === 0 && b % n === 0);
+const fractionIn = (text: string) => (/(\d+)\/(\d+)/.exec(text) ?? []).slice(1).map(Number);
+
+const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
+
+const solvers: Record<string, Solver> = {
+  'shapes-around-us': (ask, choices) => {
+    const drawn = picture(ask).slice(1).map(kindOf);
+    if (drawn.length === 1) return /How many sides/.test(ask) ? sides[drawn[0]] : drawn[0];
+    if (!drawn.length) return undefined;
+    const test: ((shape: string) => boolean) | undefined =
+      /is not a triangle/.test(ask) ? (s) => s !== 'triangle'
+      : /is a (triangle|square)/.test(ask) ? (s) => s === /is a (triangle|square)/.exec(ask)![1]
+      : /2 long sides/.test(ask) ? (s) => s === 'rectangle'
+      : /has 3 sides/.test(ask) ? (s) => sides[s] === 3
+      : /no straight sides/.test(ask) ? (s) => s === 'circle'
+      : undefined;
+    return test && pick(choices, (c) => test(drawn[c.charCodeAt(0) - 65]));
+  },
+  'count-to-100': (ask) => {
+    const [kind, , n] = picture(ask);
+    if (kind === 'count') return Number(n);
+    if (/after \d/.test(ask)) return wholeNumbers(ask)[0] + 1;
+    if (/before \d/.test(ask)) return wholeNumbers(ask)[0] - 1;
+    if (/count down/.test(ask)) return wholeNumbers(ask).at(-1)! - 1;
+    return missing(ask);
+  },
+  'which-has-more': (ask, choices) => {
+    const [kind, , a, b] = picture(ask);
+    if (kind) {
+      if (/same number/.test(ask)) return pick(choices, (c) => c.startsWith(a === b ? 'Yes' : 'No'));
+      const first = /more/.test(ask) ? Number(a) > Number(b) : Number(a) < Number(b);
+      return pick(choices, (c) => c.includes(first ? 'first' : 'second'));
+    }
+    if (/equal to/.test(ask)) return wholeNumbers(ask)[0];
+    const most = /more|the most/.test(ask);
+    const people = wholeNumbers(ask);
+    if (people.length === 2) return pick(choices, (c) => ask.includes(`${c} has ${extreme(people.map(String), most)}`) || ask.includes(`${c} reads ${extreme(people.map(String), most)}`));
+    return extreme(choices, most);
+  },
+  'put-together': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a + b, 0)),
+  'take-away': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a - b)),
+  'skip-counting': (ask, choices) => {
+    const next = missing(ask);
+    if (next !== undefined) return next;
+    if (/did she miss/.test(ask)) {
+      const row = wholeNumbers(ask).slice(1);
+      return row.map((n) => n + wholeNumbers(ask)[0]).find((n) => !row.includes(n));
+    }
+    const groups = { pair: 2, 'ten-peso': 10 };
+    const size = Object.entries(groups).find(([word]) => ask.includes(word))?.[1];
+    const total = size ? wholeNumbers(ask)[0] * size : wholeNumbers(ask).reduce((a, b) => a * b, 1);
+    return pick(choices, (c) => parseInt(c) === total);
+  },
+  'area-with-tiles': (ask, choices) => {
+    const [, rows, columns] = picture(ask);
+    if (/Which one gives/.test(ask)) return `${rows} × ${columns}`;
+    if (rows) return `${Number(rows) * Number(columns)} square tiles`;
+    if (/larger area/.test(ask)) {
+      const [a, b] = rowsOfTiles(ask);
+      return a === b ? 'They are equal' : a > b ? 'Shape A' : 'Shape B';
+    }
+    if (/Which rectangle/.test(ask)) return pick(choices, (c) => rowsOfTiles(c)[0] === wholeNumbers(ask)[0]);
+    if (/equal rows/.test(ask)) return wholeNumbers(ask)[0] / wholeNumbers(ask)[1];
+    return rowsOfTiles(ask).length ? `${rowsOfTiles(ask)[0]} square tiles` : undefined;
+  },
+  'kinds-of-angles': (ask, choices) => {
+    const [kind, ...values] = picture(ask);
+    if (kind === 'clock') {
+      const between = (Number(values[0].split(':')[0]) % 12) * 30;
+      return kindOfAngle(Math.min(between, 360 - between));
+    }
+    if (values.length === 1) return kindOfAngle(Number(values[0]));
+    const wanted = /(acute|right|obtuse)/.exec(ask)?.[1];
+    if (values.length) return pick(choices, (c) => kindOfAngle(Number(values[c.charCodeAt(0) - 65])) === wanted);
+    if (/Which of these is the size/.test(ask)) return pick(choices, (c) => kindOfAngle(parseInt(c)) === wanted);
+    return /measures \d/.test(ask) ? kindOfAngle(wholeNumbers(ask)[0]) : undefined;
+  },
+  '24-hour-time': (ask, choices) => {
+    const times = [...ask.matchAll(/\d{1,2}:\d\d(?: [ap]\.m)?/g)].map((m) => readTime(m[0])!);
+    if (/How long/.test(ask)) {
+      const long = times[1].minutes - times[0].minutes;
+      return pick(choices, (c) => (Number(/(\d+) hour/.exec(c)?.[1] ?? 0) * 60) + Number(/(\d+) minute/.exec(c)?.[1] ?? 0) === long);
+    }
+    if (/Is the shop open/.test(ask)) {
+      const open = times[2].minutes >= times[0].minutes && times[2].minutes <= times[1].minutes;
+      return pick(choices, (c) => c.startsWith(open ? 'Yes' : 'No') && readTime(c)!.minutes === times[1].minutes);
+    }
+    // The answer is always on the other clock.
+    return pick(choices, (c) => readTime(c)!.minutes === times[0].minutes && readTime(c)!.twelve !== times[0].twelve && !/right/.test(c));
+  },
+  'multiply-fractions': (ask, choices) => {
+    const m = /(\d+)\/(\d+)(?: ×| of).*?(\d+)\/(\d+)/s.exec(ask);
+    if (!m || /true/.test(ask)) return undefined;
+    const [a, b, c, d] = m.slice(1).map(Number);
+    return pick(choices, (choice) => sameRatio(fractionIn(choice), [a * c, b * d]) && (!/simplest/.test(ask) || isSimplest(fractionIn(choice))));
+  },
+  'equivalent-ratios': (ask, choices) => {
+    if (/Which ratio/.test(ask)) return pick(choices, (c) => sameRatio(ratioIn(c), ratioIn(ask)) !== /\*\*not\*\*/.test(ask));
+    const simplest = (ratio: number[]) => pick(choices, (c) => sameRatio(ratioIn(c), ratio) && isSimplest(ratioIn(c)));
+    if (/girls to boys/.test(ask)) return simplest(wholeNumbers(ask));
+    if (/simplest form/.test(ask)) return simplest(ratioIn(ask));
+    const gap = /(\d+|___) : (\d+|___) = (\d+|___) : (\d+|___)/.exec(ask)?.slice(1);
+    if (gap) {
+      const at = gap.indexOf('___');
+      const [a, b, c, d] = gap.map(Number);
+      return [(b * c) / d, (a * d) / c, (a * d) / b, (b * c) / a][at];
+    }
+    if (/equivalent\?/.test(ask)) {
+      const [first, second] = [...ask.matchAll(/\d+ : \d+/g)].map((m) => ratioIn(m[0]));
+      const yes = sameRatio(first, second);
+      return choices.find((c) => c.startsWith(yes ? 'Yes' : 'No') && /simpl/.test(c));
+    }
+    const [a, b, c] = wholeNumbers(ask);
+    const asksForFirst = /How much juice|How many red/.test(ask);
+    return pick(choices, (choice) => parseInt(choice) === (asksForFirst ? (a * c) / b : (b * c) / a));
+  },
+  'do-i-have-enough': (ask, choices) => {
+    const [kind, ...coins] = picture(ask);
+    const money = coins.reduce((a, b) => a + Number(b), 0);
+    if (/enough\?/.test(ask)) return money >= wholeNumbers(ask)[0] ? 'yes' : 'no';
+    const [have, price] = wholeNumbers(ask);
+    if (kind || /How much change/.test(ask)) return pick(choices, (c) => parseInt(c) === (kind ? money : have - price));
+    return undefined;
+  },
+  'save-little-by-little': (ask, choices) => {
+    const [a, b, c] = wholeNumbers(ask);
+    const answer =
+      /How much does/.test(ask) ? a * b
+      : /How many more weeks/.test(ask) ? (a - b) / c
+      : /How much more/.test(ask) ? b - a
+      : /How many (weeks|days) will it take\?/.test(ask) ? a / b
+      : undefined;
+    return answer === undefined ? undefined : pick(choices, (choice) => parseInt(choice) === answer);
+  },
+  // Every Filipino syllable has exactly one vowel.
+  'mga-pantig': (ask, choices) => {
+    const [kind, parts] = picture(ask);
+    if (kind === 'boxes') return parts.replaceAll('-', '');
+    const word = boldWords(ask)[0];
+    if (/Ilan/.test(ask)) return word.match(/[aeiou]/g)!.length;
+    if (/nawawalang/.test(ask)) return pick(choices, (c) => ask.trim().split('\n').at(-1)!.replace('___', c).replaceAll('-', '') === word);
+    return undefined;
+  },
+  'unang-tunog': (ask, choices) => {
+    const words = boldWords(ask);
+    if (/Pareho ba/.test(ask)) return words[0][0] === words[1][0] ? 'Oo' : 'Hindi';
+    if (/nagsisimula/.test(ask)) return pick(choices, (c) => c[0] === words[0][1]);
+    if (/kapareho/.test(ask)) return pick(choices, (c) => c[0] === words[0][0]);
+    return `/${words[0][0]}/`;
+  },
+};
+
+export function workOut(plan: string, ask: string, choices: string[]): string | undefined {
+  const answer = solvers[plan]?.(ask, choices);
+  return answer === undefined ? undefined : String(answer);
+}
