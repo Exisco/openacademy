@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getSubject } from '../../curriculum/catalogue';
+import { getLevel, languageNames } from '../../curriculum/levels';
+import { isDemo, site } from '../../config/site';
+import { getExams, type Exam } from '../../exams/library';
+import { wordsFor } from '../../exams/words';
+import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
+import { renderLessonText } from '../../lessons/render';
+
+export async function getStaticPaths() {
+  const lessons = new Set((await getLessons()).map((l) => l.plan.id));
+  return (await getExams()).map((exam) => ({
+    params: { id: exam.id },
+    props: { exam, readable: exam.plans.filter((p) => lessons.has(p.id)).map((p) => p.id) },
+  }));
+}
+const { exam, readable } = Astro.props as { exam: Exam; readable: string[] };
+const { facts, language } = exam;
+const { questions } = facts;
+const level = getLevel(exam.level);
+const subject = getSubject(exam.subject);
+const words = wordsFor(level.reading, language);
+const html = (text: string) => renderLessonText(text, language);
+const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace('{total}', String(questions.length));
+const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
+const early = level.reading === 'early';
+const verdicts = [
+  { result: 'right', icon: 'check', text: words.right },
+  { result: 'wrong', icon: 'x', text: words.wrong },
+  { result: 'unanswered', icon: 'x', text: words.unanswered },
+] as const;
+---
+<Base title={`${facts.title}, ${level.name} practice exam`} description={`A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`} noindex={facts.review.status !== 'approved'}>
+  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id}>
+    <p class="no-print text-ui"><a class="link" href="/exams/">All practice exams</a></p>
+    <h1 class="lesson-title mt-4" lang={language}>{facts.title}</h1>
+    <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
+      <span>{level.name}, {subject.name}</span>{exam.term && <span>Term {exam.term}</span>}<span>{languageNames[language]}</span>
+      <span>{questions.length} questions</span><span>About {facts.minutes} minutes, no timer</span>
+    </p>
+    {facts.review.status === 'pending' && (
+      <p class="notice notice-info mt-6"><Icon name="info" /><span>{facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.'}</span></p>
+    )}
+
+    <div class="no-print mt-8" id="exam-start" hidden>
+      <div class="flex flex-wrap gap-3" lang={language}>
+        <button type="button" class="btn exam-btn" id="start"><span data-fresh>{words.start}</span><span data-resume hidden>{words.resume}</span><Icon name="arrow-right" /></button>
+        <button type="button" class="btn btn-ghost exam-btn" id="restart" hidden>{words.again}</button>
+      </div>
+      <p class="mt-4 text-small">No name and no account. Your marks stay on this device, and you can take the exam as many times as you like.</p>
+      <div class="lesson-adult mt-8"><h2>For the parent or facilitator</h2><p class="lesson-text">{facts.adultNote}</p></div>
+    </div>
+
+    <section class="exam-marks mt-8" id="marks" aria-labelledby="marks-title" lang={language} hidden>
+      <h2 id="marks-title" tabindex="-1">{words.marksTitle}</h2>
+      <p class="exam-score" id="score" data-text={words.marks}></p>
+      <ol class="exam-tally" aria-hidden="true">{questions.map(() => <li><Icon name={early ? 'star' : 'check'} /></li>)}</ol>
+      {(['all', 'most', 'some'] as const).map((band) => <p class="lesson-text" data-band={band} hidden>{words.bands[band]}</p>)}
+      <p class="no-print mt-6 flex flex-wrap gap-3">
+        <button type="button" class="btn exam-btn" id="again">{words.again}</button>
+        <a class="btn btn-ghost exam-btn" href="/exams/" lang="en">All practice exams</a>
+      </p>
+      <h3 class="mt-8 text-section font-semibold">{words.topics}</h3>
+      <ul class="exam-topics">
+        {exam.plans.map((plan) => (
+          <li data-topic={plan.id}>
+            <span>{plan.title}</span>
+            <span data-topic-marks data-text={plainMarks[language]}></span>
+            {readable.includes(plan.id) && <a class="link no-print" href={lessonUrl(plan.id)} aria-label={`${words.lesson}: ${plan.title}`}>{words.lesson}</a>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="lesson-steps" id="steps" lang={language} aria-label={facts.title}>
+      <div class="lesson-progress no-print">
+        <button type="button" id="step-close"><Icon name="x" />{words.close}</button>
+        <p>{facts.title}</p>
+        <progress id="step-bar" value="1" max="1" aria-hidden="true"></progress>
+      </div>
+      <div class="lesson-scroll" id="step-scroll">
+        {questions.map((q, i) => (
+          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-plan={q.plan}>
+            <h2 tabindex="-1">{fill(words.question, i + 1)}</h2>
+            <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
+            <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>
+              {q.choices.map((choice, c) => (
+                <label data-right={choice === q.answer ? '' : undefined}>
+                  <input class="check" type="radio" name={`question-${i + 1}`} value={c} />
+                  <span set:html={html(choice)} />
+                  <Icon name="check" class="exam-tick" />
+                </label>
+              ))}
+            </div>
+            <div class="exam-why">
+              {verdicts.map((v) => <p class="exam-verdict" data-for={v.result}><Icon name={v.icon} />{v.text}{v.result !== 'right' && <span>{words.answer} {q.answer.replace(/\.$/, '')}.</span>}</p>)}
+              <div class="lesson-text" set:html={html(q.why)} />
+            </div>
+          </section>
+        ))}
+        <section class="lesson-part exam-check no-print" data-step>
+          <h2 tabindex="-1">{words.check}</h2>
+          <p class="lesson-text" id="all-answered">{words.allAnswered}</p>
+          <div id="skipped">
+            <p class="lesson-text">{words.skipped}</p>
+            <p class="mt-4 flex flex-wrap gap-3">{questions.map((_, i) => <button type="button" class="btn btn-ghost exam-btn" data-go={i} aria-label={fill(words.question, i + 1)}>{i + 1}</button>)}</p>
+          </div>
+        </section>
+      </div>
+      <div class="lesson-move no-print">
+        <button type="button" id="step-back" class="btn btn-ghost"><Icon name="arrow-left" />{words.back}</button>
+        <button type="button" id="step-next" class="btn"><span data-next>{words.next}</span><span data-finish hidden>{words.finish}</span><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+
+    <section class="lesson-part exam-key" lang={language}>
+      <h2>{words.key}</h2>
+      <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={html(q.answer)} /><Fragment set:html={html(q.why)} /></li>)}</ol></details>
+    </section>
+
+    <h2 class="mt-10 text-section font-semibold">About this exam</h2>
+    <dl class="record mt-4">
+      <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
+      <div class="record-row"><dt class="label">Reviewed by</dt><dd>{facts.review.status === 'approved' ? `${facts.review.reviewer}, ${facts.review.date.toLocaleDateString('en-PH', { dateStyle: 'long', timeZone: 'UTC' })}` : 'No teacher has reviewed this exam yet.'}</dd></div>
+      <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(exam)}</dd></div>
+      <div class="record-row"><dt class="label">Curriculum</dt><dd>
+        <ul>{exam.plans.map((p) => <li>{p.competency.text}{p.competency.code && ` ${p.competency.code}`}</li>)}</ul>
+        <span class="text-ink-3">Based on DepEd's MATATAG curriculum for {level.name} {subject.name}. This is not an official DepEd exam.</span>
+      </dd></div>
+    </dl>
+    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this exam</button>}
+    <p class="mt-6 hidden text-ui print:block">{site.name}</p>
+  </article>
+</Base>
+<script>
+  import '../../exams/take-exam';
+</script>

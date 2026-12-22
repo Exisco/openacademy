@@ -1,0 +1,17 @@
+---
+import { getSubject } from '../curriculum/catalogue';
+import { getLevel, languageNames } from '../curriculum/levels';
+import { examUrl, type Exam } from '../exams/library';
+interface Props { exam: Exam; showLevel?: boolean }
+const { exam, showLevel = false } = Astro.props;
+const { facts } = exam;
+---
+<li class="card">
+  <h3 class="card-title" lang={exam.language}><a class="card-link" href={examUrl(exam.id)}>{facts.title}</a></h3>
+  <p class="label">{showLevel && `${getLevel(exam.level).name} · `}{getSubject(exam.subject).name} · {languageNames[exam.language]}</p>
+  <p class="card-desc font-semibold text-success!" data-marks-for={exam.id} hidden></p>
+  <p class="card-meta mt-auto"><span>{facts.questions.length} questions</span><span>About {facts.minutes} minutes</span></p>
+</li>
+<script>
+  import '../exams/show-marks';
+</script>

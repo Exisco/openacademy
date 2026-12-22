@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run tests/lessons.test.ts",
+    "test": "vitest run tests/*.test.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-openacademy 'vitest run tests/rules'",
     "test:site": "astro build && vitest run tests/site",
     "admin": "node scripts/admin.mjs",

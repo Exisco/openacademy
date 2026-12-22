@@ -19,6 +19,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Grades, and the font, size and wording for each | `src/curriculum/levels.ts`, styles in `src/styles/global.css` |
 | Subjects, lessons and DepEd competencies teachers can choose | `src/curriculum/catalogue.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
+| Practice exams, one YAML file each | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Design system and product documents | `docs/` |
 

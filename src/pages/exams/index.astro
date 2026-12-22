@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExamCard from '../../components/ExamCard.astro';
+import { levels } from '../../curriculum/levels';
+import { getExams } from '../../exams/library';
+
+const exams = await getExams();
+const groups = levels.map((level) => ({ level, own: exams.filter((e) => e.level === level.id) })).filter((g) => g.own.length);
+---
+<Base title="Practice exams" description="Free practice exams for Filipino children, by grade, with instant marks. No account needed.">
+  <div class="masthead py-10!">
+    <div class="container-page">
+      <h1 class="masthead-title">Practice exams</h1>
+      <p class="masthead-lede">Answer the questions, see your marks right away, and try again as often as you like. No account and no timer.</p>
+    </div>
+  </div>
+  {groups.map(({ level, own }) => (
+    <section aria-labelledby={`${level.id}-title`} class="border-t border-rule py-10 md:py-12">
+      <div class="container-page">
+        <h2 id={`${level.id}-title`} class="text-section font-semibold">{level.name}</h2>
+        <ul class="lesson-grid mt-4">{own.map((exam) => <ExamCard exam={exam} />)}</ul>
+      </div>
+    </section>
+  ))}
+  <section class="border-t border-rule py-10" id="clear-marks" hidden>
+    <div class="container-page">
+      <p class="max-w-[60ch] text-small">Your latest marks are saved only on this device, and we never see them. If you share this phone or computer, you can clear them.</p>
+      <button type="button" class="btn btn-ghost mt-4">Clear my marks</button>
+    </div>
+  </section>
+</Base>
