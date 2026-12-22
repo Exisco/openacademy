@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
+import ReviewedBy from '../../components/ReviewedBy.astro';
 import Listen from '../../components/Listen.astro';
 import { getSubject, plannedLessons } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
@@ -43,8 +44,6 @@ const reviewed = facts.review.status === 'approved';
         <button type="button" data-set-mode="full" aria-pressed="true"><Icon name="book" />{ui.full}</button>
         <button type="button" data-set-mode="steps" aria-pressed="false"><Icon name="arrow-right" />{ui.steps}</button>
       </div>
-      <Listen language={plan.language} whole />
-      <p id="listen-note" class="mt-3 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
     </div>
     <div class="lesson-steps" id="steps" lang={plan.language} aria-label={plan.title}>
       <div class="lesson-progress no-print">
@@ -62,6 +61,7 @@ const reviewed = facts.review.status === 'approved';
         <p class="lesson-done lesson-text">{ui.done}</p>
         {next && <p class="lesson-done no-print"><a class="link" href={lessonUrl(next.plan.id)}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
       </section>
+      <p id="listen-note" class="no-print mt-6 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
       </div>
       <div class="lesson-move no-print">
@@ -80,7 +80,7 @@ const reviewed = facts.review.status === 'approved';
     <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
     <dl class="record mt-4">
       <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
-      <div class="record-row"><dt class="label">Reviewed by</dt><dd>{facts.review.status === 'approved' ? `${facts.review.reviewer}, ${facts.review.date.toLocaleDateString('en-PH', { dateStyle: 'long', timeZone: 'UTC' })}` : 'No teacher has reviewed this lesson yet.'}</dd></div>
+      <ReviewedBy credits={facts} what="lesson" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">Based on DepEd's MATATAG curriculum for {level.name} {subject.name}{plan.term && `, Term ${plan.term}`}{plan.competency.code && `, ${plan.competency.code}`}.</span></dd></div>
     </dl>

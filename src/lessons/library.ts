@@ -26,7 +26,5 @@ export const aiLabels = {
 } as const;
 
 /** An AI draft may not claim a teacher's review before it has one. */
-export const aiLabel = (lesson: Lesson) =>
-  lesson.facts.aiUse === 'drafted' && lesson.facts.review.status === 'pending'
-    ? 'AI-drafted, not yet reviewed'
-    : aiLabels[lesson.facts.aiUse];
+export const aiLabel = ({ facts }: { facts: Pick<Lesson['facts'], 'aiUse' | 'review'> }) =>
+  facts.aiUse === 'drafted' && facts.review.status === 'pending' ? 'AI-drafted, not yet reviewed' : aiLabels[facts.aiUse];

@@ -1,5 +1,5 @@
 /**
- * Reads a lesson aloud with the voice built into the phone or computer, so it adds
+ * Reads a lesson step or exam question aloud with the voice built into the phone or computer, so it adds
  * nothing to download. Filipino is never read by an English voice: when no Filipino
  * voice is listed, the page says so and shows no button.
  */
@@ -21,7 +21,7 @@ let staysOn = false;
 type Line = { block: HTMLElement; text: string };
 
 function linesIn(part: HTMLElement): Line[] {
-  const blocks = [...part.querySelectorAll<HTMLElement>('h2, .lesson-text :is(p, li, tr, h3, h4)')].filter(
+  const blocks = [...part.querySelectorAll<HTMLElement>('h2, .lesson-text :is(p, li, tr, h3, h4), .exam-choices p')].filter(
     // An item's own paragraphs are read with the item. Folded answers are not read out.
     (block) => !block.parentElement!.closest('li') && (block.checkVisibility?.() ?? block.offsetParent !== null),
   );
@@ -108,8 +108,7 @@ for (const button of buttons)
       return;
     }
     if (button.hasAttribute('data-reading-now')) return stopListening();
-    const parts = button.dataset.listen === 'lesson' ? [...article.querySelectorAll<HTMLElement>('[data-step]:not(:has(.answers))')] : [button.closest<HTMLElement>('[data-step]')!];
-    read(button, parts.flatMap(linesIn));
+    readStep(button.closest<HTMLElement>('[data-step]')!);
   });
 
 article.querySelector<HTMLDetailsElement>('[data-step] .answers')?.addEventListener('toggle', (event) => {

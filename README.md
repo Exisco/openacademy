@@ -20,6 +20,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Subjects, lessons and DepEd competencies teachers can choose | `src/curriculum/catalogue.ts` |
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
+| Practice exams, one YAML file each | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Teacher area | `src/teachers/` |
@@ -72,20 +73,23 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson>` |
 
-After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names a reviewer:
+After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names at least one reviewer:
 
 ```yaml
 review:
   status: approved
-  reviewer: Full Name
-  date: 2027-01-15
+  reviewers:
+    - name: Full Name
+      date: 2027-01-15
 ```
+
+Everyone on the list is shown on the lesson with the date. Use the public name each person chose, which can be a pen name. The writer can't be on it.
 
 ## Check it
 
 ```sh
 npm run check        # types
-npm test             # lessons, pictures, reading aloud
+npm test             # lessons, exams, pictures, reading aloud
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight and no outside requests
 npm run build:preview   # a clickable copy on sample data, in dist-preview/

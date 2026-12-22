@@ -1,0 +1,60 @@
+title: 24-hour time and multiplying fractions
+minutes: 15
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+adultNote: >-
+  Let your child finish the whole exam before you talk about the answers. Paper for working out
+  is fine. If an answer is wrong, ask your child to explain it first, then read the explanation together.
+questions:
+  - plan: 24-hour-time
+    ask: What is **4:20 p.m.** in 24-hour time?
+    choices: ["04:20", "14:20", "16:20", "18:20"]
+    answer: "16:20"
+    why: After 1:00 p.m., add 12 to the hour. 4 + 12 = 16, so 4:20 p.m. is 16:20.
+  - plan: 24-hour-time
+    ask: What is **07:05** in 12-hour time?
+    choices: ["7:05 a.m.", "7:05 p.m.", "5:07 a.m.", "5:07 p.m."]
+    answer: "7:05 a.m."
+    why: The hour is less than 12, so it is morning. In the evening, 7:05 p.m. would be 19:05.
+  - plan: 24-hour-time
+    ask: What is **12:40 a.m.** in 24-hour time?
+    choices: ["00:40", "01:40", "12:40", "24:40"]
+    answer: "00:40"
+    why: The hour after midnight is written as 00, so 12:40 a.m. is 00:40. 12:40 is just after noon.
+  - plan: 24-hour-time
+    ask: A bus to Baguio leaves at **22:15**. What time is that on a 12-hour clock?
+    choices: ["8:15 p.m.", "10:15 a.m.", "10:15 p.m.", "12:15 p.m."]
+    answer: "10:15 p.m."
+    why: 22 is more than 12, so subtract. 22 − 12 = 10, and it is at night. The bus leaves at 10:15 p.m.
+  - plan: 24-hour-time
+    ask: Liza writes 12:30 p.m. as 24:30. What should Liza write?
+    choices: ["00:30", "12:30", "14:30", "24:30 is right"]
+    answer: "12:30"
+    why: From noon to 12:59 p.m., the hour stays 12. Add 12 only from 1:00 p.m. on.
+  - plan: multiply-fractions
+    ask: What is 1/2 × 1/3?
+    choices: ["1/5", "1/6", "2/5", "2/6"]
+    answer: "1/6"
+    why: Multiply the numerators, 1 × 1 = 1. Multiply the denominators, 2 × 3 = 6. The answer is 1/6.
+  - plan: multiply-fractions
+    ask: What is 2/3 × 4/5?
+    choices: ["6/8", "6/15", "8/8", "8/15"]
+    answer: "8/15"
+    why: Multiply the numerators, 2 × 4 = 8. Multiply the denominators, 3 × 5 = 15. The answer is 8/15.
+  - plan: multiply-fractions
+    ask: What is 3/4 × 2/3 in simplest form?
+    choices: ["1/2", "1/3", "5/7", "6/7"]
+    answer: "1/2"
+    why: 3 × 2 = 6 and 4 × 3 = 12, so the answer is 6/12. Divide both by 6 to get 1/2.
+  - plan: multiply-fractions
+    ask: Nanay has 3/4 of a bibingka. Ben eats 1/3 of what Nanay has. What part of the whole bibingka does Ben eat?
+    choices: ["1/4", "1/2", "2/3", "4/7"]
+    answer: "1/4"
+    why: '"1/3 of 3/4" means 1/3 × 3/4 = 3/12, which is 1/4 of the whole bibingka.'
+  - plan: multiply-fractions
+    ask: Which sentence is true about 1/2 × 3/5?
+    choices: ["It is less than 3/5.", "It is equal to 3/5.", "It is more than 3/5."]
+    answer: "It is less than 3/5."
+    why: Half of 3/5 is smaller than 3/5. Multiplying by a fraction less than 1 makes a number smaller.

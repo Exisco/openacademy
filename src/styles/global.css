@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./exam.css";
 
 
 /* ------------------------------------------------------------------
@@ -578,9 +579,8 @@
   .listen[hidden] { display: none; }
   .listen { min-height: 2.75rem; padding-inline: 0.75rem; border: 1px solid var(--color-navy); font: 500 1rem/1 var(--font-sans); color: var(--color-navy); cursor: pointer; }
   .listen:hover { background: var(--color-navy-tint); }
-  .listen[data-listen="lesson"] { margin-top: 0.75rem; min-height: 3rem; }
-  /* The full page has one button for the whole lesson. Each step has its own. */
-  .lesson[data-mode="full"] .listen[data-listen="part"] { display: none; }
+  /* Lessons can be heard step by step only. */
+  .lesson[data-mode="full"] :is(.listen, #listen-note) { display: none; }
   .listen span { display: flex; align-items: center; gap: 0.5rem; }
   .listen:not([data-reading-now]) .listen-stop, .listen[data-reading-now] .listen-start { display: none; }
   /* Step by step: a switch that stays on from one step to the next. */
