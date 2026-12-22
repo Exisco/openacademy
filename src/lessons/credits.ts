@@ -1,14 +1,20 @@
 /** Who made a lesson or an exam, how AI was used, and whether a teacher has checked it. */
 import { z } from 'astro/zod';
+import { contributorId } from '../contributors/format';
 
-const reviewer = z.object({ name: z.string().min(1), date: z.coerce.date() }).strict();
+const reviewer = z.object({ id: contributorId, date: z.coerce.date() }).strict();
+const reviewers = z
+  .array(reviewer)
+  .min(1)
+  .refine((list) => new Set(list.map((r) => r.id)).size === list.length, 'List each reviewer once, with their latest date');
 
 export const credits = {
-  author: z.string().min(1),
+  /** People are named by their file in src/content/contributors. */
+  author: contributorId,
   aiUse: z.enum(['none', 'assisted', 'drafted']),
   review: z.discriminatedUnion('status', [
     z.object({ status: z.literal('pending') }),
-    z.object({ status: z.literal('approved'), reviewers: z.array(reviewer).min(1) }),
+    z.object({ status: z.literal('approved'), reviewers }),
   ]),
 };
 

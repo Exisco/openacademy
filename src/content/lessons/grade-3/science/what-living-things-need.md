@@ -2,7 +2,7 @@
 plan: what-living-things-need
 minutes: 20
 materials: "Paper and pencil"
-author: OpenAcademy team
+author: openacademy-team
 aiUse: drafted
 review:
   status: pending

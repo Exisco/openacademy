@@ -2,11 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
-import ReviewedBy from '../../components/ReviewedBy.astro';
+import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
 import { getSubject, plannedLessons } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
+import { nameCredits } from '../../contributors/credits';
+import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
 
@@ -79,8 +81,7 @@ const reviewed = facts.review.status === 'approved';
 
     <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
     <dl class="record mt-4">
-      <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
-      <ReviewedBy credits={facts} what="lesson" />
+      <CreditRows {...nameCredits(facts, await getContributors())} what="lesson" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">Based on DepEd's MATATAG curriculum for {level.name} {subject.name}{plan.term && `, Term ${plan.term}`}{plan.competency.code && `, ${plan.competency.code}`}.</span></dd></div>
     </dl>

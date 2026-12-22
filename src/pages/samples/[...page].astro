@@ -1,0 +1,40 @@
+---
+/** The contributor pages and lesson credits with made-up people. Built only for the preview. */
+import ContributorList from '../../components/ContributorList.astro';
+import ContributorProfile from '../../components/ContributorProfile.astro';
+import CreditRows from '../../components/CreditRows.astro';
+import { isDemo } from '../../config/site';
+import { nameCredits, profilesFrom, type Profile } from '../../contributors/credits';
+import { sampleLessons, samplePeople } from '../../contributors/samples';
+import Base from '../../layouts/Base.astro';
+import { aiLabel } from '../../lessons/library';
+
+type Props = { profiles: Profile[] } | { profile: Profile } | { lesson: (typeof sampleLessons)[number] };
+
+export function getStaticPaths() {
+  if (!isDemo) return [];
+  const profiles = profilesFrom(sampleLessons, samplePeople);
+  return [
+    { params: { page: 'contributors' }, props: { profiles } },
+    ...profiles.map((profile) => ({ params: { page: `contributors/${profile.person.id}` }, props: { profile } })),
+    ...sampleLessons.map((lesson) => ({ params: { page: `lessons/${lesson.id}` }, props: { lesson } })),
+  ];
+}
+const props = Astro.props as Props;
+---
+<Base title="Sample page" noindex>
+  <div class="container-page py-4"><p class="notice notice-warning"><span><strong>Sample page.</strong> These people, lessons and dates are made up to show the design. <a class="link" href="/contributors/">See the real contributors</a>.</span></p></div>
+  {'profiles' in props && <ContributorList profiles={props.profiles} />}
+  {'profile' in props && <ContributorProfile profile={props.profile} all="/samples/contributors/" />}
+  {'lesson' in props && (
+    <article class="container-narrow py-8 md:py-12">
+      <h1 class="lesson-title">{props.lesson.title}</h1>
+      <p class="mt-4 text-body">The lesson itself would be here.</p>
+      <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
+      <dl class="record mt-4">
+        <CreditRows {...nameCredits(props.lesson.credits, samplePeople)} what="lesson" />
+        <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel({ facts: props.lesson.credits })}</dd></div>
+      </dl>
+    </article>
+  )}
+</Base>

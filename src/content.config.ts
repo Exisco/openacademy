@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { contributorSchema } from './contributors/format';
 import { plannedLessons } from './curriculum/catalogue';
 import { examSchema } from './exams/format';
 import { credits } from './lessons/credits';
@@ -22,4 +23,9 @@ const exams = defineCollection({
   schema: examSchema,
 });
 
-export const collections = { lessons, exams };
+const contributors = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/contributors' }),
+  schema: contributorSchema,
+});
+
+export const collections = { lessons, exams, contributors };

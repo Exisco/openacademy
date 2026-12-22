@@ -2,7 +2,7 @@
 plan: roots-and-shoots
 minutes: 20
 materials: "Paper, pencil and a small weed"
-author: OpenAcademy team
+author: openacademy-team
 aiUse: drafted
 review:
   status: pending

@@ -1,0 +1,12 @@
+---
+/** Who wrote a lesson or exam and everyone who reviewed it, each linked to their own page. */
+import { isoDate, longDate, type Named } from '../contributors/credits';
+interface Props extends Named { what: 'lesson' | 'exam' }
+const { author, reviewers, what } = Astro.props;
+---
+<div class="record-row"><dt class="label">Written by</dt><dd><a class="link" href={author.href}>{author.name}</a></dd></div>
+<div class="record-row">
+  <dt class="label">Reviewed by</dt>
+  {reviewers.length === 0 && <dd>No teacher has reviewed this {what} yet.</dd>}
+  {reviewers.length > 0 && <dd><ul class="space-y-1">{reviewers.map(({ person, date }) => <li><a class="link" href={person.href}>{person.name}</a>, <time datetime={isoDate(date)}>{longDate(date)}</time></li>)}</ul></dd>}
+</div>

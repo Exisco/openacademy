@@ -13,7 +13,7 @@ describe('marking', () => {
 describe('exam files', () => {
   const question = { plan: 'count-to-100', ask: 'What comes after 3?', choices: ['4', '5'], answer: '4', why: '3, 4.' };
   const exam = (...changes: object[]) => ({
-    title: 'Counting', minutes: 10, author: 'Team', aiUse: 'drafted', review: { status: 'pending' }, adultNote: 'Read aloud.',
+    title: 'Counting', minutes: 10, author: 'openacademy-team', aiUse: 'drafted', review: { status: 'pending' }, adultNote: 'Read aloud.',
     questions: [question, question, ...(changes.length ? changes : [{}]).map((c) => ({ ...question, ...c }))],
   });
   const accepted = (value: object) => examSchema.safeParse(value).success;
