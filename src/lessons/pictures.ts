@@ -134,6 +134,17 @@ export function renderPicture(source: string, lang: Language): string {
       const body = names.map((n, i) => at(i * 104 + 28, 3, objects[n].art) + text(i * 104 + 52, 78, word(n), 20)).join('');
       return svg(names.length * 104, 88, names.map(word).join(', '), body);
     }
+    case 'coins': {
+      // Plain circles with the value, not copies of real coins: coins 10 5 1
+      const values = args.map((a) => {
+        if (!['1', '5', '10', '20'].includes(a)) throw new PictureError(`"${a}" is not a peso coin. Use 1, 5, 10 or 20.`);
+        return a;
+      });
+      if (!values.length || values.length > 6) throw new PictureError('Name 1 to 6 coins, for example: coins 10 5 1');
+      const word = (v: string) => (lang === 'fil' ? 'piso' : v === '1' ? 'peso' : 'pesos');
+      const body = values.map((v, i) => at(i * 66 + 9, 3, shapes.circle) + text(i * 66 + 33, 35, v) + text(i * 66 + 33, 74, word(v), 18)).join('');
+      return svg(values.length * 66, 84, values.map((v) => `${v} ${word(v)}`).join(', '), body);
+    }
     case 'boxes': {
       // One box per syllable: boxes ba-hay
       const syllables = (args[0] ?? '').split('-').filter(Boolean);
