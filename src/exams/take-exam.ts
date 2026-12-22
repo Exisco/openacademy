@@ -1,14 +1,16 @@
 /**
  * Runs a practice exam in the page: draws questions from the pool, asks them one at a time
- * over the whole window, then shows the marks and explanations. Nothing is sent anywhere
- * (see device-memory.ts). Without this script the page is still a worksheet of the whole
- * pool with a folded answer key.
+ * over the whole window, then shows the marks and explanations. Answers and marks stay on the
+ * device (see device-memory.ts). A finished exam only adds 1 to a total (see ../usage/count.ts).
+ * Without this script the page is still a worksheet of the whole pool with a folded answer key.
  */
 import { hideRestOfPage } from '../lessons/cover-page';
 import { closedSteps, openedStep } from '../lessons/listen';
 import { countAsSeen, loadProgress, loadTimesSeen, saveMarks, saveProgress, type Progress } from './device-memory';
 import { draw, drawExam } from './drawing';
 import { bandFor, countRight, markAnswers } from './marking';
+import { count } from '../usage/count';
+import { resultOf } from '../usage/format';
 
 const exam = document.querySelector<HTMLElement>('.exam')!;
 const id = exam.dataset.exam!;
@@ -175,8 +177,13 @@ function finish() {
   progress!.finished = true;
   saveProgress(id, pool.length, progress!);
   const { asked, answers, concept } = progress!;
-  // Practice on one concept is not a mark for the whole exam.
-  if (concept === null) saveMarks(id, { right: countRight(markAnswers(answers, asked.map((q) => key[q]))), total: asked.length });
+  // Practice on one concept is neither a mark for the whole exam nor counted as taking it.
+  if (concept === null) {
+    const right = countRight(markAnswers(answers, asked.map((q) => key[q])));
+    saveMarks(id, { right, total: asked.length });
+    // Someone who only looked, and answered nothing, hasn't taken the exam.
+    if (answers.some((a) => a !== null)) count('exam', id, resultOf(right, asked.length));
+  }
   close();
 }
 

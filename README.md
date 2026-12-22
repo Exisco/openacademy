@@ -24,13 +24,14 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Practice exams, one YAML file each. A lesson's exam is named after the lesson and holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
+| Counting lessons and exams, and the pass mark | `src/usage/` |
 | Teacher area | `src/teachers/` |
 | Who may read and write what | `firestore.rules` |
 | Design system and product documents | `docs/` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-Firebase keeps only teacher accounts, requests to join, invitation codes and unfinished lessons. A finished lesson is a file in this repository.
+Firebase keeps only teacher accounts, requests to join, invitation codes, unfinished lessons and the totals below. A finished lesson is a file in this repository.
 
 ## Turn on teacher accounts
 
@@ -86,6 +87,17 @@ review:
 
 Everyone on the list is shown on the lesson with the date. The writer can't be on it.
 
+### Lesson and exam numbers
+
+Log in as the approver and choose **Lesson and exam numbers**. Counting starts once the site is built with Firebase settings. The preview shows made-up numbers and counts nothing.
+
+Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor, and none may be added: `/what-we-count/` promises that to families, so change that page and `src/usage/` together.
+
+- The numbers count tries, not children.
+- The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
+- Anyone can add 1 to a total, because children don't log in. The access rules refuse everything else, but can't stop someone adding 1 again and again. Those writes use the same free daily allowance as the teacher area.
+- If a total looks wrong, correct it by hand in the Firebase console, under `lessonCounts` or `examCounts`.
+
 ### Contributors
 
 Writers and reviewers each have one file in `src/content/contributors/`, such as `their-public-name.yaml`:
@@ -106,7 +118,7 @@ The preview has made-up people at `/samples/contributors/`, from `src/contributo
 
 ```sh
 npm run check        # types
-npm test             # lessons, exams, pictures, reading aloud
+npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight and no outside requests
 npm run build:preview   # a clickable copy on sample data, in dist-preview/

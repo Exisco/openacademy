@@ -40,7 +40,7 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 
 ## Capabilities and Constraints
 
-- No login to browse, read, download or print. No learner accounts, no learner data, no AI chat for learners, no payments, no public comments, no ads or third-party tracking on public pages.
+- No login to browse, read, download or print. No learner accounts, no learner data (only totals of how often each lesson and exam is used), no AI chat for learners, no payments, no public comments, no ads or third-party tracking on public pages.
 - Public pages: usable within 5 s on 3G on a low-end Android phone; under 300 KB excluding optional images; WCAG 2.2 AA; no app install; interface in English and Filipino at launch.
 - Teacher sign-up uses a personal email or mobile number; a DepEd email is never required.
 - Undecided (do not assume): open licence (CC BY-NC-SA 4.0 vs CC BY 4.0), the three pilot regional languages, whether the platform code is open-sourced, legal form of the non-profit, the offline learning platform targeted for compatibility.

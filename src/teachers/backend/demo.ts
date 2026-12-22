@@ -3,6 +3,7 @@
  * Nothing leaves the browser tab, and passwords are not kept.
  */
 import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Session, type Teacher, type WaitingRequest } from './types';
+import { readCounts } from '../../usage/format';
 
 export const demoApprover = 'approver@example.com';
 
@@ -25,6 +26,15 @@ function load(): Store {
   }
   const sample: WaitingRequest = { id: 'sample', name: 'Sample Teacher', email: 'sample.teacher@example.com', role: 'teacher', interests: 'Grade 3: Science', askedAt: Date.now() - 86_400_000 };
   return { current: null, requests: [sample], invites: [], teachers: [], drafts: {} };
+}
+
+/** Made-up totals that stay the same each time the page opens. */
+function sampleTotals(place: number) {
+  const started = 40 + ((place * 67) % 190);
+  const taken = 12 + ((place * 41) % 90);
+  const perfect = Math.round(taken * (0.1 + (place % 3) * 0.06));
+  const notPassed = Math.round(taken * (0.2 + (place % 4) * 0.07));
+  return { started, finished: Math.round(started * (0.45 + (place % 5) * 0.08)), notPassed, perfect, passed: taken - perfect - notPassed };
 }
 
 export function createDemoBackend(): Backend {
@@ -87,6 +97,7 @@ export function createDemoBackend(): Backend {
       store.drafts[uid] = [...(store.drafts[uid] ?? []).filter((d) => d.planId !== draft.planId), structuredClone(draft)];
       save();
     },
+    readCounts: async (kind, ids) => Object.fromEntries(ids.map((id, i) => [id, readCounts(kind, sampleTotals(i))])),
     approvals: {
       list: async () => structuredClone({ requests: store.requests, invites: store.invites, teachers: store.teachers }),
       async approve({ id, name, email }) {
