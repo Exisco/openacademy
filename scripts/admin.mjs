@@ -15,6 +15,8 @@ const help = `npm run admin -- <command>
   invite [how many] [--days 30] [--check-first]
                                Make single-use codes. With --check-first, a teacher who
                                uses the code waits until you approve them.
+  requests                     List people asking for an invitation
+  dismiss <email>              Delete that person's requests, once answered
   teachers                     List teachers
   approve <email>              Let a waiting or paused teacher write
   pause <email>                Stop a teacher from writing
@@ -84,6 +86,18 @@ const commands = {
     await batch.commit();
     for (const code of codes) console.log(`${code.slice(0, 5)}-${code.slice(5)}`);
     console.log(`\nEach code works once, until ${expiresAt.toDate().toDateString()}.`);
+  },
+  async requests() {
+    const { docs } = await db.collection('requests').orderBy('askedAt').get();
+    console.table(docs.map((d) => d.data()).map((r) => ({ name: r.name, email: r.email, role: r.role, interests: r.interests, asked: r.askedAt.toDate().toLocaleDateString() })));
+  },
+  async dismiss([email]) {
+    if (!email) throw new Stop('Add the email.');
+    const { docs } = await db.collection('requests').get();
+    const theirs = docs.filter((d) => d.data().email.toLowerCase() === email.toLowerCase());
+    if (!theirs.length) throw new Stop(`No request came from ${email}.`);
+    await Promise.all(theirs.map((d) => d.ref.delete()));
+    console.log(`Deleted ${theirs.length} from ${email}.`);
   },
   async teachers() {
     const { docs } = await db.collection('teachers').orderBy('status').orderBy(FieldPath.documentId()).get();

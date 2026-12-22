@@ -197,6 +197,18 @@ export function renderPicture(source: string, lang: Language): string {
       const names = args.map((a, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + (lang === 'fil' ? `anggulong ${a} digri` : `${a}-degree angle`));
       return svg(args.length * 130, lettered ? 112 : 88, names.join('; '), body);
     }
+    case 'plant': {
+      // plant: parts named. plant letters: A to D, for questions.
+      const letters = args[0] === 'letters';
+      if (args.length && !letters) throw new PictureError('Write plant, or plant letters to hide the names.');
+      const names = letters ? ['A', 'B', 'C', 'D'] : lang === 'fil' ? ['bulaklak', 'dahon', 'tangkay', 'ugat'] : ['flower', 'leaf', 'stem', 'roots'];
+      const spots = [[88, 34], [112, 92], [76, 132], [92, 186]];
+      const body = `<path d="M4 158h140" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/><g ${attrs}><path d="M70 52h8v106h-8z"/><path d="M78 108c8-20 26-26 42-20-6 18-24 26-42 20zM70 128c-8-20-26-26-42-20 6 18 24 26 42 20z"/>${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="74" cy="18" rx="9" ry="13" transform="rotate(${a} 74 34)"/>`).join('')}<circle cx="74" cy="34" r="8"/><path d="M74 158v42M74 166c-6 14-18 16-30 28M74 166c6 14 18 16 30 28M74 180c-4 10-10 14-14 22M74 180c4 10 10 14 14 22" fill="none"/></g>${spots
+        .map(([x, y], i) => `<path d="M${x} ${y}H166" stroke="${INK}" stroke-width="1.5"/><text x="172" y="${y + 7}" font-family="Andika, sans-serif" font-size="20" fill="${INK}">${names[i]}</text>`)
+        .join('')}`;
+      const what = lang === 'fil' ? 'Halaman, mula itaas pababa' : 'A plant with parts marked from top to bottom';
+      return svg(260, 208, `${what}: ${names.join(', ')}`, body);
+    }
     case 'clock': {
       const match = /^(1[0-2]|[1-9]):([0-5]\d)$/.exec(args[0] ?? '');
       if (!match) throw new PictureError('Write the time as clock 3:00.');
@@ -213,6 +225,6 @@ export function renderPicture(source: string, lang: Language): string {
       return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
     }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles or clock.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles, plant or clock.`);
   }
 }

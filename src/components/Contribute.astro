@@ -1,0 +1,28 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+{compact ? (
+  <aside class="no-print mt-10 border-t border-rule pt-6">
+    <h2 class="text-title font-semibold">Do you teach?</h2>
+    <p class="mt-2 max-w-[60ch] text-body">Help us write and check lessons like this one. We welcome teachers, reviewers and other education professionals. <a class="link" href="/teachers/#request">Ask for an invitation</a>.</p>
+  </aside>
+) : (
+  <section aria-labelledby="contribute-title" class="border-t border-rule bg-paper-2 py-12 md:py-16">
+    <div class="container-page grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 id="contribute-title" class="text-section font-semibold">Help build these lessons</h2>
+        <p class="mt-3 max-w-[55ch] text-body">We're looking for teachers to write lessons, and for experienced teachers, subject specialists and other education professionals to check them. Tell us who you are, and we'll send an invitation code.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn" href="/teachers/#request">Ask for an invitation</a>
+          <a class="btn btn-ghost" href="/teachers/#join">I have a code</a>
+        </div>
+      </div>
+      <ul class="self-start divide-y divide-rule border-y border-rule text-body">
+        <li class="py-3">It's volunteer work, done outside class hours.</li>
+        <li class="py-3">You don't need a DepEd email.</li>
+        <li class="py-3">Lessons never include a learner's name, photo or work.</li>
+      </ul>
+    </div>
+  </section>
+)}

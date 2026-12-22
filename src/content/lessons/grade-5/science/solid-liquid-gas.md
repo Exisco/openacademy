@@ -1,0 +1,77 @@
+---
+plan: solid-liquid-gas
+minutes: 20
+materials: "Paper, pencil, a glass and water"
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+---
+
+## Objective
+
+Identify objects at home and in the classroom as solid, liquid or gas.
+
+## Prior knowledge
+
+You can describe objects by how they look and feel, such as hard, soft or wet.
+
+## Explanation
+
+Everything around you that takes up space is made of **matter**. Most matter you meet every day is a solid, a liquid or a gas. To tell them apart, ask two questions: Does it keep its own shape? Does it keep the same amount of space?
+
+| State | Shape | Space it takes up | Examples |
+| --- | --- | --- | --- |
+| Solid | Keeps its own shape | Stays the same | Stone, chair, spoon |
+| Liquid | Takes the shape of its container | Stays the same | Water, cooking oil, vinegar |
+| Gas | Spreads out to fill its container | Changes with the container | Air, steam, cooking gas |
+
+You often cannot see a gas, but you can notice it. Air fills a ball, moves the leaves and pushes a kite.
+
+**Be careful with rice and sand.** You can pour them, but each grain keeps its own shape. They are solids.
+
+## Worked examples
+
+**Is water a solid, a liquid or a gas?** Pour the same water from a glass into a bowl.
+
+Its shape changes to fit the bowl, so it is not a solid. The amount of water stays the same, so it is not a gas. Water in a glass is a **liquid**.
+
+**What is inside a balloon?** The balloon's skin is a solid. The air inside spreads out to fill the whole balloon, so the air is a **gas**.
+
+## Practice
+
+Write **solid**, **liquid** or **gas**.
+
+1. A pencil
+2. Soy sauce
+3. The air inside a bicycle tire
+4. An ice cube in the freezer
+5. Sugar grains
+6. Rubbing alcohol in a bottle
+
+## Self-check
+
+1. Find one solid and one liquid in your kitchen. Tell how you know.
+2. Ben says salt is a liquid because he can pour it. Is he right? Explain.
+3. A bottle looks empty. What is inside it? What state of matter is it?
+
+## Answer key
+
+**Practice**
+
+1. Solid
+2. Liquid
+3. Gas
+4. Solid
+5. Solid
+6. Liquid
+
+**Check yourself**
+
+1. Example: A plate is a solid because it keeps its shape. Vinegar is a liquid because it takes the shape of its bottle.
+2. No. Each grain of salt keeps its own shape, so salt is a solid.
+3. Air. It is a gas.
+
+## Note for the parent or facilitator
+
+Let your child sort real things on the table, but don't let them open or smell cleaning products, fuel or the cooking gas tank. Some things, such as toothpaste and gelatin, are hard to sort. It's fine to say, "This one is tricky," and talk about which clues fit.

@@ -1,0 +1,13 @@
+---
+/** Starts hidden. src/lessons/listen.ts shows it when the device has a voice for the lesson's language. */
+import Icon from './Icon.astro';
+interface Props { language: 'en' | 'fil'; whole?: boolean }
+const { language, whole = false } = Astro.props;
+const words = language === 'fil'
+  ? { listen: whole ? 'Pakinggan ang aralin' : 'Pakinggan', stop: 'Itigil' }
+  : { listen: whole ? 'Listen to the lesson' : 'Listen', stop: 'Stop' };
+---
+<button type="button" class="listen no-print" data-listen={whole ? 'lesson' : 'part'} hidden>
+  <span class="listen-start"><Icon name="speaker" />{words.listen}</span>
+  <span class="listen-stop"><Icon name="stop" />{words.stop}</span>
+</button>
