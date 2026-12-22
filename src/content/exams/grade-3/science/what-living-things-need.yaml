@@ -1,0 +1,86 @@
+plan: what-living-things-need
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the need"
+    questions:
+      - ask: "A bird builds a nest. Which need does the nest give?"
+        choices: ["water", "shelter", "air"]
+        answer: "shelter"
+        why: "A nest is a safe place to live. It is a shelter."
+      - ask: "A goat eats leaves. Which need is this?"
+        choices: ["food", "shelter", "air"]
+        answer: "food"
+        why: "Leaves are food for the goat. Food gives it energy to move and grow."
+      - ask: "A dog breathes fast after running. Which need is this?"
+        choices: ["food", "shelter", "air"]
+        answer: "air"
+        why: "The dog breathes in air."
+      - ask: "A crab hides in a hole in the sand. Which need does the hole give?"
+        choices: ["food", "shelter", "water"]
+        answer: "shelter"
+        why: "The hole keeps the crab safe from danger. It is a shelter."
+      - ask: "A carabao drinks from the river. Which need is this?"
+        choices: ["water", "shelter", "air"]
+        answer: "water"
+        why: "The carabao drinks water to stay alive."
+      - ask: "A monkey picks a ripe banana and eats it. Which need is this?"
+        choices: ["shelter", "air", "food"]
+        answer: "food"
+        why: "The banana is food for the monkey."
+  - name: "How living things get what they need"
+    questions:
+      - ask: "How do most plants take in water?"
+        choices: ["Through their flowers", "Through their roots", "Through their fruits"]
+        answer: "Through their roots"
+        why: "Plants take in water from the soil through their roots."
+      - ask: "How do fish get air?"
+        choices: ["They use the air mixed in the water", "They do not need air", "They get it from the sand"]
+        answer: "They use the air mixed in the water"
+        why: "Air is mixed in the water, and fish use it."
+      - ask: "What do plants use to make their own food?"
+        choices: ["Stones, sand and wind", "Leaves from other plants", "Sunlight, water and air"]
+        answer: "Sunlight, water and air"
+        why: "Plants make their own food using sunlight, water and air."
+      - ask: "When do you breathe air?"
+        choices: ["Only when you run", "All day and all night", "Only when you are awake"]
+        answer: "All day and all night"
+        why: "You breathe air all the time, even when you sleep."
+      - ask: "Why do animals need food?"
+        choices: ["It gives them energy to move and grow", "It keeps the rain away", "It helps them hide"]
+        answer: "It gives them energy to move and grow"
+        why: "Food gives energy to move and grow."
+      - ask: "What does a good shelter do?"
+        choices: ["It makes food", "It gives sunlight", "It protects from rain, heat and danger"]
+        answer: "It protects from rain, heat and danger"
+        why: "A shelter is a safe place to live. It protects from rain, heat and danger."
+  - name: "Living or not living"
+    questions:
+      - ask: "Which one is a living thing?"
+        choices: ["a stone", "a mango tree", "a chair"]
+        answer: "a mango tree"
+        why: "A mango tree grows and needs air, water and food. A stone and a chair do not."
+      - ask: "Which one is **not** a living thing?"
+        choices: ["a spoon", "a chicken", "a gumamela plant"]
+        answer: "a spoon"
+        why: "A spoon does not breathe, eat or grow."
+      - ask: "Ana puts a plant in a dark box and gives it no water. What will happen after a long time?"
+        choices: ["It will grow faster", "Nothing will change", "It will get weak and may die"]
+        answer: "It will get weak and may die"
+        why: "The plant needs water, and it needs sunlight to make its food."
+      - ask: "Which list names four things that living things need?"
+        choices: ["air, food, toys, water", "air, food, water, shelter", "food, water, shelter, money"]
+        answer: "air, food, water, shelter"
+        why: "Living things need air, food, water and shelter."
+      - ask: "Ben says a stone is a living thing. Why is he wrong?"
+        choices: ["A stone does not breathe, eat or grow", "A stone is too small", "A stone is hard to find"]
+        answer: "A stone does not breathe, eat or grow"
+        why: "Living things breathe, need food and grow. A stone does none of these."
+      - ask: "Which of these grows and needs water and food?"
+        choices: ["a ball", "a bag", "a kitten"]
+        answer: "a kitten"
+        why: "A kitten is a living thing. A ball and a bag are not."

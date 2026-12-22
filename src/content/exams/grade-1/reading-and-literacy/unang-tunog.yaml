@@ -1,0 +1,166 @@
+plan: unang-tunog
+minutes: 5
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang unang tunog?"
+    questions:
+      - ask: |
+          Ano ang unang tunog ng **mangga**?
+
+          ```picture
+          words mango
+          ```
+        choices: ["/m/", "/b/", "/p/"]
+        answer: "/m/"
+        why: "Mmm-angga. Ang unang tunog ay /m/."
+      - ask: |
+          Ano ang unang tunog ng **bola**?
+
+          ```picture
+          words ball
+          ```
+        choices: ["/p/", "/b/", "/m/"]
+        answer: "/b/"
+        why: "B-ola. Ang unang tunog ay /b/."
+      - ask: |
+          Ano ang unang tunog ng **puno**?
+
+          ```picture
+          words tree
+          ```
+        choices: ["/b/", "/m/", "/p/"]
+        answer: "/p/"
+        why: "P-uno. Ang unang tunog ay /p/."
+      - ask: |
+          Ano ang unang tunog ng **araw**?
+
+          ```picture
+          words sun
+          ```
+        choices: ["/a/", "/i/", "/b/"]
+        answer: "/a/"
+        why: "A-raw. Ang unang tunog ay /a/."
+      - ask: |
+          Ano ang unang tunog ng **isda**?
+
+          ```picture
+          words fish
+          ```
+        choices: ["/a/", "/i/", "/m/"]
+        answer: "/i/"
+        why: "I-sda. Ang unang tunog ay /i/."
+      - ask: |
+          Ano ang unang tunog ng **payong**?
+
+          ```picture
+          words umbrella
+          ```
+        choices: ["/b/", "/a/", "/p/"]
+        answer: "/p/"
+        why: "P-ayong. Ang unang tunog ay /p/."
+  - name: "Alin ang nagsisimula sa tunog?"
+    questions:
+      - ask: |
+          Alin ang nagsisimula sa **/b/**?
+
+          ```picture
+          words mango house egg
+          ```
+        choices: ["mangga", "bahay", "itlog"]
+        answer: "bahay"
+        why: "B-ahay. Ang bahay ay nagsisimula sa /b/."
+      - ask: |
+          Alin ang nagsisimula sa **/p/**?
+
+          ```picture
+          words tree ball sun
+          ```
+        choices: ["puno", "bola", "araw"]
+        answer: "puno"
+        why: "P-uno. Ang puno ay nagsisimula sa /p/."
+      - ask: |
+          Alin ang nagsisimula sa **/m/**?
+
+          ```picture
+          words star fish mango
+          ```
+        choices: ["bituin", "isda", "mangga"]
+        answer: "mangga"
+        why: "Mmm-angga. Ang mangga ay nagsisimula sa /m/."
+      - ask: |
+          Alin ang nagsisimula sa **/i/**?
+
+          ```picture
+          words umbrella egg house
+          ```
+        choices: ["payong", "itlog", "bahay"]
+        answer: "itlog"
+        why: "I-tlog. Ang itlog ay nagsisimula sa /i/."
+      - ask: |
+          Alin ang nagsisimula sa **/a/**?
+
+          ```picture
+          words sun ball fish
+          ```
+        choices: ["araw", "bola", "isda"]
+        answer: "araw"
+        why: "A-raw. Ang araw ay nagsisimula sa /a/."
+      - ask: "Alin ang nagsisimula sa **/m/**?"
+        choices: ["bata", "puno", "mesa"]
+        answer: "mesa"
+        why: "Mmm-esa. Ang mesa ay nagsisimula sa /m/."
+  - name: "Pareho ba ang unang tunog?"
+    questions:
+      - ask: |
+          Pareho ba ang unang tunog ng **bahay** at **bituin**?
+
+          ```picture
+          words house star
+          ```
+        choices: ["Oo", "Hindi"]
+        answer: "Oo"
+        why: "B-ahay. B-ituin. Pareho silang nagsisimula sa /b/."
+      - ask: |
+          Pareho ba ang unang tunog ng **isda** at **itlog**?
+
+          ```picture
+          words fish egg
+          ```
+        choices: ["Oo", "Hindi"]
+        answer: "Oo"
+        why: "I-sda. I-tlog. Pareho silang nagsisimula sa /i/."
+      - ask: |
+          Pareho ba ang unang tunog ng **bola** at **puno**?
+
+          ```picture
+          words ball tree
+          ```
+        choices: ["Oo", "Hindi"]
+        answer: "Hindi"
+        why: "Ang bola ay /b/. Ang puno ay /p/."
+      - ask: |
+          Pareho ba ang unang tunog ng **araw** at **mangga**?
+
+          ```picture
+          words sun mango
+          ```
+        choices: ["Oo", "Hindi"]
+        answer: "Hindi"
+        why: "Ang araw ay /a/. Ang mangga ay /m/."
+      - ask: |
+          Pareho ba ang unang tunog ng **puno** at **payong**?
+
+          ```picture
+          words tree umbrella
+          ```
+        choices: ["Oo", "Hindi"]
+        answer: "Oo"
+        why: "P-uno. P-ayong. Pareho silang nagsisimula sa /p/."
+      - ask: "Alin ang kapareho ng unang tunog ng **manok**?"
+        choices: ["bola", "mata", "isda"]
+        answer: "mata"
+        why: "Mmm-anok. Mmm-ata. Pareho silang nagsisimula sa /m/."

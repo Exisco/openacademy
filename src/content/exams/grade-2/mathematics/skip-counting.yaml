@@ -1,0 +1,121 @@
+plan: skip-counting
+minutes: 6
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count by 2s and 5s"
+    questions:
+      - ask: |
+          Which number is missing?
+          2, 4, 6, ___, 10
+        choices: ["7", "8", "9"]
+        answer: "8"
+        why: "We count by 2s. 2, 4, 6, 8, 10."
+      - ask: |
+          Which number is missing?
+          12, 14, ___, 18, 20
+        choices: ["16", "15", "17"]
+        answer: "16"
+        why: "We count by 2s. 12, 14, 16, 18, 20."
+      - ask: |
+          Which number is missing?
+          24, 26, 28, ___
+        choices: ["29", "32", "30"]
+        answer: "30"
+        why: "We count by 2s. 24, 26, 28, 30."
+      - ask: |
+          Which number is missing?
+          5, 10, 15, ___, 25
+        choices: ["16", "20", "30"]
+        answer: "20"
+        why: "We count by 5s. 5, 10, 15, 20, 25."
+      - ask: |
+          Which number is missing?
+          35, ___, 45, 50
+        choices: ["40", "36", "44"]
+        answer: "40"
+        why: "We count by 5s. 35, 40, 45, 50."
+      - ask: |
+          Which number is missing?
+          70, 75, 80, ___
+        choices: ["81", "90", "85"]
+        answer: "85"
+        why: "We count by 5s. 70, 75, 80, 85."
+      - ask: |
+          What comes next when we count by 5s?
+          40, 45, 50, ___
+        choices: ["51", "55", "60"]
+        answer: "55"
+        why: "Each jump is 5. After 50 comes 55."
+  - name: "Count by 10s and 100s"
+    questions:
+      - ask: |
+          Which number is missing?
+          10, 20, 30, ___, 50
+        choices: ["40", "31", "35"]
+        answer: "40"
+        why: "We count by 10s. 10, 20, 30, 40, 50."
+      - ask: |
+          Which number is missing?
+          60, 70, ___, 90
+        choices: ["71", "75", "80"]
+        answer: "80"
+        why: "We count by 10s. 60, 70, 80, 90."
+      - ask: |
+          Which number is missing?
+          180, 190, ___, 210
+        choices: ["191", "200", "195"]
+        answer: "200"
+        why: "We count by 10s. 180, 190, 200, 210."
+      - ask: |
+          Which number is missing?
+          100, 200, ___, 400
+        choices: ["300", "201", "210"]
+        answer: "300"
+        why: "We count by 100s. 100, 200, 300, 400."
+      - ask: |
+          Which number is missing?
+          500, 600, 700, ___
+        choices: ["701", "710", "800"]
+        answer: "800"
+        why: "We count by 100s. 500, 600, 700, 800."
+      - ask: |
+          What comes next when we count by 100s?
+          350, 450, 550, ___
+        choices: ["560", "650", "600"]
+        answer: "650"
+        why: "Each jump is 100. After 550 comes 650."
+  - name: "Count equal groups"
+    questions:
+      - ask: |
+          Rosa has 3 bags. Each bag has 5 calamansi. How many calamansi in all?
+
+          ```picture
+          jumps 5 15
+          ```
+        choices: ["15", "8", "20"]
+        answer: "15"
+        why: "Count by 5s, one jump for each bag. 5, 10, 15."
+      - ask: "There are 6 pairs of slippers. Each pair has 2 slippers. How many slippers in all?"
+        choices: ["8", "10", "12"]
+        answer: "12"
+        why: "Count by 2s, one jump for each pair. 2, 4, 6, 8, 10, 12."
+      - ask: "Leo has 7 ten-peso coins. How much money does he have?"
+        choices: ["17 pesos", "70 pesos", "60 pesos"]
+        answer: "70 pesos"
+        why: "Count by 10s, one jump for each coin. 10, 20, 30, 40, 50, 60, 70."
+      - ask: "A box has 100 pencils. How many pencils are in 4 boxes?"
+        choices: ["400", "104", "140"]
+        answer: "400"
+        why: "Count by 100s, one jump for each box. 100, 200, 300, 400."
+      - ask: "Each hand has 5 fingers. How many fingers are on 8 hands?"
+        choices: ["13", "35", "40"]
+        answer: "40"
+        why: "Count by 5s, one jump for each hand. 5, 10, 15, 20, 25, 30, 35, 40."
+      - ask: "Mina counts by 5s. She writes 20, 25, 30, 40, 45. Which number did she miss?"
+        choices: ["25", "35", "50"]
+        answer: "35"
+        why: "We say 20, 25, 30, 35, 40, 45. Mina missed 35."

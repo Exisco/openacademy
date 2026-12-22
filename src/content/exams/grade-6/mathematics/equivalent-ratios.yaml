@@ -1,0 +1,124 @@
+plan: equivalent-ratios
+minutes: 12
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Make equivalent ratios"
+    questions:
+      - ask: "Which ratio is equivalent to 2 : 7?"
+        choices: ["4 : 9", "6 : 21", "7 : 2", "3 : 8"]
+        answer: "6 : 21"
+        why: "Multiply both parts by 3. 2 × 3 = 6 and 7 × 3 = 21."
+      - ask: "Which ratio is equivalent to 3 : 5?"
+        choices: ["5 : 7", "6 : 8", "5 : 3", "12 : 20"]
+        answer: "12 : 20"
+        why: "Multiply both parts by 4. 3 × 4 = 12 and 5 × 4 = 20."
+      - ask: "Which ratio is equivalent to 1 : 4?"
+        choices: ["5 : 20", "2 : 5", "4 : 1", "5 : 8"]
+        answer: "5 : 20"
+        why: "Multiply both parts by 5. 1 × 5 = 5 and 4 × 5 = 20."
+      - ask: "Which ratio is equivalent to 5 : 8?"
+        choices: ["6 : 9", "8 : 5", "10 : 16", "10 : 13"]
+        answer: "10 : 16"
+        why: "Multiply both parts by 2. 5 × 2 = 10 and 8 × 2 = 16."
+      - ask: "Which ratio is equivalent to 4 : 3?"
+        choices: ["3 : 4", "28 : 21", "8 : 7", "5 : 4"]
+        answer: "28 : 21"
+        why: "Multiply both parts by 7. 4 × 7 = 28 and 3 × 7 = 21."
+      - ask: "Which ratio is **not** equivalent to 2 : 3?"
+        choices: ["4 : 6", "10 : 15", "4 : 5", "8 : 12"]
+        answer: "4 : 5"
+        why: "4 : 5 comes from adding 2 to both parts. The others come from multiplying both parts by the same number."
+  - name: "Write ratios in simplest form"
+    questions:
+      - ask: "What is 18 : 24 in simplest form?"
+        choices: ["9 : 12", "6 : 8", "2 : 3", "3 : 4"]
+        answer: "3 : 4"
+        why: "Divide both parts by 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4."
+      - ask: "What is 10 : 25 in simplest form?"
+        choices: ["2 : 5", "5 : 2", "1 : 15", "1 : 5"]
+        answer: "2 : 5"
+        why: "Divide both parts by 5. 10 ÷ 5 = 2 and 25 ÷ 5 = 5."
+      - ask: "What is 32 : 8 in simplest form?"
+        choices: ["1 : 4", "16 : 4", "4 : 1", "8 : 2"]
+        answer: "4 : 1"
+        why: "Divide both parts by 8. 32 ÷ 8 = 4 and 8 ÷ 8 = 1. Keep the order."
+      - ask: "What is 21 : 35 in simplest form?"
+        choices: ["3 : 7", "3 : 5", "7 : 5", "5 : 3"]
+        answer: "3 : 5"
+        why: "Divide both parts by 7. 21 ÷ 7 = 3 and 35 ÷ 7 = 5."
+      - ask: "What is 16 : 20 in simplest form?"
+        choices: ["8 : 10", "2 : 5", "5 : 4", "4 : 5"]
+        answer: "4 : 5"
+        why: "Divide both parts by 4. 16 ÷ 4 = 4 and 20 ÷ 4 = 5."
+      - ask: "What is 45 : 27 in simplest form?"
+        choices: ["5 : 3", "15 : 9", "3 : 5", "9 : 7"]
+        answer: "5 : 3"
+        why: "Divide both parts by 9. 45 ÷ 9 = 5 and 27 ÷ 9 = 3."
+  - name: "Find the missing number"
+    questions:
+      - ask: |
+          Find the missing number.
+          5 : 6 = 20 : ___
+        choices: ["21", "24", "30", "26"]
+        answer: "24"
+        why: "5 × 4 = 20, so multiply 6 by 4 too. 6 × 4 = 24."
+      - ask: |
+          Find the missing number.
+          3 : 8 = ___ : 40
+        choices: ["35", "11", "15", "24"]
+        answer: "15"
+        why: "8 × 5 = 40, so multiply 3 by 5 too. 3 × 5 = 15."
+      - ask: |
+          Find the missing number.
+          14 : 21 = 2 : ___
+        choices: ["3", "9", "7", "19"]
+        answer: "3"
+        why: "14 ÷ 7 = 2, so divide 21 by 7 too. 21 ÷ 7 = 3."
+      - ask: |
+          Find the missing number.
+          7 : 4 = 42 : ___
+        choices: ["39", "28", "36", "24"]
+        answer: "24"
+        why: "7 × 6 = 42, so multiply 4 by 6 too. 4 × 6 = 24."
+      - ask: |
+          Find the missing number.
+          36 : 48 = ___ : 4
+        choices: ["4", "3", "9", "6"]
+        answer: "3"
+        why: "48 ÷ 12 = 4, so divide 36 by 12 too. 36 ÷ 12 = 3."
+      - ask: |
+          Find the missing number.
+          9 : ___ = 27 : 30
+        choices: ["12", "6", "10", "15"]
+        answer: "10"
+        why: "27 ÷ 3 = 9, so divide 30 by 3 too. 30 ÷ 3 = 10."
+  - name: "Use ratios"
+    questions:
+      - ask: "A cook uses 2 cups of rice for every 3 cups of water. How many cups of water are needed for 8 cups of rice?"
+        choices: ["9 cups", "12 cups", "11 cups", "16 cups"]
+        answer: "12 cups"
+        why: "2 × 4 = 8, so multiply 3 by 4 too. 3 × 4 = 12."
+      - ask: "A class has 16 girls and 20 boys. What is the ratio of girls to boys in simplest form?"
+        choices: ["4 : 5", "5 : 4", "4 : 9", "8 : 10"]
+        answer: "4 : 5"
+        why: "16 : 20 is girls to boys. Divide both parts by 4 to get 4 : 5."
+      - ask: "A drink uses 1 cup of calamansi juice for every 4 cups of water. How much juice is needed for 12 cups of water?"
+        choices: ["9 cups", "48 cups", "4 cups", "3 cups"]
+        answer: "3 cups"
+        why: "4 × 3 = 12, so multiply 1 by 3 too. 1 × 3 = 3."
+      - ask: "Are 4 : 10 and 6 : 15 equivalent?"
+        choices: ["No, because 4 + 2 = 6 but 10 + 2 is not 15", "No, because 15 is larger than 10", "Yes, because both simplify to 2 : 5", "Yes, because both parts are even"]
+        answer: "Yes, because both simplify to 2 : 5"
+        why: "Divide 4 and 10 by 2, and 6 and 15 by 3. Both give 2 : 5."
+      - ask: "Are 3 : 4 and 5 : 6 equivalent?"
+        choices: ["No, because their simplest forms are different", "No, because 5 is an odd number", "Yes, because 2 was added to both parts", "Yes, because both parts are one apart"]
+        answer: "No, because their simplest forms are different"
+        why: "Both are already in simplest form and they are different. Adding the same number to both parts changes the comparison."
+      - ask: "There are 6 red beads and 9 blue beads in a bracelet. A longer one uses the same ratio and has 15 blue beads. How many red beads does it have?"
+        choices: ["12", "10", "9", "18"]
+        answer: "10"
+        why: "6 : 9 is 2 : 3 in simplest form. 3 × 5 = 15, so there are 2 × 5 = 10 red beads."

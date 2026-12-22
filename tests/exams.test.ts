@@ -66,6 +66,12 @@ describe.each(files)('%s', (file) => {
     if ('plan' in exam) expect(file.endsWith(`/${exam.plan}.yaml`)).toBe(true);
     for (const q of all) for (const text of [q.ask, q.why, ...q.choices]) expect(() => renderLessonText(text, 'en')).not.toThrow();
   });
+  it('spreads the right answers over the choices', () => {
+    if (!('plan' in exam)) return;
+    const first = all.filter((q) => q.choices[0] === q.answer).length;
+    expect(first).toBeGreaterThan(all.length / 6);
+    expect(first).toBeLessThan(all.length / 1.8);
+  });
   it('has the right answer wherever it can be worked out', () => {
     for (const q of all) {
       const worked = workOut(q.plan, q.ask, q.choices);

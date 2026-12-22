@@ -1,0 +1,111 @@
+plan: roots-and-shoots
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the part"
+    questions:
+      - ask: |
+          Which letter shows the roots?
+
+          ```picture
+          plant letters
+          ```
+        choices: ["A", "B", "D"]
+        answer: "D"
+        why: "The roots are the thin parts under the ground."
+      - ask: |
+          Which letter shows a leaf?
+
+          ```picture
+          plant letters
+          ```
+        choices: ["B", "C", "D"]
+        answer: "B"
+        why: "B points to a leaf. C is the stem and D is the roots."
+      - ask: |
+          Which letter shows the stem?
+
+          ```picture
+          plant letters
+          ```
+        choices: ["A", "C", "D"]
+        answer: "C"
+        why: "The stem holds up the leaves and the flower."
+      - ask: |
+          Which letter shows the flower?
+
+          ```picture
+          plant letters
+          ```
+        choices: ["A", "B", "C"]
+        answer: "A"
+        why: "A points to the flower, at the top of the plant."
+      - ask: |
+          Which letter shows a part of the root system?
+
+          ```picture
+          plant letters
+          ```
+        choices: ["A", "C", "D"]
+        answer: "D"
+        why: "D is the roots. A, B and C are parts of the shoot system."
+      - ask: "Which list has only parts of the shoot system?"
+        choices: ["roots, stem, leaves", "stem, leaves, flowers", "roots, flowers, leaves"]
+        answer: "stem, leaves, flowers"
+        why: "The stem, leaves and flowers are in the shoot system. The roots are in the root system."
+  - name: "What each part does"
+    questions:
+      - ask: "Which part takes in water and minerals from the soil?"
+        choices: ["the leaves", "the flowers", "the roots"]
+        answer: "the roots"
+        why: "The roots are in the soil. They take in water and minerals."
+      - ask: "Which part makes food for the plant?"
+        choices: ["the leaves", "the roots", "the flowers"]
+        answer: "the leaves"
+        why: "The leaves make food using sunlight, water and air."
+      - ask: "Which part carries water from the roots to the leaves?"
+        choices: ["the flowers", "the stem", "the soil"]
+        answer: "the stem"
+        why: "Water moves up through the stem to the leaves."
+      - ask: "Which part makes seeds?"
+        choices: ["the leaves", "the roots", "the flowers"]
+        answer: "the flowers"
+        why: "The flowers make seeds, so new plants can grow."
+      - ask: "Which part holds the plant in the soil?"
+        choices: ["the roots", "the leaves", "the flowers"]
+        answer: "the roots"
+        why: "The roots hold the plant so it does not fall over."
+      - ask: "What does the stem do for the leaves?"
+        choices: ["It makes seeds for them", "It holds them up", "It hides them from the sun"]
+        answer: "It holds them up"
+        why: "The stem holds up the leaves and flowers."
+  - name: "Why the parts matter"
+    questions:
+      - ask: "A strong wind blows, but the mango tree does not fall. Which system helps it stay up the most?"
+        choices: ["the flowers", "the leaves", "the root system"]
+        answer: "the root system"
+        why: "The roots hold the tree in the soil."
+      - ask: "A goat eats all the leaves of a small plant. Why is this a problem for the plant?"
+        choices: ["It cannot make food", "It cannot take in water from the soil", "It has no more roots"]
+        answer: "It cannot make food"
+        why: "The leaves make the plant's food. The plant may die unless new leaves grow."
+      - ask: "We eat kamote, the thick part that grows under the ground. Which system is it from?"
+        choices: ["the shoot system", "the root system", "the flower"]
+        answer: "the root system"
+        why: "The kamote plant stores food in its roots."
+      - ask: "Why do the leaves need the roots?"
+        choices: ["Roots give them sunlight", "Roots make seeds", "Roots take in the water that leaves use to make food"]
+        answer: "Roots take in the water that leaves use to make food"
+        why: "Leaves cannot make food without water from the roots."
+      - ask: "Why do the roots need the leaves?"
+        choices: ["Leaves make the food that roots need", "Leaves hold the plant in the soil", "Leaves take in minerals from the soil"]
+        answer: "Leaves make the food that roots need"
+        why: "The roots cannot live without food from the leaves."
+      - ask: "You pull a weed and it is hard to take out. Why?"
+        choices: ["Its flowers are heavy", "Its roots hold it in the soil", "Its leaves are full of water"]
+        answer: "Its roots hold it in the soil"
+        why: "The roots hold a plant in the soil."

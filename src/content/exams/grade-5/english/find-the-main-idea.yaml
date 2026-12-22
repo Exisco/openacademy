@@ -1,0 +1,134 @@
+plan: find-the-main-idea
+minutes: 12
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the topic"
+    questions:
+      - ask: |
+          > Bamboo grows quickly. People use it to build houses and fences. They also make chairs, hats and flutes from it.
+
+          What is the topic of this paragraph?
+        choices: ["Houses", "Music", "Bamboo", "Hats"]
+        answer: "Bamboo"
+        why: "Every sentence tells something about bamboo."
+      - ask: |
+          > Bees visit many flowers each day. They carry pollen from flower to flower. They also make honey for their hive.
+
+          What is the topic of this paragraph?
+        choices: ["Honey", "Bees", "Flowers", "Gardens"]
+        answer: "Bees"
+        why: "Every sentence tells what bees do. Honey is only one part of it."
+      - ask: |
+          > Jeepneys carry many people to work and school. Some are painted in bright colors. Each one follows its own route.
+
+          What is the topic of this paragraph?
+        choices: ["Jeepneys", "Schools", "Colors", "Work"]
+        answer: "Jeepneys"
+        why: "Every sentence tells something about jeepneys."
+      - ask: |
+          > The library has shelves full of books. It has quiet tables for reading. A librarian helps you find what you need.
+
+          What is the topic of this paragraph?
+        choices: ["Tables", "Shelves", "Helping others", "The library"]
+        answer: "The library"
+        why: "Every sentence tells about something you find in the library."
+      - ask: "What is the topic of a paragraph?"
+        choices: ["Its last sentence", "What it is about", "Its longest word", "A fact in the middle"]
+        answer: "What it is about"
+        why: "The topic is what the paragraph is about. You can often name it in one or two words."
+      - ask: |
+          > Mangoes are sweet when they are ripe. Green mangoes taste sour. Some people dry mangoes and sell them in bags.
+
+          What is the topic of this paragraph?
+        choices: ["Bags", "Sour food", "Mangoes", "Selling"]
+        answer: "Mangoes"
+        why: "Every sentence tells something about mangoes."
+  - name: "Find the main idea"
+    questions:
+      - ask: |
+          > Washing your hands keeps you healthy. Soap and water take away germs. Clean hands also keep germs off your food.
+
+          What is the main idea?
+        choices: ["Soap smells good.", "Washing your hands keeps you healthy.", "Germs are on food.", "Water is clean."]
+        answer: "Washing your hands keeps you healthy."
+        why: "The other sentences explain how clean hands keep you healthy."
+      - ask: |
+          > The vendor arrives before dawn. She arranges the vegetables one by one. She stands all day and calls out to buyers. A vendor's work takes a lot of effort.
+
+          What is the main idea?
+        choices: ["The vendor arrives before dawn.", "Vegetables are arranged one by one.", "Buyers come all day.", "A vendor's work takes a lot of effort."]
+        answer: "A vendor's work takes a lot of effort."
+        why: "The last sentence states the main idea. The others are examples of the effort."
+      - ask: |
+          > Trees give us shade on hot days. Birds build nests in them. Their roots hold the soil when it rains hard.
+
+          No sentence states the main idea. Which one is it?
+        choices: ["Trees help people, animals and the land.", "Birds live in nests.", "Rain can be strong.", "Hot days are tiring."]
+        answer: "Trees help people, animals and the land."
+        why: "Each sentence gives a different way that trees help."
+      - ask: |
+          > Dogs can be good helpers. Some guard homes at night. Some lead people who cannot see. Others help find people who are lost.
+
+          What is the main idea?
+        choices: ["Some dogs guard homes.", "People get lost.", "Dogs can be good helpers.", "Dogs are awake at night."]
+        answer: "Dogs can be good helpers."
+        why: "The other sentences are examples of how dogs help."
+      - ask: |
+          > Lola plants tomatoes in old cans. She grows pechay in cut plastic bottles. She even has a pot of siling labuyo by the window.
+
+          No sentence states the main idea. Which one is it?
+        choices: ["Lola likes tomatoes best.", "Lola grows vegetables in many kinds of containers.", "Old cans are useful for cooking.", "Chili plants need a window."]
+        answer: "Lola grows vegetables in many kinds of containers."
+        why: "Each sentence names a plant and the container it grows in."
+      - ask: |
+          > At the fiesta, bands play in the streets. Families cook food to share. Children join games in the plaza. The whole town enjoys the fiesta together.
+
+          What is the main idea?
+        choices: ["Bands play in the streets.", "Children like games.", "Families cook a lot of food.", "The whole town enjoys the fiesta together."]
+        answer: "The whole town enjoys the fiesta together."
+        why: "The last sentence states the main idea. The others tell what different people do."
+  - name: "Find supporting details"
+    questions:
+      - ask: |
+          > Coconut trees are useful in many ways. People drink the water of the fruit. The leaves can be woven into baskets. The husk is made into rope.
+
+          Which one is a supporting detail?
+        choices: ["Coconut trees are useful in many ways.", "Baskets are easy to buy.", "The husk is made into rope.", "Trees are tall."]
+        answer: "The husk is made into rope."
+        why: "The husk made into rope is one example of how the tree is useful."
+      - ask: |
+          > Walking to school is good for you. It makes your legs strong. It gives you time to talk with friends.
+
+          Which detail supports the main idea?
+        choices: ["It makes your legs strong.", "Schools have many rooms.", "Walking to school is good for you.", "Friends are kind."]
+        answer: "It makes your legs strong."
+        why: "Strong legs are one reason that walking is good for you."
+      - ask: |
+          > Typhoons can cause a lot of damage. Strong winds break branches. Heavy rain floods the roads. Our school has a new roof.
+
+          Which sentence does **not** support the main idea?
+        choices: ["Strong winds break branches.", "Heavy rain floods the roads.", "Our school has a new roof."]
+        answer: "Our school has a new roof."
+        why: "The new roof does not tell about the damage that typhoons cause."
+      - ask: "What do supporting details do?"
+        choices: ["They name the writer.", "They explain the main idea with facts and examples.", "They end every paragraph.", "They change the topic."]
+        answer: "They explain the main idea with facts and examples."
+        why: "Supporting details are facts and examples that explain the main idea."
+      - ask: |
+          > Rain helps us in many ways. It fills the rice fields. It gives us water to drink. It cools the air.
+
+          Mia says the main idea is "It cools the air." Why is she wrong?
+        choices: ["That sentence is not true.", "That sentence is too long.", "That sentence is about summer.", "That sentence tells only one way that rain helps."]
+        answer: "That sentence tells only one way that rain helps."
+        why: "It is one detail. The main idea covers all the ways that rain helps."
+      - ask: |
+          Main idea: **Our barangay keeps its river clean.**
+
+          Which detail supports it?
+        choices: ["Neighbors pick up trash from the river every Saturday.", "The river is long.", "Some people like to swim.", "Our barangay has a basketball court."]
+        answer: "Neighbors pick up trash from the river every Saturday."
+        why: "Picking up trash is one way the barangay keeps the river clean."

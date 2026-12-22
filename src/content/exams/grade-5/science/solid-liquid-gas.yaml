@@ -1,0 +1,86 @@
+plan: solid-liquid-gas
+minutes: 10
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sort by state of matter"
+    questions:
+      - ask: "Which of these is a liquid?"
+        choices: ["A wooden chair", "Vinegar in a bottle", "Air in a ball", "A stone"]
+        answer: "Vinegar in a bottle"
+        why: "Vinegar takes the shape of its bottle and keeps the same amount of space."
+      - ask: "Which of these is a gas?"
+        choices: ["Cooking oil", "An ice cube", "A pencil", "The air inside a bicycle tire"]
+        answer: "The air inside a bicycle tire"
+        why: "Air spreads out to fill the whole tire, so it is a gas."
+      - ask: "Which of these is a solid?"
+        choices: ["A metal spoon", "Soy sauce", "Water in a glass", "The air in a balloon"]
+        answer: "A metal spoon"
+        why: "A spoon keeps its own shape and takes up the same amount of space."
+      - ask: "What state of matter is an ice cube in the freezer?"
+        choices: ["Liquid", "Gas", "Solid"]
+        answer: "Solid"
+        why: "The ice cube keeps its own shape while it is frozen, so it is a solid."
+      - ask: "What state of matter is rubbing alcohol in a bottle?"
+        choices: ["Solid", "Liquid", "Gas"]
+        answer: "Liquid"
+        why: "It takes the shape of its bottle, and the amount stays the same."
+      - ask: "Which list has one solid, one liquid and one gas, in that order?"
+        choices: ["Water, stone, air", "Stone, air, water", "Stone, water, air", "Air, water, stone"]
+        answer: "Stone, water, air"
+        why: "A stone is a solid, water is a liquid and air is a gas."
+  - name: "Use shape and space as clues"
+    questions:
+      - ask: "What does a liquid do when you pour it into another container?"
+        choices: ["It keeps its old shape", "It takes the shape of the new container", "It spreads out to fill any container", "It becomes a gas"]
+        answer: "It takes the shape of the new container"
+        why: "A liquid takes the shape of its container, but the amount of space it takes up stays the same."
+      - ask: "Which clue tells you that something is a gas?"
+        choices: ["It keeps its own shape", "It is always cold", "It stays at the bottom of its container", "It spreads out to fill its whole container"]
+        answer: "It spreads out to fill its whole container"
+        why: "A gas has no shape of its own. It spreads out to fill its container."
+      - ask: "Which clue tells you that something is a solid?"
+        choices: ["It keeps its own shape", "It takes the shape of its container", "It fills its whole container", "It can always be poured"]
+        answer: "It keeps its own shape"
+        why: "A solid keeps its own shape wherever you put it."
+      - ask: "You pour all the water from a tall glass into a wide bowl. What stays the same?"
+        choices: ["The shape of the water", "The amount of space the water takes up", "The height of the water", "Nothing stays the same"]
+        answer: "The amount of space the water takes up"
+        why: "Water is a liquid. Its shape changes, but the space it takes up does not."
+      - ask: "Something changes shape when you move it to a new cup, but it takes up the same amount of space. What is it?"
+        choices: ["A solid", "A gas", "A liquid"]
+        answer: "A liquid"
+        why: "Only a liquid takes the shape of its container and keeps the same amount of space."
+      - ask: "You move a coin from a cup to a plate. What happens to its shape?"
+        choices: ["It spreads out over the plate", "It stays the same", "It fills the plate", "It becomes round like the plate"]
+        answer: "It stays the same"
+        why: "A coin is a solid, so it keeps its own shape."
+  - name: "Tricky cases"
+    questions:
+      - ask: "Ben says salt is a liquid because he can pour it. Is he right?"
+        choices: ["Yes, because anything you can pour is a liquid", "Yes, because salt fills its container", "No, because salt is a gas", "No, because each grain keeps its own shape"]
+        answer: "No, because each grain keeps its own shape"
+        why: "You can pour salt, but each grain keeps its own shape. Salt is a solid."
+      - ask: "A bottle looks empty and has its cap on. What is inside?"
+        choices: ["Nothing at all", "Air, which is a gas", "Air, which is a liquid", "Water, which is a liquid"]
+        answer: "Air, which is a gas"
+        why: "You cannot see air, but it fills the bottle. Air is a gas."
+      - ask: "What state of matter is dry sand?"
+        choices: ["Solid", "Liquid", "Gas"]
+        answer: "Solid"
+        why: "Each grain of sand keeps its own shape, so sand is a solid."
+      - ask: "What is a blown-up balloon made of?"
+        choices: ["A gas skin with a solid inside", "A liquid skin with a gas inside", "A solid skin with a gas inside", "Only a gas"]
+        answer: "A solid skin with a gas inside"
+        why: "The skin of the balloon is a solid. The air inside is a gas."
+      - ask: "How can you notice air even if you cannot see it?"
+        choices: ["It moves the leaves and pushes a kite", "It makes a puddle on the floor", "It keeps its own shape on a table", "It can be stacked in a pile"]
+        answer: "It moves the leaves and pushes a kite"
+        why: "Moving air is wind. It can move leaves and push a kite."
+      - ask: "Uncooked rice takes the shape of the cup you pour it into. Why is it still a solid?"
+        choices: ["Because it is white", "Because it can be cooked", "Because each grain keeps its own shape", "Because it fills the whole cup like air"]
+        answer: "Because each grain keeps its own shape"
+        why: "Look at one grain. It keeps its own shape, so rice is a solid."

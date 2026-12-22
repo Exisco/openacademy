@@ -1,0 +1,131 @@
+plan: kinds-of-angles
+minutes: 8
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the angle in a picture"
+    questions:
+      - ask: |
+          What kind of angle is this?
+
+          ```picture
+          angles 90
+          ```
+        choices: ["acute", "obtuse", "right"]
+        answer: "right"
+        why: "It looks like the corner of a sheet of paper, and it is marked with a small square. It is a right angle."
+      - ask: |
+          What kind of angle is this?
+
+          ```picture
+          angles 40
+          ```
+        choices: ["acute", "right", "obtuse"]
+        answer: "acute"
+        why: "It is smaller than the corner of a sheet of paper, so it is acute."
+      - ask: |
+          What kind of angle is this?
+
+          ```picture
+          angles 140
+          ```
+        choices: ["acute", "obtuse", "right"]
+        answer: "obtuse"
+        why: "It opens wider than the corner of a sheet of paper, so it is obtuse."
+      - ask: |
+          Which angle is obtuse?
+
+          ```picture
+          angles 90 125 50
+          ```
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B opens wider than a right angle. A is a right angle and C is acute."
+      - ask: |
+          Which angle is acute?
+
+          ```picture
+          angles 35 110 90
+          ```
+        choices: ["A", "B", "C"]
+        answer: "A"
+        why: "A is smaller than a right angle. B is obtuse and C is a right angle."
+      - ask: |
+          Which angle is a right angle?
+
+          ```picture
+          angles 60 145 90
+          ```
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: "C looks like the corner of a sheet of paper. A is acute and B is obtuse."
+  - name: "Name the angle from its size"
+    questions:
+      - ask: "What kind of angle measures 85 degrees?"
+        choices: ["right", "acute", "obtuse"]
+        answer: "acute"
+        why: "85 is less than 90, so the angle is acute."
+      - ask: "What kind of angle measures 100 degrees?"
+        choices: ["obtuse", "acute", "right"]
+        answer: "obtuse"
+        why: "100 is more than 90, so the angle is obtuse."
+      - ask: "What kind of angle measures 90 degrees?"
+        choices: ["acute", "obtuse", "right"]
+        answer: "right"
+        why: "A right angle measures 90 degrees."
+      - ask: "What kind of angle measures 12 degrees?"
+        choices: ["obtuse", "acute", "right"]
+        answer: "acute"
+        why: "12 is less than 90, so the angle is acute."
+      - ask: "What kind of angle measures 165 degrees?"
+        choices: ["obtuse", "right", "acute"]
+        answer: "obtuse"
+        why: "165 is more than 90 and less than a straight line, so the angle is obtuse."
+      - ask: "Which of these is the size of an acute angle?"
+        choices: ["90 degrees", "130 degrees", "48 degrees"]
+        answer: "48 degrees"
+        why: "An acute angle is less than 90 degrees. Only 48 is less than 90."
+  - name: "Angles around you"
+    questions:
+      - ask: |
+          What kind of angle do the hands of the clock make?
+
+          ```picture
+          clock 3:00
+          ```
+        choices: ["acute", "right", "obtuse"]
+        answer: "right"
+        why: "At 3:00 the hands make a square corner. It is a right angle."
+      - ask: |
+          What kind of angle do the hands of the clock make?
+
+          ```picture
+          clock 1:00
+          ```
+        choices: ["acute", "obtuse", "right"]
+        answer: "acute"
+        why: "At 1:00 the hands are close together. The angle is smaller than a right angle, so it is acute."
+      - ask: |
+          What kind of angle do the hands of the clock make?
+
+          ```picture
+          clock 4:00
+          ```
+        choices: ["right", "acute", "obtuse"]
+        answer: "obtuse"
+        why: "At 4:00 the hands open wider than they do at 3:00. The angle is obtuse."
+      - ask: "You put the corner of a sheet of paper on an angle. The angle opens wider than the paper's corner. What kind is it?"
+        choices: ["acute", "obtuse", "right"]
+        answer: "obtuse"
+        why: "The paper's corner is a right angle. An angle that opens wider is obtuse."
+      - ask: "Ana draws a right angle. Then she makes its two lines longer. What happens to the angle?"
+        choices: ["It stays a right angle", "It becomes obtuse", "It becomes acute"]
+        answer: "It stays a right angle"
+        why: "The length of the lines does not change the angle. Only the opening matters."
+      - ask: "What kind of angle is each corner of a square?"
+        choices: ["acute", "obtuse", "right"]
+        answer: "right"
+        why: "Each corner of a square looks like the corner of a sheet of paper. It is a right angle."

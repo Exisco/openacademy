@@ -1,0 +1,112 @@
+plan: 24-hour-time
+minutes: 10
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "From 12-hour to 24-hour time"
+    questions:
+      - ask: "What is **6:30 a.m.** in 24-hour time?"
+        choices: ["18:30", "06:30", "16:30", "00:30"]
+        answer: "06:30"
+        why: "From 1:00 a.m. to 11:59 a.m., keep the hour and write two digits. 6:30 a.m. is 06:30."
+      - ask: "What is **2:15 p.m.** in 24-hour time?"
+        choices: ["02:15", "12:15", "14:15", "16:15"]
+        answer: "14:15"
+        why: "After 1:00 p.m., add 12 to the hour. 2 + 12 = 14, so 2:15 p.m. is 14:15."
+      - ask: "What is **11:50 p.m.** in 24-hour time?"
+        choices: ["23:50", "11:50", "21:50", "22:50"]
+        answer: "23:50"
+        why: "Add 12 to the hour. 11 + 12 = 23, so 11:50 p.m. is 23:50."
+      - ask: "What is **8:05 p.m.** in 24-hour time?"
+        choices: ["08:05", "18:05", "22:05", "20:05"]
+        answer: "20:05"
+        why: "Add 12 to the hour. 8 + 12 = 20, so 8:05 p.m. is 20:05."
+      - ask: "What is **9:10 a.m.** in 24-hour time?"
+        choices: ["19:10", "09:10", "21:10", "90:10"]
+        answer: "09:10"
+        why: "It is morning, so keep the hour and write two digits. 9:10 a.m. is 09:10."
+      - ask: "What is **5:45 p.m.** in 24-hour time?"
+        choices: ["05:45", "15:45", "17:45", "19:45"]
+        answer: "17:45"
+        why: "Add 12 to the hour. 5 + 12 = 17, so 5:45 p.m. is 17:45."
+  - name: "From 24-hour to 12-hour time"
+    questions:
+      - ask: "What is **08:40** in 12-hour time?"
+        choices: ["4:08 a.m.", "8:40 p.m.", "8:40 a.m.", "10:40 a.m."]
+        answer: "8:40 a.m."
+        why: "The hour is less than 12, so it is morning. 08:40 is 8:40 a.m."
+      - ask: "What is **13:00** in 12-hour time?"
+        choices: ["1:00 p.m.", "1:00 a.m.", "3:00 p.m.", "11:00 a.m."]
+        answer: "1:00 p.m."
+        why: "13 − 12 = 1. It is in the afternoon, so 13:00 is 1:00 p.m."
+      - ask: "What is **19:35** in 12-hour time?"
+        choices: ["9:35 p.m.", "7:35 a.m.", "5:35 p.m.", "7:35 p.m."]
+        answer: "7:35 p.m."
+        why: "19 − 12 = 7. It is in the evening, so 19:35 is 7:35 p.m."
+      - ask: "What is **23:20** in 12-hour time?"
+        choices: ["1:20 p.m.", "11:20 p.m.", "11:20 a.m.", "3:20 a.m."]
+        answer: "11:20 p.m."
+        why: "23 − 12 = 11. It is at night, so 23:20 is 11:20 p.m."
+      - ask: "What is **15:05** in 12-hour time?"
+        choices: ["5:05 p.m.", "3:05 a.m.", "3:05 p.m.", "5:15 p.m."]
+        answer: "3:05 p.m."
+        why: "15 − 12 = 3. It is in the afternoon, so 15:05 is 3:05 p.m."
+      - ask: "What is **10:55** in 12-hour time?"
+        choices: ["10:55 a.m.", "10:55 p.m.", "12:55 p.m.", "2:55 p.m."]
+        answer: "10:55 a.m."
+        why: "The hour is less than 12, so it is morning. At night, 10:55 p.m. would be 22:55."
+  - name: "Noon and midnight"
+    questions:
+      - ask: "What is **12:25 a.m.** in 24-hour time?"
+        choices: ["12:25", "00:25", "24:25", "01:25"]
+        answer: "00:25"
+        why: "Just after midnight, change 12 to 00. 12:25 a.m. is 00:25."
+      - ask: "What is **12:50 p.m.** in 24-hour time?"
+        choices: ["00:50", "24:50", "12:50", "02:50"]
+        answer: "12:50"
+        why: "From noon to 12:59 p.m., keep the hour. 12:50 p.m. is 12:50."
+      - ask: "What is **00:05** in 12-hour time?"
+        choices: ["12:05 a.m.", "12:05 p.m.", "1:05 a.m.", "10:05 p.m."]
+        answer: "12:05 a.m."
+        why: "The hour 00 is just after midnight. 00:05 is 12:05 a.m."
+      - ask: "What is **12:10** in 12-hour time?"
+        choices: ["12:10 a.m.", "2:10 p.m.", "10:10 a.m.", "12:10 p.m."]
+        answer: "12:10 p.m."
+        why: "12:10 in 24-hour time is just after noon, so it is 12:10 p.m."
+      - ask: "Carlo says 12:15 p.m. is 24:15. What should he write?"
+        choices: ["00:15", "12:15", "02:15", "24:15 is right"]
+        answer: "12:15"
+        why: "He added 12 to 12. From noon to 12:59 p.m., the hour stays 12."
+      - ask: "What is **00:45** in 12-hour time?"
+        choices: ["12:45 p.m.", "10:45 a.m.", "12:45 a.m.", "1:45 a.m."]
+        answer: "12:45 a.m."
+        why: "The hour 00 is just after midnight. 00:45 is 12:45 a.m."
+  - name: "Tickets and timetables"
+    questions:
+      - ask: "A bus to Baguio leaves at 9:45 p.m. What time is on the 24-hour timetable?"
+        choices: ["09:45", "19:45", "21:45", "22:45"]
+        answer: "21:45"
+        why: "9 + 12 = 21, so 9:45 p.m. is 21:45."
+      - ask: "A ferry ticket says 16:05. What time is that on a 12-hour clock?"
+        choices: ["4:05 p.m.", "6:05 p.m.", "4:05 a.m.", "2:05 p.m."]
+        answer: "4:05 p.m."
+        why: "16 − 12 = 4. It is in the afternoon, so the time is 4:05 p.m."
+      - ask: "A clinic closes at 17:00. What time is that on a 12-hour clock?"
+        choices: ["7:00 p.m.", "5:00 a.m.", "3:00 p.m.", "5:00 p.m."]
+        answer: "5:00 p.m."
+        why: "17 − 12 = 5. It is in the afternoon, so the clinic closes at 5:00 p.m."
+      - ask: "A trip starts at 10:30 a.m. and ends at 14:00. How long is the trip?"
+        choices: ["4 hours and 30 minutes", "3 hours and 30 minutes", "3 hours", "2 hours and 30 minutes"]
+        answer: "3 hours and 30 minutes"
+        why: "10:30 a.m. is 10:30. From 10:30 to 13:30 is 3 hours, and to 14:00 is 30 minutes more."
+      - ask: "A movie starts at 18:15 and ends at 20:00. How long is the movie?"
+        choices: ["2 hours and 15 minutes", "2 hours", "1 hour and 45 minutes", "1 hour and 15 minutes"]
+        answer: "1 hour and 45 minutes"
+        why: "From 18:15 to 19:15 is 1 hour, and to 20:00 is 45 minutes more."
+      - ask: "A shop is open from 08:00 to 20:00. Mia arrives at 8:30 p.m. Is the shop open?"
+        choices: ["No, it closed at 8:00 p.m.", "No, it closed at 6:00 p.m.", "Yes, it closes at 10:00 p.m.", "Yes, it closes at 9:00 p.m."]
+        answer: "No, it closed at 8:00 p.m."
+        why: "20 − 12 = 8, so the shop closes at 8:00 p.m. Mia is 30 minutes late."
