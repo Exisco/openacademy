@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.env
+.env.*
+!.env.example
+*-debug.log
+.firebase/
+service-account*.json
+.DS_Store

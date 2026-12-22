@@ -1,0 +1,88 @@
+---
+plan: unang-tunog
+minutes: 15
+materials: "Papel at lapis"
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+---
+
+## Objective
+
+Pakikinggan natin ang unang tunog ng salita.
+
+## Prior knowledge
+
+Kaya mong sabihin ang pangalan ng mga bagay sa paligid mo.
+
+## Explanation
+
+Sabihin: **mangga**.
+
+```picture
+words mango
+```
+
+Ano ang una mong narinig? **Mmm**. Ang unang tunog ay **/m/**.
+
+Sabihin: **bola**.
+
+```picture
+words ball
+```
+
+Ang unang tunog ay **/b/**.
+
+## Worked examples
+
+Pareho ba ang unang tunog ng **bahay** at **bituin**?
+
+```picture
+words house star
+```
+
+**B**-ahay. **B**-ituin.
+
+Oo! Pareho silang nagsisimula sa **/b/**.
+
+## Practice
+
+1. Ano ang unang tunog ng **puno**?
+   ```picture
+   words tree
+   ```
+2. Ano ang unang tunog ng **araw**?
+   ```picture
+   words sun
+   ```
+3. Alin ang nagsisimula sa **/b/**?
+   ```picture
+   words mango house egg
+   ```
+
+## Self-check
+
+1. Pareho ba ang unang tunog ng **isda** at **itlog**?
+2. Pareho ba ang unang tunog ng **bola** at **puno**?
+3. Magsabi ng isang salitang nagsisimula sa **/m/**.
+
+## Answer key
+
+**Ikaw naman!**
+
+1. /p/
+2. /a/
+3. bahay
+
+**Kaya mo na ba?**
+
+1. Oo. Pareho silang nagsisimula sa /i/.
+2. Hindi. Ang bola ay /b/. Ang puno ay /p/.
+3. Halimbawa: mata, mesa, manok.
+
+## Note for the parent or facilitator
+
+Sabihin ang tunog at hindi ang pangalan ng titik. Ang tunog ng m ay "mmm", hindi "em" o "ma".
+
+Maglaro habang naglalakad: "May nakikita akong nagsisimula sa /b/." Hayaang hulaan ng bata.

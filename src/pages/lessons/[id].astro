@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getSubject, plannedLessons } from '../../curriculum/catalogue';
+import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
+import { isDemo, site } from '../../config/site';
+import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
+import { renderLessonText } from '../../lessons/render';
+
+export async function getStaticPaths() {
+  const lessons = await getLessons();
+  const order = plannedLessons.map((p) => p.id);
+  lessons.sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
+  return lessons.map((lesson) => {
+    const siblings = lessons.filter((l) => l.plan.level === lesson.plan.level && l.plan.subject === lesson.plan.subject);
+    return { params: { id: lesson.plan.id }, props: { lesson, next: siblings[siblings.indexOf(lesson) + 1] } };
+  });
+}
+const { lesson, next } = Astro.props as { lesson: Lesson; next?: Lesson };
+const { plan, facts, parts } = lesson;
+const level = getLevel(plan.level);
+const subject = getSubject(plan.subject);
+const headings = headingsFor(level.reading, plan.language);
+const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
+const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
+const ui = plan.language === 'fil'
+  ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin' }
+  : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson' };
+const reviewed = facts.review.status === 'approved';
+---
+<Base title={plan.title} description={parts.objective} noindex={!reviewed}>
+  <article class="lesson container-narrow py-8 md:py-12" data-reading={level.reading}>
+    <p class="no-print text-ui"><a class="link" href={`/${level.id}/#${subject.id}`}>{level.name}, {subject.name}</a></p>
+    <h1 class="lesson-title mt-4" lang={plan.language}>{plan.title}</h1>
+    <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 pb-8 text-ui text-ink-3">
+      <span>{level.name}, {subject.name}</span><span>{languageNames[plan.language]}</span>
+      <span lang={plan.language}>{facts.minutes} {ui.minutes}</span><span lang={plan.language}>{facts.materials}</span>
+    </p>
+    <div lang={plan.language}>
+      {body.map((key) => (
+        <section class="lesson-part"><h2>{headings[key]}</h2><div class="lesson-text" set:html={html(key)} /></section>
+      ))}
+      <section class="lesson-part">
+        <h2>{headings.answerKey}</h2>
+        <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={html('answerKey')} /></details>
+      </section>
+      <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
+    </div>
+
+    {next && (
+      <p class="no-print mt-8"><a class="btn h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
+    )}
+
+    <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
+    <dl class="record mt-4">
+      <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
+      <div class="record-row"><dt class="label">Reviewed by</dt><dd>{facts.review.status === 'approved' ? `${facts.review.reviewer}, ${facts.review.date.toLocaleDateString('en-PH', { dateStyle: 'long', timeZone: 'UTC' })}` : 'No teacher has reviewed this lesson yet.'}</dd></div>
+      <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
+      <div class="record-row"><dt class="label">Competency</dt><dd>{plan.competency.text} <span class="text-ink-3">DepEd MATATAG {subject.name}, {level.name}, Quarter {plan.quarter}{plan.competency.code && `, ${plan.competency.code}`}</span></dd></div>
+    </dl>
+    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this lesson</button>}
+    <p class="mt-6 hidden text-ui print:block">{site.name}</p>
+  </article>
+</Base>
+<script>
+  // Answers stay folded on screen but must appear on paper.
+  const answers = document.querySelector<HTMLDetailsElement>('.answers');
+  let wasOpen = false;
+  addEventListener('beforeprint', () => { if (answers) { wasOpen = answers.open; answers.open = true; } });
+  addEventListener('afterprint', () => { if (answers) answers.open = wasOpen; });
+  document.getElementById('print')?.addEventListener('click', () => print());
+</script>

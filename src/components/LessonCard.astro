@@ -1,0 +1,12 @@
+---
+import { languageNames } from '../curriculum/levels';
+import { lessonUrl, type Lesson } from '../lessons/library';
+interface Props { lesson: Lesson; heading?: 'h2' | 'h3' | 'h4' }
+const { lesson, heading: Heading = 'h3' } = Astro.props;
+---
+<li class="card">
+  <Heading class="card-title" lang={lesson.plan.language}><a class="card-link" href={lessonUrl(lesson.plan.id)}>{lesson.plan.title}</a></Heading>
+  <p class="label">{languageNames[lesson.plan.language]}</p>
+  <p class="card-desc" lang={lesson.plan.language}>{lesson.parts.objective}</p>
+  <p class="card-meta mt-auto"><span>{lesson.facts.minutes} minutes</span><span lang={lesson.plan.language}>{lesson.facts.materials}</span></p>
+</li>

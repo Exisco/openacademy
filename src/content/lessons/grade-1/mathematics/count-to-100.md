@@ -1,0 +1,85 @@
+---
+plan: count-to-100
+minutes: 20
+materials: "Paper and pencil"
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+---
+
+## Objective
+
+We will count from 1 to 100.
+
+## Prior knowledge
+
+You can count from 1 to 10. Say it out loud: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!
+
+## Explanation
+
+Read this chart with your finger. Start at 1. Go across.
+
+```picture
+chart 1 50
+```
+
+At the end of a row, go down to the next row.
+
+Now keep going!
+
+```picture
+chart 51 100
+```
+
+Look at the last box in each row: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.
+
+## Worked examples
+
+What comes after 29?
+
+Look at the chart. After 29 is **30**.
+
+What comes before 45?
+
+Look at the chart. Before 45 is **44**.
+
+We can count down too: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.
+
+## Practice
+
+1. What comes after 15?
+2. What comes after 39?
+3. What comes before 70?
+4. Count from 56 to 65. Say it out loud.
+5. Count down from 20 to 10.
+
+## Self-check
+
+Write the missing number.
+
+1. 7, 8, ___, 10
+2. 48, 49, ___, 51
+3. 97, 98, 99, ___
+
+## Answer key
+
+**Your turn!**
+
+1. 16
+2. 40
+3. 69
+4. 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+5. 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10
+
+**Can you do it?**
+
+1. 9
+2. 50
+3. 100
+
+## Note for the parent or facilitator
+
+Do a little each day. Counting to 30 well is better than rushing to 100. The hard part is usually the change from one row to the next, such as 29 to 30 or 59 to 60, so practise those more.
+
+Count real things too: steps, spoons, or stones.

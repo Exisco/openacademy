@@ -1,0 +1,33 @@
+// Builds a clickable copy of the site that works from any folder: every address
+// becomes relative and names its index.html. The teacher area runs in demo mode.
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix, relative } from 'node:path';
+
+const out = 'dist-preview';
+execFileSync('npx', ['astro', 'build', '--outDir', out], {
+  stdio: 'inherit',
+  env: { ...process.env, PUBLIC_DEMO: '1' },
+});
+
+const about =
+  '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, and a teacher area with invitation-code sign-up and lesson drafting that runs on sample data.">';
+
+const files = readdirSync(out, { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile() && /\.(html|css)$/.test(f.name))
+  .map((f) => join(f.parentPath, f.name));
+
+for (const file of files) {
+  const from = dirname(relative(out, file));
+  const toRelative = (address) => {
+    const [path, hash] = address.split('#');
+    const target = path.endsWith('/') ? `${path}index.html` : path;
+    return posix.relative(`/${from}`, target) + (hash ? `#${hash}` : '');
+  };
+  const text = readFileSync(file, 'utf8')
+    .replace(/((?:href|src)=")(\/[^/"][^"]*|\/)(")/g, (_, a, address, b) => a + toRelative(address) + b)
+    .replace(/(url\(["']?)(\/[^/"')][^"')]*)/g, (_, a, address) => a + toRelative(address));
+  const isHome = relative(out, file) === 'index.html';
+  writeFileSync(file, isHome ? text.replace('</title>', `</title>${about}`) : text);
+}
+console.log(`Preview ready in ${out}/`);

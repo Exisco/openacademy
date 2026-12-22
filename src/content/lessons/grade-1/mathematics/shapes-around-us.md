@@ -1,0 +1,101 @@
+---
+plan: shapes-around-us
+minutes: 15
+materials: "Paper and pencil"
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+---
+
+## Objective
+
+We will name three shapes: triangle, square and rectangle.
+
+## Prior knowledge
+
+You can see many shapes at home. A door has a shape. A window has a shape.
+
+## Explanation
+
+This is a **triangle**. It has 3 sides.
+
+```picture
+shapes triangle
+```
+
+This is a **square**. It has 4 sides. All the sides are the same length.
+
+```picture
+shapes square
+```
+
+This is a **rectangle**. It has 4 sides too. Here, 2 sides are long and 2 sides are short.
+
+```picture
+shapes rectangle
+```
+
+A shape can be big or small. A shape can turn. It is still the same shape!
+
+## Worked examples
+
+Look at this shape. Count the sides: 1, 2, 3.
+
+```picture
+shapes triangle-turned
+```
+
+It has 3 sides. It is a **triangle**. It just turned!
+
+Now look at this one. Count the sides: 1, 2, 3, 4.
+
+```picture
+shapes square-turned
+```
+
+It has 4 sides, all the same length. It is a **square**.
+
+## Practice
+
+1. Which one is a triangle?
+   ```picture
+   shapes rectangle triangle circle
+   ```
+2. Which one is a square?
+   ```picture
+   shapes square triangle rectangle
+   ```
+3. Which two are rectangles?
+   ```picture
+   shapes rectangle triangle rectangle-tall
+   ```
+
+## Self-check
+
+1. How many sides does a triangle have?
+2. Which one is a triangle?
+   ```picture
+   shapes square-turned circle triangle-turned
+   ```
+3. Draw one square on your paper.
+
+## Answer key
+
+**Your turn!**
+
+1. B
+2. A
+3. A and C
+
+**Can you do it?**
+
+1. 3 sides
+2. C
+3. The drawing has 4 sides, all about the same length.
+
+## Note for the parent or facilitator
+
+Walk around the house together and look for shapes: a door, a tile, a folded cloth. Ask, "How many sides? Are the sides the same?"
+
+A square is a special kind of rectangle. Your child does not need to know this yet, but it is not wrong if they notice it.

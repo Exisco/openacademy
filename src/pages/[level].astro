@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import LessonCard from '../components/LessonCard.astro';
+import { plannedLessons, subjectsFor } from '../curriculum/catalogue';
+import { levels, type Level } from '../curriculum/levels';
+import { getLessons } from '../lessons/library';
+
+export function getStaticPaths() {
+  return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
+}
+const { level } = Astro.props as { level: Level };
+const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
+const order = plannedLessons.map((p) => p.id);
+const groups = subjectsFor(level.id).map((subject) => ({
+  subject,
+  quarters: ([1, 2, 3, 4] as const)
+    .map((quarter) => {
+      const planned = plannedLessons.filter((p) => p.level === level.id && p.subject === subject.id && p.quarter === quarter);
+      const ready = lessons
+        .filter((l) => planned.includes(l.plan))
+        .sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
+      return { quarter, ready, waiting: planned.filter((p) => !ready.some((l) => l.plan === p)) };
+    })
+    .filter((q) => q.ready.length || q.waiting.length),
+}));
+---
+<Base title={`${level.name} lessons`} description={`Free ${level.name} lessons to read or print. No account needed.`}>
+  <div class="masthead py-10!">
+    <div class="container-page">
+      <h1 class="masthead-title">{level.name} lessons</h1>
+      <p class="masthead-lede">{level.ages}. Pick a lesson and start. All you need is paper and a pencil.</p>
+      <ul class="mt-5 flex flex-wrap gap-3">
+        {groups.map(({ subject }) => <li><a class="btn btn-ghost bg-white!" href={`#${subject.id}`}>{subject.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  {groups.map(({ subject, quarters }) => (
+    <section id={subject.id} aria-labelledby={`${subject.id}-title`} class="border-t border-rule py-10 md:py-12">
+      <div class="container-page">
+        <h2 id={`${subject.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{subject.name}</h2>
+        {quarters.map(({ quarter, ready, waiting }) => (
+          <div class="mt-8">
+            <h3 class="text-section font-semibold">Quarter {quarter}</h3>
+            {ready.length > 0 && <ul class="lesson-grid mt-4">{ready.map((lesson) => <LessonCard lesson={lesson} heading="h4" />)}</ul>}
+            {waiting.length > 0 && (
+              <p class="mt-4 max-w-[70ch] text-small text-ink-3">
+                Still to be written: {waiting.map((p, i) => <>{i > 0 && ', '}<span lang={p.language}>{p.title}</span></>)}.
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

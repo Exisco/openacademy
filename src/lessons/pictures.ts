@@ -1,0 +1,162 @@
+/**
+ * Line pictures for lessons, drawn from one short line of text so teachers never
+ * upload images and pages stay light. Every picture prints in black and white.
+ *
+ *   ```picture
+ *   count mango 5
+ *   ```
+ */
+import type { Language } from '../curriculum/levels';
+
+const INK = '#0c1b33';
+const TINT = 'var(--picture-fill, #ffd15c)';
+const attrs = `fill="${TINT}" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+
+/** Each object is drawn in a 48 by 48 box. */
+const objects = {
+  mango: { en: ['mango', 'mangoes'], fil: 'mangga', art: '<path d="M30 11c9 4 13 14 8 22-5 9-17 11-25 6C5 34 5 25 11 20c6-6 11-13 19-9z"/><path d="M30 11c0-4 2-6 5-7M31 9c4-3 8-3 11-1-3 3-7 4-11 1z"/>' },
+  egg: { en: ['egg', 'eggs'], fil: 'itlog', art: '<path d="M24 5c8 0 14 13 14 22 0 10-6 16-14 16S10 37 10 27C10 18 16 5 24 5z"/>' },
+  fish: { en: ['fish', 'fish'], fil: 'isda', art: '<path d="M4 24c6-11 20-14 30-3l9-8v22l-9-8C24 38 10 35 4 24z"/><circle cx="13" cy="22" r="1.5" fill="#0c1b33"/><path d="M20 17c3 4 3 10 0 14" fill="none"/>' },
+  star: { en: ['star', 'stars'], fil: 'bituin', art: '<path d="m24 5 6 12 13 2-9.500 9.500 2 13.500-11.500-6-11.500 6 2-13.500L5 19l13-2z"/>' },
+  ball: { en: ['ball', 'balls'], fil: 'bola', art: '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6v36M11 11c7 7 7 19 0 26M37 11c-7 7-7 19 0 26" fill="none"/>' },
+  house: { en: ['house', 'houses'], fil: 'bahay', art: '<path d="M9 22v20h30V22"/><path d="M4 24 24 6l20 18z"/><path d="M20 42V30h8v12"/>' },
+  tree: { en: ['tree', 'trees'], fil: 'puno', art: '<path d="M21 28h6l2 16H19z"/><path d="M24 4c7 0 10 4 10 8 5 1 7 5 6 9-1 5-5 8-10 8H18c-5 0-9-3-10-8-1-4 1-8 6-9 0-4 3-8 10-8z"/>' },
+  sun: { en: ['sun', 'suns'], fil: 'araw', art: '<circle cx="24" cy="24" r="10"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3 3M35 35l3 3M10 38l3-3M35 13l3-3"/>' },
+  umbrella: { en: ['umbrella', 'umbrellas'], fil: 'payong', art: '<path d="M4 25C5 13 13 7 24 7s19 6 20 18c-4-4-9-4-13 0-4-4-10-4-14 0-4-4-9-4-13 0z"/><path d="M24 23v15c0 6-8 6-8 0" fill="none"/><path d="M24 7V4"/>' },
+} as const;
+
+type ObjectName = keyof typeof objects;
+
+const shapes = {
+  triangle: '<path d="M24 6 44 42H4z"/>',
+  'triangle-turned': '<path d="M6 8 42 20 14 42z"/>',
+  square: '<path d="M8 8h32v32H8z"/>',
+  'square-turned': '<path d="M24 3 45 24 24 45 3 24z"/>',
+  rectangle: '<path d="M2 13h44v22H2z"/>',
+  'rectangle-tall': '<path d="M14 2h20v44H14z"/>',
+  circle: '<circle cx="24" cy="24" r="20"/>',
+} as const;
+
+type ShapeName = keyof typeof shapes;
+
+export class PictureError extends Error {}
+
+const escape = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+const at = (x: number, y: number, art: string) => `<g transform="translate(${x} ${y})" ${attrs}>${art}</g>`;
+
+const text = (x: number, y: number, s: string, size = 22) =>
+  `<text x="${x}" y="${y}" text-anchor="middle" font-family="Andika, sans-serif" font-size="${size}" fill="${INK}">${escape(s)}</text>`;
+
+const svg = (w: number, h: number, label: string, body: string) =>
+  `<div class="picture"><svg viewBox="0 0 ${w} ${h}" style="max-width:${w * 1.25}px" role="img" aria-label="${escape(label)}">${body}</svg></div>`;
+
+function objectName(word: string | undefined): ObjectName {
+  if (word && Object.hasOwn(objects, word)) return word as ObjectName;
+  throw new PictureError(`Unknown object "${word ?? ''}". Use one of: ${Object.keys(objects).join(', ')}.`);
+}
+
+function amount(word: string | undefined, min = 1, max = 20): number {
+  const n = Number(word);
+  if (!Number.isInteger(n) || n < min || n > max)
+    throw new PictureError(`"${word ?? ''}" must be a whole number from ${min} to ${max}.`);
+  return n;
+}
+
+function named(name: ObjectName, n: number, lang: Language) {
+  const o = objects[name];
+  return lang === 'fil' ? `${n} ${o.fil}` : `${n} ${o.en[n === 1 ? 0 : 1]}`;
+}
+
+/** Rows of five, always five wide, so objects stay the same size and sets compare fairly. */
+function group(name: ObjectName, n: number, crossed = 0) {
+  const step = 54;
+  let body = '';
+  for (let i = 0; i < n; i++) {
+    const x = (i % 5) * step + 3;
+    const y = Math.floor(i / 5) * step + 3;
+    body += at(x, y, objects[name].art);
+    if (i >= n - crossed) body += `<path d="M${x + 3} ${y + 45} ${x + 45} ${y + 3}" stroke="${INK}" stroke-width="3.5"/>`;
+  }
+  return { body, w: 5 * step, h: Math.ceil(n / 5) * step };
+}
+
+export function renderPicture(source: string, lang: Language): string {
+  const [kind, ...args] = source.trim().split(/\s+/);
+
+  switch (kind) {
+    case 'count': {
+      const name = objectName(args[0]);
+      const n = amount(args[1]);
+      const g = group(name, n);
+      return svg(g.w, g.h, named(name, n, lang), g.body);
+    }
+    case 'takeaway': {
+      const name = objectName(args[0]);
+      const n = amount(args[1]);
+      const gone = amount(args[2], 1, n);
+      const g = group(name, n, gone);
+      const label = lang === 'fil' ? `${named(name, n, lang)}, ${gone} ang may guhit` : `${named(name, n, lang)}, ${gone} crossed out`;
+      return svg(g.w, g.h, label, g.body);
+    }
+    case 'groups': {
+      const name = objectName(args[0]);
+      const a = amount(args[1]);
+      const b = amount(args[2]);
+      const left = group(name, a);
+      const right = group(name, b);
+      const h = Math.max(left.h, right.h);
+      const lw = left.w + 12;
+      const rw = right.w + 12;
+      const box = (x: number, w: number, inner: string) =>
+        `<rect x="${x + 1}" y="1" width="${w - 2}" height="${h + 10}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4"/><g transform="translate(${x + 6} 6)">${inner}</g>`;
+      const and = lang === 'fil' ? 'at' : 'and';
+      return svg(lw + rw + 24, h + 12, `${named(name, a, lang)} ${and} ${named(name, b, lang)}`, box(0, lw, left.body) + box(lw + 24, rw, right.body));
+    }
+    case 'shapes': {
+      if (!args.length) throw new PictureError('Name at least one shape.');
+      const names = args.map((a) => {
+        if (!Object.hasOwn(shapes, a)) throw new PictureError(`Unknown shape "${a}". Use one of: ${Object.keys(shapes).join(', ')}.`);
+        return a as ShapeName;
+      });
+      const lettered = names.length > 1;
+      const body = names
+        .map((n, i) => at(i * 66 + 9, 3, shapes[n]) + (lettered ? text(i * 66 + 33, 76, String.fromCharCode(65 + i), 18) : ''))
+        .join('');
+      const label = names.map((n, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + n.replace('-', ', ')).join('; ');
+      return svg(names.length * 66, lettered ? 84 : 54, label, body);
+    }
+    case 'words': {
+      const names = args.map(objectName);
+      if (!names.length) throw new PictureError('Name at least one object.');
+      const word = (n: ObjectName) => (lang === 'fil' ? objects[n].fil : objects[n].en[0]);
+      const body = names.map((n, i) => at(i * 104 + 28, 3, objects[n].art) + text(i * 104 + 52, 78, word(n), 20)).join('');
+      return svg(names.length * 104, 88, names.map(word).join(', '), body);
+    }
+    case 'boxes': {
+      // One box per syllable: boxes ba-hay
+      const syllables = (args[0] ?? '').split('-').filter(Boolean);
+      if (!syllables.length) throw new PictureError('Write a word with dashes, for example ba-hay.');
+      const body = syllables
+        .map((s, i) => `<rect x="${i * 88 + 2}" y="2" width="80" height="48" fill="${TINT}" stroke="${INK}" stroke-width="2"/>${text(i * 88 + 42, 34, s, 24)}`)
+        .join('');
+      return svg(syllables.length * 88, 52, syllables.join(', '), body);
+    }
+    case 'chart': {
+      const from = amount(args[0], 1, 100);
+      const to = amount(args[1], from, 100);
+      const first = Math.floor((from - 1) / 10);
+      let body = '';
+      for (let n = from; n <= to; n++) {
+        const x = ((n - 1) % 10) * 44 + 1;
+        const y = (Math.floor((n - 1) / 10) - first) * 40 + 1;
+        body += `<rect x="${x}" y="${y}" width="44" height="40" fill="${n % 10 === 0 ? TINT : 'none'}" stroke="${INK}"/>${text(x + 22, y + 28, String(n), 21)}`;
+      }
+      const rows = Math.floor((to - 1) / 10) - first + 1;
+      return svg(442, rows * 40 + 2, lang === 'fil' ? `Mga bilang ${from} hanggang ${to}` : `Numbers ${from} to ${to}`, body);
+    }
+    default:
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes or chart.`);
+  }
+}
