@@ -1,0 +1,78 @@
+---
+/**
+ * Mission and vision are drafts until Ian approves them. Say only what is true today:
+ * no partners, endorsements, registrations or results that don't exist (docs/PRODUCT.md).
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const promises = [
+  ['Always free', 'No account, no fees and no ads. We don\'t track learners or ask for their names.'],
+  ['Made for the simplest phone', 'Pages are light, so they open on a weak signal. Lessons also print clearly in black and white.'],
+  ['Teachers have the final say', 'AI can help write a lesson, but it never teaches the child. We mark a lesson as reviewed only after a teacher has checked it.'],
+  ['Honest labels', 'Every lesson says who wrote it, who reviewed it and how AI was used.'],
+  ['Independent', 'We are not a government website and we take no government money. Supporters will have no say over what lessons teach.'],
+];
+---
+<Base title="About" description="Why we're building OpenAcademy, our mission and our vision.">
+  <section class="masthead-hero on-navy">
+    <div class="container-page">
+      <h1 class="masthead-title">Why we're building OpenAcademy</h1>
+      <p class="masthead-lede">A good lesson should reach every Filipino child, even one with a borrowed phone, a weak signal or only a printed page.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" class="py-12 md:py-16">
+    <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 id="why-title" class="text-section font-semibold">The problem</h2>
+      <div class="prose-oa">
+        <p>Many Filipino teachers now prepare lessons with the help of AI. Most of that work stays in their own files and helps only their own class.</p>
+        <p>The children who need good lessons most are often the least able to use AI themselves. Some share one phone with the whole family. Some have no data. Some are out of school. Many learn beside a parent who wants to help but isn't sure how.</p>
+        <p>We want to bring the two together. Teachers turn their work into short, clear lessons that other teachers check, and any family can open or print them for free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Our mission and vision" class="border-y border-rule bg-paper-2 py-12 md:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-section font-semibold">Our mission</h2>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">To help Filipino teachers share clear, carefully checked lessons that any child can use for free, on a phone or on paper.</p>
+      </div>
+      <div>
+        <h2 class="text-section font-semibold">Our vision</h2>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">A Philippines where every child can learn from a good lesson, wherever they live and whatever their family can afford.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="promise-title" class="py-12 md:py-16">
+    <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 id="promise-title" class="text-section font-semibold">What we hold to</h2>
+      <dl class="divide-y divide-rule border-y border-rule">
+        {promises.map(([name, text]) => (
+          <div class="grid gap-1 py-4 md:grid-cols-[16rem_1fr] md:gap-6">
+            <dt class="text-body font-semibold text-ink">{name}</dt>
+            <dd class="max-w-[60ch] text-body">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="now-title" class="border-t border-rule py-12 md:py-16">
+    <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 id="now-title" class="text-section font-semibold">Where we are now</h2>
+      <div>
+        <div class="prose-oa">
+          <p>We are just starting, with a few lessons in reading, language and mathematics for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.</p>
+          <p>Next, we are inviting teachers to write and review.</p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a class="btn" href="/#grades">See the lessons</a>
+          <a class="btn btn-ghost" href="/teachers/">For teachers<Icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
