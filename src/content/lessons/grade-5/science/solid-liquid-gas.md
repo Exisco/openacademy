@@ -2,7 +2,7 @@
 plan: solid-liquid-gas
 minutes: 20
 materials: "Paper, pencil, a glass and water"
-author: OpenAcademy team
+author: openacademy-team
 aiUse: drafted
 review:
   status: pending

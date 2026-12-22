@@ -21,3 +21,8 @@ it.each(pages)('%s is light and loads nothing from other sites', (page) => {
 it.each(pages)('%s has no script written into the page, which the security policy blocks', (page) => {
   expect(readFileSync(join('dist', page), 'utf8')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
+
+it('has no sample people, who belong only in the preview', () => {
+  expect(pages.length).toBeGreaterThan(0);
+  expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
+});

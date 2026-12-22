@@ -1,0 +1,28 @@
+---
+/** Everyone with published work. Says so plainly while no teacher has joined yet. */
+import { countWorks, type Profile } from '../contributors/credits';
+interface Props { profiles: Profile[] }
+const { profiles } = Astro.props;
+---
+<div class="masthead py-10!">
+  <div class="container-page">
+    <h1 class="masthead-title">Contributors</h1>
+    <p class="masthead-lede">The people who write and review our lessons and practice exams. Open a name to see their work.</p>
+  </div>
+</div>
+<div class="container-page py-10 md:py-12">
+  {profiles.every((p) => p.person.team) && (
+    <p class="mb-8 max-w-[60ch] text-body">No teacher has published or reviewed a lesson here yet. The first one will be listed on this page. <a class="link" href="/teachers/#request">Ask for an invitation</a>.</p>
+  )}
+  <ul class="divide-y divide-rule border-y border-rule">
+    {profiles.map(({ person, wrote, reviewed }) => (
+      <li class="grid gap-1 py-4 md:grid-cols-[1fr_1.5fr] md:items-baseline md:gap-6">
+        <h2 class="text-title font-semibold"><a class="link inline-block py-1" href={person.href}>{person.name}</a></h2>
+        <p class="flex flex-wrap gap-x-6 text-small">
+          {wrote.length > 0 && <span>Wrote {countWorks(wrote)}</span>}
+          {reviewed.length > 0 && <span>Reviewed {countWorks(reviewed.map((r) => r.work))}</span>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</div>

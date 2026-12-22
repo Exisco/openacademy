@@ -43,6 +43,7 @@ export interface LessonFacts {
   plan: string;
   minutes: number;
   materials: string;
+  /** A contributor id, never a teacher's account name. */
   author: string;
   aiUse: AiUse;
 }
@@ -57,7 +58,7 @@ export function toMarkdown(facts: LessonFacts, text: LessonParts): string {
     `plan: ${facts.plan}`,
     `minutes: ${facts.minutes}`,
     `materials: ${q(facts.materials)}`,
-    `author: ${q(facts.author)}`,
+    `author: ${facts.author}`,
     `aiUse: ${facts.aiUse}`,
     'review:',
     '  status: pending',

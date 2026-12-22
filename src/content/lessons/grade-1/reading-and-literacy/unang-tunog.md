@@ -2,7 +2,7 @@
 plan: unang-tunog
 minutes: 15
 materials: "Papel at lapis"
-author: OpenAcademy team
+author: openacademy-team
 aiUse: drafted
 review:
   status: pending

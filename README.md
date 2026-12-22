@@ -20,6 +20,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Subjects, lessons and DepEd competencies teachers can choose | `src/curriculum/catalogue.ts` |
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
+| People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
@@ -71,7 +72,7 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | --- | --- |
 | See lessons sent for review | `npm run admin -- drafts` |
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
-| Bring a lesson into the site | `npm run admin -- collect <lesson>` |
+| Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
 
 After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names at least one reviewer:
 
@@ -79,11 +80,25 @@ After `collect`, read the lesson, check it has a topic in `src/curriculum/catalo
 review:
   status: approved
   reviewers:
-    - name: Full Name
+    - id: their-public-name
       date: 2027-01-15
 ```
 
-Everyone on the list is shown on the lesson with the date. Use the public name each person chose, which can be a pen name. The writer can't be on it.
+Everyone on the list is shown on the lesson with the date. The writer can't be on it.
+
+### Contributors
+
+Writers and reviewers each have one file in `src/content/contributors/`, such as `their-public-name.yaml`:
+
+```yaml
+name: Their Public Name
+```
+
+Ask each person which name they want shown. It can be a pen name. If it is, name the file after the pen name too, because the file name is part of their page's address, and keep the real name out of commit messages. The file holds nothing else, so emails, licence numbers and schools stay private.
+
+Lessons and exams refer to people by file name, without `.yaml`. Each person's page at `/contributors/` then lists what they wrote and reviewed. Someone with no published work yet isn't listed.
+
+The preview has made-up people at `/samples/contributors/`, from `src/contributors/samples.ts`. The real site never includes them.
 
 ## Check it
 
