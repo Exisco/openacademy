@@ -2,7 +2,7 @@
 plan: count-to-100
 minutes: 20
 materials: "Paper and pencil"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

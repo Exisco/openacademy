@@ -2,7 +2,7 @@
 plan: how-plants-reproduce
 minutes: 25
 materials: "Paper and pencil"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

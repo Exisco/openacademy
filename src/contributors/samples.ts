@@ -4,7 +4,7 @@
  */
 import type { Contributor, Work } from './credits';
 
-const person = (id: string, name: string): Contributor => ({ id, name, team: false, href: `/samples/contributors/${id}/` });
+const person = (id: string, name: string): Contributor => ({ id, name, team: false, ai: false, href: `/samples/contributors/${id}/` });
 
 export const samplePeople = [
   person('sample-teacher-one', 'Sample Teacher One'),

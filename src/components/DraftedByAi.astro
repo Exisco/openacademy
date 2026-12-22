@@ -1,0 +1,27 @@
+---
+/** Says plainly that Mulat, our AI helper, drafted this page and whether a teacher has checked it. */
+import type { Contributor } from '../contributors/credits';
+import type { Language } from '../curriculum/levels';
+import type { Credits } from '../lessons/credits';
+interface Props { author: Contributor; review: Credits['review']; what: 'lesson' | 'exam'; language: Language; class?: string }
+const { author: { name }, review, what, language, class: extra } = Astro.props;
+const checked = review.status === 'approved';
+const words = {
+  en: {
+    who: `${name} is an AI helper, not a person.`,
+    did: what === 'lesson' ? `${name} wrote this lesson.` : `${name} wrote these questions and answers.`,
+    check: what === 'lesson'
+      ? checked ? 'A teacher has checked it.' : 'No teacher has checked it yet.'
+      : checked ? 'A teacher has checked them.' : 'No teacher has checked them yet.',
+  },
+  fil: {
+    who: `AI helper si ${name}, hindi tao.`,
+    did: what === 'lesson' ? `Si ${name} ang sumulat ng araling ito.` : `Si ${name} ang sumulat ng mga tanong at sagot na ito.`,
+    check: checked ? 'Nasuri na ito ng isang guro.' : 'Hindi pa ito nasusuri ng isang guro.',
+  },
+}[language];
+---
+<div class:list={['drafter', extra]} lang={language}>
+  <img src="/mulat.svg" width="120" height="120" alt="" />
+  <p><strong>{words.who}</strong> {words.did} {words.check}</p>
+</div>
