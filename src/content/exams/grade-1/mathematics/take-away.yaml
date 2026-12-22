@@ -1,0 +1,121 @@
+plan: take-away
+minutes: 5
+each: 2
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count what is left"
+    questions:
+      - ask: |
+          How many mangoes are left?
+
+          ```picture
+          takeaway mango 5 2
+          ```
+        choices: ["2", "3", "5"]
+        answer: "3"
+        why: "Count the mangoes with no line. 1, 2, 3. There are 3 left."
+      - ask: |
+          How many eggs are left?
+
+          ```picture
+          takeaway egg 8 3
+          ```
+        choices: ["5", "4", "3"]
+        answer: "5"
+        why: "Count the eggs with no line. 1, 2, 3, 4, 5. There are 5 left."
+      - ask: |
+          How many stars are left?
+
+          ```picture
+          takeaway star 4 1
+          ```
+        choices: ["1", "4", "3"]
+        answer: "3"
+        why: "Count the stars with no line. 1, 2, 3. There are 3 left."
+      - ask: |
+          How many fish are left?
+
+          ```picture
+          takeaway fish 6 4
+          ```
+        choices: ["4", "2", "3"]
+        answer: "2"
+        why: "Count the fish with no line. 1, 2. There are 2 left."
+      - ask: |
+          How many balls are left?
+
+          ```picture
+          takeaway ball 10 5
+          ```
+        choices: ["5", "6", "10"]
+        answer: "5"
+        why: "Count the balls with no line. 1, 2, 3, 4, 5. There are 5 left."
+      - ask: |
+          How many suns are left?
+
+          ```picture
+          takeaway sun 12 4
+          ```
+        choices: ["7", "9", "8"]
+        answer: "8"
+        why: "Count the suns with no line. 1, 2, 3, 4, 5, 6, 7, 8. There are 8 left."
+  - name: "Subtract the numbers"
+    questions:
+      - ask: "5 − 3 = ___"
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "Start with 5. Take away 3. 2 are left."
+      - ask: "9 − 2 = ___"
+        choices: ["7", "8", "6"]
+        answer: "7"
+        why: "Start with 9. Take away 2. 7 are left."
+      - ask: "7 − 1 = ___"
+        choices: ["7", "5", "6"]
+        answer: "6"
+        why: "Start with 7. Take away 1. 6 are left."
+      - ask: "10 − 4 = ___"
+        choices: ["5", "6", "7"]
+        answer: "6"
+        why: "Start with 10. Take away 4. 6 are left."
+      - ask: "8 − 5 = ___"
+        choices: ["3", "4", "2"]
+        answer: "3"
+        why: "Start with 8. Take away 5. 3 are left."
+      - ask: "15 − 5 = ___"
+        choices: ["5", "11", "10"]
+        answer: "10"
+        why: "Start with 15. Take away 5. 10 are left."
+  - name: "Take away stories"
+    questions:
+      - ask: "Ben has 7 balls. He gives 3 to Lena. How many balls does Ben have now?"
+        choices: ["3", "4", "5"]
+        answer: "4"
+        why: "7 − 3 = 4. Ben has 4 balls."
+      - ask: "Nanay has 6 eggs. She cooks 2. How many eggs are left?"
+        choices: ["4", "3", "8"]
+        answer: "4"
+        why: "6 − 2 = 4. There are 4 eggs left."
+      - ask: "There are 9 birds in a tree. 4 fly away. How many birds are left?"
+        choices: ["4", "6", "5"]
+        answer: "5"
+        why: "9 − 4 = 5. There are 5 birds left."
+      - ask: "Mia has 10 candies. She eats 1. How many candies are left?"
+        choices: ["11", "9", "8"]
+        answer: "9"
+        why: "10 − 1 = 9. There are 9 candies left."
+      - ask: "Tatay buys 12 bananas. We eat 6. How many bananas are left?"
+        choices: ["6", "7", "5"]
+        answer: "6"
+        why: "12 − 6 = 6. There are 6 bananas left."
+      - ask: |
+          Lito has 8 fish. He gives 2 away. Which one tells how many are left?
+
+          ```picture
+          takeaway fish 8 2
+          ```
+        choices: ["8 + 2", "2 + 8", "8 − 2"]
+        answer: "8 − 2"
+        why: "We take away 2 from 8. 8 − 2 = 6."

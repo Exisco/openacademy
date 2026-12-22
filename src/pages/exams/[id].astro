@@ -4,29 +4,38 @@ import ReviewedBy from '../../components/ReviewedBy.astro';
 import Listen from '../../components/Listen.astro';
 import Icon from '../../components/Icon.astro';
 import { getSubject } from '../../curriculum/catalogue';
-import { getLevel, languageNames } from '../../curriculum/levels';
+import { getLevel, headingsFor, languageNames } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
-import { getExams, type Exam } from '../../exams/library';
+import { examUrl, getExams, type Exam } from '../../exams/library';
 import { wordsFor } from '../../exams/words';
 import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
 
 export async function getStaticPaths() {
   const lessons = new Set((await getLessons()).map((l) => l.plan.id));
-  return (await getExams()).map((exam) => ({
+  const exams = await getExams();
+  return exams.map((exam) => ({
     params: { id: exam.id },
-    props: { exam, readable: exam.plans.filter((p) => lessons.has(p.id)).map((p) => p.id) },
+    props: {
+      exam,
+      readable: exam.plans.filter((p) => lessons.has(p.id)).map((p) => p.id),
+      lessonExams: Object.fromEntries(exams.flatMap((e) => (e.lesson ? [[e.lesson.id, e.id]] : []))),
+    },
   }));
 }
-const { exam, readable } = Astro.props as { exam: Exam; readable: string[] };
-const { facts, language } = exam;
-const { questions } = facts;
+const { exam, readable, lessonExams } = Astro.props as { exam: Exam; readable: string[]; lessonExams: Record<string, string> };
+const { facts, language, concepts, lesson, title } = exam;
+const questions = concepts.flatMap((c, concept) => c.questions.map((q) => ({ ...q, concept })));
+/** Practising one concept asks up to this many at a time. */
+const more = 5;
+const longestTry = Math.max(exam.length, lesson ? more : 0);
 const level = getLevel(exam.level);
 const subject = getSubject(exam.subject);
 const words = wordsFor(level.reading, language);
 const html = (text: string) => renderLessonText(text, language);
 const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace('{total}', String(questions.length));
 const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
+const adultTitle = headingsFor(level.reading, language).adultNote;
 const early = level.reading === 'early';
 const verdicts = [
   { result: 'right', icon: 'check', text: words.right },
@@ -34,13 +43,13 @@ const verdicts = [
   { result: 'unanswered', icon: 'x', text: words.unanswered },
 ] as const;
 ---
-<Base title={`${facts.title}, ${level.name} practice exam`} description={`A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`} noindex={facts.review.status !== 'approved'}>
-  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-language={language}>
-    <p class="no-print text-ui"><a class="link" href="/exams/">All practice exams</a></p>
-    <h1 class="lesson-title mt-4" lang={language}>{facts.title}</h1>
+<Base title={`${title}, ${level.name} practice exam`} description={`A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`} noindex={facts.review.status !== 'approved'}>
+  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-each={exam.each} data-more={more} data-language={language}>
+    <p class="no-print text-ui"><a class="link" href={`/exams/#${level.id}`}>{level.name} practice exams</a></p>
+    <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
     <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
       <span>{level.name}, {subject.name}</span>{exam.term && <span>Term {exam.term}</span>}<span>{languageNames[language]}</span>
-      <span>{questions.length} questions</span><span>About {facts.minutes} minutes, no timer</span>
+      <span>{exam.length} questions{lesson && ' each time'}</span><span>About {facts.minutes} minutes, no timer</span>
     </p>
     {facts.review.status === 'pending' && (
       <p class="notice notice-info mt-6"><Icon name="info" /><span>{facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.'}</span></p>
@@ -52,41 +61,49 @@ const verdicts = [
         <button type="button" class="btn btn-ghost exam-btn" id="restart" hidden>{words.again}</button>
       </div>
       <p class="mt-4 text-small">No name and no account. Your marks stay on this device, and you can take the exam as many times as you like.</p>
+      {lesson && <p class="mt-1 text-small" lang={language}>{words.newQuestions}</p>}
       <p id="listen-note" class="mt-3 max-w-[50ch] text-ui text-ink-3" role="status" lang={language} data-none={words.noVoice} data-install={words.installVoice} data-failed={words.voiceFailed} hidden></p>
-      <div class="lesson-adult mt-8"><h2>For the parent or facilitator</h2><p class="lesson-text">{facts.adultNote}</p></div>
+      <div class="lesson-adult mt-8"><h2 lang={language}>{adultTitle}</h2><p class="lesson-text" lang={language}>{facts.adultNote ?? words.adultNote}</p></div>
     </div>
 
     <section class="exam-marks mt-8" id="marks" aria-labelledby="marks-title" lang={language} hidden>
       <h2 id="marks-title" tabindex="-1">{words.marksTitle}</h2>
+      <p class="lesson-text" id="practised" hidden></p>
       <p class="exam-score" id="score" data-text={words.marks}></p>
-      <ol class="exam-tally" aria-hidden="true">{questions.map(() => <li><Icon name={early ? 'star' : 'check'} /></li>)}</ol>
+      <ol class="exam-tally" aria-hidden="true">{Array.from({ length: longestTry }, () => <li><Icon name={early ? 'star' : 'check'} /></li>)}</ol>
       {(['all', 'most', 'some'] as const).map((band) => <p class="lesson-text" data-band={band} hidden>{words.bands[band]}</p>)}
       <p class="no-print mt-6 flex flex-wrap gap-3">
-        <button type="button" class="btn exam-btn" id="again">{words.again}</button>
-        <a class="btn btn-ghost exam-btn" href="/exams/" lang="en">All practice exams</a>
+        <button type="button" class="btn exam-btn" id="again" data-again={words.again} data-more={words.more}>{words.again}</button>
+        <button type="button" class="btn btn-ghost exam-btn" id="whole" hidden>{words.whole}</button>
+        {lesson && readable.includes(lesson.id) && <a class="btn btn-ghost exam-btn" href={lessonUrl(lesson.id)}>{words.lesson}</a>}
+        {!lesson && <a class="btn btn-ghost exam-btn" href={`/exams/#${level.id}`} lang="en">{level.name} practice exams</a>}
       </p>
-      <h3 class="mt-8 text-section font-semibold">{words.topics}</h3>
-      <ul class="exam-topics">
-        {exam.plans.map((plan) => (
-          <li data-topic={plan.id}>
-            <span>{plan.title}</span>
-            <span data-topic-marks data-text={plainMarks[language]}></span>
-            {readable.includes(plan.id) && <a class="link no-print" href={lessonUrl(plan.id)} aria-label={`${words.lesson}: ${plan.title}`}>{words.lesson}</a>}
-          </li>
-        ))}
-      </ul>
+      <div id="topics">
+        <h3 class="mt-8 text-section font-semibold">{words.topics}</h3>
+        <ul class="exam-topics">
+          {concepts.map((concept, i) => (
+            <li data-topic={i}>
+              <span>{concept.name}</span>
+              <span data-topic-marks data-text={plainMarks[language]}></span>
+              {lesson && <button type="button" class="btn exam-more no-print" data-practise={i} data-name={concept.name} aria-label={`${words.more}: ${concept.name}`}>{words.more}</button>}
+              {!lesson && lessonExams[concept.plan.id] && <a class="btn btn-ghost exam-more no-print" href={examUrl(lessonExams[concept.plan.id])} aria-label={`${words.more}: ${concept.name}`}>{words.more}</a>}
+              {!lesson && readable.includes(concept.plan.id) && <a class="link no-print" href={lessonUrl(concept.plan.id)} aria-label={`${words.lesson}: ${concept.name}`}>{words.lesson}</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
-    <div class="lesson-steps" id="steps" lang={language} aria-label={facts.title}>
+    <div class="lesson-steps" id="steps" lang={language} aria-label={title}>
       <div class="lesson-progress no-print">
         <button type="button" id="step-close"><Icon name="x" />{words.close}</button>
-        <p>{facts.title}</p>
+        <p id="step-title" data-whole={title} data-practising={words.practising}>{title}</p>
         <progress id="step-bar" value="1" max="1" aria-hidden="true"></progress>
       </div>
       <div class="lesson-scroll" id="step-scroll">
         {questions.map((q, i) => (
-          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-plan={q.plan}>
-            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
+          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-concept={q.concept}>
+            <div class="lesson-head"><h2 tabindex="-1" data-text={words.question}>{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
             <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
             <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>
               {q.choices.map((choice, c) => (
@@ -104,11 +121,11 @@ const verdicts = [
           </section>
         ))}
         <section class="lesson-part exam-check no-print" data-step>
-          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2></div>
+          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2><Listen language={language} /></div>
           <p class="lesson-text" id="all-answered">{words.allAnswered}</p>
           <div id="skipped">
             <p class="lesson-text">{words.skipped}</p>
-            <p class="mt-4 flex flex-wrap gap-3">{questions.map((_, i) => <button type="button" class="btn btn-ghost exam-btn" data-go={i} aria-label={fill(words.question, i + 1)}>{i + 1}</button>)}</p>
+            <p class="mt-4 flex flex-wrap gap-3">{Array.from({ length: longestTry }, (_, i) => <button type="button" class="btn btn-ghost exam-btn" data-go={i}>{i + 1}</button>)}</p>
           </div>
         </section>
       </div>

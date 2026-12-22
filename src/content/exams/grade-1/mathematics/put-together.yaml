@@ -1,0 +1,121 @@
+plan: put-together
+minutes: 5
+each: 2
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count two groups"
+    questions:
+      - ask: |
+          How many eggs in all?
+
+          ```picture
+          groups egg 3 2
+          ```
+        choices: ["4", "5", "6"]
+        answer: "5"
+        why: "Start at 3. Count on. 4, 5. There are 5 eggs."
+      - ask: |
+          How many mangoes in all?
+
+          ```picture
+          groups mango 4 3
+          ```
+        choices: ["7", "6", "8"]
+        answer: "7"
+        why: "Start at 4. Count on. 5, 6, 7. There are 7 mangoes."
+      - ask: |
+          How many fish in all?
+
+          ```picture
+          groups fish 5 1
+          ```
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "Start at 5. Count on. 6. There are 6 fish."
+      - ask: |
+          How many balls in all?
+
+          ```picture
+          groups ball 5 4
+          ```
+        choices: ["8", "9", "10"]
+        answer: "9"
+        why: "Start at 5. Count on. 6, 7, 8, 9. There are 9 balls."
+      - ask: |
+          How many stars in all?
+
+          ```picture
+          groups star 8 3
+          ```
+        choices: ["11", "10", "12"]
+        answer: "11"
+        why: "Start at 8. Count on. 9, 10, 11. There are 11 stars."
+      - ask: |
+          How many suns in all?
+
+          ```picture
+          groups sun 6 6
+          ```
+        choices: ["10", "11", "12"]
+        answer: "12"
+        why: "Start at 6. Count on. 7, 8, 9, 10, 11, 12. There are 12 suns."
+  - name: "Add the numbers"
+    questions:
+      - ask: "3 + 3 = ___"
+        choices: ["5", "6", "7"]
+        answer: "6"
+        why: "Start at 3. Count on 3 more. 4, 5, 6."
+      - ask: "6 + 2 = ___"
+        choices: ["8", "7", "9"]
+        answer: "8"
+        why: "Start at 6. Count on 2 more. 7, 8."
+      - ask: "4 + 5 = ___"
+        choices: ["8", "10", "9"]
+        answer: "9"
+        why: "Start at 5. Count on 4 more. 6, 7, 8, 9."
+      - ask: "9 + 1 = ___"
+        choices: ["9", "10", "11"]
+        answer: "10"
+        why: "Start at 9. Count on 1 more. 10."
+      - ask: "7 + 4 = ___"
+        choices: ["11", "10", "12"]
+        answer: "11"
+        why: "Start at 7. Count on 4 more. 8, 9, 10, 11."
+      - ask: "10 + 5 = ___"
+        choices: ["14", "16", "15"]
+        answer: "15"
+        why: "Start at 10. Count on 5 more. 11, 12, 13, 14, 15."
+  - name: "Adding stories"
+    questions:
+      - ask: "There are 5 birds in a tree. 5 more birds come. How many birds in all?"
+        choices: ["5", "9", "10"]
+        answer: "10"
+        why: "5 + 5 = 10. There are 10 birds."
+      - ask: "Mia has 2 pencils. Nanay gives her 4 more. How many pencils does Mia have now?"
+        choices: ["6", "5", "7"]
+        answer: "6"
+        why: "2 + 4 = 6. Mia has 6 pencils."
+      - ask: "Ben sees 7 dogs and 2 cats. How many animals does he see?"
+        choices: ["8", "9", "10"]
+        answer: "9"
+        why: "7 + 2 = 9. Ben sees 9 animals."
+      - ask: "Lolo picks 8 mangoes. Then he picks 4 more. How many mangoes in all?"
+        choices: ["12", "11", "13"]
+        answer: "12"
+        why: "8 + 4 = 12. There are 12 mangoes."
+      - ask: |
+          There are 3 red balls and 5 blue balls. Which one tells how many in all?
+
+          ```picture
+          groups ball 3 5
+          ```
+        choices: ["5 + 5", "3 + 3", "3 + 5"]
+        answer: "3 + 5"
+        why: "There are 3 and 5. Put them together. 3 + 5 = 8."
+      - ask: "Lena has 6 shells. She finds 1 more. How many shells does she have now?"
+        choices: ["6", "7", "8"]
+        answer: "7"
+        why: "6 + 1 = 7. Lena has 7 shells."

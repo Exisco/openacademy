@@ -11,7 +11,7 @@ import { getLessons } from '../lessons/library';
 import { renderLessonText } from '../lessons/render';
 
 const lessons = await getLessons();
-const exams = await getExams();
+const mixedExams = (await getExams()).filter((e) => !e.lesson);
 const featured = ['which-has-more', 'ang-payong-ni-lena', 'words-that-rhyme', 'area-with-tiles', 'roots-and-shoots', 'equivalent-ratios'].map(
   (id) => lessons.find((l) => l.plan.id === id)!,
 );
@@ -87,7 +87,7 @@ const sampleB = renderLessonText('```picture\ncount mango 3\n```', 'en');
         <a class="arrow-link" href="/exams/">All practice exams<Icon name="arrow-right" /></a>
       </div>
       <p class="mt-3 max-w-[55ch] text-body">See your marks right away, and try again as often as you like.</p>
-      <ul class="lesson-grid mt-6">{exams.slice(0, 3).map((exam) => <ExamCard exam={exam} showLevel />)}</ul>
+      <ul class="lesson-grid mt-6">{mixedExams.slice(0, 3).map((exam) => <ExamCard exam={exam} showLevel />)}</ul>
     </div>
   </section>
 

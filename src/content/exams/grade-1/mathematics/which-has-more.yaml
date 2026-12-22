@@ -1,0 +1,116 @@
+plan: which-has-more
+minutes: 5
+each: 2
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Which group has more?"
+    questions:
+      - ask: |
+          Which box has more stars?
+
+          ```picture
+          groups star 7 4
+          ```
+        choices: ["The first box", "The second box"]
+        answer: "The first box"
+        why: "The first box has 7. The second box has 4. 7 is more than 4."
+      - ask: |
+          Which box has more eggs?
+
+          ```picture
+          groups egg 5 8
+          ```
+        choices: ["The first box", "The second box"]
+        answer: "The second box"
+        why: "The first box has 5. The second box has 8. 8 is more than 5."
+      - ask: |
+          Which box has less fish?
+
+          ```picture
+          groups fish 9 10
+          ```
+        choices: ["The first box", "The second box"]
+        answer: "The first box"
+        why: "The first box has 9. The second box has 10. 9 is less than 10."
+      - ask: |
+          Which box has less mangoes?
+
+          ```picture
+          groups mango 6 2
+          ```
+        choices: ["The first box", "The second box"]
+        answer: "The second box"
+        why: "The first box has 6. The second box has 2. 2 is less than 6."
+      - ask: |
+          Do the two boxes have the same number?
+
+          ```picture
+          groups ball 6 6
+          ```
+        choices: ["Yes, they are equal", "No, they are not equal"]
+        answer: "Yes, they are equal"
+        why: "Both boxes have 6. They are equal."
+      - ask: |
+          Do the two boxes have the same number?
+
+          ```picture
+          groups sun 5 4
+          ```
+        choices: ["Yes, they are equal", "No, they are not equal"]
+        answer: "No, they are not equal"
+        why: "The first box has 5. The second box has 4. They are not equal."
+  - name: "Which number is more?"
+    questions:
+      - ask: "Which number is more?"
+        choices: ["12", "9"]
+        answer: "12"
+        why: "When we count, we say 12 after 9. So 12 is more."
+      - ask: "Which number is more?"
+        choices: ["13", "16"]
+        answer: "16"
+        why: "When we count, we say 16 after 13. So 16 is more."
+      - ask: "Which number is more?"
+        choices: ["11", "20"]
+        answer: "20"
+        why: "When we count, we say 20 after 11. So 20 is more."
+      - ask: "Which number is the most?"
+        choices: ["8", "18", "10"]
+        answer: "18"
+        why: "18 comes last when we count. So 18 is the most."
+      - ask: "Ana has 11 shells. Ben has 14 shells. Who has more?"
+        choices: ["Ana", "Ben"]
+        answer: "Ben"
+        why: "14 is more than 11. Ben has more."
+      - ask: "Lito has 19 marbles. Mia has 17 marbles. Who has more?"
+        choices: ["Lito", "Mia"]
+        answer: "Lito"
+        why: "19 is more than 17. Lito has more."
+  - name: "Which number is less?"
+    questions:
+      - ask: "Which number is less?"
+        choices: ["15", "18"]
+        answer: "15"
+        why: "When we count, we say 15 before 18. So 15 is less."
+      - ask: "Which number is less?"
+        choices: ["12", "10"]
+        answer: "10"
+        why: "When we count, we say 10 before 12. So 10 is less."
+      - ask: "Which number is less?"
+        choices: ["7", "17"]
+        answer: "7"
+        why: "When we count, we say 7 before 17. So 7 is less."
+      - ask: "Which number is the least?"
+        choices: ["14", "9", "6"]
+        answer: "6"
+        why: "6 comes first when we count. So 6 is the least."
+      - ask: "Lena reads 8 pages. Carlo reads 13 pages. Who reads less?"
+        choices: ["Lena", "Carlo"]
+        answer: "Lena"
+        why: "8 is less than 13. Lena reads less."
+      - ask: "Which number is equal to 16?"
+        choices: ["6", "16", "19"]
+        answer: "16"
+        why: "Equal means the same. 16 is equal to 16."
