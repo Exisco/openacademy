@@ -13,7 +13,7 @@
 
   .exam .lesson-progress p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .btn.lesson-exam { height: auto; min-height: 3rem; font-size: var(--text-body); }
+  .btn.lesson-exam { height: auto; min-height: 3rem; font-size: var(--text-body); white-space: normal; }
   .lesson[data-reading="early"] .lesson-exam { min-height: 3.75rem; font: 700 1.375rem/1.2 var(--font-reading); }
 
   /* After finishing: the right choice, what the child chose, and why. */

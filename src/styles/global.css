@@ -564,6 +564,11 @@
   .lesson-text li + li { margin-top: 0.75rem; }
   .lesson-text table { border-collapse: collapse; }
   .lesson-text :is(th, td) { border: 1px solid var(--color-ink); padding: 0.375rem 0.75rem; text-align: left; }
+  /* Four columns must fit a small phone without cutting a word. */
+  @media (max-width: 30rem) {
+    .lesson-text table { font-size: 0.875em; line-height: 1.4; }
+    .lesson-text :is(th, td) { padding-inline: 0.375rem; }
+  }
   .lesson-text blockquote { border: 1px solid var(--color-rule-strong); padding: 1rem 1.25rem; }
   .lesson-text strong { font-weight: 700; }
   .lesson-text .picture { margin-block: 1.25rem; max-width: 34rem; }
