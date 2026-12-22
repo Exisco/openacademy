@@ -1,6 +1,6 @@
 import type { AiUse, LessonParts } from '../../lessons/format';
 
-export type TeacherStatus = 'active' | 'pending' | 'suspended';
+export type TeacherStatus = 'active' | 'suspended';
 export type TeachingStatus = 'public' | 'private' | 'retired';
 
 export interface Profile {
@@ -23,11 +23,26 @@ export interface InviteRequest {
   interests: string;
 }
 
+export interface WaitingRequest extends InviteRequest {
+  id: string;
+  askedAt: number;
+}
+
+/** An approved person's code. It works once, and only with this email. */
+export interface Invite {
+  code: string;
+  name: string;
+  email: string;
+  expiresAt: number;
+}
+
 export type Session =
   | { state: 'loading' }
   | { state: 'signed-out' }
   /** Has a login but never used an invitation code, so has no access. */
   | { state: 'needs-invite'; email: string }
+  /** Someone who approves requests. Made by hand, never through the site: see README.md. */
+  | { state: 'approver'; email: string }
   | { state: 'signed-in'; teacher: Teacher };
 
 export interface Draft {
@@ -50,7 +65,34 @@ export interface Backend {
   resetPassword(email: string): Promise<void>;
   listDrafts(): Promise<Draft[]>;
   saveDraft(draft: Draft): Promise<void>;
+  approvals: Approvals;
 }
+
+/** Only an approver can use these; firestore.rules refuses everyone else. */
+export interface Approvals {
+  list(): Promise<{ requests: WaitingRequest[]; invites: Invite[]; teachers: Teacher[] }>;
+  approve(request: WaitingRequest): Promise<void>;
+  decline(requestId: string): Promise<void>;
+  cancelInvite(code: string): Promise<void>;
+  setStatus(uid: string, status: TeacherStatus): Promise<void>;
+}
+
+export const inviteDays = 30;
+
+// No 0/O, 1/I/L or U, so a code survives being read aloud or copied by hand.
+const letters = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+
+export function newCode(): string {
+  let code = '';
+  while (code.length < 10) {
+    const [byte] = crypto.getRandomValues(new Uint8Array(1));
+    // Bytes from 240 up would make some letters likelier.
+    if (byte < 240) code += letters[byte % letters.length];
+  }
+  return code;
+}
+
+export const showCode = (code: string) => `${code.slice(0, 5)}-${code.slice(5)}`;
 
 /** An error whose message is written for the teacher to read. */
 export class FriendlyError extends Error {}
@@ -59,4 +101,4 @@ export class FriendlyError extends Error {}
 export const normaliseCode = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 export const badInvite = () =>
-  new FriendlyError("That invitation code doesn't work. Check it for typing mistakes. A code can be used once and may have expired.");
+  new FriendlyError("That invitation code doesn't work. Check it for typing mistakes, and use the email address we approved. A code works once, for 30 days.");

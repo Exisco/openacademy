@@ -1,17 +1,18 @@
 ---
-/** Starts hidden. src/lessons/listen.ts shows it when the device has a voice for the lesson's language. */
+/** Starts hidden. src/lessons/listen.ts shows it when the device has a voice for the page's language. The page also needs #listen-note. */
 import Icon from './Icon.astro';
 interface Props { language: 'en' | 'fil'; whole?: boolean }
 const { language, whole = false } = Astro.props;
 const words = language === 'fil'
-  ? { listen: whole ? 'Pakinggan ang aralin' : 'Pakinggan', stop: 'Itigil' }
-  : { listen: whole ? 'Listen to the lesson' : 'Listen', stop: 'Stop' };
+  ? { listen: whole ? 'Pakinggan ang aralin' : 'Pakinggan', stop: 'Itigil', on: 'Nakikinig ka' }
+  : { listen: whole ? 'Listen to the lesson' : 'Listen', stop: 'Stop', on: 'Listening is on' };
 ---
 <button type="button" class="listen no-print" data-listen={whole ? 'lesson' : 'part'} hidden>
   <span class="listen-start"><Icon name="speaker" />{words.listen}</span>
   <span class="listen-stop"><Icon name="stop" />{words.stop}</span>
+  <span class="listen-on"><Icon name="speaker" />{words.on}</span>
 </button>
 <script>
   // Loaded once per page, however many buttons there are.
-  import '../lessons/reading-mode';
+  import '../lessons/listen';
 </script>

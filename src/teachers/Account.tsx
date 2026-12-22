@@ -21,13 +21,13 @@ const profileFrom = (data: FormData): Profile & { code: string } => ({
 });
 
 const Code = () => (
-  <Field label="Invitation code" hint="It's in the message we sent you. Capital letters and dashes don't matter.">
+  <Field label="Invitation code" hint="It's in the email we sent you. Capital letters and dashes don't matter.">
     {(ids) => <input {...ids} className="input" name="code" autoComplete="off" autoCapitalize="characters" spellCheck={false} required />}
   </Field>
 );
 
-const Email = () => (
-  <Field label="Personal email" hint="You don't need a DepEd email.">
+const Email = ({ hint = "You don't need a DepEd email." }) => (
+  <Field label="Personal email" hint={hint}>
     {(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}
   </Field>
 );
@@ -65,11 +65,11 @@ function ProfileFields() {
 export function Join({ backend }: { backend: Backend }) {
   return (
     <>
-      <h1 className="masthead-title">Join as a teacher</h1>
+      <h1 className="masthead-title">Create your account</h1>
       <p className="mt-3 mb-8 text-body">Already have an account? <a className="link" href="#login">Log in</a>. No code yet? <a className="link" href="#request">Ask for an invitation</a>.</p>
       <Form submit="Create my account" action={(data) => backend.signUp({ ...profileFrom(data), email: field(data, 'email'), password: field(data, 'password') })}>
         <Code />
-        <Email />
+        <Email hint="Use the address you asked with. The code works only with that one." />
         <Field label="Password" hint="At least 8 characters.">
           {(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="new-password" minLength={8} required />}
         </Field>
@@ -84,15 +84,15 @@ export function RequestInvite({ backend, level }: { backend: Backend; level?: Le
   if (sent)
     return (
       <div role="status">
-        <h1 className="masthead-title">{isDemo ? 'This is where your request would be sent' : 'We got your request'}</h1>
-        <p className="mt-4 text-lede">{isDemo ? 'This is a preview, so nothing was sent or saved.' : 'A person reads each request. If we can invite you, the code will come by email.'}</p>
+        <h1 className="masthead-title">Waiting for approval</h1>
+        <p className="mt-4 text-lede">{isDemo ? 'This is a preview, so nothing was sent. Your request is now in the approval list above.' : "We got your request. A person reads each one. If you're approved, we'll email you a code to create your account."}</p>
         <p className="mt-6"><a className="btn btn-ghost" href="../">See the lessons</a></p>
       </div>
     );
   return (
     <>
       <h1 className="masthead-title">Ask for an invitation</h1>
-      <p className="mt-3 mb-8 max-w-[55ch] text-body">For teachers, reviewers and other education professionals who want to help. Already have a code? <a className="link" href="#join">Join here</a>.</p>
+      <p className="mt-3 mb-8 max-w-[55ch] text-body">For teachers, reviewers and other education professionals who want to help. We check each request before we send a code. Already have one? <a className="link" href="#join">Create your account</a>.</p>
       <Form submit="Send my request" action={async (data) => {
         await backend.requestInvite({ name: field(data, 'name'), email: field(data, 'email'), role: field(data, 'role') as InviteRequest['role'], interests: field(data, 'interests') });
         setSent(true);
@@ -139,7 +139,7 @@ export function LogIn({ backend }: { backend: Backend }) {
   return (
     <>
       <h1 className="masthead-title">Log in</h1>
-      <p className="mt-3 mb-8 text-body">New here? <a className="link" href="#join">Join with your invitation code</a>, or <a className="link" href="#request">ask for one</a>.</p>
+      <p className="mt-3 mb-8 text-body">New here? <a className="link" href="#join">Create an account with your code</a>, or <a className="link" href="#request">ask for one</a>.</p>
       <Form submit="Log in" action={(data) => backend.logIn(field(data, 'email'), field(data, 'password'))}>
         <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
         <Field label="Password">{(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="current-password" required />}</Field>

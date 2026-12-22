@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { isDemo } from '../config/site';
 import { plannedLessons } from '../curriculum/catalogue';
 import { levels } from '../curriculum/levels';
+import { Approvals } from './Approvals';
 import { Join, LogIn, NeedsInvite, RequestInvite, ResetPassword } from './Account';
 import type { Backend, Draft, Session } from './backend/types';
 import { Editor, newDraft } from './Editor';
@@ -32,13 +33,6 @@ function Workspace({ backend, session, published }: { backend: Backend; session:
     backend.listDrafts().then(setDrafts, (e) => setError(messageFor(e)));
   }, [backend, teacher.uid, teacher.status]);
 
-  if (teacher.status === 'pending')
-    return (
-      <>
-        <h1 className="masthead-title">We're checking your account</h1>
-        <p className="mt-4 max-w-[55ch] text-lede">Thank you for joining, {teacher.name}. A person checks each new teacher. This page opens by itself once you're approved.</p>
-      </>
-    );
   if (teacher.status === 'suspended')
     return (
       <>
@@ -58,11 +52,28 @@ function Workspace({ backend, session, published }: { backend: Backend; session:
   return <Lessons teacher={teacher} drafts={drafts} published={published} />;
 }
 
+const Welcome = () => (
+  <>
+    <h1 className="masthead-title">Help build these lessons</h1>
+    <ol className="mt-6 list-decimal space-y-2 pl-6 text-body">
+      <li>Ask for an invitation, and tell us what you do.</li>
+      <li>A person checks each request. If you're approved, we email you a code.</li>
+      <li>Create your account with that code and start writing.</li>
+    </ol>
+    <p className="mt-4 text-body">Someone else checks every lesson before it's published.</p>
+    <div className="mt-6 flex flex-wrap gap-3">
+      <a className="btn" href="#request">Ask for an invitation</a>
+      <a className="btn btn-ghost" href="#join">I have a code</a>
+      <a className="btn btn-ghost" href="#login">Log in</a>
+    </div>
+  </>
+);
+
 function SignedOut({ backend }: { backend: Backend }) {
   const hash = useHash();
   return (
     <div className="max-w-[36rem]">
-      {hash === 'login' ? <LogIn backend={backend} /> : hash.startsWith('request') ? <RequestInvite backend={backend} level={levels.find((l) => hash === `request-${l.id}`)} /> : hash === 'reset' ? <ResetPassword backend={backend} /> : <Join backend={backend} />}
+      {hash === 'login' ? <LogIn backend={backend} /> : hash === 'join' ? <Join backend={backend} /> : hash.startsWith('request') ? <RequestInvite backend={backend} level={levels.find((l) => hash === `request-${l.id}`)} /> : hash === 'reset' ? <ResetPassword backend={backend} /> : <Welcome />}
     </div>
   );
 }
@@ -70,17 +81,24 @@ function SignedOut({ backend }: { backend: Backend }) {
 export function App({ backend, published }: { backend: Backend; published: string[] }) {
   const [session, setSession] = useState<Session>({ state: 'loading' });
   useEffect(() => backend.watchSession(setSession), [backend]);
-  const loggedIn = session.state === 'signed-in' || session.state === 'needs-invite';
+  const loggedIn = session.state !== 'loading' && session.state !== 'signed-out';
 
   return (
     <>
       {isDemo && (
-        <div className="notice notice-info mb-8" role="note"><Icon name="info" /><p><strong>Preview.</strong> Use the code WELCOME-2026 to join straight away, or APPROVAL-2026 to see manual approval. Any email and password work, and nothing is sent or kept.</p></div>
+        <div className="notice notice-info mb-8" role="note">
+          <Icon name="info" />
+          <div>
+            <p><strong>Preview.</strong> Nothing is sent, and it all goes when you close this tab. To try it: ask for an invitation, approve it in the approval list, then join with the code you see there.</p>
+            {session.state !== 'approver' && <button type="button" className="link mt-1 py-1.5" onClick={() => void backend.logIn('approver@example.com', '')}>Open the approval list</button>}
+          </div>
+        </div>
       )}
       {loggedIn && <p className="mb-6 text-right text-ui"><button type="button" className="link py-2" onClick={() => void backend.logOut()}>Log out</button></p>}
       {session.state === 'loading' && <p role="status">Opening</p>}
       {session.state === 'signed-out' && <SignedOut backend={backend} />}
       {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
+      {session.state === 'approver' && <Approvals backend={backend} />}
       {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
     </>
   );

@@ -1,7 +1,7 @@
 // Builds a clickable copy of the site that works from any folder: every address
 // becomes relative and names its index.html. The teacher area runs in demo mode.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative } from 'node:path';
 
 const out = 'dist-preview';
@@ -11,7 +11,11 @@ execFileSync('npx', ['astro', 'build', '--outDir', out], {
 });
 
 const about =
-  '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, and a teacher area with invitation-code sign-up and lesson drafting that runs on sample data.">';
+  '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, and a teacher area with sign-up by approval and lesson drafting that runs on sample data.">';
+
+// The preview host refuses names that start with "_", which "[id].astro" pages give their scripts.
+const serveable = (path) => path.replace(/\/_+([^/]+)$/, '/$1');
+for (const name of readdirSync(`${out}/assets`)) renameSync(`${out}/assets/${name}`, serveable(`${out}/assets/${name}`));
 
 const files = readdirSync(out, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && /\.(html|css)$/.test(f.name))
@@ -21,7 +25,7 @@ for (const file of files) {
   const from = dirname(relative(out, file));
   const toRelative = (address) => {
     const [path, hash] = address.split('#');
-    const target = path.endsWith('/') ? `${path}index.html` : path;
+    const target = path.endsWith('/') ? `${path}index.html` : serveable(path);
     return posix.relative(`/${from}`, target) + (hash ? `#${hash}` : '');
   };
   const text = readFileSync(file, 'utf8')

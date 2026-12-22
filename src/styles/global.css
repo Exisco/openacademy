@@ -579,9 +579,13 @@
   .listen { min-height: 2.75rem; padding-inline: 0.75rem; border: 1px solid var(--color-navy); font: 500 1rem/1 var(--font-sans); color: var(--color-navy); cursor: pointer; }
   .listen:hover { background: var(--color-navy-tint); }
   .listen[data-listen="lesson"] { margin-top: 0.75rem; min-height: 3rem; }
+  /* The full page has one button for the whole lesson. Each step has its own. */
+  .lesson[data-mode="full"] .listen[data-listen="part"] { display: none; }
   .listen span { display: flex; align-items: center; gap: 0.5rem; }
   .listen:not([data-reading-now]) .listen-stop, .listen[data-reading-now] .listen-start { display: none; }
-  .listen[data-reading-now] { background: var(--color-navy); color: var(--color-white); }
+  /* Step by step: a switch that stays on from one step to the next. */
+  .listen:not([aria-pressed="true"]) .listen-on, .listen[aria-pressed="true"] :is(.listen-start, .listen-stop) { display: none; }
+  .listen:is([data-reading-now], [aria-pressed="true"]) { background: var(--color-navy); color: var(--color-white); }
   .lesson-part:has(.answers:not([open])) .listen { display: none; }
   .being-read { background: var(--color-navy-tint); box-shadow: 0 0 0 0.375rem var(--color-navy-tint); }
 }

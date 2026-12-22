@@ -15,6 +15,8 @@ const speech = window.speechSynthesis as SpeechSynthesis | undefined;
 let voice: SpeechSynthesisVoice | undefined;
 /** Rises each time reading starts or stops, so late events from an old reading are ignored. */
 let turn = 0;
+/** Step by step: once a child taps Listen, each step they open is read until they turn it off or close. */
+let staysOn = false;
 
 type Line = { block: HTMLElement; text: string };
 
@@ -34,6 +36,30 @@ function linesIn(part: HTMLElement): Line[] {
     const text = copy.textContent!.trim();
     return text ? speechChunks(number + text, language).map((chunk) => ({ block, text: chunk })) : [];
   });
+}
+
+function keepOn(on: boolean) {
+  staysOn = on;
+  for (const button of buttons) {
+    if (article.dataset.mode === 'steps') button.setAttribute('aria-pressed', String(on));
+    else button.removeAttribute('aria-pressed');
+  }
+}
+
+/** Call this from the tap itself: iPhones refuse speech that no tap started. */
+export function openedStep(step: HTMLElement) {
+  stopListening();
+  keepOn(staysOn);
+  if (staysOn && voice) readStep(step);
+}
+
+export function closedSteps() {
+  stopListening();
+  keepOn(false);
+}
+
+function readStep(step: HTMLElement) {
+  read(step.querySelector<HTMLButtonElement>('[data-listen]')!, linesIn(step));
 }
 
 export function stopListening() {
@@ -64,6 +90,7 @@ function read(button: HTMLButtonElement, lines: Line[]) {
     utterance.onerror = () => {
       if (mine !== turn) return;
       stopListening();
+      keepOn(false);
       note.hidden = false;
       note.textContent = note.dataset.failed!;
     };
@@ -74,10 +101,21 @@ function read(button: HTMLButtonElement, lines: Line[]) {
 
 for (const button of buttons)
   button.addEventListener('click', () => {
+    if (article.dataset.mode === 'steps') {
+      stopListening();
+      keepOn(!staysOn);
+      if (staysOn) readStep(button.closest<HTMLElement>('[data-step]')!);
+      return;
+    }
     if (button.hasAttribute('data-reading-now')) return stopListening();
     const parts = button.dataset.listen === 'lesson' ? [...article.querySelectorAll<HTMLElement>('[data-step]:not(:has(.answers))')] : [button.closest<HTMLElement>('[data-step]')!];
     read(button, parts.flatMap(linesIn));
   });
+
+article.querySelector<HTMLDetailsElement>('[data-step] .answers')?.addEventListener('toggle', (event) => {
+  const answers = event.currentTarget as HTMLDetailsElement;
+  if (staysOn && answers.open) readStep(answers.closest<HTMLElement>('[data-step]')!);
+});
 
 function findVoice() {
   voice = speech && chooseVoice(speech.getVoices(), language);

@@ -1,14 +1,20 @@
-/** Sample backend for the preview. Nothing leaves the browser tab, and passwords are not kept. */
-import { badInvite, normaliseCode, type Backend, type Draft, type Session, type Teacher, type TeacherStatus } from './types';
+/**
+ * Sample backend for the preview, with the same approval steps as the real one.
+ * Nothing leaves the browser tab, and passwords are not kept.
+ */
+import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Session, type Teacher, type WaitingRequest } from './types';
 
-const codes: Record<string, TeacherStatus> = { WELCOME2026: 'active', APPROVAL2026: 'pending' };
+export const demoApprover = 'approver@example.com';
 
 interface Store {
-  teacher: Teacher | null;
-  signedIn: boolean;
-  drafts: Draft[];
+  /** Email of the person logged in. */
+  current: string | null;
+  requests: WaitingRequest[];
+  invites: Invite[];
+  teachers: Teacher[];
+  drafts: Record<string, Draft[]>;
 }
-const key = 'openacademy-demo';
+const key = 'openacademy-demo-2';
 
 function load(): Store {
   try {
@@ -17,58 +23,89 @@ function load(): Store {
   } catch {
     // Storage can be blocked; the demo then lasts until the page closes.
   }
-  return { teacher: null, signedIn: false, drafts: [] };
+  const sample: WaitingRequest = { id: 'sample', name: 'Sample Teacher', email: 'sample.teacher@example.com', role: 'teacher', interests: 'Grade 3: Science', askedAt: Date.now() - 86_400_000 };
+  return { current: null, requests: [sample], invites: [], teachers: [], drafts: {} };
 }
 
 export function createDemoBackend(): Backend {
   const store = load();
   let notify: (session: Session) => void = () => {};
-  const session = (): Session =>
-    store.signedIn && store.teacher ? { state: 'signed-in', teacher: store.teacher } : { state: 'signed-out' };
-  const commit = () => {
+  const me = () => store.teachers.find((t) => t.email === store.current);
+  const session = (): Session => {
+    if (store.current === demoApprover) return { state: 'approver', email: demoApprover };
+    const teacher = me();
+    return teacher ? { state: 'signed-in', teacher } : { state: 'signed-out' };
+  };
+  const save = () => {
     try {
       sessionStorage.setItem(key, JSON.stringify(store));
     } catch {
       // See load().
     }
   };
+  const logInAs = (email: string | null) => {
+    store.current = email;
+    save();
+    notify(session());
+  };
 
   return {
-    async requestInvite() {},
     watchSession(onChange) {
       notify = onChange;
       onChange(session());
       return () => (notify = () => {});
     },
-    async signUp({ code, email, name, region, teachingStatus }) {
-      const status = codes[normaliseCode(code)];
-      if (!status) throw badInvite();
-      store.teacher = { uid: 'demo', email, name, region, teachingStatus, status };
-      store.signedIn = true;
-      commit();
-      notify(session());
+    async requestInvite(request) {
+      store.requests.push({ ...request, email: request.email.trim().toLowerCase(), id: newCode(), askedAt: Date.now() });
+      save();
+    },
+    async signUp({ code, email: typed, name, region, teachingStatus }: Profile & { code: string; email: string }) {
+      const email = typed.trim().toLowerCase();
+      const invite = store.invites.find((i) => i.code === normaliseCode(code) && i.email === email);
+      if (!invite) throw badInvite();
+      store.invites = store.invites.filter((i) => i !== invite);
+      store.teachers.push({ uid: newCode(), email, name, region, teachingStatus, status: 'active' });
+      logInAs(email);
     },
     async useInvite() {
       throw badInvite();
     },
-    async logIn(email) {
-      store.teacher ??= { uid: 'demo', email, name: 'Sample Teacher', region: '', teachingStatus: 'public', status: 'active' };
-      store.signedIn = true;
-      commit();
-      notify(session());
+    async logIn(typed) {
+      const email = typed.trim().toLowerCase();
+      if (email !== demoApprover && !store.teachers.some((t) => t.email === email)) throw new FriendlyError("The email or password isn't right. Try again, or reset your password.");
+      logInAs(email);
     },
     async logOut() {
-      store.signedIn = false;
-      commit();
-      notify(session());
+      logInAs(null);
     },
     async resetPassword() {},
     async listDrafts() {
-      return structuredClone(store.drafts);
+      return structuredClone(store.drafts[me()!.uid] ?? []);
     },
     async saveDraft(draft) {
-      store.drafts = [...store.drafts.filter((d) => d.planId !== draft.planId), structuredClone(draft)];
-      commit();
+      const { uid } = me()!;
+      store.drafts[uid] = [...(store.drafts[uid] ?? []).filter((d) => d.planId !== draft.planId), structuredClone(draft)];
+      save();
+    },
+    approvals: {
+      list: async () => structuredClone({ requests: store.requests, invites: store.invites, teachers: store.teachers }),
+      async approve({ id, name, email }) {
+        store.requests = store.requests.filter((r) => r.id !== id);
+        store.invites.push({ code: newCode(), name, email, expiresAt: Date.now() + inviteDays * 86_400_000 });
+        save();
+      },
+      async decline(id) {
+        store.requests = store.requests.filter((r) => r.id !== id);
+        save();
+      },
+      async cancelInvite(code) {
+        store.invites = store.invites.filter((i) => i.code !== code);
+        save();
+      },
+      async setStatus(uid, status) {
+        store.teachers.find((t) => t.uid === uid)!.status = status;
+        save();
+      },
     },
   };
 }

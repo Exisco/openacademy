@@ -3,7 +3,8 @@
  * The page arrives as the full page and works without this script; both modes show
  * the same words.
  */
-import { stopListening } from './listen';
+import { hideRestOfPage } from './cover-page';
+import { closedSteps, openedStep } from './listen';
 
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -21,7 +22,6 @@ type Mode = 'full' | 'steps';
 let current = 0;
 
 function showStep(index: number) {
-  stopListening();
   current = index;
   steps.forEach((step, i) => step.toggleAttribute('data-current', i === index));
   const last = index === steps.length - 1;
@@ -34,28 +34,22 @@ function showStep(index: number) {
   again.hidden = done.hidden = !last;
   byId('step-scroll').scrollTop = 0;
   steps[index].querySelector('h2')!.focus({ preventScroll: true });
-}
-
-/** While the steps cover the page, nothing behind them can be tapped, tabbed to or read out. */
-function hideRestOfPage(hide: boolean) {
-  for (let node: HTMLElement = overlay; node !== document.body; node = node.parentElement!)
-    for (const other of node.parentElement!.children)
-      if (other !== node && other instanceof HTMLElement) other.inert = hide;
+  openedStep(steps[index]);
 }
 
 function setMode(mode: Mode) {
   const opening = mode === 'steps';
   if (article.dataset.mode === mode) return;
-  stopListening();
   article.dataset.mode = mode;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.setMode === mode));
-  hideRestOfPage(opening);
+  hideRestOfPage(overlay, opening);
   if (opening) {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     // Reopening goes on from the same step, in case a child closed it by accident.
     showStep(current === steps.length - 1 ? 0 : current);
   } else {
+    closedSteps();
     overlay.removeAttribute('role');
     overlay.removeAttribute('aria-modal');
     modeButtons.find((button) => button.dataset.setMode === 'steps')!.focus({ preventScroll: true });

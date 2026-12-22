@@ -11,7 +11,7 @@ beforeAll(async () => {
 afterAll(() => env.cleanup());
 
 const inDays = (days: number) => Timestamp.fromMillis(Date.now() + days * 86_400_000);
-const invite = (more = {}) => ({ usedBy: null, usedAt: null, expiresAt: inDays(7), approveOnJoin: true, ...more });
+const invite = (more = {}) => ({ name: 'Dan', email: 'dan@example.com', usedBy: null, usedAt: null, expiresAt: inDays(7), ...more });
 const teacher = (more = {}) => ({
   name: 'Ana', email: 'ana@example.com', region: 'NCR', teachingStatus: 'public', status: 'active', inviteCode: 'GOODCODE22', acceptedTermsAt: serverTimestamp(), ...more,
 });
@@ -34,53 +34,80 @@ beforeEach(async () => {
   await env.withSecurityRulesDisabled(async (context) => {
     const db = context.firestore();
     await setDoc(doc(db, 'invites/GOODCODE22'), invite());
-    await setDoc(doc(db, 'invites/CHECKFIRST'), invite({ approveOnJoin: false }));
     await setDoc(doc(db, 'invites/OLDCODE222'), invite({ expiresAt: inDays(-1) }));
     await setDoc(doc(db, 'invites/USEDCODE22'), invite({ usedBy: 'someone' }));
+    await setDoc(doc(db, 'approvers/ian'), {});
+    await setDoc(doc(db, 'requests/flor'), { name: 'Flor', email: 'flor@example.com', role: 'reviewer', interests: 'Grade 4', askedAt: inDays(-1) });
     await setDoc(doc(db, 'teachers/ana'), teacher());
-    await setDoc(doc(db, 'teachers/ben'), teacher({ email: 'ben@example.com', status: 'pending' }));
     await setDoc(doc(db, 'teachers/cora'), teacher({ email: 'cora@example.com', status: 'suspended' }));
     await setDoc(doc(db, 'drafts/ana_count-to-100'), draft({ planId: 'count-to-100', status: 'submitted' }));
   });
 });
 
 describe('invitation codes', () => {
-  it('can be checked by someone who has one, but never listed or made', async () => {
-    await assertSucceeds(getDoc(doc(stranger(), 'invites/GOODCODE22')));
-    await assertFails(getDocs(collection(stranger(), 'invites')));
-    await assertFails(getDocs(collection(as('ana'), 'invites')));
-    await assertFails(setDoc(doc(as('ana'), 'invites/MYOWNCODE2'), invite()));
-    await assertFails(deleteDoc(doc(as('ana'), 'invites/GOODCODE22')));
+  it('cannot be read, listed or made by anyone but an approver', async () => {
+    for (const db of [stranger(), as('ana'), as('dan')]) {
+      await assertFails(getDoc(doc(db, 'invites/GOODCODE22')));
+      await assertFails(getDocs(collection(db, 'invites')));
+      await assertFails(setDoc(doc(db, 'invites/MYOWNCODE2'), invite()));
+      await assertFails(deleteDoc(doc(db, 'invites/GOODCODE22')));
+    }
   });
-  it('let one person join, once', async () => {
+  it('let the approved person join, once', async () => {
     await assertSucceeds(join('dan', 'GOODCODE22'));
+    await assertFails(join('dan', 'GOODCODE22'));
+  });
+  it('are useless to anyone else who gets hold of them', async () => {
     await assertFails(join('eva', 'GOODCODE22'));
+    await assertFails(join('eva', 'GOODCODE22', { email: 'dan@example.com' }));
+  });
+  it('ignore capital letters in the email', async () => {
+    const db = env.authenticatedContext('dan', { email: 'Dan@Example.com' }).firestore();
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'invites/GOODCODE22'), { usedBy: 'dan', usedAt: serverTimestamp() });
+    batch.set(doc(db, 'teachers/dan'), teacher({ email: 'Dan@Example.com' }));
+    await assertSucceeds(batch.commit());
   });
   it('fail when used, expired or made up', async () => {
-    await assertFails(join('dan', 'USEDCODE22'));
-    await assertFails(join('dan', 'OLDCODE222'));
-    await assertFails(join('dan', 'NOSUCHCODE'));
+    for (const code of ['USEDCODE22', 'OLDCODE222', 'NOSUCHCODE']) await assertFails(join('dan', code));
   });
-  it('that need a check first cannot be used to skip it', async () => {
-    await assertFails(join('dan', 'CHECKFIRST'));
-    await assertSucceeds(join('dan', 'CHECKFIRST', { status: 'pending' }));
-  });
-  it('cannot be burned without joining, or used by someone who already joined', async () => {
+  it('cannot be changed or burned without joining', async () => {
     await assertFails(updateDoc(doc(as('dan'), 'invites/GOODCODE22'), { usedBy: 'dan', usedAt: serverTimestamp() }));
-    await assertFails(updateDoc(doc(as('ben'), 'invites/GOODCODE22'), { usedBy: 'ben', usedAt: serverTimestamp() }));
-    await assertFails(join('ben', 'GOODCODE22'));
+    await assertFails(updateDoc(doc(as('eva'), 'invites/GOODCODE22'), { email: 'eva@example.com' }));
+  });
+});
+
+describe('approvers', () => {
+  it('see requests, codes and teachers', async () => {
+    for (const list of ['requests', 'invites', 'teachers']) await assertSucceeds(getDocs(collection(as('ian'), list)));
+    await assertSucceeds(getDoc(doc(as('ian'), 'approvers/ian')));
+  });
+  it('approve by swapping a request for a code, or decline', async () => {
+    await assertSucceeds(setDoc(doc(as('ian'), 'invites/NEWCODE222'), invite({ email: 'flor@example.com' })));
+    await assertFails(setDoc(doc(as('ian'), 'invites/NEWCODE223'), invite({ email: 'Flor@Example.com' })));
+    await assertSucceeds(deleteDoc(doc(as('ian'), 'requests/flor')));
+  });
+  it('pause teachers and let them back, and change nothing else', async () => {
+    await assertSucceeds(updateDoc(doc(as('ian'), 'teachers/ana'), { status: 'suspended' }));
+    await assertSucceeds(updateDoc(doc(as('ian'), 'teachers/ana'), { status: 'active' }));
+    await assertFails(updateDoc(doc(as('ian'), 'teachers/ana'), { email: 'x@example.com' }));
+    await assertFails(updateDoc(doc(as('ian'), 'teachers/ana'), { status: 'owner' }));
+  });
+  it('cannot be made through the site, by anyone', async () => {
+    for (const uid of ['ana', 'dan', 'ian']) await assertFails(setDoc(doc(as(uid), 'approvers', uid === 'ian' ? 'ana' : uid), {}));
+    await assertFails(getDoc(doc(as('ana'), 'approvers/ian')));
   });
 });
 
 describe('requests for an invitation', () => {
   const ask = (more = {}) => addDoc(collection(stranger(), 'requests'), { name: 'Flor', email: 'flor@example.com', role: 'reviewer', interests: 'Grade 4', askedAt: serverTimestamp(), ...more });
-  it('can be sent without an account, but never read', async () => {
+  it('can be sent without an account, but read only by an approver', async () => {
     const sent = await assertSucceeds(ask());
     await assertFails(getDoc(doc(stranger(), sent.path)));
     await assertFails(getDocs(collection(as('ana'), 'requests')));
   });
   it('must have the right shape', async () => {
-    for (const more of [{ email: 'nope' }, { role: 'admin' }, { interests: 'x'.repeat(501) }, { name: '' }, { extra: 1 }]) await assertFails(ask(more));
+    for (const more of [{ email: 'nope' }, { email: 'Flor@Example.com' }, { role: 'admin' }, { interests: 'x'.repeat(501) }, { name: '' }, { extra: 1 }]) await assertFails(ask(more));
   });
 });
 
@@ -94,11 +121,13 @@ describe('teacher accounts', () => {
     await assertFails(join('dan', 'GOODCODE22', { name: '' }));
     await assertFails(join('dan', 'GOODCODE22', { admin: true }));
   });
-  it('are private, and cannot approve themselves', async () => {
-    await assertSucceeds(getDoc(doc(as('ben'), 'teachers/ben')));
-    await assertFails(getDoc(doc(as('ben'), 'teachers/ana')));
+  it('are private, and cannot unpause or change themselves', async () => {
+    await assertSucceeds(getDoc(doc(as('cora'), 'teachers/cora')));
+    await assertFails(getDoc(doc(as('cora'), 'teachers/ana')));
     await assertFails(getDocs(collection(as('ana'), 'teachers')));
-    await assertFails(updateDoc(doc(as('ben'), 'teachers/ben'), { status: 'active' }));
+    await assertFails(updateDoc(doc(as('cora'), 'teachers/cora'), { status: 'active' }));
+    await assertFails(updateDoc(doc(as('ana'), 'teachers/ana'), { region: 'CAR' }));
+    await assertFails(deleteDoc(doc(as('ana'), 'teachers/ana')));
   });
 });
 
@@ -115,13 +144,13 @@ describe('drafts', () => {
     await assertFails(save('ana', { planId: 'count-to-100' }, 'ana_count-to-100'));
     await assertFails(deleteDoc(doc(as('ana'), 'drafts/ana_count-to-100')));
   });
-  it('are closed to waiting, paused and uninvited accounts', async () => {
-    for (const uid of ['ben', 'cora', 'dan']) await assertFails(save(uid));
+  it('are closed to paused and unapproved accounts, and to approvers', async () => {
+    for (const uid of ['cora', 'dan', 'ian']) await assertFails(save(uid));
   });
   it('are visible only to their writer', async () => {
     const mine = await assertSucceeds(getDocs(query(collection(as('ana'), 'drafts'), where('ownerId', '==', 'ana'))));
     expect(mine.size).toBe(1);
-    await assertFails(getDoc(doc(as('ben'), 'drafts/ana_count-to-100')));
+    await assertFails(getDoc(doc(as('dan'), 'drafts/ana_count-to-100')));
     await assertFails(getDocs(collection(as('ana'), 'drafts')));
     await assertFails(getDoc(doc(stranger(), 'drafts/ana_count-to-100')));
   });

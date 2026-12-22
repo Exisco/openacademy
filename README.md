@@ -1,6 +1,6 @@
 # OpenAcademy
 
-Free lessons for Filipino children, by grade. Anyone can read or print them without an account. Teachers join with an invitation code and draft lessons from a fixed plan.
+Free lessons for Filipino children, by grade. Anyone can read or print them without an account. Teachers ask to join, a person approves them, and they draft lessons from a fixed plan.
 
 ## Run it
 
@@ -28,7 +28,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-Firebase keeps only teacher accounts, invitation codes, requests for a code and unfinished lessons. A finished lesson is a file in this repository.
+Firebase keeps only teacher accounts, requests to join, invitation codes and unfinished lessons. A finished lesson is a file in this repository.
 
 ## Turn on teacher accounts
 
@@ -46,7 +46,8 @@ Do this once. It fits Firebase's free plan.
    npm run deploy          # runs the tests first; needs Java 25 or newer
    ```
 
-6. For the admin commands, use **Project settings > Service accounts > Generate new private key**. This file gives full access to the project, so keep it out of this folder, chats and email.
+6. Make yourself the approver. In **Authentication > Users**, add a user with your email and a strong password, and copy its **User UID**. In **Firestore**, start a collection named `approvers` and add an empty document whose ID is that UID. Only this step makes an approver: the site can't.
+7. To collect lessons, use **Project settings > Service accounts > Generate new private key**. This file gives full access to the project, so keep it out of this folder, chats and email.
 
    ```sh
    export GOOGLE_APPLICATION_CREDENTIALS=~/keys/openacademy.json
@@ -54,17 +55,22 @@ Do this once. It fits Firebase's free plan.
 
 ## Run it day to day
 
+Nobody can create an account until you approve them.
+
+1. A teacher asks for an invitation on the site.
+2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**.
+3. **Email the code** opens a ready message in your own mail app. The site sends no email itself.
+4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
+
+The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
+
+Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands:
+
 | To | Run |
 | --- | --- |
-| See who asked for an invitation | `npm run admin -- requests` |
-| Make 5 single-use codes | `npm run admin -- invite 5` |
-| Make a code, but approve the teacher yourself | `npm run admin -- invite --check-first`, then `npm run admin -- approve <email>` |
-| Stop a teacher from writing | `npm run admin -- pause <email>` |
 | See lessons sent for review | `npm run admin -- drafts` |
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson>` |
-
-Send codes yourself, by email or message. The site sends none. Anyone holding a code can use it, so send each one to a single person.
 
 After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names a reviewer:
 

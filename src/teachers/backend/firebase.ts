@@ -8,12 +8,14 @@ import {
   browserLocalPersistence,
   connectAuthEmulator,
   createUserWithEmailAndPassword,
+  deleteUser,
   indexedDBLocalPersistence,
   initializeAuth,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
+  type User,
 } from 'firebase/auth';
 import {
   addDoc,
@@ -22,16 +24,19 @@ import {
   doc,
   getDoc,
   getDocs,
+  deleteDoc,
   getFirestore,
   onSnapshot,
   query,
   serverTimestamp,
+  orderBy,
   setDoc,
   Timestamp,
+  updateDoc,
   where,
   writeBatch,
 } from 'firebase/firestore';
-import { badInvite, FriendlyError, normaliseCode, type Backend, type Draft, type Profile, type Teacher } from './types';
+import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Teacher, type WaitingRequest } from './types';
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -77,18 +82,11 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
     return auth.currentUser;
   };
 
-  async function findInvite(rawCode: string) {
-    const code = normaliseCode(rawCode);
-    if (!code) throw badInvite();
-    const invite = (await getDoc(doc(db, 'invites', code))).data();
-    if (!invite || invite.usedBy !== null || (invite.expiresAt as Timestamp).toMillis() < Date.now()) throw badInvite();
-    return { code, status: invite.approveOnJoin ? 'active' : 'pending' };
-  }
-
   /** Marks the code used and creates the teacher together, so a code works once. */
   async function redeem(rawCode: string, { name, region, teachingStatus }: Profile) {
     const user = currentUser();
-    const { code, status } = await findInvite(rawCode);
+    const code = normaliseCode(rawCode);
+    if (!code) throw badInvite();
     const batch = writeBatch(db);
     batch.update(doc(db, 'invites', code), { usedBy: user.uid, usedAt: serverTimestamp() });
     batch.set(doc(db, 'teachers', user.uid), {
@@ -96,25 +94,39 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
       email: user.email,
       region,
       teachingStatus,
-      status,
+      status: 'active',
       inviteCode: code,
       acceptedTermsAt: serverTimestamp(),
     });
-    await batch.commit();
+    try {
+      await batch.commit();
+    } catch (error) {
+      // The rules don't say why, so nobody can use this form to test codes or emails.
+      if (error instanceof FirebaseError && ['permission-denied', 'not-found'].includes(error.code)) throw badInvite();
+      throw error;
+    }
   }
+
+  /** While someone joins, their half-made account isn't shown as logged in. */
+  let joining = false;
+  let refreshSession = () => {};
 
   const draftRef = (uid: string, planId: string) => doc(db, 'drafts', `${uid}_${planId}`);
 
   return {
     async requestInvite({ name, email, role, interests }) {
-      const request = { name: name.trim(), email: email.trim(), role, interests: interests.trim(), askedAt: serverTimestamp() };
+      const request = { name: name.trim(), email: email.trim().toLowerCase(), role, interests: interests.trim(), askedAt: serverTimestamp() };
       await friendly(addDoc(collection(db, 'requests'), request));
     },
     watchSession(onChange) {
       let stopTeacher = () => {};
-      const stopAuth = onAuthStateChanged(auth, (user) => {
+      const show = async (user: User | null) => {
         stopTeacher();
+        if (joining) return;
         if (!user) return onChange({ state: 'signed-out' });
+        const isApprover = await getDoc(doc(db, 'approvers', user.uid)).then((d) => d.exists(), () => false);
+        if (auth.currentUser !== user) return;
+        if (isApprover) return onChange({ state: 'approver', email: user.email ?? '' });
         stopTeacher = onSnapshot(
           doc(db, 'teachers', user.uid),
           (snapshot) => {
@@ -129,17 +141,29 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
           },
           () => onChange({ state: 'signed-out' }),
         );
-      });
+      };
+      refreshSession = () => void show(auth.currentUser);
+      const stopAuth = onAuthStateChanged(auth, (user) => void show(user));
       return () => {
         stopTeacher();
         stopAuth();
       };
     },
     async signUp({ code, email, password, ...profile }) {
-      // Checked first so a mistyped code doesn't leave a login behind.
-      await friendly(findInvite(code));
-      await friendly(createUserWithEmailAndPassword(auth, email.trim(), password));
-      await friendly(redeem(code, profile));
+      joining = true;
+      try {
+        const { user } = await friendly(createUserWithEmailAndPassword(auth, email.trim(), password));
+        try {
+          await friendly(redeem(code, profile));
+        } catch (error) {
+          // Without a working code there is no account.
+          await deleteUser(user);
+          throw error;
+        }
+      } finally {
+        joining = false;
+        refreshSession();
+      }
     },
     useInvite: ({ code, ...profile }) => friendly(redeem(code, profile)),
     async logIn(email, password) {
@@ -158,6 +182,37 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
     async saveDraft(draft) {
       const { uid } = currentUser();
       await friendly(setDoc(draftRef(uid, draft.planId), { ...draft, ownerId: uid, updatedAt: serverTimestamp() }));
+    },
+    approvals: {
+      async list() {
+        const [requests, invites, teachers] = await friendly(
+          Promise.all([
+            getDocs(query(collection(db, 'requests'), orderBy('askedAt'))),
+            getDocs(query(collection(db, 'invites'), where('usedBy', '==', null))),
+            getDocs(query(collection(db, 'teachers'), orderBy('name'))),
+          ]),
+        );
+        return {
+          requests: requests.docs.map((d) => ({ ...d.data(), id: d.id, askedAt: (d.data().askedAt as Timestamp).toMillis() }) as WaitingRequest),
+          invites: invites.docs.map((d) => ({ ...d.data(), code: d.id, expiresAt: (d.data().expiresAt as Timestamp).toMillis() }) as Invite),
+          teachers: teachers.docs.map((d) => ({ ...d.data(), uid: d.id }) as Teacher),
+        };
+      },
+      async approve({ id, name, email }) {
+        const batch = writeBatch(db);
+        batch.set(doc(db, 'invites', newCode()), {
+          name,
+          email: email.toLowerCase(),
+          usedBy: null,
+          usedAt: null,
+          expiresAt: Timestamp.fromMillis(Date.now() + inviteDays * 86_400_000),
+        });
+        batch.delete(doc(db, 'requests', id));
+        await friendly(batch.commit());
+      },
+      decline: (id) => friendly(deleteDoc(doc(db, 'requests', id))),
+      cancelInvite: (code) => friendly(deleteDoc(doc(db, 'invites', code))),
+      setStatus: (uid, status) => friendly(updateDoc(doc(db, 'teachers', uid), { status })),
     },
   };
 }

@@ -8,28 +8,47 @@ service cloud.firestore {
     function inviteAt(code) { return /databases/$(database)/documents/invites/$(code); }
     function teacherAt(uid) { return /databases/$(database)/documents/teachers/$(uid); }
 
-    // A code is a 10-character secret, so knowing it is what allows reading it. Codes can't be listed.
+    function isApprover() {
+      return signedIn() && exists(/databases/$(database)/documents/approvers/$(request.auth.uid));
+    }
+
+    // Approvers are added by hand in the Firebase console, never through the site.
+    match /approvers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
+    // An approver makes a code for one approved email. It works once, for that email only.
     match /invites/{code} {
-      allow get: if true;
-      // Used once, and only in the same write that creates the teacher's account.
+      allow read, delete: if isApprover();
+      allow create: if isApprover() && validInvite(code, request.resource.data);
+      // Used only in the same write that creates the teacher's account.
       allow update: if signedIn()
         && resource.data.usedBy == null
         && resource.data.expiresAt > request.time
+        && resource.data.email == request.auth.token.email.lower()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedAt'])
         && request.resource.data.usedBy == request.auth.uid
         && request.resource.data.usedAt == request.time
         && !exists(teacherAt(request.auth.uid))
         && getAfter(teacherAt(request.auth.uid)).data.inviteCode == code;
     }
+    function validInvite(code, i) {
+      return code.matches('[A-Z0-9]{10}')
+        && i.keys().hasOnly(['name', 'email', 'usedBy', 'usedAt', 'expiresAt'])
+        && i.name is string && i.email is string && i.email == i.email.lower()
+        && i.usedBy == null && i.usedAt == null
+        && i.expiresAt is timestamp && i.expiresAt > request.time;
+    }
 
-    // Anyone may ask for an invitation. Only the admin script reads or deletes requests.
+    // Anyone may ask for an invitation. Asking gives no access to anything.
     match /requests/{id} {
+      allow read, delete: if isApprover();
       allow create: if validRequest(request.resource.data);
     }
     function validRequest(r) {
       return r.keys().hasOnly(['name', 'email', 'role', 'interests', 'askedAt'])
         && r.name is string && r.name.size() > 0 && r.name.size() <= 100
-        && r.email is string && r.email.size() <= 200 && r.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+        && r.email is string && r.email.size() <= 200 && r.email == r.email.lower() && r.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
         && r.role in ['teacher', 'retired-teacher', 'reviewer', 'specialist', 'other']
         && r.interests is string && r.interests.size() > 0 && r.interests.size() <= 500
         && r.askedAt == request.time;
@@ -37,8 +56,12 @@ service cloud.firestore {
 
     match /teachers/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if isApprover();
       allow create: if signedIn() && request.auth.uid == uid && validTeacher(request.resource.data);
-      // No updates here: a teacher must not be able to approve their own account.
+      // Teachers can't change their own record. An approver can only pause them or let them write again.
+      allow update: if isApprover() && request.auth.uid != uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['active', 'suspended'];
     }
 
     function validTeacher(t) {
@@ -46,8 +69,9 @@ service cloud.firestore {
       let after = getAfter(inviteAt(t.inviteCode)).data;
       return t.keys().hasOnly(['name', 'email', 'region', 'teachingStatus', 'status', 'inviteCode', 'acceptedTermsAt'])
         && before.usedBy == null
+        && before.email == request.auth.token.email.lower()
         && after.usedBy == request.auth.uid
-        && t.status == (before.approveOnJoin ? 'active' : 'pending')
+        && t.status == 'active'
         && t.email == request.auth.token.email
         && t.name is string && t.name.size() > 0 && t.name.size() <= 100
         && t.region is string && t.region.size() > 0 && t.region.size() <= 100
