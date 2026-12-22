@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ExamCard from '../components/ExamCard.astro';
 import Contribute from '../components/Contribute.astro';
 import LessonCard from '../components/LessonCard.astro';
-import { plannedLessons, subjectsFor } from '../curriculum/catalogue';
+import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
 import { levels, type Level } from '../curriculum/levels';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
@@ -15,15 +15,22 @@ const { level } = Astro.props as { level: Level };
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
 const exams = (await getExams()).filter((e) => e.level === level.id);
 const order = plannedLessons.map((p) => p.id);
+/** By topic group where a subject has them, otherwise by school term. */
+function partsOf(plans: PlannedLesson[]) {
+  const nameOf = (p: PlannedLesson) => groupOf(p.id) ?? (p.term && `Term ${p.term}`);
+  const names = [...new Set(plans.map(nameOf))];
+  // Groups keep the order of the plan; lessons with no known term come last.
+  if (!plans.some((p) => groupOf(p.id))) names.sort((a, b) => (a ?? '~').localeCompare(b ?? '~'));
+  return names.map((name) => ({ name, planned: plans.filter((p) => nameOf(p) === name) }));
+}
 const groups = subjectsFor(level.id).map((subject) => ({
   subject,
-  terms: ([1, 2, 3, undefined] as const)
-    .map((term) => {
-      const planned = plannedLessons.filter((p) => p.level === level.id && p.subject === subject.id && p.term === term);
+  parts: partsOf(plannedLessons.filter((p) => p.level === level.id && p.subject === subject.id))
+    .map(({ name, planned }) => {
       const ready = lessons
         .filter((l) => planned.includes(l.plan))
         .sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
-      return { term, ready, waiting: planned.filter((p) => !ready.some((l) => l.plan === p)) };
+      return { name, ready, waiting: planned.filter((p) => !ready.some((l) => l.plan === p)) };
     })
     .filter((t) => t.ready.length || t.waiting.length),
 }));
@@ -39,14 +46,15 @@ const groups = subjectsFor(level.id).map((subject) => ({
       </ul>
     </div>
   </div>
-  {groups.map(({ subject, terms }) => (
+  {groups.map(({ subject, parts }) => (
     <section id={subject.id} aria-labelledby={`${subject.id}-title`} class="border-t border-rule py-10 md:py-12">
       <div class="container-page">
         <h2 id={`${subject.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{subject.name}</h2>
-        {terms.map(({ term, ready, waiting }) => (
+        {subject.about && <p class="mt-2 max-w-[60ch] text-body text-ink-2">{subject.about}</p>}
+        {parts.map(({ name, ready, waiting }) => (
           <div class="mt-8">
-            {term && <h3 class="text-section font-semibold">Term {term}</h3>}
-            {ready.length > 0 && <ul class="lesson-grid mt-4">{ready.map((lesson) => <LessonCard lesson={lesson} heading={term ? 'h4' : 'h3'} />)}</ul>}
+            {name && <h3 class="text-section font-semibold">{name}</h3>}
+            {ready.length > 0 && <ul class="lesson-grid mt-4">{ready.map((lesson) => <LessonCard lesson={lesson} heading={name ? 'h4' : 'h3'} />)}</ul>}
             {waiting.length > 0 && (
               <p class="mt-4 max-w-[70ch] text-small text-ink-3">
                 Still to be written: {waiting.map((p, i) => <>{i > 0 && ', '}<span lang={p.language}>{p.title}</span></>)}.

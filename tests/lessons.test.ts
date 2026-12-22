@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { plannedLessons, subjects, topicOf } from '../src/curriculum/catalogue';
+import { basisOf, plannedLessons, subjects, topicOf } from '../src/curriculum/catalogue';
 import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
 import { findProblems } from '../src/lessons/checks';
@@ -58,6 +58,10 @@ it('topics have unique ids, and lessons sit under topics of their own grade and 
   }
 });
 
+it('our own topics never claim to follow DepEd', () => {
+  for (const plan of plannedLessons) expect(basisOf(plan).startsWith("Based on DepEd's")).toBe(!plan.ownTopic);
+});
+
 describe('checks before sending', () => {
   const fields = (more: object) => findProblems({ minutes: 15, materials: 'Paper', parts: text(), ...more }).map((p) => p.field);
   it('pass a complete lesson', () => expect(fields({})).toEqual([]));
@@ -83,9 +87,9 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
 });
 

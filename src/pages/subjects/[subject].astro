@@ -11,7 +11,6 @@ export function getStaticPaths() {
 }
 const { subject } = Astro.props as { subject: Subject };
 const lessons = await getLessons();
-const language = subject.id === 'filipino' || subject.id === 'reading-and-literacy' ? 'fil' : 'en';
 const grades = levels
   .map((level) => ({
     level,
@@ -19,7 +18,11 @@ const grades = levels
       .filter((t) => t.level === level.id && t.subject === subject.id)
       .map((topic) => ({ ...topic, lessons: lessons.filter((l) => topicOf(l.plan.id) === topic.id) })),
   }))
-  .filter((grade) => grade.topics.length);
+  .filter((grade) => grade.topics.length)
+  .map(({ level, topics }) => ({
+    level,
+    groups: [...new Set(topics.map((t) => t.group))].map((name) => ({ name, topics: topics.filter((t) => t.group === name) })),
+  }));
 ---
 <Base title={subject.name} description={`Free ${subject.name} lessons by grade and topic. No account needed.`}>
   <div class="masthead py-10!">
@@ -27,6 +30,7 @@ const grades = levels
       <p class="text-ui"><a class="link" href="/subjects/">All subjects</a></p>
       <h1 class="masthead-title mt-3">{subject.name}</h1>
       <p class="masthead-lede">Find your grade, then pick a topic.</p>
+      {subject.about && <p class="mt-3 max-w-[60ch] text-body text-ink-2">{subject.about}</p>}
       {grades.length > 1 && (
         <ul class="mt-5 flex flex-wrap gap-3">
           {grades.map(({ level }) => <li><a class="btn btn-ghost bg-white!" href={`#${level.id}`}>{level.name}</a></li>)}
@@ -34,14 +38,19 @@ const grades = levels
       )}
     </div>
   </div>
-  {grades.map(({ level, topics }) => (
+  {grades.map(({ level, groups }) => (
     <section id={level.id} aria-labelledby={`${level.id}-title`} class="border-t border-rule py-10 md:py-12">
       <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
         <h2 id={`${level.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{level.name}</h2>
+        <div class="grid gap-8">
+        {groups.map(({ name, topics }) => {
+          const Topic = name ? 'h4' : 'h3';
+          return <div>
+        {name && <h3 class="mb-3 text-section font-semibold">{name}</h3>}
         <ul class="divide-y divide-rule border-y border-rule">
           {topics.map((topic) => (
             <li class="grid gap-2 py-4 md:grid-cols-[1fr_1.5fr] md:gap-6">
-              <h3 class:list={['text-title font-semibold', !topic.lessons.length && 'text-ink-3!']} lang={language}>{topic.title}</h3>
+              <Topic class:list={['text-title font-semibold', !topic.lessons.length && 'text-ink-3!']} lang={topic.language}>{topic.title}</Topic>
               {topic.lessons.length ? (
                 <ul class="grid gap-2">
                   {topic.lessons.map(({ plan, facts }) => (
@@ -52,6 +61,9 @@ const grades = levels
             </li>
           ))}
         </ul>
+          </div>;
+        })}
+        </div>
       </div>
     </section>
   ))}
