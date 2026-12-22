@@ -35,7 +35,7 @@ describe('drawing questions', () => {
 });
 
 describe('exam rules', () => {
-  const credits = { minutes: 5, author: 'Team', aiUse: 'drafted', review: { status: 'pending' } };
+  const credits = { minutes: 5, author: 'openacademy-team', aiUse: 'drafted', review: { status: 'pending' } };
   const question = (n: number, change = {}) => ({ ask: `What comes after ${n}?`, choices: [`${n + 1}`, `${n - 1}`], answer: `${n + 1}`, why: 'Count.', ...change });
   const concept = (from: number, change = {}) => ({ name: `From ${from}`, questions: [question(from, change), question(from + 1), question(from + 2)] });
   const lesson = (...concepts: object[]) => ({ plan: 'count-to-100', each: 1, ...credits, concepts });

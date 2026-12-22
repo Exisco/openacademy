@@ -11,7 +11,9 @@ import { toMarkdown } from '../src/lessons/format.ts';
 const help = `npm run admin -- <command>
 
   drafts                       List lessons sent for review
-  collect <lesson> [email]     Save a lesson sent for review as a file in this repository
+  collect <lesson> <contributor> [email]
+                               Save a lesson sent for review as a file in this repository,
+                               credited to a file in src/content/contributors
   return <lesson> <email>      Unlock a lesson so its teacher can change it`;
 
 const [command, ...args] = process.argv.slice(2);
@@ -51,13 +53,15 @@ const commands = {
   async drafts() {
     console.table((await submitted()).map(({ draft, teacher }) => ({ lesson: draft.planId, teacher: teacher.name, email: teacher.email, sent: draft.updatedAt.toDate().toLocaleString() })));
   },
-  async collect([planId, email]) {
-    const { plan, draft, teacher } = await findSubmitted(planId, email);
+  async collect([planId, contributor, email]) {
+    if (!/^[a-z0-9-]+$/.test(contributor ?? '') || !existsSync(`src/content/contributors/${contributor}.yaml`))
+      throw new Stop(`Name the writer by their file in src/content/contributors, without .yaml. For a new writer, ask for the public name they want and add the file first. See README.md.`);
+    const { plan, draft } = await findSubmitted(planId, email);
     const file = `src/content/lessons/${plan.level}/${plan.subject}/${plan.id}.md`;
     if (existsSync(file)) throw new Stop(`${file} already exists. Move it away first if this lesson should replace it.`);
     mkdirSync(dirname(file), { recursive: true });
     const { minutes, materials, aiUse, parts } = draft;
-    writeFileSync(file, toMarkdown({ plan: plan.id, minutes, materials, aiUse, author: teacher.name }, parts));
+    writeFileSync(file, toMarkdown({ plan: plan.id, minutes, materials, aiUse, author: contributor }, parts));
     console.log(`Saved ${file}. Read it, then commit it. It shows as not yet reviewed until you fill in its review.`);
   },
   async return([planId, email]) {

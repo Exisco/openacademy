@@ -1,0 +1,14 @@
+---
+import Contribute from '../../components/Contribute.astro';
+import ContributorList from '../../components/ContributorList.astro';
+import { isDemo } from '../../config/site';
+import { getProfiles } from '../../contributors/library';
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Contributors" description="The people who write and review our free lessons and practice exams.">
+  {isDemo && (
+    <div class="container-page py-4"><p class="notice notice-warning"><span>Preview only: <a class="link" href="/samples/contributors/">see this page with sample people</a>.</span></p></div>
+  )}
+  <ContributorList profiles={await getProfiles()} />
+  <Contribute />
+</Base>

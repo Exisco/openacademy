@@ -11,7 +11,7 @@ import { chooseVoice, speechChunks } from '../src/lessons/speech';
 
 const text = (value = 'Some text') => Object.fromEntries(parts.map((p) => [p.key, value])) as LessonParts;
 const bodyOf = (file: string) => file.replace(/^---\n[\s\S]*?\n---\n/, '');
-const facts = { plan: 'make-ten', minutes: 15, materials: 'Paper', author: 'Ana "Nene" Cruz', aiUse: 'none' } as const;
+const facts = { plan: 'make-ten', minutes: 15, materials: 'Paper', author: 'openacademy-team', aiUse: 'none' } as const;
 
 describe('lesson files', () => {
   it('keep a teacher\'s text when written and read back', () => {

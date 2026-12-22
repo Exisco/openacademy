@@ -1,0 +1,56 @@
+---
+/** One contributor's page: what they wrote, then what they reviewed. */
+import { countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
+import { getSubject } from '../curriculum/catalogue';
+import { getLevel } from '../curriculum/levels';
+interface Props { profile: Profile; all: string }
+const { profile: { person, wrote, reviewed }, all } = Astro.props;
+const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${getSubject(work.subject).name}${work.kind === 'exam' ? ', practice exam' : ''}`;
+const aiUse = { none: '', assisted: 'Written with AI assistance. ', drafted: 'Drafted by AI. ' };
+const sections = [
+  {
+    id: 'wrote', title: 'Wrote', none: "Hasn't published a lesson yet.", count: countWorks(wrote),
+    rows: wrote.map((work) => ({ work, date: undefined })),
+  },
+  {
+    id: 'reviewed', title: 'Reviewed', none: "Hasn't reviewed a lesson yet.", count: countWorks(reviewed.map((r) => r.work)),
+    rows: reviewed,
+  },
+  // A team only writes, so it gets no empty list of reviews.
+].filter((s) => s.rows.length || !person.team);
+---
+<div class="masthead py-10!">
+  <div class="container-page">
+    <p class="text-ui"><a class="link" href={all}>All contributors</a></p>
+    <h1 class="masthead-title mt-3 wrap-anywhere">{person.name}</h1>
+  </div>
+</div>
+{sections.map(({ id, title, none, count, rows }) => (
+  <section aria-labelledby={`${id}-title`} class="border-t border-rule py-10 md:py-12">
+    <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
+      <div>
+        <h2 id={`${id}-title`} class="text-section font-semibold">{title}</h2>
+        {count && <p class="mt-1 text-small text-ink-3">{count}</p>}
+      </div>
+      {rows.length === 0 ? <p class="text-body">{none}</p> : (
+        <ul class="divide-y divide-rule border-y border-rule">
+          {rows.map(({ work, date }) => (
+            <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
+              <div>
+                <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={work.href}>{work.title}</a></h3>
+                <p class="text-ui text-ink-3">{place(work)}</p>
+              </div>
+              <p class="text-small md:pt-1.5">
+                {date ? (
+                  <>Reviewed on <time datetime={isoDate(date)}>{longDate(date)}</time>. Written by <a class="link" href={work.author.href}>{work.author.name}</a>.</>
+                ) : (
+                  <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? 'Not reviewed yet.' : <>Reviewed by {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={r.person.href}>{r.person.name}</a></>)}.</>}</>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+))}

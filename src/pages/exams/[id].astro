@@ -1,12 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ReviewedBy from '../../components/ReviewedBy.astro';
+import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
 import Icon from '../../components/Icon.astro';
 import { getSubject } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
 import { examUrl, getExams, type Exam } from '../../exams/library';
+import { nameCredits } from '../../contributors/credits';
+import { getContributors } from '../../contributors/library';
 import { wordsFor } from '../../exams/words';
 import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
@@ -142,8 +144,7 @@ const verdicts = [
 
     <h2 class="mt-10 text-section font-semibold">About this exam</h2>
     <dl class="record mt-4">
-      <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
-      <ReviewedBy credits={facts} what="exam" />
+      <CreditRows {...nameCredits(facts, await getContributors())} what="exam" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(exam)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>
         <ul>{exam.plans.map((p) => <li>{p.competency.text}{p.competency.code && ` ${p.competency.code}`}</li>)}</ul>

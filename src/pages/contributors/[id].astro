@@ -1,0 +1,14 @@
+---
+import ContributorProfile from '../../components/ContributorProfile.astro';
+import type { Profile } from '../../contributors/credits';
+import { getProfiles } from '../../contributors/library';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return (await getProfiles()).map((profile) => ({ params: { id: profile.person.id }, props: { profile } }));
+}
+const { profile } = Astro.props as { profile: Profile };
+---
+<Base title={profile.person.name} description={`Lessons and practice exams that ${profile.person.name} wrote or reviewed.`}>
+  <ContributorProfile profile={profile} all="/contributors/" />
+</Base>
