@@ -11,3 +11,7 @@ const words = language === 'fil'
   <span class="listen-start"><Icon name="speaker" />{words.listen}</span>
   <span class="listen-stop"><Icon name="stop" />{words.stop}</span>
 </button>
+<script>
+  // Loaded once per page, however many buttons there are.
+  import '../lessons/reading-mode';
+</script>
