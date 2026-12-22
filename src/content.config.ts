@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { plannedLessons } from './curriculum/catalogue';
+import { examSchema } from './exams/format';
+import { credits } from './lessons/credits';
 
 const lessons = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/lessons' }),
@@ -10,14 +12,14 @@ const lessons = defineCollection({
       plan: z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts'),
       minutes: z.number().int().min(10).max(30),
       materials: z.string().min(1),
-      author: z.string().min(1),
-      aiUse: z.enum(['none', 'assisted', 'drafted']),
-      review: z.discriminatedUnion('status', [
-        z.object({ status: z.literal('pending') }),
-        z.object({ status: z.literal('approved'), reviewer: z.string().min(1), date: z.coerce.date() }),
-      ]),
+      ...credits,
     })
     .strict(),
 });
 
-export const collections = { lessons };
+const exams = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/exams' }),
+  schema: examSchema,
+});
+
+export const collections = { lessons, exams };

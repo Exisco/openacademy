@@ -3,6 +3,7 @@
  * The page arrives as the full page and works without this script; both modes show
  * the same words.
  */
+import { hideRestOfPage } from './cover-page';
 import { stopListening } from './listen';
 
 const article = document.querySelector<HTMLElement>('.lesson')!;
@@ -36,20 +37,13 @@ function showStep(index: number) {
   steps[index].querySelector('h2')!.focus({ preventScroll: true });
 }
 
-/** While the steps cover the page, nothing behind them can be tapped, tabbed to or read out. */
-function hideRestOfPage(hide: boolean) {
-  for (let node: HTMLElement = overlay; node !== document.body; node = node.parentElement!)
-    for (const other of node.parentElement!.children)
-      if (other !== node && other instanceof HTMLElement) other.inert = hide;
-}
-
 function setMode(mode: Mode) {
   const opening = mode === 'steps';
   if (article.dataset.mode === mode) return;
   stopListening();
   article.dataset.mode = mode;
   for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.setMode === mode));
-  hideRestOfPage(opening);
+  hideRestOfPage(overlay, opening);
   if (opening) {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');

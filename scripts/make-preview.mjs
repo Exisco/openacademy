@@ -11,7 +11,7 @@ execFileSync('npx', ['astro', 'build', '--outDir', out], {
 });
 
 const about =
-  '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, and a teacher area with invitation-code sign-up and lesson drafting that runs on sample data.">';
+  '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, practice exams with instant marks, and a teacher area with invitation-code sign-up and lesson drafting that runs on sample data.">';
 
 const files = readdirSync(out, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && /\.(html|css)$/.test(f.name))

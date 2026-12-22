@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import ExamCard from '../components/ExamCard.astro';
 import Contribute from '../components/Contribute.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { plannedLessons, subjectsFor } from '../curriculum/catalogue';
 import { levels, type Level } from '../curriculum/levels';
+import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
 export function getStaticPaths() {
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 }
 const { level } = Astro.props as { level: Level };
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
+const exams = (await getExams()).filter((e) => e.level === level.id);
 const order = plannedLessons.map((p) => p.id);
 const groups = subjectsFor(level.id).map((subject) => ({
   subject,
@@ -32,6 +35,7 @@ const groups = subjectsFor(level.id).map((subject) => ({
       <p class="masthead-lede">{level.ages}. Pick a lesson and start.</p>
       <ul class="mt-5 flex flex-wrap gap-3">
         {groups.map(({ subject }) => <li><a class="btn btn-ghost bg-white!" href={`#${subject.id}`}>{subject.name}</a></li>)}
+        {exams.length > 0 && <li><a class="btn btn-ghost bg-white!" href="#exams">Practice exams</a></li>}
       </ul>
     </div>
   </div>
@@ -53,5 +57,13 @@ const groups = subjectsFor(level.id).map((subject) => ({
       </div>
     </section>
   ))}
+  {exams.length > 0 && (
+    <section id="exams" aria-labelledby="exams-title" class="border-t border-rule py-10 md:py-12">
+      <div class="container-page">
+        <h2 id="exams-title" class="font-display text-[2rem] leading-tight font-bold">Practice exams</h2>
+        <ul class="lesson-grid mt-4">{exams.map((exam) => <ExamCard exam={exam} />)}</ul>
+      </div>
+    </section>
+  )}
   <Contribute level={level} />
 </Base>

@@ -18,6 +18,7 @@ export const icons = {
   'pencil': { viewBox: '0 0 24 24', body: '<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/>' },
   'offline': { viewBox: '0 0 24 24', body: '<path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M19 12.9a10 10 0 0 0-2-1.5"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8a15 15 0 0 0-11.3-3.8"/><path d="m2 2 20 20"/>' },
   'flag': { viewBox: '0 0 24 24', body: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>' },
+  'star': { viewBox: '0 0 24 24', body: '<path d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/>' },
   'chevron-down': { viewBox: '0 0 24 24', body: '<path d="m6 9 6 6 6-6"/>' },
   'menu': { viewBox: '0 0 24 24', body: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' },
   'mark': { viewBox: '0 0 32 32', body: '<path d="M4 7h9a3 3 0 0 1 3 3v16a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M28 7h-9a3 3 0 0 0-3 3v16a2.5 2.5 0 0 1 2.5-2.5H28z"/>' },

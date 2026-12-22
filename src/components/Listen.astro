@@ -1,5 +1,5 @@
 ---
-/** Starts hidden. src/lessons/listen.ts shows it when the device has a voice for the lesson's language. */
+/** Starts hidden. src/lessons/listen.ts shows it when the device has a voice for the page's language. The page also needs #listen-note. */
 import Icon from './Icon.astro';
 interface Props { language: 'en' | 'fil'; whole?: boolean }
 const { language, whole = false } = Astro.props;
@@ -13,5 +13,5 @@ const words = language === 'fil'
 </button>
 <script>
   // Loaded once per page, however many buttons there are.
-  import '../lessons/reading-mode';
+  import '../lessons/listen';
 </script>
