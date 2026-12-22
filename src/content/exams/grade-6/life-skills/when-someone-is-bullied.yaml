@@ -1,0 +1,86 @@
+plan: when-someone-is-bullied
+minutes: 10
+each: 2
+author: openacademy-team
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Understand bullying"
+    questions:
+      - ask: "What is bullying?"
+        choices: ["Hurting or shaming someone again and again, when they find it hard to defend themselves", "Making one mistake and saying sorry", "Playing a game that someone wins", "Asking the teacher a question"]
+        answer: "Hurting or shaming someone again and again, when they find it hard to defend themselves"
+        why: "Bullying happens again and again, and the person finds it hard to defend themselves."
+      - ask: "Which one is bullying on the internet?"
+        choices: ["Greeting a classmate on their birthday", "Sending the homework to a friend", "Sending embarrassing pictures of a classmate every day", "Asking about a project in a group chat"]
+        answer: "Sending embarrassing pictures of a classmate every day"
+        why: "It shames someone again and again, even though it happens only on a phone."
+      - ask: "In the story, what did someone send to the group chat every day?"
+        choices: ["Embarrassing pictures of Kenneth", "Answers to a test", "Pictures of Rina", "Reminders from the teacher"]
+        answer: "Embarrassing pictures of Kenneth"
+        why: "Every day, someone sent an embarrassing picture of Kenneth with a mocking message."
+      - ask: "Marco said, \"It's only a joke.\" Why was it not a joke for Kenneth?"
+        choices: ["He did not understand the words", "He had no phone", "He wanted to tell the joke himself", "It shamed and hurt him"]
+        answer: "It shamed and hurt him"
+        why: "Rina asked, \"If it's a joke, why isn't Kenneth laughing?\""
+      - ask: "How does it make bullying worse when people who are watching laugh?"
+        choices: ["The people watching get tired", "The person who bullies thinks it is all right", "No one can hear it", "It ends too quickly"]
+        answer: "The person who bullies thinks it is all right"
+        why: "The one being bullied also feels more ashamed."
+      - ask: "A group leaves Lara out again and again to shame her. Can this be bullying?"
+        choices: ["No, because no one hit her", "No, because it happened at school", "Yes, because it hurts her again and again", "Yes, but only if there is a picture"]
+        answer: "Yes, because it hurts her again and again"
+        why: "Bullying can be done with actions, with words, by leaving someone out, or through messages."
+  - name: "If you are being bullied"
+    questions:
+      - ask: "What is a good first step if someone is bullying you?"
+        choices: ["Hit back right away", "Move away and go to a safe place", "Stay there alone", "Shout at everyone"]
+        answer: "Move away and go to a safe place"
+        why: "Your safety comes first. Then tell an adult you trust."
+      - ask: "If it is safe, what can you say clearly to the person who is bullying you?"
+        choices: ["\"You'll be sorry!\"", "\"Go on, do it again.\"", "\"I'll tease you next.\"", "\"Stop that.\""]
+        answer: "\"Stop that.\""
+        why: "It is clear, and it does not hurt anyone."
+      - ask: "You told an adult, but nothing happened. What will you do next?"
+        choices: ["Tell another adult, until someone helps", "Stop telling people", "Get even", "Stop going to school"]
+        answer: "Tell another adult, until someone helps"
+        why: "You can tell a parent, another teacher, a guidance counselor or the principal."
+      - ask: "Why is it good to keep hurtful messages?"
+        choices: ["To pass them on", "To read them every day", "To show them as proof to someone who can help", "To get even"]
+        answer: "To show them as proof to someone who can help"
+        why: "Proof helps an adult understand what happened and act."
+      - ask: "Is it the fault of the person who is being bullied?"
+        choices: ["Yes, if they are quiet", "No", "Yes, if they have no friends", "Yes, if they do not fight back"]
+        answer: "No"
+        why: "Rina told Kenneth, \"It's not your fault.\""
+      - ask: "Why is hitting back not a solution?"
+        choices: ["It makes you tired", "No one will see it", "It takes too long", "It can make things worse and hurt more people"]
+        answer: "It can make things worse and hurt more people"
+        why: "Violence does not stop bullying. It can hurt more people."
+  - name: "If you see bullying"
+    questions:
+      - ask: "What did Rina do with the pictures?"
+        choices: ["She sent them to one friend", "She laughed at them", "She did not pass them on", "She added a new joke"]
+        answer: "She did not pass them on"
+        why: "Rina did not pass on any of the pictures. She kept the messages to show her teacher."
+      - ask: "You see an embarrassing video of a classmate. What is the right thing to do?"
+        choices: ["Send it to only one friend", "Do not pass it on, and tell an adult you trust", "Watch it with others", "Write a comment"]
+        answer: "Do not pass it on, and tell an adult you trust"
+        why: "Even if you send it to only one person, it still spreads the shame."
+      - ask: "Others always avoid one child at lunch. What is a good thing to do?"
+        choices: ["Sit with the child and talk", "Avoid the child too", "Laugh at the child", "Tell the child to change"]
+        answer: "Sit with the child and talk"
+        why: "It shows the child that they are not alone."
+      - ask: "Is asking a teacher for help the same as telling tales?"
+        choices: ["Yes, so keep quiet", "Yes, if the person who bullies is your friend", "No, because it is fun", "No, because it helps the person who is being bullied"]
+        answer: "No, because it helps the person who is being bullied"
+        why: "An adult who knows about the bullying can act to stop it."
+      - ask: "Leo punched the child who was teasing his brother. What would have been better?"
+        choices: ["Calling his friends to join the fight", "Teasing the child too", "Taking his brother away from there and getting help", "Going home without his brother"]
+        answer: "Taking his brother away from there and getting help"
+        why: "Violence can make things worse. Get to safety, then get help."
+      - ask: "What happened after Rina and Kenneth told their teacher?"
+        choices: ["Everything became easy at once", "The school helped, and Kenneth was no longer alone", "Kenneth got into trouble", "Rina left the school"]
+        answer: "The school helped, and Kenneth was no longer alone"
+        why: "Things did not become easy all at once, but Kenneth had people on his side."
