@@ -4,6 +4,7 @@ import Contribute from '../components/Contribute.astro';
 import Icon from '../components/Icon.astro';
 import ExamCard from '../components/ExamCard.astro';
 import LessonCard from '../components/LessonCard.astro';
+import SubjectList from '../components/SubjectList.astro';
 import { levels } from '../curriculum/levels';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
@@ -60,6 +61,13 @@ const sampleB = renderLessonText('```picture\ncount mango 3\n```', 'en');
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="subjects-title" class="border-t border-rule py-12 md:py-16">
+    <div class="container-page">
+      <h2 id="subjects-title" class="mb-6 text-section font-semibold">Or choose a subject</h2>
+      <SubjectList heading="h3" />
     </div>
   </section>
 

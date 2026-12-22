@@ -1,0 +1,59 @@
+---
+import Contribute from '../../components/Contribute.astro';
+import { subjects, topicOf, type Subject } from '../../curriculum/catalogue';
+import { levels } from '../../curriculum/levels';
+import { topics } from '../../curriculum/topics';
+import Base from '../../layouts/Base.astro';
+import { getLessons, lessonUrl } from '../../lessons/library';
+
+export function getStaticPaths() {
+  return subjects.map((subject) => ({ params: { subject: subject.id }, props: { subject } }));
+}
+const { subject } = Astro.props as { subject: Subject };
+const lessons = await getLessons();
+const language = subject.id === 'filipino' || subject.id === 'reading-and-literacy' ? 'fil' : 'en';
+const grades = levels
+  .map((level) => ({
+    level,
+    topics: topics
+      .filter((t) => t.level === level.id && t.subject === subject.id)
+      .map((topic) => ({ ...topic, lessons: lessons.filter((l) => topicOf(l.plan.id) === topic.id) })),
+  }))
+  .filter((grade) => grade.topics.length);
+---
+<Base title={subject.name} description={`Free ${subject.name} lessons by grade and topic. No account needed.`}>
+  <div class="masthead py-10!">
+    <div class="container-page">
+      <p class="text-ui"><a class="link" href="/subjects/">All subjects</a></p>
+      <h1 class="masthead-title mt-3">{subject.name}</h1>
+      <p class="masthead-lede">Find your grade, then pick a topic.</p>
+      {grades.length > 1 && (
+        <ul class="mt-5 flex flex-wrap gap-3">
+          {grades.map(({ level }) => <li><a class="btn btn-ghost bg-white!" href={`#${level.id}`}>{level.name}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+  {grades.map(({ level, topics }) => (
+    <section id={level.id} aria-labelledby={`${level.id}-title`} class="border-t border-rule py-10 md:py-12">
+      <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
+        <h2 id={`${level.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{level.name}</h2>
+        <ul class="divide-y divide-rule border-y border-rule">
+          {topics.map((topic) => (
+            <li class="grid gap-2 py-4 md:grid-cols-[1fr_1.5fr] md:gap-6">
+              <h3 class:list={['text-title font-semibold', !topic.lessons.length && 'text-ink-3!']} lang={language}>{topic.title}</h3>
+              {topic.lessons.length ? (
+                <ul class="grid gap-2">
+                  {topic.lessons.map(({ plan, facts }) => (
+                    <li><a class="group flex min-h-12 flex-wrap items-center justify-between gap-x-4 border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={lessonUrl(plan.id)}><span lang={plan.language}>{plan.title}</span><span class="text-ui font-normal text-ink-3">{facts.minutes} minutes</span></a></li>
+                  ))}
+                </ul>
+              ) : <p class="self-center text-ui text-ink-3">Coming soon</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <Contribute />
+</Base>

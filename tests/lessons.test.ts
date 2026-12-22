@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { plannedLessons, subjects } from '../src/curriculum/catalogue';
+import { plannedLessons, subjects, topicOf } from '../src/curriculum/catalogue';
+import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
 import { findProblems } from '../src/lessons/checks';
 import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
@@ -31,6 +32,8 @@ describe('lesson files', () => {
     const source = readFileSync(`${folder}/${file}`, 'utf8');
     const plan = plannedLessons.find((p) => p.id === /^plan: (.+)$/m.exec(source)![1])!;
     expect(file).toBe(`${plan.level}/${plan.subject}/${plan.id}.md`);
+    // Without a topic, the lesson would be missing from the Subjects pages.
+    expect(topicOf(plan.id), 'Give this lesson a topic in src/curriculum/catalogue.ts').toBeDefined();
     const lesson = parseParts(bodyOf(source));
     const minutes = Number(/^minutes: (\d+)$/m.exec(source)![1]);
     expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
@@ -44,6 +47,14 @@ it('the plan has unique ids and known levels and subjects', () => {
     expect(plan.id).toMatch(/^[a-z0-9-]{1,80}$/);
     expect(levels.some((l) => l.id === plan.level)).toBe(true);
     expect(subjects.some((s) => s.id === plan.subject)).toBe(true);
+  }
+});
+
+it('topics have unique ids, and lessons sit under topics of their own grade and subject', () => {
+  expect(new Set(topics.map((t) => t.id)).size).toBe(topics.length);
+  for (const plan of plannedLessons) {
+    const id = topicOf(plan.id);
+    if (id) expect(topics.find((t) => t.id === id)).toMatchObject({ level: plan.level, subject: plan.subject });
   }
 });
 

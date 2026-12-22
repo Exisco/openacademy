@@ -1,0 +1,15 @@
+---
+import Contribute from '../../components/Contribute.astro';
+import SubjectList from '../../components/SubjectList.astro';
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Subjects" description="Free lessons by subject for Grades 1 to 6. No account needed.">
+  <div class="masthead py-10!">
+    <div class="container-page">
+      <h1 class="masthead-title">Subjects</h1>
+      <p class="masthead-lede">What do you want to learn today?</p>
+    </div>
+  </div>
+  <div class="container-page py-10 md:py-12"><SubjectList /></div>
+  <Contribute />
+</Base>
