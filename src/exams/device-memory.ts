@@ -1,5 +1,5 @@
 /**
- * What this device remembers about exams. Nothing here is ever sent anywhere.
+ * What this device remembers about exams. None of it is ever sent anywhere.
  * Answers last until the tab is closed. The latest marks stay until someone clears them.
  * Storage may be blocked or damaged, and exams must still work, so every failure reads as "nothing saved".
  */

@@ -1,12 +1,15 @@
 /**
  * Runs a practice exam in the page: one question at a time over the whole window, then
- * the marks and explanations. Nothing is sent anywhere (see device-memory.ts). Without
+ * the marks and explanations. Answers and marks stay on the device (see device-memory.ts). A
+ * finished exam only adds 1 to a total (see ../usage/count.ts). Without
  * this script the page is still a worksheet with a folded answer key.
  */
 import { hideRestOfPage } from '../lessons/cover-page';
 import { stopListening } from '../lessons/listen';
 import { loadProgress, saveMarks, saveProgress, type Progress } from './device-memory';
 import { bandFor, countRight, markAnswers } from './marking';
+import { count } from '../usage/count';
+import { resultOf } from '../usage/format';
 
 const exam = document.querySelector<HTMLElement>('.exam')!;
 const id = exam.dataset.exam!;
@@ -123,7 +126,10 @@ function close() {
 function finish() {
   progress.finished = true;
   saveProgress(id, progress);
-  saveMarks(id, { right: countRight(markAnswers(progress.answers, key)), total: key.length });
+  const right = countRight(markAnswers(progress.answers, key));
+  saveMarks(id, { right, total: key.length });
+  // Someone who only looked, and answered nothing, hasn't taken the exam.
+  if (progress.answers.some((a) => a !== null)) count('exam', id, resultOf(right, key.length));
   close();
 }
 

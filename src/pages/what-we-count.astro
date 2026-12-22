@@ -1,0 +1,28 @@
+---
+/** Must stay true to src/usage/. Change both together. */
+import Base from '../layouts/Base.astro';
+import { passMark } from '../usage/format';
+---
+<Base title="What we count" description="We count how often lessons and practice exams are used, never who used them.">
+  <div class="container-narrow py-10 md:py-14">
+    <h1 class="masthead-title">What we count</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">We count how often lessons and practice exams are used, so we know which ones help. We never keep anything about who used them.</p>
+    <div class="prose-oa mt-10">
+      <h2>What we keep</h2>
+      <p>For each lesson, two numbers: how many times someone started it step by step, and how many times someone reached the last step.</p>
+      <p>For each practice exam, three numbers: how many tries got every answer right, how many others got at least {passMark}% right, and how many got less than that.</p>
+      <p>When a child starts or finishes, we add 1 to one of these numbers. That is all we keep.</p>
+      <h2>What we don't keep</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Names, accounts, ages, schools or places.</li>
+        <li>Answers, or anyone's own marks.</li>
+        <li>Anything that marks a phone or computer, such as a cookie or an ID. We can't tell if two tries came from the same child.</li>
+        <li>Internet (IP) addresses, or a list of when tries happened.</li>
+      </ul>
+      <h2>What stays on your device</h2>
+      <p>Your phone or computer remembers your answers until you close the tab. It also remembers your latest marks and how you like to read. You can clear your marks on the <a class="link" href="/exams/">practice exams page</a>.</p>
+      <h2>Who else is involved</h2>
+      <p>Our pages and numbers are kept on Google's Firebase service. As with any website, your internet address reaches the company that delivers the page. We don't add it to our numbers. The service also notes when each number last changed. We use no ads and no tracking tools.</p>
+    </div>
+  </div>
+</Base>

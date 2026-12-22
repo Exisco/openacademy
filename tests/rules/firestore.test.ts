@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, increment, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { emptyParts } from '../../src/lessons/format';
 
@@ -162,5 +162,37 @@ describe('drafts', () => {
     await assertFails(save('ana', { parts: { ...full, explanation: 'x'.repeat(20_001) } }));
     await assertFails(save('ana', { status: 'approved' }));
     await assertFails(save('ana', { status: 'submitted', minutes: 90, materials: 'Paper', parts: full }));
+  });
+});
+
+describe('lesson and exam totals', () => {
+  const lesson = (db: ReturnType<typeof stranger>, id = 'count-to-100') => doc(db, 'lessonCounts', id);
+  const add = (total: string, n: unknown = increment(1)) => setDoc(lesson(stranger()), { [total]: n }, { merge: true });
+
+  it('go up by one for anyone, without a login', async () => {
+    await assertSucceeds(add('started'));
+    await assertSucceeds(add('started'));
+    await assertSucceeds(add('finished'));
+    for (const total of ['notPassed', 'passed', 'perfect'])
+      await assertSucceeds(setDoc(doc(stranger(), 'examCounts/numbers'), { [total]: increment(1) }, { merge: true }));
+    expect((await getDoc(lesson(as('ian')))).data()).toEqual({ started: 2, finished: 1 });
+  });
+  it('cannot jump, go down, be reset or be deleted', async () => {
+    await assertSucceeds(add('started'));
+    for (const n of [increment(2), increment(-1), increment(0.5), 0, 100, '2', null]) await assertFails(add('started', n));
+    await assertFails(setDoc(lesson(stranger()), { finished: 1 }));
+    await assertFails(deleteDoc(lesson(stranger())));
+    await assertFails(deleteDoc(lesson(as('ana'))));
+  });
+  it('hold nothing but the totals', async () => {
+    await assertFails(add('visitor', 'abc'));
+    await assertFails(add('perfect'));
+    await assertFails(setDoc(lesson(stranger()), { started: 1, finished: 1 }));
+    await assertFails(setDoc(lesson(stranger()), { started: 1, at: serverTimestamp() }));
+    await assertFails(setDoc(lesson(stranger(), 'Not An Id'), { started: 1 }));
+  });
+  it('can be read only by an approver', async () => {
+    for (const db of [stranger(), as('ana')]) await assertFails(getDoc(lesson(db)));
+    await assertSucceeds(getDoc(lesson(as('ian'))));
   });
 });

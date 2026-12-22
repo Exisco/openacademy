@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 const published = (await getLessons()).map((l) => l.plan.id);
+const exams = (await getExams()).map((exam) => ({ id: exam.id, title: exam.facts.title, level: exam.level }));
 ---
 <Base title="For teachers" description="Teachers: join with your invitation code and write lessons." noindex>
-  <div class="container-narrow py-10 md:py-14" id="teacher-app" data-published={JSON.stringify(published)}>
+  <div class="container-narrow py-10 md:py-14" id="teacher-app" data-published={JSON.stringify(published)} data-exams={JSON.stringify(exams)}>
     <p role="status">Opening the teacher area</p>
     <noscript>The teacher area needs JavaScript. The lessons don't.</noscript>
   </div>
