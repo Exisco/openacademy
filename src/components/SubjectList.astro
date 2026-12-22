@@ -1,0 +1,41 @@
+---
+/** Every subject as a big picture card. */
+import { subjects } from '../curriculum/catalogue';
+import { levels } from '../curriculum/levels';
+import { topics } from '../curriculum/topics';
+import { getLessons } from '../lessons/library';
+import { renderPicture } from '../lessons/pictures';
+
+interface Props { heading?: 'h2' | 'h3' }
+const { heading: Heading = 'h2' } = Astro.props;
+const pictures: Record<string, string> = {
+  mathematics: 'shapes triangle square circle',
+  science: 'words sun tree fish',
+  'reading-and-literacy': 'boxes ba-hay',
+  english: 'boxes s-u-n',
+  filipino: 'boxes a-raw',
+};
+const lessons = await getLessons();
+const cards = subjects.map((subject) => {
+  const grades = levels.filter((l) => topics.some((t) => t.level === l.id && t.subject === subject.id));
+  const count = lessons.filter((l) => l.plan.subject === subject.id).length;
+  const [first, last] = [grades[0], grades.at(-1)!];
+  return {
+    subject,
+    grades: first === last ? first.name : `${first.name} to ${last.name}`,
+    lessons: count === 0 ? 'Lessons coming soon' : count === 1 ? '1 lesson' : `${count} lessons`,
+    picture: renderPicture(pictures[subject.id], subject.id === 'filipino' || subject.id === 'reading-and-literacy' ? 'fil' : 'en'),
+  };
+});
+---
+<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {cards.map(({ subject, grades, lessons, picture }) => (
+    <li class="card justify-between">
+      <div class="subject-picture" aria-hidden="true" set:html={picture} />
+      <div>
+        <Heading class="card-title text-[1.5rem]!"><a class="card-link" href={`/subjects/${subject.id}/`}>{subject.name}</a></Heading>
+        <p class="mt-1 text-ui text-ink-2">{grades}, {lessons.toLowerCase()}</p>
+      </div>
+    </li>
+  ))}
+</ul>

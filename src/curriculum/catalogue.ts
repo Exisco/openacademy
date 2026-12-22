@@ -120,3 +120,48 @@ export function getSubject(id: string): Subject {
 
 export const subjectsFor = (levelId: string) =>
   subjects.filter((s) => plannedLessons.some((l) => l.level === levelId && l.subject === s.id));
+
+/** The topic (src/curriculum/topics.ts) each lesson sits under. A lesson needs one before it is published. */
+const lessonTopics: Record<string, string> = {
+  'shapes-around-us': 'g1-math-shapes',
+  'count-to-100': 'g1-math-numbers-100',
+  'read-and-write-numbers': 'g1-math-numbers-100',
+  'which-has-more': 'g1-math-numbers-100',
+  'make-ten': 'g1-math-numbers-100',
+  'count-by-2s-5s-10s': 'g1-math-numbers-100',
+  'put-together': 'g1-math-adding',
+  'take-away': 'g1-math-subtracting',
+  'coins-and-bills': 'g1-math-money-time',
+  'tell-the-time': 'g1-math-money-time',
+  'mga-pantig': 'g1-reading-tunog',
+  'mga-salitang-magkatugma': 'g1-reading-tunog',
+  'unang-tunog': 'g1-reading-tunog',
+  'basahin-ang-salita': 'g1-reading-letra',
+  'ang-payong-ni-lena': 'g1-reading-pag-unawa',
+  'skip-counting': 'g2-math-numbers-1000',
+  'ordinal-numbers': 'g2-math-numbers-1000',
+  'words-that-rhyme': 'g2-english-rhymes-sounds',
+  'pantig-sa-salita': 'g2-filipino-tunog',
+  'area-with-tiles': 'g3-math-area',
+  'numbers-to-10000': 'g3-math-numbers-10000',
+  'what-living-things-need': 'g3-science-basic-needs',
+  'hard-shiny-stretchy': 'g3-science-materials',
+  'high-frequency-words': 'g3-english-words',
+  'madalas-gamiting-salita': 'g3-filipino-talasalitaan',
+  'kinds-of-angles': 'g4-math-angles',
+  'quadrilaterals': 'g4-math-triangles-quadrilaterals',
+  'roots-and-shoots': 'g4-science-body-plants',
+  'scientists-and-inventions': 'g4-science-inventions',
+  '24-hour-time': 'g5-math-time-zones',
+  'multiply-fractions': 'g5-math-multiply-fractions',
+  'solid-liquid-gas': 'g5-science-states-of-matter',
+  'water-cycle': 'g5-science-water-cycle',
+  'find-the-main-idea': 'g5-english-main-idea',
+  'equivalent-ratios': 'g6-math-ratio',
+  'tessellation': 'g6-math-tessellation',
+  'how-plants-reproduce': 'g6-science-plant-reproduction',
+  'reversible-changes': 'g6-science-matter-changes',
+  'summarize-a-story': 'g6-english-stories',
+};
+
+export const topicOf = (planId: string): string | undefined => lessonTopics[planId];

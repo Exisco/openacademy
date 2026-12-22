@@ -7,7 +7,8 @@ interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/#grades', label: 'Lessons' },
+  { href: '/#grades', label: 'Grades' },
+  { href: '/subjects/', label: 'Subjects' },
   { href: '/teachers/', label: 'For teachers' },
   { href: '/about/', label: 'About' },
 ];
@@ -31,9 +32,9 @@ const nav = [
           <span class="font-display text-wordmark font-bold">{site.name}</span>
         </a>
         <nav aria-label="Main" class="site-nav">
-          <ul class="flex items-center gap-6 text-ui font-medium text-ink">
+          <ul class="flex flex-wrap items-center gap-x-4 text-ui sm:gap-x-6 font-medium text-ink">
             {nav.map((item) => (
-              <li><a class="inline-block py-2.5 hover:text-navy" href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+              <li><a class="inline-block py-2.5 hover:text-navy" href={item.href} aria-current={(item.href !== '/#grades' && path.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a></li>
             ))}
           </ul>
         </nav>
