@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Backend, InviteRequest, Profile, TeachingStatus } from './backend/types';
+import type { Level } from '../curriculum/levels';
 import { isDemo } from '../config/site';
 import { Field, Form } from './ui';
 
@@ -78,7 +79,7 @@ export function Join({ backend }: { backend: Backend }) {
   );
 }
 
-export function RequestInvite({ backend }: { backend: Backend }) {
+export function RequestInvite({ backend, level }: { backend: Backend; level?: Level }) {
   const [sent, setSent] = useState(false);
   if (sent)
     return (
@@ -113,7 +114,7 @@ export function RequestInvite({ backend }: { backend: Backend }) {
           )}
         </Field>
         <Field label="Which grades or subjects can you help with?" hint="For example: Grade 2 Filipino, or checking Grade 5 Mathematics.">
-          {(ids) => <textarea {...ids} className="textarea" name="interests" maxLength={500} rows={3} required />}
+          {(ids) => <textarea {...ids} className="textarea" name="interests" maxLength={500} rows={3} defaultValue={level && `${level.name}: `} required />}
         </Field>
         <p className="text-ui text-ink-3">We use these details only to answer you about OpenAcademy.</p>
       </Form>

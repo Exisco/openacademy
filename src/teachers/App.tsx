@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isDemo } from '../config/site';
 import { plannedLessons } from '../curriculum/catalogue';
+import { levels } from '../curriculum/levels';
 import { Join, LogIn, NeedsInvite, RequestInvite, ResetPassword } from './Account';
 import type { Backend, Draft, Session } from './backend/types';
 import { Editor, newDraft } from './Editor';
@@ -61,7 +62,7 @@ function SignedOut({ backend }: { backend: Backend }) {
   const hash = useHash();
   return (
     <div className="max-w-[36rem]">
-      {hash === 'login' ? <LogIn backend={backend} /> : hash === 'request' ? <RequestInvite backend={backend} /> : hash === 'reset' ? <ResetPassword backend={backend} /> : <Join backend={backend} />}
+      {hash === 'login' ? <LogIn backend={backend} /> : hash.startsWith('request') ? <RequestInvite backend={backend} level={levels.find((l) => hash === `request-${l.id}`)} /> : hash === 'reset' ? <ResetPassword backend={backend} /> : <Join backend={backend} />}
     </div>
   );
 }
