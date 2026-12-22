@@ -2,7 +2,7 @@
 import { levels, type Language } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
 
-export interface Contributor { id: string; name: string; team: boolean; href: string }
+export interface Contributor { id: string; name: string; team: boolean; ai: boolean; href: string }
 
 /** A published lesson or exam, as far as credits are concerned. */
 export interface Work {
@@ -18,8 +18,8 @@ export interface Work {
 export interface Named { author: Contributor; reviewers: { person: Contributor; date: Date }[] }
 export type CreditedWork = Work & Named;
 
-/** Swaps ids for people. An unknown id, or a writer reviewing their own work, stops the build. */
-export function nameCredits({ author, review }: Pick<Credits, 'author' | 'review'>, people: Contributor[]): Named {
+/** Swaps ids for people. An unknown id, a writer reviewing their own work, or an AI posing as a teacher stops the build. */
+export function nameCredits({ author, aiUse, review }: Credits, people: Contributor[]): Named {
   const find = (id: string) => {
     const person = people.find((p) => p.id === id);
     if (!person) throw new Error(`"${id}" has no file in src/content/contributors.`);
@@ -27,7 +27,10 @@ export function nameCredits({ author, review }: Pick<Credits, 'author' | 'review
   };
   const reviewers = review.status === 'approved' ? review.reviewers : [];
   if (reviewers.some((r) => r.id === author)) throw new Error(`${author} can't review their own work.`);
-  return { author: find(author), reviewers: reviewers.map(({ id, date }) => ({ person: find(id), date })) };
+  const named = { author: find(author), reviewers: reviewers.map(({ id, date }) => ({ person: find(id), date })) };
+  if (named.reviewers.some((r) => r.person.ai)) throw new Error("An AI can't review. Only a teacher can.");
+  if (named.author.ai && aiUse !== 'drafted') throw new Error(`Work by ${author} must say "aiUse: drafted".`);
+  return named;
 }
 
 export interface Profile {
@@ -36,7 +39,7 @@ export interface Profile {
   reviewed: { work: CreditedWork; date: Date }[];
 }
 
-/** Everyone with published work, people before teams, each with what they wrote and reviewed. */
+/** Everyone with published work, people before teams and the AI last, each with what they wrote and reviewed. */
 export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
   const grade = (work: Work) => levels.findIndex((l) => l.id === work.level);
   const credited = works
@@ -51,7 +54,7 @@ export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
         .sort((a, b) => b.date.getTime() - a.date.getTime()),
     }))
     .filter((p) => p.wrote.length || p.reviewed.length)
-    .sort((a, b) => Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
+    .sort((a, b) => Number(a.person.ai) - Number(b.person.ai) || Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
 }
 
 /** "2 lessons and 1 exam" */

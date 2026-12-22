@@ -2,7 +2,7 @@
 plan: ang-payong-ni-lena
 minutes: 20
 materials: "Papel at lapis"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

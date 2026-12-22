@@ -4,7 +4,7 @@ import { isoDate, longDate, type Named } from '../contributors/credits';
 interface Props extends Named { what: 'lesson' | 'exam' }
 const { author, reviewers, what } = Astro.props;
 ---
-<div class="record-row"><dt class="label">Written by</dt><dd><a class="link" href={author.href}>{author.name}</a></dd></div>
+<div class="record-row"><dt class="label">{author.ai ? 'Drafted by' : 'Written by'}</dt><dd class:list={{ byline: author.ai }}>{author.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link" href={author.href}>{author.name}</a>{author.ai && ", OpenAcademy's AI helper"}</span></dd></div>
 <div class="record-row">
   <dt class="label">Reviewed by</dt>
   {reviewers.length === 0 && <dd>No teacher has reviewed this {what} yet.</dd>}

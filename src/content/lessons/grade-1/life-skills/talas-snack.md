@@ -2,7 +2,7 @@
 plan: talas-snack
 minutes: 15
 materials: "Paper and crayons"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

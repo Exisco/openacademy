@@ -9,20 +9,26 @@ const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${getSubjec
 const aiUse = { none: '', assisted: 'Written with AI assistance. ', drafted: 'Drafted by AI. ' };
 const sections = [
   {
-    id: 'wrote', title: 'Wrote', none: "Hasn't published a lesson yet.", count: countWorks(wrote),
+    id: 'wrote', title: person.ai ? 'Drafted' : 'Wrote', none: "Hasn't published a lesson yet.", count: countWorks(wrote),
     rows: wrote.map((work) => ({ work, date: undefined })),
   },
   {
     id: 'reviewed', title: 'Reviewed', none: "Hasn't reviewed a lesson yet.", count: countWorks(reviewed.map((r) => r.work)),
     rows: reviewed,
   },
-  // A team only writes, so it gets no empty list of reviews.
-].filter((s) => s.rows.length || !person.team);
+  // A team or the AI only writes, so it gets no empty list of reviews.
+].filter((s) => s.rows.length || !(person.team || person.ai));
 ---
 <div class="masthead py-10!">
   <div class="container-page">
     <p class="text-ui"><a class="link" href={all}>All contributors</a></p>
     <h1 class="masthead-title mt-3 wrap-anywhere">{person.name}</h1>
+    {person.ai && (
+      <div class="mt-6 grid max-w-[60rem] items-center gap-6 sm:grid-cols-[12rem_1fr]">
+        <img src="/mulat.svg" width="192" height="192" alt="Mulat, a blue tarsier with big yellow eyes, an antenna, a screen on its chest and a pencil" />
+        <p class="masthead-lede mt-0!">Mulat is an AI helper, not a person and not a teacher. When you see Mulat on a page, AI wrote the draft. Only a teacher can review it, and each page says whether one has. The name is Tagalog for eyes open.</p>
+      </div>
+    )}
   </div>
 </div>
 {sections.map(({ id, title, none, count, rows }) => (
@@ -42,7 +48,7 @@ const sections = [
               </div>
               <p class="text-small md:pt-1.5">
                 {date ? (
-                  <>Reviewed on <time datetime={isoDate(date)}>{longDate(date)}</time>. Written by <a class="link" href={work.author.href}>{work.author.name}</a>.</>
+                  <>Reviewed on <time datetime={isoDate(date)}>{longDate(date)}</time>. {work.author.ai ? 'Drafted' : 'Written'} by <a class="link" href={work.author.href}>{work.author.name}</a>.</>
                 ) : (
                   <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? 'Not reviewed yet.' : <>Reviewed by {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={r.person.href}>{r.person.name}</a></>)}.</>}</>
                 )}

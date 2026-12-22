@@ -2,7 +2,7 @@
 plan: do-i-have-enough
 minutes: 20
 materials: "Paper and pencil. Real coins if you have them"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

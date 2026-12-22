@@ -450,6 +450,12 @@
   .notice-urgent { border-color: var(--color-red); background: var(--color-white); color: var(--color-red-ink); }
   .notice-urgent > .icon { color: var(--color-red); }
 
+  /* Mulat, who stands for the AI: beside the notice on a draft, and small beside a credit */
+  .drafter { display: grid; grid-template-columns: clamp(5.5rem, 26vw, 7.5rem) 1fr; gap: 1rem; align-items: center; max-width: 40rem; padding: 0.75rem 1rem 0.75rem 0.75rem; border: 1px solid var(--color-navy); background: var(--color-navy-tint); color: var(--color-navy-ink); font: 400 1.0625rem/1.5 var(--lesson-font, var(--font-sans)); break-inside: avoid; }
+  .drafter img { width: 100%; height: auto; }
+  .byline { display: flex; align-items: center; gap: 0.625rem; }
+  .byline img { flex: none; }
+
   /* Page masthead (organism) */
   .masthead { background: var(--color-paper-2); padding-block: 2.5rem; }
   .masthead-hero { background: var(--color-navy-2); color: var(--color-white); padding-block: 3rem; }
