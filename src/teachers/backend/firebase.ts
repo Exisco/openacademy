@@ -5,9 +5,11 @@
  */
 import { FirebaseError, initializeApp } from 'firebase/app';
 import {
+  browserLocalPersistence,
   connectAuthEmulator,
   createUserWithEmailAndPassword,
-  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -61,7 +63,8 @@ async function friendly<T>(work: Promise<T>): Promise<T> {
 
 export function createFirebaseBackend(config: FirebaseConfig, useEmulators: boolean): Backend {
   const app = initializeApp(config);
-  const auth = getAuth(app);
+  // Not getAuth(): that also loads Google's pop-up sign-in script, which we never use.
+  const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
   const db = getFirestore(app);
   if (useEmulators) {
     connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });

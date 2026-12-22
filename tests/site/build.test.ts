@@ -1,0 +1,23 @@
+/** Checks the built public pages against the promises in docs/PRODUCT.md. */
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, it } from 'vitest';
+
+const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html') && !f.startsWith('teachers'));
+const size = (address: string) => statSync(join('dist', address)).size;
+
+it.each(pages)('%s is light and loads nothing from other sites', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const loaded = [...html.matchAll(/<(?:script|link|img|iframe)[^>]*?\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+  for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
+
+  const css = loaded.filter((a) => a.endsWith('.css'));
+  // Counts every basic Latin font, though no page uses them all. The browser fetches the extended ones only if needed.
+  const fonts = css.flatMap((a) => [...readFileSync(join('dist', a), 'utf8').matchAll(/\/assets\/[\w.-]+\.woff2/g)].map((m) => m[0])).filter((f) => !f.includes('latin-ext'));
+  const total = size(page) + [...new Set([...loaded, ...fonts])].reduce((sum, a) => sum + size(a), 0);
+  expect(total).toBeLessThan(300 * 1024);
+});
+
+it.each(pages)('%s has no script written into the page, which the security policy blocks', (page) => {
+  expect(readFileSync(join('dist', page), 'utf8')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
+});

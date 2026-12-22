@@ -12,10 +12,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run --exclude 'tests/rules/**'",
+    "test": "vitest run tests/lessons.test.ts",
     "test:rules": "firebase emulators:exec --only firestore --project demo-openacademy 'vitest run tests/rules'",
-    "invite": "node scripts/create-invites.mjs",
-    "deploy": "npm run build && firebase deploy",
+    "test:site": "astro build && vitest run tests/site",
+    "admin": "node scripts/admin.mjs",
+    "deploy": "npm test && npm run test:rules && npm run test:site && firebase deploy",
     "build:preview": "node scripts/make-preview.mjs"
   },
   "dependencies": {

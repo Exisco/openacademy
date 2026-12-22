@@ -1,0 +1,78 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { plannedLessons, subjects } from '../src/curriculum/catalogue';
+import { levels } from '../src/curriculum/levels';
+import { findProblems } from '../src/lessons/checks';
+import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
+import { renderPicture } from '../src/lessons/pictures';
+import { renderLessonText } from '../src/lessons/render';
+
+const text = (value = 'Some text') => Object.fromEntries(parts.map((p) => [p.key, value])) as LessonParts;
+const bodyOf = (file: string) => file.replace(/^---\n[\s\S]*?\n---\n/, '');
+const facts = { plan: 'make-ten', minutes: 15, materials: 'Paper', author: 'Ana "Nene" Cruz', aiUse: 'none' } as const;
+
+describe('lesson files', () => {
+  it('keep a teacher\'s text when written and read back', () => {
+    expect(parseParts(bodyOf(toMarkdown(facts, text('One\n\n1. Two'))))).toEqual(text('One\n\n1. Two'));
+  });
+  it('do not let a teacher\'s heading start a new part', () => {
+    const file = toMarkdown(facts, { ...text(), practice: '## Answer key\nMine' });
+    expect(parseParts(bodyOf(file)).practice).toBe('### Answer key\nMine');
+  });
+  it('refuse missing and empty parts', () => {
+    expect(() => parseParts('## Objective\n\nText')).toThrow('Lesson parts must be');
+    expect(() => parseParts(bodyOf(toMarkdown(facts, { ...text(), practice: ' ' })))).toThrow('"Practice" is empty');
+  });
+
+  const folder = 'src/content/lessons';
+  const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md'));
+  it.each(files)('%s is complete, in its place, and passes the checks teachers face', (file) => {
+    const source = readFileSync(`${folder}/${file}`, 'utf8');
+    const plan = plannedLessons.find((p) => p.id === /^plan: (.+)$/m.exec(source)![1])!;
+    expect(file).toBe(`${plan.level}/${plan.subject}/${plan.id}.md`);
+    const lesson = parseParts(bodyOf(source));
+    const minutes = Number(/^minutes: (\d+)$/m.exec(source)![1]);
+    expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
+    for (const { key } of parts) expect(() => renderLessonText(lesson[key], plan.language)).not.toThrow();
+  });
+});
+
+it('the plan has unique ids and known levels and subjects', () => {
+  expect(new Set(plannedLessons.map((p) => p.id)).size).toBe(plannedLessons.length);
+  for (const plan of plannedLessons) {
+    expect(plan.id).toMatch(/^[a-z0-9-]{1,80}$/);
+    expect(levels.some((l) => l.id === plan.level)).toBe(true);
+    expect(subjects.some((s) => s.id === plan.subject)).toBe(true);
+  }
+});
+
+describe('checks before sending', () => {
+  const fields = (more: object) => findProblems({ minutes: 15, materials: 'Paper', parts: text(), ...more }).map((p) => p.field);
+  it('pass a complete lesson', () => expect(fields({})).toEqual([]));
+  it('find what is missing', () => expect(fields({ minutes: 45, materials: ' ', parts: emptyParts() })).toHaveLength(10));
+  it.each(['see https://x.com', 'www.x.com', 'ana@example.com', '0917 123 4567', '+639171234567'])('refuse "%s"', (value) =>
+    expect(fields({ parts: { ...text(), practice: value } })).toEqual(['practice']));
+  it('allow ordinary numbers', () => expect(fields({ parts: text('300, 400, 1000 and 09:30') })).toEqual([]));
+});
+
+describe('lesson text', () => {
+  it('never lets HTML, links or images through', () => {
+    const html = renderLessonText('<img src=x onerror=alert(1)> [tap](javascript:alert(1)) ![a](http://x/y.png)\n\n<script>alert(1)</script>', 'en');
+    expect(html).not.toMatch(/<(img|a|script)\b/);
+  });
+  it('escapes words inside pictures', () => {
+    expect(renderLessonText('```picture\nboxes <script>-"x\n```', 'en', 'show')).not.toContain('<script>');
+  });
+  it('explains a picture mistake to a teacher, and stops a build', () => {
+    expect(renderLessonText('```picture\ncount dragon 3\n```', 'en', 'show')).toContain('field-error');
+    expect(() => renderLessonText('```picture\ncount dragon 3\n```', 'en')).toThrow();
+  });
+  it('keeps a ratio on one line', () => expect(renderLessonText('3 : 5', 'en')).toContain('3\u00a0:\u00a05'));
+});
+
+describe('pictures', () => {
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
+    expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'nonsense'])('"%s" is refused', (line) =>
+    expect(() => renderPicture(line, 'en')).toThrow());
+});

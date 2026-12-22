@@ -1,0 +1,81 @@
+rules_version = '2';
+
+// The database holds only invitation codes, teacher accounts and unfinished lessons.
+// Published lessons are files in the Git repository. The admin script bypasses these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function inviteAt(code) { return /databases/$(database)/documents/invites/$(code); }
+    function teacherAt(uid) { return /databases/$(database)/documents/teachers/$(uid); }
+
+    // A code is a 10-character secret, so knowing it is what allows reading it. Codes can't be listed.
+    match /invites/{code} {
+      allow get: if true;
+      // Used once, and only in the same write that creates the teacher's account.
+      allow update: if signedIn()
+        && resource.data.usedBy == null
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy', 'usedAt'])
+        && request.resource.data.usedBy == request.auth.uid
+        && request.resource.data.usedAt == request.time
+        && !exists(teacherAt(request.auth.uid))
+        && getAfter(teacherAt(request.auth.uid)).data.inviteCode == code;
+    }
+
+    match /teachers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid && validTeacher(request.resource.data);
+      // No updates here: a teacher must not be able to approve their own account.
+    }
+
+    function validTeacher(t) {
+      let before = get(inviteAt(t.inviteCode)).data;
+      let after = getAfter(inviteAt(t.inviteCode)).data;
+      return t.keys().hasOnly(['name', 'email', 'region', 'teachingStatus', 'status', 'inviteCode', 'acceptedTermsAt'])
+        && before.usedBy == null
+        && after.usedBy == request.auth.uid
+        && t.status == (before.approveOnJoin ? 'active' : 'pending')
+        && t.email == request.auth.token.email
+        && t.name is string && t.name.size() > 0 && t.name.size() <= 100
+        && t.region is string && t.region.size() > 0 && t.region.size() <= 100
+        && t.teachingStatus in ['public', 'private', 'retired']
+        && t.acceptedTermsAt == request.time;
+    }
+
+    match /drafts/{draftId} {
+      function isActiveTeacher() {
+        return signedIn() && get(teacherAt(request.auth.uid)).data.status == 'active';
+      }
+      function ownsStored() { return resource.data.ownerId == request.auth.uid; }
+
+      allow read: if signedIn() && ownsStored();
+      allow create: if isActiveTeacher() && validDraft(request.resource.data);
+      // Once sent for review, a draft is locked until an admin returns it.
+      allow update: if isActiveTeacher() && ownsStored() && resource.data.status == 'draft'
+        && validDraft(request.resource.data);
+      allow delete: if isActiveTeacher() && ownsStored() && resource.data.status == 'draft';
+
+      function validDraft(d) {
+        return d.keys().hasOnly(['ownerId', 'planId', 'status', 'minutes', 'materials', 'aiUse', 'parts', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && d.planId is string && d.planId.matches('[a-z0-9-]{1,80}')
+          && draftId == request.auth.uid + '_' + d.planId
+          && d.minutes is number
+          && d.materials is string && d.materials.size() <= 200
+          && d.aiUse in ['none', 'assisted', 'drafted']
+          && d.updatedAt == request.time
+          && d.parts.keys().hasOnly(partKeys()) && d.parts.keys().hasAll(partKeys())
+          && validText(d.parts.objective) && validText(d.parts.priorKnowledge)
+          && validText(d.parts.explanation) && validText(d.parts.workedExamples)
+          && validText(d.parts.practice) && validText(d.parts.selfCheck)
+          && validText(d.parts.answerKey) && validText(d.parts.adultNote)
+          && (d.status == 'draft'
+            || (d.status == 'submitted' && d.minutes is int && d.minutes >= 10 && d.minutes <= 30 && d.materials.size() > 0));
+      }
+      function partKeys() {
+        return ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck', 'answerKey', 'adultNote'];
+      }
+      function validText(text) { return text is string && text.size() <= 20000; }
+    }
+  }
+}

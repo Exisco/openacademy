@@ -8,5 +8,6 @@ export default defineConfig({
   build: { assets: 'assets' },
   // Lessons are rendered by src/lessons/render.ts, so Astro need not highlight their picture blocks.
   markdown: { syntaxHighlight: false },
-  vite: { plugins: [tailwindcss()] },
+  // Scripts stay in their own files, because the security policy in firebase.json blocks inline ones.
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });
