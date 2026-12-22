@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
 import Icon from '../../components/Icon.astro';
@@ -38,6 +39,7 @@ const html = (text: string) => renderLessonText(text, language);
 const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace('{total}', String(questions.length));
 const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
 const adultTitle = headingsFor(level.reading, language).adultNote;
+const named = nameCredits(facts, await getContributors());
 const early = level.reading === 'early';
 const verdicts = [
   { result: 'right', icon: 'check', text: words.right },
@@ -53,7 +55,8 @@ const verdicts = [
       <span>{level.name}, {subject.name}</span>{exam.term && <span>Term {exam.term}</span>}<span>{languageNames[language]}</span>
       <span>{exam.length} questions{lesson && ' each time'}</span><span>About {facts.minutes} minutes, no timer</span>
     </p>
-    {facts.review.status === 'pending' && (
+    {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="exam" language={language} />}
+    {!named.author.ai && facts.review.status === 'pending' && (
       <p class="notice notice-info mt-6"><Icon name="info" /><span>{facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.'}</span></p>
     )}
 
@@ -144,7 +147,7 @@ const verdicts = [
 
     <h2 class="mt-10 text-section font-semibold">About this exam</h2>
     <dl class="record mt-4">
-      <CreditRows {...nameCredits(facts, await getContributors())} what="exam" />
+      <CreditRows {...named} what="exam" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(exam)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>
         <ul>{exam.plans.map((p) => <li>{p.competency.text} <span class="text-ink-3">{basisOf(p)}</span></li>)}</ul>

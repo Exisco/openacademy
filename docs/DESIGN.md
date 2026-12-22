@@ -344,6 +344,9 @@ Bordered, square, icon-led, 16 px padding, 15 px text.
 - **Warning:** amber border on warning-tint, ink text, alert icon; `role="note"`.
 - **Urgent:** red border on white, red-ink text, red icon; `role="alert"` only for live problems.
 
+### Mulat
+Mulat is a tarsier with an antenna and a screen on its chest, and stands for the AI that drafts lessons (chosen by Ian, 22 Dec 2026). It appears only where AI drafted the work: in full beside the words that say so, and as a face of 40 px or more beside the credit. The words always come with it, because the picture alone doesn't say "AI". Mulat never appears as a teacher or a reviewer, never holds a check mark, and never talks with children.
+
 ### Navigation
 - **Site header:** white band with a rule beneath; wordmark is a 36 px navy square tile holding the white mark plus "OpenAcademy" in the Wordmark style (Figtree 700, 22 px). Main nav is Inter 500 14 px ink, hover navy; the current page is navy with a 1 px underline at 0.35em offset and `aria-current="page"`. Phones wrap the nav to a two-column grid below the wordmark. On the landing page the nav is three in-page anchors plus a small primary "Join the pilot" button.
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.

@@ -2,7 +2,7 @@
 plan: mga-pantig
 minutes: 15
 materials: "Papel at lapis"
-author: openacademy-team
+author: mulat
 aiUse: drafted
 review:
   status: pending

@@ -26,3 +26,8 @@ it('has no sample people, who belong only in the preview', () => {
   expect(pages.length).toBeGreaterThan(0);
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
 });
+
+it.each(pages.filter((p) => /^(lessons|exams)\/[^/]+\/index/.test(p)))('%s says so if AI drafted it', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  if (html.includes('Drafted by')) expect(html).toMatch(/not a person|hindi tao/);
+});
