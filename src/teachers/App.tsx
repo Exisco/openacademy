@@ -7,6 +7,7 @@ import { Join, LogIn, NeedsInvite, RequestInvite, ResetPassword } from './Accoun
 import type { Backend, Draft, Session } from './backend/types';
 import { Editor, newDraft } from './Editor';
 import { Lessons } from './Lessons';
+import { Numbers, type ExamName } from './Numbers';
 import { Icon, messageFor } from './ui';
 
 function useHash() {
@@ -78,7 +79,21 @@ function SignedOut({ backend }: { backend: Backend }) {
   );
 }
 
-export function App({ backend, published }: { backend: Backend; published: string[] }) {
+function ApproverPages({ backend, published, exams }: { backend: Backend; published: string[]; exams: ExamName[] }) {
+  const onNumbers = useHash() === 'numbers';
+  const link = (href: string, label: string, current: boolean) => <a className={current ? 'btn' : 'btn btn-ghost'} href={href} aria-current={current ? 'page' : undefined}>{label}</a>;
+  return (
+    <>
+      <nav className="mb-8 flex flex-wrap gap-3" aria-label="Approver pages">
+        {link('#approve', 'Approve teachers', !onNumbers)}
+        {link('#numbers', 'Lesson and exam numbers', onNumbers)}
+      </nav>
+      {onNumbers ? <Numbers backend={backend} published={published} exams={exams} /> : <Approvals backend={backend} />}
+    </>
+  );
+}
+
+export function App({ backend, published, exams }: { backend: Backend; published: string[]; exams: ExamName[] }) {
   const [session, setSession] = useState<Session>({ state: 'loading' });
   useEffect(() => backend.watchSession(setSession), [backend]);
   const loggedIn = session.state !== 'loading' && session.state !== 'signed-out';
@@ -89,7 +104,7 @@ export function App({ backend, published }: { backend: Backend; published: strin
         <div className="notice notice-info mb-8" role="note">
           <Icon name="info" />
           <div>
-            <p><strong>Preview.</strong> Nothing is sent, and it all goes when you close this tab. To try it: ask for an invitation, approve it in the approval list, then join with the code you see there.</p>
+            <p><strong>Preview.</strong> Nothing is sent, and it all goes when you close this tab. To try it: ask for an invitation, approve it in the approval list, then join with the code you see there. The approver can also see how often lessons and exams are used.</p>
             {session.state !== 'approver' && <button type="button" className="link mt-1 py-1.5" onClick={() => void backend.logIn('approver@example.com', '')}>Open the approval list</button>}
           </div>
         </div>
@@ -98,7 +113,7 @@ export function App({ backend, published }: { backend: Backend; published: strin
       {session.state === 'loading' && <p role="status">Opening</p>}
       {session.state === 'signed-out' && <SignedOut backend={backend} />}
       {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
-      {session.state === 'approver' && <Approvals backend={backend} />}
+      {session.state === 'approver' && <ApproverPages backend={backend} published={published} exams={exams} />}
       {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
     </>
   );

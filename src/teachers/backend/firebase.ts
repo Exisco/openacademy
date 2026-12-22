@@ -37,6 +37,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Teacher, type WaitingRequest } from './types';
+import { collections, readCounts } from '../../usage/format';
 
 export interface FirebaseConfig {
   apiKey: string;
@@ -182,6 +183,11 @@ export function createFirebaseBackend(config: FirebaseConfig, useEmulators: bool
     async saveDraft(draft) {
       const { uid } = currentUser();
       await friendly(setDoc(draftRef(uid, draft.planId), { ...draft, ownerId: uid, updatedAt: serverTimestamp() }));
+    },
+    async readCounts(kind, ids) {
+      // One by one, because a stranger can add a record for a lesson that doesn't exist.
+      const found = await friendly(Promise.all(ids.map((id) => getDoc(doc(db, collections[kind], id)))));
+      return Object.fromEntries(found.map((d) => [d.id, readCounts(kind, d.data())]));
     },
     approvals: {
       async list() {

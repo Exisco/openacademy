@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// The database holds only invitation codes, requests for them, teacher accounts and unfinished lessons.
+// The database holds only invitation codes, requests for them, teacher accounts, unfinished lessons
+// and totals of how often lessons and exams are used.
 // Published lessons are files in the Git repository. The admin script bypasses these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -52,6 +53,25 @@ service cloud.firestore {
         && r.role in ['teacher', 'retired-teacher', 'reviewer', 'specialist', 'other']
         && r.interests is string && r.interests.size() > 0 && r.interests.size() <= 500
         && r.askedAt == request.time;
+    }
+
+    // Totals only, never a record of a visitor (src/usage/format.ts). Anyone may add exactly 1 to one total,
+    // and only approvers may read them. The rules can't stop someone adding 1 many times.
+    match /lessonCounts/{id} {
+      allow get: if isApprover();
+      allow create, update: if isCountId(id) && (addsOne('started') || addsOne('finished'));
+    }
+    match /examCounts/{id} {
+      allow get: if isApprover();
+      allow create, update: if isCountId(id) && (addsOne('notPassed') || addsOne('passed') || addsOne('perfect'));
+    }
+    function isCountId(id) { return id.matches('[a-z0-9-]{1,80}'); }
+    function addsOne(total) {
+      let before = resource == null ? {} : resource.data;
+      let after = request.resource.data;
+      return after.diff(before).affectedKeys().hasOnly([total])
+        && after[total] is int
+        && after[total] == before.get(total, 0) + 1;
     }
 
     match /teachers/{uid} {

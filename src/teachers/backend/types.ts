@@ -1,4 +1,5 @@
 import type { AiUse, LessonParts } from '../../lessons/format';
+import type { Counts, Kind } from '../../usage/format';
 
 export type TeacherStatus = 'active' | 'suspended';
 export type TeachingStatus = 'public' | 'private' | 'retired';
@@ -66,6 +67,8 @@ export interface Backend {
   listDrafts(): Promise<Draft[]>;
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
+  /** Totals by lesson or exam id, zero where nothing is counted yet. Approvers only. */
+  readCounts<K extends Kind>(kind: K, ids: string[]): Promise<Record<string, Counts<K>>>;
 }
 
 /** Only an approver can use these; firestore.rules refuses everyone else. */

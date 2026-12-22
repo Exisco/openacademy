@@ -5,6 +5,7 @@
  */
 import { hideRestOfPage } from './cover-page';
 import { closedSteps, openedStep } from './listen';
+import { count as addToTotal } from '../usage/count';
 
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -20,6 +21,25 @@ const done = byId<HTMLButtonElement>('step-done');
 const memory = 'reading-mode';
 type Mode = 'full' | 'steps';
 let current = 0;
+/** How far this try has been counted. A try goes on when the steps are closed and opened again. */
+let counted: 'nothing' | 'started' | 'finished' = 'nothing';
+
+function countStep(last: boolean) {
+  const lesson = article.dataset.lesson!;
+  if (counted === 'nothing') {
+    counted = 'started';
+    addToTotal('lesson', lesson, 'started');
+  }
+  if (last && counted === 'started') {
+    counted = 'finished';
+    addToTotal('lesson', lesson, 'finished');
+  }
+}
+
+function startAgain() {
+  counted = 'nothing';
+  showStep(0);
+}
 
 function showStep(index: number) {
   current = index;
@@ -35,6 +55,7 @@ function showStep(index: number) {
   byId('step-scroll').scrollTop = 0;
   steps[index].querySelector('h2')!.focus({ preventScroll: true });
   openedStep(steps[index]);
+  countStep(last);
 }
 
 function setMode(mode: Mode) {
@@ -47,7 +68,8 @@ function setMode(mode: Mode) {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     // Reopening goes on from the same step, in case a child closed it by accident.
-    showStep(current === steps.length - 1 ? 0 : current);
+    if (current === steps.length - 1) startAgain();
+    else showStep(current);
   } else {
     closedSteps();
     overlay.removeAttribute('role');
@@ -92,7 +114,7 @@ addEventListener('keydown', (event) => {
 });
 byId('step-close').addEventListener('click', close);
 done.addEventListener('click', close);
-again.addEventListener('click', () => showStep(0));
+again.addEventListener('click', startAgain);
 back.addEventListener('click', () => showStep(current - 1));
 next.addEventListener('click', () => showStep(current + 1));
 
