@@ -10,13 +10,19 @@
  *   the official PDFs, so pages say "based on" and never quote it as DepEd's words.
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
- * the child's first language. English and Filipino start in Grade 2, Science in Grade 3.
+ * the child's first language. English and Filipino start in Grade 2, Science in Grade 3. Life Skills joins DepEd's
+ * Good Manners and Right Conduct, taught in Filipino, with topics of our own.
  */
-import type { Language } from './levels';
+import { getLevel, type Language } from './levels';
+import { topics } from './topics';
 
 export interface Subject {
   id: string;
   name: string;
+  /** What it covers, when the name alone doesn't say. */
+  about?: string;
+  /** DepEd's name for the subject, when ours differs. */
+  officialName?: string;
 }
 
 export interface PlannedLesson {
@@ -29,6 +35,8 @@ export interface PlannedLesson {
   term?: 1 | 2 | 3;
   guideQuarter?: 1 | 2 | 3 | 4;
   competency: { code?: string; text: string };
+  /** Our own topic: `competency.text` is our aim for it, not DepEd's. */
+  ownTopic?: true;
 }
 
 export const subjects: Subject[] = [
@@ -37,6 +45,12 @@ export const subjects: Subject[] = [
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
   { id: 'english', name: 'English' },
   { id: 'filipino', name: 'Filipino' },
+  {
+    id: 'life-skills',
+    name: 'Life Skills',
+    about: "Good manners and values, from DepEd's Good Manners and Right Conduct (GMRC), and financial literacy topics of our own.",
+    officialName: 'Good Manners and Right Conduct (GMRC)',
+  },
 ];
 
 type Timing = Pick<PlannedLesson, 'term' | 'guideQuarter'>;
@@ -52,6 +66,11 @@ const science = lesson('science', 'en');
 const reading = lesson('reading-and-literacy', 'fil');
 const english = lesson('english', 'en');
 const filipino = lesson('filipino', 'fil');
+
+const values = lesson('life-skills', 'fil');
+const money = (grade: number, id: string, title: string, aim: string): PlannedLesson => ({
+  ...lesson('life-skills', 'en')(grade, id, title, aim, {}), ownTopic: true,
+});
 
 const t1q1: Timing = { term: 1, guideQuarter: 1 };
 
@@ -104,6 +123,20 @@ export const plannedLessons: PlannedLesson[] = [
   science(6, 'reversible-changes', 'Changes you can and cannot undo', 'Explain why physical changes are reversible, and chemical changes are irreversible.', { term: 1 }),
   english(6, 'summarize-a-story', 'Summarize a story', 'Summarizing story events.', { term: 1 }),
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
+
+  values(1, 'ang-meryenda-ni-tala', 'Ang meryenda ni Tala', 'Naipakikita ang pagiging mapagbigay sa pamamagitan ng kusang-loob na pagbabahagi ng anumang mayroon siya.', { term: 2, guideQuarter: 3 }),
+  values(2, 'ang-basag-na-paso', 'Ang basag na paso', "Naipakikita ang katapatan sa pamamagitan ng pagsasabi ng katotohanan sa iba't ibang sitwasyon.", { term: 2, guideQuarter: 2 }),
+  values(3, 'ang-bagong-kapitbahay', 'Ang bagong kapitbahay', "Nakapagsasanay sa pagiging magalang sa pamamagitan ng wastong pakikitungo sa kapwa sa iba't ibang sitwasyon.", { term: 1 }),
+  values(4, 'lahat-kasali', 'Lahat kasali', 'Nakabubuo ng mga paraan upang itaguyod ang pagkapantay-pantay ng bawat isa sa kabila ng pagkakaiba-iba.', { term: 2 }),
+  values(5, 'kumusta-po-lolo-isko', 'Kumusta po, Lolo Isko?', "Nakapagpapahayag ng iba't ibang paraan ng pagkalinga sa kapwa.", { term: 2 }),
+  values(6, 'kapag-may-binubulas', 'Kapag may binubulas', 'Natutukoy ang mga wastong paraan ng pagtugon sa pambubulas ng kapuwa.', { term: 2 }),
+
+  money(1, 'needs-and-wants', 'Things we need, things we want', 'Tell the difference between needs and wants.'),
+  money(2, 'do-i-have-enough', 'Do I have enough?', 'Add coins and compare the total with a price.'),
+  money(3, 'save-little-by-little', 'Save a little at a time', 'Work out how long it takes to save for something.'),
+  money(4, 'choose-before-you-spend', 'Choose before you spend', 'Compare choices before spending, and explain the choice.'),
+  money(5, 'make-a-simple-budget', 'Make a simple budget', 'Plan how to use a fixed amount of money, needs first.'),
+  money(6, 'spot-a-scam', 'Spot a scam', 'Recognize warning signs of a scam and say what to do.'),
 ];
 
 export function getPlannedLesson(id: string): PlannedLesson {
@@ -162,6 +195,29 @@ const lessonTopics: Record<string, string> = {
   'how-plants-reproduce': 'g6-science-plant-reproduction',
   'reversible-changes': 'g6-science-matter-changes',
   'summarize-a-story': 'g6-english-stories',
+  'ang-meryenda-ni-tala': 'g1-gmrc-pagbabahagi',
+  'ang-basag-na-paso': 'g2-gmrc-katapatan',
+  'ang-bagong-kapitbahay': 'g3-gmrc-paggalang',
+  'lahat-kasali': 'g4-gmrc-paggalang',
+  'kumusta-po-lolo-isko': 'g5-gmrc-malasakit',
+  'kapag-may-binubulas': 'g6-gmrc-lakas-ng-loob',
+  'needs-and-wants': 'g1-money-needs-wants',
+  'do-i-have-enough': 'g2-money-paying',
+  'save-little-by-little': 'g3-money-saving',
+  'choose-before-you-spend': 'g4-money-choices',
+  'make-a-simple-budget': 'g5-money-budget',
+  'spot-a-scam': 'g6-money-scams',
 };
 
 export const topicOf = (planId: string): string | undefined => lessonTopics[planId];
+
+/** The group a lesson's topic is in, for subjects that have groups. */
+export const groupOf = (planId: string): string | undefined => topics.find((t) => t.id === topicOf(planId))?.group;
+
+/** Where a lesson's aim comes from. Our own topics never claim DepEd's curriculum. */
+export function basisOf({ level, subject, term, competency, ownTopic }: PlannedLesson): string {
+  if (ownTopic) return "This is our own topic. It isn't matched to a DepEd competency.";
+  const { name, officialName = name } = getSubject(subject);
+  const details = [term && `Term ${term}`, competency.code].filter(Boolean).map((d) => `, ${d}`).join('');
+  return `Based on DepEd's MATATAG curriculum for ${getLevel(level).name} ${officialName}${details}.`;
+}

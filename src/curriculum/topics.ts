@@ -4,15 +4,28 @@
  * the Filipino ones still need a Filipino teacher's check.
  * Ids are permanent: src/curriculum/catalogue.ts places each lesson under one.
  */
+import type { Language } from './levels';
+
 export interface Topic {
   id: string;
   level: string;
   subject: string;
   title: string;
+  language: Language;
+  /** Splits a subject that covers more than one kind of thing. */
+  group?: string;
 }
 
-const under = (subject: string, grade: number, titles: Record<string, string>): Topic[] =>
-  Object.entries(titles).map(([id, title]) => ({ id, level: `grade-${grade}`, subject, title }));
+const inFilipino = ['filipino', 'reading-and-literacy'];
+
+const under = (subject: string, grade: number, titles: Record<string, string>, more: Partial<Topic> = {}): Topic[] =>
+  Object.entries(titles).map(([id, title]) => ({
+    id, level: `grade-${grade}`, subject, title, language: inFilipino.includes(subject) ? 'fil' : 'en', ...more,
+  }));
+
+const values = (grade: number, titles: Record<string, string>) =>
+  under('life-skills', grade, titles, { group: 'Good manners and values', language: 'fil' });
+const money = (grade: number, titles: Record<string, string>) => under('life-skills', grade, titles, { group: 'Financial literacy' });
 
 export const topics: Topic[] = [
   ...under('mathematics', 1, {
@@ -201,5 +214,89 @@ export const topics: Topic[] = [
     'g1-reading-aklat': 'Kilalanin ang aklat',
     'g1-reading-pag-unawa': 'Pag-unawa sa kuwento',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
+  }),
+  ...values(1, {
+    'g1-gmrc-tiwala': 'Kaya ko!',
+    'g1-gmrc-pag-iimpok': 'Pagtitiyaga at pag-iipon',
+    'g1-gmrc-pasasalamat': 'Marunong magpasalamat',
+    'g1-gmrc-paggalang': 'Paggalang sa iba',
+    'g1-gmrc-pagtulong': 'Pagtulong sa pamilya',
+    'g1-gmrc-pagbabahagi': 'Pagbabahagi',
+    'g1-gmrc-kalinisan': 'Malinis ako',
+    'g1-gmrc-malasakit': 'Pagmamalasakit',
+  }),
+  ...values(2, {
+    'g2-gmrc-sarili': 'Mahalaga ako',
+    'g2-gmrc-masinop': 'Huwag mag-aksaya',
+    'g2-gmrc-malasakit': 'Pagmamalasakit',
+    'g2-gmrc-pasensiya': 'Marunong maghintay',
+    'g2-gmrc-katapatan': 'Pagsasabi ng totoo',
+    'g2-gmrc-pagtulong': 'Pagtulong sa iba',
+    'g2-gmrc-pakikipagkaibigan': 'Pakikipagkaibigan',
+    'g2-gmrc-bayan': 'Mahal ko ang bayan ko',
+  }),
+  ...values(3, {
+    'g3-gmrc-tiwala': 'Tiwala sa sarili',
+    'g3-gmrc-malasakit': 'Pagmamalasakit',
+    'g3-gmrc-responsable': 'Pagiging responsable',
+    'g3-gmrc-paggalang': 'Paggalang sa iba',
+    'g3-gmrc-pakikiisa': 'Sama-sama tayo',
+    'g3-gmrc-pagkukusa': 'Pagkukusa',
+    'g3-gmrc-masinop': 'Muling paggamit ng mga bagay',
+    'g3-gmrc-bayan': 'Pagmamahal sa bayan',
+  }),
+  ...values(4, {
+    'g4-gmrc-katapatan': 'Katapatan',
+    'g4-gmrc-pananagutan': 'Pananagutan',
+    'g4-gmrc-pagtitipid': 'Pagtitipid at pag-iipon',
+    'g4-gmrc-tiyaga': 'Pagtitiyaga',
+    'g4-gmrc-malasakit': 'Pagmamalasakit',
+    'g4-gmrc-paggalang': 'Pantay-pantay tayo',
+    'g4-gmrc-kababaang-loob': 'Kababaang-loob',
+    'g4-gmrc-nasyonalismo': 'Pagmamahal sa bansa',
+  }),
+  ...values(5, {
+    'g5-gmrc-buhay': 'Pagpapahalaga sa buhay',
+    'g5-gmrc-pag-iimpok': 'Pagiging maagap at pag-iipon',
+    'g5-gmrc-masinop': 'Pagiging masinop',
+    'g5-gmrc-malasakit': 'Pagkalinga sa iba',
+    'g5-gmrc-paggalang': 'Paggalang sa pamilya at nakatatanda',
+    'g5-gmrc-pananagutan': 'Pananagutan',
+    'g5-gmrc-pag-asa': 'Pag-asa',
+    'g5-gmrc-nasyonalismo': 'Pagmamahal sa bansa',
+  }),
+  ...values(6, {
+    'g6-gmrc-pagpapasiya': 'Tamang pagpapasiya',
+    'g6-gmrc-malasakit': 'Pagmamalasakit',
+    'g6-gmrc-lakas-ng-loob': 'Lakas ng loob laban sa pambubulas',
+    'g6-gmrc-sipag': 'Kasipagan',
+    'g6-gmrc-kawanggawa': 'Pagkakawanggawa',
+    'g6-gmrc-katarungan': 'Pagiging patas',
+    'g6-gmrc-pananagutan': 'Pananagutan',
+    'g6-gmrc-nasyonalismo': 'Pagmamahal sa bansa',
+  }),
+  ...money(1, {
+    'g1-money-needs-wants': 'Needs and wants',
+    'g1-money-care': 'Taking care of our things',
+  }),
+  ...money(2, {
+    'g2-money-paying': 'Paying with coins and bills',
+    'g2-money-earning': 'Where money comes from',
+  }),
+  ...money(3, {
+    'g3-money-saving': 'Saving',
+    'g3-money-sharing': 'Sharing and helping',
+  }),
+  ...money(4, {
+    'g4-money-choices': 'Choosing how to spend',
+    'g4-money-selling': 'Making and selling',
+  }),
+  ...money(5, {
+    'g5-money-budget': 'Making a budget',
+    'g5-money-prices': 'Comparing prices',
+  }),
+  ...money(6, {
+    'g6-money-scams': 'Spotting scams',
+    'g6-money-borrowing': 'Borrowing and paying back',
   }),
 ];

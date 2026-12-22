@@ -4,7 +4,7 @@ import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
-import { getSubject, plannedLessons } from '../../curriculum/catalogue';
+import { basisOf, getSubject, plannedLessons } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
 import { examForLesson, examUrl } from '../../exams/library';
@@ -88,7 +88,7 @@ const reviewed = facts.review.status === 'approved';
     <dl class="record mt-4">
       <CreditRows {...nameCredits(facts, await getContributors())} what="lesson" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
-      <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">Based on DepEd's MATATAG curriculum for {level.name} {subject.name}{plan.term && `, Term ${plan.term}`}{plan.competency.code && `, ${plan.competency.code}`}.</span></dd></div>
+      <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">{basisOf(plan)}</span></dd></div>
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this lesson</button>}
     <Contribute compact level={level} />
