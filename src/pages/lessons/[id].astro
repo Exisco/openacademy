@@ -24,8 +24,8 @@ const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
-  ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin' }
-  : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson' };
+  ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', closeTo: 'bumalik sa buong pahina' }
+  : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', closeTo: 'go back to the full page' };
 const reviewed = facts.review.status === 'approved';
 ---
 <Base title={plan.title} description={parts.objective} noindex={!reviewed}>
@@ -36,17 +36,37 @@ const reviewed = facts.review.status === 'approved';
       <span>{level.name}, {subject.name}</span><span>{languageNames[plan.language]}</span>
       <span lang={plan.language}>{facts.minutes} {ui.minutes}</span><span lang={plan.language}>{facts.materials}</span>
     </p>
-    <div lang={plan.language}>
+    <div class="no-print mb-8" id="modes" role="group" aria-label={ui.choose} lang={plan.language} hidden>
+      <div class="lesson-modes">
+        <button type="button" data-set-mode="full" aria-pressed="true"><Icon name="book" />{ui.full}</button>
+        <button type="button" data-set-mode="steps" aria-pressed="false"><Icon name="arrow-right" />{ui.steps}</button>
+      </div>
+    </div>
+    <div class="lesson-steps" id="steps" lang={plan.language} aria-label={plan.title}>
+      <div class="lesson-progress no-print">
+        <button type="button" id="step-close" aria-label={`${ui.close}, ${ui.closeTo}`}><Icon name="x" />{ui.close}</button>
+        <p id="step-count" role="status" data-step={ui.step} data-of={ui.of}></p>
+        <progress id="step-bar" value="1" max="1" aria-hidden="true"></progress>
+      </div>
+      <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part"><h2>{headings[key]}</h2><div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step><h2 tabindex="-1">{headings[key]}</h2><div class="lesson-text" set:html={html(key)} /></section>
       ))}
-      <section class="lesson-part">
-        <h2>{headings.answerKey}</h2>
+      <section class="lesson-part" data-step>
+        <h2 tabindex="-1">{headings.answerKey}</h2>
         <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={html('answerKey')} /></details>
+        <p class="lesson-done lesson-text">{ui.done}</p>
+        {next && <p class="lesson-done no-print"><a class="link" href={lessonUrl(next.plan.id)}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
       </section>
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
+      </div>
+      <div class="lesson-move no-print">
+        <button type="button" id="step-back" class="btn btn-ghost"><Icon name="arrow-left" />{ui.back}</button>
+        <button type="button" id="step-next" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
+      </div>
     </div>
 
+    <div class="lesson-after">
     {next && (
       <p class="no-print mt-8"><a class="btn h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
     )}
@@ -56,17 +76,13 @@ const reviewed = facts.review.status === 'approved';
       <div class="record-row"><dt class="label">Written by</dt><dd>{facts.author}</dd></div>
       <div class="record-row"><dt class="label">Reviewed by</dt><dd>{facts.review.status === 'approved' ? `${facts.review.reviewer}, ${facts.review.date.toLocaleDateString('en-PH', { dateStyle: 'long', timeZone: 'UTC' })}` : 'No teacher has reviewed this lesson yet.'}</dd></div>
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
-      <div class="record-row"><dt class="label">Competency</dt><dd>{plan.competency.text} <span class="text-ink-3">DepEd MATATAG {subject.name}, {level.name}, Quarter {plan.quarter}{plan.competency.code && `, ${plan.competency.code}`}</span></dd></div>
+      <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">Based on DepEd's MATATAG curriculum for {level.name} {subject.name}{plan.term && `, Term ${plan.term}`}{plan.competency.code && `, ${plan.competency.code}`}.</span></dd></div>
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this lesson</button>}
+    </div>
     <p class="mt-6 hidden text-ui print:block">{site.name}</p>
   </article>
 </Base>
 <script>
-  // Answers stay folded on screen but must appear on paper.
-  const answers = document.querySelector<HTMLDetailsElement>('.answers');
-  let wasOpen = false;
-  addEventListener('beforeprint', () => { if (answers) { wasOpen = answers.open; answers.open = true; } });
-  addEventListener('afterprint', () => { if (answers) answers.open = wasOpen; });
-  document.getElementById('print')?.addEventListener('click', () => print());
+  import '../../lessons/reading-mode';
 </script>

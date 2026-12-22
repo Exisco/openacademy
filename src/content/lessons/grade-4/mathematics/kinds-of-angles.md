@@ -1,0 +1,97 @@
+---
+plan: kinds-of-angles
+minutes: 20
+materials: "Paper and pencil"
+author: OpenAcademy team
+aiUse: drafted
+review:
+  status: pending
+---
+
+## Objective
+
+You will tell apart right, acute and obtuse angles.
+
+## Prior knowledge
+
+You know that lines can meet at a point, and that a square has four corners.
+
+## Explanation
+
+An **angle** is made when two lines meet at a point. The size of an angle tells how wide it opens.
+
+A **right angle** looks like the corner of a sheet of paper. It measures 90 degrees. We mark it with a small square.
+
+```picture
+angles 90
+```
+
+An **acute angle** is smaller than a right angle.
+
+```picture
+angles 45
+```
+
+An **obtuse angle** is larger than a right angle, but it does not open all the way to a straight line.
+
+```picture
+angles 130
+```
+
+The length of the lines does not change the angle. Only the opening matters.
+
+## Worked examples
+
+Is this angle acute, right or obtuse?
+
+```picture
+angles 60
+```
+
+Hold the corner of a sheet of paper at the point where the lines meet. Line up one edge of the paper with one line.
+
+The other line falls inside the paper's corner, so this angle is smaller than a right angle. It is **acute**.
+
+## Practice
+
+1. Name each angle.
+   ```picture
+   angles 90 30 120
+   ```
+2. Name each angle.
+   ```picture
+   angles 150 70 90
+   ```
+3. An angle measures 85 degrees. What kind of angle is it?
+4. An angle measures 100 degrees. What kind of angle is it?
+
+## Self-check
+
+1. What kind of angle do the hands of a clock make at 3:00?
+   ```picture
+   clock 3:00
+   ```
+2. What kind of angle do they make at 1:00?
+   ```picture
+   clock 1:00
+   ```
+3. Draw one obtuse angle. Use the corner of a paper to check it.
+
+## Answer key
+
+**Practice**
+
+1. A is right, B is acute, C is obtuse.
+2. A is obtuse, B is acute, C is right.
+3. Acute, because 85 is less than 90.
+4. Obtuse, because 100 is more than 90.
+
+**Check yourself**
+
+1. Right angle
+2. Acute angle
+3. The angle should open wider than the paper's corner.
+
+## Note for the parent or facilitator
+
+The corner of any sheet of paper is a ready-made right angle checker. Look for angles around the house: an open door, scissors, a roof, a folding chair. Ask, "Is it smaller or larger than the paper's corner?" Your child does not need a protractor for this lesson.

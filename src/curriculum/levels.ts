@@ -18,11 +18,11 @@ export interface Level {
 export const levels: Level[] = [
   { id: 'kinder', name: 'Kinder', ages: 'Age 5', reading: 'early', open: false },
   { id: 'grade-1', name: 'Grade 1', ages: 'Ages 6 to 7', reading: 'early', open: true },
-  { id: 'grade-2', name: 'Grade 2', ages: 'Ages 7 to 8', reading: 'early', open: false },
-  { id: 'grade-3', name: 'Grade 3', ages: 'Ages 8 to 9', reading: 'middle', open: false },
-  { id: 'grade-4', name: 'Grade 4', ages: 'Ages 9 to 10', reading: 'middle', open: false },
-  { id: 'grade-5', name: 'Grade 5', ages: 'Ages 10 to 11', reading: 'upper', open: false },
-  { id: 'grade-6', name: 'Grade 6', ages: 'Ages 11 to 12', reading: 'upper', open: false },
+  { id: 'grade-2', name: 'Grade 2', ages: 'Ages 7 to 8', reading: 'early', open: true },
+  { id: 'grade-3', name: 'Grade 3', ages: 'Ages 8 to 9', reading: 'middle', open: true },
+  { id: 'grade-4', name: 'Grade 4', ages: 'Ages 9 to 10', reading: 'middle', open: true },
+  { id: 'grade-5', name: 'Grade 5', ages: 'Ages 10 to 11', reading: 'upper', open: true },
+  { id: 'grade-6', name: 'Grade 6', ages: 'Ages 11 to 12', reading: 'upper', open: true },
 ];
 
 export function getLevel(id: string): Level {

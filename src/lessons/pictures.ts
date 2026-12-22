@@ -156,7 +156,63 @@ export function renderPicture(source: string, lang: Language): string {
       const rows = Math.floor((to - 1) / 10) - first + 1;
       return svg(442, rows * 40 + 2, lang === 'fil' ? `Mga bilang ${from} hanggang ${to}` : `Numbers ${from} to ${to}`, body);
     }
+    case 'jumps': {
+      // Skip counting on a number line: jumps <step> <last number>
+      const step = amount(args[0], 1, 100);
+      const last = amount(args[1], step, 1000);
+      const n = last / step;
+      if (!Number.isInteger(n) || n > 10) throw new PictureError(`Make up to 10 equal jumps, for example jumps 5 30.`);
+      const gap = 56;
+      let body = `<path d="M10 46H${n * gap + 46}" stroke="${INK}" stroke-width="2"/>`;
+      for (let i = 0; i <= n; i++) {
+        const x = i * gap + 28;
+        body += `<path d="M${x} 40v12" stroke="${INK}" stroke-width="2"/>${text(x, 76, String(i * step), 19)}`;
+        if (i < n) body += `<path d="M${x} 38Q${x + gap / 2} 4 ${x + gap} 38" fill="none" stroke="${INK}" stroke-width="2"/><path d="m${x + gap - 9} 30 9 8 1-12" fill="none" stroke="${INK}" stroke-width="2"/>`;
+      }
+      const numbers = Array.from({ length: n + 1 }, (_, i) => i * step).join(', ');
+      return svg(n * gap + 56, 84, lang === 'fil' ? `Pagtalon sa mga bilang: ${numbers}` : `Jumps on a number line: ${numbers}`, body);
+    }
+    case 'tiles': {
+      const rows = amount(args[0], 1, 10);
+      const across = amount(args[1], 1, 10);
+      let body = '';
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < across; c++) body += `<rect x="${c * 34 + 1}" y="${r * 34 + 1}" width="34" height="34" fill="${TINT}" stroke="${INK}" stroke-width="1.5"/>`;
+      const label = lang === 'fil' ? `${rows} hanay na may tig-${across} tisa` : `${rows} rows of ${across} square tiles`;
+      return svg(across * 34 + 2, rows * 34 + 2, label, body);
+    }
+    case 'angles': {
+      if (!args.length || args.length > 4) throw new PictureError('Give one to four angles in degrees, for example angles 90 45.');
+      const lettered = args.length > 1;
+      const body = args
+        .map((arg, i) => {
+          const degrees = amount(arg, 10, 170);
+          const rad = (degrees * Math.PI) / 180;
+          const [x, y] = [i * 130 + 60, 78];
+          const point = (r: number, a = rad) => `${(x + r * Math.cos(a)).toFixed(1)} ${(y - r * Math.sin(a)).toFixed(1)}`;
+          const mark = degrees === 90 ? `M${x + 14} ${y}v-14h-14` : `M${x + 20} ${y}A20 20 0 0 0 ${point(20)}`;
+          return `<path d="M${x + 56} ${y}H${x}L${point(62)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${mark}" fill="none" stroke="${INK}" stroke-width="2"/>${lettered ? text(x, y + 26, String.fromCharCode(65 + i), 18) : ''}`;
+        })
+        .join('');
+      const names = args.map((a, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + (lang === 'fil' ? `anggulong ${a} digri` : `${a}-degree angle`));
+      return svg(args.length * 130, lettered ? 112 : 88, names.join('; '), body);
+    }
+    case 'clock': {
+      const match = /^(1[0-2]|[1-9]):([0-5]\d)$/.exec(args[0] ?? '');
+      if (!match) throw new PictureError('Write the time as clock 3:00.');
+      const [hour, minute] = [Number(match[1]), Number(match[2])];
+      const hand = (turn: number, length: number, width: number) => {
+        const a = turn * 2 * Math.PI;
+        return `<path d="M70 70 ${(70 + length * Math.sin(a)).toFixed(1)} ${(70 - length * Math.cos(a)).toFixed(1)}" stroke="${INK}" stroke-width="${width}" stroke-linecap="round"/>`;
+      };
+      const numbers = Array.from({ length: 12 }, (_, i) => {
+        const a = ((i + 1) / 12) * 2 * Math.PI;
+        return text(+(70 + 52 * Math.sin(a)).toFixed(1), +(76 - 52 * Math.cos(a)).toFixed(1), String(i + 1), 16);
+      }).join('');
+      const face = `<circle cx="70" cy="70" r="66" fill="none" stroke="${INK}" stroke-width="3"/>${numbers}`;
+      return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
+    }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes or chart.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles or clock.`);
   }
 }

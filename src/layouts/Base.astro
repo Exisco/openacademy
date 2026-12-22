@@ -7,7 +7,7 @@ interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/grade-1/', label: 'Lessons' },
+  { href: '/#grades', label: 'Lessons' },
   { href: '/teachers/', label: 'For teachers' },
 ];
 ---

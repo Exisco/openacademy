@@ -11,6 +11,10 @@ import { PictureError, renderPicture } from './pictures';
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
+/** Stops a phone from breaking a line inside "3 : 5" or "2 × 4". Lines may still break before "=". */
+const keepMathTogether = (html: string) =>
+  html.replace(/(?<=[\d_]) ([:×÷+−]) (?=[\d_])/g, '\u00a0$1\u00a0').replace(/(?<=[\d_]) = (?=[\d_])/g, ' =\u00a0');
+
 function markedFor(language: Language, onPictureError: 'throw' | 'show') {
   return new Marked({
     gfm: true,
@@ -35,5 +39,5 @@ function markedFor(language: Language, onPictureError: 'throw' | 'show') {
 }
 
 export function renderLessonText(markdown: string, language: Language, onPictureError: 'throw' | 'show' = 'throw'): string {
-  return markedFor(language, onPictureError).parse(markdown, { async: false });
+  return keepMathTogether(markedFor(language, onPictureError).parse(markdown, { async: false }));
 }

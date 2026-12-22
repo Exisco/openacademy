@@ -1,4 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getLessons } from '../lessons/library';
+const published = (await getLessons()).map((l) => l.plan.id);
 ---
-<Base title="For teachers" noindex><div class="container-page py-12" id="teacher-app"><h1 class="masthead-title">For teachers</h1><p class="mt-4 text-lede">Sign-up with an invitation code is being built. It will open here.</p></div></Base>
+<Base title="For teachers" description="Teachers: join with your invitation code and write lessons." noindex>
+  <div class="container-narrow py-10 md:py-14" id="teacher-app" data-published={JSON.stringify(published)}>
+    <p role="status">Opening the teacher area</p>
+    <noscript>The teacher area needs JavaScript. The lessons don't.</noscript>
+  </div>
+</Base>
+<script>
+  import '../teachers/main';
+</script>

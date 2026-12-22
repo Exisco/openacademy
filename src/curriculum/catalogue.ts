@@ -2,10 +2,15 @@
  * The fixed plan teachers contribute to: level > subject > lesson.
  * Teachers pick a lesson from this list; they cannot invent one.
  *
- * Competency wording comes from DepEd's MATATAG curriculum guides (Mathematics;
- * Reading and Literacy). The Mathematics guide publishes no codes, so `code` is
- * left out there rather than made up. Reading and Literacy in Grade 1 is taught
- * in the learner's first language; our lessons are in Filipino.
+ * Competencies follow DepEd's MATATAG curriculum. Three rules:
+ * - `code` only when DepEd prints one. The Mathematics guide prints none.
+ * - `term` is when schools teach it (three terms since DepEd Order 009, s. 2026);
+ *   `guideQuarter` is where the 2023 guide lists it. Leave either out if unchecked.
+ * - Wording was read from text copies of the guides and still needs comparing with
+ *   the official PDFs, so pages say "based on" and never quote it as DepEd's words.
+ *
+ * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
+ * the child's first language. English and Filipino start in Grade 2.
  */
 import type { Language } from './levels';
 
@@ -19,47 +24,76 @@ export interface PlannedLesson {
   id: string;
   level: string;
   subject: string;
-  quarter: 1 | 2 | 3 | 4;
   language: Language;
   title: string;
+  term?: 1 | 2 | 3;
+  guideQuarter?: 1 | 2 | 3 | 4;
   competency: { code?: string; text: string };
 }
 
 export const subjects: Subject[] = [
   { id: 'mathematics', name: 'Mathematics' },
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
+  { id: 'english', name: 'English' },
+  { id: 'filipino', name: 'Filipino' },
 ];
 
-const math = (
-  id: string,
-  quarter: PlannedLesson['quarter'],
-  title: string,
-  text: string,
-): PlannedLesson => ({ id, level: 'grade-1', subject: 'mathematics', quarter, language: 'en', title, competency: { text } });
+type Timing = Pick<PlannedLesson, 'term' | 'guideQuarter'>;
 
-const reading = (
-  id: string,
-  title: string,
-  code: string,
-  text: string,
-): PlannedLesson => ({ id, level: 'grade-1', subject: 'reading-and-literacy', quarter: 1, language: 'fil', title, competency: { code, text } });
+const lesson =
+  (subject: string, language: Language) =>
+  (grade: number, id: string, title: string, text: string, timing: Timing, code?: string): PlannedLesson => ({
+    id, level: `grade-${grade}`, subject, language, title, ...timing, competency: { text, ...(code && { code }) },
+  });
+
+const math = lesson('mathematics', 'en');
+const reading = lesson('reading-and-literacy', 'fil');
+const english = lesson('english', 'en');
+const filipino = lesson('filipino', 'fil');
+
+const t1q1: Timing = { term: 1, guideQuarter: 1 };
 
 export const plannedLessons: PlannedLesson[] = [
-  math('shapes-around-us', 1, 'Shapes around us', 'Identify simple 2-dimensional shapes (triangle, rectangle, square) of different size and in different orientation.'),
-  math('count-to-100', 1, 'Count to 100', 'Count up to 100.'),
-  math('read-and-write-numbers', 1, 'Read and write numbers to 100', 'Read and write numerals up to 100.'),
-  math('which-has-more', 1, 'Which has more?', 'Compare two numbers up to 20.'),
-  math('make-ten', 1, 'Many ways to make 10', 'Compose and decompose numbers up to 10 using concrete materials.'),
-  math('put-together', 1, 'Put together to add', 'Illustrate addition of numbers with sums up to 20 using a variety of concrete and pictorial models.'),
-  math('take-away', 2, 'Take away to subtract', 'Illustrate subtraction involving numbers up to 20 using a variety of concrete and pictorial models.'),
-  math('count-by-2s-5s-10s', 2, 'Count by 2s, 5s and 10s', 'Count by 2s, 5s and 10s up to 100.'),
-  math('coins-and-bills', 3, 'Our coins and bills', 'Recognize coins (excluding centavo coins) and bills up to ₱100 and their notations.'),
-  math('tell-the-time', 3, 'Tell the time', 'Read and write time by the hour, half hour, and quarter hour using an analog clock.'),
-  reading('mga-pantig', 'Hatiin ang salita sa pantig', 'RL1PA-I-2', 'Segment a two-three syllable word into its syllabic parts.'),
-  reading('mga-salitang-magkatugma', 'Mga salitang magkatugma', 'RL1PA-I-3', 'Identify rhyming words in nursery rhymes, poems, and chants.'),
-  reading('unang-tunog', 'Ang unang tunog', 'RL1PA-I-5', 'Identify initial sounds (vowels, consonants, and semi-vowels, if any).'),
-  reading('basahin-ang-salita', 'Basahin ang salita', 'RL1PWS-I-5', 'Sound out words accurately.'),
-  reading('ang-payong-ni-lena', 'Ang payong ni Lena', 'RL1CAT-I-1', 'Comprehend stories.'),
+  math(1, 'shapes-around-us', 'Shapes around us', 'Identify simple 2-dimensional shapes (triangle, rectangle, square) of different size and in different orientation.', t1q1),
+  math(1, 'count-to-100', 'Count to 100', 'Count up to 100.', t1q1),
+  math(1, 'read-and-write-numbers', 'Read and write numbers to 100', 'Read and write numerals up to 100.', t1q1),
+  math(1, 'which-has-more', 'Which has more?', 'Compare two numbers up to 20.', t1q1),
+  math(1, 'make-ten', 'Many ways to make 10', 'Compose and decompose numbers up to 10 using concrete materials.', t1q1),
+  math(1, 'put-together', 'Put together to add', 'Illustrate addition of numbers with sums up to 20 using a variety of concrete and pictorial models.', t1q1),
+  math(1, 'take-away', 'Take away to subtract', 'Illustrate subtraction involving numbers up to 20 using a variety of concrete and pictorial models.', { term: 2, guideQuarter: 2 }),
+  math(1, 'count-by-2s-5s-10s', 'Count by 2s, 5s and 10s', 'Count by 2s, 5s and 10s up to 100.', { term: 2, guideQuarter: 2 }),
+  math(1, 'coins-and-bills', 'Our coins and bills', 'Recognize coins (excluding centavo coins) and bills up to ₱100 and their notations.', { term: 3, guideQuarter: 3 }),
+  math(1, 'tell-the-time', 'Tell the time', 'Read and write time by the hour, half hour, and quarter hour using an analog clock.', { term: 3, guideQuarter: 3 }),
+  reading(1, 'mga-pantig', 'Hatiin ang salita sa pantig', 'Segment a two-three syllable word into its syllabic parts.', t1q1, 'RL1PA-I-2'),
+  reading(1, 'mga-salitang-magkatugma', 'Mga salitang magkatugma', 'Identify rhyming words in nursery rhymes, poems, and chants.', t1q1, 'RL1PA-I-3'),
+  reading(1, 'unang-tunog', 'Ang unang tunog', 'Identify initial sounds (vowels, consonants, and semi-vowels, if any).', t1q1, 'RL1PA-I-5'),
+  reading(1, 'basahin-ang-salita', 'Basahin ang salita', 'Sound out words accurately.', t1q1, 'RL1PWS-I-5'),
+  reading(1, 'ang-payong-ni-lena', 'Ang payong ni Lena', 'Comprehend stories.', t1q1, 'RL1CAT-I-1'),
+
+  math(2, 'skip-counting', 'Count in jumps', 'Count by 2s, 5s, 10s, 20s, 50s, and 100s (not beyond 1000).', { term: 1 }),
+  math(2, 'ordinal-numbers', 'First to twentieth', 'Describe the position of objects using ordinal numbers up to 20th.', { term: 1 }),
+  english(2, 'words-that-rhyme', 'Words that rhyme', 'Recognize rhymes in chants, poems, and stories heard.', { guideQuarter: 1 }, 'EN2PA-I-1'),
+  filipino(2, 'pantig-sa-salita', 'Ilang pantig?', 'Natutukoy ang mga pantig sa salita (isa hanggang dalawang pantig).', { guideQuarter: 1 }),
+
+  math(3, 'area-with-tiles', 'Find the area with tiles', 'Illustrate and estimate the area of a square or rectangle using square tile units.', { term: 1 }),
+  math(3, 'numbers-to-10000', 'Numbers up to 10 000', 'Read and write numbers up to 10 000 in numerals and in words.', { term: 1 }),
+  english(3, 'high-frequency-words', 'Words you see often', 'Identify high-frequency words accurately.', { guideQuarter: 1 }, 'EN3VWK-I-1'),
+  filipino(3, 'madalas-gamiting-salita', 'Mga salitang madalas gamitin', 'Natutukoy nang wasto ang mga salitang madalas gamitin.', { guideQuarter: 1 }),
+
+  math(4, 'kinds-of-angles', 'Right, acute and obtuse angles', 'Illustrate different angles (right, acute, and obtuse) using models.', { guideQuarter: 1 }),
+  math(4, 'quadrilaterals', 'Shapes with four sides', 'Differentiate different quadrilaterals.', { guideQuarter: 1 }),
+  english(4, 'literal-and-implied', 'What a word says and what it suggests', 'Use words with literal (denotative) and implied (connotative) meanings in sentences.', { guideQuarter: 1 }, 'EN4SW-I-1'),
+  filipino(4, 'akda-at-karanasan', 'Ang kuwento at ang karanasan ko', 'Naiuugnay ang kaisipan ng akda sa sariling karanasan.', { guideQuarter: 1 }),
+
+  math(5, '24-hour-time', '12-hour and 24-hour time', 'Convert 12-hour time to 24-hour time, and vice-versa.', { term: 1 }),
+  math(5, 'multiply-fractions', 'Multiply a fraction by a fraction', 'Multiply a fraction by a fraction.', { term: 1 }),
+  english(5, 'find-the-main-idea', 'Find the main idea', 'Identifying the main idea.', t1q1, 'EN5LR-I-1.9'),
+  filipino(5, 'teksto-at-karanasan', 'Ang teksto at ang karanasan ko', 'Naiuugnay ang mga pangyayari sa teksto sa sariling karanasan.', { term: 1 }),
+
+  math(6, 'equivalent-ratios', 'Equivalent ratios', 'Identify and write equivalent ratios.', { term: 1 }),
+  math(6, 'tessellation', 'Shapes that tile', 'Explore whether or not a shape tessellates.', { term: 1 }),
+  english(6, 'summarize-a-story', 'Summarize a story', 'Summarizing story events.', { term: 1 }),
+  filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
 ];
 
 export function getPlannedLesson(id: string): PlannedLesson {
