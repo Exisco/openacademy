@@ -10,6 +10,8 @@ web
 
 Static HTML with Tailwind CSS. Tailwind is compiled ahead of time into a local stylesheet served alongside the page; no Tailwind Play CDN script or other third-party runtime, because public pages must stay under the weight budget and remain zero-rateable by telcos.
 
+Hosting: Cloudflare, chosen by Ian on 23 December 2026, before any teacher account exists. The steps are in [CLOUDFLARE-MIGRATION.md](CLOUDFLARE-MIGRATION.md). The code still targets Firebase until those steps are done.
+
 ## Users
 
 Two sides, per the MVP PRD (`OpenLessonLibraryPH.md`):
