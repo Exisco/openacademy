@@ -58,9 +58,9 @@ Kung galing sa balita o social media ang pangyayari, tiyakin munang totoo ito. A
 
 **Kaisipan ng akda:** Sa pagtulong, tiyaking walang nakakaligtaan.
 
-**Tunay na pangyayari:** Noong 2021, sa panahon ng pandemya, nagbukas ng mga community pantry sa maraming lugar sa Pilipinas. Naglagay ang mga tao ng pagkain sa mesa, at maaaring kumuha ang nangangailangan.
+**Tunay na pangyayari:** Noong Abril 2021, sa panahon ng pandemya, naglagay ng isang kariton ng pagkain sa Maginhawa Street sa Quezon City. Maaaring magbigay ang may kaya, at maaaring kumuha ang nangangailangan. Tinawag itong community pantry. Sa loob ng ilang linggo, daan-daang ganito ang nabuksan sa buong bansa.
 
-**Paliwanag:** "Sa akda, napansin ni Mika ang mga pamilyang wala sa listahan. Sa mga community pantry, maaaring kumuha ng pagkain ang nangangailangan kahit wala siya sa anumang listahan. Parehong ipinakikita nito na dapat abutin ng tulong ang mga maaaring makaligtaan."
+**Paliwanag:** "Sa akda, napansin ni Mika ang mga pamilyang wala sa listahan. Sa mga community pantry, bukas ang tulong sa sinumang nangangailangan. Parehong ipinakikita nito na dapat abutin ng tulong ang mga maaaring makaligtaan."
 
 **Bakit mahusay ang paliwanag?** May detalye ito mula sa akda at mula sa tunay na pangyayari, at malinaw kung ano ang nag-uugnay sa dalawa.
 
