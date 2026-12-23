@@ -76,7 +76,21 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
 
-After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names at least one reviewer:
+After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it.
+
+### Review a lesson and its exam
+
+Every reviewer uses the same one-page checklist, at `/review-checklist/` (`src/pages/review-checklist.astro`). Choose a teacher who knows the grade, subject and language, and who isn't the writer or from the writer's school.
+
+The reviewer gives the lesson and the exam a result each:
+
+| Result | What you do |
+| --- | --- |
+| Approve | Add the reviewer, as shown below |
+| Send back | Get the changes made. Ask the reviewer to look again if they want to |
+| Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
+
+A lesson or exam says "not yet reviewed" until its own file names at least one reviewer:
 
 ```yaml
 review:

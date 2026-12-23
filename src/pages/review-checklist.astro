@@ -1,0 +1,135 @@
+---
+/**
+ * The one checklist for reviewing a lesson and its practice exam. It must print on one sheet, A4 or short bond.
+ * The six areas come from requirement C2 in docs/OpenLessonLibraryPH.md.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { isDemo, site } from '../config/site';
+
+const areas: { name: string; mustPass?: true; points: string[] }[] = [
+  {
+    name: 'Accuracy',
+    mustPass: true,
+    points: [
+      'Every fact, example and picture is right. If you aren\'t sure, look it up in a source you trust.',
+      'You worked out every answer yourself, and the answer key agrees.',
+      'Each exam question has only one right choice, and its explanation is right.',
+    ],
+  },
+  {
+    name: 'Safety',
+    mustPass: true,
+    points: [
+      'Nothing could lead a child to get hurt. If a step needs an adult, the lesson says so.',
+      'Hard topics, such as bullying or scams, never blame the child, and they say to tell an adult the child trusts.',
+      'There are no names, photos or work of real learners, and no contact details.',
+    ],
+  },
+  {
+    name: 'Competency',
+    points: [
+      'The lesson teaches the competency shown under "About this lesson", not only the same topic. If the page says it\'s our own topic, use the aim shown there.',
+      'The examples, practice and exam questions all work on that same skill.',
+    ],
+  },
+  {
+    name: 'Age fit',
+    points: [
+      'The words, sentences and numbers suit this grade.',
+      'A child can finish in the time shown, with only the materials listed and no internet.',
+      'A parent who didn\'t finish school could follow the note for adults.',
+    ],
+  },
+  {
+    name: 'Language',
+    points: [
+      'Spelling and grammar are correct, and the lesson keeps to one language.',
+      'It sounds natural, not translated, and each instruction is clear the first time.',
+      'As far as you can tell, nothing is copied from a book or website.',
+    ],
+  },
+  {
+    name: 'Cultural sensitivity',
+    points: [
+      'Names, places, food and money are ones that Filipino children know.',
+      'Nobody is mocked or stereotyped for their region, ethnic group, religion, gender, disability or income.',
+      'It doesn\'t assume that every family is the same or can buy the same things.',
+    ],
+  },
+];
+
+const results = [
+  ['Approve', 'All six areas pass.'],
+  ['Send back', 'Competency, age fit, language or cultural sensitivity needs changes. List them, and say if you want to see the lesson or exam again.'],
+  ['Stop', 'Accuracy or safety fails, even in one place. It can\'t be approved until the problem is fixed and you have checked it again.'],
+];
+---
+<Base title="Reviewer checklist" description="How teachers check every lesson and practice exam before we mark it as reviewed.">
+  <div class="review-sheet container-narrow py-10 md:py-14">
+    <h1 class="masthead-title">Reviewer checklist</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">A teacher checks each lesson and its practice exam against this page before we mark them as reviewed. The lesson and the exam each get their own result.</p>
+    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this checklist</button>}
+
+    <dl class="review-fields" aria-hidden="true"><div>Lesson</div><div>Reviewer</div><div>Date</div></dl>
+
+    <h2 class="mt-10 text-section font-semibold">Before you start</h2>
+    <ul class="mt-4 max-w-[70ch] list-disc space-y-2 pl-6 text-body">
+      <li>Review only a grade, subject and language you know well, and never your own work.</li>
+      <li>Do the lesson the way a child would, and answer the questions before you open the answer key.</li>
+      <li>Print the exam page before you start the exam. The printout has every question and answer. One try on the screen shows only some of them.</li>
+    </ul>
+
+    <h2 class="mt-10 text-section font-semibold">What to check</h2>
+    <div class="review-key" aria-hidden="true"><span>Lesson</span><span>Exam</span></div>
+    <dl class="mt-4 divide-y divide-rule border-y border-rule">
+      {areas.map(({ name, mustPass, points }) => (
+        <div class="review-area grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-6">
+          <dt class="text-title font-semibold text-ink">{name}{mustPass && <span class="mt-2 block"><span class="flag">Must pass</span></span>}</dt>
+          <dd><ul class="max-w-[65ch] list-disc space-y-2 pl-6 text-body">{points.map((point) => <li>{point}</li>)}</ul></dd>
+          <dd class="review-boxes" aria-hidden="true">{['Lesson', 'Exam'].map(() => <span><i></i>Pass<br /><i></i>Fix</span>)}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-10 text-section font-semibold">Choose a result</h2>
+    <dl class="review-results mt-4 divide-y divide-rule border-y border-rule">
+      {results.map(([name, text]) => (
+        <div class="grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
+          <dt class="text-body font-semibold text-ink">{name}</dt>
+          <dd class="max-w-[65ch] text-body">{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2 class="mt-10 text-section font-semibold">What to send back</h2>
+    <p class="mt-4 max-w-[65ch] text-body">Send your two results and the date to the person who asked you for the review. For each change, say where it is, what is wrong and what it should say. When you approve, also give the name you want shown. It appears on the lesson or exam with the date, and it can be a pen name.</p>
+    <p class="review-notes" aria-hidden="true">Changes needed (use the back too)</p>
+    <p class="mt-6 hidden text-ui print:block">{site.name}</p>
+  </div>
+</Base>
+<script>
+  document.getElementById('print')?.addEventListener('click', () => print());
+</script>
+<style>
+  .review-fields, .review-key, .review-boxes, .review-notes { display: none; }
+  @page review { margin: 10mm; }
+  @media print {
+    .review-sheet { page: review; padding: 0; max-width: none; color: var(--color-black); font-size: 9pt; line-height: 1.3; }
+    .review-sheet :is(h1, h2, p, ul, li, dl, dt, dd) { font-size: inherit; line-height: inherit; color: inherit; max-width: none; }
+    .review-sheet h1 { font-size: 16pt; }
+    .review-sheet h2 { margin-top: 3mm; font-size: 11pt; }
+    .review-sheet :is(ul, dl, p) { margin-top: 1mm; }
+    .review-sheet li { margin-block: 0; text-wrap: wrap; }
+    .review-area :is(ul, .flag) { margin-top: 0; }
+    .review-fields { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 6mm; margin-top: 4mm; }
+    .review-fields div { border-bottom: 1px solid; padding-top: 3mm; }
+    .review-area, .review-results > div { grid-template-columns: 30mm 1fr; gap: 4mm; padding-block: 1.25mm; break-inside: avoid; }
+    .review-results > div { padding-block: 0.75mm; }
+    .review-area { grid-template-columns: 30mm 1fr 28mm; }
+    .review-key, .review-boxes { display: grid; grid-template-columns: 1fr 1fr; }
+    .review-key { width: 28mm; margin: -4mm 0 0 auto; font-weight: 600; }
+    .review-boxes i { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border: 1px solid; vertical-align: -0.4mm; }
+    .review-notes { display: block; font-weight: 600; min-height: 18mm; }
+  }
+</style>
