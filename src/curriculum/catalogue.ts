@@ -15,8 +15,8 @@
  * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
  * Filipino; ours is in English by choice, so its competencies are our translations.
  */
-import { getLevel, type Language } from './levels';
-import { topics } from './topics';
+import { getLevel, type Language } from './levels.ts';
+import { topics } from './topics.ts';
 
 export interface Subject {
   id: string;

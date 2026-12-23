@@ -22,7 +22,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
-| Practice exams, one YAML file each. A lesson's exam is named after the lesson and holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
+| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, which holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/` |
@@ -76,7 +76,11 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
 
-After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it.
+`collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
+
+1. Read the lesson, and check it has a topic in `src/curriculum/catalogue.ts`.
+2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
+3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
 
 ### Review a lesson and its exam
 

@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { basisOf, plannedLessons, scienceIdeas, subjects, topicOf } from '../src/curriculum/catalogue';
 import { topics } from '../src/curriculum/topics';
@@ -39,7 +40,19 @@ describe('lesson files', () => {
     expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
     for (const { key } of parts) expect(() => renderLessonText(lesson[key], plan.language)).not.toThrow();
   });
+  it.each(files)('%s has a practice exam of its own', (file) => {
+    const exam = `src/content/exams/${file.replace(/\.md$/, '.yaml')}`;
+    const id = /([^/]+)\.md$/.exec(file)![1];
+    expect(existsSync(exam), `Every lesson needs an exam. Write one in ${exam}`).toBe(true);
+    // A mixed exam has no `plan`, and doesn't count as the lesson's own.
+    expect(readFileSync(exam, 'utf8').split('\n')).toContain(`plan: ${id}`);
+  });
 });
+
+it('the command that collects lessons starts', () => {
+  // Node runs it without Vite, so a file it imports must name its own imports with their .ts ending.
+  expect(execFileSync(process.execPath, ['scripts/admin.mjs'], { encoding: 'utf8' })).toContain('collect <lesson>');
+}, 20_000);
 
 it('the plan has unique ids and known levels and subjects', () => {
   expect(new Set(plannedLessons.map((p) => p.id)).size).toBe(plannedLessons.length);
