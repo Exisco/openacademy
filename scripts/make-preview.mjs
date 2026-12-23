@@ -1,7 +1,7 @@
 // Builds a clickable copy of the site that works from any folder: every address
 // becomes relative and names its index.html. The teacher area runs in demo mode.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative } from 'node:path';
 
 const out = 'dist-preview';
@@ -13,7 +13,9 @@ execFileSync('npx', ['astro', 'build', '--outDir', out], {
 const about =
   '<meta name="claude:search" content="Preview of the OpenAcademy website: a landing page, lessons by grade to read or print, practice exams with instant marks, and a teacher area with sign-up by approval, lesson drafting and totals of lesson and exam use that runs on sample data.">';
 
-// The preview host refuses names that start with "_", which "[id].astro" pages give their scripts.
+// The preview host refuses names that start with "_". Cloudflare's settings file isn't needed there.
+rmSync(`${out}/_headers`);
+// Pages such as "[id].astro" give their scripts these names too.
 const serveable = (path) => path.replace(/\/_+([^/]+)$/, '/$1');
 for (const name of readdirSync(`${out}/assets`)) renameSync(`${out}/assets/${name}`, serveable(`${out}/assets/${name}`));
 
