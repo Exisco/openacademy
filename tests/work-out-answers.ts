@@ -96,6 +96,34 @@ const solvers: Record<string, Solver> = {
   },
   'put-together': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a + b, 0)),
   'take-away': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a - b)),
+  'how-long-is-the-leaf': (ask, choices) => {
+    const [kind, , ...lengths] = picture(ask);
+    if (kind && lengths.length === 1) return Number(lengths[0]);
+    const which = /Which(?: one)? is (longer|shorter)/.exec(ask)?.[1];
+    if (!which) return undefined;
+    const sizes = kind ? lengths.map(Number) : wholeNumbers(ask);
+    const best = (which === 'longer' ? Math.max : Math.min)(...sizes);
+    return pick(choices, (c) => (kind ? sizes[c.charCodeAt(0) - 65] === best : ask.includes(`${c} is ${best} bottle caps`)));
+  },
+  'our-week-of-weather': (ask) => {
+    const [, , sunny, , cloudy, , rainy] = picture(ask).map(Number);
+    const days: Record<string, number> = { sunny, cloudy, rainy };
+    const often = /came (most|least) often/.exec(ask)?.[1];
+    if (often) {
+      const best = (often === 'most' ? Math.max : Math.min)(sunny, cloudy, rainy);
+      const names = Object.keys(days).filter((d) => days[d] === best);
+      return names.length === 1 ? names[0][0].toUpperCase() + names[0].slice(1) : 'a tie';
+    }
+    const [a, b] = [...ask.matchAll(/(sunny|cloudy|rainy) days/g)].map((m) => days[m[1]]);
+    return /altogether/.test(ask) ? a + b : /How many more/.test(ask) ? a - b : a;
+  },
+  'how-tall-is-my-plant': (ask) => {
+    const [kind, ...heights] = picture(ask);
+    const weeks = [...ask.matchAll(/Week (\d)/g)].map((m) => Number(heights[Number(m[1]) - 1]));
+    if (kind) return `${weeks.length === 1 ? weeks[0] : weeks[1] - weeks[0]} cm`;
+    const [a, b] = wholeNumbers(ask);
+    return `${/cm more/.test(ask) ? a + b : Math.abs(a - b)} cm`;
+  },
   'skip-counting': (ask, choices) => {
     const next = missing(ask);
     if (next !== undefined) return next;

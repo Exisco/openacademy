@@ -18,6 +18,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Product name | `src/config/site.ts` |
 | Grades, and the font, size and wording for each | `src/curriculum/levels.ts`, styles in `src/styles/global.css` |
 | Subjects, lessons and DepEd competencies teachers can choose | `src/curriculum/catalogue.ts` |
+| Science ideas inside Grade 1 and 2 lessons, before Science is a subject | `scienceIdeas` in `src/curriculum/catalogue.ts` |
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |

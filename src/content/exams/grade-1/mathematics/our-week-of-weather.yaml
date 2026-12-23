@@ -1,0 +1,176 @@
+plan: our-week-of-weather
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count the days"
+    questions:
+      - ask: |
+          How many sunny days were there?
+
+          ```picture
+          pictograph sun 3 cloud 2 umbrella 2
+          ```
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "Count the pictures in the sun row. There are 3."
+      - ask: |
+          How many rainy days were there?
+
+          ```picture
+          pictograph sun 2 cloud 1 umbrella 4
+          ```
+        choices: ["4", "3", "5"]
+        answer: "4"
+        why: "Count the pictures in the umbrella row. There are 4."
+      - ask: |
+          How many cloudy days were there?
+
+          ```picture
+          pictograph sun 1 cloud 4 umbrella 2
+          ```
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "Count the pictures in the cloud row. There are 4."
+      - ask: |
+          How many sunny days were there?
+
+          ```picture
+          pictograph sun 5 cloud 1 umbrella 1
+          ```
+        choices: ["5", "4", "6"]
+        answer: "5"
+        why: "Count the pictures in the sun row. There are 5."
+      - ask: |
+          How many rainy days were there?
+
+          ```picture
+          pictograph sun 3 cloud 3 umbrella 1
+          ```
+        choices: ["2", "3", "1"]
+        answer: "1"
+        why: "Count the pictures in the umbrella row. There is 1."
+      - ask: |
+          How many cloudy days were there?
+
+          ```picture
+          pictograph sun 4 cloud 2 umbrella 1
+          ```
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "Count the pictures in the cloud row. There are 2."
+  - name: "Which came most or least?"
+    questions:
+      - ask: |
+          Which weather came most often?
+
+          ```picture
+          pictograph sun 4 cloud 2 umbrella 1
+          ```
+        choices: ["Cloudy", "Sunny", "Rainy"]
+        answer: "Sunny"
+        why: "The sun row is the longest. It has 4."
+      - ask: |
+          Which weather came most often?
+
+          ```picture
+          pictograph sun 1 cloud 2 umbrella 4
+          ```
+        choices: ["Rainy", "Sunny", "Cloudy"]
+        answer: "Rainy"
+        why: "The umbrella row is the longest. It has 4."
+      - ask: |
+          Which weather came most often?
+
+          ```picture
+          pictograph sun 2 cloud 4 umbrella 1
+          ```
+        choices: ["Sunny", "Rainy", "Cloudy"]
+        answer: "Cloudy"
+        why: "The cloud row is the longest. It has 4."
+      - ask: |
+          Which weather came least often?
+
+          ```picture
+          pictograph sun 3 cloud 1 umbrella 3
+          ```
+        choices: ["Cloudy", "Sunny", "Rainy"]
+        answer: "Cloudy"
+        why: "The cloud row is the shortest. It has 1."
+      - ask: |
+          Which weather came least often?
+
+          ```picture
+          pictograph sun 1 cloud 3 umbrella 3
+          ```
+        choices: ["Cloudy", "Rainy", "Sunny"]
+        answer: "Sunny"
+        why: "The sun row is the shortest. It has 1."
+      - ask: |
+          Which weather came least often?
+
+          ```picture
+          pictograph sun 2 cloud 4 umbrella 1
+          ```
+        choices: ["Sunny", "Rainy", "Cloudy"]
+        answer: "Rainy"
+        why: "The umbrella row is the shortest. It has 1."
+  - name: "How many more? How many in all?"
+    questions:
+      - ask: |
+          How many more sunny days than rainy days were there?
+
+          ```picture
+          pictograph sun 4 cloud 1 umbrella 2
+          ```
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "4 sunny days and 2 rainy days. 4 − 2 = 2."
+      - ask: |
+          How many more rainy days than sunny days were there?
+
+          ```picture
+          pictograph sun 1 cloud 2 umbrella 4
+          ```
+        choices: ["3", "4", "2"]
+        answer: "3"
+        why: "4 rainy days and 1 sunny day. 4 − 1 = 3."
+      - ask: |
+          How many more cloudy days than sunny days were there?
+
+          ```picture
+          pictograph sun 2 cloud 3 umbrella 2
+          ```
+        choices: ["2", "3", "1"]
+        answer: "1"
+        why: "3 cloudy days and 2 sunny days. 3 − 2 = 1."
+      - ask: |
+          How many sunny days and cloudy days were there altogether?
+
+          ```picture
+          pictograph sun 3 cloud 1 umbrella 3
+          ```
+        choices: ["4", "3", "5"]
+        answer: "4"
+        why: "3 + 1 = 4."
+      - ask: |
+          How many cloudy days and rainy days were there altogether?
+
+          ```picture
+          pictograph sun 1 cloud 2 umbrella 4
+          ```
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "2 + 4 = 6."
+      - ask: |
+          How many sunny days and rainy days were there altogether?
+
+          ```picture
+          pictograph sun 4 cloud 2 umbrella 1
+          ```
+        choices: ["4", "5", "6"]
+        answer: "5"
+        why: "4 + 1 = 5."

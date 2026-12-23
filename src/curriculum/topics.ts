@@ -212,7 +212,7 @@ export const topics: Topic[] = [
     'g1-reading-letra': 'Mga letra at tunog',
     'g1-reading-salita': 'Mga salita',
     'g1-reading-aklat': 'Kilalanin ang aklat',
-    'g1-reading-pag-unawa': 'Pag-unawa sa kuwento',
+    'g1-reading-pag-unawa': 'Pag-unawa sa binasa',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
   }),
   ...values(1, {

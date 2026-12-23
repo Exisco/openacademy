@@ -1,0 +1,111 @@
+plan: words-for-finding-out
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Choose the sense word"
+    questions:
+      - ask: "I ___ the birds singing."
+        choices: ["taste", "hear", "smell"]
+        answer: "hear"
+        why: "We hear singing with our ears."
+      - ask: "I ___ the stars at night."
+        choices: ["see", "touch", "hear"]
+        answer: "see"
+        why: "We see the stars with our eyes."
+      - ask: "I ___ the sour calamansi with my tongue."
+        choices: ["see", "hear", "taste"]
+        answer: "taste"
+        why: "We taste with our tongue."
+      - ask: "I ___ the smoke with my nose."
+        choices: ["smell", "hear", "taste"]
+        answer: "smell"
+        why: "We smell with our nose."
+      - ask: "I ___ the soft pillow with my hand."
+        choices: ["hear", "taste", "touch"]
+        answer: "touch"
+        why: "We touch with our skin. We often use our hands."
+      - ask: "I ___ the thunder."
+        choices: ["smell", "hear", "taste"]
+        answer: "hear"
+        why: "Thunder is a sound. We hear it with our ears."
+  - name: "Match the body part"
+    questions:
+      - ask: |
+          Which part helps us hear?
+
+          ```picture
+          words eye ear nose
+          ```
+        choices: ["eye", "ear", "nose"]
+        answer: "ear"
+        why: "We hear with our ears."
+      - ask: |
+          Which part helps us see?
+
+          ```picture
+          words hand tongue eye
+          ```
+        choices: ["eye", "hand", "tongue"]
+        answer: "eye"
+        why: "We see with our eyes."
+      - ask: |
+          Which part helps us smell?
+
+          ```picture
+          words nose hand ear
+          ```
+        choices: ["hand", "ear", "nose"]
+        answer: "nose"
+        why: "We smell with our nose."
+      - ask: |
+          Which part helps us taste?
+
+          ```picture
+          words ear tongue eye
+          ```
+        choices: ["tongue", "ear", "eye"]
+        answer: "tongue"
+        why: "We taste with our tongue."
+      - ask: |
+          Which part do we often use to touch things?
+
+          ```picture
+          words nose hand eye
+          ```
+        choices: ["nose", "eye", "hand"]
+        answer: "hand"
+        why: "We touch with our skin. We often use our hands."
+      - ask: "You want to know if a bell is loud. Which part do you use?"
+        choices: ["tongue", "ear", "nose"]
+        answer: "ear"
+        why: "**Loud** tells about sound. We hear sound with our ears."
+  - name: "Observe and tell"
+    questions:
+      - ask: "What does **observe** mean?"
+        choices: ["To guess without looking", "To look carefully and use our senses", "To run fast"]
+        answer: "To look carefully and use our senses"
+        why: "When we observe, we look carefully and use our other senses too."
+      - ask: "Which word tells how something **sounds**?"
+        choices: ["loud", "green", "salty"]
+        answer: "loud"
+        why: "We hear if something is loud."
+      - ask: "Which word tells how something **feels** when we touch it?"
+        choices: ["loud", "green", "rough"]
+        answer: "rough"
+        why: "We feel if something is rough or smooth."
+      - ask: "Which word tells how something **tastes**?"
+        choices: ["salty", "round", "loud"]
+        answer: "salty"
+        why: "We taste if something is salty."
+      - ask: "You find a berry you do not know. What should you do?"
+        choices: ["Taste it", "Give it to a friend to eat", "Ask a grown-up first"]
+        answer: "Ask a grown-up first"
+        why: "Never taste something you do not know. It may not be safe."
+      - ask: "Which sentence tells what Mia **sees**?"
+        choices: ["The drum is loud.", "The leaf is green.", "The soup is salty."]
+        answer: "The leaf is green."
+        why: "Green is a color. We see colors with our eyes."

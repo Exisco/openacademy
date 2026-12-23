@@ -1,0 +1,136 @@
+plan: how-long-is-the-leaf
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Measure with bottle caps"
+    questions:
+      - ask: |
+          How many bottle caps long is this leaf?
+
+          ```picture
+          measure leaf 5
+          ```
+        choices: ["4", "5", "6"]
+        answer: "5"
+        why: "Count the caps from one end to the other. There are 5."
+      - ask: |
+          How many bottle caps long is this string bean?
+
+          ```picture
+          measure bean 9
+          ```
+        choices: ["9", "8", "10"]
+        answer: "9"
+        why: "Count the caps from one end to the other. There are 9."
+      - ask: |
+          How many bottle caps long is this twig?
+
+          ```picture
+          measure twig 7
+          ```
+        choices: ["6", "8", "7"]
+        answer: "7"
+        why: "Count the caps from one end to the other. There are 7."
+      - ask: |
+          How many bottle caps long is this leaf?
+
+          ```picture
+          measure leaf 8
+          ```
+        choices: ["8", "7", "9"]
+        answer: "8"
+        why: "Count the caps from one end to the other. There are 8."
+      - ask: |
+          How many bottle caps long is this twig?
+
+          ```picture
+          measure twig 4
+          ```
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "Count the caps from one end to the other. There are 4."
+      - ask: |
+          How many bottle caps long is this string bean?
+
+          ```picture
+          measure bean 10
+          ```
+        choices: ["9", "10", "11"]
+        answer: "10"
+        why: "Count the caps from one end to the other. There are 10."
+  - name: "Longer or shorter?"
+    questions:
+      - ask: |
+          Which one is longer?
+
+          ```picture
+          measure leaf 6 4
+          ```
+        choices: ["B", "A"]
+        answer: "A"
+        why: "A is 6 caps long. B is 4 caps long. 6 is more, so A is longer."
+      - ask: |
+          Which one is longer?
+
+          ```picture
+          measure twig 3 7
+          ```
+        choices: ["B", "A"]
+        answer: "B"
+        why: "A is 3 caps long. B is 7 caps long. 7 is more, so B is longer."
+      - ask: |
+          Which one is shorter?
+
+          ```picture
+          measure bean 9 6
+          ```
+        choices: ["B", "A"]
+        answer: "B"
+        why: "A is 9 caps long. B is 6 caps long. 6 is less, so B is shorter."
+      - ask: "The leaf is 7 bottle caps long. The twig is 10 bottle caps long. Which is longer?"
+        choices: ["The twig", "The leaf"]
+        answer: "The twig"
+        why: "10 is more than 7, so the twig is longer."
+      - ask: "The twig is 12 bottle caps long. The leaf is 8 bottle caps long. Which is shorter?"
+        choices: ["The leaf", "The twig"]
+        answer: "The leaf"
+        why: "8 is less than 12, so the leaf is shorter."
+      - ask: |
+          Which one is shorter?
+
+          ```picture
+          measure leaf 5 8
+          ```
+        choices: ["B", "A"]
+        answer: "A"
+        why: "A is 5 caps long. B is 8 caps long. 5 is less, so A is shorter."
+  - name: "Measure the right way"
+    questions:
+      - ask: "How should the bottle caps be placed?"
+        choices: ["Far apart", "In a straight line, touching", "In a pile"]
+        answer: "In a straight line, touching"
+        why: "The caps must touch in a straight line, with no gaps."
+      - ask: "Where do we start when we measure a leaf?"
+        choices: ["At one end", "In the middle", "Beside the leaf"]
+        answer: "At one end"
+        why: "Start at one end and stop at the other end."
+      - ask: "Which bottle caps should we use to measure one leaf?"
+        choices: ["Big caps and small caps", "Only broken caps", "Caps of the same size"]
+        answer: "Caps of the same size"
+        why: "Caps of the same size give a fair measure."
+      - ask: "Ana leaves gaps between the caps. What should she do?"
+        choices: ["Put the caps together", "Make the gaps bigger", "Cut the leaf"]
+        answer: "Put the caps together"
+        why: "Gaps give the wrong length. The caps must touch."
+      - ask: "When do we stop placing caps?"
+        choices: ["When we are tired", "At the middle of the leaf", "At the other end of the leaf"]
+        answer: "At the other end of the leaf"
+        why: "We measure from one end to the other end."
+      - ask: "Mia wants to know which leaf is longer. What should she do?"
+        choices: ["Look at the colors", "Measure both leaves with the same caps", "Measure only one leaf"]
+        answer: "Measure both leaves with the same caps"
+        why: "Measure both the same way. Then compare the numbers."
