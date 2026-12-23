@@ -53,7 +53,7 @@ const reviewed = facts.review.status === 'approved';
         <button type="button" data-set-mode="steps" aria-pressed="false"><Icon name="arrow-right" />{ui.steps}</button>
       </div>
     </div>
-    <div class="lesson-steps" id="steps" lang={plan.language} aria-label={plan.title}>
+    <div class="lesson-steps" id="steps" role="group" lang={plan.language} aria-label={plan.title}>
       <div class="lesson-progress no-print">
         <button type="button" id="step-close" aria-label={`${ui.close}, ${ui.closeTo}`}><Icon name="x" />{ui.close}</button>
         <p id="step-count" role="status" data-step={ui.step} data-of={ui.of}></p>
@@ -84,7 +84,7 @@ const reviewed = facts.review.status === 'approved';
     <div class="lesson-after">
     {exam && <p class="no-print mt-8" lang={plan.language}><a class="btn lesson-exam" href={examUrl(exam.id)}>{takeExam}<Icon name="arrow-right" /></a></p>}
     {next && (
-      <p class="no-print mt-4"><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
+      <p class="no-print mt-4" lang={plan.language}><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
     )}
 
     <h2 class="mt-10 text-section font-semibold">About this lesson</h2>

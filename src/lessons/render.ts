@@ -4,7 +4,7 @@
  * Raw HTML, links and images are never passed through: teachers' text is
  * untrusted, and lessons must work offline and on paper.
  */
-import { Marked } from 'marked';
+import { Marked, Renderer } from 'marked';
 import type { Language } from '../curriculum/levels';
 import { PictureError, renderPicture } from './pictures';
 
@@ -25,6 +25,10 @@ function markedFor(language: Language, onPictureError: 'throw' | 'show') {
         return this.parser.parseInline(tokens);
       },
       image: ({ text }) => escape(text),
+      /** Only a wide table scrolls sideways, never the page. */
+      table(token) {
+        return `<div class="table-scroll">${Renderer.prototype.table.call(this, token)}</div>`;
+      },
       code({ text, lang }) {
         if (lang !== 'picture') return `<p>${escape(text)}</p>`;
         try {
