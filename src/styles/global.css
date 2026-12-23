@@ -104,7 +104,7 @@
   --color-ink: #0c1b33;
   --color-ink-2: #2b3a55;
   --color-ink-3: #4a5670;
-  --color-ink-4: #8a95aa; /* decorative and disabled only: 3.0:1 */
+  --color-ink-4: #8a95aa; /* edges of form controls, decoration and disabled only: 3.0:1, never text */
 
   /* Paper and rules: surfaces and lines */
   --color-paper: #ffffff;
@@ -328,7 +328,7 @@
     width: 100%;
     min-height: 2.75rem;
     padding: 0.625rem 0.875rem;
-    border: 1px solid var(--color-rule-strong);
+    border: 1px solid var(--color-ink-4);
     background: var(--color-white);
     color: var(--color-ink);
     font: 400 1rem / 1.5 var(--font-sans);
@@ -360,7 +360,7 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.125rem;
-    border: 1px solid var(--color-rule-strong);
+    border: 1px solid var(--color-ink-4);
     background: var(--color-white);
     cursor: pointer;
   }
@@ -461,6 +461,7 @@
   .masthead-hero { background: var(--color-navy-2); color: var(--color-white); padding-block: 3rem; }
   @media (min-width: 48rem) { .masthead { padding-block: 4rem; } .masthead-hero { padding-block: 4rem; } }
   .masthead-title { font: 700 var(--text-display) / var(--text-display--line-height) var(--font-display); letter-spacing: var(--text-display--letter-spacing); color: var(--color-ink); max-width: 18ch; }
+  .masthead-title:focus { outline: none; }
   .masthead-hero .masthead-title { color: var(--color-white); }
   .masthead-lede { margin-top: 1rem; max-width: 55ch; font-size: var(--text-lede); line-height: var(--text-lede--line-height); color: var(--color-ink-2); }
   .masthead-hero .masthead-lede { color: var(--color-navy-soft); }
@@ -562,6 +563,7 @@
   .lesson-text ul { list-style: square; padding-left: 1.5rem; }
   .lesson-text ol { list-style: decimal; padding-left: 2rem; }
   .lesson-text li + li { margin-top: 0.75rem; }
+  .lesson-text .table-scroll { overflow-x: auto; }
   .lesson-text table { border-collapse: collapse; }
   .lesson-text :is(th, td) { border: 1px solid var(--color-ink); padding: 0.375rem 0.75rem; text-align: left; }
   /* Four columns must fit a small phone without cutting a word. */
@@ -616,12 +618,14 @@
     .lesson-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; padding-block: 0.5rem 0.75rem; }
     .lesson-progress progress { grid-column: 1 / -1; }
     .lesson-move { display: flex; justify-content: space-between; gap: 0.75rem; padding-block: 0.75rem; }
-    .lesson-move .btn { height: 3rem; font-size: 1rem; }
+    /* Words wrap, and buttons stack if even that won't fit, for people who enlarge or space out text. */
+    .lesson-move { flex-wrap: wrap; }
+    .lesson-move .btn { height: auto; min-height: 3rem; flex: 1 1 min-content; max-width: max-content; white-space: normal; font-size: 1rem; }
     .lesson-move .btn[hidden] { display: none; }
     /* The last step ends with Close and Start again, so Back shrinks to its arrow. */
-    &[data-last-step] #step-back { flex: none; width: 3rem; padding: 0; }
+    &[data-last-step] #step-back { flex: none; width: 3rem; max-width: none; padding: 0; }
     &[data-last-step] #step-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    &[data-last-step] :is(#step-again, #step-done) { flex: 1; }
+    &[data-last-step] :is(#step-again, #step-done) { flex: 1; max-width: none; }
     .lesson-done { display: block; margin-top: 1rem; }
     .lesson-done.lesson-text { font-weight: 700; }
   }
@@ -641,18 +645,18 @@
     progress::-webkit-progress-bar { background: var(--color-navy-ink); }
     progress::-webkit-progress-value { background: var(--color-warning); }
     progress::-moz-progress-bar { background: var(--color-warning); }
-    .lesson-move .btn { height: 3.75rem; flex: 1; padding-inline: 0.5rem; border-color: var(--color-white); font: 700 1.375rem/1 var(--font-reading); }
+    .lesson-move .btn { min-height: 3.75rem; flex: 1; max-width: none; padding-inline: 0.5rem; border-color: var(--color-white); font: 700 1.375rem/1.2 var(--font-reading); }
     .lesson-move .btn-ghost { color: var(--color-white); }
     .lesson-move .btn-ghost:hover { background: var(--color-navy-ink); }
     :is(#step-next, #step-done) { background: var(--color-white); color: var(--color-navy-ink); }
-    &[data-last-step] .lesson-move .btn { font-size: 1.125rem; }
+    &:is([data-last-step], :has(.exam-check[data-current])) .lesson-move .btn { font-size: 1.125rem; }
     :is(.lesson-move, .lesson-progress) :focus-visible { outline-color: var(--color-warning); }
   }
   /* A phone held sideways: leave the height to the lesson. */
   @media (max-height: 30rem) {
     .lesson[data-mode="steps"] .lesson-progress { padding-block: 0 0.375rem; }
     .lesson[data-mode="steps"] .lesson-move { padding-block: 0.375rem; }
-    .lesson[data-mode="steps"][data-reading] .lesson-move .btn { height: 2.75rem; }
+    .lesson[data-mode="steps"][data-reading] .lesson-move .btn { min-height: 2.75rem; }
   }
 }
 .site-nav a[aria-current="page"] { color: var(--color-navy); text-decoration: underline; text-underline-offset: 0.35em; }

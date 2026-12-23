@@ -72,7 +72,7 @@ function setMode(mode: Mode) {
     else showStep(current);
   } else {
     closedSteps();
-    overlay.removeAttribute('role');
+    overlay.setAttribute('role', 'group');
     overlay.removeAttribute('aria-modal');
     modeButtons.find((button) => button.dataset.setMode === 'steps')!.focus({ preventScroll: true });
   }

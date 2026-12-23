@@ -16,6 +16,12 @@ function useHash() {
     const onChange = () => {
       setHash(location.hash.slice(1));
       scrollTo(0, 0);
+      // The link that was followed is gone, so keyboards and screen readers go on from the new heading.
+      requestAnimationFrame(() => {
+        const heading = document.querySelector<HTMLElement>('#teacher-app h1');
+        heading?.setAttribute('tabindex', '-1');
+        heading?.focus({ preventScroll: true });
+      });
     };
     addEventListener('hashchange', onChange);
     return () => removeEventListener('hashchange', onChange);

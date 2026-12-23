@@ -83,7 +83,7 @@ function setCovering(covering: boolean) {
     overlay.setAttribute('aria-modal', 'true');
   } else {
     delete exam.dataset.mode;
-    overlay.removeAttribute('role');
+    overlay.setAttribute('role', 'group');
     overlay.removeAttribute('aria-modal');
     closedSteps();
   }
