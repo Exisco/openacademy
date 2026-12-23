@@ -148,6 +148,7 @@ export const topics: Topic[] = [
     'g4-english-sound-devices': 'Playing with sounds',
     'g4-english-information': 'Reading for information',
     'g4-english-word-parts': 'Word parts',
+    'g4-english-word-meanings': 'What words mean',
     'g4-english-grammar': 'Grammar',
     'g4-english-visuals': 'Reading pictures',
   }),
