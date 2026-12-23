@@ -200,6 +200,7 @@ const lessonTopics: Record<string, string> = {
   'madalas-gamiting-salita': 'g3-filipino-talasalitaan',
   'kinds-of-angles': 'g4-math-angles',
   'quadrilaterals': 'g4-math-triangles-quadrilaterals',
+  'literal-and-implied': 'g4-english-word-meanings',
   'roots-and-shoots': 'g4-science-body-plants',
   'scientists-and-inventions': 'g4-science-inventions',
   'akda-at-karanasan': 'g4-filipino-alamat-pabula',

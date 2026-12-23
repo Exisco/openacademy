@@ -217,6 +217,11 @@ const solvers: Record<string, Solver> = {
       : undefined;
     return answer === undefined ? undefined : pick(choices, (choice) => parseInt(choice) === answer);
   },
+  'high-frequency-words': (ask) => {
+    if (!/How many times/.test(ask)) return undefined;
+    const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
+    return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
+  },
   // Every Filipino syllable has exactly one vowel.
   'mga-pantig': (ask, choices) => {
     const [kind, parts] = picture(ask);
