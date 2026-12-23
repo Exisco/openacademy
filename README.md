@@ -138,3 +138,5 @@ npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25
 npm run test:site    # page weight and no outside requests
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
+
+GitHub runs the first four on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
