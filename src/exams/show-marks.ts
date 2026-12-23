@@ -16,6 +16,10 @@ function show() {
 clear?.querySelector('button')!.addEventListener('click', () => {
   clearMarks();
   show();
+  // The button is gone now, so say what happened where the reader was.
+  const cleared = document.getElementById('marks-cleared')!;
+  cleared.hidden = false;
+  cleared.focus();
 });
 // pageshow also runs when a phone's Back button returns to a page it kept.
 addEventListener('pageshow', show);

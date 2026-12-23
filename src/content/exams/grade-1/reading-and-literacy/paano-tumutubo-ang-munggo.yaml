@@ -1,0 +1,86 @@
+plan: paano-tumutubo-ang-munggo
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang sabi ng binasa?"
+    questions:
+      - ask: "Saan itinatanim ang buto ng munggo?"
+        choices: ["sa tuyong bato", "sa basang lupa", "sa bulsa"]
+        answer: "sa basang lupa"
+        why: "Sabi sa binasa: \"Itanim ang buto sa basang lupa.\""
+      - ask: "Ano ang itsura ng buto ng munggo?"
+        choices: ["maliit", "malaki", "mahaba"]
+        answer: "maliit"
+        why: "Sabi sa binasa: \"Maliit ang buto ng munggo.\""
+      - ask: "Saan papunta ang ugat?"
+        choices: ["pataas", "paikot", "pababa"]
+        answer: "pababa"
+        why: "Pababa ang ugat."
+      - ask: "Saan papunta ang tangkay?"
+        choices: ["pataas", "pababa", "paikot"]
+        answer: "pataas"
+        why: "Pataas ang tangkay."
+      - ask: "Tungkol saan ang binasa?"
+        choices: ["sa pagluluto ng munggo", "sa isang batang naglalaro", "sa pagtubo ng munggo"]
+        answer: "sa pagtubo ng munggo"
+        why: "Ang pamagat ay \"Paano Tumutubo ang Munggo.\""
+      - ask: "Anong bahagi ng halaman ang bumubuka?"
+        choices: ["ang ugat", "ang mga dahon", "ang lupa"]
+        answer: "ang mga dahon"
+        why: "Sabi sa binasa: \"Bumubuka ang mga dahon.\""
+  - name: "Alin ang nauna?"
+    questions:
+      - ask: "Ano ang unang lumalabas sa buto?"
+        choices: ["dahon", "ugat", "tangkay"]
+        answer: "ugat"
+        why: "Una, lumalabas ang ugat."
+      - ask: "Ano ang sumunod sa ugat?"
+        choices: ["tangkay", "buto", "dahon"]
+        answer: "tangkay"
+        why: "Pagkatapos ng ugat, lumalabas ang tangkay."
+      - ask: "Alin ang huling lumabas?"
+        choices: ["ugat", "tangkay", "dahon"]
+        answer: "dahon"
+        why: "Ugat muna, saka tangkay, saka dahon."
+      - ask: "Ano ang ginagawa bago lumabas ang ugat?"
+        choices: ["Itinatanim ang buto", "Bumubuka ang dahon", "Tumataas ang tangkay"]
+        answer: "Itinatanim ang buto"
+        why: "Itinatanim muna ang buto sa basang lupa."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        choices: ["dahon, ugat, tangkay", "tangkay, dahon, ugat", "ugat, tangkay, dahon"]
+        answer: "ugat, tangkay, dahon"
+        why: "Una ang ugat, sumunod ang tangkay, huli ang mga dahon."
+      - ask: "May ugat at tangkay na ang munggo ni Lito. Ano ang susunod na makikita niya?"
+        choices: ["isa pang buto", "mga dahon", "mga bato"]
+        answer: "mga dahon"
+        why: "Pagkatapos ng tangkay, bumubuka ang mga dahon."
+  - name: "Ano ang kailangan ng halaman?"
+    questions:
+      - ask: "Alin ang kailangan ng halaman?"
+        choices: ["laruan", "tubig", "sapatos"]
+        answer: "tubig"
+        why: "Kailangan ng halaman ang tubig, hangin at sikat ng araw."
+      - ask: "Ano ang nangyayari sa halamang kulang sa tubig?"
+        choices: ["Nalalanta ito", "Umaawit ito", "Tumatakbo ito"]
+        answer: "Nalalanta ito"
+        why: "Kapag kulang sa tubig, nalalanta ang halaman."
+      - ask: "Nalalanta ang halaman. Tuyo ang lupa. Ano ang dapat gawin?"
+        choices: ["Itago ito sa kahon", "Putulin ang ugat", "Diligan ito"]
+        answer: "Diligan ito"
+        why: "Tuyo ang lupa, kaya kailangan ng halaman ng tubig."
+      - ask: "Saan mas mabuting ilagay ang halaman ng munggo?"
+        choices: ["sa lugar na may sikat ng araw", "sa loob ng saradong kahon", "sa ilalim ng kama"]
+        answer: "sa lugar na may sikat ng araw"
+        why: "Kailangan ng halaman ang sikat ng araw."
+      - ask: "Alin ang **hindi** kailangan ng halaman?"
+        choices: ["hangin", "tubig", "kendi"]
+        answer: "kendi"
+        why: "Tubig, hangin at sikat ng araw ang kailangan ng halaman. Hindi nito kailangan ang kendi."
+      - ask: "Aling pangkat ang kailangan ng halaman?"
+        choices: ["tubig, kendi, laruan", "tubig, hangin, sikat ng araw", "bato, hangin, sapatos"]
+        answer: "tubig, hangin, sikat ng araw"
+        why: "Ito ang tatlong nabanggit sa binasa."

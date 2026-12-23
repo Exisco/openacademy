@@ -96,6 +96,34 @@ const solvers: Record<string, Solver> = {
   },
   'put-together': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a + b, 0)),
   'take-away': (ask, choices) => sum(ask, choices) ?? (/Which one tells/.test(ask) ? undefined : wholeNumbers(ask).reduce((a, b) => a - b)),
+  'how-long-is-the-leaf': (ask, choices) => {
+    const [kind, , ...lengths] = picture(ask);
+    if (kind && lengths.length === 1) return Number(lengths[0]);
+    const which = /Which(?: one)? is (longer|shorter)/.exec(ask)?.[1];
+    if (!which) return undefined;
+    const sizes = kind ? lengths.map(Number) : wholeNumbers(ask);
+    const best = (which === 'longer' ? Math.max : Math.min)(...sizes);
+    return pick(choices, (c) => (kind ? sizes[c.charCodeAt(0) - 65] === best : ask.includes(`${c} is ${best} bottle caps`)));
+  },
+  'our-week-of-weather': (ask) => {
+    const [, , sunny, , cloudy, , rainy] = picture(ask).map(Number);
+    const days: Record<string, number> = { sunny, cloudy, rainy };
+    const often = /came (most|least) often/.exec(ask)?.[1];
+    if (often) {
+      const best = (often === 'most' ? Math.max : Math.min)(sunny, cloudy, rainy);
+      const names = Object.keys(days).filter((d) => days[d] === best);
+      return names.length === 1 ? names[0][0].toUpperCase() + names[0].slice(1) : 'a tie';
+    }
+    const [a, b] = [...ask.matchAll(/(sunny|cloudy|rainy) days/g)].map((m) => days[m[1]]);
+    return /altogether/.test(ask) ? a + b : /How many more/.test(ask) ? a - b : a;
+  },
+  'how-tall-is-my-plant': (ask) => {
+    const [kind, ...heights] = picture(ask);
+    const weeks = [...ask.matchAll(/Week (\d)/g)].map((m) => Number(heights[Number(m[1]) - 1]));
+    if (kind) return `${weeks.length === 1 ? weeks[0] : weeks[1] - weeks[0]} cm`;
+    const [a, b] = wholeNumbers(ask);
+    return `${/cm more/.test(ask) ? a + b : Math.abs(a - b)} cm`;
+  },
   'skip-counting': (ask, choices) => {
     const next = missing(ask);
     if (next !== undefined) return next;
@@ -189,6 +217,11 @@ const solvers: Record<string, Solver> = {
       : undefined;
     return answer === undefined ? undefined : pick(choices, (choice) => parseInt(choice) === answer);
   },
+  'high-frequency-words': (ask) => {
+    if (!/How many times/.test(ask)) return undefined;
+    const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
+    return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
+  },
   // Every Filipino syllable has exactly one vowel.
   'mga-pantig': (ask, choices) => {
     const [kind, parts] = picture(ask);
@@ -197,6 +230,21 @@ const solvers: Record<string, Solver> = {
     if (/Ilan/.test(ask)) return word.match(/[aeiou]/g)!.length;
     if (/nawawalang/.test(ask)) return pick(choices, (c) => ask.trim().split('\n').at(-1)!.replace('___', c).replaceAll('-', '') === word);
     return undefined;
+  },
+  'pantig-sa-salita': (ask, choices) => {
+    const syllables = (word: string) => word.match(/[aeiou]/g)?.length ?? 0;
+    const word = boldWords(ask)[0];
+    if (/Ilan/.test(ask)) return syllables(word);
+    if (/tamang hati/.test(ask)) {
+      // One vowel in each part, and a consonant between two vowels starts the second part.
+      return pick(choices, (c) => c.replaceAll('-', '') === word && c.split('-').every((part) => syllables(part) === 1) && !/[^aeiou]-[aeiou]|-[^aeiou]{2}/.test(c));
+    }
+    return pick(choices, (c) => syllables(c) === wholeNumbers(ask)[0]);
+  },
+  'madalas-gamiting-salita': (ask) => {
+    if (!/Ilang beses/.test(ask)) return undefined;
+    const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
+    return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
   },
   'unang-tunog': (ask, choices) => {
     const words = boldWords(ask);

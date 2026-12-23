@@ -225,12 +225,12 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 - **Navy-Black Ink** (ink): headings, input text, strong values. 
 - **Slate Ink** (ink-2): body and lesson text; the page default.
 - **Mid Slate** (ink-3): secondary text, metadata labels, hints, placeholders, disabled text (7.4:1). OpenAcademy's correction of BetterGov's #252629.
-- **Pale Slate** (ink-4): decorative marks and disabled ornaments only; 3.0:1, never text.
+- **Pale Slate** (ink-4): edges of form controls and exam choices, decorative marks and disabled ornaments; 3.0:1, the WCAG minimum for a control's edge. Never text.
 - **Paper** (paper): page background.
 - **Cool Paper** (paper-2): tinted bands (masthead, footer), specimen bars, inline code, disabled input fill.
 - **Well Grey-Blue** (paper-3): wells and disabled button fills.
 - **Hairline Steel** (rule): default borders and dividers.
-- **Strong Steel** (rule-strong): input, checkbox and flag borders; scrollbar thumb.
+- **Strong Steel** (rule-strong): flag and frame borders; scrollbar thumb. Too pale (2.2:1) for the edge of a control.
 
 ### Semantic
 - **Reviewed Green** (success): reviewed, approved, saved; the peer-reviewed flag.
@@ -323,11 +323,11 @@ Plain, solid, aligned to inputs.
 - **Flag:** square tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: outline (transparent), navy (solid), tint (navy-tint / navy-ink), red (solid), success (white with green border and text, used for "Peer reviewed").
 
 ### Inputs / Fields
-- **Style:** white fill, 1 px rule-strong border, 0 px radius, 44 px min height, 10 px by 14 px padding, Inter 16 px ink. Placeholders italic ink-3. Selects carry a drawn chevron; textareas start at 112 px.
+- **Style:** white fill, 1 px ink-4 border, 0 px radius, 44 px min height, 10 px by 14 px padding, Inter 16 px ink. Placeholders italic ink-3. Selects carry a drawn chevron; textareas start at 112 px.
 - **Hover:** border darkens to ink-3.
 - **Focus:** navy border plus the two-step navy / navy-tint ring; no outline.
 - **Error / Disabled:** error border and 1 px error ring, with a field-error line (icon plus Inter 500 14 px error text); disabled fills paper-2 with rule border and ink-3 text.
-- **Checkbox / Radio:** 20 px, rule-strong border; checked fills navy with a white drawn check; radio is the one round control, checked as an inset navy dot.
+- **Checkbox / Radio:** 20 px, ink-4 border; checked fills navy with a white drawn check; radio is the one round control, checked as an inset navy dot.
 - **Field:** label (Inter 500 14 px ink) above, hint (14 px ink-3) below.
 
 ### Cards / Containers

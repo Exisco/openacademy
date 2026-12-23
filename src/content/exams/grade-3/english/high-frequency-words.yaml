@@ -1,0 +1,104 @@
+plan: high-frequency-words
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Choose the word that fits"
+    questions:
+      - ask: "Which word fits? My friends are here. ___ want to play."
+        choices: ["They", "The", "Then"]
+        answer: "They"
+        why: "\"They\" stands for my friends."
+      - ask: "Which word fits? \"I am hungry,\" ___ Carlo."
+        choices: ["sad", "said", "sand"]
+        answer: "said"
+        why: "\"Said\" tells us that Carlo spoke."
+      - ask: "Which word fits? I drank a glass ___ water."
+        choices: ["off", "if", "of"]
+        answer: "of"
+        why: "We say \"a glass of water\". \"Of\" has one f."
+      - ask: "Which word fits? We stayed inside ___ it was raining."
+        choices: ["because", "became", "begin"]
+        answer: "because"
+        why: "\"Because\" tells the reason."
+      - ask: "Which word fits? Lola gave ___ a mango."
+        choices: ["my", "me", "I"]
+        answer: "me"
+        why: "Lola gave the mango to me."
+      - ask: "Which word fits? \"___ is your name?\" asked the teacher."
+        choices: ["Went", "Want", "What"]
+        answer: "What"
+        why: "\"What\" starts the question."
+  - name: "Tell look-alike words apart"
+    questions:
+      - ask: "Which word fits? Ben ___ a bird in the tree."
+        choices: ["was", "saw", "as"]
+        answer: "saw"
+        why: "Ben used his eyes. He saw a bird."
+      - ask: "Which word fits? Last night, it ___ very cold."
+        choices: ["was", "saw", "wash"]
+        answer: "was"
+        why: "\"It was cold\" makes sense. \"Saw\" has the same letters in a different order."
+      - ask: "Which word fits? \"___ is my bag?\" asked Nina."
+        choices: ["Were", "Wear", "Where"]
+        answer: "Where"
+        why: "\"Where\" asks about a place. It has an h after the w."
+      - ask: "Which word fits? The children ___ happy at the party."
+        choices: ["were", "where", "we"]
+        answer: "were"
+        why: "\"Were\" tells how the children felt. It has no h."
+      - ask: "Which word fits? Turn ___ the light before you sleep."
+        choices: ["of", "off", "for"]
+        answer: "off"
+        why: "We turn off a light. \"Off\" has two f's."
+      - ask: "Which word fits? First we eat. ___ we wash the plates."
+        choices: ["Than", "They", "Then"]
+        answer: "Then"
+        why: "\"Then\" tells what happens next."
+  - name: "Find and count the word"
+    questions:
+      - ask: |
+          > The boy ran to the gate. They saw him there. The gate was open.
+
+          How many times does the word **the** appear?
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "\"The boy\", \"the gate\" and \"the gate\" again. \"They\" and \"there\" are different words."
+      - ask: |
+          > It was Monday. Ana saw a frog. It was small and green.
+
+          How many times does the word **was** appear?
+        choices: ["2", "3", "4"]
+        answer: "2"
+        why: "\"It was Monday\" and \"It was small\". \"Saw\" is a different word."
+      - ask: |
+          > "Let's go," said Dan. "Wait," said Liza. Dan was sad. "Please hurry," said Dan. "I am ready!" said Liza.
+
+          How many times does the word **said** appear?
+        choices: ["2", "3", "4"]
+        answer: "4"
+        why: "Dan said two things, and Liza said two things. \"Sad\" is a different word."
+      - ask: |
+          > Mother bought a bag of rice, a can of milk and a box of soap. She took off her hat.
+
+          How many times does the word **of** appear?
+        choices: ["1", "2", "3"]
+        answer: "3"
+        why: "\"Bag of rice\", \"can of milk\" and \"box of soap\". \"Off\" is a different word."
+      - ask: |
+          > They have a garden. Then they water the plants. The plants grow well there.
+
+          How many times does the word **they** appear?
+        choices: ["2", "3", "4"]
+        answer: "2"
+        why: "\"They have\" and \"they water\". \"Then\", \"the\" and \"there\" are different words."
+      - ask: |
+          > "Where are you?" asked Papa. "We were at the store," said Lea. "Were you alone?" asked Papa.
+
+          How many times does the word **where** appear?
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "Only \"Where are you?\" has it. \"Were\" has no h."

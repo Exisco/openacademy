@@ -148,6 +148,7 @@ export const topics: Topic[] = [
     'g4-english-sound-devices': 'Playing with sounds',
     'g4-english-information': 'Reading for information',
     'g4-english-word-parts': 'Word parts',
+    'g4-english-word-meanings': 'What words mean',
     'g4-english-grammar': 'Grammar',
     'g4-english-visuals': 'Reading pictures',
   }),
@@ -212,7 +213,7 @@ export const topics: Topic[] = [
     'g1-reading-letra': 'Mga letra at tunog',
     'g1-reading-salita': 'Mga salita',
     'g1-reading-aklat': 'Kilalanin ang aklat',
-    'g1-reading-pag-unawa': 'Pag-unawa sa kuwento',
+    'g1-reading-pag-unawa': 'Pag-unawa sa binasa',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
   }),
   ...values(1, {

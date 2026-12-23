@@ -1,0 +1,113 @@
+plan: literal-and-implied
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Literal or implied?"
+    questions:
+      - ask: |
+          > The soup is still **warm**.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "literal"
+        why: "The soup is really a little hot. That is the exact meaning."
+      - ask: |
+          > The neighbors gave us a **warm** welcome.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "\"Warm\" suggests that the neighbors were friendly."
+      - ask: |
+          > A **snake** crossed the path behind the house.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "literal"
+        why: "This is a real snake."
+      - ask: |
+          > Lolo helps everyone. He has a heart of **gold**.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "His heart is not made of metal. \"Gold\" suggests that he is very kind."
+      - ask: |
+          > Miguel turned on the **light** so he could read.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "literal"
+        why: "This is a real light that helps him see."
+      - ask: |
+          > The exam was a **breeze**. I finished it early.
+
+          How is the word in bold used?
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "An exam is not wind. \"Breeze\" suggests that it was easy."
+  - name: "What does the word suggest?"
+    questions:
+      - ask: "Mang Cruz spends his money wisely. Which word praises him?"
+        choices: ["stingy", "thrifty", "greedy"]
+        answer: "thrifty"
+        why: "\"Thrifty\" suggests being wise with money. The other words sound bad."
+      - ask: "Rosa asks questions because she wants to learn. Which word describes her in a good way?"
+        choices: ["curious", "nosy", "noisy"]
+        answer: "curious"
+        why: "\"Curious\" suggests that she likes to learn. \"Nosy\" suggests that she looks into other people's business."
+      - ask: |
+          > After the long trip, we were glad to be **home**.
+
+          What does the word in bold suggest?
+        choices: ["a building for sale", "a busy street", "comfort and family"]
+        answer: "comfort and family"
+        why: "\"Home\" often suggests a place where we feel safe and loved."
+      - ask: "Which word suggests a **bad** smell?"
+        choices: ["scent", "stink", "aroma"]
+        answer: "stink"
+        why: "\"Stink\" suggests something unpleasant. \"Aroma\" suggests something pleasant."
+      - ask: |
+          > She gave me a **cold** look and turned away.
+
+          What does the word in bold suggest?
+        choices: ["She was not friendly.", "She needed a jacket.", "She had a fever."]
+        answer: "She was not friendly."
+        why: "A \"cold\" look suggests that the person is not friendly."
+      - ask: |
+          > Tomas is the **star** of our basketball team.
+
+          What does the word in bold suggest?
+        choices: ["He is far away.", "He plays at night.", "He plays very well."]
+        answer: "He plays very well."
+        why: "\"Star\" suggests someone who does very well."
+  - name: "Use the word"
+    questions:
+      - ask: "Which sentence uses **bright** with its literal meaning?"
+        choices: ["Carla is a bright student.", "Your future looks bright.", "The bright lamp hurt my eyes."]
+        answer: "The bright lamp hurt my eyes."
+        why: "The lamp really gives a lot of light."
+      - ask: "Which sentence uses **heart** with an implied meaning?"
+        choices: ["The heart pumps blood.", "She sang with all her heart.", "The nurse listened to his heart."]
+        answer: "She sang with all her heart."
+        why: "\"With all her heart\" suggests strong feeling and effort."
+      - ask: "You want to praise Ate because she keeps trying. Which word fits? Ate is ___."
+        choices: ["determined", "stubborn", "bossy"]
+        answer: "determined"
+        why: "\"Determined\" suggests that she does not give up. \"Stubborn\" suggests that she won't listen."
+      - ask: "Which sentence uses **sweet** with an implied meaning?"
+        choices: ["The ripe mango is sweet.", "It was sweet of you to help me.", "I like sweet rice cakes."]
+        answer: "It was sweet of you to help me."
+        why: "Here, \"sweet\" means kind. The other sentences are about taste."
+      - ask: "Which sentence uses **root** with its literal meaning?"
+        choices: ["Hard work is the root of her success.", "Let us find the root of the problem.", "The root of the plant takes in water."]
+        answer: "The root of the plant takes in water."
+        why: "This is a real part of a plant."
+      - ask: "You want to speak about your lola's age with respect. Which word fits? My lola is ___."
+        choices: ["elderly", "ancient", "worn out"]
+        answer: "elderly"
+        why: "\"Elderly\" is a respectful word for an older person. The other words suggest something very old or used up."

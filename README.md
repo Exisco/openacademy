@@ -18,6 +18,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Product name | `src/config/site.ts` |
 | Grades, and the font, size and wording for each | `src/curriculum/levels.ts`, styles in `src/styles/global.css` |
 | Subjects, lessons and DepEd competencies teachers can choose | `src/curriculum/catalogue.ts` |
+| Science ideas inside Grade 1 and 2 lessons, before Science is a subject | `scienceIdeas` in `src/curriculum/catalogue.ts` |
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
@@ -80,7 +81,21 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
 
-After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it. It says "not yet reviewed" until its front matter names at least one reviewer:
+After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it.
+
+### Review a lesson and its exam
+
+Every reviewer uses the same one-page checklist, at `/review-checklist/` (`src/pages/review-checklist.astro`). Choose a teacher who knows the grade, subject and language, and who isn't the writer or from the writer's school.
+
+The reviewer gives the lesson and the exam a result each:
+
+| Result | What you do |
+| --- | --- |
+| Approve | Add the reviewer, as shown below |
+| Send back | Get the changes made. Ask the reviewer to look again if they want to |
+| Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
+
+A lesson or exam says "not yet reviewed" until its own file names at least one reviewer:
 
 ```yaml
 review:
@@ -128,3 +143,5 @@ npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25
 npm run test:site    # page weight, no outside requests, and how Cloudflare serves the pages
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
+
+GitHub runs the first four on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.

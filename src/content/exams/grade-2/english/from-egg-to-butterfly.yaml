@@ -1,0 +1,86 @@
+plan: from-egg-to-butterfly
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the detail"
+    questions:
+      - ask: "Where does the mother butterfly lay the egg?"
+        choices: ["in the water", "on a leaf", "in a box"]
+        answer: "on a leaf"
+        why: "The text says: \"The mother lays the egg on a leaf.\""
+      - ask: "What does the caterpillar eat?"
+        choices: ["leaves", "fish", "eggs"]
+        answer: "leaves"
+        why: "The text says the caterpillar eats leaves and grows bigger."
+      - ask: "What keeps the pupa safe?"
+        choices: ["a big wing", "a nest of sticks", "a hard cover"]
+        answer: "a hard cover"
+        why: "The text says: \"A hard cover keeps the pupa safe.\""
+      - ask: "What size is the butterfly egg?"
+        choices: ["tiny", "very big", "as big as a ball"]
+        answer: "tiny"
+        why: "The text says a butterfly starts as a tiny egg."
+      - ask: "What are the wings like when the butterfly first comes out?"
+        choices: ["dry and hard", "small and blue", "wet and soft"]
+        answer: "wet and soft"
+        why: "The text says: \"Its wings are wet and soft.\""
+      - ask: "What does the caterpillar do as it eats?"
+        choices: ["It gets smaller", "It grows bigger", "It flies away"]
+        answer: "It grows bigger"
+        why: "The text says it eats leaves and grows bigger."
+  - name: "What happens next?"
+    questions:
+      - ask: "What comes out of the egg?"
+        choices: ["a butterfly", "a caterpillar", "a pupa"]
+        answer: "a caterpillar"
+        why: "Next, a caterpillar comes out of the egg."
+      - ask: "What does the caterpillar become?"
+        choices: ["a pupa", "an egg", "a leaf"]
+        answer: "a pupa"
+        why: "Then it becomes a pupa."
+      - ask: "What comes out of the pupa?"
+        choices: ["a caterpillar", "an egg", "a butterfly"]
+        answer: "a butterfly"
+        why: "Last, a butterfly comes out."
+      - ask: "Which one comes first?"
+        choices: ["the egg", "the pupa", "the caterpillar"]
+        answer: "the egg"
+        why: "A butterfly starts as a tiny egg."
+      - ask: "Which order is right?"
+        choices: ["egg, pupa, caterpillar, butterfly", "caterpillar, egg, butterfly, pupa", "egg, caterpillar, pupa, butterfly"]
+        answer: "egg, caterpillar, pupa, butterfly"
+        why: "Egg, then caterpillar, then pupa, then butterfly."
+      - ask: "Which word in the text tells us about the end?"
+        choices: ["Next", "Last", "Then"]
+        answer: "Last"
+        why: "The text says: \"**Last**, a butterfly comes out.\""
+  - name: "Think about the text"
+    questions:
+      - ask: "Why does the new butterfly wait before it flies?"
+        choices: ["It wants to eat leaves", "Its wings are still wet", "It is looking for its egg"]
+        answer: "Its wings are still wet"
+        why: "Its wings are wet. It waits for them to dry."
+      - ask: "What is this text mostly about?"
+        choices: ["How a butterfly grows", "How to catch a butterfly", "Why leaves are green"]
+        answer: "How a butterfly grows"
+        why: "The text tells each step, from egg to butterfly."
+      - ask: "What kind of text is this?"
+        choices: ["It is a joke", "It is a song", "It gives true information"]
+        answer: "It gives true information"
+        why: "It tells us true things about butterflies."
+      - ask: "What happens inside the pupa?"
+        choices: ["The body changes", "Leaves grow", "Nothing happens"]
+        answer: "The body changes"
+        why: "The text says: \"Inside, its body changes.\""
+      - ask: "Which one can fly?"
+        choices: ["the caterpillar", "the pupa", "the butterfly"]
+        answer: "the butterfly"
+        why: "Only the butterfly has wings that can fly."
+      - ask: "Ben sees a caterpillar on a plant. What is it most likely doing?"
+        choices: ["laying eggs", "eating leaves", "drying its wings"]
+        answer: "eating leaves"
+        why: "The text says a caterpillar eats leaves."

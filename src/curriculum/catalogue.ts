@@ -10,7 +10,8 @@
  *   the official PDFs, so pages say "based on" and never quote it as DepEd's words.
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
- * the child's first language. English and Filipino start in Grade 2, Science in Grade 3. Life Skills joins DepEd's
+ * the child's first language. English and Filipino start in Grade 2, Science in Grade 3
+ * (`scienceIdeas` below brings some into earlier lessons). Life Skills joins DepEd's
  * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
  * Filipino; ours is in English by choice, so its competencies are our translations.
  */
@@ -89,15 +90,21 @@ export const plannedLessons: PlannedLesson[] = [
   math(1, 'count-by-2s-5s-10s', 'Count by 2s, 5s and 10s', 'Count by 2s, 5s and 10s up to 100.', { term: 2, guideQuarter: 2 }),
   math(1, 'coins-and-bills', 'Our coins and bills', 'Recognize coins (excluding centavo coins) and bills up to ₱100 and their notations.', { term: 3, guideQuarter: 3 }),
   math(1, 'tell-the-time', 'Tell the time', 'Read and write time by the hour, half hour, and quarter hour using an analog clock.', { term: 3, guideQuarter: 3 }),
+  math(1, 'how-long-is-the-leaf', 'How long is the leaf?', 'Measure the length of an object and the distance between two objects using non-standard units.', { term: 1 }),
+  math(1, 'our-week-of-weather', 'Our week of weather', 'Interpret a pictograph without a scale.', { term: 2 }),
   reading(1, 'mga-pantig', 'Hatiin ang salita sa pantig', 'Segment a two-three syllable word into its syllabic parts.', t1q1, 'RL1PA-I-2'),
   reading(1, 'mga-salitang-magkatugma', 'Mga salitang magkatugma', 'Identify rhyming words in nursery rhymes, poems, and chants.', t1q1, 'RL1PA-I-3'),
   reading(1, 'unang-tunog', 'Ang unang tunog', 'Identify initial sounds (vowels, consonants, and semi-vowels, if any).', t1q1, 'RL1PA-I-5'),
   reading(1, 'basahin-ang-salita', 'Basahin ang salita', 'Sound out words accurately.', t1q1, 'RL1PWS-I-5'),
   reading(1, 'ang-payong-ni-lena', 'Ang payong ni Lena', 'Comprehend stories.', t1q1, 'RL1CAT-I-1'),
+  reading(1, 'paano-tumutubo-ang-munggo', 'Paano tumutubo ang munggo?', 'Comprehend informational text.', t1q1, 'RL1CAT-I-2'),
 
   math(2, 'skip-counting', 'Count in jumps', 'Count by 2s, 5s, 10s, 20s, 50s, and 100s (not beyond 1000).', { term: 1 }),
   math(2, 'ordinal-numbers', 'First to twentieth', 'Describe the position of objects using ordinal numbers up to 20th.', { term: 1 }),
+  math(2, 'how-tall-is-my-plant', 'How tall is my plant?', 'Solve problems involving length and distance.', { term: 2 }),
   english(2, 'words-that-rhyme', 'Words that rhyme', 'Recognize rhymes in chants, poems, and stories heard.', { guideQuarter: 1 }, 'EN2PA-I-1'),
+  english(2, 'from-egg-to-butterfly', 'From egg to butterfly', 'Note significant details in grade-level informational texts.', { term: 1 }),
+  english(2, 'words-for-finding-out', 'Words for finding out', 'Use content-specific words: Science (basic terminologies).', { term: 3 }),
   filipino(2, 'pantig-sa-salita', 'Ilang pantig?', 'Natutukoy ang mga pantig sa salita (isa hanggang dalawang pantig).', { guideQuarter: 1 }),
 
   math(3, 'area-with-tiles', 'Find the area with tiles', 'Illustrate and estimate the area of a square or rectangle using square tile units.', { term: 1 }),
@@ -175,6 +182,12 @@ const lessonTopics: Record<string, string> = {
   'unang-tunog': 'g1-reading-tunog',
   'basahin-ang-salita': 'g1-reading-letra',
   'ang-payong-ni-lena': 'g1-reading-pag-unawa',
+  'paano-tumutubo-ang-munggo': 'g1-reading-pag-unawa',
+  'how-long-is-the-leaf': 'g1-math-length',
+  'our-week-of-weather': 'g1-math-pictographs',
+  'how-tall-is-my-plant': 'g2-math-length',
+  'from-egg-to-butterfly': 'g2-english-understanding',
+  'words-for-finding-out': 'g2-english-words',
   'skip-counting': 'g2-math-numbers-1000',
   'ordinal-numbers': 'g2-math-numbers-1000',
   'words-that-rhyme': 'g2-english-rhymes-sounds',
@@ -187,18 +200,22 @@ const lessonTopics: Record<string, string> = {
   'madalas-gamiting-salita': 'g3-filipino-talasalitaan',
   'kinds-of-angles': 'g4-math-angles',
   'quadrilaterals': 'g4-math-triangles-quadrilaterals',
+  'literal-and-implied': 'g4-english-word-meanings',
   'roots-and-shoots': 'g4-science-body-plants',
   'scientists-and-inventions': 'g4-science-inventions',
+  'akda-at-karanasan': 'g4-filipino-alamat-pabula',
   '24-hour-time': 'g5-math-time-zones',
   'multiply-fractions': 'g5-math-multiply-fractions',
   'solid-liquid-gas': 'g5-science-states-of-matter',
   'water-cycle': 'g5-science-water-cycle',
   'find-the-main-idea': 'g5-english-main-idea',
+  'teksto-at-karanasan': 'g5-filipino-mito-epiko',
   'equivalent-ratios': 'g6-math-ratio',
   'tessellation': 'g6-math-tessellation',
   'how-plants-reproduce': 'g6-science-plant-reproduction',
   'reversible-changes': 'g6-science-matter-changes',
   'summarize-a-story': 'g6-english-stories',
+  'akda-at-tunay-na-buhay': 'g6-filipino-maikling-kuwento',
   'talas-snack': 'g1-gmrc-pagbabahagi',
   'the-broken-pot': 'g2-gmrc-katapatan',
   'the-new-neighbor': 'g3-gmrc-paggalang',
@@ -214,6 +231,20 @@ const lessonTopics: Record<string, string> = {
 };
 
 export const topicOf = (planId: string): string | undefined => lessonTopics[planId];
+
+/**
+ * Science inside other subjects, for Grades 1 and 2. DepEd starts Science as a subject in
+ * Grade 3, so these lessons teach their own subject's competency through a science idea
+ * that we chose. Never present the idea as DepEd's.
+ */
+export const scienceIdeas: Record<string, string> = {
+  'how-long-is-the-leaf': 'Looking closely at plants and measuring them',
+  'our-week-of-weather': 'Watching the weather and recording it',
+  'paano-tumutubo-ang-munggo': 'What a plant needs to grow',
+  'how-tall-is-my-plant': 'How a plant changes as it grows',
+  'from-egg-to-butterfly': 'How a butterfly changes as it grows',
+  'words-for-finding-out': 'Using our senses to observe',
+};
 
 /** The group a lesson's topic is in, for subjects that have groups. */
 export const groupOf = (planId: string): string | undefined => topics.find((t) => t.id === topicOf(planId))?.group;
