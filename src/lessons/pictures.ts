@@ -23,6 +23,17 @@ const objects = {
   tree: { en: ['tree', 'trees'], fil: 'puno', art: '<path d="M21 28h6l2 16H19z"/><path d="M24 4c7 0 10 4 10 8 5 1 7 5 6 9-1 5-5 8-10 8H18c-5 0-9-3-10-8-1-4 1-8 6-9 0-4 3-8 10-8z"/>' },
   sun: { en: ['sun', 'suns'], fil: 'araw', art: '<circle cx="24" cy="24" r="10"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3 3M35 35l3 3M10 38l3-3M35 13l3-3"/>' },
   umbrella: { en: ['umbrella', 'umbrellas'], fil: 'payong', art: '<path d="M4 25C5 13 13 7 24 7s19 6 20 18c-4-4-9-4-13 0-4-4-10-4-14 0-4-4-9-4-13 0z"/><path d="M24 23v15c0 6-8 6-8 0" fill="none"/><path d="M24 7V4"/>' },
+  cloud: { en: ['cloud', 'clouds'], fil: 'ulap', art: '<path d="M13 37C6 37 3 32 4 28c1-4 4-6 8-6 0-7 5-12 12-12 6 0 10 4 11 9 5 0 9 4 9 9s-4 9-9 9z"/>' },
+  seed: { en: ['seed', 'seeds'], fil: 'buto', art: '<path d="M12 14c8-7 21-5 26 5 4 9 0 19-9 20-6 1-8-4-13-6-9-3-11-13-4-19z"/><path d="M18 22c2 4 5 6 9 7" fill="none"/>' },
+  sprout: { en: ['sprout', 'sprouts'], fil: 'sibol', art: '<path d="M24 42V20" fill="none" stroke-width="3"/><path d="M24 22C22 11 14 8 5 10c1 9 9 14 19 12zM24 22c2-11 10-14 19-12-1 9-9 14-19 12z"/><path d="M8 42h32" fill="none"/>' },
+  caterpillar: { en: ['caterpillar', 'caterpillars'], fil: 'uod', art: '<path d="M9 34v6M17 31v7M25 31v7M33 34v6M36 16l-2-7M42 16l3-6" fill="none"/><circle cx="9" cy="29" r="6"/><circle cx="17" cy="26" r="6"/><circle cx="25" cy="26" r="6"/><circle cx="33" cy="28" r="6"/><circle cx="39" cy="22" r="7"/><circle cx="41" cy="20" r="1.5" fill="#0c1b33"/>' },
+  pupa: { en: ['pupa', 'pupas'], fil: 'pupa', art: '<path d="M6 6h36" fill="none" stroke-width="3"/><path d="M24 6v5c8 3 10 11 8 19-1 6-4 10-8 14-4-4-7-8-8-14-2-8 0-16 8-19z"/><path d="M16 23c5 3 11 3 16 0M17 31c4 3 10 3 14 0" fill="none"/>' },
+  butterfly: { en: ['butterfly', 'butterflies'], fil: 'paruparo', art: '<path d="M23 23C18 9 9 6 4 10c-2 8 4 17 19 13zM25 23c5-14 14-17 19-13 2 8-4 17-19 13zM23 25C12 24 7 30 9 38c7 4 13-2 14-13zM25 25c11-1 16 5 14 13-7 4-13-2-14-13z"/><path d="M24 17v20M24 17l-5-9M24 17l5-9" fill="none" stroke-width="3"/>' },
+  eye: { en: ['eye', 'eyes'], fil: 'mata', art: '<path d="M3 24c10-16 32-16 42 0-10 16-32 16-42 0z" fill="#fff"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.5" fill="#0c1b33"/>' },
+  ear: { en: ['ear', 'ears'], fil: 'tainga', art: '<path d="M12 20C11 9 18 4 25 4c9 0 14 7 12 16-1 6-6 8-8 14-2 8-12 12-15 4z"/><path d="M18 20c0-6 3-9 7-9 5 0 7 4 5 9-1 3-6 4-6 9" fill="none"/>' },
+  nose: { en: ['nose', 'noses'], fil: 'ilong', art: '<path d="M21 5c1 11-3 17-9 24-5 7 1 13 7 10 3 4 8 4 11 0 6 3 11-3 7-10-6-7-9-13-8-24"/><path d="M17 34c1-2 3-2 4 0M28 34c1-2 3-2 4 0" fill="none"/>' },
+  tongue: { en: ['tongue', 'tongues'], fil: 'dila', art: '<path d="M4 16c8-7 14-7 20-3 6-4 12-4 20 3-4 6-10 9-20 9S8 22 4 16z" fill="#fff"/><path d="M14 19h20v13c0 13-20 13-20 0z"/><path d="M24 22v13" fill="none"/>' },
+  hand: { en: ['hand', 'hands'], fil: 'kamay', art: '<path d="M13 27V12c0-4 5-4 5 0V8c0-4 6-4 6 0v2c0-4 6-4 6 0v4c0-4 5-4 5 0v16c0 9-5 14-11 14-7 0-10-4-13-9L5 27c-2-4 3-6 5-3z"/><path d="M18 12v11M24 10v13M30 14v9" fill="none"/>' },
 } as const;
 
 type ObjectName = keyof typeof objects;
@@ -38,6 +49,13 @@ const shapes = {
 } as const;
 
 type ShapeName = keyof typeof shapes;
+
+/** Things to measure, drawn as long as `w`. */
+const longThings = {
+  leaf: { en: 'leaf', fil: 'dahon', art: (w: number) => `<path d="M0 20C${w * 0.25} -4 ${w * 0.7} -4 ${w} 20 ${w * 0.7} 44 ${w * 0.25} 44 0 20z"/><path d="M0 20H${w}" fill="none"/>` },
+  twig: { en: 'twig', fil: 'sanga', art: (w: number) => `<path d="M0 16h${w}v8H0z"/><path d="M${w * 0.4} 16l12-12M${w * 0.7} 24l12 12" fill="none" stroke-width="4"/>` },
+  bean: { en: 'string bean', fil: 'sitaw', art: (w: number) => `<path d="M0 20C${w * 0.2} 6 ${w * 0.8} 6 ${w} 20 ${w * 0.8} 34 ${w * 0.2} 34 0 20z"/>${Array.from({ length: Math.max(2, Math.round(w / 32)) }, (_, i, all = Math.max(2, Math.round(w / 32))) => `<circle cx="${((i + 1) * w) / (all + 1)}" cy="20" r="4" fill="none"/>`).join('')}` },
+} as const;
 
 export class PictureError extends Error {}
 
@@ -220,6 +238,60 @@ export function renderPicture(source: string, lang: Language): string {
       const what = lang === 'fil' ? 'Halaman, mula itaas pababa' : 'A plant with parts marked from top to bottom';
       return svg(260, 208, `${what}: ${names.join(', ')}`, body);
     }
+    case 'pictograph': {
+      // One picture is one: pictograph sun 3 cloud 2
+      const rows = args.flatMap((word, i) => (i % 2 ? [] : [{ name: objectName(word), n: amount(args[i + 1], 1, 10) }]));
+      if (rows.length < 2 || rows.length > 5) throw new PictureError('Give 2 to 5 rows, for example pictograph sun 3 cloud 2.');
+      const word = (name: ObjectName) => (lang === 'fil' ? objects[name].fil : objects[name].en[0]);
+      const width = 118 + Math.max(...rows.map((r) => r.n)) * 50;
+      const body = rows
+        .map(({ name, n }, r) => `<rect x="1" y="${r * 54 + 1}" width="${width - 2}" height="54" fill="none" stroke="${INK}"/>${text(56, r * 54 + 35, word(name), 18)}${Array.from({ length: n }, (_, i) => at(i * 50 + 115, r * 54 + 4, objects[name].art)).join('')}`)
+        .join('');
+      return svg(width, rows.length * 54 + 2, `${lang === 'fil' ? 'Piktograp' : 'Picture graph'}: ${rows.map((r) => `${word(r.name)}, ${r.n}`).join('; ')}`, `${body}<path d="M112 1v${rows.length * 54}" stroke="${INK}"/>`);
+    }
+    case 'measure': {
+      // Things above a row of bottle caps: measure leaf 6, or measure leaf 6 4 to compare two.
+      const [word, ...lengths] = args;
+      if (!word || !Object.hasOwn(longThings, word)) throw new PictureError(`Measure one of: ${Object.keys(longThings).join(', ')}.`);
+      if (!lengths.length || lengths.length > 3) throw new PictureError('Give 1 to 3 lengths in bottle caps, for example measure leaf 6 4.');
+      const thing = longThings[word as keyof typeof longThings];
+      const caps = lengths.map((l) => amount(l, 2, 12));
+      const left = caps.length > 1 ? 36 : 2;
+      const body = caps
+        .map((n, r) => {
+          const y = r * 96;
+          const row = Array.from({ length: n }, (_, i) => `<circle cx="${left + i * 32 + 16}" cy="${y + 64}" r="15" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${left + i * 32 + 16}" cy="${y + 64}" r="9" fill="none" stroke="${INK}"/>`).join('');
+          return `${caps.length > 1 ? text(14, y + 44, String.fromCharCode(65 + r), 20) : ''}<g transform="translate(${left} ${y + 2})" ${attrs}>${thing.art(n * 32)}</g>${row}`;
+        })
+        .join('');
+      const say = (n: number, i: number) => (caps.length > 1 ? `${String.fromCharCode(65 + i)}: ` : '') + (lang === 'fil' ? `${thing.fil} na kasinghaba ng ${n} tansan` : `a ${thing.en} as long as ${n} bottle caps`);
+      return svg(left + Math.max(...caps) * 32 + 2, caps.length * 96 - 14, caps.map(say).join('; '), body);
+    }
+    case 'grow': {
+      // One plant, measured each week beside a scale in centimeters: grow 4 9 15
+      if (args.length < 2 || args.length > 4) throw new PictureError('Give 2 to 4 heights in centimeters, for example grow 4 9 15.');
+      const heights = args.map((a) => amount(a, 2, 20));
+      const cm = 14;
+      const top = Math.max(...heights) + 1;
+      const ground = top * cm + 12;
+      const width = heights.length * 92 + 58;
+      // Attributes are shared, because an exam page draws this many times.
+      const marks = Array.from({ length: top + 1 }, (_, i) => ({ i, y: ground - i * cm }));
+      const lines = (every: typeof marks, thick: number) => `<path d="${every.map(({ y }) => `M46 ${y}H${width}`).join('')}" stroke="${INK}" stroke-width="${thick}"/>`;
+      const scale = `${lines(marks.filter(({ i }) => i % 5), 0.4)}${lines(marks.filter(({ i }) => i % 5 === 0), 1.2)}<g text-anchor="end" font-family="Andika, sans-serif" font-size="13" fill="${INK}">${marks.map(({ i, y }) => `<text x="38" y="${y + 5}">${i}</text>`).join('')}</g>`;
+      const week = lang === 'fil' ? 'Linggo' : 'Week';
+      const plants = heights
+        .map((h, i) => {
+          const x = i * 92 + 92;
+          const tip = ground - h * cm;
+          const leaves = (y: number) => `<path d="M${x} ${y}c-13-12-22-4-26 4 9 6 18 5 26-4zM${x} ${y}c13-12 22-4 26 4-9 6-18 5-26-4z"/>`;
+          const pairs = Array.from({ length: Math.floor(h / 5) }, (_, p) => leaves(Math.round(tip + (p + 1) * 4.2 * cm))).join('');
+          return `<g ${attrs}><path d="M${x} ${ground}V${tip}" fill="none" stroke-width="4"/>${pairs}${leaves(tip + 9)}</g>${text(x, ground + 24, `${week} ${i + 1}`, 17)}`;
+        })
+        .join('');
+      const label = `${lang === 'fil' ? 'Taas ng halaman' : 'Height of a plant'}: ${heights.map((h, i) => `${week} ${i + 1}, ${h} cm`).join('; ')}`;
+      return svg(width, ground + 32, label, `${scale}${text(20, ground + 24, 'cm', 15)}${plants}`);
+    }
     case 'clock': {
       const match = /^(1[0-2]|[1-9]):([0-5]\d)$/.exec(args[0] ?? '');
       if (!match) throw new PictureError('Write the time as clock 3:00.');
@@ -236,6 +308,6 @@ export function renderPicture(source: string, lang: Language): string {
       return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
     }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles, plant or clock.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles, plant, pictograph, measure, grow or clock.`);
   }
 }

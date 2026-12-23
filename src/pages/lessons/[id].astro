@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
-import { basisOf, getSubject, plannedLessons } from '../../curriculum/catalogue';
+import { basisOf, getSubject, plannedLessons, scienceIdeas } from '../../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
 import { examForLesson, examUrl } from '../../exams/library';
@@ -92,6 +92,7 @@ const reviewed = facts.review.status === 'approved';
       <CreditRows {...named} what="lesson" />
       <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
       <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">{basisOf(plan)}</span></dd></div>
+      {scienceIdeas[plan.id] && <div class="record-row"><dt class="label">Science idea</dt><dd>{scienceIdeas[plan.id]}. <span class="text-ink-3">We added this. DepEd starts Science as a subject in Grade 3.</span></dd></div>}
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this lesson</button>}
     <Contribute compact level={level} />

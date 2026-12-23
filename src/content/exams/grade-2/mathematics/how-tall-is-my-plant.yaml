@@ -1,0 +1,146 @@
+plan: how-tall-is-my-plant
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Read the height"
+    questions:
+      - ask: |
+          How tall is the plant in Week 2?
+
+          ```picture
+          grow 3 7 12
+          ```
+        choices: ["6 cm", "7 cm", "9 cm"]
+        answer: "7 cm"
+        why: "The top of the plant in Week 2 is beside 7."
+      - ask: |
+          How tall is the plant in Week 3?
+
+          ```picture
+          grow 5 10 16
+          ```
+        choices: ["16 cm", "15 cm", "18 cm"]
+        answer: "16 cm"
+        why: "The top of the plant in Week 3 is beside 16."
+      - ask: |
+          How tall is the plant in Week 1?
+
+          ```picture
+          grow 4 8 13
+          ```
+        choices: ["3 cm", "6 cm", "4 cm"]
+        answer: "4 cm"
+        why: "The top of the plant in Week 1 is beside 4."
+      - ask: |
+          How tall is the plant in Week 3?
+
+          ```picture
+          grow 2 6 11
+          ```
+        choices: ["11 cm", "10 cm", "13 cm"]
+        answer: "11 cm"
+        why: "The top of the plant in Week 3 is beside 11."
+      - ask: |
+          How tall is the plant in Week 2?
+
+          ```picture
+          grow 5 9 14
+          ```
+        choices: ["8 cm", "11 cm", "9 cm"]
+        answer: "9 cm"
+        why: "The top of the plant in Week 2 is beside 9."
+      - ask: |
+          How tall is the plant in Week 1?
+
+          ```picture
+          grow 6 11 17
+          ```
+        choices: ["5 cm", "6 cm", "8 cm"]
+        answer: "6 cm"
+        why: "The top of the plant in Week 1 is beside 6."
+  - name: "How much did it grow?"
+    questions:
+      - ask: |
+          How much did the plant grow from Week 1 to Week 2?
+
+          ```picture
+          grow 3 7 12
+          ```
+        choices: ["7 cm", "4 cm", "5 cm"]
+        answer: "4 cm"
+        why: "Week 2 is 7 cm. Week 1 is 3 cm. 7 − 3 = 4."
+      - ask: |
+          How much did the plant grow from Week 2 to Week 3?
+
+          ```picture
+          grow 5 10 16
+          ```
+        choices: ["6 cm", "16 cm", "7 cm"]
+        answer: "6 cm"
+        why: "Week 3 is 16 cm. Week 2 is 10 cm. 16 − 10 = 6."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 3?
+
+          ```picture
+          grow 4 8 13
+          ```
+        choices: ["13 cm", "10 cm", "9 cm"]
+        answer: "9 cm"
+        why: "Week 3 is 13 cm. Week 1 is 4 cm. 13 − 4 = 9."
+      - ask: |
+          How much did the plant grow from Week 2 to Week 3?
+
+          ```picture
+          grow 2 6 11
+          ```
+        choices: ["5 cm", "11 cm", "6 cm"]
+        answer: "5 cm"
+        why: "Week 3 is 11 cm. Week 2 is 6 cm. 11 − 6 = 5."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 3?
+
+          ```picture
+          grow 5 9 14
+          ```
+        choices: ["14 cm", "10 cm", "9 cm"]
+        answer: "9 cm"
+        why: "Week 3 is 14 cm. Week 1 is 5 cm. 14 − 5 = 9."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 2?
+
+          ```picture
+          grow 6 11 17
+          ```
+        choices: ["11 cm", "5 cm", "6 cm"]
+        answer: "5 cm"
+        why: "Week 2 is 11 cm. Week 1 is 6 cm. 11 − 6 = 5."
+  - name: "Solve the problem"
+    questions:
+      - ask: "Rosa's plant is 24 cm tall. It grows 5 cm more. How tall is it now?"
+        choices: ["19 cm", "29 cm", "39 cm"]
+        answer: "29 cm"
+        why: "It gets taller, so we add. 24 + 5 = 29."
+      - ask: "Ben's plant is 36 cm tall. It grows 8 cm more. How tall is it now?"
+        choices: ["44 cm", "28 cm", "54 cm"]
+        answer: "44 cm"
+        why: "It gets taller, so we add. 36 + 8 = 44."
+      - ask: "Ana's plant was 15 cm tall. Now it is 23 cm tall. How much did it grow?"
+        choices: ["38 cm", "9 cm", "8 cm"]
+        answer: "8 cm"
+        why: "Subtract the first height from the new height. 23 − 15 = 8."
+      - ask: "Lito's plant was 28 cm tall. Now it is 40 cm tall. How much did it grow?"
+        choices: ["12 cm", "68 cm", "13 cm"]
+        answer: "12 cm"
+        why: "Subtract the first height from the new height. 40 − 28 = 12."
+      - ask: "Plant A is 45 cm tall. Plant B is 32 cm tall. How much taller is Plant A?"
+        choices: ["77 cm", "11 cm", "13 cm"]
+        answer: "13 cm"
+        why: "45 − 32 = 13."
+      - ask: "Plant A is 50 cm tall. Plant B is 26 cm tall. How much taller is Plant A?"
+        choices: ["76 cm", "24 cm", "22 cm"]
+        answer: "24 cm"
+        why: "50 − 26 = 24."

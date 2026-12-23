@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { basisOf, plannedLessons, subjects, topicOf } from '../src/curriculum/catalogue';
+import { basisOf, plannedLessons, scienceIdeas, subjects, topicOf } from '../src/curriculum/catalogue';
 import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
 import { findProblems } from '../src/lessons/checks';
@@ -62,6 +62,14 @@ it('our own topics never claim to follow DepEd', () => {
   for (const plan of plannedLessons) expect(basisOf(plan).startsWith("Based on DepEd's")).toBe(!plan.ownTopic);
 });
 
+it('science ideas belong to lessons in grades that have no Science subject yet', () => {
+  for (const id of Object.keys(scienceIdeas)) {
+    const plan = plannedLessons.find((p) => p.id === id);
+    expect(['grade-1', 'grade-2']).toContain(plan?.level);
+    expect(plan?.subject).not.toBe('science');
+  }
+});
+
 describe('checks before sending', () => {
   const fields = (more: object) => findProblems({ minutes: 15, materials: 'Paper', parts: text(), ...more }).map((p) => p.field);
   it('pass a complete lesson', () => expect(fields({})).toEqual([]));
@@ -87,9 +95,9 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
 });
 
