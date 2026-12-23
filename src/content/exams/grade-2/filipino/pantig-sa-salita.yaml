@@ -1,0 +1,91 @@
+plan: pantig-sa-salita
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ilan ang pantig?"
+    questions:
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **trak**?"
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "Isang palakpak. Isa ang patinig: a. May 1 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **pusa**?"
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "pu-sa. Dalawang palakpak. May 2 pantig."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **araw**?
+
+          ```picture
+          words sun
+          ```
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "a-raw. Dalawang palakpak. May 2 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **bus**?"
+        choices: ["2", "1", "3"]
+        answer: "1"
+        why: "Isang palakpak. Isa ang patinig: u. May 1 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **ulan**?"
+        choices: ["2", "3", "1"]
+        answer: "2"
+        why: "u-lan. Dalawang palakpak. May 2 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **tren**?"
+        choices: ["3", "2", "1"]
+        answer: "1"
+        why: "Isang palakpak. Isa ang patinig: e. May 1 pantig."
+  - name: "Hatiin ang salita"
+    questions:
+      - ask: "Alin ang tamang hati ng **manok**?"
+        choices: ["ma-nok", "man-ok", "mano-k"]
+        answer: "ma-nok"
+        why: "Sabihin nang mabagal: ma, nok."
+      - ask: "Alin ang tamang hati ng **lapis**?"
+        choices: ["lap-is", "la-pis", "l-apis"]
+        answer: "la-pis"
+        why: "Sabihin nang mabagal: la, pis."
+      - ask: "Alin ang tamang hati ng **pinto**?"
+        choices: ["pi-nto", "pint-o", "pin-to"]
+        answer: "pin-to"
+        why: "Sabihin nang mabagal: pin, to."
+      - ask: "Alin ang tamang hati ng **ulap**?"
+        choices: ["ul-ap", "u-lap", "ula-p"]
+        answer: "u-lap"
+        why: "Sabihin nang mabagal: u, lap."
+      - ask: "Alin ang tamang hati ng **bundok**?"
+        choices: ["bun-dok", "bu-ndok", "bund-ok"]
+        answer: "bun-dok"
+        why: "Sabihin nang mabagal: bun, dok."
+      - ask: "Alin ang tamang hati ng **damit**?"
+        choices: ["dam-it", "dami-t", "da-mit"]
+        answer: "da-mit"
+        why: "Sabihin nang mabagal: da, mit."
+  - name: "Isa o dalawa?"
+    questions:
+      - ask: "Alin ang may 1 pantig?"
+        choices: ["baso", "tren", "mesa"]
+        answer: "tren"
+        why: "Isang palakpak ang tren. ba-so at me-sa ang iba."
+      - ask: "Alin ang may 2 pantig?"
+        choices: ["bus", "trak", "keso"]
+        answer: "keso"
+        why: "ke-so. Dalawang palakpak. Isang palakpak lang ang bus at trak."
+      - ask: "Alin ang may 1 pantig?"
+        choices: ["nars", "nanay", "guro"]
+        answer: "nars"
+        why: "Isang palakpak ang nars. na-nay at gu-ro ang iba."
+      - ask: "Alin ang may 2 pantig?"
+        choices: ["dyip", "gulay", "tren"]
+        answer: "gulay"
+        why: "gu-lay. Dalawang palakpak. Isang palakpak lang ang dyip at tren."
+      - ask: "Alin ang may 1 pantig?"
+        choices: ["ilaw", "lolo", "trak"]
+        answer: "trak"
+        why: "Isang palakpak ang trak. i-law at lo-lo ang iba."
+      - ask: "Alin ang may 2 pantig?"
+        choices: ["aso", "nars", "bus"]
+        answer: "aso"
+        why: "a-so. Dalawang palakpak. Isang palakpak lang ang nars at bus."

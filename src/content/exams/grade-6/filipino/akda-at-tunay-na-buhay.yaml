@@ -1,0 +1,95 @@
+plan: akda-at-tunay-na-buhay
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unawain ang akda"
+    questions:
+      - ask: "Bakit may listahan sa pamimigay ng tulong?"
+        choices: ["Para walang makakuha nang doble", "Para malaman kung sino ang mayaman", "Para mapabilis ang bagyo", "Para may mabasa si Mika"]
+        answer: "Para walang makakuha nang doble"
+        why: "Alam ni Mika na ginawa ang listahan para walang makakuha nang doble."
+      - ask: "Bakit maaaring hindi nailista ang mga taga-tabing-ilog?"
+        choices: ["Ayaw nilang magpalista", "Naputol ng baha ang daan papunta sa kanila", "Lumipat na sila ng bahay", "Nakatanggap na sila ng tulong"]
+        answer: "Naputol ng baha ang daan papunta sa kanila"
+        why: "Naalala ni Mika na naputol ng baha ang daan, kaya baka walang nakarating doon."
+      - ask: "Ano ang ginawa ni Mika nang wala sa listahan si Aling Sela?"
+        choices: ["Pinauwi niya ito", "Isinulat niya ang ibang pangalan", "Lihim niya itong binigyan ng dalawang supot", "Sinabi niya ito kay Kagawad Ramos"]
+        answer: "Sinabi niya ito kay Kagawad Ramos"
+        why: "Nilapitan ni Mika ang kagawad, na may kakayahang ayusin ang listahan."
+      - ask: "Ano ang nalaman ng mga ipinadala ng kagawad?"
+        choices: ["Labing-isang pamilya ang hindi nailista", "Walang nakatira sa tabing-ilog", "Dalawang beses nakakuha si Aling Sela", "Nawala ang mga supot ng bigas"]
+        answer: "Labing-isang pamilya ang hindi nailista"
+        why: "Sabi sa kuwento: \"Labing-isang pamilya pala ang hindi nailista.\""
+      - ask: "Ano ang ipinakikita ng putik sa mga paa ni Aling Sela?"
+        choices: ["Mahilig siyang magtanim", "Ayaw niyang maglinis", "Mahirap ang dinaanan niya", "Malapit lang ang bahay niya"]
+        answer: "Mahirap ang dinaanan niya"
+        why: "Binaha ang daan sa tabing-ilog, kaya maputik ang nilakaran niya."
+      - ask: "Ano ang ipinahihiwatig ng bagong pahina ng listahan?"
+        choices: ["Naubos ang papel", "Naisama na ang mga nakaligtaan", "Nagkamali si Dante ng sulat", "Tapos na ang pamimigay"]
+        answer: "Naisama na ang mga nakaligtaan"
+        why: "Nasa unang linya ng bagong pahina ang pangalan ni Aling Sela."
+  - name: "Tukuyin ang kaisipan"
+    questions:
+      - ask: "Ano ang kaisipan ng \"Ang Listahan\"?"
+        choices: ["Walang silbi ang mga listahan", "Mapanganib tumira sa tabing-ilog", "Sa pagtulong, tiyaking walang nakakaligtaan", "Masarap ang de-lata"]
+        answer: "Sa pagtulong, tiyaking walang nakakaligtaan"
+        why: "Naisama ang mga nakaligtaang pamilya dahil may nakapansin at nagsalita."
+      - ask: "Aling detalye ang pinakamahusay na nagpapakita ng kaisipan ng akda?"
+        choices: ["Nilapitan ni Mika ang kagawad para sa mga hindi nailista.", "May bigas at de-lata sa mga supot.", "Tatlong araw na ang nakalipas mula nang bumagyo.", "Kasama ni Mika si Dante."]
+        answer: "Nilapitan ni Mika ang kagawad para sa mga hindi nailista."
+        why: "Ipinakikita nito na may nagsalita para sa mga nakaligtaan."
+      - ask: "Alin ang kaisipan at hindi lang pangyayari sa kuwento?"
+        choices: ["Lumapit si Aling Sela kay Mika.", "Binasa ni Mika ang listahan.", "Nagpadala ng mga tao ang kagawad.", "Magsalita kapag may nakita kang kulang."]
+        answer: "Magsalita kapag may nakita kang kulang."
+        why: "Ideya ito na magagamit din sa tunay na buhay. Nangyari lang sa kuwento ang iba."
+      - ask: |
+          > Tuwing Sabado, isang puno ang itinatanim ni Mang Doro sa gilid ng kalbong burol. "Isang puno lang?" tanong ng mga tao. Makalipas ang dalawampung taon, may gubat na roon.
+
+          Ano ang kaisipan nito?
+        choices: ["Mahirap umakyat sa burol", "May malaking nagagawa ang maliit na gawaing inuulit", "Sabado ang pinakamabuting araw", "Huwag makinig sa iba"]
+        answer: "May malaking nagagawa ang maliit na gawaing inuulit"
+        why: "Isang puno lang sa isang linggo, pero naging gubat ito dahil hindi siya tumigil."
+      - ask: |
+          > Nakapulot si Lara ng pitaka. Kailangan niya ng pera, pero hinanap niya ang may-ari at isinauli ito.
+
+          Ano ang kaisipan nito?
+        choices: ["Maging matapat kahit mahirap", "Huwag magdala ng pitaka", "Madaling mawala ang pera", "Laging tumingin sa lupa"]
+        answer: "Maging matapat kahit mahirap"
+        why: "Isinauli ni Lara ang pitaka kahit kailangan niya ng pera."
+      - ask: "Sabi ng isang mambabasa, \"Itinuturo ng 'Ang Listahan' na huwag nang gumamit ng listahan.\" Bakit hindi ito tama?"
+        choices: ["Walang listahan sa kuwento", "Si Dante ang gumawa ng listahan", "Kinumpleto ang listahan at hindi itinapon", "Nawala ang listahan sa baha"]
+        answer: "Kinumpleto ang listahan at hindi itinapon"
+        why: "Nakatulong ang listahan. Kailangan lang itong dagdagan ng mga nakaligtaan."
+  - name: "Iugnay sa tunay na buhay"
+    questions:
+      - ask: "Alin ang tunay na pangyayari?"
+        choices: ["Tinulungan ng diwata ang mga nabahaan.", "Nagsalita ang ilog kay Aling Sela.", "Nagbukas ng mga community pantry sa Pilipinas noong 2021.", "Lumipad si Mika sa ibabaw ng baha."]
+        answer: "Nagbukas ng mga community pantry sa Pilipinas noong 2021."
+        why: "Talagang nangyari ito sa panahon ng pandemya. Hindi maaaring mangyari ang iba."
+      - ask: "Aling tunay na pangyayari ang may kaisipang katulad ng \"Ang Listahan\"?"
+        choices: ["Napansin ng kaklase kong hindi natanong ang mga lumiban, kaya sinabi niya ito sa guro.", "Bumili ang kapitbahay namin ng bagong payong.", "Nanood kami ng pelikula tungkol sa bagyo.", "Umulan noong kaarawan ko."]
+        answer: "Napansin ng kaklase kong hindi natanong ang mga lumiban, kaya sinabi niya ito sa guro."
+        why: "May nakapansin sa mga nakaligtaan at nagsalita para sa kanila."
+      - ask: "Sabi ni Arnel, \"Binagyo rin kami noon, kaya katulad ito ng akda.\" Ano ang kulang?"
+        choices: ["Ang pangalan ng bagyo", "Ang paliwanag kung paano ito kaugnay ng kaisipan", "Ang bilang ng mga supot", "Ang edad ni Arnel"]
+        answer: "Ang paliwanag kung paano ito kaugnay ng kaisipan"
+        why: "Bagyo lang ang pagkakatulad na binanggit niya. Hindi pa niya naiuugnay ang kaisipan."
+      - ask: "Ano ang dapat na laman ng mahusay na pag-uugnay?"
+        choices: ["Buod lang ng akda", "Opinyon lang tungkol sa may-akda", "Listahan ng mahihirap na salita", "Detalye mula sa akda, detalye mula sa pangyayari, at ang ugnayan ng dalawa"]
+        answer: "Detalye mula sa akda, detalye mula sa pangyayari, at ang ugnayan ng dalawa"
+        why: "Kailangan ang dalawang panig at ang malinaw na paliwanag kung ano ang nag-uugnay sa kanila."
+      - ask: "Gagamitin mong halimbawa ang isang post sa social media. Ano ang una mong gagawin?"
+        choices: ["Ibabahagi ito agad", "Bibilangin ang mga nag-like", "Aalamin kung totoo at kung sino ang nag-ulat", "Papalitan ang petsa"]
+        answer: "Aalamin kung totoo at kung sino ang nag-ulat"
+        why: "Dapat munang tiyaking talagang nangyari ang gagamiting halimbawa."
+      - ask: |
+          Kaisipan: **May malaking nagagawa ang maliit na gawaing inuulit.**
+
+          Aling tunay na pangyayari ang katulad nito?
+        choices: ["Naghulog si Ate ng limang piso araw-araw. Pagkaraan ng isang taon, nabili niya ang kailangan niyang sapatos.", "Nakatanggap si Kuya ng bagong sapatos sa kaniyang kaarawan.", "Nawala ang isang tsinelas ko sa ilog.", "Mahal ang mga sapatos sa mall."]
+        answer: "Naghulog si Ate ng limang piso araw-araw. Pagkaraan ng isang taon, nabili niya ang kailangan niyang sapatos."
+        why: "Maliit ang limang piso, pero lumaki ang ipon dahil araw-araw itong ginawa."
