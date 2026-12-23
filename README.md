@@ -35,19 +35,6 @@ Public pages are plain HTML built by Astro. They load no framework and nothing f
 
 Firebase keeps only teacher accounts, requests to join, invitation codes, unfinished lessons and the totals below. A finished lesson is a file in this repository.
 
-### English and Filipino pages
-
-Every file in `src/pages` is built twice: at its own address in English, and under `/fil/` in Filipino. The teacher area, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
-
-- Write a page's words in both languages with `say({ en, fil })`, and wrap links to other pages in `to()`. Both come from `speak(Astro.url)`.
-- Where a page is mostly text, its Filipino can be a file of its own in `src/pages/fil/`, as for `what-we-count.astro`.
-- Names of subjects, terms and topic groups in Filipino are in `src/curriculum/names.ts`.
-- Lessons, exams and their titles keep the language they are taught in.
-
-`npm run test:site` fails if a Filipino page still has its English title or description, or links back to an English page. If a page isn't translated yet, add it to `englishOnly`.
-
-The language a reader picks is kept on their device only.
-
 ## Turn on teacher accounts
 
 Do this once. It fits Firebase's free plan.
@@ -142,6 +129,19 @@ Lessons and exams refer to people by file name, without `.yaml`. Each person's p
 **Mulat** (`mulat.yaml`, `ai: true`) is the tarsier that stands for the AI. Anything the AI drafts has `author: mulat` and `aiUse: drafted`, and its page then says that Mulat is an AI helper and whether a teacher has checked the work. Mulat can't be listed as a reviewer. The pictures are `public/mulat.svg` and `public/mulat-face.svg`.
 
 The preview has made-up people at `/samples/contributors/`, from `src/contributors/samples.ts`. The real site never includes them.
+
+### English and Filipino pages
+
+Every file in `src/pages` is built twice: at its own address in English, and under `/fil/` in Filipino. The teacher area, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
+
+- Write a page's words in both languages with `say({ en, fil })`, and wrap links to other pages in `to()`. Both come from `speak(Astro.url)`.
+- Where a page is mostly text, its Filipino can be a file of its own in `src/pages/fil/`, as for `what-we-count.astro`.
+- Names of subjects, terms and topic groups in Filipino are in `src/curriculum/names.ts`.
+- Lessons, exams and their titles keep the language they are taught in.
+
+`npm run test:site` fails if a Filipino page still has its English title or description, or links back to an English page. If a page isn't translated yet, add it to `englishOnly`.
+
+The language a reader picks is kept on their device only.
 
 ## Check it
 
