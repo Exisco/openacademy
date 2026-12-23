@@ -5,8 +5,10 @@ import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
-import { basisOf, getSubject, plannedLessons, scienceIdeas } from '../../curriculum/catalogue';
-import { getLevel, headingsFor, languageNames, type PartKey } from '../../curriculum/levels';
+import { speak } from '../../config/language';
+import { plannedLessons } from '../../curriculum/catalogue';
+import { basisIn, competencyLanguage, languageIn, scienceIdeaIn, subjectIn } from '../../curriculum/names';
+import { getLevel, headingsFor, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
 import { examForLesson, examUrl } from '../../exams/library';
 import { nameCredits } from '../../contributors/credits';
@@ -26,13 +28,20 @@ export async function getStaticPaths() {
 const { lesson, next } = Astro.props as { lesson: Lesson; next?: Lesson };
 const { plan, facts, parts } = lesson;
 const level = getLevel(plan.level);
-const subject = getSubject(plan.subject);
+/** The page around the lesson speaks the site's language. The lesson itself keeps its own. */
+const { language, to, say } = speak(Astro.url);
+const subject = subjectIn(language, plan.subject);
+const page = say({
+  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', print: 'Print this lesson' },
+  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', print: 'I-print ang araling ito' },
+});
+const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
-  ? { minutes: 'minuto', show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Hindi mabasa nang malakas ang aralin ngayon. Subukan ulit.' }
-  : { minutes: 'minutes', show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device has no English voice, so it can't read the lesson aloud.", install: '', failed: "We can't read the lesson aloud right now. Try again." };
+  ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Hindi mabasa nang malakas ang aralin ngayon. Subukan ulit.' }
+  : { show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device has no English voice, so it can't read the lesson aloud.", install: '', failed: "We can't read the lesson aloud right now. Try again." };
 const exam = await examForLesson(plan.id);
 const takeExam = plan.language === 'fil' ? 'Subukan ang pagsusulit' : level.reading === 'early' ? 'Try the practice exam' : 'Take the practice exam';
 const named = nameCredits(facts, await getContributors());
@@ -40,13 +49,13 @@ const reviewed = facts.review.status === 'approved';
 ---
 <Base title={plan.title} description={parts.objective} noindex={!reviewed}>
   <article class="lesson container-narrow py-8 md:py-12" data-mode="full" data-lesson={plan.id} data-reading={level.reading} data-language={plan.language}>
-    <p class="no-print text-ui"><a class="link" href={`/${level.id}/#${subject.id}`}>{level.name}, {subject.name}</a></p>
+    <p class="no-print text-ui"><a class="link" href={to(`/${level.id}/#${plan.subject}`)}>{level.name}, {subject.name}</a></p>
     <h1 class="lesson-title mt-4" lang={plan.language}>{plan.title}</h1>
     <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 pb-8 text-ui text-ink-3">
-      <span>{level.name}, {subject.name}</span><span>{languageNames[plan.language]}</span>
-      <span lang={plan.language}>{facts.minutes} {ui.minutes}</span><span lang={plan.language}>{facts.materials}</span>
+      <span>{level.name}, {subject.name}</span><span>{languageIn(language, plan.language)}</span>
+      <span>{facts.minutes} {page.minutes}</span><span lang={plan.language}>{facts.materials}</span>
     </p>
-    {named.author.ai && <DraftedByAi class="mb-8" author={named.author} review={facts.review} what="lesson" language={plan.language} />}
+    {named.author.ai && <DraftedByAi class="mb-8" author={named.author} review={facts.review} what="lesson" language={language === 'fil' ? language : plan.language} />}
     <div class="no-print mb-8" id="modes" role="group" aria-label={ui.choose} lang={plan.language} hidden>
       <div class="lesson-modes">
         <button type="button" data-set-mode="full" aria-pressed="true"><Icon name="book" />{ui.full}</button>
@@ -67,8 +76,8 @@ const reviewed = facts.review.status === 'approved';
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>
         <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={html('answerKey')} /></details>
         <p class="lesson-done lesson-text">{ui.done}</p>
-        {exam && <p class="lesson-done no-print"><a class="btn lesson-exam" href={examUrl(exam.id)}>{takeExam}<Icon name="arrow-right" /></a></p>}
-        {next && <p class="lesson-done no-print"><a class="link" href={lessonUrl(next.plan.id)}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
+        {exam && <p class="lesson-done no-print"><a class="btn lesson-exam" href={to(examUrl(exam.id))}>{takeExam}<Icon name="arrow-right" /></a></p>}
+        {next && <p class="lesson-done no-print"><a class="link" href={to(lessonUrl(next.plan.id))}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
       </section>
       <p id="listen-note" class="no-print mt-6 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
@@ -82,19 +91,19 @@ const reviewed = facts.review.status === 'approved';
     </div>
 
     <div class="lesson-after">
-    {exam && <p class="no-print mt-8" lang={plan.language}><a class="btn lesson-exam" href={examUrl(exam.id)}>{takeExam}<Icon name="arrow-right" /></a></p>}
+    {exam && <p class="no-print mt-8" lang={plan.language}><a class="btn lesson-exam" href={to(examUrl(exam.id))}>{takeExam}<Icon name="arrow-right" /></a></p>}
     {next && (
-      <p class="no-print mt-4" lang={plan.language}><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={lessonUrl(next.plan.id)}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
+      <p class="no-print mt-4" lang={plan.language}><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={to(lessonUrl(next.plan.id))}><span>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></span><Icon name="arrow-right" /></a></p>
     )}
 
-    <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
+    <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
       <CreditRows {...named} what="lesson" />
-      <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel(lesson)}</dd></div>
-      <div class="record-row"><dt class="label">Curriculum</dt><dd>{plan.competency.text} <span class="text-ink-3">{basisOf(plan)}</span></dd></div>
-      {scienceIdeas[plan.id] && <div class="record-row"><dt class="label">Science idea</dt><dd>{scienceIdeas[plan.id]}. <span class="text-ink-3">We added this. DepEd starts Science as a subject in Grade 3.</span></dd></div>}
+      <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, language)}</dd></div>
+      <div class="record-row"><dt class="label">{page.curriculum}</dt><dd><span lang={competencyLanguage(plan)}>{plan.competency.text}</span> <span class="text-ink-3">{basisIn(language, plan)}</span></dd></div>
+      {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}
     </dl>
-    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this lesson</button>}
+    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
     <Contribute compact level={level} />
     </div>
     <p class="mt-6 hidden text-ui print:block">{site.name}</p>

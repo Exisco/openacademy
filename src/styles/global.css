@@ -660,6 +660,12 @@
   }
 }
 .site-nav a[aria-current="page"] { color: var(--color-navy); text-decoration: underline; text-underline-offset: 0.35em; }
+/* Language switch: beside the name on a phone, after the menu on a computer. */
+.language-switch { display: flex; border: 1px solid var(--color-rule-strong); font: 500 var(--text-ui)/2.5rem var(--font-sans); color: var(--color-ink); }
+.language-switch a { display: block; padding-inline: 0.75rem; }
+.language-switch a:hover { background: var(--color-navy-tint); }
+.language-switch a[aria-current] { background: var(--color-navy); color: var(--color-white); }
+@media (max-width: 64rem) { .site-nav { order: 1; width: 100%; } }
 
 @media print {
   @page { margin: 16mm; }

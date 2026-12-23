@@ -1,7 +1,9 @@
 ---
 import Contribute from '../../components/Contribute.astro';
-import { getSubject, plannedLessons, scienceIdeas, subjects, topicOf, type Subject } from '../../curriculum/catalogue';
+import { speak } from '../../config/language';
+import { plannedLessons, scienceIdeas, subjects, topicOf, type Subject } from '../../curriculum/catalogue';
 import { levels } from '../../curriculum/levels';
+import { groupIn, scienceIdeaIn, subjectIn } from '../../curriculum/names';
 import { topics } from '../../curriculum/topics';
 import Base from '../../layouts/Base.astro';
 import { getLessons, lessonUrl } from '../../lessons/library';
@@ -10,6 +12,20 @@ export function getStaticPaths() {
   return subjects.map((subject) => ({ params: { subject: subject.id }, props: { subject } }));
 }
 const { subject } = Astro.props as { subject: Subject };
+const { language, to, say } = speak(Astro.url);
+const { name, about } = subjectIn(language, subject.id);
+const words = say({
+  en: {
+    description: `Free ${name} lessons by grade and topic. No account needed.`,
+    all: 'All subjects', pick: 'Find your grade, then pick a topic.', soon: 'Coming soon', minutes: 'minutes',
+    science: 'Science becomes its own subject in Grade 3. These lessons bring it into other subjects.',
+  },
+  fil: {
+    description: `Mga libreng aralin sa ${name} ayon sa grade at paksa. Hindi kailangan ng account.`,
+    all: 'Lahat ng asignatura', pick: 'Hanapin ang grade mo, saka pumili ng paksa.', soon: 'Malapit na', minutes: 'minuto',
+    science: 'Nagiging hiwalay na asignatura ang Agham sa Grade 3. Dinadala ito ng mga araling ito sa ibang asignatura.',
+  },
+});
 const lessons = await getLessons();
 /** Grades 1 and 2 have no Science subject, so its page points to the lessons that carry science ideas. */
 const order = plannedLessons.map((p) => p.id);
@@ -29,13 +45,13 @@ const grades = levels
     groups: [...new Set(topics.map((t) => t.group))].map((name) => ({ name, topics: topics.filter((t) => t.group === name) })),
   }));
 ---
-<Base title={subject.name} description={`Free ${subject.name} lessons by grade and topic. No account needed.`}>
+<Base title={name} description={words.description}>
   <div class="masthead py-10!">
     <div class="container-page">
-      <p class="text-ui"><a class="link" href="/subjects/">All subjects</a></p>
-      <h1 class="masthead-title mt-3">{subject.name}</h1>
-      <p class="masthead-lede">Find your grade, then pick a topic.</p>
-      {subject.about && <p class="mt-3 max-w-[60ch] text-body text-ink-2">{subject.about}</p>}
+      <p class="text-ui"><a class="link" href={to('/subjects/')}>{words.all}</a></p>
+      <h1 class="masthead-title mt-3">{name}</h1>
+      <p class="masthead-lede">{words.pick}</p>
+      {about && <p class="mt-3 max-w-[60ch] text-body text-ink-2">{about}</p>}
       {grades.length + early.length > 1 && (
         <ul class="mt-5 flex flex-wrap gap-3">
           {[...early, ...grades].map(({ level }) => <li><a class="btn btn-ghost bg-white!" href={`#${level.id}`}>{level.name}</a></li>)}
@@ -48,12 +64,12 @@ const grades = levels
       <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
         <h2 id={`${level.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{level.name}</h2>
         <div>
-          <p class="mb-4 max-w-[60ch] text-body text-ink-2">Science becomes its own subject in Grade 3. These lessons bring it into other subjects.</p>
+          <p class="mb-4 max-w-[60ch] text-body text-ink-2">{words.science}</p>
           <ul class="divide-y divide-rule border-y border-rule">
             {lessons.map(({ plan, facts }) => (
               <li class="grid gap-2 py-4 md:grid-cols-[1fr_1.5fr] md:gap-6">
-                <div><h3 class="text-title font-semibold">{scienceIdeas[plan.id]}</h3><p class="text-ui text-ink-3">{getSubject(plan.subject).name}</p></div>
-                <a class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 self-start border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={lessonUrl(plan.id)}><span lang={plan.language}>{plan.title}</span><span class="text-ui font-normal text-ink-3">{facts.minutes} minutes</span></a>
+                <div><h3 class="text-title font-semibold">{scienceIdeaIn(language, plan.id)}</h3><p class="text-ui text-ink-3">{subjectIn(language, plan.subject).name}</p></div>
+                <a class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 self-start border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={to(lessonUrl(plan.id))}><span lang={plan.language}>{plan.title}</span><span class="text-ui font-normal text-ink-3">{facts.minutes} {words.minutes}</span></a>
               </li>
             ))}
           </ul>
@@ -66,10 +82,10 @@ const grades = levels
       <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
         <h2 id={`${level.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{level.name}</h2>
         <div class="grid gap-8">
-        {groups.map(({ name, topics }) => {
-          const Topic = name ? 'h4' : 'h3';
+        {groups.map(({ name: group, topics }) => {
+          const Topic = group ? 'h4' : 'h3';
           return <div>
-        {name && <h3 class="mb-3 text-section font-semibold">{name}</h3>}
+        {group && <h3 class="mb-3 text-section font-semibold">{groupIn(language, group)}</h3>}
         <ul class="divide-y divide-rule border-y border-rule">
           {topics.map((topic) => (
             <li class="grid gap-2 py-4 md:grid-cols-[1fr_1.5fr] md:gap-6">
@@ -77,10 +93,10 @@ const grades = levels
               {topic.lessons.length ? (
                 <ul class="grid gap-2">
                   {topic.lessons.map(({ plan, facts }) => (
-                    <li><a class="group flex min-h-12 flex-wrap items-center justify-between gap-x-4 border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={lessonUrl(plan.id)}><span lang={plan.language}>{plan.title}</span><span class="text-ui font-normal text-ink-3">{facts.minutes} minutes</span></a></li>
+                    <li><a class="group flex min-h-12 flex-wrap items-center justify-between gap-x-4 border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={to(lessonUrl(plan.id))}><span lang={plan.language}>{plan.title}</span><span class="text-ui font-normal text-ink-3">{facts.minutes} {words.minutes}</span></a></li>
                   ))}
                 </ul>
-              ) : <p class="self-center text-ui text-ink-3">Coming soon</p>}
+              ) : <p class="self-center text-ui text-ink-3">{words.soon}</p>}
             </li>
           ))}
         </ul>

@@ -46,8 +46,7 @@ function arrange(asked: number[]) {
   const others = pool.map((_, i) => i).filter((i) => !asked.includes(i));
   [...asked, ...others].forEach((place, i) => {
     const question = pool[place];
-    const heading = question.querySelector('h2')!;
-    heading.textContent = fill(heading.dataset.text!, i + 1, asked.length);
+    question.querySelector('h2')!.textContent = fill(exam.dataset.question!, i + 1, asked.length);
     question.toggleAttribute('data-left-out', i >= asked.length);
     checkStep.before(question);
   });
