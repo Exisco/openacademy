@@ -1,0 +1,89 @@
+plan: teksto-at-karanasan
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Balikan ang mga pangyayari"
+    questions:
+      - ask: "Bakit dumilim ang gabi sa kuwento?"
+        choices: ["Lumubog ang araw nang maaga", "Tinakpan ng ulap ang buwan", "Umalis ang Diwata", "Namatay ang apoy"]
+        answer: "Tinakpan ng ulap ang buwan"
+        why: "Buwan lang ang liwanag noon, at tinakpan ito ng makapal na ulap."
+      - ask: "Sino ang nangailangan ng tulong?"
+        choices: ["Isang batang naligaw", "Ang buwan", "Isang matandang ibon", "Ang mga ulap"]
+        answer: "Isang batang naligaw"
+        why: "Narinig ng Diwata ang iyak ng isang batang naligaw."
+      - ask: "Bakit hindi makita ng bata ang daan kahit dumating si Titap?"
+        choices: ["Nakapikit ang bata", "Umuulan nang malakas", "Napakaliit ng ilaw ni Titap", "Nagtago si Titap"]
+        answer: "Napakaliit ng ilaw ni Titap"
+        why: "Munting kislap lang ang dala ni Titap noong una."
+      - ask: "Ano ang ginawa ni Titap nang hindi sapat ang ilaw niya?"
+        choices: ["Umuwi siya", "Tinawag niya ang kaniyang mga kaibigan", "Hinintay niya ang umaga", "Humingi siya ng apoy sa bata"]
+        answer: "Tinawag niya ang kaniyang mga kaibigan"
+        why: "Naisip niyang hindi niya kailangang gawin ito nang mag-isa."
+      - ask: "Alin ang nangyari pagkatapos lumipad nang sabay-sabay ang mga kulisap?"
+        choices: ["Natahimik ang mga hayop", "Naligaw ang bata", "Tinakpan ng ulap ang buwan", "Lumiwanag ang daan"]
+        answer: "Lumiwanag ang daan"
+        why: "Sabay-sabay silang lumipad, lumiwanag ang daan, at nakauwi ang bata."
+      - ask: "Ano ang ipinaliliwanag ng kuwento?"
+        choices: ["Kung bakit may ilaw ang mga alitaptap", "Kung bakit may ulap", "Kung paano gumawa ng parol", "Kung bakit natutulog ang mga ibon"]
+        answer: "Kung bakit may ilaw ang mga alitaptap"
+        why: "Nagtatapos ito sa: \"Mula noon, may ilaw na ang mga alitaptap tuwing gabi.\""
+  - name: "Damdamin at dahilan"
+    questions:
+      - ask: "Nanginginig ang mga pakpak ni Titap nang sabihin niyang \"Ako po.\" Ano ang ipinakikita nito?"
+        choices: ["Nilalamig siya", "Galit siya", "Kinakabahan siya pero handang tumulong", "Gusto na niyang matulog"]
+        answer: "Kinakabahan siya pero handang tumulong"
+        why: "Takot sa dilim ang mga hayop, pero nagprisinta pa rin si Titap."
+      - ask: "Ano ang malamang na naramdaman ng bata nang lumiwanag ang daan?"
+        choices: ["Gumaan ang loob", "Nainggit", "Nagalit", "Nainip"]
+        answer: "Gumaan ang loob"
+        why: "Naligaw at umiyak ang bata. Nang lumiwanag, nakita na niya ang daan pauwi."
+      - ask: "Bakit natahimik ang mga hayop nang magtanong ang Diwata?"
+        choices: ["Tulog na sila", "Hindi nila kilala ang Diwata", "Ayaw nila sa bata", "Takot sila sa dilim"]
+        answer: "Takot sila sa dilim"
+        why: "Sabi sa kuwento: \"Natahimik ang mga hayop. Takot sila sa dilim.\""
+      - ask: "Bakit hindi sumuko si Titap?"
+        choices: ["Pinagalitan siya ng Diwata", "Naisip niyang puwede siyang humingi ng tulong", "Bumalik agad ang liwanag ng buwan", "Nakauwi na ang bata"]
+        answer: "Naisip niyang puwede siyang humingi ng tulong"
+        why: "Naisip niya, \"Hindi ko kailangang gawin ito nang mag-isa.\""
+      - ask: "Anong katangian ang ipinakita ni Titap nang magprisinta siya?"
+        choices: ["Pagiging madamot", "Pagiging mayabang", "Tapang", "Katamaran"]
+        answer: "Tapang"
+        why: "Ang matapang ay sumusubok kahit natatakot."
+      - ask: "Ano ang ipinakita ng mga kaibigan ni Titap?"
+        choices: ["Pagtutulungan", "Pagtatalo", "Pagkainggit", "Pagtatago"]
+        answer: "Pagtutulungan"
+        why: "Sabay-sabay silang lumipad para magliwanag ang daan."
+  - name: "Iugnay sa karanasan"
+    questions:
+      - ask: "Aling karanasan ang katulad ng pagprisinta ni Titap kahit natatakot siya?"
+        choices: ["Nakahuli ako ng alitaptap.", "Mahilig ako sa mga kuwento.", "Kabado ako, pero sumali ako sa paligsahan sa pagbigkas.", "Maaga akong natulog kagabi."]
+        answer: "Kabado ako, pero sumali ako sa paligsahan sa pagbigkas."
+        why: "Parehong kinabahan ang bata at si Titap, pero sumubok pa rin sila."
+      - ask: "Aling karanasan ang katulad ng pagtawag ni Titap sa kaniyang mga kaibigan?"
+        choices: ["Hindi ko maangat ang mesa, kaya nagpatulong ako sa mga kapatid ko.", "Natapos ko nang mag-isa ang proyekto ko.", "Naglaro ako sa ilalim ng buwan.", "May dalawa akong kapatid."]
+        answer: "Hindi ko maangat ang mesa, kaya nagpatulong ako sa mga kapatid ko."
+        why: "Pareho silang humingi ng tulong nang hindi kaya ng isa."
+      - ask: "Aling karanasan ang katulad ng nangyari sa bata sa kuwento?"
+        choices: ["Nagbasa ako ng aklat tungkol sa gubat.", "Nahiwalay ako kay Nanay sa palengke, at tinulungan ako ng guwardiya.", "Nakita ko ang buwan.", "Sumama ako kay Nanay sa palengke."]
+        answer: "Nahiwalay ako kay Nanay sa palengke, at tinulungan ako ng guwardiya."
+        why: "Pareho silang naligaw at may tumulong sa kanila."
+      - ask: |
+          > Tulad ni Titap, kinabahan ako noong una akong bumigkas ng tula. **Nanginginig ang boses ko, pero itinuloy ko.**
+
+          Ano ang ipinakikita ng pangungusap na makapal ang sulat?
+        choices: ["Ang wakas ng mito", "Ang pangalan ng tauhan", "Ang pagkakaiba nila ni Titap", "Ang pagkakatulad nila ni Titap"]
+        answer: "Ang pagkakatulad nila ni Titap"
+        why: "Nanginginig din ang mga pakpak ni Titap, pero tumuloy siya."
+      - ask: "Sabi ni Ben, \"Walang diwata sa amin, kaya hindi ko maiuugnay ang kuwento sa sarili ko.\" Ano ang maipapayo mo?"
+        choices: ["Tama ka. Pumili ka ng ibang kuwento.", "Maghanap ka muna ng diwata.", "Hanapin mo ang damdamin o ginawa ng tauhan na naranasan mo rin.", "Isulat mo na lang ang buong kuwento."]
+        answer: "Hanapin mo ang damdamin o ginawa ng tauhan na naranasan mo rin."
+        why: "Hindi kailangang pareho ang lahat. Maaaring magkatulad ang damdamin o ginawa."
+      - ask: "Alin ang nagsasabi ng **pagkakaiba** ng bata at ni Titap?"
+        choices: ["Pareho kaming kinabahan.", "Siya ay tumulong sa naligaw, ako naman ay bumigkas ng tula.", "Sumubok din ako tulad niya.", "Pareho kaming hindi sumuko."]
+        answer: "Siya ay tumulong sa naligaw, ako naman ay bumigkas ng tula."
+        why: "Magkaiba ang ginawa nila. Pagkakatulad ang sinasabi ng iba."

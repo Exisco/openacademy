@@ -1,0 +1,101 @@
+plan: madalas-gamiting-salita
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Kilalanin ang salita"
+    questions:
+      - ask: "Binibigkas natin itong \"ma-nga\". Paano ito isinusulat sa pangungusap na \"Maingay ang ___ bata\"?"
+        choices: ["mang", "mga", "nga"]
+        answer: "mga"
+        why: "Tatlong letra lang ang sulat ng mga, pero \"ma-nga\" ang bigkas."
+      - ask: "Binibigkas natin itong \"nang\", pero dalawang letra lang ang sulat. Alin ito?"
+        choices: ["ng", "na", "ang"]
+        answer: "ng"
+        why: "ng ang sulat at \"nang\" ang bigkas, tulad ng sa baso ng tubig."
+      - ask: "Alin ang tamang baybay?"
+        choices: ["hinde", "hendi", "hindi"]
+        answer: "hindi"
+        why: "Ang tamang baybay ay h-i-n-d-i."
+      - ask: |
+          > Pumunta si Ana sa ilog. Naglaba siya sa batuhan. Umuwi siya sa hapon.
+
+          Ilang beses mo makikita ang salitang **sa**?
+        choices: ["1", "2", "3"]
+        answer: "3"
+        why: "sa ilog, sa batuhan, sa hapon. Tatlong beses."
+      - ask: |
+          > Ang aso at ang pusa ay natutulog. Tahimik ang bahay.
+
+          Ilang beses mo makikita ang salitang **ang**?
+        choices: ["3", "2", "4"]
+        answer: "3"
+        why: "Ang aso, ang pusa, ang bahay. Tatlong beses."
+      - ask: |
+          > Bumili si Tatay ng tinapay at gatas. Kumain kami at uminom.
+
+          Ilang beses mo makikita ang salitang **at**?
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "tinapay at gatas, kumain kami at uminom. Dalawang beses. Hindi kasama ang gatas."
+  - name: "Buuin ang pangungusap"
+    questions:
+      - ask: "Nag-aaral ako ___ paaralan."
+        choices: ["at", "sa", "si"]
+        answer: "sa"
+        why: "Lugar ang paaralan, kaya sa ang gamit."
+      - ask: "Kumain kami ng kanin ___ isda."
+        choices: ["at", "ay", "si"]
+        answer: "at"
+        why: "Pinagsasama ng at ang kanin at isda."
+      - ask: "Lumilipad ang ___ ibon sa langit. Marami sila!"
+        choices: ["si", "may", "mga"]
+        answer: "mga"
+        why: "Marami ang ibon, kaya mga ang gamit."
+      - ask: "___ Lola Ising ang nagluto ng suman."
+        choices: ["Si", "Sa", "At"]
+        answer: "Si"
+        why: "Pangalan ng tao ang Lola Ising, kaya si ang gamit."
+      - ask: "Uminom ka ___ tubig."
+        choices: ["at", "ng", "si"]
+        answer: "ng"
+        why: "ng ang tama: Uminom ka ng tubig."
+      - ask: "___ butas ang bubong, kaya tumutulo ang ulan."
+        choices: ["Si", "Mga", "May"]
+        answer: "May"
+        why: "May ang gamit kapag mayroon. Mayroong butas ang bubong."
+  - name: "Unawain ang salita"
+    questions:
+      - ask: |
+          > May aso si Ben. Kulay puti **ito**.
+
+          Ano ang tinutukoy ng **ito**?
+        choices: ["ang aso", "si Ben", "ang bahay"]
+        answer: "ang aso"
+        why: "Ang aso ang kulay puti. Ginagamit ang ito sa hayop o bagay na nabanggit."
+      - ask: |
+          > Nagbabasa si Ana ng aklat. Tahimik **siya**.
+
+          Sino o ano ang tinutukoy ng **siya**?
+        choices: ["ang aklat", "ang guro", "si Ana"]
+        answer: "si Ana"
+        why: "Ginagamit ang siya sa taong nabanggit. Si Ana iyon."
+      - ask: "Aling pangungusap ang nagsasabing walang ulan?"
+        choices: ["Umuulan ngayon.", "Hindi umuulan ngayon.", "Malakas ang ulan ngayon."]
+        answer: "Hindi umuulan ngayon."
+        why: "Sinasabi ng hindi na hindi ito nangyayari."
+      - ask: "Aling pangungusap ang nagsasabing higit sa isa ang bata?"
+        choices: ["Naglalaro ang bata.", "May isang batang naglalaro.", "Naglalaro ang mga bata."]
+        answer: "Naglalaro ang mga bata."
+        why: "Ginagamit ang mga kapag marami."
+      - ask: "Aling pangungusap ang tama?"
+        choices: ["Sa Nena ay mabait.", "Si Nena ay mabait.", "Mga Nena ay mabait."]
+        answer: "Si Nena ay mabait."
+        why: "Ginagamit ang si bago ang pangalan ng isang tao."
+      - ask: "Aling pangungusap ang nagsasabi ng lugar?"
+        choices: ["Nasa bag ang lapis.", "Mahaba ang lapis.", "Akin ang lapis."]
+        answer: "Nasa bag ang lapis."
+        why: "Sinasabi ng nasa bag kung saan makikita ang lapis."

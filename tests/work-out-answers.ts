@@ -226,6 +226,21 @@ const solvers: Record<string, Solver> = {
     if (/nawawalang/.test(ask)) return pick(choices, (c) => ask.trim().split('\n').at(-1)!.replace('___', c).replaceAll('-', '') === word);
     return undefined;
   },
+  'pantig-sa-salita': (ask, choices) => {
+    const syllables = (word: string) => word.match(/[aeiou]/g)?.length ?? 0;
+    const word = boldWords(ask)[0];
+    if (/Ilan/.test(ask)) return syllables(word);
+    if (/tamang hati/.test(ask)) {
+      // One vowel in each part, and a consonant between two vowels starts the second part.
+      return pick(choices, (c) => c.replaceAll('-', '') === word && c.split('-').every((part) => syllables(part) === 1) && !/[^aeiou]-[aeiou]|-[^aeiou]{2}/.test(c));
+    }
+    return pick(choices, (c) => syllables(c) === wholeNumbers(ask)[0]);
+  },
+  'madalas-gamiting-salita': (ask) => {
+    if (!/Ilang beses/.test(ask)) return undefined;
+    const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
+    return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
+  },
   'unang-tunog': (ask, choices) => {
     const words = boldWords(ask);
     if (/Pareho ba/.test(ask)) return words[0][0] === words[1][0] ? 'Oo' : 'Hindi';
