@@ -15,11 +15,11 @@ export function getStaticPaths() {
   return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
 }
 const { level } = Astro.props as { level: Level };
-const { language, say } = speak(Astro.url);
+const { language, to, say } = speak(Astro.url);
 const words = say({
-  en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, pick: 'Pick a lesson and start.', exams: 'Practice exams', waiting: 'Still to be written' },
-  fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, pick: 'Pumili ng aralin at magsimula.', exams: 'Mga pagsusulit', waiting: 'Isusulat pa' },
-  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, pick: 'Pagpili og leksyon ug sugdi.', exams: 'Mga pasulit', waiting: 'Isulat pa' },
+  en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, pick: 'Pick a lesson and start.', exams: 'Practice exams', waiting: 'Still to be written', competencies: `For teachers: every ${level.name} competency` },
+  fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, pick: 'Pumili ng aralin at magsimula.', exams: 'Mga pagsusulit', waiting: 'Isusulat pa', competencies: `Para sa mga guro: lahat ng kasanayan sa ${level.name}` },
+  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, pick: 'Pagpili og leksyon ug sugdi.', exams: 'Mga pasulit', waiting: 'Isulat pa', competencies: `Para sa mga magtutudlo: tanang kahanas sa ${level.name}` },
 });
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
 const exams = (await getExams()).filter((e) => e.level === level.id);
@@ -58,6 +58,7 @@ const groups = subjectsFor(level.id).map((subject) => ({
         {groups.map(({ subject }) => <li><a class="btn btn-ghost bg-white!" href={`#${subject.id}`}>{subject.name}</a></li>)}
         {exams.length > 0 && <li><a class="btn btn-ghost bg-white!" href="#exams">{words.exams}</a></li>}
       </ul>
+      <p class="mt-5 text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p>
     </div>
   </div>
   {groups.map(({ subject, parts }) => (

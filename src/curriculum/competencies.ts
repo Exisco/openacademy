@@ -1,0 +1,104 @@
+/**
+ * Every competency we have mapped for Grades 1 to 6, one JSON file per grade in ./competencies/.
+ * Text, headings, terms and weeks are as printed in DepEd's three-term Budget of Work (April 2026),
+ * read on 2026-12-24 from the copies that CEAP hosts, not from DepEd's own files. That document
+ * prints no codes. `id` is ours and permanent. `weeks` is left out where the document sets none.
+ *
+ * Our edits: two Grade 3 English lines printed twice in Term 3 are kept once; three lines of Grade 4
+ * GMRC, Term 3 week 1, are parts and not competencies; the Grade 6 TLE Term 3 heading "Industrial
+ * Arts" is ours, because none is printed. Other printed spellings are kept.
+ *
+ * This list is for adults. The lessons teachers can write are in ./catalogue.ts.
+ */
+import type { Language } from './levels.ts';
+
+/** A skill printed under a competency, with any printed under it in turn. */
+export type Part = string | { text: string; parts: Part[] };
+
+export interface Competency {
+  id: string;
+  term: 1 | 2 | 3;
+  /** First and last week within the term. */
+  weeks?: [number, number];
+  /** The heading it is printed under. */
+  domain: string;
+  text: string;
+  parts?: Part[];
+  /** When it differs from the rest of the subject. */
+  language?: Language;
+}
+
+export interface SubjectCompetencies {
+  level: string;
+  /** Ids of names in competencySubjectIn (./names.ts). GMRC is `gmrc` here, and part of `life-skills` in the lesson plan. */
+  subject: string;
+  language: Language;
+  sources: string[];
+  competencies: Competency[];
+}
+
+const files = import.meta.glob<Omit<SubjectCompetencies, 'level'>[]>('./competencies/*.json', { eager: true, import: 'default' });
+
+/** One entry per grade and subject, in grade order. */
+export const competencyLists: SubjectCompetencies[] = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .flatMap(([file, subjects]) => subjects.map((subject) => ({ level: file.match(/([^/]+)\.json$/)![1], ...subject })));
+
+/** The competency each planned lesson teaches. Our own topics have none. */
+export const lessonCompetencies: Record<string, string> = {
+  'shapes-around-us': 'g1-math-t1-01',
+  'count-to-100': 'g1-math-t1-04',
+  'read-and-write-numbers': 'g1-math-t1-05',
+  'which-has-more': 'g1-math-t1-07',
+  'make-ten': 'g1-math-t1-10',
+  'put-together': 'g1-math-t1-11',
+  'take-away': 'g1-math-t2-12',
+  'count-by-2s-5s-10s': 'g1-math-t2-02',
+  'coins-and-bills': 'g1-math-t3-06',
+  'tell-the-time': 'g1-math-t3-11',
+  'how-long-is-the-leaf': 'g1-math-t1-14',
+  'our-week-of-weather': 'g1-math-t2-10',
+  'mga-pantig': 'g1-rl-t1-02',
+  'mga-salitang-magkatugma': 'g1-rl-t1-03',
+  'unang-tunog': 'g1-rl-t1-05',
+  'basahin-ang-salita': 'g1-rl-t1-10',
+  'ang-payong-ni-lena': 'g1-rl-t1-19',
+  'paano-tumutubo-ang-munggo': 'g1-rl-t1-20',
+  'skip-counting': 'g2-math-t1-07',
+  'ordinal-numbers': 'g2-math-t1-09',
+  'how-tall-is-my-plant': 'g2-math-t2-04',
+  'words-that-rhyme': 'g2-english-t1-01',
+  'from-egg-to-butterfly': 'g2-english-t1-21',
+  'words-for-finding-out': 'g2-english-t3-07',
+  'pantig-sa-salita': 'g2-filipino-t1-03',
+  'area-with-tiles': 'g3-math-t1-01',
+  'numbers-to-10000': 'g3-math-t1-09',
+  'what-living-things-need': 'g3-science-t2-05',
+  'hard-shiny-stretchy': 'g3-science-t1-05',
+  'high-frequency-words': 'g3-english-t1-03',
+  'madalas-gamiting-salita': 'g3-filipino-t1-02',
+  'kinds-of-angles': 'g4-math-t1-01',
+  quadrilaterals: 'g4-math-t1-05',
+  'roots-and-shoots': 'g4-science-t1-09',
+  'scientists-and-inventions': 'g4-science-t1-01',
+  'literal-and-implied': 'g4-english-t1-03',
+  'akda-at-karanasan': 'g4-filipino-t1-03',
+  '24-hour-time': 'g5-math-t1-02',
+  'multiply-fractions': 'g5-math-t1-08',
+  'solid-liquid-gas': 'g5-science-t1-04',
+  'water-cycle': 'g5-science-t3-10',
+  'find-the-main-idea': 'g5-english-t1-01',
+  'teksto-at-karanasan': 'g5-filipino-t1-03',
+  'equivalent-ratios': 'g6-math-t1-17',
+  tessellation: 'g6-math-t1-01',
+  'how-plants-reproduce': 'g6-science-t1-11',
+  'reversible-changes': 'g6-science-t1-03',
+  'summarize-a-story': 'g6-english-t1-01',
+  'akda-at-tunay-na-buhay': 'g6-filipino-t1-03',
+  'talas-snack': 'g1-gmrc-t2-09',
+  'the-broken-pot': 'g2-gmrc-t2-04',
+  'the-new-neighbor': 'g3-gmrc-t1-06',
+  'everyone-can-join': 'g4-gmrc-t2-09',
+  'how-are-you-lolo-isko': 'g5-gmrc-t2-01',
+  'when-someone-is-bullied': 'g6-gmrc-t2-01',
+};
