@@ -22,6 +22,13 @@ const promisesFil = [
   ['Tapat na mga label', 'Sinasabi sa bawat aralin kung sino ang sumulat, sino ang sumuri at paano ginamit ang AI.'],
   ['Malaya', 'Hindi kami website ng gobyerno at hindi kami tumatanggap ng pera ng gobyerno. Walang magiging boses ang mga tagasuporta sa itinuturo ng mga aralin.'],
 ];
+const promisesCeb = [
+  ['Libre kanunay', 'Walay account, walay bayad ug walay anunsyo. Dili namo subayon ang mga estudyante o pangayoon ang ilang mga ngalan. Among giihap lang kon kapila gigamit ang matag leksyon ug pasulit.'],
+  ['Para sa pinakasimple nga telepono', 'Gaan ang mga panid, mao nga maablihan bisan hinay ang signal. Klaro sab ang mga leksyon kon i-print nga itom ug puti.'],
+  ['Magtutudlo ang adunay katapusang pulong', 'Makatabang ang AI sa pagsulat og leksyon, apan dili gayod kini ang magtudlo sa bata. Markahan lang namo ang leksyon nga nasusi na kon nasusi na kini sa magtutudlo.'],
+  ['Matinud-anong mga label', 'Gisulti sa matag leksyon kinsa ang nagsulat, kinsa ang nagsusi ug giunsa paggamit ang AI.'],
+  ['Independente', 'Dili mi website sa gobyerno ug dili mi modawat og kwarta sa gobyerno. Walay mahimong tingog ang mga tigsuporta sa itudlo sa mga leksyon.'],
+];
 const words = say({
   en: {
     title: 'About', description: "Why we're building OpenAcademy, our mission and our vision.",
@@ -54,6 +61,22 @@ const words = say({
     hold: 'Ang pinaninindigan namin', promises: promisesFil,
     now: 'Kung nasaan na kami', nowText: 'Nagsisimula pa lang kami, na may ilang aralin sa pagbasa, wika, matematika at agham para sa Grade 1 hanggang 6. AI ang gumawa ng draft ng mga nauna at kailangan pang suriin ng guro ang mga ito. Sinasabi ito sa bawat aralin.',
     lessons: 'Tingnan ang mga aralin', contributors: 'Tingnan ang mga kontribyutor',
+  },
+  ceb: {
+    title: 'Mahitungod namo', description: 'Nganong gihimo namo ang OpenAcademy, ang among misyon ug ang among bisyon.',
+    why: 'Nganong gihimo namo ang OpenAcademy', lede: 'Ang maayong leksyon kinahanglang moabot sa matag batang Pilipino, bisan hinulaman ang telepono, hinay ang signal o giprint nga panid lang ang naa.',
+    problem: 'Ang problema',
+    story: [
+      'Daghang magtutudlo nga Pilipino ang nag-andam na karon og mga leksyon sa tabang sa AI. Kasagaran niini nagpabilin sa ilang kaugalingong mga file ug ila rang klase ang natabangan.',
+      'Ang mga bata nga labing nagkinahanglan og maayong leksyon mao kasagaran ang walay paagi sa paggamit og AI. Ang uban usa ra ka telepono ang gigamit sa tibuok pamilya. Ang uban walay data. Ang uban wala makaeskwela. Daghan ang nagtuon tapad sa ginikanan nga gustong motabang apan dili sigurado kon unsaon.',
+      'Gusto namong tagboon ang duha. Himoon sa mga magtutudlo ang ilang buhat nga mugbo ug klarong mga leksyon, susihon kini sa ubang magtutudlo, ug maablihan o ma-print kini sa bisan kinsang pamilya nga walay bayad.',
+    ],
+    both: 'Ang among misyon ug bisyon',
+    mission: 'Ang among misyon', missionText: 'Tabangan ang mga magtutudlo nga Pilipino sa pagpaambit og klaro ug maampingong gisusi nga mga leksyon nga magamit sa bisan kinsang bata nga walay bayad, sa telepono o sa papel.',
+    vision: 'Ang among bisyon', visionText: 'Usa ka Pilipinas diin ang matag bata makakat-on gikan sa maayong leksyon, bisan asa sila nagpuyo ug bisan unsa ang makaya sa ilang pamilya.',
+    hold: 'Ang among gibarogan', promises: promisesCeb,
+    now: 'Asa na mi karon', nowText: 'Nagsugod pa lang mi, nga adunay pipila ka leksyon sa pagbasa, pinulongan, matematika ug siyensya para sa Grade 1 hangtod 6. AI ang naghimo sa draft sa mga una ug kinahanglan pa kining susihon sa magtutudlo. Gisulti kini sa matag leksyon.',
+    lessons: 'Tan-awa ang mga leksyon', contributors: 'Tan-awa ang mga kontribyutor',
   },
 });
 ---

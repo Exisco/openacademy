@@ -3,8 +3,8 @@
   const key = 'site-language';
   const openChosen = () => {
     try {
-      const other = document.querySelector('link[hreflang]');
-      if (localStorage.getItem(key) === other.hreflang) location.replace(other.href + location.hash);
+      const chosen = document.querySelector(`link[hreflang="${localStorage.getItem(key)}"]`);
+      if (chosen) location.replace(chosen.href + location.hash);
     } catch {}
   };
   openChosen();

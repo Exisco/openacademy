@@ -27,6 +27,16 @@ const words = say({
     code: 'May code na ako',
     facts: ['Boluntaryo ang gawaing ito, sa labas ng oras ng klase.', 'Hindi kailangan ng DepEd email.', 'Walang pangalan, larawan o gawa ng mag-aaral sa mga aralin.'],
   },
+  ceb: {
+    teach: `Nagtudlo ka ba${level ? ` sa ${level.name}` : ''}?`,
+    compact: 'Tabangi mi sa pagsulat ug pagsusi sa mga leksyon nga sama niini. Abli kini sa mga magtutudlo, tigsusi ug uban pang propesyonal sa edukasyon. Naa pa sa Iningles ang form.',
+    help: 'Tabang sa paghimo sa mga leksyon',
+    write: level ? `Tabangi mi sa pagsulat sa sunod nga leksyon sa ${level.name}.` : 'Nangita mi og mga magtutudlo nga mosulat og mga leksyon.',
+    check: 'Nagkinahanglan sab mi og mga batid nga magtutudlo, espesyalista sa asignatura ug uban pang propesyonal sa edukasyon nga mosusi sa mga leksyon. Ipaila ang imong kaugalingon kanamo. Susihon namo ang matag hangyo sa dili pa mi magpadala og imbitasyon. Naa pa sa Iningles ang form.',
+    ask: 'Pangayo og imbitasyon',
+    code: 'Naa na koy code',
+    facts: ['Boluntaryo kini nga trabaho, gawas sa oras sa klase.', 'Dili kinahanglan og DepEd email.', 'Walay ngalan, litrato o buhat sa estudyante sa mga leksyon.'],
+  },
 });
 ---
 {compact ? (

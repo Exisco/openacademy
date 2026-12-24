@@ -10,6 +10,7 @@ const { say } = speak(Astro.url);
 const words = say({
   en: { title: 'Contributors', description: 'The people who write and review our free lessons and practice exams.', preview: 'Preview only:', sample: 'see this page with sample people' },
   fil: { title: 'Mga kontribyutor', description: 'Ang mga sumusulat at sumusuri ng aming mga libreng aralin at pagsusulit.', preview: 'Sa preview lang:', sample: 'tingnan ang pahinang ito na may mga halimbawang tao (sa Ingles)' },
+  ceb: { title: 'Mga kontribyutor', description: 'Ang mga nagsulat ug nagsusi sa among libreng mga leksyon ug pasulit.', preview: 'Sa preview lang:', sample: 'tan-awa kining panida nga adunay mga sampol nga tawo (sa Iningles)' },
 });
 ---
 <Base title={words.title} description={words.description}>

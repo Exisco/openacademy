@@ -34,6 +34,7 @@ const subject = subjectIn(language, plan.subject);
 const page = say({
   en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', print: 'Print this lesson' },
   fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', print: 'I-print ang araling ito' },
+  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', print: 'I-print kining leksyona' },
 });
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
@@ -55,7 +56,7 @@ const reviewed = facts.review.status === 'approved';
       <span class="hidden print:inline">{site.name}</span><span>{level.name}, {subject.name}</span><span>{languageIn(language, plan.language)}</span>
       <span>{facts.minutes} {page.minutes}</span><span lang={plan.language}>{facts.materials}</span>
     </p>
-    {named.author.ai && <DraftedByAi class="mb-8" author={named.author} review={facts.review} what="lesson" language={language === 'fil' ? language : plan.language} />}
+    {named.author.ai && <DraftedByAi class="mb-8" author={named.author} review={facts.review} what="lesson" language={language === 'en' ? plan.language : language} />}
     <div class="no-print mb-8" id="modes" role="group" aria-label={ui.choose} lang={plan.language} hidden>
       <div class="lesson-modes">
         <button type="button" data-set-mode="full" aria-pressed="true"><Icon name="book" />{ui.full}</button>

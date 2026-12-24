@@ -148,16 +148,18 @@ Lessons and exams refer to people by file name, without `.yaml`. Each person's p
 
 The preview has made-up people at `/samples/contributors/`, from `src/contributors/samples.ts`. The real site never includes them.
 
-### English and Filipino pages
+### English, Filipino and Cebuano pages
 
-Every file in `src/pages` is built twice: at its own address in English, and under `/fil/` in Filipino. The teacher area, the privacy notice, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
+Every file in `src/pages` is built once for each language: at its own address in English, under `/fil/` in Filipino and under `/ceb/` in Cebuano. The teacher area, the privacy notice, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
 
-- Write a page's words in both languages with `say({ en, fil })`, and wrap links to other pages in `to()`. Both come from `speak(Astro.url)`.
-- Where a page is mostly text, its Filipino can be a file of its own in `src/pages/fil/`, as for `what-we-count.astro`.
-- Names of subjects, terms and topic groups in Filipino are in `src/curriculum/names.ts`.
-- Lessons, exams and their titles keep the language they are taught in.
+- Write a page's words in every language with `say({ en, fil, ceb })`, and wrap links to other pages in `to()`. Both come from `speak(Astro.url)`.
+- Where a page is mostly text, a translation can be a file of its own in `src/pages/fil/` or `src/pages/ceb/`, as for `what-we-count.astro`.
+- Translated names of subjects, terms and topic groups are in `src/curriculum/names.ts`.
+- Lessons, exams and their titles keep the language they are taught in, which is English or Filipino.
 
-`npm run test:site` fails if a Filipino page still has its English title or description, or links back to an English page. If a page isn't translated yet, add it to `englishOnly`.
+`npm run test:site` fails if a translated page still has its English title or description, or links back to an English page. If a page isn't translated yet, add it to `englishOnly`.
+
+To add a language, add it to `siteLanguages` in `src/curriculum/levels.ts`. `npm run check` then lists the words that are missing.
 
 The language a reader picks is kept on their device only.
 

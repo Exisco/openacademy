@@ -1,7 +1,7 @@
 /** The published lessons, joined to their place in the plan. */
 import { getCollection } from 'astro:content';
 import { getPlannedLesson } from '../curriculum/catalogue';
-import type { Language } from '../curriculum/levels';
+import type { SiteLanguage } from '../curriculum/levels';
 import { parseParts } from './format';
 
 export async function getLessons() {
@@ -33,8 +33,14 @@ const aiLabels = {
     drafted: 'AI ang gumawa ng draft, inayos at sinuri ng guro',
     unreviewed: 'AI ang gumawa ng draft, hindi pa nasusuri',
   },
+  ceb: {
+    none: 'Gisulat sa magtutudlo',
+    assisted: 'Gisulat sa magtutudlo sa tabang sa AI',
+    drafted: 'AI ang naghimo sa draft, giayo ug gisusi sa magtutudlo',
+    unreviewed: 'AI ang naghimo sa draft, wala pa masusi',
+  },
 };
 
 /** An AI draft may not claim a teacher's review before it has one. */
-export const aiLabel = ({ facts }: { facts: Pick<Lesson['facts'], 'aiUse' | 'review'> }, language: Language = 'en') =>
+export const aiLabel = ({ facts }: { facts: Pick<Lesson['facts'], 'aiUse' | 'review'> }, language: SiteLanguage = 'en') =>
   aiLabels[language][facts.aiUse === 'drafted' && facts.review.status === 'pending' ? 'unreviewed' : facts.aiUse];

@@ -12,6 +12,12 @@ export const siteFil = {
     'Mga libreng aralin para sa mga batang Pilipino, ayon sa grade. Hindi kailangan ng account. Basahin sa telepono o i-print.',
 } as const;
 
+export const siteCeb = {
+  tagline: 'Libreng mga leksyon para sa matag batang Pilipino',
+  description:
+    'Libreng mga leksyon para sa mga batang Pilipino, sumala sa grade. Dili kinahanglan og account. Basaha sa telepono o i-print.',
+} as const;
+
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */
 export const dataContact: { name: string; email: string } | null = null;
 
