@@ -668,14 +668,34 @@
 @media (max-width: 64rem) { .site-nav { order: 1; width: 100%; } }
 
 @media print {
-  @page { margin: 16mm; }
+  @page { margin: 14mm; }
   .no-print { display: none !important; }
   .lesson-text, .lesson-title, .lesson-head > h2 { color: var(--color-black); }
-  .lesson[data-reading] { --lesson-size: 13pt; }
-  .lesson-title { font-size: 22pt; }
+  .lesson[data-reading] { --lesson-size: 13pt; --lesson-leading: 1.55; }
+  .lesson-text { margin-top: 2mm; }
+  .lesson-text > * + * { margin-top: 3mm; }
+  .lesson-text li + li { margin-top: 2mm; }
+  .lesson { padding-block: 0; }
+  .lesson-title { margin-top: 0; font-size: 22pt; }
   .lesson-part { padding-block: 5mm; }
   .lesson-head, .picture { break-after: avoid; break-inside: avoid; }
-  .lesson-text li { break-inside: avoid; }
+  .lesson-text :is(li, table, blockquote) { break-inside: avoid; }
+  .lesson-text .table-scroll { overflow: visible; }
+  /* Instructions stay with the first thing they are about. */
+  .lesson-text > p:has(+ :is(ol, ul, .picture, .table-scroll)) { break-after: avoid; }
   .lesson-adult { background: none; border-color: var(--color-black); break-inside: avoid; }
-  .answers { break-before: page; }
+  .drafter { grid-template-columns: 18mm 1fr; border-color: var(--color-black); color: var(--color-black); font-size: 11pt; }
+
+  /* Answers start on their own page, heading included, so that page can be kept back. */
+  .lesson-part:has(> .answers) { break-before: page; border-top: 0; padding-top: 0; }
+  .answers > summary { display: none; }
+  /* Shows folded answers on paper even if the script didn't run. */
+  .answers::details-content { content-visibility: visible; }
+
+  /* Credits are short and in one piece, so they rarely need a sheet of their own. */
+  .lesson-after > h2, .exam > h2 { margin-top: 5mm; font-size: 12pt; break-after: avoid; }
+  .lesson .record { margin-top: 2mm; break-inside: avoid; }
+  .lesson .record-row { grid-template-columns: 32mm 1fr; padding-block: 1mm; font-size: 9pt; line-height: 1.4; }
+  .lesson .record-row > dt { padding-top: 0; }
+  .lesson .byline img { display: none; }
 }

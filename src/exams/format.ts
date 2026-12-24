@@ -74,3 +74,13 @@ const mixedExam = z
 export const examSchema = z.union([lessonExam, mixedExam]);
 
 export type ExamFacts = z.infer<typeof examSchema>;
+
+/**
+ * What is wrong with an exam file, one line each, such as "concepts.0.questions.2.why: ...".
+ * `examSchema` itself reports the rules of both kinds at once, which nobody can read.
+ */
+export function examProblems(data: unknown): string[] {
+  const kind = data && typeof data === 'object' && 'plan' in data ? lessonExam : mixedExam;
+  const result = kind.safeParse(data);
+  return result.success ? [] : result.error.issues.map((i) => `${i.path.join('.') || 'exam'}: ${i.message}`);
+}

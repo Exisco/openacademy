@@ -57,12 +57,21 @@
   .exam:not([data-mode]) .exam-check { display: none; }
 }
 @media print {
-  .exam-question { break-inside: avoid; }
-  .exam-choices label { min-height: 0; border: 0; padding: 0; }
-  .exam-key { break-before: page; }
+  /* Compact, because a whole pool of questions is a lot of paper. */
+  .exam:not([data-mode]) .lesson-steps { margin-top: 4mm; }
+  .exam-question { break-inside: avoid; padding-block: 3mm; }
+  .exam[data-reading] .exam-question .lesson-head > h2 { font-size: 12pt; }
+  .exam-question .lesson-text { margin-top: 1mm; line-height: 1.5; }
+  .exam-question .lesson-text .picture { margin-block: 2mm; zoom: 0.8; }
+  /* Short choices share a line. Long ones take a line each. */
+  .exam-choices { display: flex; flex-wrap: wrap; gap: 2mm 10mm; margin-top: 2mm; max-width: none; }
+  .exam[data-reading] .exam-choices label { min-height: 0; gap: 2mm; border: 0; padding: 0; background: none; box-shadow: none; color: var(--color-black); }
+  .exam-choices .check { border-color: var(--color-black); }
+  /* A worksheet is blank, even if someone has started the exam on this device. */
+  .exam[data-state="ready"] .exam-choices .check { background: none; box-shadow: none; }
+  .exam-marks { break-inside: avoid; }
   /* The explanations are already under each question. */
   .exam[data-state="done"] .exam-key { display: none; }
-  .exam-key .answers { break-before: auto; }
 }
-/* Questions in the pool that this try didn't draw. */
-.exam-question[data-left-out] { display: none; }
+/* Questions in the pool that this try didn't draw, and their answers in the key. */
+.exam [data-left-out] { display: none; }

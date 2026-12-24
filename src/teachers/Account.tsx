@@ -32,6 +32,9 @@ const Email = ({ hint = "You don't need a DepEd email." }) => (
   </Field>
 );
 
+/** Same address as the footer link, which the preview rewrites. A new tab keeps what was typed. */
+const PrivacyLink = () => <a className="link" href={document.querySelector<HTMLAnchorElement>('footer a[rel="privacy-policy"]')?.href} target="_blank">Read our privacy notice (opens a new tab)</a>;
+
 function ProfileFields() {
   return (
     <>
@@ -54,6 +57,7 @@ function ProfileFields() {
           </select>
         )}
       </Field>
+      <p className="text-ui text-ink-3">We keep these details to run your account. <PrivacyLink />.</p>
       <label className="flex gap-3 border-t border-rule pt-5 text-ui text-ink-2">
         <input className="check" type="checkbox" name="terms" required />
         <span>I'll share only my own work, with no copied textbook pages and no learner's name, photo or work. I understand this is unpaid and done outside class hours.</span>
@@ -116,7 +120,7 @@ export function RequestInvite({ backend, level }: { backend: Backend; level?: Le
         <Field label="Which grades or subjects can you help with?" hint="For example: Grade 2 Filipino, or checking Grade 5 Mathematics.">
           {(ids) => <textarea {...ids} className="textarea" name="interests" maxLength={500} rows={3} defaultValue={level && `${level.name}: `} required />}
         </Field>
-        <p className="text-ui text-ink-3">We use these details only to answer you about OpenAcademy.</p>
+        <p className="text-ui text-ink-3">We use these details only to answer you about OpenAcademy. <PrivacyLink />.</p>
       </Form>
     </>
   );

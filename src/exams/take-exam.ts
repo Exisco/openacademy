@@ -19,6 +19,7 @@ const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...exam.
 const overlay = byId('steps');
 const pool = all('.exam-question');
 const key = pool.map((q) => Number(q.dataset.answer));
+const keyItems = all('.exam-key .answers > ol > li');
 const topics = all('[data-topic]');
 /** The pool's places, grouped by concept. */
 const concepts = topics.map((_, c) => pool.flatMap((q, i) => (Number(q.dataset.concept) === c ? [i] : [])));
@@ -41,7 +42,7 @@ function newTry(concept: number | null): Progress {
   return { asked, answers: asked.map(() => null), concept, finished: false };
 }
 
-/** Puts these questions first and in order, numbered from 1, and leaves the others out. */
+/** Puts these questions first and in order, numbered from 1, and leaves the others out. The printed answer key follows. */
 function arrange(asked: number[]) {
   const others = pool.map((_, i) => i).filter((i) => !asked.includes(i));
   [...asked, ...others].forEach((place, i) => {
@@ -49,6 +50,8 @@ function arrange(asked: number[]) {
     question.querySelector('h2')!.textContent = fill(exam.dataset.question!, i + 1, asked.length);
     question.toggleAttribute('data-left-out', i >= asked.length);
     checkStep.before(question);
+    keyItems[place].toggleAttribute('data-left-out', i >= asked.length);
+    keyItems[place].parentElement!.append(keyItems[place]);
   });
 }
 

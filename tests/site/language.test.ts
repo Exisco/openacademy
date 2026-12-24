@@ -2,12 +2,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { hasFilipino } from '../../src/config/language';
 
 const read = (page: string) => readFileSync(join('dist', page), 'utf8');
 const all = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
 const filipino = all.filter((f) => f.startsWith('fil/'));
-const english = all.filter((f) => !f.startsWith('fil/') && !/^(404|teachers\/)/.test(f));
 const address = (page: string) => `/${page.replace(/index\.html$/, '')}`;
+const english = all.filter((f) => !f.startsWith('fil/') && hasFilipino(address(f)));
 
 it('has a Filipino page for every public page', () => {
   expect(english.length).toBeGreaterThan(0);
@@ -29,9 +30,9 @@ describe.each(english)('%s', (page) => {
     }
   });
 
-  it('links only to Filipino pages from the Filipino one, except the teacher area', () => {
+  it('links only to Filipino pages from the Filipino one, except where there is no Filipino', () => {
     const links = [...fil.replace(/<ul class="language-switch".*?<\/ul>/s, '').matchAll(/<a\s[^>]*?href="(\/[^"]*)"/g)].map((m) => m[1]);
-    expect(links.filter((href) => !/^\/(fil|teachers)\//.test(href))).toEqual([]);
+    expect(links.filter((href) => !href.startsWith('/fil/') && hasFilipino(href))).toEqual([]);
     for (const href of links) expect(existsSync(join('dist', href.split('#')[0], 'index.html')), href).toBe(true);
   });
 

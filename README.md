@@ -23,42 +23,47 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
-| Practice exams, one YAML file each. A lesson's exam is named after the lesson and holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
+| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, which holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/` |
 | Teacher area | `src/teachers/` |
+| Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `firestore.rules` |
 | Design system and product documents | `docs/` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-Firebase keeps only teacher accounts, requests to join, invitation codes, unfinished lessons and the totals below. A finished lesson is a file in this repository.
+The site runs on Cloudflare as plain files, with none of our code on the server. Its settings are in `wrangler.jsonc` and `public/_headers`.
 
-## Turn on teacher accounts
+Teacher accounts and the totals below are not live yet. Their code still speaks to Firebase, which `public/_headers` blocks, and it moves to Cloudflare in the later phases of [the plan](docs/CLOUDFLARE-MIGRATION.md). Until then the teacher area says that it isn't open. A finished lesson is a file in this repository.
 
-Do this once. It fits Firebase's free plan.
+## Put the site online
 
-1. In the [Firebase console](https://console.firebase.google.com), create a project. Leave Google Analytics off, because the site promises not to track learners.
-2. **Security > Authentication > Sign-in method**: turn on **Email/password**. Under **Settings > Password policy**, require at least 8 characters.
-3. **Databases & Storage > Firestore**: create a database in production mode, in a location near the Philippines such as Singapore (`asia-southeast1`). The location can't be changed later.
-4. **Project settings > Your apps**: add a web app. Copy `.env.example` to `.env` and fill in its values. They are not secret.
-5. Publish the access rules and the site:
+Do this once. The public pages fit Cloudflare's free plan.
 
-   ```sh
-   npx firebase login
-   npx firebase use --add
-   npm run deploy          # runs the tests first; needs Java 25 or newer
-   ```
+1. Create an account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) and confirm your email.
+2. Go to **Workers & Pages > Create application > GitHub**, and allow Cloudflare to read this repository only.
+3. Choose the repository, and set:
 
-6. Make yourself the approver. In **Authentication > Users**, add a user with your email and a strong password, and copy its **User UID**. In **Firestore**, start a collection named `approvers` and add an empty document whose ID is that UID. Only this step makes an approver: the site can't.
-7. To collect lessons, use **Project settings > Service accounts > Generate new private key**. This file gives full access to the project, so keep it out of this folder, chats and email.
+   | Setting | Value |
+   | --- | --- |
+   | Name | `openacademy`, the same as in `wrangler.jsonc` |
+   | Production branch | `main` |
+   | Build command | `npm test && npm run test:site` |
+   | Deploy command | `npx wrangler deploy` |
 
-   ```sh
-   export GOOGLE_APPLICATION_CREDENTIALS=~/keys/openacademy.json
-   ```
+4. Choose **Save and Deploy**. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
+5. On a phone, open a lesson, an exam and an address that doesn't exist.
+6. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
+
+After that, each merge to `main` puts the site online if the tests pass. Leave Cloudflare Web Analytics off, because the site promises no tracking tools.
+
+To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
 
 ## Run it day to day
+
+This works once teacher accounts are live. Until then, try it on sample data.
 
 Nobody can create an account until you approve them.
 
@@ -77,7 +82,11 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 | Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
 
-After `collect`, read the lesson, check it has a topic in `src/curriculum/catalogue.ts`, and commit it.
+`collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
+
+1. Read the lesson, and check it has a topic in `src/curriculum/catalogue.ts`.
+2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
+3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
 
 ### Review a lesson and its exam
 
@@ -105,7 +114,7 @@ Everyone on the list is shown on the lesson with the date. The writer can't be o
 
 ### Lesson and exam numbers
 
-Log in as the approver and choose **Lesson and exam numbers**. Counting starts once the site is built with Firebase settings. The preview shows made-up numbers and counts nothing.
+Log in as the approver and choose **Lesson and exam numbers**. Counting starts when the totals move to Cloudflare. The preview shows made-up numbers and counts nothing.
 
 Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor, and none may be added: `/what-we-count/` promises that to families, so change that page and `src/usage/` together.
 
@@ -113,6 +122,13 @@ Each lesson has a total for started and finished, and each exam for not passed, 
 - The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
 - Anyone can add 1 to a total, because children don't log in. The access rules refuse everything else, but can't stop someone adding 1 again and again. Those writes use the same free daily allowance as the teacher area.
 - If a total looks wrong, correct it by hand in the Firebase console, under `lessonCounts` or `examCounts`.
+
+### Privacy notice
+
+`/privacy/` (`src/pages/privacy.astro`) tells teachers what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
+
+- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/site.ts`, build what [the plan](docs/CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
+- Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.
 
 ### Contributors
 
@@ -132,7 +148,7 @@ The preview has made-up people at `/samples/contributors/`, from `src/contributo
 
 ### English and Filipino pages
 
-Every file in `src/pages` is built twice: at its own address in English, and under `/fil/` in Filipino. The teacher area, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
+Every file in `src/pages` is built twice: at its own address in English, and under `/fil/` in Filipino. The teacher area, the privacy notice, the preview's sample people and the "not found" page are the exceptions, listed in `src/config/language.ts`.
 
 - Write a page's words in both languages with `say({ en, fil })`, and wrap links to other pages in `to()`. Both come from `speak(Astro.url)`.
 - Where a page is mostly text, its Filipino can be a file of its own in `src/pages/fil/`, as for `what-we-count.astro`.
@@ -149,6 +165,8 @@ The language a reader picks is kept on their device only.
 npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
-npm run test:site    # page weight and no outside requests
+npm run test:site    # page weight, no outside requests, and how Cloudflare serves the pages
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
+
+GitHub runs the first four on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.

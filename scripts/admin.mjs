@@ -6,6 +6,7 @@ import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { plannedLessons } from '../src/curriculum/catalogue.ts';
+import { starterExam } from '../src/exams/starter.ts';
 import { toMarkdown } from '../src/lessons/format.ts';
 
 const help = `npm run admin -- <command>
@@ -13,7 +14,8 @@ const help = `npm run admin -- <command>
   drafts                       List lessons sent for review
   collect <lesson> <contributor> [email]
                                Save a lesson sent for review as a file in this repository,
-                               credited to a file in src/content/contributors
+                               credited to a file in src/content/contributors,
+                               with an exam file to fill in
   return <lesson> <email>      Unlock a lesson so its teacher can change it`;
 
 const [command, ...args] = process.argv.slice(2);
@@ -57,12 +59,21 @@ const commands = {
     if (!/^[a-z0-9-]+$/.test(contributor ?? '') || !existsSync(`src/content/contributors/${contributor}.yaml`))
       throw new Stop(`Name the writer by their file in src/content/contributors, without .yaml. For a new writer, ask for the public name they want and add the file first. See README.md.`);
     const { plan, draft } = await findSubmitted(planId, email);
-    const file = `src/content/lessons/${plan.level}/${plan.subject}/${plan.id}.md`;
+    const place = `${plan.level}/${plan.subject}/${plan.id}`;
+    const file = `src/content/lessons/${place}.md`;
+    const exam = `src/content/exams/${place}.yaml`;
     if (existsSync(file)) throw new Stop(`${file} already exists. Move it away first if this lesson should replace it.`);
     mkdirSync(dirname(file), { recursive: true });
     const { minutes, materials, aiUse, parts } = draft;
     writeFileSync(file, toMarkdown({ plan: plan.id, minutes, materials, aiUse, author: contributor }, parts));
-    console.log(`Saved ${file}. Read it, then commit it. It shows as not yet reviewed until you fill in its review.`);
+    console.log(`Saved ${file}. Read it. It shows as not yet reviewed until you fill in its review.`);
+    if (existsSync(exam)) {
+      console.log(`${exam} was already there and is unchanged. Check that its questions still fit this lesson, then commit.`);
+      return;
+    }
+    mkdirSync(dirname(exam), { recursive: true });
+    writeFileSync(exam, starterExam(plan));
+    console.log(`Saved ${exam} with blanks. Every lesson needs an exam, so fill it in before you commit. Until then, npm test and the site build fail.`);
   },
   async return([planId, email]) {
     if (!email) throw new Stop("Add the teacher's email.");

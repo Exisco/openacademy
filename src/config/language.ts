@@ -5,8 +5,11 @@
  */
 import type { Language } from '../curriculum/levels';
 
-/** The teacher area, the preview's sample people, and the "not found" page, which says it in both languages. */
-const englishOnly = /^\/(teachers|samples|404)\b/;
+/**
+ * The teacher area, the preview's sample people, and the "not found" page, which says it in both languages.
+ * The privacy notice joins the Filipino pages once a lawyer has settled its English.
+ */
+const englishOnly = /^\/(teachers|privacy|samples|404)\b/;
 
 export const hasFilipino = (path: string) => !englishOnly.test(path);
 

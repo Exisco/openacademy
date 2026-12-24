@@ -9,3 +9,4 @@ dist-preview/
 .firebase/
 service-account*.json
 .DS_Store
+.wrangler/
