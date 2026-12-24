@@ -4,7 +4,11 @@
  * styling itself lives in global.css under [data-reading].
  */
 export type ReadingStyle = 'early' | 'middle' | 'upper';
+/** What lessons and exams are written in. */
 export type Language = 'en' | 'fil';
+/** What the site's own menus and pages can be read in, in the order the reader sees them. */
+export const siteLanguages = ['en', 'fil', 'ceb'] as const;
+export type SiteLanguage = (typeof siteLanguages)[number];
 
 export interface Level {
   id: string;
@@ -31,7 +35,7 @@ export function getLevel(id: string): Level {
   return level;
 }
 
-export const languageNames: Record<Language, string> = { en: 'English', fil: 'Filipino' };
+export const languageNames: Record<SiteLanguage, string> = { en: 'English', fil: 'Filipino', ceb: 'Cebuano' };
 
 export type PartKey =
   | 'objective'

@@ -19,6 +19,7 @@ const { language, say } = speak(Astro.url);
 const words = say({
   en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, pick: 'Pick a lesson and start.', exams: 'Practice exams', waiting: 'Still to be written' },
   fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, pick: 'Pumili ng aralin at magsimula.', exams: 'Mga pagsusulit', waiting: 'Isusulat pa' },
+  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, pick: 'Pagpili og leksyon ug sugdi.', exams: 'Mga pasulit', waiting: 'Isulat pa' },
 });
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
 const exams = (await getExams()).filter((e) => e.level === level.id);

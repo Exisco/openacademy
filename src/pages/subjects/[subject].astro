@@ -25,6 +25,11 @@ const words = say({
     all: 'Lahat ng asignatura', pick: 'Hanapin ang grade mo, saka pumili ng paksa.', soon: 'Malapit na', minutes: 'minuto',
     science: 'Nagiging hiwalay na asignatura ang Agham sa Grade 3. Dinadala ito ng mga araling ito sa ibang asignatura.',
   },
+  ceb: {
+    description: `Libreng mga leksyon sa ${name} sumala sa grade ug hilisgutan. Dili kinahanglan og account.`,
+    all: 'Tanang asignatura', pick: 'Pangitaa ang imong grade, dayon pagpili og hilisgutan.', soon: 'Hapit na', minutes: 'ka minuto',
+    science: 'Mahimong bulag nga asignatura ang Siyensya sa Grade 3. Gidala kini niining mga leksyona ngadto sa ubang asignatura.',
+  },
 });
 const lessons = await getLessons();
 /** Grades 1 and 2 have no Science subject, so its page points to the lessons that carry science ideas. */

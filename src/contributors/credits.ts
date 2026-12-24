@@ -1,5 +1,5 @@
 /** Joins lessons and exams to the people who wrote and reviewed them. */
-import { levels, type Language } from '../curriculum/levels';
+import { levels, type Language, type SiteLanguage } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
 
 export interface Contributor { id: string; name: string; team: boolean; ai: boolean; href: string }
@@ -57,16 +57,21 @@ export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
     .sort((a, b) => Number(a.person.ai) - Number(b.person.ai) || Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
 }
 
+const counted: Record<SiteLanguage, { lesson: (n: number) => string; exam: (n: number) => string; and: string }> = {
+  en: { lesson: (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, exam: (n) => `${n} ${n === 1 ? 'exam' : 'exams'}`, and: 'and' },
+  fil: { lesson: (n) => `${n} aralin`, exam: (n) => `${n} pagsusulit`, and: 'at' },
+  ceb: { lesson: (n) => `${n} ka leksyon`, exam: (n) => `${n} ka pasulit`, and: 'ug' },
+};
+
 /** "2 lessons and 1 exam" */
-export function countWorks(works: Pick<Work, 'kind'>[], language: Language = 'en'): string {
-  const name = (kind: Work['kind'], n: number) =>
-    language === 'fil' ? { lesson: 'aralin', exam: 'pagsusulit' }[kind] : `${kind}${n === 1 ? '' : 's'}`;
+export function countWorks(works: Pick<Work, 'kind'>[], language: SiteLanguage = 'en'): string {
+  const words = counted[language];
   return (['lesson', 'exam'] as const)
     .map((kind) => ({ kind, n: works.filter((w) => w.kind === kind).length }))
     .filter(({ n }) => n)
-    .map(({ kind, n }) => `${n} ${name(kind, n)}`)
-    .join(language === 'fil' ? ' at ' : ' and ');
+    .map(({ kind, n }) => words[kind](n))
+    .join(` ${words.and} `);
 }
 
-export const longDate = (date: Date, language: Language = 'en') => date.toLocaleDateString(`${language}-PH`, { dateStyle: 'long', timeZone: 'UTC' });
+export const longDate = (date: Date, language: SiteLanguage = 'en') => date.toLocaleDateString(`${language}-PH`, { dateStyle: 'long', timeZone: 'UTC' });
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);

@@ -1,19 +1,21 @@
 ---
 /**
- * Opens this same page in the other language. These are plain links, so they work without a script.
+ * Opens this same page in another language. These are plain links, so they work without a script.
  *
  * public/language.js adds the memory. It keeps the choice on this device, and loads before a page is
- * drawn so that nobody sees the other language first. It looks again on `pageshow`, because a phone's
+ * drawn so that nobody sees the wrong language first. It looks again on `pageshow`, because a phone's
  * Back button can return to a page kept from before the choice. A new choice takes the page's place in
- * the history, so Back never leads to the same page in the other language. If storage is blocked, the
+ * the history, so Back never leads to the same page in another language. If storage is blocked, the
  * address decides.
  */
-import { languageNames, type Language } from '../curriculum/levels';
-interface Props { current: Language; addresses: Record<Language, string> }
+import { speak } from '../config/language';
+import { languageNames, siteLanguages, type SiteLanguage } from '../curriculum/levels';
+interface Props { current: SiteLanguage; addresses: Record<SiteLanguage, string> }
 const { current, addresses } = Astro.props;
+const { say } = speak(Astro.url);
 ---
-<ul class="language-switch" aria-label={current === 'fil' ? 'Wika ng site' : 'Site language'}>
-  {(['en', 'fil'] as const).map((language) => (
+<ul class="language-switch" aria-label={say({ en: 'Site language', fil: 'Wika ng site', ceb: 'Pinulongan sa site' })}>
+  {siteLanguages.map((language) => (
     <li><a href={addresses[language]} lang={language} aria-current={language === current ? 'true' : undefined}>{languageNames[language]}</a></li>
   ))}
 </ul>

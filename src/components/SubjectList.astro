@@ -14,6 +14,7 @@ const { language, to, say } = speak(Astro.url);
 const words = say({
   en: { to: 'to', none: 'lessons coming soon', count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`) },
   fil: { to: 'hanggang', none: 'malapit na ang mga aralin', count: (n: number) => `${n} aralin` },
+  ceb: { to: 'hangtod', none: 'hapit na ang mga leksyon', count: (n: number) => `${n} ka leksyon` },
 });
 const pictures: Record<string, string> = {
   mathematics: 'shapes triangle square circle',

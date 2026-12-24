@@ -1,51 +1,56 @@
-/** Checks that the Filipino site is complete and stays in Filipino. */
+/** Checks that the site is complete in every language and stays in the one the reader chose. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { hasFilipino } from '../../src/config/language';
+import { isTranslated, pathIn, translations } from '../../src/config/language';
+import { siteLanguages } from '../../src/curriculum/levels';
 
 const read = (page: string) => readFileSync(join('dist', page), 'utf8');
 const all = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
-const filipino = all.filter((f) => f.startsWith('fil/'));
 const address = (page: string) => `/${page.replace(/index\.html$/, '')}`;
-const english = all.filter((f) => !f.startsWith('fil/') && hasFilipino(address(f)));
+const english = all.filter((f) => !translations.some((language) => f.startsWith(`${language}/`)) && isTranslated(address(f)));
 
-it('has a Filipino page for every public page', () => {
+it.each(translations)('has a page in "%s" for every public page', (language) => {
   expect(english.length).toBeGreaterThan(0);
-  expect(filipino.map((f) => f.slice('fil/'.length)).sort()).toEqual([...english].sort());
+  const translated = all.filter((f) => f.startsWith(`${language}/`));
+  expect(translated.map((f) => f.slice(`${language}/`.length)).sort()).toEqual([...english].sort());
 });
 
 describe.each(english)('%s', (page) => {
   const en = read(page);
-  const fil = read(`fil/${page}`);
 
-  it('says which language it is in and links to the other', () => {
-    for (const [html, language] of [[en, 'en'], [fil, 'fil']]) {
+  it('says which language it is in and links to the others', () => {
+    for (const language of siteLanguages) {
+      const html = language === 'en' ? en : read(`${language}/${page}`);
       expect(html).toContain(`<html lang="${language}">`);
       expect(html).toContain('<script src="/language.js">');
-      for (const [each, href] of [['en', address(page)], ['fil', address(`fil/${page}`)]]) {
+      for (const each of siteLanguages) {
+        const href = pathIn(each, address(page));
         expect(html).toContain(`<a href="${href}" lang="${each}"`);
-        if (each !== language) expect(html).toContain(`<link rel="alternate" hreflang="${each}" href="${href}">`);
+        expect(html.includes(`<link rel="alternate" hreflang="${each}" href="${href}">`)).toBe(each !== language);
       }
     }
   });
 
-  it('links only to Filipino pages from the Filipino one, except where there is no Filipino', () => {
-    const links = [...fil.replace(/<ul class="language-switch".*?<\/ul>/s, '').matchAll(/<a\s[^>]*?href="(\/[^"]*)"/g)].map((m) => m[1]);
-    expect(links.filter((href) => !href.startsWith('/fil/') && hasFilipino(href))).toEqual([]);
+  it.each(translations)('links only to "%s" pages from its own, except where there is no translation', (language) => {
+    const html = read(`${language}/${page}`).replace(/<ul class="language-switch".*?<\/ul>/s, '');
+    const links = [...html.matchAll(/<a\s[^>]*?href="(\/[^"]*)"/g)].map((m) => m[1]);
+    expect(links.filter((href) => !href.startsWith(`/${language}/`) && isTranslated(href))).toEqual([]);
     for (const href of links) expect(existsSync(join('dist', href.split('#')[0], 'index.html')), href).toBe(true);
   });
 
   // A lesson's title and description come from the lesson, which keeps its own language. A contributor's title is a name.
-  it.skipIf(/^lessons\//.test(page))('has its own Filipino title and description', () => {
+  it.skipIf(/^lessons\//.test(page))('has its own title and description in every language', () => {
     const description = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)![1];
     const title = (html: string) => html.match(/<title>([^<]*)</)![1];
-    expect(description(fil)).not.toBe(description(en));
-    if (!/^(contributors\/.+\/|subjects\/filipino\/)/.test(page)) expect(title(fil)).not.toBe(title(en));
+    const translated = translations.map((language) => read(`${language}/${page}`));
+    expect(new Set([en, ...translated].map(description)).size).toBe(siteLanguages.length);
+    // Filipino and Cebuano share some titles, such as "Matematika".
+    if (!/^(contributors\/.+\/|subjects\/filipino\/)/.test(page)) for (const html of translated) expect(title(html)).not.toBe(title(en));
   });
 });
 
-it('names the same companies in both versions of what we count', () => {
-  const [en, fil] = [read('what-we-count/index.html'), read('fil/what-we-count/index.html')];
-  for (const company of ['Google', 'Firebase', 'Cloudflare']) expect(fil.includes(company), company).toBe(en.includes(company));
+it.each(translations)('names the same companies in "%s" as in the English of what we count', (language) => {
+  const [en, other] = [read('what-we-count/index.html'), read(`${language}/what-we-count/index.html`)];
+  for (const company of ['Google', 'Firebase', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
 });

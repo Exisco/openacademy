@@ -11,5 +11,5 @@ const { language, to, say } = speak(Astro.url);
   <Heading class="card-title" lang={lesson.plan.language}><a class="card-link" href={to(lessonUrl(lesson.plan.id))}>{lesson.plan.title}</a></Heading>
   <p class="label">{showLevel && `${getLevel(lesson.plan.level).name} · `}{languageIn(language, lesson.plan.language)}</p>
   <p class="card-desc" lang={lesson.plan.language}>{lesson.parts.objective}</p>
-  <p class="card-meta mt-auto"><span>{lesson.facts.minutes} {say({ en: 'minutes', fil: 'minuto' })}</span><span lang={lesson.plan.language}>{lesson.facts.materials}</span></p>
+  <p class="card-meta mt-auto"><span>{lesson.facts.minutes} {say({ en: 'minutes', fil: 'minuto', ceb: 'ka minuto' })}</span><span lang={lesson.plan.language}>{lesson.facts.materials}</span></p>
 </li>

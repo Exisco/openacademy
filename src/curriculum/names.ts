@@ -3,61 +3,112 @@
  * they stay in the language the lesson is taught in.
  */
 import { basisOf, getSubject, scienceIdeas, type PlannedLesson, type Subject } from './catalogue';
-import { getLevel, languageNames, type Language, type Level } from './levels';
+import { getLevel, languageNames, type Language, type Level, type SiteLanguage } from './levels';
 
-const subjectsFil: Record<string, { name: string; about?: string }> = {
-  mathematics: { name: 'Matematika' },
-  science: { name: 'Agham' },
-  'reading-and-literacy': { name: 'Pagbasa at Literasi' },
-  english: { name: 'Ingles' },
-  filipino: { name: 'Filipino' },
-  'life-skills': {
-    name: 'Kasanayan sa Buhay',
-    about: 'Mabuting asal at pagpapahalaga, batay sa Good Manners and Right Conduct (GMRC) ng DepEd, at mga sarili naming paksa tungkol sa wastong paghawak ng pera.',
+type Names<T> = Record<Exclude<SiteLanguage, 'en'>, Record<string, T>>;
+
+const subjects: Names<{ name: string; about?: string }> = {
+  fil: {
+    mathematics: { name: 'Matematika' },
+    science: { name: 'Agham' },
+    'reading-and-literacy': { name: 'Pagbasa at Literasi' },
+    english: { name: 'Ingles' },
+    filipino: { name: 'Filipino' },
+    'life-skills': {
+      name: 'Kasanayan sa Buhay',
+      about: 'Mabuting asal at pagpapahalaga, batay sa Good Manners and Right Conduct (GMRC) ng DepEd, at mga sarili naming paksa tungkol sa wastong paghawak ng pera.',
+    },
+  },
+  ceb: {
+    mathematics: { name: 'Matematika' },
+    science: { name: 'Siyensya' },
+    'reading-and-literacy': { name: 'Pagbasa ug Literasi' },
+    english: { name: 'Iningles' },
+    filipino: { name: 'Filipino' },
+    'life-skills': {
+      name: 'Kahanas sa Kinabuhi',
+      about: 'Maayong pamatasan ug mga hiyas, gibase sa Good Manners and Right Conduct (GMRC) sa DepEd, ug kaugalingon namong mga hilisgutan bahin sa hustong pagdumala sa kwarta.',
+    },
   },
 };
-const groupsFil: Record<string, string> = {
-  'Good manners and values': 'Mabuting asal at pagpapahalaga',
-  'Financial literacy': 'Wastong paghawak ng pera',
+const groups: Names<string> = {
+  fil: {
+    'Good manners and values': 'Mabuting asal at pagpapahalaga',
+    'Financial literacy': 'Wastong paghawak ng pera',
+  },
+  ceb: {
+    'Good manners and values': 'Maayong pamatasan ug mga hiyas',
+    'Financial literacy': 'Hustong pagdumala sa kwarta',
+  },
 };
-const scienceIdeasFil: Record<string, string> = {
-  'how-long-is-the-leaf': 'Pagmamasid at pagsukat ng mga halaman',
-  'our-week-of-weather': 'Pagmamasid at pagtatala ng panahon',
-  'paano-tumutubo-ang-munggo': 'Ang kailangan ng halaman para tumubo',
-  'how-tall-is-my-plant': 'Ang pagbabago ng halaman habang lumalaki',
-  'from-egg-to-butterfly': 'Ang pagbabago ng paruparo habang lumalaki',
-  'words-for-finding-out': 'Paggamit ng mga pandama sa pagmamasid',
+const ideas: Names<string> = {
+  fil: {
+    'how-long-is-the-leaf': 'Pagmamasid at pagsukat ng mga halaman',
+    'our-week-of-weather': 'Pagmamasid at pagtatala ng panahon',
+    'paano-tumutubo-ang-munggo': 'Ang kailangan ng halaman para tumubo',
+    'how-tall-is-my-plant': 'Ang pagbabago ng halaman habang lumalaki',
+    'from-egg-to-butterfly': 'Ang pagbabago ng paruparo habang lumalaki',
+    'words-for-finding-out': 'Paggamit ng mga pandama sa pagmamasid',
+  },
+  ceb: {
+    'how-long-is-the-leaf': 'Pag-obserbar ug pagsukod sa mga tanom',
+    'our-week-of-weather': 'Pag-obserbar ug pagtala sa panahon',
+    'paano-tumutubo-ang-munggo': 'Ang gikinahanglan sa tanom aron motubo',
+    'how-tall-is-my-plant': 'Ang kausaban sa tanom samtang nagdako',
+    'from-egg-to-butterfly': 'Ang kausaban sa alibangbang samtang nagdako',
+    'words-for-finding-out': 'Paggamit sa mga igbalati sa pag-obserbar',
+  },
+};
+const words = {
+  en: { term: 'Term', ages: 'Ages', to: 'to', english: 'English' },
+  fil: { term: 'Termino', ages: 'Edad', to: 'hanggang', english: 'Ingles' },
+  ceb: { term: 'Termino', ages: 'Edad', to: 'hangtod', english: 'Iningles' },
 };
 
-/** Stops the build when a new subject, group or idea has no Filipino name yet. */
-function inFilipino<T>(names: Record<string, T>, key: string): T {
-  if (!names[key]) throw new Error(`"${key}" has no Filipino name in src/curriculum/names.ts`);
-  return names[key];
+/** Stops the build when a new subject, group or idea has no name in this language yet. */
+function translated<T>(names: Names<T>, language: SiteLanguage, key: string, english: T): T {
+  if (language === 'en') return english;
+  const name = names[language][key];
+  if (!name) throw new Error(`"${key}" has no "${language}" name in src/curriculum/names.ts`);
+  return name;
 }
 
-export const subjectIn = (language: Language, id: string): Pick<Subject, 'name' | 'about'> =>
-  language === 'fil' ? inFilipino(subjectsFil, id) : getSubject(id);
+export const subjectIn = (language: SiteLanguage, id: string): Pick<Subject, 'name' | 'about'> => translated(subjects, language, id, getSubject(id));
 
-export const groupIn = (language: Language, group: string) => (language === 'fil' ? inFilipino(groupsFil, group) : group);
+export const groupIn = (language: SiteLanguage, group: string) => translated(groups, language, group, group);
 
-export const scienceIdeaIn = (language: Language, planId: string): string | undefined =>
-  scienceIdeas[planId] && (language === 'fil' ? inFilipino(scienceIdeasFil, planId) : scienceIdeas[planId]);
+export const scienceIdeaIn = (language: SiteLanguage, planId: string): string | undefined =>
+  scienceIdeas[planId] && translated(ideas, language, planId, scienceIdeas[planId]);
 
-export const termIn = (language: Language, term: number) => (language === 'fil' ? `Termino ${term}` : `Term ${term}`);
+export const termIn = (language: SiteLanguage, term: number) => `${words[language].term} ${term}`;
 
 /** "Ages 6 to 7" */
-export const agesIn = (language: Language, { ages }: Level) =>
-  language === 'fil' ? ages.replace(/^Ages? /, 'Edad ').replace(' to ', ' hanggang ') : ages;
+export const agesIn = (language: SiteLanguage, { ages }: Level) =>
+  language === 'en' ? ages : ages.replace(/^Ages?/, words[language].ages).replace(' to ', ` ${words[language].to} `);
 
-export const languageIn = (language: Language, named: Language) => (language === 'fil' && named === 'en' ? 'Ingles' : languageNames[named]);
+export const languageIn = (language: SiteLanguage, named: Language) => (named === 'en' ? words[language].english : languageNames[named]);
 
 /** DepEd's competencies are kept in the language we have them in: Filipino for that subject, English for the rest. */
 export const competencyLanguage = ({ subject }: PlannedLesson): Language => (subject === 'filipino' ? 'fil' : 'en');
 
-export function basisIn(language: Language, plan: PlannedLesson): string {
+const basis = {
+  fil: {
+    own: 'Sarili naming paksa ito. Hindi ito itinapat sa kasanayan ng DepEd.',
+    from: (grade: string, subject: string) => `Batay sa MATATAG curriculum ng DepEd para sa ${grade} ${subject}`,
+    translated: 'Nasa Filipino ang kasanayang ito sa DepEd. Salin namin ang Ingles na narito.',
+  },
+  ceb: {
+    own: 'Kaugalingon namong hilisgutan kini. Wala kini ipares sa kahanas sa DepEd.',
+    from: (grade: string, subject: string) => `Gibase sa MATATAG curriculum sa DepEd para sa ${grade} ${subject}`,
+    translated: 'Naa sa Filipino kining kahanasa sa DepEd. Kami ang naghubad sa Iningles nga naa dinhi.',
+  },
+};
+
+export function basisIn(language: SiteLanguage, plan: PlannedLesson): string {
   if (language === 'en') return basisOf(plan);
-  if (plan.ownTopic) return 'Sarili naming paksa ito. Hindi ito itinapat sa kasanayan ng DepEd.';
+  const say = basis[language];
+  if (plan.ownTopic) return say.own;
   const { officialName, translated } = getSubject(plan.subject);
   const details = [plan.term && termIn(language, plan.term), plan.competency.code].filter(Boolean).map((d) => `, ${d}`).join('');
-  return `Batay sa MATATAG curriculum ng DepEd para sa ${getLevel(plan.level).name} ${officialName ?? subjectIn(language, plan.subject).name}${details}.${translated ? ' Nasa Filipino ang kasanayang ito sa DepEd. Salin namin ang Ingles na narito.' : ''}`;
+  return `${say.from(getLevel(plan.level).name, officialName ?? subjectIn(language, plan.subject).name)}${details}.${translated ? ` ${say.translated}` : ''}`;
 }
