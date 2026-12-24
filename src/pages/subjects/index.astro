@@ -1,13 +1,20 @@
 ---
 import Contribute from '../../components/Contribute.astro';
 import SubjectList from '../../components/SubjectList.astro';
+import { speak } from '../../config/language';
 import Base from '../../layouts/Base.astro';
+
+const { say } = speak(Astro.url);
+const words = say({
+  en: { title: 'Subjects', description: 'Free lessons by subject for Grades 1 to 6. No account needed.', ask: 'What do you want to learn today?' },
+  fil: { title: 'Mga asignatura', description: 'Mga libreng aralin ayon sa asignatura para sa Grade 1 hanggang 6. Hindi kailangan ng account.', ask: 'Ano ang gusto mong matutuhan ngayon?' },
+});
 ---
-<Base title="Subjects" description="Free lessons by subject for Grades 1 to 6. No account needed.">
+<Base title={words.title} description={words.description}>
   <div class="masthead py-10!">
     <div class="container-page">
-      <h1 class="masthead-title">Subjects</h1>
-      <p class="masthead-lede">What do you want to learn today?</p>
+      <h1 class="masthead-title">{words.title}</h1>
+      <p class="masthead-lede">{words.ask}</p>
     </div>
   </div>
   <div class="container-page py-10 md:py-12"><SubjectList /></div>

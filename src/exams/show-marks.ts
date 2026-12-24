@@ -2,6 +2,7 @@
 import { clearMarks, loadMarks } from './device-memory';
 
 const labels = [...document.querySelectorAll<HTMLElement>('[data-marks-for]')];
+const inFilipino = document.documentElement.lang === 'fil';
 const clear = document.getElementById('clear-marks');
 
 function show() {
@@ -9,7 +10,7 @@ function show() {
   for (const label of labels) {
     const marks = saved[label.dataset.marksFor!];
     label.hidden = !marks;
-    if (marks) label.textContent = `Last time: ${marks.right} out of ${marks.total}`;
+    if (marks) label.textContent = inFilipino ? `Huling marka: ${marks.right} sa ${marks.total}` : `Last time: ${marks.right} out of ${marks.total}`;
   }
   if (clear) clear.hidden = !Object.keys(saved).length;
 }

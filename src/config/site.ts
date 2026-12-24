@@ -6,6 +6,12 @@ export const site = {
     'Free lessons for Filipino children, by grade. No account needed. Read them on a phone or print them.',
 } as const;
 
+export const siteFil = {
+  tagline: 'Libreng aralin para sa bawat batang Pilipino',
+  description:
+    'Mga libreng aralin para sa mga batang Pilipino, ayon sa grade. Hindi kailangan ng account. Basahin sa telepono o i-print.',
+} as const;
+
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */
 export const dataContact: { name: string; email: string } | null = null;
 

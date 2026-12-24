@@ -58,13 +58,15 @@ export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
 }
 
 /** "2 lessons and 1 exam" */
-export function countWorks(works: Pick<Work, 'kind'>[]): string {
+export function countWorks(works: Pick<Work, 'kind'>[], language: Language = 'en'): string {
+  const name = (kind: Work['kind'], n: number) =>
+    language === 'fil' ? { lesson: 'aralin', exam: 'pagsusulit' }[kind] : `${kind}${n === 1 ? '' : 's'}`;
   return (['lesson', 'exam'] as const)
     .map((kind) => ({ kind, n: works.filter((w) => w.kind === kind).length }))
     .filter(({ n }) => n)
-    .map(({ kind, n }) => `${n} ${kind}${n === 1 ? '' : 's'}`)
-    .join(' and ');
+    .map(({ kind, n }) => `${n} ${name(kind, n)}`)
+    .join(language === 'fil' ? ' at ' : ' and ');
 }
 
-export const longDate = (date: Date) => date.toLocaleDateString('en-PH', { dateStyle: 'long', timeZone: 'UTC' });
+export const longDate = (date: Date, language: Language = 'en') => date.toLocaleDateString(`${language}-PH`, { dateStyle: 'long', timeZone: 'UTC' });
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);

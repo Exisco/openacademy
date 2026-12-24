@@ -1,30 +1,52 @@
 ---
+import { speak } from '../config/language';
 import type { Level } from '../curriculum/levels';
 /** With a level, the words name that grade and the request form opens with it filled in. */
 interface Props { compact?: boolean; level?: Level }
 const { compact = false, level } = Astro.props;
+const { say } = speak(Astro.url);
 const request = `/teachers/#request${level ? `-${level.id}` : ''}`;
+const words = say({
+  en: {
+    teach: `Do you teach${level ? ` ${level.name}` : ''}?`,
+    compact: 'Help us write and check lessons like this one. We welcome teachers, reviewers and other education professionals.',
+    help: 'Help build these lessons',
+    write: level ? `Help us write the next ${level.name} lesson.` : "We're looking for teachers to write lessons.",
+    check: 'We also need experienced teachers, subject specialists and other education professionals to check lessons. Tell us who you are. We check each request before we send an invitation.',
+    ask: 'Ask for an invitation',
+    code: 'I have a code',
+    facts: ["It's volunteer work, done outside class hours.", "You don't need a DepEd email.", "Lessons never include a learner's name, photo or work."],
+  },
+  fil: {
+    teach: `Nagtuturo ka ba${level ? ` ng ${level.name}` : ''}?`,
+    compact: 'Tulungan kaming sumulat at sumuri ng mga araling tulad nito. Bukas ito sa mga guro, tagasuri at iba pang propesyonal sa edukasyon. Nasa Ingles pa ang form.',
+    help: 'Tumulong sa paggawa ng mga aralin',
+    write: level ? `Tulungan kaming isulat ang susunod na aralin sa ${level.name}.` : 'Naghahanap kami ng mga gurong magsusulat ng mga aralin.',
+    check: 'Kailangan din namin ng mga bihasang guro, espesyalista sa asignatura at iba pang propesyonal sa edukasyon na susuri ng mga aralin. Magpakilala sa amin. Sinusuri namin ang bawat kahilingan bago kami magpadala ng imbitasyon. Nasa Ingles pa ang form.',
+    ask: 'Humingi ng imbitasyon',
+    code: 'May code na ako',
+    facts: ['Boluntaryo ang gawaing ito, sa labas ng oras ng klase.', 'Hindi kailangan ng DepEd email.', 'Walang pangalan, larawan o gawa ng mag-aaral sa mga aralin.'],
+  },
+});
 ---
 {compact ? (
   <aside class="no-print mt-10 border-t border-rule pt-6">
-    <h2 class="text-title font-semibold">Do you teach{level && ` ${level.name}`}?</h2>
-    <p class="mt-2 max-w-[60ch] text-body">Help us write and check lessons like this one. We welcome teachers, reviewers and other education professionals. <a class="link" href={request}>Ask for an invitation</a>.</p>
+    <h2 class="text-title font-semibold">{words.teach}</h2>
+    <p class="mt-2 max-w-[60ch] text-body">{words.compact} <a class="link" href={request}>{words.ask}</a>.</p>
   </aside>
 ) : (
   <section aria-labelledby="contribute-title" class="border-t border-rule bg-paper-2 py-12 md:py-16">
     <div class="container-page grid gap-8 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h2 id="contribute-title" class="text-section font-semibold">{level ? `Do you teach ${level.name}?` : 'Help build these lessons'}</h2>
-        <p class="mt-3 max-w-[55ch] text-body">{level ? `Help us write the next ${level.name} lesson.` : "We're looking for teachers to write lessons."} We also need experienced teachers, subject specialists and other education professionals to check lessons. Tell us who you are. We check each request before we send an invitation.</p>
+        <h2 id="contribute-title" class="text-section font-semibold">{level ? words.teach : words.help}</h2>
+        <p class="mt-3 max-w-[55ch] text-body">{words.write} {words.check}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn" href={request}>Ask for an invitation</a>
-          <a class="btn btn-ghost" href="/teachers/#join">I have a code</a>
+          <a class="btn" href={request}>{words.ask}</a>
+          <a class="btn btn-ghost" href="/teachers/#join">{words.code}</a>
         </div>
       </div>
       <ul class="self-start divide-y divide-rule border-y border-rule text-body">
-        <li class="py-3">It's volunteer work, done outside class hours.</li>
-        <li class="py-3">You don't need a DepEd email.</li>
-        <li class="py-3">Lessons never include a learner's name, photo or work.</li>
+        {words.facts.map((fact) => <li class="py-3">{fact}</li>)}
       </ul>
     </div>
   </section>

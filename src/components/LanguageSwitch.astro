@@ -1,0 +1,19 @@
+---
+/**
+ * Opens this same page in the other language. These are plain links, so they work without a script.
+ *
+ * public/language.js adds the memory. It keeps the choice on this device, and loads before a page is
+ * drawn so that nobody sees the other language first. It looks again on `pageshow`, because a phone's
+ * Back button can return to a page kept from before the choice. A new choice takes the page's place in
+ * the history, so Back never leads to the same page in the other language. If storage is blocked, the
+ * address decides.
+ */
+import { languageNames, type Language } from '../curriculum/levels';
+interface Props { current: Language; addresses: Record<Language, string> }
+const { current, addresses } = Astro.props;
+---
+<ul class="language-switch" aria-label={current === 'fil' ? 'Wika ng site' : 'Site language'}>
+  {(['en', 'fil'] as const).map((language) => (
+    <li><a href={addresses[language]} lang={language} aria-current={language === current ? 'true' : undefined}>{languageNames[language]}</a></li>
+  ))}
+</ul>
