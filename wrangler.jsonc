@@ -13,6 +13,8 @@
   },
   // Found by its name in the owner's account, so no ID is needed here. Tables are in migrations/.
   "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
+  // Cloudflare builds a preview of each pull request, and refuses to without this. Empty, so a preview has no database and counts nothing.
+  "previews": {},
   // Off, because a log entry holds the visitor's internet address and the time, and /what-we-count/ promises we keep neither.
   // One address can't be left out, so this covers all of /api/. The dashboard still shows how many requests failed.
   "observability": { "enabled": false }
