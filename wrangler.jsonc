@@ -2,12 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "openacademy",
   "compatibility_date": "2026-12-17",
-  // Only files, no code of ours, so a page can't fail because a server did. Headers are in public/_headers.
+  "main": "src/api/worker.ts",
+  // Pages are only files, so a page can't fail because our code did. Their headers are in public/_headers.
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
-  // Cloudflare builds a preview of each pull request, and refuses to without this.
-  "previews": {}
+  // Found by its name in the owner's account, so no ID is needed here. Tables are in migrations/.
+  "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
+  // Cloudflare builds a preview of each pull request, and refuses to without this. Empty, so a preview has no database and counts nothing.
+  "previews": {},
+  // Off, because a log entry holds the visitor's internet address and the time, and /what-we-count/ promises we keep neither.
+  // One address can't be left out, so this covers all of /api/. The dashboard still shows how many requests failed.
+  "observability": { "enabled": false }
 }

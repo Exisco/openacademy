@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: the code for Phase 1 is written. The first deployment waits for the Cloudflare account. Later phases are plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: the code for Phases 1 and 2 is written. The first deployment waits for the Cloudflare account. Later phases are plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -41,7 +41,7 @@ The public pages do not need server rendering, so the Astro output stays static.
 
 Cloudflare now recommends its `cf` CLI, so we tried version 1.3.0 on 2026-12-23. For Astro, `cf init` adds the server adapter and a Worker that runs our code. Without the adapter, `cf build` stops because it finds no build output. Both go against "Keep the site static". Wrangler publishes the `dist` folder as it is, with one small file, `wrangler.jsonc`.
 
-Look at `cf` again when Phase 2 adds a Worker. `cf migrate` converts a Wrangler configuration.
+We kept Wrangler in Phase 2, because the Worker is one small file beside the static site. Look at `cf` again in Phase 3. `cf migrate` converts a Wrangler configuration.
 
 ### Keep the current sign-up
 
@@ -72,7 +72,7 @@ An approver can see that link, so this step is temporary. Phase 6 removes it. An
 
 ## Database
 
-Create one D1 database with the `apac` location hint. Keep the schema in numbered files in `migrations/`.
+Create one D1 database named `openacademy` with the `apac` location hint. Wrangler finds it by that name, so its ID is not in the repository. Keep the schema in numbered files in `migrations/`.
 
 | Table | Main columns | Rules |
 | --- | --- | --- |
@@ -135,7 +135,8 @@ Also add these controls:
 `src/pages/what-we-count.astro` promises no cookies for learners, no stored IP addresses and no list of the times of tries.
 
 - Set cookies only in the teacher area.
-- Turn on Workers Logs and Traces, as Cloudflare recommends, but keep `/api/count` out of both. A log entry for each count makes a list of those times. If one route cannot be excluded, turn off automatic request logs and traces, and log errors only.
+- Keep Workers Logs and Traces off. A log entry for each count makes a list of those times, with the visitor's IP address in its headers. One route cannot be excluded. The dashboard still shows the number of requests and errors. Before Phase 3 turns on logs for the teacher routes, find a way to leave `/api/count` out, for example a second Worker.
+- D1 can restore the database to any minute of the last 7 days, or 30 on the paid plan. It holds totals only, and the "What we count" page says that older copies exist.
 - Never log names, email addresses, codes or draft text.
 - Leave Cloudflare Web Analytics off.
 - Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host.
@@ -178,7 +179,11 @@ Exit test: `npm run test:site` passes. A lesson, an exam and a missing page work
 1. Add the Worker entry file and the D1 binding.
 2. Send `/api/*` to the Worker before static files, with `run_worker_first`. Without it, a link that opens an API address can show the 404 page.
 3. Write the first migration.
-4. Build `/api/count` and update `src/usage/count.ts`. Keep the retry after a lost connection.
+4. Build `/api/count` and update `src/usage/count.ts`. Keep the retry after a lost connection. A lesson or exam is known if its page exists.
+5. Add `npm run numbers`, so that the owner can see the totals before Phase 3 brings the approver page.
+6. Test it on Cloudflare's local server, in `tests/site/count.test.ts`.
+
+Previews of other branches have no database, because Wrangler does not pass bindings on to them. They count nothing.
 
 Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 

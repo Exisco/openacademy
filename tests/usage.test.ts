@@ -21,8 +21,7 @@ describe('counting', () => {
     request.mockReset().mockResolvedValue(new Response());
     vi.stubGlobal('fetch', request);
     vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
-    vi.stubEnv('PUBLIC_FIREBASE_PROJECT_ID', 'demo');
-    vi.stubEnv('PUBLIC_FIREBASE_API_KEY', 'key');
+    vi.stubEnv('PROD', true);
     vi.stubEnv('PUBLIC_DEMO', '');
   });
   afterEach(() => {
@@ -34,12 +33,10 @@ describe('counting', () => {
     (await load()).count('lesson', 'count-to-100', 'started');
     expect(request).toHaveBeenCalledOnce();
     const [address, options] = request.mock.calls[0];
-    expect(address).toBe('https://firestore.googleapis.com/v1/projects/demo/databases/(default)/documents:commit?key=key');
+    expect(address).toBe('/api/count');
     expect(Object.keys(options!).sort()).toEqual(['body', 'credentials', 'keepalive', 'method']);
     expect(options!.credentials).toBe('omit');
-    expect(JSON.parse(options!.body as string)).toEqual({
-      writes: [{ transform: { document: 'projects/demo/databases/(default)/documents/lessonCounts/count-to-100', fieldTransforms: [{ fieldPath: 'started', increment: { integerValue: '1' } }] } }],
-    });
+    expect(JSON.parse(options!.body as string)).toEqual({ kind: 'lesson', id: 'count-to-100', total: 'started' });
   });
   it('waits for a connection, then sends once', async () => {
     request.mockRejectedValueOnce(new TypeError('offline'));
@@ -49,8 +46,8 @@ describe('counting', () => {
     page.dispatchEvent(new Event('online'));
     expect(request).toHaveBeenCalledTimes(2);
   });
-  it.each([['in the preview', 'PUBLIC_DEMO', '1'], ['without Firebase settings', 'PUBLIC_FIREBASE_PROJECT_ID', '']])('sends nothing %s', async (_, name, value) => {
-    vi.stubEnv(name, value);
+  it.each([['in the preview', () => vi.stubEnv('PUBLIC_DEMO', '1')], ['while developing', () => vi.stubEnv('PROD', false)]])('sends nothing %s', async (_, set) => {
+    set();
     (await load()).count('lesson', 'count-to-100', 'started');
     expect(request).not.toHaveBeenCalled();
   });
