@@ -23,7 +23,10 @@ afterAll(async () => {
   rmSync(state, { recursive: true, force: true });
 });
 
-const rows = async (table: string) => (await database.env.DB.prepare(`SELECT * FROM ${table} ORDER BY id`).all()).results;
+// Columns are named, because scripts/test-undo.mjs runs these tests on a newer database that may have more of them.
+const columns = { lesson_counts: 'id, started, finished', exam_counts: 'id, not_passed, passed, perfect' };
+const rows = async (table: keyof typeof columns) =>
+  (await database.env.DB.prepare(`SELECT ${columns[table]} FROM ${table} ORDER BY id`).all()).results;
 beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts'));
 
 const [exam] = readdirSync('dist/exams', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
