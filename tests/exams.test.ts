@@ -2,8 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { draw, drawExam } from '../src/exams/drawing';
-import { examSchema } from '../src/exams/format';
+import { getPlannedLesson } from '../src/curriculum/catalogue';
+import { examProblems, examSchema } from '../src/exams/format';
 import { bandFor, countRight, markAnswers } from '../src/exams/marking';
+import { starterExam } from '../src/exams/starter';
 import { renderLessonText } from '../src/lessons/render';
 import { workOut } from './work-out-answers';
 
@@ -56,10 +58,35 @@ describe('exam rules', () => {
   it('refuse a mixed exam across grades', () => expect(accepted(mixed('count-to-100', '24-hour-time'))).toBe(false));
 });
 
+describe('the starter for a new lesson', () => {
+  const starter = starterExam(getPlannedLesson('make-ten'));
+  const fill = (text: string) => {
+    let n = 10;
+    return text
+      .replace('author: ""', 'author: mulat')
+      .replace('aiUse: ""', 'aiUse: drafted')
+      .replaceAll('name: ""', 'name: "Count"')
+      .replace(/ask: ""\n( +)choices: .+\n +answer: ""\n +why: ""/g, (_, gap) => `ask: "After ${++n}?"\n${gap}choices: ["1", "2", "3"]\n${gap}answer: "2"\n${gap}why: "Count."`);
+  };
+  it('is a complete exam once its blanks are filled in', () => {
+    expect(fill(starter).replace(/^#.*$/gm, '')).not.toContain('""');
+    expect(examProblems(parse(fill(starter)))).toEqual([]);
+  });
+  it('is refused until then, naming each blank', () => {
+    const problems = examProblems(parse(starter)).join('\n');
+    for (const place of ['author', 'aiUse', 'concepts.0.name', 'concepts.1.questions.5.why']) expect(problems).toContain(`${place}: `);
+    expect(examProblems(parse(fill(starter).replace('"Count."', '""')))).toHaveLength(1);
+  });
+});
+
 const folder = 'src/content/exams';
 const files = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.yaml'));
 describe.each(files)('%s', (file) => {
-  const exam = examSchema.parse(parse(readFileSync(`${folder}/${file}`, 'utf8')));
+  const data = parse(readFileSync(`${folder}/${file}`, 'utf8'));
+  const problems = examProblems(data);
+  it('follows the exam rules, with no blanks', () => expect(problems).toEqual([]));
+  if (problems.length) return;
+  const exam = examSchema.parse(data);
   const all = exam.concepts.flatMap((c) => c.questions.map((q) => ({ ...q, plan: 'plan' in exam ? exam.plan : c.plan! })));
 
   it('is named after its lesson and draws every picture', () => {
