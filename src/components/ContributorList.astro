@@ -1,26 +1,42 @@
 ---
 /** Everyone with published work. Says so plainly while no teacher has joined yet. */
+import { speak } from '../config/language';
 import { countWorks, type Profile } from '../contributors/credits';
 interface Props { profiles: Profile[] }
 const { profiles } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'Contributors',
+    about: 'The people who write and review our lessons and practice exams, and the AI helper that drafts some of them. Open a name to see their work.',
+    none: 'No teacher has published or reviewed a lesson here yet. The first one will be listed on this page.',
+    ask: 'Ask for an invitation', helper: ', our AI helper', drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed',
+  },
+  fil: {
+    title: 'Mga kontribyutor',
+    about: 'Ang mga sumusulat at sumusuri ng aming mga aralin at pagsusulit, at ang AI helper na gumagawa ng draft ng ilan sa mga ito. Pumili ng pangalan para makita ang gawa nila.',
+    none: 'Wala pang gurong naglathala o sumuri ng aralin dito. Ililista sa pahinang ito ang una.',
+    ask: 'Humingi ng imbitasyon', helper: ', ang aming AI helper', drafted: 'Gumawa ng draft ng', wrote: 'Sumulat ng', reviewed: 'Sumuri ng',
+  },
+});
 ---
 <div class="masthead py-10!">
   <div class="container-page">
-    <h1 class="masthead-title">Contributors</h1>
-    <p class="masthead-lede">The people who write and review our lessons and practice exams, and the AI helper that drafts some of them. Open a name to see their work.</p>
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="masthead-lede">{words.about}</p>
   </div>
 </div>
 <div class="container-page py-10 md:py-12">
   {profiles.every((p) => p.person.team || p.person.ai) && (
-    <p class="mb-8 max-w-[60ch] text-body">No teacher has published or reviewed a lesson here yet. The first one will be listed on this page. <a class="link" href="/teachers/#request">Ask for an invitation</a>.</p>
+    <p class="mb-8 max-w-[60ch] text-body">{words.none} <a class="link" href="/teachers/#request">{words.ask}</a>.</p>
   )}
   <ul class="divide-y divide-rule border-y border-rule">
     {profiles.map(({ person, wrote, reviewed }) => (
       <li class="grid gap-1 py-4 md:grid-cols-[1fr_1.5fr] md:items-baseline md:gap-6">
-        <h2 class:list={["text-title font-semibold", { byline: person.ai }]}>{person.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link inline-block py-1" href={person.href}>{person.name}</a>{person.ai && ", our AI helper"}</span></h2>
+        <h2 class:list={["text-title font-semibold", { byline: person.ai }]}>{person.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link inline-block py-1" href={to(person.href)}>{person.name}</a>{person.ai && words.helper}</span></h2>
         <p class="flex flex-wrap gap-x-6 text-small">
-          {wrote.length > 0 && <span>{person.ai ? 'Drafted' : 'Wrote'} {countWorks(wrote)}</span>}
-          {reviewed.length > 0 && <span>Reviewed {countWorks(reviewed.map((r) => r.work))}</span>}
+          {wrote.length > 0 && <span>{person.ai ? words.drafted : words.wrote} {countWorks(wrote, language)}</span>}
+          {reviewed.length > 0 && <span>{words.reviewed} {countWorks(reviewed.map((r) => r.work), language)}</span>}
         </p>
       </li>
     ))}

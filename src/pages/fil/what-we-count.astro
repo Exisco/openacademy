@@ -1,0 +1,28 @@
+---
+/** The Filipino of ../what-we-count.astro. Both must say the same things and stay true to src/usage/. */
+import Base from '../../layouts/Base.astro';
+import { passMark } from '../../usage/format';
+---
+<Base title="Ang binibilang namin" description="Binibilang namin kung gaano kadalas ginagamit ang mga aralin at pagsusulit, at hindi kung sino ang gumamit.">
+  <div class="container-narrow py-10 md:py-14">
+    <h1 class="masthead-title">Ang binibilang namin</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">Binibilang namin kung gaano kadalas ginagamit ang mga aralin at pagsusulit para malaman kung alin ang nakatutulong. Wala kaming itinatala tungkol sa kung sino ang gumamit ng mga ito.</p>
+    <div class="prose-oa mt-10">
+      <h2>Ang itinatala namin</h2>
+      <p>Sa bawat aralin, dalawang bilang: kung ilang beses itong sinimulan nang isa-isang hakbang, at kung ilang beses naabot ang huling hakbang.</p>
+      <p>Sa bawat pagsusulit, tatlong bilang: kung ilang pagsubok ang nakakuha ng lahat ng tamang sagot, ilan sa iba pa ang nakakuha ng {passMark}% pataas, at ilan ang mas mababa roon.</p>
+      <p>Kapag nagsimula o natapos ang isang bata, nagdaragdag kami ng 1 sa isa sa mga bilang na ito. Iyon lang ang itinatala namin.</p>
+      <h2>Ang hindi namin itinatala</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Mga pangalan, account, edad, paaralan o lugar.</li>
+        <li>Mga sagot, o ang marka ng kahit sino.</li>
+        <li>Anumang pagkakakilanlan ng telepono o computer, gaya ng cookie o ID. Hindi namin malalaman kung iisang bata ang gumawa ng dalawang pagsubok.</li>
+        <li>Mga internet (IP) address, o listahan ng oras ng mga pagsubok.</li>
+      </ul>
+      <h2>Ang nananatili sa device mo</h2>
+      <p>Natatandaan ng telepono o computer mo ang mga sagot mo hanggang isara mo ang tab. Natatandaan din nito ang mga huli mong marka, kung paano mo gustong magbasa at ang wikang pinili mo. Mabubura mo ang mga marka mo sa <a class="link" href="/fil/exams/">pahina ng mga pagsusulit</a>.</p>
+      <h2>Sino pa ang kasangkot</h2>
+      <p>Cloudflare ang naghahatid ng aming mga pahina. Gaya ng sa kahit anong website, nakararating ang internet address mo sa kompanyang naghahatid ng pahina. Hindi namin ito idinaragdag sa aming mga bilang. Wala kaming ginagamit na patalastas o anumang pansubaybay.</p>
+    </div>
+  </div>
+</Base>

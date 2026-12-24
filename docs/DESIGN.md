@@ -351,7 +351,7 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 - **Site header:** white band with a rule beneath; wordmark is a 36 px navy square tile holding the white mark plus "OpenAcademy" in the Wordmark style (Figtree 700, 22 px). Main nav is Inter 500 14 px ink, hover navy; the current page is navy with a 1 px underline at 0.35em offset and `aria-current="page"`. Phones wrap the nav to a two-column grid below the wordmark. On the landing page the nav is three in-page anchors plus a small primary "Join the pilot" button.
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
-- **Language switch:** two square segmented buttons in a rule-strong frame, each named in its own language; the pressed choice fills navy with white text. Joins the header only once a Filipino interface exists.
+- **Language switch:** two square segmented buttons in a rule-strong frame, each named in its own language; the pressed choice fills navy with white text. Sits after the main nav, and beside the wordmark on phones. Each half is a link to the same page in that language.
 - **Footer:** paper-2 band, three columns (1.4fr 1fr 1fr) from 768 px; a 32 px mark tile with the wordmark in Title at weight 700, column headings in Sub (for example "On this site"); states plainly that the project is independent and not a government website, and credits the BETTERGOV.PH guidelines.
 
 ### Section Header
