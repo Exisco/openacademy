@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openacademy",
+  "compatibility_date": "2026-12-17",
+  // Only files, no code of ours, so a page can't fail because a server did. Headers are in public/_headers.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

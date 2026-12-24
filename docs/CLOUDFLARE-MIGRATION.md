@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: plan only. It changes no code. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: the code for Phase 1 is written. The first deployment waits for the Cloudflare account. Later phases are plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -27,7 +27,7 @@ Browser
 | `firestore.rules` | Permission checks in the Worker |
 | Direct Firestore calls in `src/usage/count.ts` | `POST /api/count` |
 | `firebase-admin` in `scripts/admin.mjs` | D1 queries through the Cloudflare CLI |
-| `firebase deploy` | `cf deploy`, then Workers Builds from GitHub |
+| `firebase deploy` | `wrangler deploy`, then Workers Builds from GitHub |
 
 We use Workers and not Pages, because Cloudflare recommends Workers for new projects. We do not need KV, R2, Queues or Durable Objects.
 
@@ -37,9 +37,11 @@ We use Workers and not Pages, because Cloudflare recommends Workers for new proj
 
 The public pages do not need server rendering, so the Astro output stays static. Requests for static files are free and unlimited. If the Worker or D1 has a fault, a child can still read a lesson.
 
-### Use the `cf` CLI
+### Use Wrangler, not the `cf` CLI
 
-Cloudflare recommends `cf` for projects that have no Wrangler configuration. It supports Astro 7, which this project uses. It keeps its configuration in `cloudflare.config.ts`. `cf` is in beta. If it does not build this project, use the manual Wrangler setup in the Astro guide.
+Cloudflare now recommends its `cf` CLI, so we tried version 1.3.0 on 2026-12-23. For Astro, `cf init` adds the server adapter and a Worker that runs our code. Without the adapter, `cf build` stops because it finds no build output. Both go against "Keep the site static". Wrangler publishes the `dist` folder as it is, with one small file, `wrangler.jsonc`.
+
+Look at `cf` again when Phase 2 adds a Worker. `cf migrate` converts a Wrangler configuration.
 
 ### Keep the current sign-up
 
@@ -147,12 +149,14 @@ Also add these controls:
 
 ### Phase 1: host the static site
 
-1. Run `cf init .` on a branch and read every change that it makes.
-2. Make sure that Astro still builds static files to `dist`.
-3. Set trailing slashes to match `trailingSlash: 'always'`, and serve `404.html` for missing pages.
-4. Move the headers from `firebase.json` to `public/_headers`. Remove the three Google addresses from `connect-src`.
-5. Add `.cloudflare/` to `.gitignore`.
-6. Deploy to a `workers.dev` address.
+1. Add `wrangler.jsonc`, which publishes `dist` with no Worker code.
+2. Set trailing slashes to match `trailingSlash: 'always'`, and serve `404.html` for missing pages.
+3. Move the headers from `firebase.json` to `public/_headers`. Remove the three Google addresses from `connect-src`.
+4. Name Cloudflare as the host on the "What we count" page.
+5. Test the built site on Cloudflare's local server, in `tests/site/cloudflare.test.ts`.
+6. Connect the GitHub repository to Workers Builds and deploy to a `workers.dev` address. The steps are in `README.md`.
+
+From this phase the site can't reach Firebase, so teacher accounts and counts stay off until Phases 2 and 3.
 
 Exit test: `npm run test:site` passes. A lesson, an exam and a missing page work on a phone.
 
