@@ -1,0 +1,142 @@
+---
+/**
+ * Draft privacy notice. Keep it true to the teacher forms (src/teachers/) and what the database holds.
+ * What the Cloudflare version must do to keep these promises is under "Privacy" in docs/CLOUDFLARE-MIGRATION.md.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { dataContact, site } from '../config/site';
+import { inviteDays, type InviteRequest, type Profile } from '../teachers/backend/types';
+
+// A new field on either form fails `npm run check` until it's named here.
+const asked: Record<keyof InviteRequest, string> = {
+  name: 'Your full name',
+  email: 'Your email address',
+  role: 'What you do, such as "I teach now"',
+  interests: 'The grades or subjects you can help with',
+};
+const joined: Record<keyof Profile, string> = {
+  name: 'Your full name',
+  teachingStatus: 'Whether you teach in a public school, teach in a private school, or are retired',
+  region: 'Your region',
+};
+
+const records: { title: string; kept: string[]; why: string; howLong: string; who: string }[] = [
+  {
+    title: 'When you ask for an invitation',
+    kept: [...Object.values(asked), 'When you asked'],
+    why: 'To check who you are, decide if you can join, and answer you.',
+    howLong: 'Until we approve or decline your request, and never more than 90 days.',
+    who: 'Our approvers.',
+  },
+  {
+    title: 'When we approve you',
+    kept: ['Your name and email address', 'Your invitation code, when it stops working, and when you used it'],
+    why: 'So the code works once, and only for you.',
+    howLong: `The code works for ${inviteDays} days. We delete this record within 30 days after you use the code or it stops working.`,
+    who: 'Our approvers. They send the code from their own email, so a copy of that message stays in their mailbox and with their email provider.',
+  },
+  {
+    title: 'When you have an account',
+    kept: [
+      ...Object.values(joined),
+      'Your email address',
+      'Your password, scrambled so that nobody can read it',
+      'The code you joined with, and when you agreed to our rules for writers',
+      'Whether your account is active or paused',
+      'When you logged in, so that you stay logged in',
+      'If you forget your password, when you asked for a new one',
+    ],
+    why: 'To let you log in, keep other people out of your lessons, and know who writes for us.',
+    howLong: 'Until you ask us to close your account. We then delete it within 30 days. Login records go when you log out or they run out.',
+    who: 'You and our approvers. Nobody can see your password.',
+  },
+  {
+    title: 'When you write a lesson',
+    kept: ['The lesson you are writing, and how you used AI', 'If you sent it for review, and when you last changed it'],
+    why: 'To save your work, and to check it before it\'s published.',
+    howLong: 'Until you ask us to delete it, or we close your account.',
+    who: 'Only you see it on the site until you send it for review. Then our reviewing team sees it too.',
+  },
+  {
+    title: 'When we publish your work',
+    kept: ['The public name you choose, which can be a pen name', 'The lessons you wrote or reviewed, and the date of each review'],
+    why: 'To give you credit, and to show families who made and checked each lesson.',
+    howLong: 'For as long as the lesson is published. If you ask, we take your name off the site.',
+    who: 'Everyone. Our lessons are also public files on GitHub, which keeps old versions. People may have saved or printed copies too, so we can\'t remove your name from every copy.',
+  },
+];
+
+const rights = [
+  'See what we keep about you, and get a copy you can take with you.',
+  'Correct anything that\'s wrong.',
+  'Say no to how we use your details, or change your mind after you agreed.',
+  'Have your details deleted or blocked.',
+  'Be paid for harm, if wrong or misused details hurt you.',
+];
+---
+<Base title="Privacy notice" description="What we keep about teachers who join, why, for how long and who can see it. We keep nothing about children." noindex>
+  <div class="container-narrow py-10 md:py-14">
+    <h1 class="masthead-title">Privacy notice</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">What {site.name} keeps about teachers who join us, why, for how long, and who can see it. We keep nothing about children who learn here.</p>
+    <div class="notice notice-warning mt-8 max-w-(--container-prose)" role="note">
+      <Icon name="alert" />
+      <p><strong>This is a draft, written on 23 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
+    </div>
+
+    <div class="prose-oa mt-10">
+      <h2 class="text-section font-semibold">If you read lessons or take exams</h2>
+      <p>You don't need an account. We don't ask for your name, age, school or anything else about you.</p>
+      <p><strong>For children:</strong> you can read and practise here without telling us who you are. Your answers and marks stay on the phone or computer you use. We never see them. If you share it, the next person may see your marks. You can clear them on the <a class="link" href="/exams/">practice exams page</a>.</p>
+      <p>We only add up how often lessons and exams are used. <a class="link" href="/what-we-count/">See what we count</a>.</p>
+    </div>
+
+    <h2 class="mt-12 text-section font-semibold">If you ask to join us as a teacher or reviewer</h2>
+    <p class="mt-3 max-w-[60ch] text-body">The teacher area is for adults. We keep only these details. Please don't put a learner's name, photo or work in anything you send us.</p>
+    {records.map(({ title, kept, why, howLong, who }) => (
+      <section class="mt-8 max-w-(--container-prose)">
+        <h3 class="text-title font-semibold">{title}</h3>
+        <dl class="mt-3 divide-y divide-rule border-y border-rule text-body">
+          <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+            <dt class="font-semibold text-ink">What we keep</dt>
+            <dd><ul class="list-disc space-y-1 pl-5">{kept.map((item) => <li>{item}</li>)}</ul></dd>
+          </div>
+          {[['Why', why], ['How long', howLong], ['Who can see it', who]].map(([name, text]) => (
+            <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="font-semibold text-ink">{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <div class="prose-oa mt-12 [&_h2]:mt-10 [&_h2]:text-title [&_h2]:font-semibold">
+      <h2>Why we're allowed to keep these details</h2>
+      <p>You agree to it when you send us your request. After you join, we need your details to run your account and publish your work with you. You can refuse, but then we can't give you an account.</p>
+      <p>A person, never a computer program, decides who can join. We don't sell your details, send you advertising or use your details to build a profile of you.</p>
+
+      <h2>Who else handles these details</h2>
+      <p>Cloudflare runs our website and will hold our database. Like any company that delivers websites, it receives your internet (IP) address when you open a page, and uses it to send the page and stop attacks. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Read Cloudflare's privacy policy</a>.</p>
+      <p>Cloudflare works in many countries, so your details may be kept outside the Philippines. We give them to nobody else, unless the law requires it.</p>
+
+      <h2>How we protect them</h2>
+      <p>Details travel to us in scrambled form, so others on the network can't read them. On the site, only approvers can open the list of teachers, and no one can make themselves an approver. The few people who run our database could open what's in it, but they do so only to collect lessons, answer your requests or fix a problem. If a leak could seriously harm you, we'll tell you and the National Privacy Commission within 72 hours of learning about it.</p>
+      <p>Deleted details can stay in Cloudflare's recovery copies for up to 30 more days. We use those copies only to repair the database.</p>
+      <p>The teacher area uses one cookie, to keep you logged in. The rest of the site uses none.</p>
+
+      <h2>Your rights</h2>
+      <p>Under the Data Privacy Act of 2012, you can ask us to:</p>
+      <ul class="list-disc space-y-2 pl-6">{rights.map((right) => <li>{right}</li>)}</ul>
+      <p>It costs nothing to ask. You can also <a class="link" href="https://privacy.gov.ph/file-a-complaint-2/">complain to the National Privacy Commission</a>.</p>
+
+      <h2>Who to contact</h2>
+      {dataContact
+        ? <p>{dataContact.name} is responsible for the details we keep. Write to <a class="link" href={`mailto:${dataContact.email}`}>{dataContact.email}</a>.</p>
+        : <p>We haven't named the person responsible for these details yet. We'll put their name and email address here before teacher accounts open.</p>}
+
+      <h2>If this notice changes</h2>
+      <p>We'll change the date at the top. If we want to keep something new or use your details in a new way, we'll email you first.</p>
+    </div>
+  </div>
+</Base>
