@@ -25,7 +25,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, which holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
-| Counting lessons and exams, and the pass mark | `src/usage/` |
+| Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Teacher area | `src/teachers/` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `firestore.rules` |
@@ -33,30 +33,32 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-The site runs on Cloudflare as plain files, with none of our code on the server. Its settings are in `wrangler.jsonc` and `public/_headers`.
+The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-Teacher accounts and the totals below are not live yet. Their code still speaks to Firebase, which `public/_headers` blocks, and it moves to Cloudflare in the later phases of [the plan](docs/CLOUDFLARE-MIGRATION.md). Until then the teacher area says that it isn't open. A finished lesson is a file in this repository.
+Teacher accounts are not live yet. Their code still speaks to Firebase, which `public/_headers` blocks, and it moves to Cloudflare in the later phases of [the plan](docs/CLOUDFLARE-MIGRATION.md). Until then the teacher area says that it isn't open. A finished lesson is a file in this repository.
 
 ## Put the site online
 
-Do this once. The public pages fit Cloudflare's free plan.
+Do this once. The public pages and the totals fit Cloudflare's free plan.
 
 1. Create an account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) and confirm your email.
-2. Go to **Workers & Pages > Create application > GitHub**, and allow Cloudflare to read this repository only.
-3. Choose the repository, and set:
+2. Go to **Storage & databases > D1** and create a database named `openacademy`, with **Asia-Pacific** as its location. The location can't be changed later.
+3. Go to **Workers & Pages > Create application > GitHub**, and allow Cloudflare to read this repository only.
+4. Choose the repository, and set:
 
    | Setting | Value |
    | --- | --- |
    | Name | `openacademy`, the same as in `wrangler.jsonc` |
    | Production branch | `main` |
    | Build command | `npm test && npm run test:site` |
-   | Deploy command | `npx wrangler deploy` |
+   | Deploy command | `npx wrangler d1 migrations apply openacademy --remote && npx wrangler deploy` |
 
-4. Choose **Save and Deploy**. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
-5. On a phone, open a lesson, an exam and an address that doesn't exist.
-6. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
+5. Choose **Save and Deploy**. The first try stops at the database, because the key that Cloudflare made for these builds can't change databases. Go to **My Profile > API Tokens**, edit that token and add the permission **Account > D1 > Edit**. Then run the build again.
+6. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
+7. On a phone, open an address that doesn't exist, go through a lesson step by step and finish an exam. Then check [the numbers](#lesson-and-exam-numbers).
+8. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
 
-After that, each merge to `main` puts the site online if the tests pass. Leave Cloudflare Web Analytics off, because the site promises no tracking tools.
+After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
 
 To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
 
@@ -113,14 +115,14 @@ Everyone on the list is shown on the lesson with the date. The writer can't be o
 
 ### Lesson and exam numbers
 
-Log in as the approver and choose **Lesson and exam numbers**. Counting starts when the totals move to Cloudflare. The preview shows made-up numbers and counts nothing.
+Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.
 
-Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor, and none may be added: `/what-we-count/` promises that to families, so change that page and `src/usage/` together.
+Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor, and none may be added: `/what-we-count/` promises that to families, so change that page, `src/usage/` and `src/api/count.ts` together.
 
 - The numbers count tries, not children.
 - The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
-- Anyone can add 1 to a total, because children don't log in. The access rules refuse everything else, but can't stop someone adding 1 again and again. Those writes use the same free daily allowance as the teacher area.
-- If a total looks wrong, correct it by hand in the Firebase console, under `lessonCounts` or `examCounts`.
+- Anyone can add 1 to a total, because children don't log in. The server refuses everything else, but can't stop someone adding 1 again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
+- If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
 
 ### Contributors
 
@@ -144,7 +146,7 @@ The preview has made-up people at `/samples/contributors/`, from `src/contributo
 npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
-npm run test:site    # page weight, no outside requests, and how Cloudflare serves the pages
+npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, and the totals
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 

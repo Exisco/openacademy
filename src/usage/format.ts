@@ -1,7 +1,7 @@
 /**
  * What we count: how often lessons and exams are used, never who used them.
- * Each total is one number per lesson or exam. firestore.rules lets a visitor add 1 and nothing else,
- * so a new total must be added there too.
+ * Each total is one number per lesson or exam. A visitor can add 1 and nothing else (src/api/count.ts).
+ * A new total also needs a column: add a file to migrations/ and name the column in src/api/count.ts.
  */
 export const totals = {
   /** Step by step opened, and its last step reached. */
@@ -14,7 +14,7 @@ export type Kind = keyof typeof totals;
 export type Total<K extends Kind> = (typeof totals)[K][number];
 export type Counts<K extends Kind> = Record<Total<K>, number>;
 
-/** Where each kind is kept in Firestore. */
+/** Where the teacher area still looks for each kind in Firestore, until Phase 3 of docs/CLOUDFLARE-MIGRATION.md. */
 export const collections: Record<Kind, string> = { lesson: 'lessonCounts', exam: 'examCounts' };
 
 /** Percent of answers needed to pass. A change applies to new tries only, because old marks aren't kept. */
