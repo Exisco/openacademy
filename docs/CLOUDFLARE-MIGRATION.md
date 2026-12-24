@@ -141,6 +141,19 @@ Also add these controls:
 - Leave Cloudflare Web Analytics off.
 - Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host.
 
+### What the privacy notice promises
+
+`src/pages/privacy.astro` is a draft notice for teachers. Phase 3 must make these true before teacher accounts open:
+
+- Delete a request after 90 days without an answer. Approving or declining deletes it, as today.
+- Delete an invitation 30 days after it is used or expires. Today it stays in the database.
+- Give the admin script a command that closes an account. It deletes the login, profile, sessions and drafts.
+- Delete ended sessions and finished password reset requests.
+- Store no IP address or browser name with a session. Better Auth has a column for each and fills them in by default.
+- Keep names and email addresses out of the logs, as above.
+
+D1 keeps recovery copies for 30 days on the paid plan, and the notice says so.
+
 ## Phases
 
 ### Phase 0: prepare

@@ -124,6 +124,13 @@ Each lesson has a total for started and finished, and each exam for not passed, 
 - Anyone can add 1 to a total, because children don't log in. The server refuses everything else, but can't stop someone adding 1 again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
 
+### Privacy notice
+
+`/privacy/` (`src/pages/privacy.astro`) tells teachers what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
+
+- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/site.ts`, build what [the plan](docs/CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
+- Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.
+
 ### Contributors
 
 Writers and reviewers each have one file in `src/content/contributors/`, such as `their-public-name.yaml`:
