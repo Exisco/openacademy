@@ -51,6 +51,7 @@ describe('profiles', () => {
   it('order written work by grade', () => expect(profiles[2].wrote.map((w) => w.title)).toEqual(['Earlier', 'Later']));
   it('count lessons and exams', () => {
     expect(countWorks([{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'exam' }])).toBe('2 lessons and 1 exam');
+    expect(countWorks([{ kind: 'lesson' }, { kind: 'exam' }], 'ceb')).toBe('1 ka leksyon ug 1 ka pasulit');
     expect(countWorks([])).toBe('');
   });
 });

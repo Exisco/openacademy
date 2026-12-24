@@ -24,6 +24,14 @@ const words = say({
     mulat: 'AI helper si Mulat. Hindi siya tao at hindi siya guro. Kapag nakita mo si Mulat sa isang pahina, AI ang sumulat ng draft nito. Guro lamang ang maaaring sumuri nito, at sinasabi sa bawat pahina kung nasuri na. Ang ibig sabihin ng pangalan niya ay nakadilat ang mga mata.',
     reviewedOn: 'Sinuri noong', draftedBy: 'Gumawa ng draft:', writtenBy: 'Sumulat:', notReviewed: 'Hindi pa nasusuri.', reviewedBy: 'Sumuri:',
   },
+  ceb: {
+    exam: ', pasulit', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
+    drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', noneWritten: 'Wala pay namantala nga leksyon.', noneReviewed: 'Wala pay nasusi nga leksyon.',
+    all: 'Tanang kontribyutor',
+    picture: 'Si Mulat, usa ka asul nga tarsier nga adunay dagkong dalag nga mga mata, antena, screen sa dughan ug lapis',
+    mulat: 'AI helper si Mulat. Dili siya tawo ug dili siya magtutudlo. Kon makita nimo si Mulat sa usa ka panid, AI ang nagsulat sa draft niini. Magtutudlo lang ang makasusi niini, ug isulti sa matag panid kon nasusi na ba. Tagalog ang iyang ngalan, ug ang buot ipasabot niini mao ang bukas nga mga mata.',
+    reviewedOn: 'Gisusi niadtong', draftedBy: 'Naghimo sa draft:', writtenBy: 'Nagsulat:', notReviewed: 'Wala pa masusi.', reviewedBy: 'Nagsusi:',
+  },
 });
 const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${subjectIn(language, work.subject).name}${work.kind === 'exam' ? words.exam : ''}`;
 const aiUse = { none: '', assisted: words.assisted, drafted: words.draftedByAi };

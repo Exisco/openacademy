@@ -125,6 +125,64 @@ const resultsFil = [
   ['Itigil', 'Hindi pasado sa kawastuhan o kaligtasan, kahit sa isang bahagi lang. Hindi ito maaaring aprobahan hangga\'t hindi naaayos ang problema at hindi mo ito nasusuring muli.'],
 ];
 
+const areasCeb: Area[] = [
+  {
+    name: 'Kahusto',
+    mustPass: true,
+    points: [
+      'Husto ang matag impormasyon, pananglitan ug hulagway. Kon dili ka sigurado, tan-awa sa kasaligan nga tinubdan.',
+      'Ikaw mismo ang mitubag sa matag pangutana, ug pareho kini sa gihatag nga mga tubag.',
+      'Usa ra ang hustong kapilian sa matag pangutana sa pasulit, ug husto ang pagpasabot niini.',
+    ],
+  },
+  {
+    name: 'Kaluwasan',
+    mustPass: true,
+    points: [
+      'Walay bisan unsa nga mahimong makadaot sa bata. Kon kinahanglan og hamtong sa usa ka lakang, gisulti kini sa leksyon.',
+      'Dili basolon ang bata sa bug-at nga mga hilisgutan, sama sa bullying o scam, ug gisultihan siya nga mosumbong sa hamtong nga iyang gisaligan.',
+      'Walay ngalan, litrato o buhat sa tinuod nga estudyante, ug walay detalye aron makontak sila.',
+    ],
+  },
+  {
+    name: 'Kahanas',
+    points: [
+      'Gitudlo sa leksyon ang mismong kahanas nga naa sa "Mahitungod niining leksyona", dili lang ang samang hilisgutan. Kon giingon sa panid nga kaugalingon namong hilisgutan kini, gamita ang tumong nga gisulat didto.',
+      'Mao sab nga kahanas ang gigamit sa mga pananglitan, pagbansay ug pangutana sa pasulit.',
+    ],
+  },
+  {
+    name: 'Angay sa edad',
+    points: [
+      'Angay niining grade ang mga pulong, mga tudling-pulong ug mga numero.',
+      'Mahuman kini sa bata sulod sa gisulat nga oras, gamit lang ang mga nalista nga galamiton ug walay internet.',
+      'Masundan sa ginikanan nga wala makahuman og eskwela ang pahinumdom para sa hamtong.',
+    ],
+  },
+  {
+    name: 'Pinulongan',
+    points: [
+      'Husto ang espeling ug gramatika, ug usa ra ka pinulongan ang gigamit sa leksyon.',
+      'Natural paminawon ug dili morag gihubad, ug klaro dayon ang matag instruksyon.',
+      'Sa imong nahibaloan, walay gikopya gikan sa libro o website.',
+    ],
+  },
+  {
+    name: 'Pagtahod sa kultura',
+    points: [
+      'Pamilyar sa mga batang Pilipino ang mga ngalan, lugar, pagkaon ug kwarta.',
+      'Walay gibiaybiay o gihusgahan tungod sa rehiyon, grupong etniko, relihiyon, kasarian, kakulangan sa lawas o kita.',
+      'Wala kini maghunahuna nga managsama ang tanang pamilya o makapalit silang tanan sa samang mga butang.',
+    ],
+  },
+];
+
+const resultsCeb = [
+  ['Aprobado', 'Pasado ang tanang unom ka bahin.'],
+  ['Ibalik', 'Adunay kinahanglang usbon sa kahanas, kaangay sa edad, pinulongan o pagtahod sa kultura. Ilista kini, ug isulti kon gusto nimong makita pag-usab ang leksyon o pasulit.'],
+  ['Hunong', 'Dili pasado sa kahusto o kaluwasan, bisan sa usa lang ka bahin. Dili kini maaprobahan hangtod maayo ang problema ug masusi nimo kini pag-usab.'],
+];
+
 const { say } = speak(Astro.url);
 const words = say({
   en: {
@@ -158,6 +216,22 @@ const words = say({
     send: 'Ang ipapadala mo',
     sendText: 'Ipadala ang dalawang resulta at ang petsa sa taong humiling ng pagsusuri. Sa bawat pagbabago, sabihin kung nasaan ito, ano ang mali at ano ang dapat na nakasulat. Kapag inaprobahan mo, ibigay rin ang pangalang gusto mong ipakita. Lalabas ito sa aralin o pagsusulit kasama ng petsa, at puwedeng sagisag-panulat.',
     notes: 'Mga kailangang baguhin (gamitin din ang likod)',
+  },
+  ceb: {
+    title: 'Checklist sa tigsusi', description: 'Giunsa pagsusi sa mga magtutudlo ang matag leksyon ug pasulit sa dili pa namo kini markahan nga nasusi na.',
+    lede: 'Susihon sa magtutudlo ang matag leksyon ug ang pasulit niini gamit kining panida sa dili pa namo kini markahan nga nasusi na. Adunay kaugalingong resulta ang leksyon ug ang pasulit.',
+    print: 'I-print kining checklist', lesson: 'Leksyon', exam: 'Pasulit', reviewer: 'Tigsusi', date: 'Petsa',
+    before: 'Sa dili ka pa magsugod',
+    steps: [
+      'Susiha lang ang grade, asignatura ug pinulongan nga nahibaloan nimo pag-ayo, ug ayaw gayod ang imong kaugalingong buhat.',
+      'Buhata ang leksyon sama sa buhaton sa bata, ug tubaga ang mga pangutana sa dili pa nimo ablihan ang mga tubag.',
+      'I-print ang panid sa pasulit sa dili pa nimo sugdan ang pasulit. Naa sa giprint ang tanang pangutana ug tubag. Pipila lang niini ang mogawas sa usa ka pagsulay sa screen.',
+    ],
+    check: 'Ang susihon', areas: areasCeb, mustPass: 'Kinahanglang pasado', pass: 'Pasado', fix: 'Ayohon',
+    choose: 'Pagpili og resulta', results: resultsCeb,
+    send: 'Ang imong ipadala',
+    sendText: 'Ipadala ang duha ka resulta ug ang petsa sa tawo nga naghangyo sa pagsusi. Sa matag kausaban, isulti kon asa kini, unsa ang sayop ug unsa ang angay nga nakasulat. Kon imong aprobahan, ihatag sab ang ngalan nga gusto nimong ipakita. Mogawas kini sa leksyon o pasulit uban sa petsa, ug mahimong alyas.',
+    notes: 'Mga kinahanglang usbon (gamita sab ang likod)',
   },
 });
 ---
@@ -225,10 +299,10 @@ const words = say({
     .review-key { width: 28mm; margin: -4mm 0 0 auto; font-weight: 600; }
     .review-boxes i { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border: 1px solid; vertical-align: -0.4mm; }
     .review-notes { display: block; font-weight: 600; min-height: 18mm; }
-    /* Filipino runs longer and must still fit one sheet. */
-    .review-sheet:lang(fil) { font-size: 8.25pt; line-height: 1.2; }
-    .review-sheet:lang(fil) .review-notes { min-height: 14mm; }
-    .review-sheet:lang(fil) .review-area { grid-template-columns: 30mm 1fr 40mm; }
-    .review-sheet:lang(fil) .review-key { width: 40mm; }
+    /* The translations run longer and must still fit one sheet. */
+    .review-sheet:not(:lang(en)) { font-size: 8.25pt; line-height: 1.2; }
+    .review-sheet:not(:lang(en)) .review-notes { min-height: 14mm; }
+    .review-sheet:not(:lang(en)) .review-area { grid-template-columns: 30mm 1fr 40mm; }
+    .review-sheet:not(:lang(en)) .review-key { width: 40mm; }
   }
 </style>

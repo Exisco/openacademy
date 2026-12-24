@@ -11,6 +11,6 @@ export async function getStaticPaths() {
 const { profile } = Astro.props as { profile: Profile };
 const { say } = speak(Astro.url);
 ---
-<Base title={profile.person.name} description={say({ en: `Lessons and practice exams that ${profile.person.name} wrote or reviewed.`, fil: `Mga aralin at pagsusulit na isinulat o sinuri. Kontribyutor: ${profile.person.name}.` })}>
+<Base title={profile.person.name} description={say({ en: `Lessons and practice exams that ${profile.person.name} wrote or reviewed.`, fil: `Mga aralin at pagsusulit na isinulat o sinuri. Kontribyutor: ${profile.person.name}.`, ceb: `Mga leksyon ug pasulit nga gisulat o gisusi ni ${profile.person.name}.` })}>
   <ContributorProfile profile={profile} all="/contributors/" />
 </Base>

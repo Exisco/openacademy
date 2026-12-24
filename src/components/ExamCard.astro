@@ -12,7 +12,7 @@ const { language, to, say } = speak(Astro.url);
   <Heading class="card-title" lang={exam.language}><a class="card-link" href={to(examUrl(exam.id))}>{exam.title}</a></Heading>
   <p class="label">{showLevel && `${getLevel(exam.level).name} · `}{subjectIn(language, exam.subject).name} · {languageIn(language, exam.language)}</p>
   <p class="card-desc font-semibold text-success!" data-marks-for={exam.id} hidden></p>
-  <p class="card-meta mt-auto">{say({ en: [`${exam.length} questions`, `About ${facts.minutes} minutes`], fil: [`${exam.length} tanong`, `Mga ${facts.minutes} minuto`] }).map((fact) => <span>{fact}</span>)}</p>
+  <p class="card-meta mt-auto">{say({ en: [`${exam.length} questions`, `About ${facts.minutes} minutes`], fil: [`${exam.length} tanong`, `Mga ${facts.minutes} minuto`], ceb: [`${exam.length} ka pangutana`, `Mga ${facts.minutes} ka minuto`] }).map((fact) => <span>{fact}</span>)}</p>
 </li>
 <script>
   import '../exams/show-marks';

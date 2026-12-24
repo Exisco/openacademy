@@ -666,7 +666,7 @@
 .language-switch a { display: block; padding-inline: 0.75rem; }
 .language-switch a:hover { background: var(--color-navy-tint); }
 .language-switch a[aria-current] { background: var(--color-navy); color: var(--color-white); }
-@media (max-width: 64rem) { .site-nav { order: 1; width: 100%; } }
+@media (max-width: 76rem) { .site-nav { order: 1; width: 100%; } }
 
 @media print {
   @page { margin: 14mm; }

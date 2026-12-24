@@ -25,6 +25,12 @@ const words = say({
     subject: 'O pumili ng asignatura', first: 'Mga araling pang-umpisa', exam: 'Subukan ang isang pagsusulit', exams: 'Lahat ng pagsusulit',
     marks: 'Tingnan agad ang marka mo, at umulit kahit ilang beses.',
   },
+  ceb: {
+    title: 'Libreng mga leksyon para sa matag batang Pilipino', lede: 'Mugbong mga leksyon nga mabasa sa telepono o ma-print sa balay. Walay account ug walay bayad.',
+    grade: 'Pagpili og grade', teacher: 'Magtutudlo ko', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa',
+    subject: 'O pagpili og asignatura', first: 'Mga leksyon nga pangsugod', exam: 'Sulayi ang usa ka pasulit', exams: 'Tanang pasulit',
+    marks: 'Tan-awa dayon ang imong iskor, ug usba kapila nimo gusto.',
+  },
 });
 const lessons = await getLessons();
 const mixedExams = (await getExams()).filter((e) => !e.lesson);

@@ -8,7 +8,7 @@ const size = (address: string) => statSync(join('dist', address)).size;
 
 it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  // The address of the page in the other language is a link, not something the browser loads.
+  // The addresses of the page in the other languages are links, not something the browser loads.
   const loaded = [...html.matchAll(/<(?:script|link(?! rel="alternate")|img|iframe)[^>]*?\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 
@@ -28,7 +28,7 @@ it('has no sample people, who belong only in the preview', () => {
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
 });
 
-it.each(pages.filter((p) => /^(fil\/)?(lessons|exams)\/[^/]+\/index/.test(p)))('%s says so if AI drafted it', (page) => {
+it.each(pages.filter((p) => /^((fil|ceb)\/)?(lessons|exams)\/[^/]+\/index/.test(p)))('%s says so if AI drafted it', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  if (/Drafted by|Gumawa ng draft</.test(html)) expect(html).toMatch(/not a person|hindi tao/);
+  if (/Drafted by|Gumawa ng draft<|Naghimo sa draft</.test(html)) expect(html).toMatch(/not a person|hindi tao|dili tawo/);
 });

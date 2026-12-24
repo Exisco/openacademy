@@ -8,6 +8,7 @@ const { say } = speak(Astro.url);
 const words = say({
   en: { title: 'Subjects', description: 'Free lessons by subject for Grades 1 to 6. No account needed.', ask: 'What do you want to learn today?' },
   fil: { title: 'Mga asignatura', description: 'Mga libreng aralin ayon sa asignatura para sa Grade 1 hanggang 6. Hindi kailangan ng account.', ask: 'Ano ang gusto mong matutuhan ngayon?' },
+  ceb: { title: 'Mga asignatura', description: 'Libreng mga leksyon sumala sa asignatura para sa Grade 1 hangtod 6. Dili kinahanglan og account.', ask: 'Unsa ang gusto nimong makat-onan karon?' },
 });
 ---
 <Base title={words.title} description={words.description}>

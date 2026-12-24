@@ -52,6 +52,13 @@ const page = say({
     privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Sa device na ito lang naka-save ang mga sagot at marka mo. Kapag natapos ka, nagdaragdag lang kami ng isa sa bilang ng mga pagsubok, at kung nakuha ang karamihan o lahat ng tamang sagot. Hindi namin alam na ikaw iyon.',
     count: 'Ang binibilang namin', about: 'Tungkol sa pagsusulit na ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', unofficial: 'Hindi ito opisyal na pagsusulit ng DepEd.', print: 'I-print ang pagsusulit na ito',
   },
+  ceb: {
+    title: `${title}, pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
+    all: `Mga pasulit sa ${level.name}`, length: `${exam.length} ka pangutana${lesson ? ' matag sulay' : ''}`, minutes: `Mga ${facts.minutes} ka minuto, walay orasan`,
+    pending: facts.aiUse === 'drafted' ? 'AI ang nagsulat niining mga pangutana ug tubag, ug wala pay magtutudlo nga nagsusi niini.' : 'Wala pay magtutudlo nga nagsusi niining mga pangutana.',
+    privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Niini ra nga device na-save ang imong mga tubag ug iskor. Inig human nimo, magdugang lang mi og usa sa ihap sa mga pagsulay, ug kon nakuha ba ang kadaghanan o tanang hustong tubag. Wala mi masayod nga ikaw kadto.',
+    count: 'Ang among giihap', about: 'Mahitungod niining pasulita', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', unofficial: 'Dili kini opisyal nga pasulit sa DepEd.', print: 'I-print kining pasulita',
+  },
 });
 const words = wordsFor(level.reading, language);
 const html = (text: string) => renderLessonText(text, language);
@@ -74,7 +81,7 @@ const verdicts = [
       <span class="hidden print:inline">{site.name}</span><span>{level.name}, {subject.name}</span>{exam.term && <span>{termIn(siteLanguage, exam.term)}</span>}<span>{languageIn(siteLanguage, language)}</span>
       <span class="no-print">{page.length}</span><span class="no-print">{page.minutes}</span>
     </p>
-    {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="exam" language={siteLanguage === 'fil' ? siteLanguage : language} />}
+    {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="exam" language={siteLanguage === 'en' ? language : siteLanguage} />}
     {!named.author.ai && facts.review.status === 'pending' && (
       <p class="notice notice-info mt-6"><Icon name="info" /><span>{page.pending}</span></p>
     )}
