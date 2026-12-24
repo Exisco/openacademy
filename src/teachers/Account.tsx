@@ -32,6 +32,12 @@ const Email = ({ hint = "You don't need a DepEd email." }) => (
   </Field>
 );
 
+const PasswordField = () => (
+  <Field label="Password" hint="At least 8 characters.">
+    {(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />}
+  </Field>
+);
+
 /** Same address as the footer link, which the preview rewrites. A new tab keeps what was typed. */
 const PrivacyLink = () => <a className="link" href={document.querySelector<HTMLAnchorElement>('footer a[rel="privacy-policy"]')?.href} target="_blank">Read our privacy notice (opens a new tab)</a>;
 
@@ -74,9 +80,7 @@ export function Join({ backend }: { backend: Backend }) {
       <Form submit="Create my account" action={(data) => backend.signUp({ ...profileFrom(data), email: field(data, 'email'), password: field(data, 'password') })}>
         <Code />
         <Email hint="Use the address you asked with. The code works only with that one." />
-        <Field label="Password" hint="At least 8 characters.">
-          {(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="new-password" minLength={8} required />}
-        </Field>
+        <PasswordField />
         <ProfileFields />
       </Form>
     </>
@@ -159,14 +163,36 @@ export function ResetPassword({ backend }: { backend: Backend }) {
     <>
       <h1 className="masthead-title">Reset your password</h1>
       {sent ? (
-        <p className="mt-4 text-body" role="status">If that email has an account, a reset link is on its way. Check your spam folder too. <a className="link" href="#login">Back to log in</a></p>
+        <p className="mt-4 text-body" role="status">We got your request. If that email has an account, one of our approvers will email you a link. A person sends it, so it can take a while. It works for one hour after they send it, so check your spam folder too. <a className="link" href="#login">Back to log in</a></p>
       ) : (
         <div className="mt-8">
-          <Form submit="Send me a reset link" action={async (data) => { await backend.resetPassword(field(data, 'email')); setSent(true); }}>
+          <Form submit="Ask for a reset link" action={async (data) => { await backend.askForReset(field(data, 'email')); setSent(true); }}>
             <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
           </Form>
         </div>
       )}
+    </>
+  );
+}
+
+/** Opened from the link that an approver sends. */
+export function NewPassword({ backend, token }: { backend: Backend; token: string }) {
+  const [saved, setSaved] = useState(false);
+  if (saved)
+    return (
+      <div role="status">
+        <h1 className="masthead-title">Your new password is saved</h1>
+        <p className="mt-4 text-body">You're logged out everywhere. Log in with your new password.</p>
+        <p className="mt-6"><a className="btn" href="#login">Log in</a></p>
+      </div>
+    );
+  return (
+    <>
+      <h1 className="masthead-title">Choose a new password</h1>
+      <p className="mt-3 mb-8 text-body">Link not working? <a className="link" href="#reset">Ask for a new one</a>.</p>
+      <Form submit="Save my new password" action={async (data) => { await backend.setPassword(token, field(data, 'password')); setSaved(true); }}>
+        <PasswordField />
+      </Form>
     </>
   );
 }

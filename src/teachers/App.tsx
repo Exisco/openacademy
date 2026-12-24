@@ -3,7 +3,7 @@ import { isDemo } from '../config/site';
 import { plannedLessons } from '../curriculum/catalogue';
 import { levels } from '../curriculum/levels';
 import { Approvals } from './Approvals';
-import { Join, LogIn, NeedsInvite, RequestInvite, ResetPassword } from './Account';
+import { Join, LogIn, NeedsInvite, NewPassword, RequestInvite, ResetPassword } from './Account';
 import type { Backend, Draft, Session } from './backend/types';
 import { Editor, newDraft } from './Editor';
 import { Lessons } from './Lessons';
@@ -101,7 +101,12 @@ function ApproverPages({ backend, published, exams }: { backend: Backend; publis
 
 export function App({ backend, published, exams }: { backend: Backend; published: string[]; exams: ExamName[] }) {
   const [session, setSession] = useState<Session>({ state: 'loading' });
+  const [logOutError, setLogOutError] = useState('');
   useEffect(() => backend.watchSession(setSession), [backend]);
+  // Shown to anyone with a link, because the teacher may still be logged in on this device.
+  const resetToken = useHash().match(/^new-password-(.+)$/)?.[1];
+  // Someone on a shared computer must know if they are still logged in.
+  const logOut = () => backend.logOut().then(() => setLogOutError(''), (e) => setLogOutError(messageFor(e)));
   const loggedIn = session.state !== 'loading' && session.state !== 'signed-out';
 
   return (
@@ -115,12 +120,18 @@ export function App({ backend, published, exams }: { backend: Backend; published
           </div>
         </div>
       )}
-      {loggedIn && <p className="mb-6 text-right text-ui"><button type="button" className="link py-2" onClick={() => void backend.logOut()}>Log out</button></p>}
-      {session.state === 'loading' && <p role="status">Opening</p>}
-      {session.state === 'signed-out' && <SignedOut backend={backend} />}
-      {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
-      {session.state === 'approver' && <ApproverPages backend={backend} published={published} exams={exams} />}
-      {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
+      {resetToken && <div className="max-w-[36rem]"><NewPassword key={resetToken} backend={backend} token={resetToken} /></div>}
+      {!resetToken && (
+        <>
+          {loggedIn && <p className="mb-6 text-right text-ui"><button type="button" className="link py-2" onClick={() => void logOut()}>Log out</button></p>}
+          {loggedIn && logOutError && <p className="field-error mb-6" role="alert"><Icon name="alert" />You're still logged in. {logOutError}</p>}
+          {session.state === 'loading' && <p role="status">Opening</p>}
+          {session.state === 'signed-out' && <SignedOut backend={backend} />}
+          {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
+          {session.state === 'approver' && <ApproverPages backend={backend} published={published} exams={exams} />}
+          {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
+        </>
+      )}
     </>
   );
 }

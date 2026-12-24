@@ -2,7 +2,7 @@
  * Sample backend for the preview, with the same approval steps as the real one.
  * Nothing leaves the browser tab, and passwords are not kept.
  */
-import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Session, type Teacher, type WaitingRequest } from './types';
+import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type ResetRequest, type Session, type Teacher, type WaitingRequest } from './types';
 import { readCounts } from '../../usage/format';
 
 export const demoApprover = 'approver@example.com';
@@ -13,9 +13,10 @@ interface Store {
   requests: WaitingRequest[];
   invites: Invite[];
   teachers: Teacher[];
+  resets: (ResetRequest & { token?: string })[];
   drafts: Record<string, Draft[]>;
 }
-const key = 'openacademy-demo-2';
+const key = 'openacademy-demo-3';
 
 function load(): Store {
   try {
@@ -25,7 +26,7 @@ function load(): Store {
     // Storage can be blocked; the demo then lasts until the page closes.
   }
   const sample: WaitingRequest = { id: 'sample', name: 'Sample Teacher', email: 'sample.teacher@example.com', role: 'teacher', interests: 'Grade 3: Science', askedAt: Date.now() - 86_400_000 };
-  return { current: null, requests: [sample], invites: [], teachers: [], drafts: {} };
+  return { current: null, requests: [sample], invites: [], teachers: [], resets: [], drafts: {} };
 }
 
 /** Made-up totals that stay the same each time the page opens. */
@@ -88,7 +89,18 @@ export function createDemoBackend(): Backend {
     async logOut() {
       logInAs(null);
     },
-    async resetPassword() {},
+    async askForReset(typed) {
+      const teacher = store.teachers.find((t) => t.email === typed.trim().toLowerCase());
+      if (!teacher) return;
+      const { uid, name, email } = teacher;
+      store.resets = [...store.resets.filter((r) => r.uid !== uid), { uid, name, email, askedAt: Date.now() }];
+      save();
+    },
+    async setPassword(token) {
+      if (!store.resets.some((r) => r.token === token)) throw new FriendlyError('This link has stopped working. Ask for a new one.');
+      store.resets = store.resets.filter((r) => r.token !== token);
+      logInAs(null);
+    },
     async listDrafts() {
       return structuredClone(store.drafts[me()!.uid] ?? []);
     },
@@ -99,7 +111,7 @@ export function createDemoBackend(): Backend {
     },
     readCounts: async (kind, ids) => Object.fromEntries(ids.map((id, i) => [id, readCounts(kind, sampleTotals(i))])),
     approvals: {
-      list: async () => structuredClone({ requests: store.requests, invites: store.invites, teachers: store.teachers }),
+      list: async () => structuredClone({ requests: store.requests, invites: store.invites, teachers: store.teachers, resets: store.resets }),
       async approve({ id, name, email }) {
         store.requests = store.requests.filter((r) => r.id !== id);
         store.invites.push({ code: newCode(), name, email, expiresAt: Date.now() + inviteDays * 86_400_000 });
@@ -116,6 +128,12 @@ export function createDemoBackend(): Backend {
       async setStatus(uid, status) {
         store.teachers.find((t) => t.uid === uid)!.status = status;
         save();
+      },
+      async makeResetLink(uid) {
+        const token = newCode();
+        store.resets.find((r) => r.uid === uid)!.token = token;
+        save();
+        return { token, expiresAt: Date.now() + 3_600_000 };
       },
     },
   };

@@ -46,6 +46,30 @@ export type Session =
   | { state: 'approver'; email: string }
   | { state: 'signed-in'; teacher: Teacher };
 
+/** What the server says. 'closed' until the owner opens the teacher area. */
+export type SessionAnswer = Exclude<Session, { state: 'loading' }> | { state: 'closed' };
+
+/** A teacher who forgot their password. The site can't send email yet, so an approver sends the link. */
+export interface ResetRequest {
+  uid: string;
+  name: string;
+  email: string;
+  askedAt: number;
+}
+
+/** Works once. Whoever has the token can set the password. */
+export interface ResetLink {
+  token: string;
+  expiresAt: number;
+}
+
+export interface ApprovalLists {
+  requests: WaitingRequest[];
+  invites: Invite[];
+  teachers: Teacher[];
+  resets: ResetRequest[];
+}
+
 export interface Draft {
   planId: string;
   status: 'draft' | 'submitted';
@@ -63,7 +87,10 @@ export interface Backend {
   useInvite(input: Profile & { code: string }): Promise<void>;
   logIn(email: string, password: string): Promise<void>;
   logOut(): Promise<void>;
-  resetPassword(email: string): Promise<void>;
+  /** Asks an approver for a link. Says nothing about whether the email has an account. */
+  askForReset(email: string): Promise<void>;
+  /** With the token from the link. */
+  setPassword(token: string, password: string): Promise<void>;
   listDrafts(): Promise<Draft[]>;
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
@@ -71,13 +98,14 @@ export interface Backend {
   readCounts<K extends Kind>(kind: K, ids: string[]): Promise<Record<string, Counts<K>>>;
 }
 
-/** Only an approver can use these; firestore.rules refuses everyone else. */
+/** Only an approver can use these; the server refuses everyone else. */
 export interface Approvals {
-  list(): Promise<{ requests: WaitingRequest[]; invites: Invite[]; teachers: Teacher[] }>;
+  list(): Promise<ApprovalLists>;
   approve(request: WaitingRequest): Promise<void>;
   decline(requestId: string): Promise<void>;
   cancelInvite(code: string): Promise<void>;
   setStatus(uid: string, status: TeacherStatus): Promise<void>;
+  makeResetLink(uid: string): Promise<ResetLink>;
 }
 
 export const inviteDays = 30;

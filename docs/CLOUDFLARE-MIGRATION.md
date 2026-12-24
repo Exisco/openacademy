@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: the code for Phases 1 and 2 is written. The first deployment waits for the Cloudflare account. Later phases are plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login, logout and password reset are written (story 5.2) and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -54,7 +54,7 @@ The steps do not change for teachers or approvers:
 5. The person creates an account with the code, name, email, region, type of teaching and a password, and accepts the terms.
 6. The teacher can write lessons. Without a valid code, there is no account.
 
-Use the Better Auth library for passwords and sessions. This is our choice, not a Cloudflare recommendation. Before Phase 3, make sure that its current release supports D1.
+Use the Better Auth library for passwords and sessions. This is our choice, not a Cloudflare recommendation. Version 1.7.32 supports D1 directly. The version is fixed in `package.json`, and a test fails if an update needs other tables.
 
 Better Auth protects passwords with scrypt, a hash that is slow by design. The Workers Free plan allows only 10 ms of CPU time per request, and scrypt can exceed that. Plan for the Workers Paid plan from Phase 3. It costs at least $5 per month. Do not weaken the hash to stay on the free plan.
 
@@ -68,7 +68,7 @@ Password reset needs a new step, because Firebase sends those emails today:
 2. The request appears on the approver page.
 3. The approver chooses "Email a reset link". The site makes a link that works once, for one hour, and opens a ready message.
 
-An approver can see that link, so this step is temporary. Phase 6 removes it. An approver who forgets their own password gets a link from `scripts/admin.mjs`.
+An approver can see that link, so this step is temporary. Phase 6 removes it. An approver who forgets their own password gets a link from `npm run accounts`.
 
 ## Database
 
@@ -80,26 +80,30 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `approvers` | `user_id` | Added by the admin script only |
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
-| `teachers` | `user_id`, `name`, `email`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique |
-| `reset_requests` | `user_id`, `asked_at` | Until Phase 6 only. Holds no link |
+| `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
+| `reset_requests` | `user_id`, `asked_at` | Until Phase 6 only. Holds no link. Deleted after 7 days |
 | `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `updated_at` | One per teacher and plan |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
 
 ## API
 
-These routes match the `Backend` interface in `src/teachers/backend/types.ts`. The teacher screens keep most of their code.
+These routes match the `Backend` interface in `src/teachers/backend/types.ts`. The teacher screens keep most of their code. All routes for the teacher area start with `/api/teachers/`, so the browser sends the login cookie there and never with a lesson or a count.
 
 | Route | Who | Replaces |
 | --- | --- | --- |
-| `/api/auth/*` | Anyone | `logIn`, `logOut`, `resetPassword` |
-| `GET /api/session` | Anyone | `watchSession` |
-| `POST /api/requests` | Anyone | `requestInvite` |
-| `POST /api/join` | Anyone with a valid code | `signUp`, `useInvite` |
-| `GET /api/drafts` | Teacher | `listDrafts` |
-| `PUT /api/drafts/:planId` | Active teacher | `saveDraft` |
-| `/api/approvals/*` | Approver | `approvals` |
-| `GET /api/counts/:kind` | Approver | `readCounts` |
+| `GET /api/teachers/session` | Anyone | `watchSession` (done) |
+| `POST /api/teachers/login`, `logout` | Anyone | `logIn`, `logOut` (done) |
+| `POST /api/teachers/reset-requests` | Anyone | `askForReset` (done) |
+| `POST /api/teachers/password` | Anyone with a reset link | `setPassword` (done) |
+| `GET /api/teachers/approvals` | Approver | `approvals.list` (done for teachers and reset requests) |
+| `POST /api/teachers/reset-links` | Approver | `approvals.makeResetLink` (done) |
+| `POST /api/teachers/status` | Approver | `approvals.setStatus` (done) |
+| `POST /api/teachers/requests` | Anyone | `requestInvite` |
+| `POST /api/teachers/join` | Anyone with a valid code | `signUp`, `useInvite` |
+| `GET /api/teachers/drafts` | Teacher | `listDrafts` |
+| `PUT /api/teachers/drafts/:planId` | Active teacher | `saveDraft` |
+| `GET /api/teachers/counts/:kind` | Approver | `readCounts` |
 | `POST /api/count` | Anyone | `count` |
 
 `watchSession` gets live updates today. The new version asks for the session at page load and at each return to the page. The Worker still checks status on every write, so a paused teacher is blocked immediately.
@@ -115,7 +119,7 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - An approver can change only a teacher's status, and not their own.
 - No route can create an approver.
 - An invitation works once, before it expires, and for one email address. Mark it used and create the teacher in one D1 `batch()`, which is a transaction.
-- Turn off open sign-up in Better Auth. Only `/api/join` creates an account. If the invitation step fails, delete the new account.
+- Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account. If the invitation step fails, delete the new account.
 - A failed code returns the same message for every cause.
 - A reset request returns the same message for known and unknown email addresses.
 - Passwords have at least 8 characters. A password reset ends all other sessions.
@@ -127,7 +131,7 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Add a rate limit to `/api/requests`, `/api/join` and `/api/auth/*`.
+- Add a rate limit to `requests`, `join`, `login`, `reset-requests` and `password`.
 - Store the session secret as a Worker secret.
 
 ## Privacy
@@ -189,12 +193,12 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 
 ### Phase 3: move the teacher area
 
-1. Move the account to the Workers Paid plan. Add password login and sessions.
+1. Add password login and sessions (done). The teacher area stays closed until the owner moves the account to the Workers Paid plan and adds the secret `BETTER_AUTH_SECRET`.
 2. Build the remaining routes with their permission checks.
-3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend.
-4. Keep the forms in `Account.tsx`. Add the reset requests to the approver page.
+3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
+4. Keep the forms in `Account.tsx`. Add the reset requests to the approver page. (Done.)
 5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
-6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. Add commands to create an approver and to make a reset link.
+6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. The commands to create an approver and to make a reset link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
 
@@ -205,7 +209,7 @@ If there is no live Firebase project, skip steps 1 to 3.
 1. Pause teacher changes and export Firestore.
 2. Import the data into D1. Compare the number of records in each table.
 3. Create an account for each old teacher with the same email. Passwords do not move, so send each teacher a reset link.
-4. Create the first approver with `scripts/admin.mjs`.
+4. Create the first approver with `npm run accounts`.
 5. Point the domain to the Worker.
 6. Connect the GitHub repository to Workers Builds. Run the tests before each deployment.
 7. Give branch previews their own D1 database, so that tests never change live data.
@@ -214,7 +218,7 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 
 ### Phase 5: remove Firebase
 
-1. Delete `firebase.json`, `firestore.rules` and the Firebase backend file.
+1. Delete `firebase.json` and `firestore.rules`.
 2. Remove `firebase`, `firebase-admin`, `firebase-tools` and `@firebase/rules-unit-testing`.
 3. Update `README.md`, `.env.example` and the privacy page.
 4. Delete the service account key, then the Firebase project.
@@ -244,7 +248,7 @@ The owner holds the Cloudflare account and the domain. The owner can invite a de
 3. Create the D1 database and run the migrations. The migrations create the tables.
 4. Connect the GitHub repository to the Worker in the Cloudflare dashboard. Each push to `main` then builds and deploys the site.
 5. Add one secret to the Worker: a random session secret. Never put it in the repository, chat or email.
-6. Create the first approver with `scripts/admin.mjs`. The site cannot create one.
+6. Create the first approver with `npm run accounts`. The site cannot create one.
 
 ### Switch day
 

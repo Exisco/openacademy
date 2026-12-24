@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { site } from '../config/site';
-import { showCode, type Approvals as ApprovalActions, type Backend, type Invite, type InviteRequest } from './backend/types';
+import { showCode, type Approvals as ApprovalActions, type Backend, type Invite, type InviteRequest, type ResetLink, type ResetRequest } from './backend/types';
 import { Icon, messageFor } from './ui';
 
 const roles: Record<InviteRequest['role'], string> = {
@@ -16,6 +16,13 @@ function letterFor({ code, name, email, expiresAt }: Invite) {
   const join = new URL('#join', location.href);
   const body = `Hello ${name},\n\nYour request to help with ${site.name} is approved.\n\nYour invitation code: ${showCode(code)}\n\nCreate your account here: ${join}\nUse this email address (${email}). The code works once, until ${day(expiresAt)}. Please don't share it.\n\nThank you!`;
   return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Your ${site.name} invitation code`)}&body=${encodeURIComponent(body)}`;
+}
+
+function resetLetterFor({ name, email }: ResetRequest, { token, expiresAt }: ResetLink) {
+  const link = new URL(`#new-password-${token}`, location.href);
+  const until = new Date(expiresAt).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' });
+  const body = `Hello ${name},\n\nYou asked for a new ${site.name} password. Choose one here: ${link}\n\nThe link works once, until ${until}. Please don't share it. If you didn't ask for this, you can ignore it.`;
+  return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Your new ${site.name} password`)}&body=${encodeURIComponent(body)}`;
 }
 
 function List({ title, empty, children }: { title: string; empty: string; children: ReactNode[] }) {
@@ -40,6 +47,8 @@ const Row = ({ name, lines, children }: { name: string; lines: string[]; childre
 export function Approvals({ backend }: { backend: Backend }) {
   const { approvals } = backend;
   const [data, setData] = useState<Awaited<ReturnType<ApprovalActions['list']>> | null>(null);
+  /** Links made since this page opened, by teacher. They aren't kept anywhere else. */
+  const [links, setLinks] = useState<Record<string, ResetLink>>({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(true);
 
@@ -82,6 +91,17 @@ export function Approvals({ backend }: { backend: Backend }) {
               <Row key={i.code} name={i.name} lines={[i.email, `Code ${showCode(i.code)}. ${i.expiresAt < Date.now() ? 'Expired on' : 'Works until'} ${day(i.expiresAt)}`]}>
                 <a className="btn" href={letterFor(i)} aria-label={`Email the code: ${i.name}`}>Email the code</a>
                 {button('Cancel code', i.name, () => approvals.cancelInvite(i.code))}
+              </Row>
+            ))}
+          </List>
+          <List title="Forgot their password" empty="No one needs a new password.">
+            {data.resets.map((r) => (
+              <Row key={r.uid} name={r.name} lines={[r.email, `Asked on ${day(r.askedAt)}`, ...(links[r.uid] ? ['The link works for one hour, so send it now.'] : [])]}>
+                {links[r.uid] && <a className="btn" href={resetLetterFor(r, links[r.uid])} aria-label={`Email the link: ${r.name}`}>Email the link</a>}
+                {button(links[r.uid] ? 'Make a new link' : 'Make a reset link', r.name, async () => {
+                  const link = await approvals.makeResetLink(r.uid);
+                  setLinks((all) => ({ ...all, [r.uid]: link }));
+                }, !links[r.uid])}
               </Row>
             ))}
           </List>

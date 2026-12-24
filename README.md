@@ -27,16 +27,16 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
-| Teacher area | `src/teachers/` |
+| Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `firestore.rules` |
+| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` holds the rules that still have to move there |
 | Design system and product documents | `docs/` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
+The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-Teacher accounts are not live yet. Their code still speaks to Firebase, which `public/_headers` blocks, and it moves to Cloudflare in the later phases of [the plan](docs/CLOUDFLARE-MIGRATION.md). Until then the teacher area says that it isn't open. A finished lesson is a file in this repository.
+The teacher area isn't open yet, and says so. Logging in, logging out and resetting a password work on Cloudflare. Joining, drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds a secret: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Put the site online
 
@@ -63,6 +63,27 @@ After that, each merge to `main` updates the database's tables and puts the site
 
 To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
 
+## Open the teacher area
+
+Don't do this yet. Teachers can't join or save a lesson until stories 5.3 and 6.3 in [the plan](docs/PLAN.md) are done, and nothing slows down password guessing until 5.4. The [privacy notice](#privacy-notice) must be ready too.
+
+1. Move the Cloudflare account to the **Workers Paid** plan. Scrambling a password takes more computing time than the free plan allows, so logins would fail.
+2. In a copy of this repository, run `npx wrangler login` once.
+3. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private link.
+4. Run `openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET`. The teacher area opens at once. Nobody needs to know this secret, so don't save it anywhere.
+5. Open the link from step 3 within an hour, choose a password and log in at `/teachers/#login`.
+
+To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
+
+To try it on your computer, put `BETTER_AUTH_SECRET=` and any 32 characters in a file named `.dev.vars`, then:
+
+```sh
+npm run build
+npx wrangler d1 migrations apply openacademy --local
+npm run accounts -- approver you@example.com "Your Name" --local --site http://localhost:8787
+npx wrangler dev
+```
+
 ## Run it day to day
 
 This works once teacher accounts are live. Until then, try it on sample data.
@@ -75,6 +96,8 @@ Nobody can create an account until you approve them.
 4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
 
 The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
+
+A teacher who forgets their password asks for a link on the login page. They then appear under **Forgot their password**. Choose **Make a reset link**, then **Email the link**. It works once, for one hour. Requests disappear after 7 days. An approver who forgets their own password isn't listed there. Run `npm run accounts -- reset-link <email>` for them.
 
 Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands:
 
@@ -169,7 +192,7 @@ The language a reader picks is kept on their device only.
 npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
-npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, and the totals
+npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
