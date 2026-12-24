@@ -1,13 +1,20 @@
 ---
 /** Every subject as a big picture card. */
+import { speak } from '../config/language';
 import { subjects } from '../curriculum/catalogue';
 import { levels } from '../curriculum/levels';
+import { subjectIn } from '../curriculum/names';
 import { topics } from '../curriculum/topics';
 import { getLessons } from '../lessons/library';
 import { renderPicture } from '../lessons/pictures';
 
 interface Props { heading?: 'h2' | 'h3' }
 const { heading: Heading = 'h2' } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: { to: 'to', none: 'lessons coming soon', count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`) },
+  fil: { to: 'hanggang', none: 'malapit na ang mga aralin', count: (n: number) => `${n} aralin` },
+});
 const pictures: Record<string, string> = {
   mathematics: 'shapes triangle square circle',
   science: 'words sun tree fish',
@@ -22,20 +29,21 @@ const cards = subjects.map((subject) => {
   const count = lessons.filter((l) => l.plan.subject === subject.id).length;
   const [first, last] = [grades[0], grades.at(-1)!];
   return {
-    subject,
-    grades: first === last ? first.name : `${first.name} to ${last.name}`,
-    lessons: count === 0 ? 'Lessons coming soon' : count === 1 ? '1 lesson' : `${count} lessons`,
+    id: subject.id,
+    name: subjectIn(language, subject.id).name,
+    grades: first === last ? first.name : `${first.name} ${words.to} ${last.name}`,
+    lessons: count === 0 ? words.none : words.count(count),
     picture: renderPicture(pictures[subject.id], subject.id === 'filipino' || subject.id === 'reading-and-literacy' ? 'fil' : 'en'),
   };
 });
 ---
 <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-  {cards.map(({ subject, grades, lessons, picture }) => (
+  {cards.map(({ id, name, grades, lessons, picture }) => (
     <li class="card justify-between">
       <div class="subject-picture" aria-hidden="true" set:html={picture} />
       <div>
-        <Heading class="card-title text-[1.5rem]!"><a class="card-link" href={`/subjects/${subject.id}/`}>{subject.name}</a></Heading>
-        <p class="mt-1 text-ui text-ink-2">{grades}, {lessons.toLowerCase()}</p>
+        <Heading class="card-title text-[1.5rem]!"><a class="card-link" href={to(`/subjects/${id}/`)}>{name}</a></Heading>
+        <p class="mt-1 text-ui text-ink-2">{grades}, {lessons}</p>
       </div>
     </li>
   ))}

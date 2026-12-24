@@ -1,16 +1,18 @@
 ---
-import { getSubject } from '../curriculum/catalogue';
-import { getLevel, languageNames } from '../curriculum/levels';
+import { speak } from '../config/language';
+import { getLevel } from '../curriculum/levels';
+import { languageIn, subjectIn } from '../curriculum/names';
 import { examUrl, type Exam } from '../exams/library';
 interface Props { exam: Exam; showLevel?: boolean; heading?: 'h3' | 'h4' }
 const { exam, showLevel = false, heading: Heading = 'h3' } = Astro.props;
 const { facts } = exam;
+const { language, to, say } = speak(Astro.url);
 ---
 <li class="card">
-  <Heading class="card-title" lang={exam.language}><a class="card-link" href={examUrl(exam.id)}>{exam.title}</a></Heading>
-  <p class="label">{showLevel && `${getLevel(exam.level).name} · `}{getSubject(exam.subject).name} · {languageNames[exam.language]}</p>
+  <Heading class="card-title" lang={exam.language}><a class="card-link" href={to(examUrl(exam.id))}>{exam.title}</a></Heading>
+  <p class="label">{showLevel && `${getLevel(exam.level).name} · `}{subjectIn(language, exam.subject).name} · {languageIn(language, exam.language)}</p>
   <p class="card-desc font-semibold text-success!" data-marks-for={exam.id} hidden></p>
-  <p class="card-meta mt-auto"><span>{exam.length} questions</span><span>About {facts.minutes} minutes</span></p>
+  <p class="card-meta mt-auto">{say({ en: [`${exam.length} questions`, `About ${facts.minutes} minutes`], fil: [`${exam.length} tanong`, `Mga ${facts.minutes} minuto`] }).map((fact) => <span>{fact}</span>)}</p>
 </li>
 <script>
   import '../exams/show-marks';

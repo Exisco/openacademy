@@ -1,13 +1,20 @@
 ---
 import Contribute from '../../components/Contribute.astro';
 import ContributorList from '../../components/ContributorList.astro';
+import { speak } from '../../config/language';
 import { isDemo } from '../../config/site';
 import { getProfiles } from '../../contributors/library';
 import Base from '../../layouts/Base.astro';
+
+const { say } = speak(Astro.url);
+const words = say({
+  en: { title: 'Contributors', description: 'The people who write and review our free lessons and practice exams.', preview: 'Preview only:', sample: 'see this page with sample people' },
+  fil: { title: 'Mga kontribyutor', description: 'Ang mga sumusulat at sumusuri ng aming mga libreng aralin at pagsusulit.', preview: 'Sa preview lang:', sample: 'tingnan ang pahinang ito na may mga halimbawang tao (sa Ingles)' },
+});
 ---
-<Base title="Contributors" description="The people who write and review our free lessons and practice exams.">
+<Base title={words.title} description={words.description}>
   {isDemo && (
-    <div class="container-page py-4"><p class="notice notice-warning"><span>Preview only: <a class="link" href="/samples/contributors/">see this page with sample people</a>.</span></p></div>
+    <div class="container-page py-4"><p class="notice notice-warning"><span>{words.preview} <a class="link" href="/samples/contributors/">{words.sample}</a>.</span></p></div>
   )}
   <ContributorList profiles={await getProfiles()} />
   <Contribute />

@@ -5,9 +5,11 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { speak } from '../config/language';
 import { isDemo, site } from '../config/site';
 
-const areas: { name: string; mustPass?: true; points: string[] }[] = [
+interface Area { name: string; mustPass?: true; points: string[] }
+const areasEn: Area[] = [
   {
     name: 'Accuracy',
     mustPass: true,
@@ -59,42 +61,134 @@ const areas: { name: string; mustPass?: true; points: string[] }[] = [
   },
 ];
 
-const results = [
+const resultsEn = [
   ['Approve', 'All six areas pass.'],
   ['Send back', 'Competency, age fit, language or cultural sensitivity needs changes. List them, and say if you want to see the lesson or exam again.'],
   ['Stop', 'Accuracy or safety fails, even in one place. It can\'t be approved until the problem is fixed and you have checked it again.'],
 ];
+
+const areasFil: Area[] = [
+  {
+    name: 'Kawastuhan',
+    mustPass: true,
+    points: [
+      'Tama ang bawat impormasyon, halimbawa at larawan. Kung hindi ka tiyak, tingnan sa mapagkakatiwalaang sanggunian.',
+      'Ikaw mismo ang sumagot sa bawat tanong, at tugma ito sa mga sagot na nakalagay.',
+      'Isa lang ang tamang pagpipilian sa bawat tanong sa pagsusulit, at tama ang paliwanag nito.',
+    ],
+  },
+  {
+    name: 'Kaligtasan',
+    mustPass: true,
+    points: [
+      'Walang anumang maaaring ikapahamak ng bata. Kung kailangan ng nakatatanda sa isang hakbang, sinasabi ito ng aralin.',
+      'Hindi sinisisi ang bata sa mabibigat na paksa, gaya ng bullying o scam, at sinasabing magsumbong sa nakatatandang pinagkakatiwalaan niya.',
+      'Walang pangalan, larawan o gawa ng totoong mag-aaral, at walang detalye para makontak sila.',
+    ],
+  },
+  {
+    name: 'Kasanayan',
+    points: [
+      'Itinuturo ng aralin ang mismong kasanayang nasa "Tungkol sa araling ito", hindi lang ang kaparehong paksa. Kung sinasabi ng pahina na sarili naming paksa ito, gamitin ang layuning nakasulat doon.',
+      'Ang kasanayan ding iyon ang ginagamit sa mga halimbawa, pagsasanay at tanong sa pagsusulit.',
+    ],
+  },
+  {
+    name: 'Angkop sa edad',
+    points: [
+      'Bagay sa grade na ito ang mga salita, pangungusap at bilang.',
+      'Matatapos ito ng bata sa nakasulat na oras, gamit lang ang mga nakalistang kailangan at walang internet.',
+      'Masusundan ng magulang na hindi nakatapos ng pag-aaral ang paalala para sa nakatatanda.',
+    ],
+  },
+  {
+    name: 'Wika',
+    points: [
+      'Tama ang baybay at gramatika, at iisang wika ang gamit sa aralin.',
+      'Natural ang dating at hindi parang isinalin, at malinaw agad ang bawat panuto.',
+      'Sa abot ng kaalaman mo, walang kinopya sa aklat o website.',
+    ],
+  },
+  {
+    name: 'Paggalang sa kultura',
+    points: [
+      'Kilala ng mga batang Pilipino ang mga pangalan, lugar, pagkain at pera.',
+      'Walang kinukutya o ikinakahon dahil sa rehiyon, pangkat-etniko, relihiyon, kasarian, kapansanan o kita.',
+      'Hindi nito ipinapalagay na pare-pareho ang lahat ng pamilya o kaya nilang bilhin ang parehong mga bagay.',
+    ],
+  },
+];
+
+const resultsFil = [
+  ['Aprobado', 'Pasado ang lahat ng anim na bahagi.'],
+  ['Ibalik', 'May kailangang baguhin sa kasanayan, pagiging angkop sa edad, wika o paggalang sa kultura. Ilista ang mga ito, at sabihin kung gusto mong makitang muli ang aralin o pagsusulit.'],
+  ['Itigil', 'Hindi pasado sa kawastuhan o kaligtasan, kahit sa isang bahagi lang. Hindi ito maaaring aprobahan hangga\'t hindi naaayos ang problema at hindi mo ito nasusuring muli.'],
+];
+
+const { say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'Reviewer checklist', description: 'How teachers check every lesson and practice exam before we mark it as reviewed.',
+    lede: 'A teacher checks each lesson and its practice exam against this page before we mark them as reviewed. The lesson and the exam each get their own result.',
+    print: 'Print this checklist', lesson: 'Lesson', exam: 'Exam', reviewer: 'Reviewer', date: 'Date',
+    before: 'Before you start',
+    steps: [
+      'Review only a grade, subject and language you know well, and never your own work.',
+      'Do the lesson the way a child would, and answer the questions before you open the answer key.',
+      'Print the exam page before you start the exam. The printout has every question and answer. One try on the screen shows only some of them.',
+    ],
+    check: 'What to check', areas: areasEn, mustPass: 'Must pass', pass: 'Pass', fix: 'Fix',
+    choose: 'Choose a result', results: resultsEn,
+    send: 'What to send back',
+    sendText: 'Send your two results and the date to the person who asked you for the review. For each change, say where it is, what is wrong and what it should say. When you approve, also give the name you want shown. It appears on the lesson or exam with the date, and it can be a pen name.',
+    notes: 'Changes needed (use the back too)',
+  },
+  fil: {
+    title: 'Checklist ng tagasuri', description: 'Kung paano sinusuri ng mga guro ang bawat aralin at pagsusulit bago namin ito markahang nasuri na.',
+    lede: 'Sinusuri ng guro ang bawat aralin at ang pagsusulit nito gamit ang pahinang ito bago namin markahang nasuri na ang mga ito. May sariling resulta ang aralin at ang pagsusulit.',
+    print: 'I-print ang checklist na ito', lesson: 'Aralin', exam: 'Pagsusulit', reviewer: 'Tagasuri', date: 'Petsa',
+    before: 'Bago ka magsimula',
+    steps: [
+      'Suriin lang ang grade, asignatura at wikang alam na alam mo, at huwag kailanman ang sarili mong gawa.',
+      'Gawin ang aralin gaya ng gagawin ng bata, at sagutin ang mga tanong bago mo buksan ang mga sagot.',
+      'I-print ang pahina ng pagsusulit bago mo simulan ang pagsusulit. Nasa print ang lahat ng tanong at sagot. Ilan lang sa mga ito ang lumalabas sa isang pagsubok sa screen.',
+    ],
+    check: 'Ang susuriin', areas: areasFil, mustPass: 'Dapat pasado', pass: 'Pasado', fix: 'Ayusin',
+    choose: 'Pumili ng resulta', results: resultsFil,
+    send: 'Ang ipapadala mo',
+    sendText: 'Ipadala ang dalawang resulta at ang petsa sa taong humiling ng pagsusuri. Sa bawat pagbabago, sabihin kung nasaan ito, ano ang mali at ano ang dapat na nakasulat. Kapag inaprobahan mo, ibigay rin ang pangalang gusto mong ipakita. Lalabas ito sa aralin o pagsusulit kasama ng petsa, at puwedeng sagisag-panulat.',
+    notes: 'Mga kailangang baguhin (gamitin din ang likod)',
+  },
+});
 ---
-<Base title="Reviewer checklist" description="How teachers check every lesson and practice exam before we mark it as reviewed.">
+<Base title={words.title} description={words.description}>
   <div class="review-sheet container-narrow py-10 md:py-14">
-    <h1 class="masthead-title">Reviewer checklist</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">A teacher checks each lesson and its practice exam against this page before we mark them as reviewed. The lesson and the exam each get their own result.</p>
-    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />Print this checklist</button>}
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{words.print}</button>}
 
-    <dl class="review-fields" aria-hidden="true"><div>Lesson</div><div>Reviewer</div><div>Date</div></dl>
+    <dl class="review-fields" aria-hidden="true"><div>{words.lesson}</div><div>{words.reviewer}</div><div>{words.date}</div></dl>
 
-    <h2 class="mt-10 text-section font-semibold">Before you start</h2>
+    <h2 class="mt-10 text-section font-semibold">{words.before}</h2>
     <ul class="mt-4 max-w-[70ch] list-disc space-y-2 pl-6 text-body">
-      <li>Review only a grade, subject and language you know well, and never your own work.</li>
-      <li>Do the lesson the way a child would, and answer the questions before you open the answer key.</li>
-      <li>Print the exam page before you start the exam. The printout has every question and answer. One try on the screen shows only some of them.</li>
+      {words.steps.map((step) => <li>{step}</li>)}
     </ul>
 
-    <h2 class="mt-10 text-section font-semibold">What to check</h2>
-    <div class="review-key" aria-hidden="true"><span>Lesson</span><span>Exam</span></div>
+    <h2 class="mt-10 text-section font-semibold">{words.check}</h2>
+    <div class="review-key" aria-hidden="true"><span>{words.lesson}</span><span>{words.exam}</span></div>
     <dl class="mt-4 divide-y divide-rule border-y border-rule">
-      {areas.map(({ name, mustPass, points }) => (
+      {words.areas.map(({ name, mustPass, points }) => (
         <div class="review-area grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-6">
-          <dt class="text-title font-semibold text-ink">{name}{mustPass && <span class="mt-2 block"><span class="flag">Must pass</span></span>}</dt>
+          <dt class="text-title font-semibold text-ink">{name}{mustPass && <span class="mt-2 block"><span class="flag">{words.mustPass}</span></span>}</dt>
           <dd><ul class="max-w-[65ch] list-disc space-y-2 pl-6 text-body">{points.map((point) => <li>{point}</li>)}</ul></dd>
-          <dd class="review-boxes" aria-hidden="true">{['Lesson', 'Exam'].map(() => <span><i></i>Pass<br /><i></i>Fix</span>)}</dd>
+          <dd class="review-boxes" aria-hidden="true">{[words.lesson, words.exam].map(() => <span><i></i>{words.pass}<br /><i></i>{words.fix}</span>)}</dd>
         </div>
       ))}
     </dl>
 
-    <h2 class="mt-10 text-section font-semibold">Choose a result</h2>
+    <h2 class="mt-10 text-section font-semibold">{words.choose}</h2>
     <dl class="review-results mt-4 divide-y divide-rule border-y border-rule">
-      {results.map(([name, text]) => (
+      {words.results.map(([name, text]) => (
         <div class="grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
           <dt class="text-body font-semibold text-ink">{name}</dt>
           <dd class="max-w-[65ch] text-body">{text}</dd>
@@ -102,9 +196,9 @@ const results = [
       ))}
     </dl>
 
-    <h2 class="mt-10 text-section font-semibold">What to send back</h2>
-    <p class="mt-4 max-w-[65ch] text-body">Send your two results and the date to the person who asked you for the review. For each change, say where it is, what is wrong and what it should say. When you approve, also give the name you want shown. It appears on the lesson or exam with the date, and it can be a pen name.</p>
-    <p class="review-notes" aria-hidden="true">Changes needed (use the back too)</p>
+    <h2 class="mt-10 text-section font-semibold">{words.send}</h2>
+    <p class="mt-4 max-w-[65ch] text-body">{words.sendText}</p>
+    <p class="review-notes" aria-hidden="true">{words.notes}</p>
     <p class="mt-6 hidden text-ui print:block">{site.name}</p>
   </div>
 </Base>
@@ -131,5 +225,10 @@ const results = [
     .review-key { width: 28mm; margin: -4mm 0 0 auto; font-weight: 600; }
     .review-boxes i { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border: 1px solid; vertical-align: -0.4mm; }
     .review-notes { display: block; font-weight: 600; min-height: 18mm; }
+    /* Filipino runs longer and must still fit one sheet. */
+    .review-sheet:lang(fil) { font-size: 8.25pt; line-height: 1.2; }
+    .review-sheet:lang(fil) .review-notes { min-height: 14mm; }
+    .review-sheet:lang(fil) .review-area { grid-template-columns: 30mm 1fr 40mm; }
+    .review-sheet:lang(fil) .review-key { width: 40mm; }
   }
 </style>

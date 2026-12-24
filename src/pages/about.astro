@@ -5,52 +5,93 @@
  */
 import Base from '../layouts/Base.astro';
 import Contribute from '../components/Contribute.astro';
+import { speak } from '../config/language';
 
-const promises = [
+const { to, say } = speak(Astro.url);
+const promisesEn = [
   ['Always free', 'No account, no fees and no ads. We don\'t track learners or ask for their names. We only count how often each lesson and exam is used.'],
   ['Made for the simplest phone', 'Pages are light, so they open on a weak signal. Lessons also print clearly in black and white.'],
   ['Teachers have the final say', 'AI can help write a lesson, but it never teaches the child. We mark a lesson as reviewed only after a teacher has checked it.'],
   ['Honest labels', 'Every lesson says who wrote it, who reviewed it and how AI was used.'],
   ['Independent', 'We are not a government website and we take no government money. Supporters will have no say over what lessons teach.'],
 ];
+const promisesFil = [
+  ['Laging libre', 'Walang account, walang bayad at walang patalastas. Hindi namin sinusubaybayan ang mga mag-aaral o hinihingi ang pangalan nila. Binibilang lang namin kung gaano kadalas ginagamit ang bawat aralin at pagsusulit.'],
+  ['Para sa pinakasimpleng telepono', 'Magaan ang mga pahina, kaya nabubuksan kahit mahina ang signal. Malinaw din ang mga aralin kapag na-print nang itim at puti.'],
+  ['Guro ang may huling pasya', 'Makatutulong ang AI sa pagsulat ng aralin, pero hindi ito kailanman ang nagtuturo sa bata. Minamarkahan lang namin ang aralin na nasuri na kapag nasuri na ito ng guro.'],
+  ['Tapat na mga label', 'Sinasabi sa bawat aralin kung sino ang sumulat, sino ang sumuri at paano ginamit ang AI.'],
+  ['Malaya', 'Hindi kami website ng gobyerno at hindi kami tumatanggap ng pera ng gobyerno. Walang magiging boses ang mga tagasuporta sa itinuturo ng mga aralin.'],
+];
+const words = say({
+  en: {
+    title: 'About', description: "Why we're building OpenAcademy, our mission and our vision.",
+    why: "Why we're building OpenAcademy", lede: 'A good lesson should reach every Filipino child, even one with a borrowed phone, a weak signal or only a printed page.',
+    problem: 'The problem',
+    story: [
+      'Many Filipino teachers now prepare lessons with the help of AI. Most of that work stays in their own files and helps only their own class.',
+      "The children who need good lessons most are often the least able to use AI themselves. Some share one phone with the whole family. Some have no data. Some are out of school. Many learn beside a parent who wants to help but isn't sure how.",
+      'We want to bring the two together. Teachers turn their work into short, clear lessons that other teachers check, and any family can open or print them for free.',
+    ],
+    both: 'Our mission and vision',
+    mission: 'Our mission', missionText: 'To help Filipino teachers share clear, carefully checked lessons that any child can use for free, on a phone or on paper.',
+    vision: 'Our vision', visionText: 'A Philippines where every child can learn from a good lesson, wherever they live and whatever their family can afford.',
+    hold: 'What we hold to', promises: promisesEn,
+    now: 'Where we are now', nowText: "We are just starting, with a few lessons in reading, language, mathematics and science for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.",
+    lessons: 'See the lessons', contributors: 'See the contributors',
+  },
+  fil: {
+    title: 'Tungkol sa amin', description: 'Kung bakit namin ginagawa ang OpenAcademy, ang aming misyon at ang aming bisyon.',
+    why: 'Bakit namin ginagawa ang OpenAcademy', lede: 'Dapat makarating ang mahusay na aralin sa bawat batang Pilipino, kahit hiram ang telepono, mahina ang signal o naka-print na pahina lang ang mayroon.',
+    problem: 'Ang problema',
+    story: [
+      'Maraming gurong Pilipino ang naghahanda na ngayon ng mga aralin sa tulong ng AI. Karamihan sa mga ito ay nananatili sa sarili nilang files at sariling klase lang nila ang natutulungan.',
+      'Ang mga batang higit na nangangailangan ng mahusay na aralin ang madalas na walang paraan para gumamit ng AI. May mga nakikihati sa iisang telepono ng buong pamilya. May mga walang data. May mga hindi nakapapasok sa paaralan. Marami ang nag-aaral sa tabi ng magulang na gustong tumulong pero hindi tiyak kung paano.',
+      'Gusto naming pagtagpuin ang dalawa. Ginagawang maiikli at malinaw na aralin ng mga guro ang kanilang gawa, sinusuri ito ng ibang guro, at mabubuksan o mai-print ito ng kahit sinong pamilya nang libre.',
+    ],
+    both: 'Ang aming misyon at bisyon',
+    mission: 'Ang aming misyon', missionText: 'Tulungan ang mga gurong Pilipino na magbahagi ng malinaw at maingat na sinuring mga aralin na magagamit ng kahit sinong bata nang libre, sa telepono o sa papel.',
+    vision: 'Ang aming bisyon', visionText: 'Isang Pilipinas kung saan natututo ang bawat bata mula sa mahusay na aralin, saan man sila nakatira at anuman ang kaya ng pamilya nila.',
+    hold: 'Ang pinaninindigan namin', promises: promisesFil,
+    now: 'Kung nasaan na kami', nowText: 'Nagsisimula pa lang kami, na may ilang aralin sa pagbasa, wika, matematika at agham para sa Grade 1 hanggang 6. AI ang gumawa ng draft ng mga nauna at kailangan pang suriin ng guro ang mga ito. Sinasabi ito sa bawat aralin.',
+    lessons: 'Tingnan ang mga aralin', contributors: 'Tingnan ang mga kontribyutor',
+  },
+});
 ---
-<Base title="About" description="Why we're building OpenAcademy, our mission and our vision.">
+<Base title={words.title} description={words.description}>
   <section class="masthead-hero on-navy">
     <div class="container-page">
-      <h1 class="masthead-title">Why we're building OpenAcademy</h1>
-      <p class="masthead-lede">A good lesson should reach every Filipino child, even one with a borrowed phone, a weak signal or only a printed page.</p>
+      <h1 class="masthead-title">{words.why}</h1>
+      <p class="masthead-lede">{words.lede}</p>
     </div>
   </section>
 
   <section aria-labelledby="why-title" class="py-12 md:py-16">
     <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 id="why-title" class="text-section font-semibold">The problem</h2>
+      <h2 id="why-title" class="text-section font-semibold">{words.problem}</h2>
       <div class="prose-oa">
-        <p>Many Filipino teachers now prepare lessons with the help of AI. Most of that work stays in their own files and helps only their own class.</p>
-        <p>The children who need good lessons most are often the least able to use AI themselves. Some share one phone with the whole family. Some have no data. Some are out of school. Many learn beside a parent who wants to help but isn't sure how.</p>
-        <p>We want to bring the two together. Teachers turn their work into short, clear lessons that other teachers check, and any family can open or print them for free.</p>
+        {words.story.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
   </section>
 
-  <section aria-label="Our mission and vision" class="border-y border-rule bg-paper-2 py-12 md:py-16">
+  <section aria-label={words.both} class="border-y border-rule bg-paper-2 py-12 md:py-16">
     <div class="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h2 class="text-section font-semibold">Our mission</h2>
-        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">To help Filipino teachers share clear, carefully checked lessons that any child can use for free, on a phone or on paper.</p>
+        <h2 class="text-section font-semibold">{words.mission}</h2>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">{words.missionText}</p>
       </div>
       <div>
-        <h2 class="text-section font-semibold">Our vision</h2>
-        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">A Philippines where every child can learn from a good lesson, wherever they live and whatever their family can afford.</p>
+        <h2 class="text-section font-semibold">{words.vision}</h2>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">{words.visionText}</p>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="promise-title" class="py-12 md:py-16">
     <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 id="promise-title" class="text-section font-semibold">What we hold to</h2>
+      <h2 id="promise-title" class="text-section font-semibold">{words.hold}</h2>
       <dl class="divide-y divide-rule border-y border-rule">
-        {promises.map(([name, text]) => (
+        {words.promises.map(([name, text]) => (
           <div class="grid gap-1 py-4 md:grid-cols-[16rem_1fr] md:gap-6">
             <dt class="text-body font-semibold text-ink">{name}</dt>
             <dd class="max-w-[60ch] text-body">{text}</dd>
@@ -62,14 +103,14 @@ const promises = [
 
   <section aria-labelledby="now-title" class="border-t border-rule py-12 md:py-16">
     <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
-      <h2 id="now-title" class="text-section font-semibold">Where we are now</h2>
+      <h2 id="now-title" class="text-section font-semibold">{words.now}</h2>
       <div>
         <div class="prose-oa">
-          <p>We are just starting, with a few lessons in reading, language, mathematics and science for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.</p>
+          <p>{words.nowText}</p>
         </div>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-ghost" href="/#grades">See the lessons</a>
-          <a class="btn btn-ghost" href="/contributors/">See the contributors</a>
+          <a class="btn btn-ghost" href={to('/#grades')}>{words.lessons}</a>
+          <a class="btn btn-ghost" href={to('/contributors/')}>{words.contributors}</a>
         </div>
       </div>
     </div>
