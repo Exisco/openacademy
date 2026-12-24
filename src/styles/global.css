@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only src/ is searched for class names. Otherwise ordinary words in the docs and tests add styles to every page. */
+@import "tailwindcss" source("../");
 @import "./exam.css";
 
 
