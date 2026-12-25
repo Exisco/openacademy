@@ -1,7 +1,7 @@
 ---
 plan: our-week-of-weather
 minutes: 25
-materials: "Paper and pencil"
+materials: "7 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -20,7 +20,21 @@ Look outside. Is it sunny, cloudy or rainy today?
 
 The **weather** is what the air and sky are like outside. It can change from day to day.
 
-Mia looked at the sky every day for one week. She drew one picture for each day.
+Mia looked at the sky every day for one week. She saw 3 sunny days, 2 cloudy days and 2 rainy days.
+
+### 1. Do it
+
+Use one bottle cap for each day. Make three rows, one under the other.
+
+- Sunny: 3 caps
+- Cloudy: 2 caps
+- Rainy: 2 caps
+
+Which row is the longest?
+
+### 2. Draw it
+
+Now draw one picture for each day.
 
 - Sun: a sunny day
 - Cloud: a cloudy day
@@ -32,7 +46,11 @@ pictograph sun 3 cloud 2 umbrella 2
 
 This is a **picture graph**. One picture means one day.
 
-Count the suns: 1, 2, 3. There were **3 sunny days**.
+### 3. Write it
+
+Count each row. Write the number.
+
+**3** sunny days, **2** cloudy days, **2** rainy days.
 
 ## Worked examples
 
@@ -113,6 +131,10 @@ pictograph sun 2 cloud 3 umbrella 2
 2. Which two rows have the same number?
 3. Draw a picture for the weather today.
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, touch each picture in the row. Count again.
+
 ## Answer key
 
 **Your turn!**
@@ -133,3 +155,5 @@ pictograph sun 2 cloud 3 umbrella 2
 Make your own graph this week. At the same time each day, look at the sky together and draw one picture in the right row. If the weather changes during the day, choose what you see at that time.
 
 Remind your child never to look straight at the sun. After seven days, ask: "What came most often? What should we bring when it rains?"
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

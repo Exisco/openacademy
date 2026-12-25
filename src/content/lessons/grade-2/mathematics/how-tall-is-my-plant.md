@@ -1,7 +1,7 @@
 ---
 plan: how-tall-is-my-plant
 minutes: 30
-materials: "Paper, pencil and a ruler"
+materials: "Paper, scissors, pencil and a ruler"
 author: mulat
 aiUse: drafted
 review:
@@ -22,17 +22,37 @@ A plant changes as it grows. Its stem gets taller. It gets more leaves.
 
 Lito measures his mung bean plant every week. He measures from the soil to the top of the plant.
 
+- Week 1: 4 cm
+- Week 2: 9 cm
+- Week 3: 15 cm
+
+**How much did it grow from Week 1 to Week 2?**
+
+### 1. Do it
+
+Ask an adult to help you cut. Make a paper strip 4 cm long and a paper strip 9 cm long.
+
+Put them side by side. Start them at the same line. Measure the extra part of the longer strip. It is 5 cm.
+
+### 2. Draw it
+
+Lito draws his plant each week.
+
 ```picture
 grow 4 9 15
 ```
 
 Look at the top of each plant. Then read the number beside it.
 
-- Week 1: 4 cm
-- Week 2: 9 cm
-- Week 3: 15 cm
+We can draw a bar too. The whole bar is 9 cm. One part is the 4 cm from Week 1. The other part is how much it grew.
 
-How much did it grow from Week 1 to Week 2? **Subtract** the smaller height from the bigger height.
+```picture
+bar 4 ? = 9
+```
+
+### 3. Write it
+
+**Subtract** the smaller height from the bigger height.
 
 9 − 4 = 5. It grew **5 cm**.
 
@@ -101,6 +121,10 @@ grow 3 8 14
 2. A plant was 18 cm tall. Now it is 27 cm tall. How much did it grow?
 3. Plant A is 35 cm tall. Plant B is 21 cm tall. How much taller is Plant A?
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, draw a bar for the story. Then try again.
+
 ## Answer key
 
 **Your turn!**
@@ -121,3 +145,5 @@ grow 3 8 14
 Plant a mung bean seed in a cup of soil and measure it on the same day each week. Many rulers have a small space before the 0 mark, so show your child how to line up the 0 with the soil.
 
 Your plant will not match the numbers here. Plants grow faster or slower depending on light, water and soil. Ask: "What did our plant need to grow?"
+
+It is fine to use two days for this lesson.

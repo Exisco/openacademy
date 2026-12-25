@@ -20,20 +20,36 @@ You can count from 1 to 12.
 
 Plants have leaves. Some leaves are long. Some leaves are short.
 
-How long is this leaf? Let's measure it with bottle caps.
+**How long is a leaf?** Let's measure with bottle caps.
+
+### 1. Do it
+
+Find a leaf on the ground, or use a pencil.
+
+1. Start at one end.
+2. Put the caps in a straight line.
+3. Let the caps touch. Leave no gaps.
+4. Stop at the other end. Count the caps.
+
+Use caps of the **same size**.
+
+### 2. Draw it
+
+Mia measures a leaf too. She draws the leaf and a circle for each cap.
 
 ```picture
 measure leaf 6
 ```
 
-1. Start at one end of the leaf.
-2. Put the caps in a straight line.
-3. Let the caps touch. Leave no gaps.
-4. Stop at the other end. Count the caps.
+Count her caps: 1, 2, 3, 4, 5, 6.
 
-1, 2, 3, 4, 5, 6. The leaf is **6 bottle caps long**.
+Now draw your leaf and your caps.
 
-Use caps of the **same size**.
+### 3. Write it
+
+Mia's leaf is **6 bottle caps long**.
+
+Write how long your leaf is: ___ bottle caps long.
 
 ## Worked examples
 
@@ -118,6 +134,10 @@ Now he counts 9. The leaf is **9 bottle caps long**.
 2. Ben leaves big gaps between his bottle caps. Will he get the right length?
 3. Find a leaf on the ground. How many bottle caps long is it?
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, measure again. Let the caps touch.
+
 ## Answer key
 
 **Your turn!**
@@ -137,3 +157,5 @@ Now he counts 9. The leaf is **9 bottle caps long**.
 Pick up fallen leaves together, and wash hands after. Coins or same-size stones work if you have no bottle caps. If the leaf ends partway along a cap, say "about 6 caps long".
 
 Ask your child to look closely: What color is the leaf? Is the edge smooth or bumpy? Can you see lines on it? Then put the leaves in order from shortest to longest.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

@@ -1,7 +1,7 @@
 ---
 plan: 24-hour-time
 minutes: 25
-materials: "Paper and pencil"
+materials: "12 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -19,6 +19,28 @@ You can read a clock and tell a.m. from p.m. You can add and subtract 12.
 ## Explanation
 
 On the 12-hour clock, each time happens twice a day, so we add **a.m.** or **p.m.** The 24-hour clock counts every hour of the day once, from 00:00 to 23:59. Bus stations, airports and hospitals use it because 7:00 cannot be mistaken for the other 7:00.
+
+**What is 3:20 p.m. on the 24-hour clock?**
+
+### 1. Do it
+
+Put 12 bottle caps in a circle, like the numbers on a clock. The top cap is 12.
+
+Start at the top cap at midnight and say "0". Move one cap for each hour: 1, 2, 3, up to 11. When you reach the top again, it is noon. Say "12".
+
+Keep going around: 13, 14, 15. You are at the cap for 3 again, but now it is 3 in the afternoon.
+
+### 2. Draw it
+
+Draw a bar for the hours since midnight. The first part is the 12 hours before noon. The second part is the 3 hours after noon.
+
+```picture
+bar 12 3 = 15
+```
+
+### 3. Write it
+
+12 + 3 = 15, and the minutes stay the same. So 3:20 p.m. is **15:20**.
 
 **From 12-hour to 24-hour**
 
@@ -103,6 +125,10 @@ Convert to 12-hour time.
 2. Carlo says 12:15 p.m. is 24:15. What mistake did he make?
 3. A trip starts at 10:30 a.m. and ends at 14:00. How long is the trip?
 
+Compare your answers with the answer key. If they are all right, go on to the next lesson.
+
+If one is different, count the hours around your circle of caps. Then try again.
+
 ## Answer key
 
 **Practice**
@@ -125,3 +151,5 @@ Convert to 12-hour time.
 ## Note for the parent or facilitator
 
 Most mistakes happen around noon and midnight, so practise those times most. Set a phone clock to 24-hour time for a day and ask your child to read it now and then. Tickets and timetables also give good practice.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

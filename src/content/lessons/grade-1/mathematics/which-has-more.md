@@ -1,7 +1,7 @@
 ---
 plan: which-has-more
 minutes: 20
-materials: "Paper and pencil"
+materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -20,7 +20,17 @@ You can count things from 1 to 20.
 
 ## Explanation
 
-Here are some mangoes.
+Ana has 5 mangoes. Ben has 3 mangoes. **Who has more?**
+
+### 1. Do it
+
+Use one bottle cap for each mango. Put 5 caps in a row for Ana. Put 3 caps in a row under them for Ben.
+
+Match them, one to one. Ana has 2 caps with no partner. Ana has more.
+
+### 2. Draw it
+
+Draw the two rows. Ana's mangoes are **A**. Ben's mangoes are **B**.
 
 **A**
 
@@ -36,9 +46,9 @@ count mango 3
 
 Count A: 1, 2, 3, 4, 5. Count B: 1, 2, 3.
 
-A has 5. B has 3.
+### 3. Write it
 
-5 is **more** than 3. 3 is **less** than 5. B has **fewer** mangoes.
+5 is **more** than 3. 3 is **less** than 5. Ben has **fewer** mangoes.
 
 When two groups have the same number, they are **equal**.
 
@@ -179,6 +189,10 @@ Count: 14, 15, 16, 17. We say 14 before 17.
 2. Which is less, 15 or 18?
 3. Ana has 11 shells. Ben has 14 shells. Who has more?
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, make two rows of caps. Match them one to one.
+
 ## Answer key
 
 **Your turn!**
@@ -198,3 +212,5 @@ Count: 14, 15, 16, 17. We say 14 before 17.
 Use real things: two small piles of bottle caps, buttons or stones. Let your child guess first, then count to check.
 
 If counting is hard, line up the two groups side by side and match one to one. The group with some left over has more.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.
