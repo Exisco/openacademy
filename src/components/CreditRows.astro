@@ -6,9 +6,9 @@ interface Props extends Named { what: 'lesson' | 'exam' }
 const { author, reviewers, what } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
-  en: { drafted: 'Drafted by', written: 'Written by', helper: ", OpenAcademy's AI helper", reviewed: 'Reviewed by', none: `No teacher has reviewed this ${what} yet.` },
-  fil: { drafted: 'Gumawa ng draft', written: 'Sumulat', helper: ', ang AI helper ng OpenAcademy', reviewed: 'Sumuri', none: `Wala pang gurong sumuri ng ${what === 'lesson' ? 'araling' : 'pagsusulit na'} ito.` },
-  ceb: { drafted: 'Naghimo sa draft', written: 'Nagsulat', helper: ', ang AI helper sa OpenAcademy', reviewed: 'Nagsusi', none: `Wala pay magtutudlo nga nagsusi niining ${what === 'lesson' ? 'leksyona' : 'pasulita'}.` },
+  en: { drafted: 'Drafted by', written: 'Written by', helper: ", Lantern Academy's AI helper", reviewed: 'Reviewed by', none: `No teacher has reviewed this ${what} yet.` },
+  fil: { drafted: 'Gumawa ng draft', written: 'Sumulat', helper: ', ang AI helper ng Lantern Academy', reviewed: 'Sumuri', none: `Wala pang gurong sumuri ng ${what === 'lesson' ? 'araling' : 'pagsusulit na'} ito.` },
+  ceb: { drafted: 'Naghimo sa draft', written: 'Nagsulat', helper: ', ang AI helper sa Lantern Academy', reviewed: 'Nagsusi', none: `Wala pay magtutudlo nga nagsusi niining ${what === 'lesson' ? 'leksyona' : 'pasulita'}.` },
 });
 ---
 <div class="record-row"><dt class="label">{author.ai ? words.drafted : words.written}</dt><dd class:list={{ byline: author.ai }}>{author.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link" href={to(author.href)}>{author.name}</a>{author.ai && words.helper}</span></dd></div>

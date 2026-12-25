@@ -30,7 +30,7 @@ The MVP proves one loop end to end: a verified teacher drafts a lesson with AI h
 
 ## Positioning
 
-Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Portal only accepts uploads from DepEd personnel with developer roles, requires registration to download, and has no AI-assisted authoring. OpenAcademy turns that scattered teacher work into human-reviewed lessons that reach the learners least able to use AI themselves. It is a feeder and public front door to official channels, not a competitor to the LR Portal and not an AI tutor.
+Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Portal only accepts uploads from DepEd personnel with developer roles, requires registration to download, and has no AI-assisted authoring. Lantern Academy turns that scattered teacher work into human-reviewed lessons that reach the learners least able to use AI themselves. It is a feeder and public front door to official channels, not a competitor to the LR Portal and not an AI tutor.
 
 ## Operating Context
 
@@ -49,9 +49,9 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 
 ## Brand Commitments
 
-- Name: **OpenAcademy** (replaces the PRD's working name "Open Lesson Library PH").
+- Name: **Lantern Academy** (chosen by the user on 25 Dec 2026; replaces "OpenAcademy" and the PRD's working name "Open Lesson Library PH"). An English word, so that no one Philippine language stands for all of them. The About page tells the story. The repository, Worker, database and live address keep the name `openacademy`.
 - No sponsor branding or advertising inside lessons; supporters are acknowledged on an About page only.
-- Visual language follows the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles): the user chose this on 6 Dec 2026 so OpenAcademy sits within the same Filipino civic-tech family. OpenAcademy keeps its own name and wordmark and never presents itself as BetterGov or as a government site.
+- Visual language follows the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles): the user chose this on 6 Dec 2026 so Lantern Academy sits within the same Filipino civic-tech family. Lantern Academy keeps its own name and wordmark and never presents itself as BetterGov or as a government site.
 - No logo or voice guide exists yet beyond the plain-language rules in the design system.
 
 ## Evidence on Hand

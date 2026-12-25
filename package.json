@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "OpenAcademy: free lessons for every Filipino learner.",
+  "description": "Lantern Academy: free lessons for every Filipino learner.",
   "engines": {
     "node": ">=22.23.4"
   },

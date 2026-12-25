@@ -1,4 +1,4 @@
-# OpenAcademy
+# Lantern Academy
 
 Free lessons for Filipino children, by grade. Anyone can read or print them without an account. Teachers ask to join, a person approves them, and they draft lessons from a fixed plan.
 

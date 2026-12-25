@@ -120,7 +120,7 @@ export function RequestInvite({ backend, level }: { backend: Backend; level?: Le
         <Field label="Which grades or subjects can you help with?" hint="For example: Grade 2 Filipino, or checking Grade 5 Mathematics.">
           {(ids) => <textarea {...ids} className="textarea" name="interests" maxLength={500} rows={3} defaultValue={level && `${level.name}: `} required />}
         </Field>
-        <p className="text-ui text-ink-3">We use these details only to answer you about OpenAcademy. <PrivacyLink />.</p>
+        <p className="text-ui text-ink-3">We use these details only to answer you about Lantern Academy. <PrivacyLink />.</p>
       </Form>
     </>
   );

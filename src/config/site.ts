@@ -1,6 +1,6 @@
 /** Change the product name here and it changes everywhere. */
 export const site = {
-  name: 'OpenAcademy',
+  name: 'Lantern Academy',
   tagline: 'Free lessons for every Filipino child',
   description:
     'Free lessons for Filipino children, by grade. No account needed. Read them on a phone or print them.',
