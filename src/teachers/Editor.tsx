@@ -130,6 +130,9 @@ export function Editor({ backend, plan, initial, unsaved: startsUnsaved, onSaved
       <p className="mt-3 text-ui text-ink-3">{getLevel(plan.level).name}, {getSubject(plan.subject).name}. Write in {languageNames[plan.language]}.</p>
       <p className="mt-3 max-w-[65ch] text-small"><strong className="font-semibold text-ink">The child should learn to:</strong> {plan.competency.text}</p>
 
+      {!locked && draft.note && (
+        <div className="notice notice-warning mt-6" role="note"><Icon name="info" /><div><strong>What to fix before you send it again:</strong><p className="mt-1 whitespace-pre-line">{draft.note}</p></div></div>
+      )}
       {locked ? (
         <div className="notice notice-info mt-6" role="status"><Icon name="check" /><p><strong>Sent for review.</strong> You can read it here, but you can't change it while it's being checked.</p></div>
       ) : (

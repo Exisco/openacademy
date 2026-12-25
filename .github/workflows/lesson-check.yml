@@ -1,0 +1,82 @@
+name: AI lesson check
+
+# Three AI checkers read each lesson and exam that a pull request changes, and a fourth decides.
+# It then approves the pull request or lists what to fix. A person still merges. See "The AI check" in README.md.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['src/content/lessons/**', 'src/content/exams/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: lesson-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: AI lesson check
+    # GitHub gives no secrets to pull requests from other people's copies of the repository, so those can't be checked.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CLAUDE_CODE_VERSION: 2.1.358
+    steps:
+      - id: setup
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
+          else echo '::warning::The AI check did not run, because the secret CLAUDE_CODE_OAUTH_TOKEN is missing. See "The AI check" in README.md.'; fi
+      - if: steps.setup.outputs.ready
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - if: steps.setup.outputs.ready
+        uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      - if: steps.setup.outputs.ready
+        run: npm ci --ignore-scripts && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      # Answers from earlier pushes, so only lessons that changed since are read again.
+      - if: steps.setup.outputs.ready
+        uses: actions/cache/restore@v6
+        with:
+          path: .lesson-check
+          key: lesson-check-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lesson-check-${{ github.event.pull_request.number }}-
+      # HEAD is this pull request merged into main, and HEAD^1 is main.
+      - if: steps.setup.outputs.ready
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          rm -f .lesson-check/event .lesson-check/report.md
+          npm run check:lessons -- --base HEAD^1
+      - if: ${{ !cancelled() && steps.setup.outputs.ready }}
+        uses: actions/cache/save@v6
+        with:
+          path: .lesson-check
+          key: lesson-check-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+      # A new review takes the place of this check's last one, so an old approval never covers a new push.
+      - if: ${{ !cancelled() && steps.setup.outputs.ready }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p .lesson-check
+          [ -f .lesson-check/report.md ] || printf '## AI check: not finished\n\nThe AI check could not start, so nothing here is approved. The reason is in its log.\n' > .lesson-check/report.md
+          event=$(cat .lesson-check/event 2>/dev/null || echo REQUEST_CHANGES)
+          # GitHub refuses a review longer than 65,536 characters.
+          head -c 60000 .lesson-check/report.md > body.md
+          post() { gh api "$REVIEWS" -f commit_id="$COMMIT" -f event="$1" -F body=@body.md --silent; }
+          if ! post "$event"; then
+            [ "$event" = APPROVE ] || exit 1
+            printf '\nGitHub refused the approval. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.\n' >> body.md
+            post COMMENT
+          fi

@@ -141,7 +141,7 @@ The product requirements mark most of these as needed for the pilot. They are le
 | Search and filters | With about 45 lessons, families can browse by grade and subject. |
 | Offline packs to download | Printing covers offline use at first. |
 | AI help inside the editor, and importing a draft | Teachers can use their own AI tool and paste each part. |
-| Automatic checks for reading level, copied text and unsafe content | Reviewers check these by hand at this size. |
+| Automatic checks for copied text | Reviewers check this by hand at this size. An AI check reads for age fit and safety before they do. |
 | Automatic reviewer matching and scoring screens | A few reviewers can work from the checklist in 6.1. |
 | Two-step login | Few accounts exist, and nothing a teacher writes is published by itself. |
 | Sign-up by mobile number | Email is enough for an invited first group. |

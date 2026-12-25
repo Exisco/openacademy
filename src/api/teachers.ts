@@ -208,7 +208,7 @@ async function setStatus({ env, body: { uid, status } }: Call, approver: Person)
 
 async function listDrafts({ env }: Call, { uid }: Person) {
   const { results } = await env.DB.prepare(
-    'SELECT plan_id AS planId, status, minutes, materials, ai_use AS aiUse, parts, saved_by AS savedBy FROM drafts WHERE user_id = ?',
+    'SELECT plan_id AS planId, status, minutes, materials, ai_use AS aiUse, parts, saved_by AS savedBy, note FROM drafts WHERE user_id = ?',
   ).bind(uid).all<Omit<SavedDraft, 'parts'> & { parts: string }>();
   return Response.json(results.map((draft) => ({ ...draft, parts: JSON.parse(draft.parts) as LessonParts })) satisfies SavedDraft[]);
 }
