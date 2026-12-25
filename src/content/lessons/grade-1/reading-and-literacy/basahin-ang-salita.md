@@ -137,6 +137,6 @@ Basahin ang salita. Iguhit ito.
 
 Sabihin ang tunog ng letra at hindi ang pangalan nito. Ang tunog ng m ay "mmm". Ituro ang bawat letra habang binabasa ng bata.
 
-Kung nahulaan ng bata ang salita mula sa unang letra lang, sabihin: "Tingnan natin ang lahat ng letra." Bigyan siya ng oras. Purihin siya kapag inayos niya ang sariling basa.
+Kung hinulaan lang ng bata ang salita mula sa unang letra, sabihin: "Tingnan natin ang lahat ng letra." Bigyan siya ng oras. Purihin siya kapag inayos niya ang sariling basa.
 
 Kathang-isip si Ben.

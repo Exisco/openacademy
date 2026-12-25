@@ -137,8 +137,7 @@ const solvers: Record<string, Solver> = {
     if (/\*\*not\*\*/.test(ask)) return pick(choices, (c) => total(c) !== numbers.at(-1));
     if (/Which two parts make/.test(ask)) return pick(choices, (c) => total(c) === numbers[0]);
     if (/same number as/.test(ask)) return pick(choices, (c) => total(c) === numbers[0] + numbers[1]);
-    if (/2 more shells than the other/.test(ask)) return (numbers[0] + 2) / 2;
-    if (/Break \d|The rest are|in the rest|still need/.test(ask)) return numbers[0] - numbers.slice(1).reduce((sum, n) => sum + n, 0);
+    if (/Break \d|The rest are|in the last part|still need/.test(ask)) return numbers[0] - numbers.slice(1).reduce((sum, n) => sum + n, 0);
     return total(ask);
   },
   'count-by-2s-5s-10s': (ask, choices) => {
@@ -319,7 +318,7 @@ const solvers: Record<string, Solver> = {
   },
   'basahin-ang-salita': (ask) => {
     if (/Pagsamahin ang mga tunog/.test(ask)) return [...ask.matchAll(/\/(\w+)\//g)].map((m) => m[1]).join('');
-    return picture(ask).length ? /aria-label="1 (.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1] : undefined;
+    return /Aling salita ang nasa larawan/.test(ask) ? /aria-label="1 (.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1] : undefined;
   },
   // One clap for each syllable, and every syllable has one vowel.
   'bigkasin-ang-tugma': (ask, choices) => {

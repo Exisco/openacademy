@@ -18,7 +18,7 @@ You can count up to 10 things.
 
 ## Explanation
 
-Get 5 stones. Break them into two parts.
+Get 5 stones. Put them in two groups. Each group is a **part**. This is how we **break** 5 into two parts.
 
 You can make **4 and 1**.
 

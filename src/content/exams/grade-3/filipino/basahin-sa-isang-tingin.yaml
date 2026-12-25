@@ -10,42 +10,42 @@ concepts:
     questions:
       - ask: "Alin ang kapareho ng salitang **dahil**?"
         level: easy
-        choices: ["dalhin", "dahon", "dahil"]
+        choices: ["dahon", "dahil", "dalhin"]
         answer: "dahil"
         why: "d-a-h-i-l. Pareho ang lahat ng letra."
       - ask: "Alin ang kapareho ng salitang **ikaw**?"
         level: easy
-        choices: ["ilaw", "ihaw", "ikaw"]
+        choices: ["ikaw", "ilaw", "ihaw"]
         answer: "ikaw"
         why: "i-k-a-w. Sa **k** ito naiiba sa ilaw at ihaw."
       - ask: "Alin ang kapareho ng salitang **para**?"
         level: easy
-        choices: ["paru", "pera", "para"]
+        choices: ["para", "pera", "paru"]
         answer: "para"
         why: "p-a-r-a. Pareho ang lahat ng letra."
       - ask: "Alin ang kapareho ng salitang **nasa**?"
         level: easy
-        choices: ["nars", "nasa", "basa"]
+        choices: ["basa", "nars", "nasa"]
         answer: "nasa"
         why: "n-a-s-a. Nagsisimula ito sa **n** at nagtatapos sa **a**."
       - ask: "Alin ang kapareho ng salitang **lang**?"
         level: easy
-        choices: ["ilang", "lang", "alang"]
+        choices: ["alang", "ilang", "lang"]
         answer: "lang"
         why: "l-a-n-g. Apat ang letra nito."
       - ask: "Aling hanay ang may **iisang** salita lang na inulit?"
         level: hard
-        choices: ["kung, kung, gung", "kung, kung, kung", "kung, kong, kung"]
+        choices: ["kung, kong, kung", "kung, kung, gung", "kung, kung, kung"]
         answer: "kung, kung, kung"
         why: "Tingnan ang bawat letra. Sa unang tingin, magkakahawig ang mga hanay."
       - ask: "Aling pangungusap ang may salitang **kami**?"
         level: hard
-        choices: ["Malambot ang kama ko.", "Hinugasan ko ang kamay ko.", "Naglaro kami sa ulan."]
+        choices: ["Naglaro kami sa ulan.", "Hinugasan ko ang kamay ko.", "Malambot ang kama ko."]
         answer: "Naglaro kami sa ulan."
         why: "Ang kama at kamay ay kahawig lang ng kami."
       - ask: "Aling pangungusap ang may salitang **din**?"
         level: hard
-        choices: ["Malakas din si Ana.", "Dinala niya ang aklat.", "Madilim ang dingding."]
+        choices: ["Dinala niya ang aklat.", "Malakas din si Ana.", "Madilim ang dingding."]
         answer: "Malakas din si Ana."
         why: "Buong salita ang hanapin. Bahagi lang ng ibang salita ang din sa dingding at dinala."
       - ask: "Ayusin ang mga letra: **l, a, h, i, d**. Aling sight word ang mabubuo?"
@@ -55,7 +55,7 @@ concepts:
         why: "Limang letra ang dahil: d, a, h, i, l."
       - ask: "Binasa ni Omar: \"**Wala** ang bangka sa pampang.\" Ang nakasulat ay \"**Nawala** ang bangka sa pampang.\" Ano ang dapat niyang gawin?"
         level: hard
-        choices: ["Palitan ang bangka.", "Basahin din ang simula ng salita, ang \"na\".", "Laktawan ang salita."]
+        choices: ["Laktawan ang salita.", "Basahin din ang simula ng salita, ang \"na\".", "Palitan ang bangka."]
         answer: "Basahin din ang simula ng salita, ang \"na\"."
         why: "May **na** sa unahan ng nawala. Tingnan ang buong salita."
   - name: "Hanapin sa pangungusap"
@@ -65,7 +65,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **ako**?
         level: easy
-        choices: ["2", "3", "1"]
+        choices: ["1", "3", "2"]
         answer: "1"
         why: "Nasa simula ng pangungusap ang Ako."
       - ask: |
@@ -73,7 +73,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **ay**?
         level: easy
-        choices: ["3", "2", "1"]
+        choices: ["3", "1", "2"]
         answer: "2"
         why: "Ay tulog. Ay gising. Dalawang beses."
       - ask: |
@@ -89,7 +89,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **ba**?
         level: easy
-        choices: ["3", "1", "2"]
+        choices: ["1", "3", "2"]
         answer: "2"
         why: "Ikaw ba. Gutom ka ba. Dalawang beses."
       - ask: |
@@ -97,7 +97,7 @@ concepts:
 
           Alin sa mga ito ang nasa pangungusap?
         level: easy
-        choices: ["kami", "ikaw", "sila"]
+        choices: ["ikaw", "kami", "sila"]
         answer: "sila"
         why: "Ang ikalawang salita ay sila."
       - ask: |
@@ -105,7 +105,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **para**?
         level: hard
-        choices: ["2", "1", "3"]
+        choices: ["2", "3", "1"]
         answer: "2"
         why: "Para sa bata. Para sa lahat. Ibang salita ang paraan."
       - ask: |
@@ -113,7 +113,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **nasa**?
         level: hard
-        choices: ["2", "3", "1"]
+        choices: ["2", "1", "3"]
         answer: "2"
         why: "Nasa bag. Nasa araw. Ibang salita ang basa at nasaan."
       - ask: |
@@ -121,7 +121,7 @@ concepts:
 
           Ilang beses lumabas ang salitang **kung**?
         level: hard
-        choices: ["2", "1", "3"]
+        choices: ["1", "2", "3"]
         answer: "2"
         why: "Kung maaga. Kung hindi. Ibang salita ang kulungan."
       - ask: |
@@ -137,34 +137,34 @@ concepts:
 
           Ilang beses lumabas ang salitang **iyan**?
         level: hard
-        choices: ["1", "2", "3"]
+        choices: ["3", "2", "1"]
         answer: "2"
         why: "Iyan ang bahay. Malapit iyan. Ibang salita ang iyon."
   - name: "Piliin ang sight word"
     questions:
       - ask: "\"___ garapon ang asukal.\""
         level: easy
-        choices: ["Nasa", "Ako", "Dahil"]
+        choices: ["Ako", "Dahil", "Nasa"]
         answer: "Nasa"
         why: "Sinasabi ng **nasa** kung saan makikita ang asukal."
       - ask: "\"Hindi ako pumasok ___ may lagnat ako.\""
         level: easy
-        choices: ["dahil", "ikaw", "nasa"]
+        choices: ["ikaw", "dahil", "nasa"]
         answer: "dahil"
         why: "Ibinibigay ng **dahil** ang dahilan."
       - ask: "\"Ang regalong ito ay ___ sa iyo.\""
         level: easy
-        choices: ["para", "kami", "ba"]
+        choices: ["ba", "para", "kami"]
         answer: "para"
         why: "Sinasabi ng **para** kung sino ang bibigyan."
       - ask: "\"___ nang tubig sa baso. Ubos na.\""
         level: easy
-        choices: ["Ikaw", "Sila", "Wala"]
+        choices: ["Wala", "Ikaw", "Sila"]
         answer: "Wala"
         why: "Ubos na ang tubig, kaya **wala** na."
       - ask: "\"Magkakaibigan sina Ana, Leo at Tina. ___ ay laging magkakasama.\""
         level: easy
-        choices: ["Ikaw", "Ako", "Sila"]
+        choices: ["Sila", "Ako", "Ikaw"]
         answer: "Sila"
         why: "Tatlong tao ang pinag-uusapan, kaya **sila** ang gamit."
       - ask: "\"Nagluto ako kasama si Kuya. ___ ang naghanda ng hapunan.\""
@@ -173,8 +173,8 @@ concepts:
         answer: "Kami"
         why: "Kasama ang nagsasalita, kaya **kami** ang gamit."
       - ask: "\"Kumain ka na ___?\""
-        level: hard
-        choices: ["ba", "ay", "ang"]
+        level: easy
+        choices: ["ba", "ang", "ay"]
         answer: "ba"
         why: "Ginagamit ang **ba** sa pagtatanong."
       - ask: "\"Sasama ako sa palengke ___ papayagan ako ni Nanay.\""
@@ -184,11 +184,16 @@ concepts:
         why: "May kondisyon: kailangan muna siyang payagan."
       - ask: "Aling pangungusap ang tama?"
         level: hard
-        choices: ["Ikaw ang kakanta, at ako ang sasayaw.", "Ay ang kakanta, at ba ang sasayaw.", "Dahil ang kakanta, at nasa ang sasayaw."]
+        choices: ["Dahil ang kakanta, at nasa ang sasayaw.", "Ay ang kakanta, at ba ang sasayaw.", "Ikaw ang kakanta, at ako ang sasayaw."]
         answer: "Ikaw ang kakanta, at ako ang sasayaw."
         why: "Tao ang kumakanta at sumasayaw, kaya **ikaw** at **ako** ang gamit."
-      - ask: "\"Isang lapis ___ ang dala ko, kaya hati tayo sa gamit nito.\""
+      - ask: "\"Isang lapis ___ ang dala ko, kaya salitan tayo sa paggamit nito.\""
         level: hard
-        choices: ["kung", "lang", "dahil"]
+        choices: ["lang", "dahil", "kung"]
         answer: "lang"
         why: "Isa at wala nang iba ang ibig sabihin ng isa **lang**."
+      - ask: "\"Tinawag ___ ni Nanay. Tumakbo ako pauwi.\""
+        level: hard
+        choices: ["sila", "ikaw", "ako"]
+        answer: "ako"
+        why: "Ang nagsasalita ang tumakbo pauwi, kaya **ako** ang tinawag."

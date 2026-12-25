@@ -141,25 +141,25 @@ concepts:
         answer: "tainga"
         why: "Ta-i-nga. Basahin ang lahat ng letra."
       - ask: |
-          Aling salita ang nasa larawan?
+          Aling pangungusap ang tama sa larawan?
 
           ```picture
-          count seed 1
+          count fish 2
           ```
         level: hard
-        choices: ["bato", "buto", "bota"]
-        answer: "buto"
-        why: "Bu-to. Buto ng halaman ang nasa larawan."
+        choices: ["May dalawang itlog.", "May dalawang isda.", "May isang isda."]
+        answer: "May dalawang isda."
+        why: "Basahin ang bawat salita. Dalawa ang isda sa larawan."
       - ask: |
-          Aling salita ang nasa larawan?
+          Aling pangungusap ang tama sa larawan?
 
           ```picture
-          count caterpillar 1
+          count egg 3
           ```
         level: hard
-        choices: ["ubod", "uod", "ulap"]
-        answer: "uod"
-        why: "U-od. Uod ang nasa larawan."
+        choices: ["Tatlo ang ilog.", "Tatlo ang itlog.", "Tatlo ang ibon."]
+        answer: "Tatlo ang itlog."
+        why: "It-log. Basahin ang lahat ng letra."
   - name: "Basahin at unawain ang salita"
     questions:
       - ask: "Basahin: **baka**. Ano ito?"
@@ -196,7 +196,7 @@ concepts:
         level: hard
         choices: ["Nabasa ito ng tubig.", "Natulog ito sa bahay.", "Nagbasa ito ng aklat."]
         answer: "Nabasa ito ng tubig."
-        why: "Ang basa rito ay may tubig, hindi tuyo."
+        why: "Ang ibig sabihin ng basa rito ay hindi tuyo. Nabasa ng tubig ang pusa."
       - ask: "Basahin: **Nasa lata ang gatas.** Nasaan ang gatas?"
         level: hard
         choices: ["sa mesa", "sa lata", "sa tasa"]

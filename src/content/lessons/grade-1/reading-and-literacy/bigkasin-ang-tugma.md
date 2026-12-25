@@ -28,13 +28,13 @@ Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 >
 > Bukas paggising,
 >
-> laro tayo pa.
+> maglaro ka pa.
 
 **Paano bibigkasin?**
 
 1. **Makinig** sa buong tugma.
 2. **Ulitin** ang bawat linya.
-3. **Pumalakpak** nang isa sa bawat pantig: tu-log-na-ku-ting. Limang palakpak!
+3. **Pumalakpak** nang isang beses sa bawat pantig: tu-log-na-ku-ting. Limang palakpak!
 4. **Bigkasin** ang buong tugma, mula una hanggang huli.
 
 Lakasan ang boses, pero huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
@@ -63,7 +63,7 @@ Pumalakpak: 1, 2, 3, 4, 5. **Limang palakpak.**
 
 **Ano ang kasunod ng "Bukas paggising"?**
 
-Bigkasin ang tugma mula sa simula. Pagkatapos ng "Bukas paggising" ay **"laro tayo pa."**
+Bigkasin ang tugma mula sa simula. Pagkatapos ng "Bukas paggising" ay **"maglaro ka pa."**
 
 ### Halimbawa 4
 
@@ -79,9 +79,9 @@ Tumatakbo ang aso. Bagay ang boses na **mabilis at masaya**.
 
 **Hanapin ang mali.**
 
-Binigkas ni Ben: "Tulog na, kuting, laro tayo pa."
+Binigkas ni Ben: "Tulog na, kuting, maglaro ka pa."
 
-May nilaktawan siya! Nawala ang "pikit ang mata" at "Bukas paggising". Bigkasin ang **lahat** ng linya, ayon sa ayos.
+May nilaktawan siya! Nawala ang "pikit ang mata" at "Bukas paggising". Bigkasin ang **lahat** ng linya nang sunod-sunod.
 
 ## Practice
 

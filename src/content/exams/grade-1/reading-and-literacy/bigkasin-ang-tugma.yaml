@@ -93,7 +93,7 @@ concepts:
           >
           > lipad sa palay.
 
-          Binigkas ni Lito: "Kampay, maya, kampay, lipad sa **bahay**." Anong salita ang dapat?
+          Binigkas ni Lito: "Kampay, maya, kampay, lipad sa **bahay**." Anong salita ang dapat niyang sinabi sa halip na "bahay"?
         level: hard
         choices: ["maya", "palay", "kampay"]
         answer: "palay"
@@ -185,7 +185,7 @@ concepts:
         choices: ["Tatalikod ako.", "Sasabay ako sa kanila.", "Mauuna ako nang mabilis."]
         answer: "Sasabay ako sa kanila."
         why: "Mas maganda ang tugma kapag sabay-sabay."
-      - ask: "Bago pa ang tugma. Ano ang una mong gagawin?"
+      - ask: "Bibigkas kayo ng bagong tugma. Ano ang una mong gagawin?"
         level: easy
         choices: ["makinig", "tumakbo", "matulog"]
         answer: "makinig"
@@ -208,7 +208,7 @@ concepts:
       - ask: |
           > Tulog, bunso, tulog,
           >
-          > tahimik ang bahay.
+          > ang buwan ay bilog.
 
           Anong boses ang bagay?
         level: hard
@@ -218,7 +218,7 @@ concepts:
       - ask: |
           > Bum, bum, ang tambol,
           >
-          > parada na, takbo!
+          > parada ay tuloy!
 
           Anong boses ang bagay?
         level: hard
@@ -233,7 +233,7 @@ concepts:
       - ask: |
           > Lipad, ibon, lipad,
           >
-          > pakpak ay ibukas.
+          > pakpak ay ibukadkad.
 
           Aling galaw ang bagay sa tugma?
         level: hard

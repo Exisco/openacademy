@@ -117,7 +117,7 @@ Basahin nang malakas.
 
 **Subukin ang sarili**
 
-1. Alinman sa apat: wala, ako, nasa, na, ikaw, ba, iyan
+1. Alinmang apat sa mga ito: wala, ako, nasa, na, ikaw, ba, iyan
 2. Kung
 3. Nababasa ang mga ito sa isang tingin, kaya mas mabilis at mas madali ang pagbasa.
 
@@ -125,6 +125,6 @@ Basahin nang malakas.
 
 Isulat ang mga salita sa maliliit na papel at tulungan ang bata sa paggamit ng gunting. Ipakita ang isa nang dalawang segundo, saka itago. Ano ang nabasa niya? Limang salita sa isang araw ay sapat na.
 
-Kung mali ang basa, ipakita ulit ang salita at sabihin ito nang magkasama. Maglaro ng hanapan: "Hanapin mo ang **para** sa pahinang ito."
+Kung mali ang basa, ipakita ulit ang salita at sabay ninyo itong bigkasin. Maglaro ng hanapan: "Hanapin mo ang **para** sa pahinang ito."
 
 Kathang-isip sina Ben at Nilo.

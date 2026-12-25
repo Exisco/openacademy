@@ -125,7 +125,7 @@ Read the story, then answer.
 1. Carlo
 2. In the town plaza, on the night of the fiesta
 3. Carlo's little brother Dino got lost.
-4. Any two: Carlo went to the tanod. He told him what Dino was wearing. The band stopped. The tanod called Dino's name.
+4. Any two: Carlo went to the tanod. He told him what Dino was wearing. The tanod asked the band to stop. The tanod called Dino's name. A small hand went up beside the stage. Carlo ran to his brother and hugged him.
 5. The tanod called Dino's name on the microphone, and Carlo found him beside the stage.
 
 **Check yourself**

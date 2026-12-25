@@ -67,13 +67,13 @@ concepts:
         answer: "18"
         why: "Count by 2s, one number for each pair: 2, 4, 6, 8, 10, 12, 14, 16, 18."
       - ask: |
-          Count **back** by 2s. What number comes next?
+          Count by 2s. What number comes next?
 
-          30, 28, 26, ___
+          74, 76, 78, ___
         level: hard
-        choices: ["25", "28", "24"]
-        answer: "24"
-        why: "2 less than 26 is 24."
+        choices: ["79", "82", "80"]
+        answer: "80"
+        why: "2 more than 78 is 80."
       - ask: "Lito counts by 2s from 2. Which number will he say?"
         level: hard
         choices: ["15", "16", "13"]
@@ -132,13 +132,13 @@ concepts:
         answer: "35"
         why: "Count by 5s, one number for each bag: 5, 10, 15, 20, 25, 30, 35."
       - ask: |
-          Count **back** by 5s. What number comes next?
+          Count by 5s. What number is missing?
 
-          50, 45, 40, ___
+          55, ___, 65, 70
         level: hard
-        choices: ["39", "30", "35"]
-        answer: "35"
-        why: "5 less than 40 is 35."
+        choices: ["56", "50", "60"]
+        answer: "60"
+        why: "5 more than 55 is 60."
       - ask: "Ana counts by 5s from 5. Which number will she **not** say?"
         level: hard
         choices: ["55", "52", "50"]
@@ -194,13 +194,13 @@ concepts:
         answer: "80"
         why: "Count by 10s, one number for each pack: 10, 20, 30, 40, 50, 60, 70, 80."
       - ask: |
-          Count **back** by 10s. What number comes next?
+          Count by 10s. What number is missing?
 
-          90, 80, 70, ___
+          60, 70, ___, 90, 100
         level: hard
-        choices: ["50", "69", "60"]
-        answer: "60"
-        why: "10 less than 70 is 60."
+        choices: ["75", "71", "80"]
+        answer: "80"
+        why: "10 more than 70 is 80."
       - ask: "Mia has 60 sticks. She ties 10 sticks in each bundle. How many bundles does she make?"
         level: hard
         choices: ["6", "10", "5"]

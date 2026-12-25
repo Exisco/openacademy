@@ -140,7 +140,7 @@ concepts:
         choices: ["3", "7", "4"]
         answer: "4"
         why: "3 and 3 make 6. 6 and 4 make 10."
-      - ask: "Mia breaks 9 stones into three parts. Two of the parts are 4 and 2. How many stones are in the rest?"
+      - ask: "Mia breaks 9 stones into three parts. One part has 4 stones. Another part has 2 stones. How many stones are in the last part?"
         level: hard
         choices: ["7", "5", "3"]
         answer: "3"
@@ -150,11 +150,11 @@ concepts:
         choices: ["3", "5", "8"]
         answer: "3"
         why: "2 and 5 make 7. 7 and 3 make 10."
-      - ask: "Tala has 8 shells. She breaks them into two parts. One part has 2 more shells than the other. How many shells are in the big part?"
+      - ask: "Tala has 7 shells. She gives 2 to Ana and 3 to Ben. The rest are in her hand. How many shells are in her hand?"
         level: hard
-        choices: ["5", "6", "4"]
-        answer: "5"
-        why: "5 and 3 make 8, and 5 is 2 more than 3."
+        choices: ["2", "4", "5"]
+        answer: "2"
+        why: "2 and 3 make 5. 5 and 2 make 7."
       - ask: "There are 8 eggs. 1 egg is in a bowl and 2 eggs are in a cup. The rest are in a basket. How many eggs are in the basket?"
         level: hard
         choices: ["7", "5", "6"]

@@ -242,4 +242,4 @@ concepts:
         level: hard
         choices: ["It broke the jar.", "It made the crow thirsty.", "It made the water rise so that she could drink."]
         answer: "It made the water rise so that she could drink."
-        why: "Take it out, and she could not reach the water."
+        why: "Without this event, she could not have reached the water."
