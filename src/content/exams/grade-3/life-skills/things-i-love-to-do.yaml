@@ -1,0 +1,179 @@
+plan: things-i-love-to-do
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Interests and abilities"
+    questions:
+      - ask: "What is an **interest**?"
+        level: easy
+        choices: ["something that you own", "something that you like to do or learn about", "something that you must buy"]
+        answer: "something that you like to do or learn about"
+        why: "An interest is something that you like."
+      - ask: "What is an **ability**?"
+        level: easy
+        choices: ["something that you want to eat", "a place that you visit", "something that you can do well"]
+        answer: "something that you can do well"
+        why: "An ability is something that you can do well."
+      - ask: "\"Tino loves to read about whales.\" What does this tell about Tino?"
+        level: easy
+        choices: ["his address", "his age", "an interest"]
+        answer: "an interest"
+        why: "He likes to learn about whales."
+      - ask: "\"Grace can sew a button on a shirt.\" What does this tell about Grace?"
+        level: easy
+        choices: ["her birthday", "an ability", "her favorite food"]
+        answer: "an ability"
+        why: "Sewing on a button is something that she can do."
+      - ask: "Which one is an ability?"
+        level: easy
+        choices: ["having brown eyes", "tying a strong knot", "being eight years old"]
+        answer: "tying a strong knot"
+        why: "Tying a knot is something that a person can do."
+      - ask: |
+          > Omar enjoys football, but he is still learning to kick straight. He bakes very good bread, but he does not enjoy it.
+
+          What is Omar's **ability**?
+        level: hard
+        choices: ["football", "both baking and football", "baking bread"]
+        answer: "baking bread"
+        why: "He bakes well. Football is what he enjoys, but he is still learning it."
+      - ask: |
+          > Sally loves plants. She grows tomatoes, and her neighbors ask her for help with theirs.
+
+          What is true about Sally?
+        level: hard
+        choices: ["Growing plants is only her ability.", "Growing plants is only her interest.", "Growing plants is both her interest and her ability."]
+        answer: "Growing plants is both her interest and her ability."
+        why: "She loves it, and her neighbors ask for her help because she does it well."
+      - ask: "Which question helps you find an **interest**?"
+        level: hard
+        choices: ["How tall am I?", "What do I enjoy when no one tells me to do it?", "What is my family's last name?"]
+        answer: "What do I enjoy when no one tells me to do it?"
+        why: "You often choose to do the things that interest you."
+      - ask: "Which question helps you find an **ability**?"
+        level: hard
+        choices: ["What do people often ask me to help them do?", "What do I wish I could buy?", "What color is my bag?"]
+        answer: "What do people often ask me to help them do?"
+        why: "People often ask for your help with something that you do well."
+      - ask: |
+          > Kiko made a list: "I like drums. I can jump rope 50 times. I like riddles. I can cook rice."
+
+          How many **abilities** are on his list?
+        level: hard
+        choices: ["4", "3", "2"]
+        answer: "2"
+        why: "He can jump rope, and he can cook rice. Drums and riddles are things that he likes."
+  - name: "Grow what you love"
+    questions:
+      - ask: "You want to get better at drawing. What can you do?"
+        level: easy
+        choices: ["Practice a little each day.", "Hide your pencils.", "Wait until you are older."]
+        answer: "Practice a little each day."
+        why: "Small steps each day help you learn."
+      - ask: "Who can help you learn to swim?"
+        level: easy
+        choices: ["no one, so go alone", "a grown-up who swims well and stays with you", "a friend who has never been in the water"]
+        answer: "a grown-up who swims well and stays with you"
+        why: "Learn to swim only with a grown-up who can keep you safe."
+      - ask: "Your first clay pot falls down. What can you do?"
+        level: easy
+        choices: ["Say that clay is bad.", "Break your friend's pot.", "Try again and change one thing."]
+        answer: "Try again and change one thing."
+        why: "You learn from each try."
+      - ask: "How can you share your ability to sing?"
+        level: easy
+        choices: ["Teach a song to a friend.", "Sing only when no one is near.", "Tell others to stop singing."]
+        answer: "Teach a song to a friend."
+        why: "Sharing helps others, and it helps you grow."
+      - ask: "Jess can now play one song. Last week, she could play none. What should she do?"
+        level: easy
+        choices: ["Notice how much she has learned.", "Stop playing.", "Say that one song is nothing."]
+        answer: "Notice how much she has learned."
+        why: "One song is a step forward."
+      - ask: |
+          > Week 1: Lani swims 2 meters. Week 2: 5 meters. Week 3: 9 meters.
+
+          What do these numbers show Lani?
+        level: hard
+        choices: ["She should stop.", "The pool is getting shorter.", "Her practice is helping."]
+        answer: "Her practice is helping."
+        why: "She swims farther each week."
+      - ask: "Ariel wants to learn the guitar, but his family does not have one. What is a good first step?"
+        level: hard
+        choices: ["Ask if he can learn on a neighbor's or the school's guitar.", "Decide that he can never learn.", "Take a guitar without asking."]
+        answer: "Ask if he can learn on a neighbor's or the school's guitar."
+        why: "Asking for help can open a way to learn."
+      - ask: "Mara loves to dance and also has homework. How can she do both?"
+        level: hard
+        choices: ["Finish the homework, then dance for 20 minutes.", "Never dance again.", "Dance all night and skip the homework."]
+        answer: "Finish the homework, then dance for 20 minutes."
+        why: "A plan makes time for duties and for the things that she loves."
+      - ask: "Two friends learn to ride a bike. Vic learns in one day. Paul needs a week. What is true?"
+        level: hard
+        choices: ["Both of them learned, each in his own time.", "Paul should have stopped.", "Only Vic can say that he rides a bike."]
+        answer: "Both of them learned, each in his own time."
+        why: "People learn at different speeds."
+      - ask: "Lito asks, \"How do I make my kite better?\" His uncle says, \"Make the tail longer.\" What should Lito do?"
+        level: hard
+        choices: ["Tell his uncle that he is wrong.", "Try a longer tail and see how the kite flies.", "Feel bad and throw the kite away."]
+        answer: "Try a longer tail and see how the kite flies."
+        why: "Advice helps you improve. Trying it shows if it works."
+  - name: "Trust yourself"
+    questions:
+      - ask: "What is self-confidence?"
+        level: easy
+        choices: ["never feeling nervous", "trusting yourself to try and to do your best", "always being first"]
+        answer: "trusting yourself to try and to do your best"
+        why: "You can feel nervous and still have confidence."
+      - ask: "You feel nervous before you sing. What can help?"
+        level: easy
+        choices: ["a longer nap in class", "a quarrel", "a deep breath"]
+        answer: "a deep breath"
+        why: "A deep breath helps you feel calm."
+      - ask: "Which sentence shows self-confidence?"
+        level: easy
+        choices: ["\"Everyone will laugh, so I won't go.\"", "\"I can never learn.\"", "\"I will try my best.\""]
+        answer: "\"I will try my best.\""
+        why: "This child trusts themselves to try."
+      - ask: "Your friend wins a prize for drawing. What can you say?"
+        level: easy
+        choices: ["\"Prizes are silly.\"", "\"Great work! I like the colors.\"", "\"I draw better than you.\""]
+        answer: "\"Great work! I like the colors.\""
+        why: "You can be glad for others and still be proud of yourself."
+      - ask: "You made a mistake in a dance. What can you do?"
+        level: easy
+        choices: ["Keep going and practice that part later.", "Blame the music.", "Cry and never dance."]
+        answer: "Keep going and practice that part later."
+        why: "Everyone makes mistakes while learning."
+      - ask: |
+          > Faye says, "I can't do it." Her teacher adds one word: "You can't do it **yet**."
+
+          What does the teacher mean?
+        level: hard
+        choices: ["Faye has already learned it.", "Faye can learn it with practice.", "Faye should stop now."]
+        answer: "Faye can learn it with practice."
+        why: "\"Yet\" means that it can still happen."
+      - ask: "Which one shows self-confidence **and** respect for others?"
+        level: hard
+        choices: ["\"I'm good at math. I can help you if you like.\"", "\"I'm good at math, and you are not.\"", "\"I'm not good at math, so don't talk to me.\""]
+        answer: "\"I'm good at math. I can help you if you like.\""
+        why: "This child knows an ability and uses it to help."
+      - ask: "Classmates laugh at how Noel dances. Noel loves to dance. What is the best thing for him to do?"
+        level: hard
+        choices: ["Stop dancing forever.", "Laugh at how they walk.", "Keep dancing, and tell a grown-up if the teasing goes on."]
+        answer: "Keep dancing, and tell a grown-up if the teasing goes on."
+        why: "The teasing is not his fault. He can keep what he loves and get help."
+      - ask: "Ines is good at planning. Jed is good at building. Their class must make a model house. How can both feel confident?"
+        level: hard
+        choices: ["They each say that the other one is wrong.", "Ines plans it, and Jed builds it with her help.", "Ines does everything."]
+        answer: "Ines plans it, and Jed builds it with her help."
+        why: "Each one uses an ability, and they help each other."
+      - ask: "Older children tell Sam, \"If you are brave, climb that high wall.\" What does a confident child do?"
+        level: hard
+        choices: ["Say no and walk away, because it is not safe.", "Ask a smaller child to climb it.", "Climb it to show them."]
+        answer: "Say no and walk away, because it is not safe."
+        why: "Confidence means that you trust yourself to choose what is safe, not that you do what others dare you to do."

@@ -1,0 +1,236 @@
+plan: pagsunod-sunod-ng-pangyayari
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Una, sumunod at huli"
+    questions:
+      - ask: |
+          > Naghugas ng bigas si Nanay. Pagkatapos, isinaing niya ito.
+
+          Alin ang nauna?
+        level: easy
+        choices: ["Nagsaing si Nanay.", "Kumain si Nanay.", "Naghugas ng bigas si Nanay."]
+        answer: "Naghugas ng bigas si Nanay."
+        why: "Hudyat ang **pagkatapos** na sumunod ang pagsasaing."
+      - ask: |
+          > Umakyat ang unggoy sa puno. Kumuha siya ng saging. Sa huli, natulog siya sa sanga.
+
+          Alin ang nangyari sa huli?
+        level: easy
+        choices: ["Natulog ang unggoy.", "Umakyat ang unggoy.", "Kumuha siya ng saging."]
+        answer: "Natulog ang unggoy."
+        why: "Hudyat ang **sa huli**."
+      - ask: "Aling salita ang hudyat na **susunod** na ang isang pangyayari?"
+        level: easy
+        choices: ["maganda", "pagkatapos", "malayo"]
+        answer: "pagkatapos"
+        why: "Ginagamit ang **pagkatapos** sa pangyayaring kasunod."
+      - ask: |
+          > Nawala ang kambing. Kinabukasan, nakita ito sa tabi ng ilog.
+
+          Kailan nakita ang kambing?
+        level: easy
+        choices: ["isang araw pagkaraan itong mawala", "bago ito nawala", "noong mismong oras na nawala ito"]
+        answer: "isang araw pagkaraan itong mawala"
+        why: "Ang **kinabukasan** ay ang sumunod na araw."
+      - ask: |
+          > Bumukadkad ang bulaklak. Dumapo rito ang bubuyog. Lumipad ang bubuyog pauwi.
+
+          Ano ang nangyari **pagkatapos** bumukadkad ang bulaklak?
+        level: easy
+        choices: ["Dumapo ang bubuyog.", "Umulan sa hardin.", "Lumipad pauwi ang bubuyog."]
+        answer: "Dumapo ang bubuyog."
+        why: "Ang ikalawang pangungusap ang kasunod."
+      - ask: |
+          > Bago tumawid ang matsing, tumingin siya sa ilog.
+
+          Ano ang unang ginawa ng matsing?
+        level: hard
+        choices: ["Lumangoy siya.", "Tumawid siya.", "Tumingin siya sa ilog."]
+        answer: "Tumingin siya sa ilog."
+        why: "Sinasabi ng **bago** na nauna ang pagtingin sa pagtawid."
+      - ask: |
+          > Umuwi si Ben nang basa. Nadulas pala siya sa sapa habang naghahanap ng tsinelas.
+
+          Alin ang **unang** nangyari?
+        level: hard
+        choices: ["Naghanap siya ng tsinelas.", "Umuwi siyang basa.", "Nadulas siya sa sapa."]
+        answer: "Naghanap siya ng tsinelas."
+        why: "Naghahanap na siya nang madulas. Pagkatapos nito, umuwi siyang basa."
+      - ask: |
+          > Kumain ang langgam matapos niyang ipunin ang mga butil. Nag-ipon siya nang tumigil ang ulan.
+
+          Alin ang tamang ayos?
+        level: hard
+        choices: ["nag-ipon, kumain, tumigil ang ulan", "kumain, nag-ipon, tumigil ang ulan", "tumigil ang ulan, nag-ipon, kumain"]
+        answer: "tumigil ang ulan, nag-ipon, kumain"
+        why: "Tumigil muna ang ulan, saka nag-ipon. Kumain siya matapos mag-ipon."
+      - ask: |
+          > Nang dumating ang agila, nakatago na ang mga sisiw. Tinawag sila agad ng inahin nang makita nito ang anino.
+
+          Ano ang nangyari bago nagtago ang mga sisiw?
+        level: hard
+        choices: ["Umalis ang inahin.", "Dumating ang agila.", "Tinawag sila ng inahin."]
+        answer: "Tinawag sila ng inahin."
+        why: "Nakita ng inahin ang anino at tinawag ang mga sisiw. Nagtago sila bago dumating ang agila."
+      - ask: |
+          Alin ang tamang hudyat sa patlang?
+
+          > Pinakuluan ni Tatay ang tubig. ___ niya inilagay ang luya.
+        level: hard
+        choices: ["Bago", "Noong una", "Saka"]
+        answer: "Saka"
+        why: "Sumunod ang paglalagay ng luya sa pagpapakulo, kaya **saka** ang gamit."
+  - name: "Ayusin ang mga pangyayari"
+    questions:
+      - ask: "Alin ang tamang ayos?"
+        level: easy
+        choices: ["nagtanim, tumubo, umani", "tumubo, umani, nagtanim", "umani, nagtanim, tumubo"]
+        answer: "nagtanim, tumubo, umani"
+        why: "Kailangang itanim muna, saka tutubo at aanihin."
+      - ask: "Alin ang tamang ayos?"
+        level: easy
+        choices: ["pumasok, gumising, naligo", "naligo, pumasok, gumising", "gumising, naligo, pumasok"]
+        answer: "gumising, naligo, pumasok"
+        why: "Gumigising muna bago maligo at pumasok."
+      - ask: |
+          > (1) Nahuli ang isda. (2) Naghagis ng lambat si Mang Karding. (3) Ibinenta niya ang isda.
+
+          Alin ang tamang ayos?
+        level: easy
+        choices: ["3, 1, 2", "2, 1, 3", "1, 2, 3"]
+        answer: "2, 1, 3"
+        why: "Naghagis muna ng lambat bago nahuli ang isda. Saka ito ibinenta."
+      - ask: |
+          > (1) Napisa ang itlog. (2) Nangitlog ang inahin. (3) Lumakad ang sisiw.
+
+          Alin ang tamang ayos?
+        level: easy
+        choices: ["1, 3, 2", "3, 2, 1", "2, 1, 3"]
+        answer: "2, 1, 3"
+        why: "Itlog muna, saka ito napisa. Lumakad ang sisiw pagkatapos."
+      - ask: |
+          > (1) Tumawa ang mga bata. (2) Nagsimula ang palabas. (3) Bumili sila ng tiket.
+
+          Alin ang tamang ayos?
+        level: easy
+        choices: ["1, 2, 3", "3, 2, 1", "2, 3, 1"]
+        answer: "3, 2, 1"
+        why: "Bumili muna ng tiket, nagsimula ang palabas, at saka sila tumawa."
+      - ask: |
+          > Naubos ang tubig ni Uwak. Lumipad siya sa nayon. Nakakita siya ng banga. Malalim ang tubig nito, kaya naghulog siya ng maliliit na bato. Tumaas ang tubig. Uminom siya.
+
+          Ano ang **ikaapat** na ginawa o nangyari?
+        level: hard
+        choices: ["Naghulog siya ng maliliit na bato.", "Tumaas ang tubig.", "Nakakita siya ng banga."]
+        answer: "Naghulog siya ng maliliit na bato."
+        why: "Naubos ang tubig (1), lumipad (2), nakakita ng banga (3), naghulog ng bato (4)."
+      - ask: |
+          > (1) Tinahi niya ang punit. (2) Napunit ang damit ni Ana. (3) Isinuot niya itong muli. (4) Kumuha siya ng karayom at sinulid. (5) Umakyat siya sa bakod. (6) Umuwi siya.
+
+          Sa bakod napunit ang damit, at sa bahay ito tinahi. Alin ang tamang ayos?
+        level: hard
+        choices: ["5, 2, 6, 4, 1, 3", "2, 5, 6, 4, 3, 1", "5, 6, 2, 1, 4, 3"]
+        answer: "5, 2, 6, 4, 1, 3"
+        why: "Umakyat, napunit, umuwi, kumuha ng karayom, tinahi, isinuot muli."
+      - ask: |
+          > (1) Bumunga ang puno. (2) Nakakita si Kuneho ng buto. (3) Diniligan niya ito araw-araw. (4) Itinanim niya ang buto. (5) Naging puno ito. (6) Ibinahagi niya ang mga prutas.
+
+          Alin ang tamang ayos?
+        level: hard
+        choices: ["2, 3, 4, 5, 6, 1", "2, 4, 3, 5, 1, 6", "4, 2, 3, 1, 5, 6"]
+        answer: "2, 4, 3, 5, 1, 6"
+        why: "Nakakita, nagtanim, nagdilig, naging puno, bumunga, at nagbahagi."
+      - ask: |
+          > Nagpagawa ng saranggola si Leo kay Lolo. Pinalipad niya ito. Naputol ang tali. Hinabol niya ito hanggang bukid. Nakita ito ng isang bata. Isinauli ng bata ang saranggola. Nagpasalamat si Leo.
+
+          Alin ang nangyari sa **pagitan** ng pagkaputol ng tali at pagsasauli ng saranggola?
+        level: hard
+        choices: ["Nakita ng bata ang saranggola.", "Nagpasalamat si Leo.", "Pinalipad ni Leo ang saranggola."]
+        answer: "Nakita ng bata ang saranggola."
+        why: "Naputol ang tali, hinabol ito, nakita ng bata, at saka isinauli."
+      - ask: |
+          > (1) Nahulog ang niyog. (2) Nagulat si Kuting. (3) Tumakbo siya sa ilalim ng bahay. (4) Tinawag siya ni Lola. (5) Lumabas siya.
+
+          Saan dapat ilagay ang "**Natutulog si Kuting sa ilalim ng puno ng niyog**"?
+        level: hard
+        choices: ["sa pagitan ng 2 at 3", "bago ang 1", "pagkatapos ng 5"]
+        answer: "bago ang 1"
+        why: "Natutulog siya noong nahulog ang niyog at nagulat siya, kaya ito ang una."
+  - name: "Bakit ganito ang ayos?"
+    questions:
+      - ask: |
+          > Nauhaw si Usa. ___ Uminom siya.
+
+          Alin ang bagay sa patlang?
+        level: easy
+        choices: ["Umuwi siyang busog.", "Natulog siya buong araw.", "Humanap siya ng tubig."]
+        answer: "Humanap siya ng tubig."
+        why: "Kailangang makahanap muna ng tubig bago uminom."
+      - ask: "Hindi maaaring bumunga ang tanim kung hindi pa ito ___."
+        level: easy
+        choices: ["naluluto", "tumutubo", "nauubos"]
+        answer: "tumutubo"
+        why: "Kailangan munang tumubo ang tanim."
+      - ask: |
+          > Umulan nang malakas. Umapaw ang ilog. Lumikas ang mga tao.
+
+          Bakit lumikas ang mga tao?
+        level: easy
+        choices: ["Umapaw ang ilog.", "Natuyo ang ilog.", "Sumikat ang araw."]
+        answer: "Umapaw ang ilog."
+        why: "Nauna ang pag-apaw, at ito ang dahilan ng paglikas."
+      - ask: |
+          > Nawala ang singsing ni Aling Rosa. Naghanap ang mga bata. Nakita ito ni Dan.
+
+          Ano ang maaaring **sumunod**?
+        level: easy
+        choices: ["Nawala ang singsing.", "Ibinalik ni Dan ang singsing.", "Nagsimulang maghanap ang mga bata."]
+        answer: "Ibinalik ni Dan ang singsing."
+        why: "Nangyari na ang dalawang iba pa. Pagkatapos makita, maibabalik na ito."
+      - ask: "Bakit nakatutulong ang pagsusunod-sunod ng mga pangyayari?"
+        level: easy
+        choices: ["Napapalitan nito ang tagpuan.", "Napapaikli nito ang pangalan ng tauhan.", "Nauunawaan natin kung paano nagsimula at nagtapos ang kuwento."]
+        answer: "Nauunawaan natin kung paano nagsimula at nagtapos ang kuwento."
+        why: "Malinaw ang simula, gitna at wakas kapag tama ang ayos."
+      - ask: |
+          > Isinulat ni Mia: "Nakatakas ang ibon. Binuksan ng bata ang hawla. Naawa ang bata sa ibon."
+
+          Paano ito aayusin?
+        level: hard
+        choices: ["nakatakas, naawa, binuksan", "naawa, binuksan, nakatakas", "binuksan, nakatakas, naawa"]
+        answer: "naawa, binuksan, nakatakas"
+        why: "Naawa ang bata, kaya binuksan ang hawla. Saka nakatakas ang ibon."
+      - ask: |
+          > Natutong lumangoy si Bibe. Iniligtas niya ang sisiw na nahulog sa lawa.
+
+          Bakit mahalagang nauna ang unang pangyayari?
+        level: hard
+        choices: ["Mas malaki ang lawa kaysa sa bibe.", "Hindi niya maililigtas ang sisiw kung hindi siya marunong lumangoy.", "Hindi mahuhulog ang sisiw kung may lawa."]
+        answer: "Hindi niya maililigtas ang sisiw kung hindi siya marunong lumangoy."
+        why: "Ang natutuhan niya ang ginamit niya sa pagliligtas."
+      - ask: |
+          > Unang araw: nagtanim ng gabi si Pilar. Ikalawang araw: kinain ng kambing ang dahon. Ikatlong araw: nagtayo siya ng bakod.
+
+          Kung **nauna** ang bakod, ano ang maaaring magbago?
+        level: hard
+        choices: ["Hindi makakain ng kambing ang mga dahon.", "Hindi makapagtatanim si Pilar.", "Mas maraming kambing ang darating."]
+        answer: "Hindi makakain ng kambing ang mga dahon."
+        why: "Haharangin ng bakod ang kambing."
+      - ask: "Alin sa mga ito ang **hindi** kailangang mauna para makapaglaba si Kuya sa ilog?"
+        level: hard
+        choices: ["makarating siya sa ilog", "matuyo ang damit", "maipon ang maruming damit"]
+        answer: "matuyo ang damit"
+        why: "Natutuyo ang damit pagkatapos itong labhan."
+      - ask: |
+          > Galit si Haring Leon dahil nawala ang korona. Pinagbintangan niya si Daga. Nakita ni Daga ang korona sa pugad ng uwak. Humingi ng tawad ang hari.
+
+          Bakit nasa **huli** ang paghingi ng tawad?
+        level: hard
+        choices: ["Si Daga ang kumuha ng korona.", "Hindi pa nawawala ang korona noon.", "Nalaman muna ng hari kung nasaan ang korona."]
+        answer: "Nalaman muna ng hari kung nasaan ang korona."
+        why: "Nang makita ang korona, nalaman ng hari na mali ang bintang niya."

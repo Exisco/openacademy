@@ -90,6 +90,18 @@ words umbrella
 
 ### Halimbawa 5
 
+Basahin: **aklat**
+
+Magkatabi ang **k** at **l** sa gitna. Hatiin ang salita sa pagitan nila.
+
+/a/ /k/ ... **ak**
+
+/l/ /a/ /t/ ... **lat**
+
+**ak-lat** ... **aklat**!
+
+### Halimbawa 6
+
 Hanapin ang mali.
 
 Nakita ni Ben ang salitang **baso**. Ang basa niya ay "laso".
@@ -114,7 +126,7 @@ Basahin ang salita. Iguhit ito.
 ## Self-check
 
 1. Basahin nang malakas: **lola**, **mesa**, **gatas**.
-2. Alin ang **ilong**: ang nasa mukha o ang nasa paa?
+2. Basahin: **ilong**. Nasaan ito: sa mukha o sa paa?
 3. Pagsamahin: /s/ /a/ /b/ /o/ /n/. Ano ang salita?
 
 ## Answer key

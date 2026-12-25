@@ -138,6 +138,6 @@ Read the story, then answer.
 
 Tell your child a story from your own childhood. Then ask, "Who was in it? Where were we? What went wrong? How did we fix it?" You can do the same after a TV show.
 
-After the fiesta story, talk about what your family does in a crowded place. A child who gets lost can stay where they are and ask a police officer, a tanod or a guard for help.
+After the fiesta story, talk about what your family does in a crowded place. A child who gets lost can stop, stay in a bright place with people around, and call out for the family. If a police officer, a tanod or a guard is near, the child can ask for help. The child should not leave with a stranger.
 
 All the stories and people in this lesson are made up.

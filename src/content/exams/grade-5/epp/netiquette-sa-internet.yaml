@@ -1,0 +1,164 @@
+plan: netiquette-sa-internet
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga panuntunan ng netiquette"
+    questions:
+      - ask: "Ano ang netiquette?"
+        level: easy
+        choices: ["bilis ng internet", "mabuting asal sa paggamit ng internet", "isang uri ng computer"]
+        answer: "mabuting asal sa paggamit ng internet"
+        why: "Galing ito sa mga salitang net at etiquette."
+      - ask: "Alin ang magalang na komento?"
+        level: easy
+        choices: ["Huwag ka nang magsulat.", "Ang ganda ng kuwento mo!", "Wala kang alam."]
+        answer: "Ang ganda ng kuwento mo!"
+        why: "Magalang ang komentong kaya mo ring sabihin nang harapan."
+      - ask: "Ano ang dating ng mensaheng PURO MALALAKING TITIK?"
+        level: easy
+        choices: ["parang umaawit", "parang bumubulong", "parang sumisigaw"]
+        answer: "parang sumisigaw"
+        why: "Ginagamit ng marami ang malalaking titik kapag galit o sumisigaw."
+      - ask: "Ginamit mo sa report ang larawang gawa ng iba. Ano ang isusulat mo?"
+        level: easy
+        choices: ["ang pangalan ng gumawa", "ang pangalan ko lang", "wala akong isusulat"]
+        answer: "ang pangalan ng gumawa"
+        why: "Kinikilala natin ang gumawa."
+      - ask: "Ano ang dapat gawin **bago** mag-post?"
+        level: easy
+        choices: ["pindutin agad ang post", "mag-isip kung totoo at mabuti ito", "gawing malaki ang lahat ng titik"]
+        answer: "mag-isip kung totoo at mabuti ito"
+        why: "Mahirap nang bawiin ang isang post kapag nakita na ng iba."
+      - ask: "Alin sa mga mensahe sa group chat ang sumusunod sa netiquette?"
+        level: hard
+        choices: ["\"Magandang gabi. Ano po ang takdang-aralin sa EPP?\"", "\"Hoy. Hoy. Hoy. Hoy. Takda?\"", "\"HOY SAGOT!!! ANO ANG TAKDA???\""]
+        answer: "\"Magandang gabi. Ano po ang takdang-aralin sa EPP?\""
+        why: "Magalang at malinaw ito, at isang beses lang ipinadala."
+      - ask: "Hindi sang-ayon si Mia sa komento ni Leo. Alin ang mabuting isulat niya?"
+        level: hard
+        choices: ["\"Mali ka na naman, Leo!\"", "\"Huwag ninyong pansinin si Leo.\"", "\"Iba ang tingin ko. Sa akin, mas madali ang unang paraan.\""]
+        answer: "\"Iba ang tingin ko. Sa akin, mas madali ang unang paraan.\""
+        why: "Ang ideya ang sinagot niya, hindi ang tao ang nilait."
+      - ask: "Nagbiro si Dan sa chat, pero nasaktan si Ana. Bakit madaling mangyari ito sa internet?"
+        level: hard
+        choices: ["Hindi nakikita o naririnig ang tono ng sumulat.", "Hindi marunong magbasa ang mga tao sa internet.", "Bawal ang lahat ng biro."]
+        answer: "Hindi nakikita o naririnig ang tono ng sumulat."
+        why: "Walang mukha at boses ang nakasulat na salita, kaya puwede itong magkamali ng dating."
+      - ask: "Naipadala ni Carlo sa maling tao ang isang masakit na salita. Ano ang pinakamabuting gawin?"
+        level: hard
+        choices: ["Humingi ng tawad at mag-ingat sa susunod.", "Magpadala ng mas masakit.", "Magkunwaring iba ang nagpadala."]
+        answer: "Humingi ng tawad at mag-ingat sa susunod."
+        why: "Pananagutan natin ang isinusulat natin."
+      - ask: "Aling tuntunin ang nilabag? \"Nagpadala si Rita ng 30 magkakaparehong sticker habang nagkaklase ang grupo.\""
+        level: hard
+        choices: ["igalang ang oras ng iba", "ingatan ang password", "kilalanin ang gumawa"]
+        answer: "igalang ang oras ng iba"
+        why: "Nakaaabala ang paulit-ulit na mensahe."
+  - name: "Pribadong impormasyon at pahintulot"
+    questions:
+      - ask: "Alin ang **pribadong** impormasyon?"
+        level: easy
+        choices: ["pamagat ng aklat", "paboritong kulay", "password"]
+        answer: "password"
+        why: "Ang password ang nagbubukas ng account mo."
+      - ask: "Gusto mong i-post ang larawan ng kaklase mo. Ano ang una mong gagawin?"
+        level: easy
+        choices: ["Ipo-post ko agad.", "Tatanungin ko ang iba kung maganda.", "Hihingi ako ng pahintulot."]
+        answer: "Hihingi ako ng pahintulot."
+        why: "Karapatan ng tao sa larawan na pumayag o tumanggi."
+      - ask: "Tinanong ng hindi mo kilala kung saan ka nakatira. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Magpapadala ako ng larawan ng bahay.", "Hindi ko sasagutin at sasabihin ko sa magulang ko.", "Ibibigay ko ang address."]
+        answer: "Hindi ko sasagutin at sasabihin ko sa magulang ko."
+        why: "Pribado ang address. Makatutulong ang magulang mo."
+      - ask: "Sino ang puwedeng makaalam ng password mo?"
+        level: easy
+        choices: ["ang kalaro ko sa online game", "ang buong klase", "ang magulang o tagapag-alaga ko"]
+        answer: "ang magulang o tagapag-alaga ko"
+        why: "Magulang o tagapag-alaga ang gumagabay sa ligtas na paggamit."
+      - ask: "Tapos ka nang gumamit ng computer sa paaralan. Ano ang gagawin mo sa account mo?"
+        level: easy
+        choices: ["Isusulat ko ang password sa mesa.", "Magla-log out ako.", "Iiwan ko itong bukas."]
+        answer: "Magla-log out ako."
+        why: "Hindi mabubuksan ng iba ang account mo kapag naka-log out ka."
+      - ask: "May larawan ka na nakasuot ng uniporme sa harap ng paaralan. Bakit dapat mag-ingat sa pag-post nito sa lahat?"
+        level: hard
+        choices: ["Malalaman ng hindi mo kilala kung saan ka nag-aaral.", "Mapupuno ang internet.", "Magiging malabo ang uniporme."]
+        answer: "Malalaman ng hindi mo kilala kung saan ka nag-aaral."
+        why: "Puwedeng may pribadong impormasyon ang isang larawan kahit walang nakasulat."
+      - ask: "Pumayag si Ella na kunan siya ng larawan. Kinabukasan, sinabi niyang ayaw niya itong i-post. Ano ang dapat gawin?"
+        level: hard
+        choices: ["I-post, pero takpan ang pangalan.", "Huwag itong i-post.", "I-post, dahil pumayag siyang makunan."]
+        answer: "Huwag itong i-post."
+        why: "Iba ang pagpayag na makunan sa pagpayag na i-post. Igalang ang pasiya niya."
+      - ask: "\"Nanalo ka ng cellphone! Ilagay ang password mo para makuha ito.\" Ano ang pinakamabuting gawin?"
+        level: hard
+        choices: ["Ilagay ang password nang mabilis.", "Ipasa ito sa mga kaibigan.", "Huwag maglagay ng kahit ano at ipakita ito sa nakatatanda."]
+        answer: "Huwag maglagay ng kahit ano at ipakita ito sa nakatatanda."
+        why: "Humihingi ito ng password kapalit ng premyo. Tanda ito ng panloloko."
+      - ask: "Pinahiram ka ni Kuya ng tablet, at nakabukas ang mga mensahe niya. Ano ang tama?"
+        level: hard
+        choices: ["Isara ang mga mensahe nang hindi binabasa.", "Sagutin ang mga kaibigan niya.", "Basahin ang lahat."]
+        answer: "Isara ang mga mensahe nang hindi binabasa."
+        why: "Pribado rin ang mga mensahe ng ibang tao."
+      - ask: "Alin ang ligtas na username sa isang online game?"
+        level: hard
+        choices: ["BituinNgDagat", "Ana09171", "AnaCruzGrade5Rizal"]
+        answer: "BituinNgDagat"
+        why: "Walang pangalan, paaralan o numero sa username na ito."
+  - name: "Kapag may problema sa internet"
+    questions:
+      - ask: "May nagpadala sa iyo ng nakasasakit na mensahe. Ano ang una mong gagawin?"
+        level: easy
+        choices: ["huminto at huwag sumagot nang galit", "ibigay ang address ko", "magpadala rin ng masakit na salita"]
+        answer: "huminto at huwag sumagot nang galit"
+        why: "Mas ligtas ang huminto bago humingi ng tulong."
+      - ask: "Kanino mo sasabihin kapag may nanakot sa iyo sa internet?"
+        level: easy
+        choices: ["sa nanakot lang", "sa nakatatandang pinagkakatiwalaan ko", "wala akong pagsasabihan"]
+        answer: "sa nakatatandang pinagkakatiwalaan ko"
+        why: "Matutulungan ka ng magulang, guro o ibang nakatatanda."
+      - ask: "Bakit dapat **itabi** ang nakatatakot na mensahe?"
+        level: easy
+        choices: ["para ipadala sa buong klase", "para may maipakita sa tutulong", "para basahin gabi-gabi"]
+        answer: "para may maipakita sa tutulong"
+        why: "Makatutulong ito para malaman ng nakatatanda ang nangyari."
+      - ask: "May balitang nakagugulat pero walang nakasulat kung kanino galing. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Ipapasa ko sa lahat.", "Titingnan ko muna kung totoo.", "Dadagdagan ko ng sariling kuwento."]
+        answer: "Titingnan ko muna kung totoo."
+        why: "Hindi lahat ng nakasulat sa internet ay totoo."
+      - ask: "Tinukso si Jun sa group chat. Kasalanan ba niya ito?"
+        level: easy
+        choices: ["Oo", "Hindi"]
+        answer: "Hindi"
+        why: "Ang nanunukso ang may ginawang mali. Tulungan natin si Jun."
+      - ask: "Nakita mong tinutukso si Nina sa group chat, at tumatawa ang iba. Ano ang makatutulong sa kaniya?"
+        level: hard
+        choices: ["Maglagay rin ng tawa.", "Umalis sa chat at kalimutan ito.", "Kumustahin siya at sabihin sa guro."]
+        answer: "Kumustahin siya at sabihin sa guro."
+        why: "Kailangan ni Nina ng kakampi at ng tulong ng nakatatanda."
+      - ask: "Sabi ng kalaro sa online game: \"Lihim lang natin ito. Huwag mong sabihin sa nanay mo.\" Ano ang dapat gawin?"
+        level: hard
+        choices: ["Itago ang lihim.", "Bigyan siya ng larawan.", "Sabihin agad kay Nanay."]
+        answer: "Sabihin agad kay Nanay."
+        why: "Tanda ng panganib ang paghingi ng lihim mula sa magulang."
+      - ask: "Nagbahagi si Leo ng balitang mali pala. Ano ang pinakamabuting gawin niya?"
+        level: hard
+        choices: ["Hayaan na lang ito.", "Magbahagi pa ng iba para malimutan ito.", "Burahin ito at sabihin sa mga nakabasa ang tama."]
+        answer: "Burahin ito at sabihin sa mga nakabasa ang tama."
+        why: "Tinutulungan nito ang mga nakabasa na malaman ang totoo."
+      - ask: "Alin ang tamang ayos kapag may nanakot sa iyo sa internet?"
+        level: hard
+        choices: ["huminto, itabi ang mensahe, sabihin sa nakatatanda", "sumagot nang galit, burahin, itago", "itabi ang mensahe, makipagkita, huminto"]
+        answer: "huminto, itabi ang mensahe, sabihin sa nakatatanda"
+        why: "Ligtas ang tatlong hakbang na ito, at may matutulong sa iyo."
+      - ask: "Humihingi ng larawan mo ang isang taong nakilala mo lang sa internet. Sabi niya, bata rin siya. Bakit dapat mag-ingat?"
+        level: hard
+        choices: ["Bawal magkaroon ng kaibigan.", "Hindi mo matitiyak kung sino talaga siya.", "Malabo ang lahat ng larawan."]
+        answer: "Hindi mo matitiyak kung sino talaga siya."
+        why: "Puwedeng magpanggap ang tao sa internet. Sabihin ito sa nakatatanda."

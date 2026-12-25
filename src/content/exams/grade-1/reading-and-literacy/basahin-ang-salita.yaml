@@ -76,7 +76,7 @@ concepts:
           ```picture
           count mango 1
           ```
-        level: easy
+        level: hard
         choices: ["mani", "manika", "mangga"]
         answer: "mangga"
         why: "Mang-ga. Mangga ang nasa larawan."
@@ -126,7 +126,7 @@ concepts:
           ```picture
           count star 1
           ```
-        level: hard
+        level: easy
         choices: ["bituin", "bituka", "bitin"]
         answer: "bituin"
         why: "Bi-tu-in. Bituin ang nasa larawan."

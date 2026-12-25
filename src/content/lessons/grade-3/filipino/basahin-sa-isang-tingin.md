@@ -33,11 +33,11 @@ Basahin ang mga sight word sa ibaba:
 
 1. **Tingnan** ang buong salita.
 2. **Sabihin** ito nang malakas.
-3. **Takpan** ang salita at isipin ang itsura nito.
+3. **Takpan** ang salita at isipin ang hitsura nito.
 4. **Isulat** ito.
 5. **Tingnan** ulit kung tama.
 
-**Mag-ingat sa magkakahawig.** Halos pareho ang itsura ng **kami** at **kama**, pero magkaiba ang basa at kahulugan.
+**Mag-ingat sa magkakahawig.** Halos pareho ang hitsura ng **kami** at **kama**, pero magkaiba ang basa at kahulugan.
 
 ## Worked examples
 

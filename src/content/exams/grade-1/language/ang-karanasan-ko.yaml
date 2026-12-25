@@ -1,0 +1,205 @@
+plan: ang-karanasan-ko
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unawain ang kuwento"
+    questions:
+      - ask: |
+          Sabi ni Ana: "Kanina, nagdilig ako ng halaman."
+
+          Ano ang ginawa ni Ana?
+        level: easy
+        choices: ["naglaba ng damit", "nagbasa ng aklat", "nagdilig ng halaman"]
+        answer: "nagdilig ng halaman"
+        why: "Sabi niya, \"nagdilig ako ng halaman.\""
+      - ask: |
+          Sabi ni Leo: "Naglakad ako sa parke. Kasama ko si Ate."
+
+          Sino ang kasama ni Leo?
+        level: easy
+        choices: ["si Ate", "si Lola", "si Tatay"]
+        answer: "si Ate"
+        why: "Sabi niya, \"Kasama ko si Ate.\""
+      - ask: |
+          Sabi ni Rosa: "Nagbasa ako sa ilalim ng puno."
+
+          Saan nagbasa si Rosa?
+        level: easy
+        choices: ["sa ilalim ng puno", "sa loob ng bahay", "sa tabi ng dagat"]
+        answer: "sa ilalim ng puno"
+        why: "Sabi niya, \"sa ilalim ng puno.\""
+      - ask: |
+          Sabi ni Paolo: "Kagabi, nakakita ako ng maraming bituin."
+
+          Kailan nakakita si Paolo ng mga bituin?
+        level: easy
+        choices: ["kagabi", "noong Lunes ng umaga", "kaninang tanghali"]
+        answer: "kagabi"
+        why: "Sabi niya, \"Kagabi.\""
+      - ask: |
+          Sabi ni Aya: "Umawit ako sa klase. Natuwa ako."
+
+          Ano ang naramdaman ni Aya?
+        level: easy
+        choices: ["natakot", "natuwa", "nagalit"]
+        answer: "natuwa"
+        why: "Sabi niya, \"Natuwa ako.\""
+      - ask: |
+          Sabi ni Dan: "Nagluto si Nanay ng lugaw. Ako ang naghugas ng mga mangkok."
+
+          Ano ang ginawa ni **Dan**?
+        level: hard
+        choices: ["naghugas ng mga mangkok", "bumili ng mga mangkok", "nagluto ng lugaw"]
+        answer: "naghugas ng mga mangkok"
+        why: "Si Nanay ang nagluto. Si Dan ang naghugas."
+      - ask: |
+          Sabi ni Mina: "Noong una, takot ako sa aso. Inamoy nito ang kamay ko. Ngayon, kaibigan ko na ito."
+
+          Ano ang naramdaman ni Mina **noong una**?
+        level: hard
+        choices: ["natuwa", "natakot", "nainip"]
+        answer: "natakot"
+        why: "Sabi niya, \"Noong una, takot ako sa aso.\""
+      - ask: |
+          Sabi ni Jun: "Sumakay kami ng bangka. Si Kuya ang nasa unahan. Si Tatay ang nasa likod ko."
+
+          Ilan silang magkakasama sa bangka?
+        level: hard
+        choices: ["dalawa", "apat", "tatlo"]
+        answer: "tatlo"
+        why: "Si Jun, si Kuya at si Tatay. Tatlo sila."
+      - ask: |
+          Sabi ni Sara: "Naghulog ako ng buto sa lupa. Araw-araw ko itong diniligan. May maliit na dahon na ngayon!"
+
+          Ano ang ikinukuwento ni Sara?
+        level: hard
+        choices: ["ang paglalaba niya", "ang pagtulog niya", "ang pagtatanim niya"]
+        answer: "ang pagtatanim niya"
+        why: "Buto, lupa, dilig at dahon. Tungkol ito sa pagtatanim."
+      - ask: |
+          Sabi ni Kiko: "Kumain muna ako. Tapos, naligo ako. Tapos, pumasok ako sa paaralan."
+
+          Ano ang ginawa ni Kiko **bago** siya naligo?
+        level: hard
+        choices: ["pumasok sa paaralan", "kumain", "natulog"]
+        answer: "kumain"
+        why: "Kumain muna siya. Tapos, naligo siya."
+  - name: "Ikuwento ang sarili"
+    questions:
+      - ask: "Alin ang nagsasabi ng ginawa ko mismo?"
+        level: easy
+        choices: ["Naghugas sila ng kamay.", "Naghugas siya ng kamay.", "Naghugas ako ng kamay."]
+        answer: "Naghugas ako ng kamay."
+        why: "Ginagamit ang **ako** kapag sarili ang ikinukuwento."
+      - ask: "Ikaw ang nagguhit. Alin ang sasabihin mo?"
+        level: easy
+        choices: ["Nagguhit si Ben ng bahay.", "Nagguhit sila ng bahay.", "Nagguhit ako ng bahay."]
+        answer: "Nagguhit ako ng bahay."
+        why: "Ikaw ang gumawa, kaya **ako** ang gamit."
+      - ask: "Alin ang sagot sa tanong na \"**Sino** ang kasama mo?\""
+        level: easy
+        choices: ["Masaya ako.", "Kasama ko si Lola.", "Pumunta ako sa ilog."]
+        answer: "Kasama ko si Lola."
+        why: "Tao ang hinahanap ng **sino**."
+      - ask: "Alin ang sagot sa tanong na \"**Saan** ka naglaro?\""
+        level: easy
+        choices: ["Naglaro ako ng holen.", "Naglaro ako kahapon.", "Naglaro ako sa bakuran."]
+        answer: "Naglaro ako sa bakuran."
+        why: "Lugar ang hinahanap ng **saan**."
+      - ask: "Alin ang sagot sa tanong na \"**Kailan** ka naglaro?\""
+        level: easy
+        choices: ["Naglaro ako sa plasa.", "Naglaro ako kanina.", "Kalaro ko si Omar."]
+        answer: "Naglaro ako kanina."
+        why: "Oras o araw ang hinahanap ng **kailan**."
+      - ask: |
+          Sabi ni Lito: "Nadapa ako kanina sa daan."
+
+          Alin ang puwede niyang idagdag para sabihin ang **naramdaman** niya?
+        level: hard
+        choices: ["Nasaktan ako.", "Mahaba ang daan.", "Kasama ko si Ana."]
+        answer: "Nasaktan ako."
+        why: "Naramdaman niya ang sakit."
+      - ask: |
+          Sabi ni Tina: "Nanood ako ng parada kasama si Lolo."
+
+          Alin ang **wala pa** sa kuwento niya?
+        level: hard
+        choices: ["kung sino ang kasama niya", "kung kailan siya nanood", "kung ano ang pinanood niya"]
+        answer: "kung kailan siya nanood"
+        why: "Sinabi niya ang pinanood at ang kasama. Puwede pa niyang sabihin kung kailan."
+      - ask: "Aling kuwento ang may **saan** at **sino ang kasama**?"
+        level: hard
+        choices: ["Lumangoy ako sa dagat kasama si Ate.", "Lumangoy ako at natuwa ako.", "Lumangoy ako kahapon at napagod ako."]
+        answer: "Lumangoy ako sa dagat kasama si Ate."
+        why: "Saan? Sa dagat. Sino ang kasama? Si Ate."
+      - ask: "Nagkukuwento ka ng **nangyari na**. Alin ang sasabihin mo?"
+        level: hard
+        choices: ["Kumain ako ng saging kahapon.", "Kakain ako ng saging bukas.", "Gusto ko ng saging mamaya."]
+        answer: "Kumain ako ng saging kahapon."
+        why: "Tapos na ang kahapon. Nangyari na ito."
+      - ask: |
+          Itinuturo ni Ana ang larawan niya. May ulan at payong dito. Aling kuwento ang bagay sa larawan?
+
+          ```picture
+          words cloud umbrella
+          ```
+        level: hard
+        choices: ["Mainit kanina, kaya lumangoy ako.", "Madilim kagabi, kaya natulog ako.", "Umulan kanina, kaya nagpayong ako."]
+        answer: "Umulan kanina, kaya nagpayong ako."
+        why: "May ulap at payong sa larawan, kaya tungkol ito sa ulan."
+  - name: "Magkuwento at makinig"
+    questions:
+      - ask: "Nagkukuwento ang kaklase mo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Aalis ako agad.", "Makikinig ako sa kaniya.", "Sisigaw ako."]
+        answer: "Makikinig ako sa kaniya."
+        why: "Ang nakikinig ay gumagalang sa nagkukuwento."
+      - ask: "Ikaw naman ang magkukuwento sa klase. Paano ka magsasalita?"
+        level: easy
+        choices: ["malinaw at naririnig ng lahat", "nakatalikod sa kausap", "nakatakip ang bibig"]
+        answer: "malinaw at naririnig ng lahat"
+        why: "Mauunawaan ka nila kapag malinaw ang boses mo."
+      - ask: "Hindi pa tapos magkuwento si Rosa. May gusto kang sabihin. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Uunahan ko siya.", "Hihintayin ko siyang matapos.", "Tatakpan ko ang tainga ko."]
+        answer: "Hihintayin ko siyang matapos."
+        why: "Isa-isa tayong magsalita."
+      - ask: "Nanalo si Leo sa takbuhan. Ano ang puwede niyang maramdaman?"
+        level: easy
+        choices: ["inaantok", "masaya", "naiinip"]
+        answer: "masaya"
+        why: "Natutuwa ang marami kapag nanalo."
+      - ask: "Nahihiya kang magkuwento. Ano ang puwede mong gawin?"
+        level: easy
+        choices: ["Magalit sa mga kaklase.", "Kunin ang gamit ng iba.", "Huminga nang malalim at subukan."]
+        answer: "Huminga nang malalim at subukan."
+        why: "Ayos lang mahiya. Makatutulong ang malalim na paghinga."
+      - ask: "Sabi ng kaklase mo: \"Nawala ang alaga kong pusa.\" Ano ang mabuting itanong?"
+        level: hard
+        choices: ["Kailan mo siya huling nakita?", "Bakit bilog ang bola?", "Ano ang ulam namin?"]
+        answer: "Kailan mo siya huling nakita?"
+        why: "Tungkol sa kuwento niya ang tanong na ito."
+      - ask: "Sabi ni Ben: \"Nadulas ako kanina. Umiyak ako.\" Ano ang mabuting sabihin sa kaniya?"
+        level: hard
+        choices: ["Kumusta ka na ngayon?", "Nakakatawa ka!", "Ako naman ang magkukuwento."]
+        answer: "Kumusta ka na ngayon?"
+        why: "Ipinakikita nito na nakinig ka at may malasakit ka."
+      - ask: "May nangyaring nakatakot sa iyo. Kanino mo ito dapat sabihin?"
+        level: hard
+        choices: ["sa manika ko lamang", "sa matandang pinagkakatiwalaan ko", "sa taong hindi ko kilala"]
+        answer: "sa matandang pinagkakatiwalaan ko"
+        why: "Matutulungan ka ng matandang pinagkakatiwalaan mo."
+      - ask: "Sabi ni Aya: \"Ayaw ko munang magkuwento.\" Ano ang mabuting gawin?"
+        level: hard
+        choices: ["Pilitin siyang magkuwento.", "Pagtawanan siya.", "Igalang siya at maghintay."]
+        answer: "Igalang siya at maghintay."
+        why: "Siya ang pumipili ng ikukuwento niya."
+      - ask: "Tinanong ka ng guro: \"Ano ang ginawa mo **kaninang umaga**?\" Alin ang tamang sagot?"
+        level: hard
+        choices: ["Matutulog ako mamayang gabi.", "Pupunta kami sa Baguio bukas.", "Nag-almusal ako bago pumasok."]
+        answer: "Nag-almusal ako bago pumasok."
+        why: "Umaga nangyari ang pag-aalmusal."

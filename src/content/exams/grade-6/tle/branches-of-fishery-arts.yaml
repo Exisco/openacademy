@@ -1,0 +1,172 @@
+plan: branches-of-fishery-arts
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "What is fishery arts?"
+    questions:
+      - ask: "What does fishery arts cover?"
+        level: easy
+        choices: ["raising, catching and preparing fish and other water animals", "growing vegetables in rows", "raising chickens and pigs"]
+        answer: "raising, catching and preparing fish and other water animals"
+        why: "Fishery arts is about animals that live in water."
+      - ask: "Which of these jobs is part of fishery arts?"
+        level: easy
+        choices: ["fixing a jeepney", "raising shrimp in a pond", "planting rice in a field"]
+        answer: "raising shrimp in a pond"
+        why: "Shrimp are water animals."
+      - ask: "How many main branches does this lesson use?"
+        level: easy
+        choices: ["five", "two", "three"]
+        answer: "three"
+        why: "They are fish culture, fish capture and fish processing."
+      - ask: "Which list names the three main branches?"
+        level: easy
+        choices: ["pond, lake, sea", "fish culture, fish capture, fish processing", "fish cooking, fish drawing, fish counting"]
+        answer: "fish culture, fish capture, fish processing"
+        why: "The third list names places, not branches."
+      - ask: "How does fishery arts help a community?"
+        level: easy
+        choices: ["It gives food and work.", "It stops the rain.", "It makes the sea salty."]
+        answer: "It gives food and work."
+        why: "People eat seafood and earn from raising, catching and preparing it."
+      - ask: "Which one is **not** fishery arts?"
+        level: hard
+        choices: ["canning tuna for sale", "making fertilizer for a cornfield", "raising mussels on poles in a bay"]
+        answer: "making fertilizer for a cornfield"
+        why: "Raising mussels and canning tuna both work with water animals."
+      - ask: "\"Fishery arts is only for people who own boats.\" Which fact shows that this is wrong?"
+        level: hard
+        choices: ["Many people raise or process fish on land.", "Some boats are very old.", "Fish live in salt water and fresh water."]
+        answer: "Many people raise or process fish on land."
+        why: "Fishponds and drying areas need no boat."
+      - ask: "Why do rules protect young fish in some places and seasons?"
+        level: hard
+        choices: ["so that they can grow and have young", "so that nets last longer", "so that the sea gets deeper"]
+        answer: "so that they can grow and have young"
+        why: "If too many young fish are caught, there will be fewer fish later."
+      - ask: "A town has a bay, no fishponds and a small factory that makes tuyo. Which two branches can you find there?"
+        level: hard
+        choices: ["fish capture and fish processing", "fish culture and fish capture", "fish culture only"]
+        answer: "fish capture and fish processing"
+        why: "People can catch fish in the bay, and the factory dries them."
+      - ask: "Which question belongs to fishery arts?"
+        level: hard
+        choices: ["When does a hen start to lay eggs?", "How much feed do 500 tilapia need each day?", "How deep should we plant corn?"]
+        answer: "How much feed do 500 tilapia need each day?"
+        why: "Feeding tilapia is part of raising fish."
+  - name: "Tell the branches apart"
+    questions:
+      - ask: "What is **fish culture**?"
+        level: easy
+        choices: ["catching wild fish", "drying and salting fish", "raising fish in a place that people manage"]
+        answer: "raising fish in a place that people manage"
+        why: "People feed and care for the fish until harvest."
+      - ask: "What is **fish capture**?"
+        level: easy
+        choices: ["feeding fish in a tank", "catching fish that live free in seas, rivers and lakes", "putting fish in cans"]
+        answer: "catching fish that live free in seas, rivers and lakes"
+        why: "The fish are taken from the wild."
+      - ask: "What is **fish processing**?"
+        level: easy
+        choices: ["looking for fish at sea", "letting young fish go into a pond", "preparing fish so that they last longer or become products"]
+        answer: "preparing fish so that they last longer or become products"
+        why: "Drying, salting, smoking and canning are examples."
+      - ask: "Smoking fish belongs to which branch?"
+        level: easy
+        choices: ["fish capture", "fish culture", "fish processing"]
+        answer: "fish processing"
+        why: "Smoking helps the fish last longer."
+      - ask: "Raising tilapia in a cage in a lake belongs to which branch?"
+        level: easy
+        choices: ["fish capture", "fish culture", "fish processing"]
+        answer: "fish culture"
+        why: "The tilapia are fed and cared for inside the cage."
+      - ask: "Both a pond owner and a sea fisher use nets. What makes their work belong to different branches?"
+        level: hard
+        choices: ["the color of the nets", "the time of day", "whether the fish were raised or wild"]
+        answer: "whether the fish were raised or wild"
+        why: "The tool is the same, but the pond owner raised the fish."
+      - ask: "Which pair is matched correctly?"
+        level: hard
+        choices: ["fish processing: feeding catfish", "aquaculture: raising seaweed", "fish capture: salting anchovies"]
+        answer: "aquaculture: raising seaweed"
+        why: "Aquaculture is the wider word for raising things in water. Salting is processing, and feeding is culture."
+      - ask: "Tilapia live in a lake. Some swim free, and some are in a farmer's cage. A fisher catches a free one with a hook. The farmer harvests the caged ones. Which branches are these, in order?"
+        level: hard
+        choices: ["fish culture, then fish capture", "fish capture, then fish processing", "fish capture, then fish culture"]
+        answer: "fish capture, then fish culture"
+        why: "The free fish are wild. The caged fish were raised."
+      - ask: "Which change moves the work from **fish capture** to **fish processing**?"
+        level: hard
+        choices: ["The fisher buys a longer line.", "The fisher comes home and dries the catch.", "The fisher tries another part of the river."]
+        answer: "The fisher comes home and dries the catch."
+        why: "Drying prepares fish that have already been caught."
+      - ask: "A worker checks the oxygen in the water, counts young bangus and lets them go into a pond. Which branch is this?"
+        level: hard
+        choices: ["fish processing", "fish capture", "fish culture"]
+        answer: "fish culture"
+        why: "This is the start of raising the fish."
+  - name: "Match the work to the branch"
+    questions:
+      - ask: "Lola turns fish on a rack so that they dry on both sides. Which branch is this?"
+        level: easy
+        choices: ["fish processing", "fish culture", "fish capture"]
+        answer: "fish processing"
+        why: "Drying helps fish last longer."
+      - ask: "Kuya throws a net into the river to catch wild mudfish. Which branch is this?"
+        level: easy
+        choices: ["fish capture", "fish processing", "fish culture"]
+        answer: "fish capture"
+        why: "The mudfish are wild and live free in the river."
+      - ask: "Tita Lea changes the water of her catfish tank. Which branch is this?"
+        level: easy
+        choices: ["fish culture", "fish processing", "fish capture"]
+        answer: "fish culture"
+        why: "Clean water is part of caring for the fish."
+      - ask: "Workers pack cooked tuna in cans. Which branch is this?"
+        level: easy
+        choices: ["fish capture", "fish processing", "fish culture"]
+        answer: "fish processing"
+        why: "Canning makes the tuna last longer."
+      - ask: "A crew looks for wild tuna far out at sea. Which branch is this?"
+        level: easy
+        choices: ["fish culture", "fish capture", "fish processing"]
+        answer: "fish capture"
+        why: "They want to catch fish that live free."
+      - ask: |
+          > Nestor buys young bangus in June. He feeds them until October. In November, he sells them smoked.
+
+          Which two branches does Nestor use?
+        level: hard
+        choices: ["fish culture and fish processing", "fish capture and fish culture", "fish capture and fish processing"]
+        answer: "fish culture and fish processing"
+        why: "He raises the bangus, then smokes them. He never catches wild fish."
+      - ask: "A storm closes the sea for a week. Which business can keep working with fish it already has in the freezer?"
+        level: hard
+        choices: ["one that makes fish balls", "one that takes people out to fish", "one that catches squid at sea"]
+        answer: "one that makes fish balls"
+        why: "Making fish balls is processing. It can use fish that were caught earlier."
+      - ask: "A cooperative has extra fish every day, and some spoil. It has a large yard and wants to waste less. What should it start?"
+        level: hard
+        choices: ["a second fishing boat", "more hooks and lines", "a drying and salting group"]
+        answer: "a drying and salting group"
+        why: "Processing keeps the extra fish from spoiling. More boats and hooks would bring in even more fish."
+      - ask: |
+          > Step 1: Set traps in the sea.
+          > Step 2: Bring home the wild crabs.
+          > Step 3: Cook the crabs, take out the meat and seal it in packs.
+
+          At which step does **fish processing** begin?
+        level: hard
+        choices: ["Step 2", "Step 1", "Step 3"]
+        answer: "Step 3"
+        why: "Steps 1 and 2 are fish capture. In Step 3, the catch is prepared to last."
+      - ask: "A student wants a project that shows **only** fish culture. Which one fits?"
+        level: hard
+        choices: ["a poster on how to smoke fish", "a list of nets used at sea", "a diary about feeding and measuring tilapia in a tank"]
+        answer: "a diary about feeding and measuring tilapia in a tank"
+        why: "Feeding and measuring the tilapia are part of raising them."

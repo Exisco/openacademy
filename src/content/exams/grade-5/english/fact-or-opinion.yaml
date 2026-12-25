@@ -1,0 +1,201 @@
+plan: fact-or-opinion
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Fact or opinion"
+    questions:
+      - ask: "Which one is a statement of **fact**?"
+        level: easy
+        choices: ["Jeepneys are more fun than buses.", "The jeepney has 18 seats.", "The jeepney looks wonderful."]
+        answer: "The jeepney has 18 seats."
+        why: "You can check it by counting the seats."
+      - ask: "Which one is an **opinion**?"
+        level: easy
+        choices: ["Ice cream melts in the sun.", "The shop sells mango ice cream.", "Mango ice cream is the best flavor."]
+        answer: "Mango ice cream is the best flavor."
+        why: "\"Best\" tells what a person feels. Another person may choose another flavor."
+      - ask: "\"Manila is the capital of the Philippines.\" What kind of statement is this?"
+        level: easy
+        choices: ["fact-based opinion", "opinion", "fact"]
+        answer: "fact"
+        why: "You can check it in an atlas or a textbook."
+      - ask: "\"I think basketball is boring.\" What kind of statement is this?"
+        level: easy
+        choices: ["opinion", "fact-based opinion", "fact"]
+        answer: "opinion"
+        why: "\"I think\" and \"boring\" show what a person feels."
+      - ask: "What question helps you find a statement of fact?"
+        level: easy
+        choices: ["How could I check this?", "Is this sentence long?", "Do I like this?"]
+        answer: "How could I check this?"
+        why: "A statement of fact can be checked."
+      - ask: "\"Spiders have six legs.\" What is true about this sentence?"
+        level: hard
+        choices: ["It is a fact, because it has a number.", "It is an opinion, because it is wrong.", "It is a false statement, because we can check it."]
+        answer: "It is a false statement, because we can check it."
+        why: "Spiders have eight legs. We can check this, so it is a wrong statement and not an opinion."
+      - ask: "\"Lola believes that the river is higher this year.\" Which part could you check by measuring?"
+        level: hard
+        choices: ["if rivers are beautiful", "if Lola is kind", "if the river is higher this year"]
+        answer: "if the river is higher this year"
+        why: "The height of a river can be measured and compared."
+      - ask: "Which sentence sounds like an opinion but can be **checked**?"
+        level: hard
+        choices: ["Kuya's kite is the prettiest in our class.", "Kuya's kite is the longest in our class.", "Kuya's kite is more fun than mine."]
+        answer: "Kuya's kite is the longest in our class."
+        why: "You can measure all the kites to find the longest one."
+      - ask: |
+          > The new bridge is 200 meters long. It is a wonder!
+
+          How many statements of fact are here?
+        level: hard
+        choices: ["1", "2", "0"]
+        answer: "1"
+        why: "The length can be checked. \"It is a wonder\" is an opinion."
+      - ask: "Which word would you take out to turn this into a statement of fact? \"The **noisy**, **horrible** bus left at **six**.\""
+        level: hard
+        choices: ["horrible", "six", "bus"]
+        answer: "horrible"
+        why: "\"Horrible\" judges the bus. Noise can be measured, and the time can be checked."
+  - name: "Fact-based opinions"
+    questions:
+      - ask: "What does a fact-based opinion have?"
+        level: easy
+        choices: ["only a fact", "an opinion and a fact that supports it", "two opinions"]
+        answer: "an opinion and a fact that supports it"
+        why: "The fact gives a reason that can be checked."
+      - ask: "Which one is a **fact-based opinion**?"
+        level: easy
+        choices: ["This path is unsafe, because three of its lights are broken.", "This path has three broken lights.", "This path is scary."]
+        answer: "This path is unsafe, because three of its lights are broken."
+        why: "\"Unsafe\" is the opinion, and the broken lights can be checked."
+      - ask: "\"Our library is great, because it lends 50 books a day.\" Which part is the **fact**?"
+        level: easy
+        choices: ["Libraries are better than parks.", "Our library is great.", "It lends 50 books a day."]
+        answer: "It lends 50 books a day."
+        why: "The number of books can be checked."
+      - ask: "\"Pupils should bring water, because the canteen has none.\" Which part is the **opinion**?"
+        level: easy
+        choices: ["There is a canteen.", "The canteen has none.", "Pupils should bring water."]
+        answer: "Pupils should bring water."
+        why: "\"Should\" tells what the writer thinks pupils ought to do."
+      - ask: "Which word often joins an opinion to its supporting fact?"
+        level: easy
+        choices: ["delicious", "yesterday", "because"]
+        answer: "because"
+        why: "\"Because\" introduces the reason."
+      - ask: "Which fact best supports this opinion? \"Our street needs a trash bin.\""
+        level: hard
+        choices: ["We picked up 30 plastic bottles on it last week.", "Trash bins can be green or blue.", "Our street has a long name."]
+        answer: "We picked up 30 plastic bottles on it last week."
+        why: "The bottles show that people have no good place for their trash."
+      - ask: "\"This shop is the best, because its owner is the nicest person I know.\" Why is this **not** a fact-based opinion?"
+        level: hard
+        choices: ["It uses the word \"because.\"", "Its reason is another opinion.", "It has no reason."]
+        answer: "Its reason is another opinion."
+        why: "\"The nicest\" can't be checked. \"Because\" alone does not make a reason a fact."
+      - ask: "Which one is a fact-based opinion?"
+        level: hard
+        choices: ["Lunch should be longer, because longer is nicer.", "Lunch should be longer, because half the class did not finish eating today.", "Lunch lasts 30 minutes, and class starts at one."]
+        answer: "Lunch should be longer, because half the class did not finish eating today."
+        why: "You can check how many pupils did not finish. The second gives only another opinion, and the third gives only facts."
+      - ask: |
+          > "Bamboo is a wise choice for this fence. It grows back after cutting."
+
+          What does the second sentence do?
+        level: hard
+        choices: ["It says that the first sentence is wrong.", "It gives a fact that supports the opinion.", "It gives another opinion."]
+        answer: "It gives a fact that supports the opinion."
+        why: "People can check that bamboo grows back. This supports calling it a wise choice."
+      - ask: "Rosa wants to change \"Dogs are good pets\" into a fact-based opinion. Which ending works?"
+        level: hard
+        choices: ["..., because I say so.", "..., because many dogs bark when a stranger comes near the house.", "..., because dogs are the best."]
+        answer: "..., because many dogs bark when a stranger comes near the house."
+        why: "You can watch and check whether dogs bark at strangers."
+  - name: "Read a text closely"
+    questions:
+      - ask: |
+          > (1) The fun run starts at 6:00 in the morning. (2) It will be amazing!
+
+          Which sentence is an opinion?
+        level: easy
+        choices: ["both sentences", "Sentence 1", "Sentence 2"]
+        answer: "Sentence 2"
+        why: "\"Amazing\" tells what the writer feels."
+      - ask: |
+          > (1) Our garden smells lovely. (2) It has 12 rose plants.
+
+          Which sentence is a statement of fact?
+        level: easy
+        choices: ["neither sentence", "Sentence 2", "Sentence 1"]
+        answer: "Sentence 2"
+        why: "You can count the rose plants."
+      - ask: |
+          > (1) The clinic is open from Monday to Friday. (2) It is on Rizal Street.
+
+          What kind of statements are these?
+        level: easy
+        choices: ["one fact and one opinion", "both are facts", "both are opinions"]
+        answer: "both are facts"
+        why: "You can check the days and the street."
+      - ask: |
+          > (1) Typhoons bring strong winds. (2) Rainy days are sad.
+
+          Which word shows that sentence 2 is an opinion?
+        level: easy
+        choices: ["days", "rainy", "sad"]
+        answer: "sad"
+        why: "\"Sad\" tells how the writer feels about rainy days."
+      - ask: |
+          > (1) The fish port sold 40 crates of fish today. (2) Fish is tastier than chicken.
+
+          How could you check sentence 1?
+        level: easy
+        choices: ["Taste the fish.", "Look at the port's list of sales.", "Ask who likes fish."]
+        answer: "Look at the port's list of sales."
+        why: "The list shows how many crates were sold."
+      - ask: |
+          > (1) The school opened a garden in June. (2) Pupils have picked 15 kilos of eggplant. (3) Every school should have a garden, because ours gives the canteen fresh food. (4) Gardening is more fun than drawing.
+
+          Which sentence is the **fact-based opinion**?
+        level: hard
+        choices: ["Sentence 3", "Sentence 2", "Sentence 4"]
+        answer: "Sentence 3"
+        why: "\"Every school should have a garden\" is the opinion. The food for the canteen can be checked."
+      - ask: |
+          > The seller said, "This soap is magic! Nine out of ten people in our town bought it last week."
+
+          What should a careful reader do?
+        level: hard
+        choices: ["Ask for proof that nine out of ten people bought it.", "Believe all of it, because it has numbers.", "Decide that the numbers are an opinion."]
+        answer: "Ask for proof that nine out of ten people bought it."
+        why: "A statement with numbers can be checked, and it may be false."
+      - ask: |
+          > A news report says, "Mayor Cruz said that the new park is the finest in the province."
+
+          Which part can be checked as a fact?
+        level: hard
+        choices: ["that Mayor Cruz said it", "that everyone loves the park", "that the park is the finest"]
+        answer: "that Mayor Cruz said it"
+        why: "A recording can show what the mayor said. \"The finest\" is still the mayor's opinion."
+      - ask: |
+          > (1) Bus fare went up by two pesos. (2) This is unfair. (3) Many riders now walk to work.
+
+          The writer wants to turn sentence 2 into a fact-based opinion. Which one uses the text best?
+        level: hard
+        choices: ["This is unfair, because it is not nice.", "This is unfair, because buses are ugly.", "This is unfair, because many riders now walk to work."]
+        answer: "This is unfair, because many riders now walk to work."
+        why: "Sentence 3 can be checked, so it can support the opinion."
+      - ask: |
+          > Report A: "The team lost, 60 to 72."
+          > Report B: "The team played terribly and lost by 12."
+
+          Which sentence is true?
+        level: hard
+        choices: ["Both have a fact, but only Report B has an opinion.", "Only Report A has a fact.", "Both have only facts."]
+        answer: "Both have a fact, but only Report B has an opinion."
+        why: "Both tell the result, since 72 − 60 = 12. \"Terribly\" is an opinion."

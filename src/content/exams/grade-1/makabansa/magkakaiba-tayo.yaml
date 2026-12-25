@@ -1,0 +1,164 @@
+plan: magkakaiba-tayo
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Katangiang pisikal"
+    questions:
+      - ask: "Alin ang katangiang pisikal?"
+        level: easy
+        choices: ["mahilig sa kuwento", "mahaba ang buhok", "marunong magluto"]
+        answer: "mahaba ang buhok"
+        why: "Nakikita sa katawan ang mahabang buhok."
+      - ask: "Alin ang nagsasabi ng itsura ni Lina?"
+        level: easy
+        choices: ["Gusto ni Lina ang saging.", "Itim ang mata ni Lina.", "Kaya ni Lina na sumayaw."]
+        answer: "Itim ang mata ni Lina."
+        why: "Ang kulay ng mata ay katangiang pisikal."
+      - ask: "Tuwid ang buhok ni Ben. Kulot ang buhok ni Ana. Ano ang magkaiba sa kanila?"
+        level: easy
+        choices: ["ang buhok", "ang pangalan ng paaralan", "ang edad"]
+        answer: "ang buhok"
+        why: "Tuwid ang isa at kulot ang isa."
+      - ask: "Saan natin nakikita ang katangiang pisikal?"
+        level: easy
+        choices: ["sa katawan", "sa pagkain", "sa bag"]
+        answer: "sa katawan"
+        why: "Itsura ng katawan ang katangiang pisikal."
+      - ask: "Alin ang katangiang pisikal?"
+        level: easy
+        choices: ["takot sa kulog", "kayumangging balat", "pagguhit ng bulaklak"]
+        answer: "kayumangging balat"
+        why: "Nakikita sa katawan ang kulay ng balat."
+      - ask: "Kambal sina Lito at Leo. Pareho ang mukha nila. May nunal sa pisngi si Leo. Ano ang makatutulong para makilala si Leo?"
+        level: hard
+        choices: ["ang mukha nila", "ang nunal", "ang edad nila"]
+        answer: "ang nunal"
+        why: "Pareho ang mukha at edad nila. Si Leo ang may nunal sa pisngi."
+      - ask: "Mas matangkad si Tina kaysa kay Mina. Mas matangkad si Rosa kaysa kay Tina. Sino ang pinakamatangkad?"
+        level: hard
+        choices: ["Mina", "Tina", "Rosa"]
+        answer: "Rosa"
+        why: "Mas matangkad si Tina kay Mina, at si Rosa naman kay Tina."
+      - ask: "May nagsabi kay Omar: \"Ang kulot ng buhok mo!\" Ano ang magandang isagot ni Omar?"
+        level: hard
+        choices: ["Hindi na ako papasok.", "Oo, kulot ang buhok ko. Natatangi ako!", "Pangit din ang buhok mo."]
+        answer: "Oo, kulot ang buhok ko. Natatangi ako!"
+        why: "Bahagi ng pagiging natatangi ang kulot na buhok."
+      - ask: "Aling pangungusap ang may **dalawang** katangiang pisikal?"
+        level: hard
+        choices: ["Kaya kong tumakbo at lumangoy.", "Maliit ako at gusto ko ang bola.", "Maliit ako at bilog ang mukha ko."]
+        answer: "Maliit ako at bilog ang mukha ko."
+        why: "Ang laki at ang hugis ng mukha ay parehong nakikita sa katawan."
+      - ask: "Sabi ni Aya: \"Iguhit mo ako.\" Ano ang dapat tingnan para maging kamukha niya ang larawan?"
+        level: hard
+        choices: ["ang paborito niyang awit", "ang kaya niyang lutuin", "ang buhok, mata at balat niya"]
+        answer: "ang buhok, mata at balat niya"
+        why: "Mga katangiang pisikal ang naiguguhit mula sa itsura."
+  - name: "Pangangailangan"
+    questions:
+      - ask: "Alin ang kailangan ng **lahat** ng tao?"
+        level: easy
+        choices: ["tubig", "laruan", "kendi"]
+        answer: "tubig"
+        why: "Kailangan ng lahat ang tubig para mabuhay."
+      - ask: "Alin ang kailangan natin para lumusog?"
+        level: easy
+        choices: ["bagong bola", "maraming sticker", "masustansiyang pagkain"]
+        answer: "masustansiyang pagkain"
+        why: "Nagpapalusog ang masustansiyang pagkain."
+      - ask: "Umuulan at malamig. Ano ang kailangan ng katawan?"
+        level: easy
+        choices: ["malamig na tubig", "holen", "tuyong damit"]
+        answer: "tuyong damit"
+        why: "Pinananatiling mainit ng tuyong damit ang katawan."
+      - ask: "Bakit kailangan natin ng tirahan?"
+        level: easy
+        choices: ["para ligtas sa ulan at init", "para dumami ang laruan", "para bumilis ang takbo"]
+        answer: "para ligtas sa ulan at init"
+        why: "Pinoprotektahan tayo ng tirahan."
+      - ask: "Malabo ang paningin ni Jun. Ano ang makatutulong sa kaniya?"
+        level: easy
+        choices: ["payong", "sapatos", "salamin sa mata"]
+        answer: "salamin sa mata"
+        why: "Pinalilinaw ng salamin ang paningin."
+      - ask: "Gumagamit ng wheelchair si Sara. Aling daan papasok sa silid ang bagay sa kaniya?"
+        level: hard
+        choices: ["rampa", "bintana", "mataas na hagdan"]
+        answer: "rampa"
+        why: "Nakadaraan ang wheelchair sa rampa."
+      - ask: "Pareho ng kailangan sina Ben at Lola: pagkain at tubig. Pero hirap nang tumayo si Lola. Ano ang **dagdag** na kailangan niya?"
+        level: hard
+        choices: ["tulong sa pagtayo", "aralin sa Grade 1", "mas maraming laruan"]
+        answer: "tulong sa pagtayo"
+        why: "May sariling kailangan ang bawat tao. Hirap siyang tumayo, kaya tulong dito ang kailangan niya."
+      - ask: "Aling pangkat ang puro **kailangan** para mabuhay?"
+        level: hard
+        choices: ["laruan, damit, sticker", "tubig, kendi, bola", "tubig, pagkain, tirahan"]
+        answer: "tubig, pagkain, tirahan"
+        why: "Mabubuhay tayo nang walang kendi, bola, laruan at sticker."
+      - ask: "Bagong kaklase si Dan. Iba ang wika niya at hindi pa niya naiintindihan ang laro. Ano ang kailangan niya?"
+        level: hard
+        choices: ["may tatawa sa kaniya", "may kukuha ng upuan niya", "may matiyagang magtuturo sa kaniya"]
+        answer: "may matiyagang magtuturo sa kaniya"
+        why: "Makatutulong ang pagtuturo nang dahan-dahan."
+      - ask: "Kumain na si Nilo at busog na siya. Pinagpapawisan siya at nauuhaw. Ano ang kailangan niya ngayon?"
+        level: hard
+        choices: ["kumot", "tubig", "kanin"]
+        answer: "tubig"
+        why: "Nauuhaw siya, kaya tubig ang kailangan."
+  - name: "Interes at kakayahan"
+    questions:
+      - ask: "\"**Gusto** ko ang pagtatanim.\" Ano ito?"
+        level: easy
+        choices: ["katangiang pisikal", "interes", "tirahan"]
+        answer: "interes"
+        why: "Interes ang bagay na gusto mong gawin."
+      - ask: "\"**Kaya** kong magbilang hanggang 100.\" Ano ito?"
+        level: easy
+        choices: ["katangiang pisikal", "kakayahan", "pagkain"]
+        answer: "kakayahan"
+        why: "Kakayahan ang nagagawa mo."
+      - ask: "Mahilig si Tala sa mga bituin. Ano ang interes niya?"
+        level: easy
+        choices: ["mga sapatos", "mga isda", "mga bituin"]
+        answer: "mga bituin"
+        why: "Ang hilig niya ang interes niya."
+      - ask: "Nakapagluluto si Ate ng lugaw. Ano ang kakayahan niya?"
+        level: easy
+        choices: ["pagiging matangkad", "pagluluto", "pagtulog"]
+        answer: "pagluluto"
+        why: "Nagagawa niyang magluto."
+      - ask: "Alin ang nagsasabi ng interes?"
+        level: easy
+        choices: ["Gusto kong magbasa.", "Tuwid ang buhok ko.", "May dalawa akong mata."]
+        answer: "Gusto kong magbasa."
+        why: "Sinasabi ng **gusto** ang interes."
+      - ask: "Gusto ni Leo na tumugtog ng gitara, pero hindi pa niya ito kaya. Ano ang makatutulong sa kaniya?"
+        level: hard
+        choices: ["magpaturo at magsanay", "magalit sa gitara", "tumigil agad"]
+        answer: "magpaturo at magsanay"
+        why: "Puwedeng maging kakayahan ang interes kapag nagsasanay."
+      - ask: "Magaling gumuhit si Mia. Magaling magkuwento si Omar. Gagawa sila ng aklat. Ano ang magandang gawin?"
+        level: hard
+        choices: ["Guguhit si Mia at magkukuwento si Omar.", "Si Mia lang ang gagawa ng lahat.", "Mag-aaway sila."]
+        answer: "Guguhit si Mia at magkukuwento si Omar."
+        why: "Magkaiba ang kakayahan nila, kaya makapagtutulungan sila."
+      - ask: "\"Kaya kong lumangoy, pero mas gusto ko ang magbasa.\" Ano ang **interes** ng nagsasalita?"
+        level: hard
+        choices: ["pagbabasa", "pagtakbo", "paglangoy"]
+        answer: "pagbabasa"
+        why: "Paglangoy ang kaya niya. Pagbabasa ang mas gusto niya."
+      - ask: "Gusto ni Ana ang sayaw. Gusto ni Ben ang holen. Ano ang dapat nilang gawin sa interes ng isa't isa?"
+        level: hard
+        choices: ["pagtawanan", "igalang", "ipagbawal"]
+        answer: "igalang"
+        why: "Magkakaiba ang gusto ng mga tao, at mabuti iyon."
+      - ask: "Alin ang **kakayahan** at hindi itsura?"
+        level: hard
+        choices: ["Mahaba ang binti ni Kiko.", "Itim ang buhok ni Kiko.", "Mabilis tumakbo si Kiko."]
+        answer: "Mabilis tumakbo si Kiko."
+        why: "Nagagawa ni Kiko ang pagtakbo. Itsura ang binti at buhok."

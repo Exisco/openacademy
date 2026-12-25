@@ -1,0 +1,164 @@
+plan: ano-ang-komunidad
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang komunidad?"
+    questions:
+      - ask: "Ano ang komunidad?"
+        level: easy
+        choices: ["mga taong naninirahan sa iisang lugar", "isang laruan", "isang uri ng pagkain"]
+        answer: "mga taong naninirahan sa iisang lugar"
+        why: "May mga tao, may lugar, at may pagtutulungan sa komunidad."
+      - ask: "Sino ang bahagi ng komunidad?"
+        level: easy
+        choices: ["matatanda lang", "lahat ng nakatira roon", "mga guro lang"]
+        answer: "lahat ng nakatira roon"
+        why: "Bahagi ng komunidad ang bata at matanda."
+      - ask: "Alin ang ginagawa ng mga tao sa isang mabuting komunidad?"
+        level: easy
+        choices: ["nag-aaway araw-araw", "nagtutulungan", "nagkakalat sa daan"]
+        answer: "nagtutulungan"
+        why: "Mas gumaganda ang lugar kapag nagtutulungan."
+      - ask: "May mga pamilyang nakatira sa bundok at nagtutulungan sa pagtatanim. Komunidad ba ito?"
+        level: easy
+        choices: ["Hindi", "Oo"]
+        answer: "Oo"
+        why: "May tao, may lugar, at may pagtutulungan."
+      - ask: "Alin ang **kailangan** para magkaroon ng komunidad?"
+        level: easy
+        choices: ["mataas na gusali", "malaking tindahan", "mga tao"]
+        answer: "mga tao"
+        why: "Walang komunidad kung walang mga tao."
+      - ask: "Dalawang lugar: ang una ay may 20 pamilyang magkakakilala. Ang ikalawa ay may 20 bahay pero walang nakatira. Alin ang komunidad?"
+        level: hard
+        choices: ["pareho", "ang una", "ang ikalawa"]
+        answer: "ang una"
+        why: "Mga tao ang bumubuo sa komunidad, hindi bahay lang."
+      - ask: "Lumipat sina Ana mula sa bukid papunta sa lungsod. Ano ang totoo?"
+        level: hard
+        choices: ["Sa bukid lang may komunidad.", "Sa lungsod lang may komunidad.", "May komunidad sa bukid at sa lungsod."]
+        answer: "May komunidad sa bukid at sa lungsod."
+        why: "Iba-iba ang lugar ng mga komunidad."
+      - ask: "Aling pangungusap ang nagpapakita ng **tao, lugar at pagtutulungan**?"
+        level: hard
+        choices: ["Malawak ang plasa.", "Naglalakad mag-isa si Leo.", "Nililinis ng mga kapitbahay ang plasa."]
+        answer: "Nililinis ng mga kapitbahay ang plasa."
+        why: "Kapitbahay ang tao, plasa ang lugar, at sama-sama silang naglilinis."
+      - ask: "Sabi ni Omar: \"Maliit ang baryo namin, kaya hindi ito komunidad.\" Ano ang isasagot mo?"
+        level: hard
+        choices: ["Komunidad din ang maliit na baryo.", "Tama, sa lungsod lang iyon.", "Tama, malaki dapat ang komunidad."]
+        answer: "Komunidad din ang maliit na baryo."
+        why: "Hindi laki ang mahalaga. May mga taong nagsasama at nagtutulungan."
+      - ask: "Magkakasakay sa bus ang sampung tao. Bababa sila sa iba't ibang bayan. Bakit **hindi** sila isang komunidad?"
+        level: hard
+        choices: ["Kaunti lang sila.", "Nakaupo sila.", "Hindi sila naninirahan sa iisang lugar."]
+        answer: "Hindi sila naninirahan sa iisang lugar."
+        why: "Naninirahan sa iisang lugar ang mga tao sa komunidad."
+  - name: "Mga lugar sa komunidad"
+    questions:
+      - ask: "Saan tayo bumibili ng isda at gulay?"
+        level: easy
+        choices: ["sa paaralan", "sa palengke", "sa simbahan"]
+        answer: "sa palengke"
+        why: "Nagtitinda ng pagkain sa palengke."
+      - ask: "Saan pumupunta ang may sakit?"
+        level: easy
+        choices: ["sa palaruan", "sa palengke", "sa health center"]
+        answer: "sa health center"
+        why: "May nars o doktor na tumutulong sa health center."
+      - ask: "Saan nagtuturo ang guro?"
+        level: easy
+        choices: ["sa palengke", "sa paaralan", "sa bukid"]
+        answer: "sa paaralan"
+        why: "Dito nag-aaral ang mga bata."
+      - ask: "Saan nakatira ang isang pamilya?"
+        level: easy
+        choices: ["sa barangay hall", "sa health center", "sa bahay"]
+        answer: "sa bahay"
+        why: "Tirahan ng pamilya ang bahay."
+      - ask: "Saan makikita ang opisina ng kapitan ng barangay?"
+        level: easy
+        choices: ["sa palaruan", "sa barangay hall", "sa tindahan"]
+        answer: "sa barangay hall"
+        why: "Nasa barangay hall ang mga pinuno ng barangay."
+      - ask: "Kailangan ni Lola ng gamot at gusto rin niyang bumili ng saging. Aling dalawang lugar ang pupuntahan niya?"
+        level: hard
+        choices: ["barangay hall at paaralan", "paaralan at palaruan", "health center at palengke"]
+        answer: "health center at palengke"
+        why: "May gamot sa health center at may saging sa palengke."
+      - ask: "Pangingisda ang trabaho ng marami sa komunidad nina Dan. Nasaan ang komunidad nila?"
+        level: hard
+        choices: ["sa tuktok ng bundok", "sa gitna ng palayan", "sa tabi ng dagat"]
+        answer: "sa tabi ng dagat"
+        why: "Malapit sa tubig ang mga nangingisda."
+      - ask: "Sarado ang tulay papunta sa palengke. Ano ang maaaring maging problema ng komunidad?"
+        level: hard
+        choices: ["mahirap bumili ng pagkain", "mas malapit ang palengke", "mas maraming palaruan"]
+        answer: "mahirap bumili ng pagkain"
+        why: "Mahirap makarating sa palengke kapag sarado ang daan."
+      - ask: "Walang palaruan sa barangay nina Tina. Kanino puwedeng humiling ang mga magulang?"
+        level: hard
+        choices: ["sa drayber ng bus", "sa kapitan ng barangay", "sa tindera ng isda"]
+        answer: "sa kapitan ng barangay"
+        why: "Tungkulin ng mga pinuno ng barangay na makinig sa komunidad."
+      - ask: "Nakakita si Leo ng mga libro, guro at pisara. Nakakita si Mia ng gulay, timbangan at tindera. Nasaan sila?"
+        level: hard
+        choices: ["Nasa health center silang dalawa.", "Nasa paaralan si Leo at nasa palengke si Mia.", "Nasa palengke si Leo at nasa paaralan si Mia."]
+        answer: "Nasa paaralan si Leo at nasa palengke si Mia."
+        why: "Tingnan ang mga bagay at tao sa bawat lugar."
+  - name: "Magtulungan sa komunidad"
+    questions:
+      - ask: "Paano ka makatutulong sa komunidad?"
+        level: easy
+        choices: ["Susulatan ko ang pader.", "Iiwan kong bukas ang gripo.", "Itatapon ko ang basura sa basurahan."]
+        answer: "Itatapon ko ang basura sa basurahan."
+        why: "Malinis ang lugar kapag tama ang tapon ng basura."
+      - ask: "Bakit may mga tuntunin sa komunidad?"
+        level: easy
+        choices: ["para malungkot ang mga bata", "para dumami ang ingay", "para ligtas at maayos ang lahat"]
+        answer: "para ligtas at maayos ang lahat"
+        why: "Tinutulungan tayo ng mga tuntunin na magsama nang maayos."
+      - ask: "May bagong kapitbahay. Ano ang mabuting gawin?"
+        level: easy
+        choices: ["batiin siya", "taguan siya", "sigawan siya"]
+        answer: "batiin siya"
+        why: "Nagiging bahagi siya ng komunidad kapag tinanggap natin."
+      - ask: "Sino ang tumutulong kapag may sunog?"
+        level: easy
+        choices: ["bumbero", "tindera", "mananahi"]
+        answer: "bumbero"
+        why: "Bumbero ang pumapatay ng apoy."
+      - ask: "Naglilinis ng kanal ang mga kapitbahay. Ano ang tawag sa ginagawa nila?"
+        level: easy
+        choices: ["pagtutulungan", "pagtulog", "paglalaro"]
+        answer: "pagtutulungan"
+        why: "Sama-sama silang gumagawa para sa lahat."
+      - ask: "Nagkasakit ang tindera, kaya sarado ang tindahan niya. Paano makatutulong ang mga kapitbahay?"
+        level: hard
+        choices: ["Dadalhan siya ng pagkain at kukumustahin.", "Magagalit sila sa kaniya.", "Kukunin nila ang paninda."]
+        answer: "Dadalhan siya ng pagkain at kukumustahin."
+        why: "Nagmamalasakit sa isa't isa ang mga tao sa komunidad."
+      - ask: "Bumaha dahil barado ng basura ang kanal. Ano ang makatutulong para hindi na ito maulit?"
+        level: hard
+        choices: ["sama-samang linisin ang kanal at itapon nang tama ang basura", "hintayin ang susunod na baha", "magtapon ng mas marami sa kanal"]
+        answer: "sama-samang linisin ang kanal at itapon nang tama ang basura"
+        why: "Inaalis nito ang dahilan ng baha."
+      - ask: "May oras ang bawat isa sa pag-igib ng tubig. Sumingit si Nilo. Ano ang epekto nito?"
+        level: hard
+        choices: ["Maghihintay nang mas matagal ang iba.", "Mas maraming tubig ang lahat.", "Mas mabilis matatapos ang lahat."]
+        answer: "Maghihintay nang mas matagal ang iba."
+        why: "Ginawa ang tuntunin para patas sa lahat."
+      - ask: "Guro si Aling Rosa. Magsasaka si Mang Tino. Sino ang tumutulong sa komunidad?"
+        level: hard
+        choices: ["silang dalawa", "si Mang Tino lang", "si Aling Rosa lang"]
+        answer: "silang dalawa"
+        why: "Nagtuturo ang isa, at nagtatanim ng pagkain ang isa."
+      - ask: "Maglilinis ng plasa ang barangay. Pitong taong gulang si Tala. Ano ang **kaya at ligtas** niyang gawin?"
+        level: hard
+        choices: ["magbuhat ng malaking bato", "mamulot ng tuyong dahon kasama si Nanay", "umakyat sa bubong ng plasa"]
+        answer: "mamulot ng tuyong dahon kasama si Nanay"
+        why: "Nakatutulong din ang bata sa gawaing ligtas para sa kaniya."
