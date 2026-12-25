@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
 const client = { id: 'an-id', secret: 'a-secret' };
@@ -116,6 +117,26 @@ describe('the thumbnail', () => {
     expect(asked).toMatch(/thumbnails\/set\?videoId=AbCdEfGh123$/);
     await expect(setThumbnail('AbCdEfGh123', video, 'token', answer(403, { error: { message: 'Forbidden' } }))).rejects.toThrow('youtube.com/verify');
     await expect(setThumbnail('AbCdEfGh123', new Uint8Array(2_000_001), 'token', answer(200, {}))).rejects.toThrow('2 MB');
+  });
+});
+
+describe('the Short', () => {
+  const file = (path: string) => readFileSync(path, 'utf8');
+  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'OpenAcademy' };
+  const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
+  it('has the lesson\'s name, and the colors of its thumbnail', () => {
+    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'OpenAcademy', siteSpoken: 'Open Academy' });
+    expect(look('kinds-of-angles').back).toBe('#0c8577');
+    expect(Buffer.from(look('which-has-more').mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
+  });
+  it('refuses a lesson that the voice can\'t speak', () => {
+    const filipino = plannedLessons.find((p) => p.language === 'fil')!;
+    expect(() => shortScene(filipino.id, parts)).toThrow('only English');
+  });
+  it('ticks through the pause and chimes on the answer', () => {
+    const printed = [0.3, 1.65, 4.17, 7.39, 9.19, 10.87, 12.39, 14.91].map((at, i) => `beat ${i + 1}  ${at}s  +1.00s  Words`).join('\n');
+    expect(soundTimes(`voice Phonon Juniper\n${printed}\nok`)).toEqual({ ticks: [4.17, 5.17, 6.17], chime: 10.87 });
+    expect(() => soundTimes('beat 1  0.30s')).toThrow('8 beats');
   });
 });
 

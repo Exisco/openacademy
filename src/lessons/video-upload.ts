@@ -92,7 +92,7 @@ const words: Record<Language, { read: string; ai: string }> = {
   fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', ai: 'Ginawa sa tulong ni Mulat, ang aming AI helper.' },
 };
 
-/** The lesson's video, or its Short: the same idea redrawn upright, for phones. Each is named on a line of the lesson's file. */
+/** The lesson's video, or its Short: a puzzle about the same idea, upright for phones. Each is named on a line of the lesson's file. */
 export type Kind = 'youtube' | 'short';
 
 /** YouTube makes an upright or square video a Short if it lasts up to three minutes: https://support.google.com/youtube/answer/15424877 */
@@ -101,9 +101,6 @@ export function kindOf(width: number, height: number, seconds: number): Kind {
   if (seconds > 180) throw new Stop('A Short can last three minutes at most, and this one is longer.');
   return 'short';
 }
-
-/** Where Mulat goes on a video. A wide one has YouTube's bar at the bottom. A Short has buttons down the right side and words over its lower part. */
-export const watermarkPlace: Record<Kind, string> = { youtube: 'W-w-40:H-h-80', short: 'W-w-70:215' };
 
 /** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
 export function describeVideo(planId: string, objective: string, site: string, siteName: string, kind: Kind = 'youtube') {
