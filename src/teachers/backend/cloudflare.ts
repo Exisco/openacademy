@@ -12,7 +12,7 @@ async function call<T = void>(method: 'GET' | 'POST', path: string, body?: objec
     throw new FriendlyError(offline);
   }
   if (response.ok) return (response.status === 204 ? undefined : await response.json()) as T;
-  const known: Record<number, string> = { 401: 'You are logged out. Log in and try again.', 403: "Your account doesn't have access to do that.", ...messages };
+  const known: Record<number, string> = { 401: 'You are logged out. Log in and try again.', 403: "Your account doesn't have access to do that.", 429: 'Too many tries from your internet connection, which you may share with others. Try again in an hour.', ...messages };
   throw known[response.status] ? new FriendlyError(known[response.status]) : new Error(`${method} ${path} answered ${response.status}`);
 }
 
@@ -57,7 +57,7 @@ export async function connectToCloudflare(): Promise<Backend | null> {
       await call('POST', 'logout');
       notify({ state: 'signed-out' });
     },
-    requestInvite: (request) => call('POST', 'requests', request, { 400: 'Check your details. The email address may look incomplete.' }),
+    requestInvite: (request) => call('POST', 'requests', request, { 400: 'Check your details. The email address may look incomplete.', 503: 'We got more requests today than we can read. Please try again tomorrow.' }),
     async signUp({ code, ...details }) {
       await call('POST', 'join', { ...details, code: normaliseCode(code) }, {
         400: 'Check your details, and fill in every box.',

@@ -5,10 +5,16 @@
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Invite, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
+import { isTooMany, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
 const secondsBetweenLinks = 60;
+const linksADay = 10;
+/** From everyone together. More than approvers can read, so most would be fake. */
+const requestsADay = 200;
+/** From one internet connection, which a whole school can share. */
+const triesAnHour: Record<string, number> = { 'POST requests': 30, 'POST join': 60, 'POST login-links': 60, 'POST login': 60 };
 
 type Person = { uid: string; name: string; email: string; approver: number; region: string | null; teachingStatus: Teacher['teachingStatus']; status: Teacher['status'] };
 
@@ -84,7 +90,7 @@ async function sendLink(env: Env, origin: string, email: string) {
     `SELECT name FROM user WHERE email = ?1 AND NOT EXISTS (
       SELECT 1 FROM verification WHERE identifier LIKE 'magic-link:%' AND json_extract(value, '$.email') = ?1 AND createdAt > ?2)`,
   ).bind(email, new Date(now - secondsBetweenLinks * 1000).toISOString()).first<{ name: string }>();
-  if (!person) return;
+  if (!person || (await isTooMany(env, 'links', email, linksADay, 24))) return;
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {
     to: email,
@@ -112,6 +118,7 @@ async function askToJoin({ env, body }: Call) {
   const email = readEmail(body.email);
   const interests = tidy(body.interests, 500);
   if (!name || !email || !interests || !isOneOf(roles, body.role)) return refuse(400);
+  if (await isTooMany(env, 'requests', 'everyone', requestsADay, 24)) return refuse(503);
   await env.DB.prepare('INSERT INTO requests (id, name, email, role, interests, asked_at) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(crypto.randomUUID(), name, email, body.role, interests, Date.now()).run();
   return done();
@@ -234,6 +241,8 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   const approversOnly = Object.hasOwn(forApprovers, route) && forApprovers[route];
   if (!open && !approversOnly) return refuse(404);
   if (request.method !== 'GET' && request.headers.get('Origin') !== origin) return refuse(403);
+
+  if (route in triesAnHour && (await isTooMany(env, route, sourceOf(request), triesAnHour[route], 1))) return refuse(429);
 
   const call: Call = { env, request, origin, waitUntil, auth: createAuth(env, origin), body: await readBody(request) };
   if (open) return open(call);
