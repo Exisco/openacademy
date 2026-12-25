@@ -190,7 +190,7 @@ concepts:
         choices: ["makinig", "tumakbo", "matulog"]
         answer: "makinig"
         why: "Makinig muna para malaman ang mga salita."
-      - ask: "Paano dapat ang boses sa pagbigkas?"
+      - ask: "Anong boses ang dapat gamitin sa pagbigkas?"
         level: easy
         choices: ["malinaw", "pasigaw", "pabulong na hindi marinig"]
         answer: "malinaw"
@@ -199,7 +199,7 @@ concepts:
         level: easy
         choices: ["uupo sa sahig", "uulitin ang pangalan ko", "hihinto sandali"]
         answer: "hihinto sandali"
-        why: "Ang maikling hinto ay tumutulong para sabay-sabay ang lahat."
+        why: "Nakatutulong ang maikling paghinto para magkasabay-sabay ang lahat."
       - ask: "Nakalimutan mo ang isang linya. Ano ang gagawin mo?"
         level: easy
         choices: ["Iiwan ko na ang tugma.", "Magagalit ako.", "Makikinig ulit at susubukan."]

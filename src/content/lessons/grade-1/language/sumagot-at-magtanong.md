@@ -25,6 +25,7 @@ Sa klase, nakikipag-usap tayo sa dalawang paraan.
 - "Opo, Titser."
 - "Puwede po bang magtanong?"
 - "Hindi ko pa po naiintindihan."
+- "Salamat po." Sabihin ito kapag may tumulong o sumagot sa iyo.
 
 **2. Gamit ang katawan**
 
@@ -42,9 +43,9 @@ May mga batang gumagamit ng senyas o larawan sa pakikipag-usap. Mabuting paraan 
 **Kapag may panuto ang guro:**
 
 1. Makinig hanggang matapos.
-2. Isipin kung ano ang uunahin.
-3. Gawin ito.
-4. Magtanong kung may hindi malinaw.
+2. Magtanong kung may hindi malinaw.
+3. Isipin kung ano ang uunahin.
+4. Gawin ito.
 
 Ang **panuto** ay nagsasabi ng gagawin. "Kunin ang lapis" ay isang panuto.
 
@@ -92,7 +93,7 @@ Ngayon, alam na niya ang bubuksan.
 
 Sabi ng guro: "Kunin ang papel, tapos isulat ang pangalan mo."
 
-Kinuha ni Nilo ang papel at nagguhit ng bahay.
+Kinuha ni Nilo ang papel at gumuhit ng bahay.
 
 Tama ang una niyang ginawa. Pero **pangalan** ang dapat isulat, hindi bahay ang iguguhit. Makinig hanggang matapos ang panuto.
 
@@ -130,6 +131,6 @@ Maglaro kasama ang isang matanda.
 
 Maglaro ng "Sabi ni Titser" sa bahay. Magsimula sa isang panuto, tapos gawing dalawa at tatlo. Ligtas at simpleng kilos lang ang gamitin.
 
-Purihin ang bata kapag nagtanong siya. Ipakita na mabuting magtanong kapag may hindi malinaw. Kung hirap siyang magsalita o makarinig, tanggapin ang turo, senyas o larawan. Magkakaiba ang ugali ng mga pamilya sa pagtingin sa mata, kaya huwag itong ipilit.
+Purihin ang bata kapag nagtanong siya. Ipakita na mabuting magtanong kapag may hindi malinaw. Kung hirap siyang magsalita o makarinig, tanggapin ang pagturo ng daliri, senyas o larawan. Magkakaiba ang ugali ng mga pamilya sa pagtingin sa mata, kaya huwag itong ipilit.
 
 Kathang-isip ang mga bata sa araling ito.

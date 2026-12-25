@@ -39,7 +39,7 @@ Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 
 Linawan ang boses para marinig ang bawat salita. Huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
 
-Ibagay ang boses sa tugma. Tulog na ang kuting, kaya marahan ang boses natin.
+Ibagay ang boses sa tugma. Pinatutulog natin ang kuting, kaya marahan ang boses natin.
 
 ## Worked examples
 
@@ -118,12 +118,12 @@ Pakinggan at bigkasin ang tugma.
 **Kaya mo na ba?**
 
 1. Kung may nakalimutan, makinig ulit at subukan.
-2. Marahan ang boses dahil tulog na ang kuting.
+2. Marahan ang boses dahil pinatutulog ang kuting.
 3. Halimbawa: ang tugma tungkol sa palaka
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang tugma. Ulitin ito nang dalawa o tatlong beses bago sumabay ang bata. Hindi pa kailangang basahin ng bata ang mga salita. Sapat nang marinig at mabigkas niya ang mga ito.
+Basahin nang malakas ang tugma. Ulitin ito nang dalawa o tatlong beses bago sumabay ang bata. Hindi pa kailangang basahin ng bata ang mga salita. Sapat nang marinig at mabigkas niya ang mga ito. Sa pagsusulit, basahin nang malakas sa bata ang mga tugma, tanong at pagpipilian.
 
 Bigkasin din ang mga tugmang alam ng inyong pamilya, sa wikang gamit ninyo sa bahay. Maghanap ng ligtas na lugar para lumundag.
 

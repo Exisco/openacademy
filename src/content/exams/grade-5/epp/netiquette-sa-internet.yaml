@@ -42,12 +42,12 @@ concepts:
         level: hard
         choices: ["\"Mali ka na naman, Leo!\"", "\"Huwag ninyong pansinin si Leo.\"", "\"Iba ang tingin ko. Sa akin, mas madali ang unang paraan.\""]
         answer: "\"Iba ang tingin ko. Sa akin, mas madali ang unang paraan.\""
-        why: "Ang ideya ang sinagot niya, hindi ang tao ang nilait."
+        why: "Ang ideya ang sinagot niya. Hindi niya nilait ang tao."
       - ask: "Nagbiro si Dan sa chat, pero nasaktan si Ana. Bakit madaling mangyari ito sa internet?"
         level: hard
         choices: ["Hindi nakikita o naririnig ang tono ng sumulat.", "Hindi marunong magbasa ang mga tao sa internet.", "Bawal ang lahat ng biro."]
         answer: "Hindi nakikita o naririnig ang tono ng sumulat."
-        why: "Walang mukha at boses ang nakasulat na salita, kaya puwede itong magkamali ng dating."
+        why: "Walang mukha at boses ang nakasulat na salita, kaya puwedeng iba ang maging dating nito sa bumabasa."
       - ask: "Naipadala ni Carlo sa maling tao ang isang masakit na salita. Ano ang pinakamabuting gawin?"
         level: hard
         choices: ["Humingi ng tawad at mag-ingat sa susunod.", "Magpadala ng mas masakit.", "Magkunwaring iba ang nagpadala."]
@@ -132,11 +132,11 @@ concepts:
         choices: ["Ipapasa ko sa lahat.", "Titingnan ko muna kung totoo.", "Dadagdagan ko ng sariling kuwento."]
         answer: "Titingnan ko muna kung totoo."
         why: "Hindi lahat ng nakasulat sa internet ay totoo."
-      - ask: "Tinukso si Jun sa group chat. Kasalanan ba niya ito?"
-        level: easy
-        choices: ["Oo", "Hindi"]
-        answer: "Hindi"
-        why: "Ang nanunukso ang may ginawang mali. Tulungan natin si Jun."
+      - ask: "Tinukso si Jun sa group chat. Sinagot niya ito ng tukso rin, at lumala ang away. Ano sana ang mas mabuting ginawa niya?"
+        level: hard
+        choices: ["Dinagdagan ang tukso.", "Hindi sumagot, itinabi ang mensahe, at nagsabi sa guro.", "Isinali ang ibang kaklase sa away."]
+        answer: "Hindi sumagot, itinabi ang mensahe, at nagsabi sa guro."
+        why: "Hindi lumalala ang away kapag huminto, at may tutulong sa kaniya. Hindi niya kasalanan ang panunukso."
       - ask: "Nakita mong tinutukso si Nina sa group chat, at tumatawa ang iba. Ano ang makatutulong sa kaniya?"
         level: hard
         choices: ["Maglagay rin ng tawa.", "Umalis sa chat at kalimutan ito.", "Kumustahin siya at sabihin sa guro."]
@@ -153,10 +153,10 @@ concepts:
         answer: "Burahin ito at sabihin sa mga nakabasa ang tama."
         why: "Tinutulungan nito ang mga nakabasa na malaman ang totoo."
       - ask: "Alin ang tamang ayos kapag may nanakot sa iyo sa internet?"
-        level: hard
+        level: easy
         choices: ["huminto, itabi ang mensahe, sabihin sa nakatatanda", "sumagot nang galit, burahin, itago", "itabi ang mensahe, makipagkita, huminto"]
         answer: "huminto, itabi ang mensahe, sabihin sa nakatatanda"
-        why: "Ligtas ang tatlong hakbang na ito, at may matutulong sa iyo."
+        why: "Ligtas ang tatlong hakbang na ito, at may tutulong sa iyo."
       - ask: "Humihingi ng larawan mo ang isang taong nakilala mo lang sa internet. Sabi niya, bata rin siya. Bakit dapat mag-ingat?"
         level: hard
         choices: ["Bawal magkaroon ng kaibigan.", "Hindi mo matitiyak kung sino talaga siya.", "Malabo ang lahat ng larawan."]

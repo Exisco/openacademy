@@ -104,6 +104,7 @@ Read the two cards.
 3. What was hard for mango farmers before?
 4. What did Stephanie Kwolek make?
 5. Which card tells about a Filipino scientist?
+6. When did Stephanie Kwolek make the thread? Which card told you?
 
 ## Self-check
 
@@ -120,6 +121,7 @@ Read the two cards.
 3. They had to make smoky fires under the trees for many days.
 4. A light and very strong thread
 5. Card 1
+6. In the 1960s. Card 2 told me.
 
 **Check yourself**
 

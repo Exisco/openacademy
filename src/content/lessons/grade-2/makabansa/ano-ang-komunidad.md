@@ -30,8 +30,8 @@ words house tree
 
 **May tatlong bahagi ang komunidad:**
 
-1. **Mga tao.** Pamilya, kapitbahay, guro, tindera at iba pa.
-2. **Lugar.** May bahay, paaralan, palengke, health center at barangay hall. May mga lugar din para sa pagsamba at paglalaro.
+1. **Mga tao.** Pamilya, kapitbahay, guro, tindera at bumbero. Pinuno ng barangay ang kapitan.
+2. **Lugar.** May bahay, paaralan, palengke, health center at barangay hall. Nasa barangay hall ang opisina ng kapitan. Doon puwedeng humiling ang mga tao. May mga lugar din para sa pagsamba at paglalaro.
 3. **Pagsasama at pagtutulungan.** Sama-sama silang gumagawa at sumusunod sa mga tuntunin.
 
 **Iba-iba ang komunidad.** May nasa tabi ng dagat. May nasa bundok, sa bukid o sa lungsod. Lahat sila ay komunidad.
@@ -68,7 +68,7 @@ Sa **palengke** nagtitinda ng gulay. Bahagi ito ng komunidad.
 
 **Paano sila nagtutulungan?**
 
-Bumagsak ang puno sa daan. Pinagtulungan ng mga kapitbahay na alisin ito.
+Bumagsak ang puno sa daan. Pinagtulungan ng matatandang kapitbahay na alisin ito. Lumayo muna ang mga bata para ligtas.
 
 Nakadaan ulit ang lahat. **Nakatutulong ang bawat isa** sa komunidad.
 
@@ -83,7 +83,7 @@ Kung puro bahay at walang tao, walang nagtutulungan. Ang komunidad ay **mga tao*
 ## Practice
 
 1. Ano ang tawag sa mga taong nakatira malapit sa bahay mo?
-2. Saan nag-aaral ang mga bata sa komunidad?
+2. May mga bahay sa isang lugar, pero walang nakatira. Komunidad ba ito? Bakit?
 3. Tingnan ang kuwento tungkol kay Lito. Ano ang ginagawa ng mga kapitbahay tuwing Sabado?
 4. Magbigay ng isang lugar sa komunidad mo.
 
@@ -98,7 +98,7 @@ Kung puro bahay at walang tao, walang nagtutulungan. Ang komunidad ay **mga tao*
 **Ikaw naman!**
 
 1. Kapitbahay
-2. Sa paaralan
+2. Hindi, dahil walang mga taong naninirahan at nagtutulungan doon.
 3. Nagwawalis sila sa daan.
 4. Halimbawa: palengke, plasa, paaralan o barangay hall
 

@@ -13,7 +13,7 @@ concepts:
         choices: ["mahilig sa kuwento", "mahaba ang buhok", "marunong magluto"]
         answer: "mahaba ang buhok"
         why: "Nakikita sa katawan ang mahabang buhok."
-      - ask: "Alin ang nagsasabi ng itsura ni Lina?"
+      - ask: "Alin ang nagsasabi ng hitsura ni Lina?"
         level: easy
         choices: ["Gusto ni Lina ang saging.", "Itim ang mata ni Lina.", "Kaya ni Lina na sumayaw."]
         answer: "Itim ang mata ni Lina."
@@ -27,7 +27,7 @@ concepts:
         level: easy
         choices: ["sa katawan", "sa pagkain", "sa bag"]
         answer: "sa katawan"
-        why: "Itsura ng katawan ang katangiang pisikal."
+        why: "Hitsura ng katawan ang katangiang pisikal."
       - ask: "Alin ang katangiang pisikal?"
         level: easy
         choices: ["takot sa kulog", "kayumangging balat", "pagguhit ng bulaklak"]
@@ -57,7 +57,7 @@ concepts:
         level: hard
         choices: ["ang paborito niyang awit", "ang kaya niyang lutuin", "ang buhok, mata at balat niya"]
         answer: "ang buhok, mata at balat niya"
-        why: "Mga katangiang pisikal ang naiguguhit mula sa itsura."
+        why: "Mga katangiang pisikal ang naiguguhit mula sa hitsura."
   - name: "Pangangailangan"
     questions:
       - ask: "Alin ang kailangan ng **lahat** ng tao?"
@@ -100,10 +100,10 @@ concepts:
         choices: ["laruan, damit, sticker", "tubig, kendi, bola", "tubig, pagkain, tirahan"]
         answer: "tubig, pagkain, tirahan"
         why: "Mabubuhay tayo nang walang kendi, bola, laruan at sticker."
-      - ask: "Bagong kaklase si Dan. Iba ang wika niya at hindi pa niya naiintindihan ang laro. Ano ang kailangan niya?"
+      - ask: "Bagong kaklase si Dan. Iba ang wika niya at hindi pa niya naiintindihan ang laro. Ano ang makatutulong sa kaniya?"
         level: hard
-        choices: ["may tatawa sa kaniya", "may kukuha ng upuan niya", "may matiyagang magtuturo sa kaniya"]
-        answer: "may matiyagang magtuturo sa kaniya"
+        choices: ["pagtawanan siya", "kunin ang upuan niya", "turuan siya nang matiyaga"]
+        answer: "turuan siya nang matiyaga"
         why: "Makatutulong ang pagtuturo nang dahan-dahan."
       - ask: "Kumain na si Nilo at busog na siya. Pinagpapawisan siya at nauuhaw. Ano ang kailangan niya ngayon?"
         level: hard
@@ -147,18 +147,18 @@ concepts:
         choices: ["Guguhit si Mia at magkukuwento si Omar.", "Si Mia lang ang gagawa ng lahat.", "Mag-aaway sila."]
         answer: "Guguhit si Mia at magkukuwento si Omar."
         why: "Magkaiba ang kakayahan nila, kaya makapagtutulungan sila."
-      - ask: "\"Kaya kong lumangoy, pero mas gusto ko ang magbasa.\" Ano ang **interes** ng nagsasalita?"
+      - ask: "\"Kaya kong lumangoy, pero hindi ko ito hilig. Gusto kong magbasa.\" Ano ang **interes** ng nagsasalita?"
         level: hard
         choices: ["pagbabasa", "pagtakbo", "paglangoy"]
         answer: "pagbabasa"
-        why: "Paglangoy ang kaya niya. Pagbabasa ang mas gusto niya."
-      - ask: "Gusto ni Ana ang sayaw. Gusto ni Ben ang holen. Ano ang dapat nilang gawin sa interes ng isa't isa?"
+        why: "Paglangoy ang kaya niya. Pagbabasa ang gusto niya."
+      - ask: "Gusto ni Ana ang sayaw. Gusto ni Ben ang holen. May isang oras silang maglaro. Paano nila **igagalang** ang interes ng isa't isa?"
         level: hard
-        choices: ["pagtawanan", "igalang", "ipagbawal"]
-        answer: "igalang"
-        why: "Magkakaiba ang gusto ng mga tao, at mabuti iyon."
-      - ask: "Alin ang **kakayahan** at hindi itsura?"
+        choices: ["Holen lang ang lalaruin nila.", "Sasayaw muna sila, tapos maghoholen.", "Hindi na sila maglalaro."]
+        answer: "Sasayaw muna sila, tapos maghoholen."
+        why: "Nagagawa nila ang gusto ni Ana at ang gusto ni Ben."
+      - ask: "Alin ang **kakayahan** at hindi hitsura?"
         level: hard
         choices: ["Mahaba ang binti ni Kiko.", "Itim ang buhok ni Kiko.", "Mabilis tumakbo si Kiko."]
         answer: "Mabilis tumakbo si Kiko."
-        why: "Nagagawa ni Kiko ang pagtakbo. Itsura ang binti at buhok."
+        why: "Nagagawa ni Kiko ang pagtakbo. Hitsura ang binti at buhok."

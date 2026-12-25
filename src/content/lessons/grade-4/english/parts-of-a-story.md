@@ -86,6 +86,18 @@ Look for what fixed the problem. The solution is that **he used a milk can as a 
 
 ### Example 5
 
+**What are the events?**
+
+> Joy picked some guavas. She washed them. Then she shared them with Ramil.
+
+Ask, "What happens, one after another?"
+
+1. First, Joy picked guavas.
+2. Next, she washed them.
+3. Last, she shared them with Ramil.
+
+### Example 6
+
 **Find the mistake.**
 
 A classmate read "The Quiet Bell" and wrote, "The problem is that Mia rang a pot."

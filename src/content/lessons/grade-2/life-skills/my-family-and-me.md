@@ -54,7 +54,7 @@ Every family is different. Some are big. Some are small. Some children live with
 
 In class, you can tell what your family likes to do.
 
-Your **address** and your family's **phone number** are private. Share them only with people who help you stay safe, such as your teacher, a nurse or a police officer.
+Your **address** and your family's **phone number** are private. Share them only with people who help you stay safe, such as your teacher, a nurse, a police officer or a store guard.
 
 If a stranger asks about your family, don't answer. Go to a grown-up you trust and tell them.
 
@@ -72,7 +72,7 @@ There are **four** people in Ella's family.
 
 ### Example 2
 
-**How is she related to me?**
+**How is Lola Pilar related to Lara?**
 
 > Lola Pilar is Papa's mother.
 
@@ -80,7 +80,7 @@ Papa's mother is Lara's **grandmother**.
 
 ### Example 3
 
-**What did I get from my family?**
+**What did Niko learn from his family?**
 
 > Niko's father makes kites. He showed Niko how. Now Niko makes kites for his friends.
 
@@ -96,7 +96,7 @@ Your teacher keeps you safe. Say the person's **full name** and how the person i
 
 ### Example 5
 
-**Find the mistake.**
+**What can Kim do?**
 
 A stranger outside the school asks Kim, "Where does your family live?" Kim starts to tell.
 

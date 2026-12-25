@@ -35,8 +35,8 @@ concepts:
         why: "A statement of fact can be checked."
       - ask: "\"Spiders have six legs.\" What is true about this sentence?"
         level: hard
-        choices: ["It is a fact, because it has a number.", "It is an opinion, because it is wrong.", "It is a false statement, because we can check it."]
-        answer: "It is a false statement, because we can check it."
+        choices: ["It is a fact, because it has a number.", "It is an opinion, because it is wrong.", "It is a false statement, because we can check it and it is wrong."]
+        answer: "It is a false statement, because we can check it and it is wrong."
         why: "Spiders have eight legs. We can check this, so it is a wrong statement and not an opinion."
       - ask: "\"Lola believes that the river is higher this year.\" Which part could you check by measuring?"
         level: hard
@@ -45,8 +45,8 @@ concepts:
         why: "The height of a river can be measured and compared."
       - ask: "Which sentence sounds like an opinion but can be **checked**?"
         level: hard
-        choices: ["Kuya's kite is the prettiest in our class.", "Kuya's kite is the longest in our class.", "Kuya's kite is more fun than mine."]
-        answer: "Kuya's kite is the longest in our class."
+        choices: ["Dino's kite is the prettiest in our class.", "Dino's kite is the longest in our class.", "Dino's kite is more fun than mine."]
+        answer: "Dino's kite is the longest in our class."
         why: "You can measure all the kites to find the longest one."
       - ask: |
           > The new bridge is 200 meters long. It is a wonder!
@@ -56,7 +56,7 @@ concepts:
         choices: ["1", "2", "0"]
         answer: "1"
         why: "The length can be checked. \"It is a wonder\" is an opinion."
-      - ask: "Which word would you take out to turn this into a statement of fact? \"The **noisy**, **horrible** bus left at **six**.\""
+      - ask: "Which word would you take out to turn this into a statement of fact? \"The **horrible** **bus** left at **six**.\""
         level: hard
         choices: ["horrible", "six", "bus"]
         answer: "horrible"
@@ -102,7 +102,7 @@ concepts:
         level: hard
         choices: ["Lunch should be longer, because longer is nicer.", "Lunch should be longer, because half the class did not finish eating today.", "Lunch lasts 30 minutes, and class starts at one."]
         answer: "Lunch should be longer, because half the class did not finish eating today."
-        why: "You can check how many pupils did not finish. The second gives only another opinion, and the third gives only facts."
+        why: "You can check how many pupils did not finish. \"Longer is nicer\" is only another opinion. The sentence about 30 minutes and class at one gives only facts."
       - ask: |
           > "Bamboo is a wise choice for this fence. It grows back after cutting."
 

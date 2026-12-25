@@ -91,7 +91,7 @@ Fishery arts covers other water animals too. Raising oysters belongs to **aquacu
 
 ## Practice
 
-Name the branch: fish culture, fish capture or fish processing.
+For numbers 1 to 3, name the branch: fish culture, fish capture or fish processing. For numbers 4 and 5, answer the question.
 
 1. Workers seal sardines in cans.
 2. A fisher sets a trap for crabs in the sea.

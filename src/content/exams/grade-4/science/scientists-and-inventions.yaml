@@ -9,7 +9,7 @@ concepts:
   - name: "Find the scientist and the invention"
     questions:
       - ask: |
-          > Alexander Graham Bell was born in Scotland. In 1876, he received a patent for the telephone.
+          > Alexander Graham Bell was born in Scotland. In 1876, he received a patent for the telephone. A patent is a government paper that protects an inventor's idea.
 
           Who is the inventor?
         level: easy
@@ -33,7 +33,7 @@ concepts:
         answer: "the World Wide Web"
         why: "The card says that he thought of the World Wide Web."
       - ask: |
-          > Mary Anderson was an inventor from the United States. In 1903, she received a patent for a tool that wipes the front window of a car.
+          > Mary Anderson was an inventor from the United States. In 1903, she received a patent, a paper that protects an inventor's idea, for a tool that wipes the front window of a car.
 
           Who is the inventor?
         level: easy
@@ -49,7 +49,7 @@ concepts:
         answer: "writing with raised dots"
         why: "The card says that he made a way of writing with raised dots."
       - ask: |
-          > Volta made a battery in 1800. Bell received a patent for the telephone in 1876. Berners-Lee thought of the World Wide Web in 1989.
+          > Volta made a battery in 1800. Bell received a patent for his telephone, a paper that protects an inventor's idea, in 1876. Berners-Lee thought of the World Wide Web in 1989.
 
           Which of the three inventions came last?
         level: hard
@@ -57,7 +57,7 @@ concepts:
         answer: "the World Wide Web"
         why: "1989 is later than 1800 and 1876."
       - ask: |
-          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan, and a mechanic named George Butters helped her build the machine. In 1886, she received a patent for it.
+          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan, and a mechanic named George Butters helped her build the machine. In 1886, she received a patent for it, a paper that protects an inventor's idea.
 
           Whose idea was the machine?
         level: hard
@@ -147,14 +147,11 @@ concepts:
         choices: ["Fish may no longer need water.", "More fish may live near the coast.", "Boats may become faster."]
         answer: "More fish may live near the coast."
         why: "Fish that have a home can grow and have young, so there may be more fish."
-      - ask: |
-          > A farmer carries water up a hill in two pails, many times each day.
-
-          Which invention solves this farmer's problem best?
+      - ask: "Maria Orosa's palayok oven is a clay pot that can bake food over a fire. Which family would her invention help most?"
         level: hard
-        choices: ["a bigger hat for the sun", "a pump that sends water uphill", "a lamp that shines at night"]
-        answer: "a pump that sends water uphill"
-        why: "The problem is carrying water up the hill, and the pump does that work."
+        choices: ["a family that buys all its bread", "a family that wants to bake but has no electricity", "a family that needs a new telephone"]
+        answer: "a family that wants to bake but has no electricity"
+        why: "The palayok oven bakes over a fire, so it needs no electricity."
       - ask: |
           > Early light bulbs burned out quickly. Thomas Edison and his team tested many materials until they made a bulb that glowed much longer.
 
@@ -199,7 +196,7 @@ concepts:
         answer: "\"Volta made a battery. I read it in our Science textbook.\""
         why: "This note names the source: the Science textbook."
       - ask: |
-          > Book A says that Bell received the patent for the telephone in 1876. Book B says 1786.
+          > Book A says that Bell received the patent, the paper that protects his idea, for the telephone in 1876. Book B says 1786.
 
           What is the best thing to do?
         level: hard

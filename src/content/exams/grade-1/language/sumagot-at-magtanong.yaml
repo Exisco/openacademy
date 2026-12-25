@@ -64,7 +64,7 @@ concepts:
         level: easy
         choices: ["oo", "hindi", "paalam"]
         answer: "oo"
-        why: "Pagtango ang paraan ng pagsabi ng oo."
+        why: "Pagtango ang paraan ng pagsasabi ng oo nang walang salita."
       - ask: "Tanong: \"**Sino** ang guro mo?\" Alin ang sagot?"
         level: easy
         choices: ["Si Titser Rosa po.", "Sa silid po.", "Kahapon po."]
@@ -91,7 +91,7 @@ concepts:
         level: easy
         choices: ["papalakpak", "iiling", "tatango"]
         answer: "iiling"
-        why: "Hindi ang ibig sabihin ng pag-iling."
+        why: "Ang pag-iling ay nagsasabi ng **hindi**."
       - ask: "Tanong ng guro: \"Tapos na ba kayo?\" Hindi pa tapos si Omar. Alin ang mabuting sagot?"
         level: hard
         choices: ["\"Hindi pa po, Titser.\"", "\"Ako po si Omar.\"", "\"Opo, tapos na.\""]
@@ -101,7 +101,7 @@ concepts:
         level: hard
         choices: ["Masakit ang tiyan ko.", "Busog at masaya ako.", "Gusto kong umawit."]
         answer: "Masakit ang tiyan ko."
-        why: "Hindi ang ibig sabihin ng pag-iling, at tiyan ang hawak niya."
+        why: "Ang pag-iling ay nagsasabi ng **hindi**, at tiyan ang hawak niya."
       - ask: "Tanong: \"**Bakit** basa ang sapatos mo?\" Alin ang sagot?"
         level: hard
         choices: ["Dalawa po.", "Akin po.", "Dahil umulan po."]
@@ -109,13 +109,13 @@ concepts:
         why: "Dahilan ang hinahanap ng **bakit**."
       - ask: "Tanong ng guro: \"Ano ang gusto mong basahin, at bakit?\" Alin ang sumagot sa **dalawang** tanong?"
         level: hard
-        choices: ["Dahil gusto ko po.", "Ang aklat ng isda po, dahil mahilig ako sa dagat.", "Ang aklat ng isda po."]
-        answer: "Ang aklat ng isda po, dahil mahilig ako sa dagat."
+        choices: ["Dahil gusto ko po.", "Ang aklat po tungkol sa isda, dahil mahilig ako sa dagat.", "Ang aklat po tungkol sa isda."]
+        answer: "Ang aklat po tungkol sa isda, dahil mahilig ako sa dagat."
         why: "Sinabi ang aklat at ang dahilan."
       - ask: "Hindi alam ni Ben ang sagot. Alin ang mabuting sabihin niya?"
         level: hard
-        choices: ["\"Hindi po mahalaga iyan.\"", "Wala siyang sasabihin at tatakbo siya.", "\"Hindi ko pa po alam. Puwede po bang paulit?\""]
-        answer: "\"Hindi ko pa po alam. Puwede po bang paulit?\""
+        choices: ["\"Hindi po mahalaga iyan.\"", "Wala siyang sasabihin at tatakbo siya.", "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""]
+        answer: "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""
         why: "Mabuting humingi ng tulong kapag hindi pa alam ang sagot."
   - name: "Magtanong at makinig"
     questions:
@@ -161,8 +161,8 @@ concepts:
         why: "Lugar ang sagot, kaya **nasaan** ang tanong."
       - ask: "Hindi marinig ni Sara ang guro dahil maingay sa labas. Ano ang mabuting gawin niya?"
         level: hard
-        choices: ["Hulaan ang sinabi ng guro.", "Sumigaw nang malakas.", "Itaas ang kamay at sabihing, \"Puwede po bang pakiulit?\""]
-        answer: "Itaas ang kamay at sabihing, \"Puwede po bang pakiulit?\""
+        choices: ["Hulaan ang sinabi ng guro.", "Sumigaw nang malakas.", "Itaas ang kamay at sabihing, \"Pakiulit po, Titser.\""]
+        answer: "Itaas ang kamay at sabihing, \"Pakiulit po, Titser.\""
         why: "Magalang na paraan ito para marinig ang panuto."
       - ask: "Gumagamit ng senyas ng kamay si Dan sa pakikipag-usap. Paano ka makikipag-usap sa kaniya?"
         level: hard

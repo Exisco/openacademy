@@ -29,7 +29,7 @@ You know the three branches of fishery arts. In fish culture, people raise fish 
 | **Work** | People are needed to feed fish, make nets, carry ice, and sell or process the harvest. |
 | **Steady supply** | Farmers can plan when to harvest, so fish can reach the market even when storms keep boats at home. |
 | **Less pressure on wild fish** | When people can buy raised fish, they may catch fewer wild fish. |
-| **Good use of space** | Some land or water that is not good for other crops can hold a fishpond or tank. |
+| **Good use of space** | Some land or water that is not good for growing crops can hold a fishpond or tank. |
 
 **Benefits come with care**
 
@@ -80,7 +80,7 @@ The family earns **₱3,500**.
 
 > A typhoon keeps the fishing boats at home for a week. The fishpond near the town is safe, and its owner harvests on Friday.
 
-Boats can't bring in wild fish, but the pond still can give fish. Fish raising helps keep a **steady supply** in the market.
+Boats can't bring in wild fish, but the pond can still supply fish. Fish raising helps keep a **steady supply** in the market.
 
 ### Example 5
 

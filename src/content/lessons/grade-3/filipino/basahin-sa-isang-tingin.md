@@ -93,7 +93,7 @@ Hindi nagwawalis ang kama! Tingnan ang huling letra. Ito ay **i**. Ang tamang ba
 2. Hanapin ang sight word na **para** sa pangungusap: "Bumili si Nanay ng bigas para sa hapunan." Pang-ilang salita ito?
 3. Ilang beses lumabas ang **na**? "Gising na si Ate. Kumain na rin siya."
 4. Aling salita ang bagay: "Umuwi kami (dahil, ikaw) gabi na."
-5. Isulat sa maliliit na papel ang limang sight word mula sa talaan. Basahin ang mga ito nang mabilis.
+5. Magpatulong sa nakatatanda sa paggupit ng maliliit na papel. Isulat sa mga ito ang limang sight word mula sa talaan. Basahin ang mga ito nang mabilis.
 
 ## Self-check
 

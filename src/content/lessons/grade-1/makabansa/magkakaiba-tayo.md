@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-Sasabihin natin kung paano magkakaiba ang bawat tao.
+Sasabihin natin kung paano nagkakaiba-iba ang mga tao.
 
 ## Prior knowledge
 
@@ -18,7 +18,7 @@ Alam mo ang pangalan mo at kung ano ang gusto mo.
 
 ## Explanation
 
-Tingnan ang mga tao sa paligid mo. May pareho sa inyo. May iba rin. **Natatangi** ang bawat isa. Ibig sabihin, iisa lang ang katulad mo: ikaw!
+Tingnan ang mga tao sa paligid mo. May pareho sa inyo. May iba rin. **Natatangi** ang bawat isa. Ibig sabihin, wala kang katulad. Nag-iisa ka lang!
 
 **1. Katangiang pisikal**
 
@@ -28,7 +28,7 @@ Ito ang nakikita sa katawan. May matangkad at may maliit. May tuwid ang buhok at
 
 Ito ang kailangan natin para mabuhay at lumusog. Kailangan ng **lahat** ang pagkain, tubig, damit, tirahan at pag-aaruga.
 
-May mga tao ring may sariling kailangan. Si Mia ay nangangailangan ng salamin para makakita nang malinaw. Si Lolo ay nangangailangan ng tungkod sa paglakad.
+May mga tao ring may sariling kailangan. Kailangan ni Mia ng salamin para makakita nang malinaw. Kailangan ni Lolo ng tungkod sa paglakad.
 
 **3. Interes**
 

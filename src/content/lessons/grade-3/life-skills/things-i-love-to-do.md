@@ -24,7 +24,7 @@ An **ability** is something that you can do well.
 
 They can be the same, or they can be different. You may love to sing and sing well. You may also love to swim but still be learning.
 
-**Self-confidence** means that you trust yourself to try, to learn and to do your best.
+**Self-confidence** means that you trust yourself to try, to learn and to do your best. It also means that you can say no to something unsafe, even if others dare you.
 
 Read the story.
 
@@ -49,7 +49,7 @@ Migs started with an **interest**. He practiced, and it became an **ability**. E
 **How to grow what you love**
 
 1. **Choose** one thing that you like.
-2. **Practice** a little each day.
+2. **Practice** a little each day. If it uses water, fire or sharp tools, practice only with a grown-up beside you.
 3. **Ask** someone to help you.
 4. **Notice** each small step.
 5. **Share** it with others.

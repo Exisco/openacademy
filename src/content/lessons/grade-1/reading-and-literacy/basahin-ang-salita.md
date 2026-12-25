@@ -142,7 +142,7 @@ Basahin ang salita. Iguhit ito.
 **Kaya mo na ba?**
 
 1. Pakinggan ang bata. Tama kung nabasa ang lahat ng tunog.
-2. Ang nasa mukha
+2. Nasa mukha
 3. sabon
 
 ## Note for the parent or facilitator

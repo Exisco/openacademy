@@ -18,12 +18,12 @@ concepts:
         choices: ["something that you want to eat", "a place that you visit", "something that you can do well"]
         answer: "something that you can do well"
         why: "An ability is something that you can do well."
-      - ask: "\"Tino loves to read about whales.\" What does this tell about Tino?"
+      - ask: "\"Tino loves to read about whales.\" What does this tell us about Tino?"
         level: easy
         choices: ["his address", "his age", "an interest"]
         answer: "an interest"
         why: "He likes to learn about whales."
-      - ask: "\"Grace can sew a button on a shirt.\" What does this tell about Grace?"
+      - ask: "\"Grace can sew a button on a shirt.\" What does this tell us about Grace?"
         level: easy
         choices: ["her birthday", "an ability", "her favorite food"]
         answer: "an ability"
@@ -164,9 +164,9 @@ concepts:
         why: "This child knows an ability and uses it to help."
       - ask: "Classmates laugh at how Noel dances. Noel loves to dance. What is the best thing for him to do?"
         level: hard
-        choices: ["Stop dancing forever.", "Laugh at how they walk.", "Keep dancing, and tell a grown-up if the teasing goes on."]
-        answer: "Keep dancing, and tell a grown-up if the teasing goes on."
-        why: "The teasing is not his fault. He can keep what he loves and get help."
+        choices: ["Stop dancing forever.", "Laugh at how they walk.", "Keep dancing, and tell a grown-up he trusts."]
+        answer: "Keep dancing, and tell a grown-up he trusts."
+        why: "The teasing is not his fault. He can keep what he loves, and he can tell a grown-up he trusts at any time."
       - ask: "Ines is good at planning. Jed is good at building. Their class must make a model house. How can both feel confident?"
         level: hard
         choices: ["They each say that the other one is wrong.", "Ines plans it, and Jed builds it with her help.", "Ines does everything."]
@@ -176,4 +176,4 @@ concepts:
         level: hard
         choices: ["Say no and walk away, because it is not safe.", "Ask a smaller child to climb it.", "Climb it to show them."]
         answer: "Say no and walk away, because it is not safe."
-        why: "Confidence means that you trust yourself to choose what is safe, not that you do what others dare you to do."
+        why: "Confidence means that you trust yourself to choose what is safe, not that you do what others dare you to do. Sam can also tell a grown-up he trusts."

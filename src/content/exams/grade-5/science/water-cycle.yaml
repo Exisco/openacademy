@@ -32,7 +32,7 @@ concepts:
         level: easy
         choices: ["condensation", "precipitation", "transpiration"]
         answer: "transpiration"
-        why: "The lesson calls the water vapor that leaves give off transpiration."
+        why: "Transpiration is the process in which plants give off water vapor through their leaves."
       - ask: "Wet shirts dry faster on a sunny day than on a cool, cloudy one. Which step is faster in the sun?"
         level: hard
         choices: ["condensation", "evaporation", "precipitation"]
@@ -53,11 +53,11 @@ concepts:
         choices: ["lake, rain, water vapor, cloud", "cloud, lake, rain, water vapor", "lake, water vapor, cloud, rain"]
         answer: "lake, water vapor, cloud, rain"
         why: "The drop evaporates from the lake, forms part of a cloud, and falls as rain."
-      - ask: "Which change happens in **condensation**?"
+      - ask: "A cold spoon is held above steam and becomes wet. Which change happened on the spoon?"
         level: hard
-        choices: ["a liquid becomes a gas", "a solid becomes a liquid", "a gas becomes a liquid"]
-        answer: "a gas becomes a liquid"
-        why: "Water vapor is a gas. When it cools, it becomes liquid water."
+        choices: ["a liquid became a gas", "a solid became a liquid", "a gas became a liquid"]
+        answer: "a gas became a liquid"
+        why: "Steam holds water vapor, a gas. It cooled on the spoon and became liquid water. This is condensation."
   - name: "What the cycle does for nature"
     questions:
       - ask: "How does the water cycle help plants?"
@@ -127,11 +127,11 @@ concepts:
         choices: ["It will become a cloud all at once.", "It will get smaller.", "It will become deeper."]
         answer: "It will get smaller."
         why: "Water keeps evaporating, but little rain adds water."
-      - ask: "Which action helps keep river water clean?"
+      - ask: "How does the water cycle help a river?"
         level: easy
-        choices: ["throwing plastic into the river", "washing paint into a canal", "putting trash in a bin"]
-        answer: "putting trash in a bin"
-        why: "Rain and canals carry trash to rivers and the sea."
+        choices: ["It makes the river salty.", "It stops the river from flowing.", "Rain adds water to it."]
+        answer: "Rain adds water to it."
+        why: "Precipitation refills rivers."
       - ask: "Who depends on the water cycle?"
         level: easy
         choices: ["only farmers", "people, plants and animals", "only fish"]

@@ -36,7 +36,7 @@ Plants join in too. Their leaves give off water vapor. This is called **transpir
 1. **It brings fresh water to land.** When seawater evaporates, the salt stays behind. The rain that forms later is fresh, not salty.
 2. **It refills rivers, lakes and groundwater.** Wells and springs depend on water that soaks into the ground.
 3. **It keeps living things alive.** Plants, animals and people need fresh water.
-4. **It shapes the weather.** Evaporation cools the places that water leaves. Clouds and rain are part of the cycle.
+4. **It shapes the weather.** When water evaporates, it takes heat with it, so the place becomes cooler. Clouds and rain are part of the cycle.
 5. **It moves soil and minerals.** Flowing water carries them from one place to another.
 
 People can help the cycle do its work. Trees and open soil let rain soak in. When the ground is covered with cement, more water runs off quickly, and floods are more likely.
@@ -89,19 +89,19 @@ The water changed from a liquid to a gas. It is still in the air. Later it may f
 
 ## Practice
 
+**Try it.** Pour some water into the cup and add ice. Put the cup on the plate and wait 10 minutes. While you wait, answer the questions below. What do you see on the outside of the cup? If you have no ice, breathe on a cool mirror or window and look.
+
 1. Put these in order, starting with water in the sea: precipitation, evaporation, condensation.
 2. What gives the energy for evaporation?
 3. Where does rain go after it falls? Give two places.
 4. How does the water cycle help a rice farmer?
 5. Why do trees and open soil help a town during heavy rain?
 
-**Try it.** Pour some water into the cup and add ice. Put the cup on the plate and wait 10 minutes. What do you see on the outside of the cup? If you have no ice, breathe on a cool mirror or window and look.
-
 ## Self-check
 
 1. Explain in two or three sentences how water from the sea can reach a river in the mountains.
 2. What would happen to plants and wells if there were no more precipitation?
-3. Draw the water cycle. Label evaporation, condensation, precipitation and collection.
+3. Draw the water cycle. Use arrows to show where the water goes. Label evaporation, condensation, precipitation and collection.
 
 ## Answer key
 

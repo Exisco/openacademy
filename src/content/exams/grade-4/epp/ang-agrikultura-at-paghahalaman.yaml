@@ -10,8 +10,8 @@ concepts:
     questions:
       - ask: "Ano ang agrikultura?"
         level: easy
-        choices: ["pagtatanim at pag-aalaga ng hayop para sa pangangailangan ng tao", "pagtitinda ng mga damit", "pag-aayos ng mga sirang gamit"]
-        answer: "pagtatanim at pag-aalaga ng hayop para sa pangangailangan ng tao"
+        choices: ["pagtatanim ng halaman at pag-aalaga ng hayop para sa pangangailangan ng tao", "pagtitinda ng mga damit", "pag-aayos ng mga sirang gamit"]
+        answer: "pagtatanim ng halaman at pag-aalaga ng hayop para sa pangangailangan ng tao"
         why: "Halaman at hayop ang sakop ng agrikultura."
       - ask: "Alin ang gawain sa agrikultura?"
         level: easy
@@ -43,11 +43,11 @@ concepts:
         choices: ["Tinahi ng magsasaka ang butones.", "Itinanim ang bulak na ginawang tela.", "Pininturahan ang tela sa bukid."]
         answer: "Itinanim ang bulak na ginawang tela."
         why: "Nagbibigay din ng materyales ang agrikultura."
-      - ask: "Nasira ng bagyo ang mga taniman. Ano ang maaaring mangyari sa palengke?"
+      - ask: "Nagtatanim ng mais si Mang Ben. Nag-aalaga ng manok si Aling Rosa. Sino ang gumagawa ng gawain sa agrikultura?"
         level: hard
-        choices: ["Walang magbabago dahil hindi galing sa bukid ang gulay.", "Kaunti ang gulay at tumataas ang presyo.", "Dumarami ang gulay at bumababa ang presyo."]
-        answer: "Kaunti ang gulay at tumataas ang presyo."
-        why: "Kapag kaunti ang ani, kaunti ang maibebenta."
+        choices: ["si Mang Ben lamang", "si Aling Rosa lamang", "silang dalawa"]
+        answer: "silang dalawa"
+        why: "Kasama sa agrikultura ang pagtatanim at ang pag-aalaga ng hayop."
       - ask: "Alin ang agrikultura pero **hindi** paghahalaman?"
         level: hard
         choices: ["pag-aalaga ng manok", "pagtatanim ng kamatis", "pagtatanim ng santol"]
@@ -132,12 +132,12 @@ concepts:
         choices: ["sibuyas", "palay", "gumamela"]
         answer: "gumamela"
         why: "Halamang may bulaklak na pampaganda ang gumamela."
-      - ask: "Kailangan ng kusina ng paaralan ang gulay para sa sopas. Alin ang itatanim?"
+      - ask: "Kailangan ng gulay ang kusina ng paaralan para sa sopas. Alin ang itatanim?"
         level: easy
         choices: ["petsay", "santan", "rosas"]
         answer: "petsay"
         why: "Gulay ang petsay."
-      - ask: "May binhi si Paolo ng sitaw, okra at pechay. Gusto niyang bigyan ng pangalan ang hardin niya. Alin ang angkop?"
+      - ask: "May binhi si Paolo ng sitaw, okra at petsay. Gusto niyang bigyan ng pangalan ang hardin niya. Alin ang angkop?"
         level: hard
         choices: ["Hardin ng Olerikultura", "Hardin ng Florikultura", "Hardin ng Pomolohiya"]
         answer: "Hardin ng Olerikultura"
@@ -147,7 +147,7 @@ concepts:
         choices: ["ang nag-aalaga ng kalabaw", "ang nagtatanim ng talong", "ang nagtatanim ng krisantemo"]
         answer: "ang nagtatanim ng krisantemo"
         why: "Bulaklak ang krisantemo, kaya florikultura ang gawain ng nagtatanim nito."
-      - ask: "Dati, talong ang tanim ni Aling Susan. Ngayon, puno na ng kalamansi at suha. Paano nagbago ang sangay niya?"
+      - ask: "Dati, talong ang tanim ni Aling Susan. Ngayon, mga puno ng kalamansi at suha na ang itinatanim niya. Paano nagbago ang sangay niya?"
         level: hard
         choices: ["mula florikultura, naging pomolohiya", "mula olerikultura, naging pomolohiya", "mula pomolohiya, naging olerikultura"]
         answer: "mula olerikultura, naging pomolohiya"

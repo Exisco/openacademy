@@ -38,7 +38,9 @@ Nagkuwento si Nena tungkol sa sarili niya. Sinabi niya ang mga ito:
 
 Kapag ikaw ang nagkukuwento, gamitin ang **ako** at **ko**.
 
-Tumingin sa kausap mo. Lakasan nang kaunti ang boses. Makinig din kapag siya naman ang nagkukuwento.
+Tumingin sa kausap mo. Lakasan nang kaunti ang boses. Makinig din kapag siya naman ang nagkukuwento. Kapag malungkot ang kuwento niya, kumustahin siya.
+
+Gamitin ang **una** at **tapos** kapag dalawa ang nangyari: "**Una**, kumain ako. **Tapos**, naglaro ako."
 
 Ikaw ang pipili ng ikukuwento mo. Kung may nangyaring nakatakot o nakasakit sa iyo, sabihin ito sa matandang pinagkakatiwalaan mo.
 
@@ -75,7 +77,7 @@ Puwedeng ikuwento ang masaya at ang malungkot.
 
 **Buuin ang kuwento.**
 
-Kumain si Mia ng mangga. Tinulungan natin siyang magkuwento.
+Kumain si Mia ng mangga. Tulungan natin siyang magkuwento.
 
 ```picture
 count mango 1
@@ -103,6 +105,7 @@ Pakinggan si Tala:
 2. Sino ang kasama niya?
 3. Ano ang nakita niya?
 4. Ano ang naramdaman niya?
+5. Ikaw naman. Ano ang ginawa mo kanina? Simulan sa: "Kanina, ... ako."
 
 ## Self-check
 
@@ -118,16 +121,17 @@ Pakinggan si Tala:
 2. Si Nanay
 3. Malaking isda
 4. Nagulat siya.
+5. Halimbawa: Kanina, naglaro ako sa bakuran.
 
 **Kaya mo na ba?**
 
 1. Tama ang anumang larawan ng ginawa mo.
-2. Halimbawa: Nagluto ako ng itlog sa bahay. Kasama ko si Ate.
+2. Halimbawa: Nagluto ako ng itlog sa bahay. Kasama ko si Nanay.
 3. Halimbawa: Natuwa ako.
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang mga kuwento sa bata. Pagkatapos, magkuwento ka rin ng ginawa mo ngayong araw. Gamitin ang wikang pinakaalam ng bata.
+Basahin nang malakas ang mga kuwento sa bata. Pagkatapos, magkuwento ka rin ng ginawa mo ngayong araw. Gamitin ang wikang pinakanauunawaan ng bata.
 
 Magtanong nang isa-isa: "Ano ang ginawa mo? Sino ang kasama mo?" Bigyan siya ng oras na mag-isip. Kung ayaw niyang ikuwento ang isang bagay, igalang ito. Kung may ikinuwento siyang nakababahala, makinig nang mahinahon at tulungan siya.
 

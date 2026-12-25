@@ -95,10 +95,10 @@ concepts:
         choices: ["Naghugas sila ng kamay.", "Naghugas siya ng kamay.", "Naghugas ako ng kamay."]
         answer: "Naghugas ako ng kamay."
         why: "Ginagamit ang **ako** kapag sarili ang ikinukuwento."
-      - ask: "Ikaw ang nagguhit. Alin ang sasabihin mo?"
+      - ask: "Ikaw ang gumuhit. Alin ang sasabihin mo?"
         level: easy
-        choices: ["Nagguhit si Ben ng bahay.", "Nagguhit sila ng bahay.", "Nagguhit ako ng bahay."]
-        answer: "Nagguhit ako ng bahay."
+        choices: ["Gumuhit si Ben ng bahay.", "Gumuhit sila ng bahay.", "Gumuhit ako ng bahay."]
+        answer: "Gumuhit ako ng bahay."
         why: "Ikaw ang gumawa, kaya **ako** ang gamit."
       - ask: "Alin ang sagot sa tanong na \"**Sino** ang kasama mo?\""
         level: easy
@@ -133,16 +133,16 @@ concepts:
         why: "Sinabi niya ang pinanood at ang kasama. Puwede pa niyang sabihin kung kailan."
       - ask: "Aling kuwento ang may **saan** at **sino ang kasama**?"
         level: hard
-        choices: ["Lumangoy ako sa dagat kasama si Ate.", "Lumangoy ako at natuwa ako.", "Lumangoy ako kahapon at napagod ako."]
-        answer: "Lumangoy ako sa dagat kasama si Ate."
-        why: "Saan? Sa dagat. Sino ang kasama? Si Ate."
+        choices: ["Lumangoy ako sa dagat kasama si Tatay.", "Lumangoy ako at natuwa ako.", "Lumangoy ako kahapon at napagod ako."]
+        answer: "Lumangoy ako sa dagat kasama si Tatay."
+        why: "Saan? Sa dagat. Sino ang kasama? Si Tatay."
       - ask: "Nagkukuwento ka ng **nangyari na**. Alin ang sasabihin mo?"
         level: hard
         choices: ["Kumain ako ng saging kahapon.", "Kakain ako ng saging bukas.", "Gusto ko ng saging mamaya."]
         answer: "Kumain ako ng saging kahapon."
         why: "Tapos na ang kahapon. Nangyari na ito."
       - ask: |
-          Itinuturo ni Ana ang larawan niya. May ulan at payong dito. Aling kuwento ang bagay sa larawan?
+          Itinuturo ni Ana ang larawan niya. May ulap at payong dito. Aling kuwento ang bagay sa larawan?
 
           ```picture
           words cloud umbrella
@@ -173,11 +173,11 @@ concepts:
         choices: ["inaantok", "masaya", "naiinip"]
         answer: "masaya"
         why: "Natutuwa ang marami kapag nanalo."
-      - ask: "Nahihiya kang magkuwento. Ano ang puwede mong gawin?"
-        level: easy
-        choices: ["Magalit sa mga kaklase.", "Kunin ang gamit ng iba.", "Huminga nang malalim at subukan."]
-        answer: "Huminga nang malalim at subukan."
-        why: "Ayos lang mahiya. Makatutulong ang malalim na paghinga."
+      - ask: "Ikaw ang magkukuwento. Sino ang pipili kung ano ang ikukuwento mo?"
+        level: hard
+        choices: ["ang kaklase ko", "ako", "ang kapitbahay ko"]
+        answer: "ako"
+        why: "Kuwento mo ito, kaya ikaw ang pipili."
       - ask: "Sabi ng kaklase mo: \"Nawala ang alaga kong pusa.\" Ano ang mabuting itanong?"
         level: hard
         choices: ["Kailan mo siya huling nakita?", "Bakit bilog ang bola?", "Ano ang ulam namin?"]
@@ -189,7 +189,7 @@ concepts:
         answer: "Kumusta ka na ngayon?"
         why: "Ipinakikita nito na nakinig ka at may malasakit ka."
       - ask: "May nangyaring nakatakot sa iyo. Kanino mo ito dapat sabihin?"
-        level: hard
+        level: easy
         choices: ["sa manika ko lamang", "sa matandang pinagkakatiwalaan ko", "sa taong hindi ko kilala"]
         answer: "sa matandang pinagkakatiwalaan ko"
         why: "Matutulungan ka ng matandang pinagkakatiwalaan mo."

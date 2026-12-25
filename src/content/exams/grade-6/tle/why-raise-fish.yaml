@@ -33,11 +33,11 @@ concepts:
         choices: ["goldfish and dolphin", "bangus and tilapia", "whale shark and tuna"]
         answer: "bangus and tilapia"
         why: "Bangus and tilapia are often raised in ponds and cages."
-      - ask: "A family spends ₱5,000 on young fish and feed. It sells the harvest for ₱8,300. How much does it earn?"
+      - ask: "A family spends ₱3,000 on young fish and ₱2,000 on feed. It sells the harvest for ₱8,300. How much does it earn?"
         level: hard
         choices: ["₱3,300", "₱13,300", "₱8,300"]
         answer: "₱3,300"
-        why: "8,300 − 5,000 = 3,300."
+        why: "3,000 + 2,000 = 5,000 spent. 8,300 − 5,000 = 3,300."
       - ask: "Mang Rudy harvests 40 kilos of tilapia. His family keeps 8 kilos and sells the rest at ₱100 a kilo. How much money comes in?"
         level: hard
         choices: ["₱800", "₱4,000", "₱3,200"]
@@ -147,11 +147,11 @@ concepts:
         choices: ["Some feed will rot, and the water will get dirty.", "The fish will be ready in half the time.", "The fish will need no more oxygen."]
         answer: "Some feed will rot, and the water will get dirty."
         why: "Fish can eat only so much. The rest spoils the water and wastes money."
-      - ask: "A tank is safe for 20 tilapia in each cubic meter of water. It holds 3 cubic meters. How many tilapia can it hold safely?"
+      - ask: "A tank can safely hold 60 tilapia. The owner puts in 120 to earn more. Why may the owner earn **less** instead?"
         level: hard
-        choices: ["60", "20", "23"]
-        answer: "60"
-        why: "20 × 3 = 60."
+        choices: ["Fish cost nothing to raise.", "The oxygen may run low, and many fish may die before harvest.", "Buyers do not like tilapia from tanks."]
+        answer: "The oxygen may run low, and many fish may die before harvest."
+        why: "Too many fish can use up the oxygen in the water. Dead fish can't be sold."
       - ask: "Two families start with the same number of fish. Family A checks the water every day. Family B checks only at harvest. Why may Family A earn more?"
         level: hard
         choices: ["Its fish need no feed.", "It can fix problems before many fish die.", "Checking the water makes the fish heavier at once."]

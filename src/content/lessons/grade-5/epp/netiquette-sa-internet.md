@@ -26,7 +26,7 @@ May totoong tao sa kabilang screen. Hindi mo man nakikita ang mukha niya, may da
 
 1. **Maging magalang.** Isulat lang ang kaya mo ring sabihin nang harapan.
 2. **Mag-isip bago mag-post.** Totoo ba ito? Mabuti ba ito? Kailangan ba ito?
-3. **Ingatan ang pribadong impormasyon.** Huwag ibigay ang password, address o numero ng telepono mo o ng iba.
+3. **Ingatan ang pribadong impormasyon.** Huwag ibigay ang password, address o numero ng telepono mo o ng iba. Mag-log out pagkatapos gumamit ng computer na ginagamit din ng iba.
 4. **Humingi ng pahintulot.** Magtanong bago mag-post ng larawan ng ibang tao.
 5. **Kilalanin ang gumawa.** Sabihin kung kanino galing ang larawan, kuwento o ideya na ginamit mo.
 6. **Gumamit ng malinaw at maayos na salita.** Parang sumisigaw ang mensaheng PURO MALALAKING TITIK.
@@ -39,6 +39,8 @@ May totoong tao sa kabilang screen. Hindi mo man nakikita ang mukha niya, may da
 - **Sabihin** agad sa magulang, guro o ibang nakatatandang pinagkakatiwalaan mo.
 
 Hindi mo ito kasalanan.
+
+Puwedeng magpanggap ang tao sa internet, kaya hindi mo matitiyak kung sino siya. Kapag may humingi sa iyo ng larawan o ng lihim mula sa magulang mo, sabihin agad ito sa nakatatanda.
 
 May tamang edad ang maraming app at website. Gamitin lang ang mga ito nang may pahintulot at gabay ng nakatatanda.
 
@@ -76,7 +78,7 @@ Pribado ang password. Magalang na sagot: "Pasensiya na, pribado ang password ko.
 
 ### Halimbawa 4
 
-**Totoo ba bago ibahagi?**
+**Totoo ba ito? Alamin muna bago ibahagi.**
 
 Nakatanggap si Ria ng mensahe: "Walang pasok bukas! Ipasa sa lahat!" Walang nakasulat kung sino ang nagsabi.
 
@@ -92,7 +94,7 @@ Hindi siya ang gumawa. Dapat siyang humingi ng pahintulot at isulat: "**Iginuhit
 
 ## Practice
 
-Isulat kung aling panuntunan ang dapat sundin.
+Sa bilang 1 hanggang 3, isulat kung aling panuntunan ang dapat sundin. Sa bilang 4, isulat muli ang mensahe nang magalang.
 
 1. Gustong i-post ni Ben ang larawan ng pinsan niya.
 2. Dalawampung beses na nagpadala ng "Hoy!" si Kiko sa group chat.

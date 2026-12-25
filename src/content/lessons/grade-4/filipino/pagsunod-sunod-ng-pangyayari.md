@@ -47,7 +47,7 @@ Basahin ang pabula. Ang **pabula** ay kuwentong mga hayop ang tauhan.
 - Itanong: "Ano ang kailangang mangyari muna?" Hindi mahahati ang bayabas kung hindi pa ito nahuhulog.
 - Lagyan ng bilang ang bawat pangyayari. Basahin ulit ang kuwento para matiyak ang ayos.
 
-Mag-ingat sa salitang **bago**. Sa "Bago siya umalis, kumain siya," **nauna** ang pagkain.
+Mag-ingat sa salitang **bago**. Sa "Bago siya umalis, kumain siya," kumain **muna** siya, saka siya umalis.
 
 ## Worked examples
 
@@ -57,15 +57,15 @@ Mag-ingat sa salitang **bago**. Sa "Bago siya umalis, kumain siya," **nauna** an
 
 > Nagdikdik ng bawang si Ate. Saka niya ito iginisa.
 
-Hudyat ang **saka**. Nauna ang **pagdikdik**. Sumunod ang paggisa.
+Hudyat ang **saka**. Nauna ang **pagdidikdik**. Sumunod ang paggigisa.
 
 ### Halimbawa 2
 
 **Mag-ingat sa "bago."**
 
-> Bago pumasok si Rico, nagpakain siya ng manok.
+> Bago pumasok si Rico, pinakain niya ang mga alagang manok.
 
-Dalawa ang pangyayari: pumasok at nagpakain. Sinasabi ng **bago** na nauna ang **pagpapakain ng manok**.
+Dalawa ang pangyayari: pumasok at pinakain ang mga manok. Sinasabi ng **bago** na nauna ang **pagpapakain sa mga manok**.
 
 ### Halimbawa 3
 
@@ -82,6 +82,10 @@ Itanong: ano ang kailangang mangyari bago pumitas? Kailangang **magbunga ang kal
 **Pagsunod-sunurin ang anim na pangyayari.**
 
 > Maagang gumising si Tomas. Nagbaon siya ng kanin at naglakad papunta sa bundok. Sa daan, nakakita siya ng batang umiiyak. Ibinigay niya ang baon sa bata. Pagkatapos, sinamahan niya ito pauwi.
+
+Halo-halo ang mga ito: *ibinigay ang baon, gumising, nakakita ng batang umiiyak, nagbaon ng kanin, sinamahan pauwi ang bata, naglakad papunta sa bundok.*
+
+Hanapin muna ang simula: gumising si Tomas. Itanong, "Ano ang kailangang mangyari bago ito?" Kailangang may baon muna siya bago niya ito maibigay. Kailangang makita muna niya ang bata bago niya ito samahan.
 
 1. Gumising si Tomas.
 2. Nagbaon siya ng kanin.

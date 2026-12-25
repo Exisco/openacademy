@@ -18,36 +18,36 @@ concepts:
         choices: ["fixing a jeepney", "raising shrimp in a pond", "planting rice in a field"]
         answer: "raising shrimp in a pond"
         why: "Shrimp are water animals."
-      - ask: "How many main branches does this lesson use?"
+      - ask: "Which of these is a branch of fishery arts?"
         level: easy
-        choices: ["five", "two", "three"]
-        answer: "three"
-        why: "They are fish culture, fish capture and fish processing."
+        choices: ["rice farming", "dressmaking", "fish processing"]
+        answer: "fish processing"
+        why: "Fish processing prepares fish so that they last longer."
       - ask: "Which list names the three main branches?"
         level: easy
         choices: ["pond, lake, sea", "fish culture, fish capture, fish processing", "fish cooking, fish drawing, fish counting"]
         answer: "fish culture, fish capture, fish processing"
-        why: "The third list names places, not branches."
+        why: "Pond, lake and sea are places. Fish drawing and fish counting are not branches either."
       - ask: "How does fishery arts help a community?"
         level: easy
         choices: ["It gives food and work.", "It stops the rain.", "It makes the sea salty."]
         answer: "It gives food and work."
         why: "People eat seafood and earn from raising, catching and preparing it."
-      - ask: "Which one is **not** fishery arts?"
+      - ask: "Which pair has **one** fishery arts activity and **one** that is not?"
         level: hard
-        choices: ["canning tuna for sale", "making fertilizer for a cornfield", "raising mussels on poles in a bay"]
-        answer: "making fertilizer for a cornfield"
-        why: "Raising mussels and canning tuna both work with water animals."
+        choices: ["canning tuna and raising mussels", "planting corn and sewing shirts", "drying squid and planting corn"]
+        answer: "drying squid and planting corn"
+        why: "Drying squid is fish processing. Planting corn is farming on land, not fishery arts."
       - ask: "\"Fishery arts is only for people who own boats.\" Which fact shows that this is wrong?"
         level: hard
         choices: ["Many people raise or process fish on land.", "Some boats are very old.", "Fish live in salt water and fresh water."]
         answer: "Many people raise or process fish on land."
         why: "Fishponds and drying areas need no boat."
-      - ask: "Why do rules protect young fish in some places and seasons?"
+      - ask: "Fishers follow the rules and leave young fish alone this season. What will most likely happen in later years?"
         level: hard
-        choices: ["so that they can grow and have young", "so that nets last longer", "so that the sea gets deeper"]
-        answer: "so that they can grow and have young"
-        why: "If too many young fish are caught, there will be fewer fish later."
+        choices: ["There will be more grown fish to catch.", "There will be no fish left.", "The fish will become smaller at once."]
+        answer: "There will be more grown fish to catch."
+        why: "Young fish that are left alone can grow and have young of their own."
       - ask: "A town has a bay, no fishponds and a small factory that makes tuyo. Which two branches can you find there?"
         level: hard
         choices: ["fish capture and fish processing", "fish culture and fish capture", "fish culture only"]

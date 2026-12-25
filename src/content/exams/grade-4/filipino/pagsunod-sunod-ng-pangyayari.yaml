@@ -34,25 +34,25 @@ concepts:
 
           Kailan nakita ang kambing?
         level: easy
-        choices: ["isang araw pagkaraan itong mawala", "bago ito nawala", "noong mismong oras na nawala ito"]
-        answer: "isang araw pagkaraan itong mawala"
+        choices: ["isang araw matapos itong mawala", "bago ito nawala", "noong mismong oras na nawala ito"]
+        answer: "isang araw matapos itong mawala"
         why: "Ang **kinabukasan** ay ang sumunod na araw."
       - ask: |
           > Bumukadkad ang bulaklak. Dumapo rito ang bubuyog. Lumipad ang bubuyog pauwi.
 
-          Ano ang nangyari **pagkatapos** bumukadkad ang bulaklak?
+          Ano ang **kasunod agad** na nangyari nang bumukadkad ang bulaklak?
         level: easy
         choices: ["Dumapo ang bubuyog.", "Umulan sa hardin.", "Lumipad pauwi ang bubuyog."]
         answer: "Dumapo ang bubuyog."
         why: "Ang ikalawang pangungusap ang kasunod."
       - ask: |
-          > Bago tumawid ang matsing, tumingin siya sa ilog.
+          > Bago tumawid ang matsing, tumingin siya sa ilog. Bago siya tumingin, umakyat muna siya sa puno.
 
           Ano ang unang ginawa ng matsing?
         level: hard
-        choices: ["Lumangoy siya.", "Tumawid siya.", "Tumingin siya sa ilog."]
-        answer: "Tumingin siya sa ilog."
-        why: "Sinasabi ng **bago** na nauna ang pagtingin sa pagtawid."
+        choices: ["Umakyat siya sa puno.", "Tumawid siya.", "Tumingin siya sa ilog."]
+        answer: "Umakyat siya sa puno."
+        why: "Umakyat muna, saka tumingin, saka tumawid."
       - ask: |
           > Umuwi si Ben nang basa. Nadulas pala siya sa sapa habang naghahanap ng tsinelas.
 
@@ -166,7 +166,7 @@ concepts:
       - ask: |
           > Nauhaw si Usa. ___ Uminom siya.
 
-          Alin ang bagay sa patlang?
+          Alin ang angkop na pangungusap sa patlang?
         level: easy
         choices: ["Umuwi siyang busog.", "Natulog siya buong araw.", "Humanap siya ng tubig."]
         answer: "Humanap siya ng tubig."
@@ -214,7 +214,7 @@ concepts:
         answer: "Hindi niya maililigtas ang sisiw kung hindi siya marunong lumangoy."
         why: "Ang natutuhan niya ang ginamit niya sa pagliligtas."
       - ask: |
-          > Unang araw: nagtanim ng gabi si Pilar. Ikalawang araw: kinain ng kambing ang dahon. Ikatlong araw: nagtayo siya ng bakod.
+          > Unang araw: nagtanim ng kamote si Pilar. Ikalawang araw: kinain ng kambing ang dahon. Ikatlong araw: nagtayo siya ng bakod.
 
           Kung **nauna** ang bakod, ano ang maaaring magbago?
         level: hard

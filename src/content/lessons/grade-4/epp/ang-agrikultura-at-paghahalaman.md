@@ -85,7 +85,7 @@ Bulaklak at halamang pampaganda ang nasa florikultura. Palay ang tanim ni Lolo. 
 
 ## Practice
 
-Isulat ang sangay: olerikultura, pomolohiya o florikultura.
+Sa bilang 1 hanggang 3, isulat ang sangay: olerikultura, pomolohiya o florikultura. Sa bilang 4 at 5, sagutin ang tanong.
 
 1. Nagtatanim ng repolyo si Mang Isko.
 2. Nag-aalaga ng sampagita si Aling Nena.

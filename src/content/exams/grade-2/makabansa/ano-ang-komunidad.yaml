@@ -132,7 +132,7 @@ concepts:
         choices: ["bumbero", "tindera", "mananahi"]
         answer: "bumbero"
         why: "Bumbero ang pumapatay ng apoy."
-      - ask: "Naglilinis ng kanal ang mga kapitbahay. Ano ang tawag sa ginagawa nila?"
+      - ask: "Sama-samang nagpipintura ng waiting shed ang mga kapitbahay. Ano ang tawag sa ginagawa nila?"
         level: easy
         choices: ["pagtutulungan", "pagtulog", "paglalaro"]
         answer: "pagtutulungan"
@@ -144,10 +144,10 @@ concepts:
         why: "Nagmamalasakit sa isa't isa ang mga tao sa komunidad."
       - ask: "Bumaha dahil barado ng basura ang kanal. Ano ang makatutulong para hindi na ito maulit?"
         level: hard
-        choices: ["sama-samang linisin ang kanal at itapon nang tama ang basura", "hintayin ang susunod na baha", "magtapon ng mas marami sa kanal"]
-        answer: "sama-samang linisin ang kanal at itapon nang tama ang basura"
-        why: "Inaalis nito ang dahilan ng baha."
-      - ask: "May oras ang bawat isa sa pag-igib ng tubig. Sumingit si Nilo. Ano ang epekto nito?"
+        choices: ["lilinisin ng matatanda ang kanal, at itatapon ng lahat nang tama ang basura", "hintayin ang susunod na baha", "magtapon ng mas marami sa kanal"]
+        answer: "lilinisin ng matatanda ang kanal, at itatapon ng lahat nang tama ang basura"
+        why: "Inaalis nito ang dahilan ng baha. Matatanda ang naglilinis ng kanal, dahil marumi at delikado ito para sa bata."
+      - ask: "Nakapila ang mga kapitbahay para umigib ng tubig. Sumingit si Nilo sa pila. Ano ang epekto nito?"
         level: hard
         choices: ["Maghihintay nang mas matagal ang iba.", "Mas maraming tubig ang lahat.", "Mas mabilis matatapos ang lahat."]
         answer: "Maghihintay nang mas matagal ang iba."
