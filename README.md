@@ -48,7 +48,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Search: how words are matched, the window, and what can be found | `src/search/`. The lists are built to `/search.json`, `/fil/search.json` and `/ceb/search.json` |
 | Reading aloud | `src/lessons/listen.ts` |
-| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
+| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`, `src/lessons/player.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
@@ -60,7 +60,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Design system and product documents | `docs/` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
-Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [lesson video](#add-a-video-to-a-lesson).
+Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [video](#add-a-video-to-a-lesson).
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 

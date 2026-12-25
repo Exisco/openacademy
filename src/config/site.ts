@@ -21,6 +21,9 @@ export const siteCeb = {
 /** Where people send reviews and report mistakes. The forms are in .github/ISSUE_TEMPLATE. */
 export const repository = 'https://github.com/Exisco/openacademy';
 
+/** The id of the YouTube video that invites teachers, shown on /help-review/. Empty means that the page has no video yet. */
+export const teacherVideo: string = '';
+
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */
 export const dataContact: { name: string; email: string } | null = null;
 

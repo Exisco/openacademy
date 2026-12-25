@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
+import { teacherVideo } from '../../src/config/site';
 
 const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html') && !f.startsWith('teachers'));
 const size = (address: string) => statSync(join('dist', address)).size;
@@ -44,4 +45,13 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?lessons\/[^/]+\/index/.test(p)))('%s
   expect(doIt).toBeGreaterThan(0);
   expect(video).toBeGreaterThan(doIt);
   expect(drawIt).toBeGreaterThan(video);
+});
+
+it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows the video for teachers before the steps, once there is one', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const video = html.indexOf('data-video=');
+  if (!teacherVideo) return expect(video).toBe(-1);
+  expect(teacherVideo).toMatch(/^[\w-]{11}$/);
+  expect(video).toBeGreaterThan(0);
+  expect(video).toBeLessThan(html.indexOf('id="github"'));
 });

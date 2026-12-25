@@ -1,0 +1,29 @@
+---
+/**
+ * The video that invites teachers, on /help-review/. Like a lesson's video, it asks nothing of YouTube until someone taps it,
+ * and it starts hidden because it needs a script. The video is in English, so its captions are too.
+ */
+import Icon from './Icon.astro';
+import { speak } from '../config/language';
+interface Props {
+  /** The id at the end of the video's YouTube address. */
+  id: string;
+}
+const { id } = Astro.props;
+const { language, say } = speak(Astro.url);
+const words = say({
+  en: { title: 'Video: how teachers can help', play: 'Watch how you can help', from: 'About two and a half minutes, with captions. The video comes from YouTube and uses the internet. When you tap it, YouTube sees your internet address.' },
+  fil: { title: 'Video: kung paano makakatulong ang mga guro', play: 'Panoorin kung paano ka makakatulong', from: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption. Mula sa YouTube ang video at gumagamit ito ng internet. Kapag pinindot mo ito, makikita ng YouTube ang internet address mo.' },
+  ceb: { title: 'Video: giunsa pagtabang sa mga magtutudlo', play: 'Tan-awa giunsa ka makatabang', from: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption. Gikan sa YouTube ang video ug naggamit kini og internet. Kon pinduton nimo kini, makita sa YouTube ang imong internet address.' },
+});
+---
+<div class="lesson-video no-print mt-6" data-video={id} data-title={words.title} data-language={language} data-captions="en" hidden>
+  <div class="lesson-screen">
+    <button type="button"><Icon name="play" />{words.play}</button>
+  </div>
+  <p class="mt-1 text-xs text-ink-3">{words.from}</p>
+</div>
+<script>
+  import { playOnTap } from '../lessons/player';
+  playOnTap(document.querySelector<HTMLElement>('[data-video]')!);
+</script>
