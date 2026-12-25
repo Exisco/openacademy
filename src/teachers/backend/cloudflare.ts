@@ -1,5 +1,5 @@
 /** The real accounts, on our own server. src/api/teachers.ts enforces everything; this code only asks. */
-import { badInvite, FriendlyError, normaliseCode, type ApprovalLists, type Backend, type Session, type SessionAnswer } from './types';
+import { badInvite, FriendlyError, normaliseCode, type ApprovalLists, type Backend, type DraftToSave, type SavedDraft, type Session, type SessionAnswer } from './types';
 
 const offline = "We can't connect. Check your internet and try again.";
 
@@ -7,7 +7,9 @@ const offline = "We can't connect. Check your internet and try again.";
 async function call<T = void>(method: 'GET' | 'POST', path: string, body?: object, messages: Record<number, string> = {}): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api/teachers/${path}`, { method, body: body && JSON.stringify(body) });
+    const text = body && JSON.stringify(body);
+    // Lets a save finish while a phone closes the page. Browsers refuse this for more than 64 KB, and one letter takes up to 3 bytes.
+    response = await fetch(`/api/teachers/${path}`, { method, body: text, keepalive: !!text && text.length < 21_000 });
   } catch {
     throw new FriendlyError(offline);
   }
@@ -18,7 +20,7 @@ async function call<T = void>(method: 'GET' | 'POST', path: string, body?: objec
 
 const readSession = () => call<SessionAnswer>('GET', 'session');
 
-/** Drafts move to the server in story 6.3 of docs/PLAN.md, and the numbers page after that. The teacher area must stay closed until then. */
+/** The numbers page moves to the server later. */
 const notYet = async () => {
   throw new FriendlyError("This part of the teacher area isn't open yet.");
 };
@@ -33,6 +35,10 @@ export async function connectToCloudflare(): Promise<Backend | null> {
     const session = await readSession();
     if (session.state !== 'closed') notify(session);
   };
+
+  // This page, and who had saved each draft when this page read it.
+  const savedBy = crypto.randomUUID();
+  const openedFrom = new Map<string, string>();
 
   return {
     watchSession(onChange) {
@@ -66,8 +72,17 @@ export async function connectToCloudflare(): Promise<Backend | null> {
       });
       await refresh();
     },
-    listDrafts: notYet,
-    saveDraft: notYet,
+    async listDrafts() {
+      const drafts = await call<SavedDraft[]>('GET', 'drafts');
+      for (const draft of drafts) openedFrom.set(draft.planId, draft.savedBy);
+      return drafts;
+    },
+    saveDraft: (draft) =>
+      call('POST', 'drafts', { ...draft, savedBy, openedFrom: openedFrom.get(draft.planId) } satisfies DraftToSave, {
+        400: "We can't save this. Check that the lesson time is a number, and that no part is too long.",
+        409: 'This lesson has newer changes from another device or tab. Copy anything you want to keep, then reload this page.',
+        423: "This lesson was already sent for review, so it can't be changed. Reload this page to read it.",
+      }),
     readCounts: notYet,
     approvals: {
       list: () => call<ApprovalLists>('GET', 'approvals'),
