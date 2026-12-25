@@ -65,7 +65,7 @@ const commands = {
     if (existsSync(file)) throw new Stop(`${file} already exists. Move it away first if this lesson should replace it.`);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, asFile(found, contributor));
-    console.log(`Saved ${file}. Read it. It shows as not yet reviewed until you fill in its review.`);
+    console.log(`Saved ${file}. Read it. It shows as ready for review until you fill in its review.`);
     if (existsSync(exam)) {
       console.log(`${exam} was already there and is unchanged. Check that its questions still fit this lesson, then commit.`);
       return;

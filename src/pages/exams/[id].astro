@@ -52,21 +52,21 @@ const page = say({
   en: {
     title: `${title}, ${level.name} practice exam`, description: `A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`,
     all: `${level.name} practice exams`, length: `${exam.length} questions${lesson ? ' each time' : ''}`, minutes: `About ${facts.minutes} minutes, no timer`,
-    pending: facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.',
+    pending: facts.aiUse === 'drafted' ? "AI drafted these questions and answers. They are ready for a teacher's review." : "These questions are ready for a teacher's review.",
     privacy: "No name and no account. You can take the exam as many times as you like. This device remembers your marks. When you finish, we add your answers to our totals, so we can make our lessons better. We don't know they are yours.",
     count: 'What we count', about: 'About this exam', ai: 'AI use', curriculum: 'Curriculum', unofficial: 'This is not an official DepEd exam.', print: 'Print this exam',
   },
   fil: {
     title: `${title}, pagsusulit sa ${level.name}`, description: `Libreng pagsusulit sa ${subject.name} para sa ${level.name}. Makikita agad ang marka. Hindi kailangan ng account.`,
     all: `Mga pagsusulit sa ${level.name}`, length: `${exam.length} tanong${lesson ? ' bawat pagsubok' : ''}`, minutes: `Mga ${facts.minutes} minuto, walang orasan`,
-    pending: facts.aiUse === 'drafted' ? 'AI ang sumulat ng mga tanong at sagot na ito, at wala pang gurong sumuri ng mga ito.' : 'Wala pang gurong sumuri ng mga tanong na ito.',
+    pending: facts.aiUse === 'drafted' ? 'AI ang gumawa ng draft ng mga tanong at sagot na ito. Handa na ang mga ito para sa pagsusuri ng guro.' : 'Handa na ang mga tanong na ito para sa pagsusuri ng guro.',
     privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Natatandaan ng device na ito ang mga marka mo. Kapag natapos ka, idinaragdag namin ang mga sagot mo sa aming mga bilang para mapaganda ang mga aralin. Hindi namin alam na sa iyo ang mga iyon.',
     count: 'Ang binibilang namin', about: 'Tungkol sa pagsusulit na ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', unofficial: 'Hindi ito opisyal na pagsusulit ng DepEd.', print: 'I-print ang pagsusulit na ito',
   },
   ceb: {
     title: `${title}, pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
     all: `Mga pasulit sa ${level.name}`, length: `${exam.length} ka pangutana${lesson ? ' matag sulay' : ''}`, minutes: `Mga ${facts.minutes} ka minuto, walay orasan`,
-    pending: facts.aiUse === 'drafted' ? 'AI ang nagsulat niining mga pangutana ug tubag, ug wala pay magtutudlo nga nagsusi niini.' : 'Wala pay magtutudlo nga nagsusi niining mga pangutana.',
+    pending: facts.aiUse === 'drafted' ? 'AI ang naghimo sa draft niining mga pangutana ug tubag. Andam na kini para sa pagsusi sa magtutudlo.' : 'Andam na kining mga pangutana para sa pagsusi sa magtutudlo.',
     privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Mahinumdoman niining device ang imong mga iskor. Inig human nimo, among idugang ang imong mga tubag sa among mga ihap aron mapaayo ang mga leksyon. Wala mi masayod nga imoha kadto.',
     count: 'Ang among giihap', about: 'Mahitungod niining pasulita', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', unofficial: 'Dili kini opisyal nga pasulit sa DepEd.', print: 'I-print kining pasulita',
   },
@@ -180,7 +180,7 @@ const early = level.reading === 'early';
 
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
-      <CreditRows {...named} what="exam" />
+      <CreditRows {...named} />
       <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(exam, siteLanguage)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd>
         <ul>{exam.plans.map((p) => <li><span lang={competencyLanguage(p)}>{p.competency.text}</span> <span class="text-ink-3">{basisIn(siteLanguage, p)}</span></li>)}</ul>

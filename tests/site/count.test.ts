@@ -83,7 +83,7 @@ it('refuses other sites, other methods and text that is not JSON', async () => {
   const body = JSON.stringify({ kind: 'lesson', id: lesson, total: 'started' });
   for (const headers of [{ Origin: 'https://example.com' }, { Origin: 'null' }, undefined]) expect((await send(body, { headers })).status).toBe(403);
   expect((await send('started')).status).toBe(400);
-  // Opened as a link, which must reach our code and not the "can't find that page" page.
+  // Opened as a link, which must reach our code and not the "page not found" page.
   const opened = await fetch(new URL('/api/count', site), { headers: { 'Sec-Fetch-Mode': 'navigate' } });
   expect([opened.status, await opened.text()]).toEqual([405, '']);
   expect((await fetch(new URL('/api/drafts', site))).status).toBe(404);

@@ -28,7 +28,11 @@ it('has no sample people, who belong only in the preview', () => {
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
 });
 
-it.each(pages.filter((p) => /^((fil|ceb)\/)?(lessons|exams)\/[^/]+\/index/.test(p)))('%s says so if AI drafted it', (page) => {
+it.each(pages.filter((p) => /^((fil|ceb)\/)?(lessons|exams)\/[^/]+\/index/.test(p)))('%s says so if AI drafted it, and if a teacher has yet to review it', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  if (/Drafted by|Gumawa ng draft<|Naghimo sa draft</.test(html)) expect(html).toMatch(/not a person|hindi tao|dili tawo/);
+  if (/Drafted by|Gumawa ng draft<|Naghimo sa draft</.test(html)) {
+    const notice = html.match(/<div class="drafter[\s\S]*?<\/div>/)?.[0];
+    expect(notice).toMatch(/our AI helper|aming AI helper|among AI helper/);
+    expect(notice).toMatch(/ready for a teacher|Handa na|Andam na|has checked|Nasuri na|Nasusi na/);
+  }
 });

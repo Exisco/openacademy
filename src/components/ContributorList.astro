@@ -1,5 +1,5 @@
 ---
-/** Everyone with published work. Says so plainly while no teacher has joined yet. */
+/** Everyone with published work. Invites the first teacher while there is none. */
 import { speak } from '../config/language';
 import { countWorks, type Profile } from '../contributors/credits';
 interface Props { profiles: Profile[] }
@@ -9,19 +9,19 @@ const words = say({
   en: {
     title: 'Contributors',
     about: 'The people who write and review our lessons and practice exams, and the AI helper that drafts some of them. Open a name to see their work.',
-    none: 'No teacher has published or reviewed a lesson here yet. The first one will be listed on this page.',
+    none: 'The first teacher to publish or review a lesson will be listed on this page.',
     ask: 'Ask for an invitation', helper: ', our AI helper', drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed',
   },
   fil: {
     title: 'Mga kontribyutor',
     about: 'Ang mga sumusulat at sumusuri ng aming mga aralin at pagsusulit, at ang AI helper na gumagawa ng draft ng ilan sa mga ito. Pumili ng pangalan para makita ang gawa nila.',
-    none: 'Wala pang gurong naglathala o sumuri ng aralin dito. Ililista sa pahinang ito ang una.',
+    none: 'Ililista sa pahinang ito ang unang gurong maglalathala o susuri ng aralin.',
     ask: 'Humingi ng imbitasyon', helper: ', ang aming AI helper', drafted: 'Gumawa ng draft ng', wrote: 'Sumulat ng', reviewed: 'Sumuri ng',
   },
   ceb: {
     title: 'Mga kontribyutor',
     about: 'Ang mga nagsulat ug nagsusi sa among mga leksyon ug pasulit, ug ang AI helper nga naghimo sa draft sa pipila niini. Pagpili og ngalan aron makita ang ilang mga buhat.',
-    none: 'Wala pay magtutudlo nga nakamantala o nakasusi og leksyon dinhi. Ilista niining panida ang una.',
+    none: 'Ilista niining panida ang unang magtutudlo nga magmantala o magsusi og leksyon.',
     ask: 'Pangayo og imbitasyon', helper: ', ang among AI helper', drafted: 'Naghimo og draft sa', wrote: 'Nagsulat og', reviewed: 'Nagsusi og',
   },
 });
