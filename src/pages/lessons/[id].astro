@@ -89,9 +89,9 @@ const reviewed = facts.review.status === 'approved';
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
       </div>
       <div class="lesson-move no-print">
-        <button type="button" id="step-back" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
+        <button type="button" id="step-back" aria-keyshortcuts="ArrowLeft" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
         <button type="button" id="step-again" class="btn btn-ghost" hidden>{ui.again}</button>
-        <button type="button" id="step-next" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
+        <button type="button" id="step-next" aria-keyshortcuts="ArrowRight" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
         <button type="button" id="step-done" class="btn" hidden>{ui.close}</button>
       </div>
     </div>
