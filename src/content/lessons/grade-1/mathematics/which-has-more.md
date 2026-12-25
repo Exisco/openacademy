@@ -6,7 +6,7 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
-youtube: "o7z1dYWA9gw"
+youtube: "r4nb2yLy4h4"
 ---
 
 ## Objective
