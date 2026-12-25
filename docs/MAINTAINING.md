@@ -26,6 +26,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
+| The GitHub account that writes to new reviewers | `iyanski` in `src/pages/help-review.astro` and `.github/ISSUE_TEMPLATE/3-reviewer.yml` |
 | The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
 
 ## Put the site online
@@ -147,7 +148,7 @@ Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/opena
 
 GitHub drops a label that doesn't exist, without a warning, so change the form when you rename one.
 
-- **A new reviewer**: confirm in private that they teach. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and add them to `src/review/reviewers.yaml` with the grades, subjects and languages they know. That links their GitHub username to their public name, where everyone can see it, so check that they are happy with that. What they approved while they waited counts from then on.
+- **A new reviewer**: confirm that they teach in a direct message, in a chat you already have with them. GitHub has no private messages, so if you don't know them, comment on their issue with an email address where they can write to you. The owner does this from the account `iyanski`, which the guide and the form name, so that nobody else can pose as us. Everyone can read that address, so use one that you don't mind being public. Either way, ask for their GitHub username in private, and check that it matches the one on the issue. Never ask for a licence number, here or in private, and never for a school or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and add them to `src/review/reviewers.yaml` with the grades, subjects and languages they know. That links their GitHub username to their public name, where everyone can see it, so check that they are happy with that. What they approved while they waited counts from then on.
 - **Changes asked for**: [the daily run](#the-daily-run) drafts them for confirmed teachers. For anyone else, read the issue first, then add `fix it`, or leave it to a confirmed teacher of that grade, subject and language, who can comment `/fix`. Merge the correction once it has the label `approved`, or once you're happy with it yourself if it came from a mistake report.
 - **Approved, in the form or by a comment that starts with `/approve` or says only "Approve"**: GitHub opens a pull request that adds the teacher's name and the date. Press **Approve workflows to run** on it, and merge it when its checks pass. If you decide against it, close it.
 - **Stop**: if the lesson was already approved, set it back to `status: pending` first, and fix it after.

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Families trust the words "Reviewed by", so a person on our team first confirms that each reviewer teaches. We reply here and arrange that with you in private. | Kinukumpirma muna namin na guro ang bawat tagasuri. Sasagot kami rito at pribado naming aayusin iyon kasama mo.
+        Families trust the words "Reviewed by", so a person on our team first confirms that each reviewer teaches. If you already chat with someone on our team, send them your GitHub username there. If you're new to us, iyanski, who leads our team, replies here with an email address. Write to us there, and keep private details out of your replies here. | Kinukumpirma muna namin na guro ang bawat tagasuri. Kung may ka-chat ka na sa aming team, ipadala roon ang GitHub username mo. Kung bago ka sa amin, sasagot dito si iyanski, na namumuno sa aming team, at magbibigay ng email address. Doon ka sumulat sa amin, at huwag maglagay ng pribadong detalye sa mga sagot mo rito.
 
         **Everyone can read what you write here.** Please leave out your school, licence number, phone number and email.
   - type: textarea
