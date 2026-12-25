@@ -1,0 +1,43 @@
+# The site links here with the lesson filled in, by the ids below: see src/review/issues.ts.
+name: Report a mistake
+description: Something in a lesson or its exam is wrong or unclear. Anyone can tell us.
+title: "Mistake: "
+labels: [mistake]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. Write in English, Filipino or Cebuano. | Salamat! Puwede kang sumulat sa Ingles, Filipino o Cebuano.
+
+        **Everyone can read what you write here.** Please leave out phone numbers, emails, and the names or photos of children.
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson?
+      description: "Its title and grade, or its address. | Pamagat at grade ng aralin, o ang address nito."
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is the mistake?
+      description: "Nasaan ang mali?"
+      options:
+        - In the lesson
+        - In the practice exam
+        - In the video
+        - Somewhere else
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: "Copy the sentence or question, so that we can find it. | Kopyahin ang pangungusap o tanong para mahanap namin."
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+      description: "If you know. | Kung alam mo."

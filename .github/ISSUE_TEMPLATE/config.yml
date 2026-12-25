@@ -1,0 +1,6 @@
+# Blank issues stay on, for anything about the site's code.
+blank_issues_enabled: true
+contact_links:
+  - name: How to review a lesson
+    url: https://openacademy.ian-09e.workers.dev/help-review/
+    about: New to GitHub? This page takes you through it step by step, in English, Filipino or Cebuano.

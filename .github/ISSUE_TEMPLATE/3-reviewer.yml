@@ -1,0 +1,35 @@
+name: Become a confirmed reviewer
+description: For teachers. Once we have confirmed that you teach, your approval marks a lesson as reviewed.
+title: "New reviewer"
+labels: [new reviewer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Families trust the words "Reviewed by", so a person on our team first confirms that each reviewer teaches. We reply here and arrange that with you in private. | Kinukumpirma muna namin na guro ang bawat tagasuri. Sasagot kami rito at pribado naming aayusin iyon kasama mo.
+
+        **Everyone can read what you write here.** Please leave out your school, licence number, phone number and email.
+  - type: textarea
+    id: teaches
+    attributes:
+      label: Which grades and subjects do you know well?
+      description: "Aling mga grade at asignatura ang alam na alam mo?"
+      placeholder: Grades 1 and 2, Mathematics and Filipino
+    validations:
+      required: true
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: Which languages can you check?
+      description: "Aling mga wika ang kaya mong suriin?"
+      options:
+        - label: English
+        - label: Filipino
+        - label: Cebuano
+  - type: input
+    id: public-name
+    attributes:
+      label: The name to show on lessons you approve
+      description: "It can be a pen name. People can still see your GitHub username on this page. | Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
+    validations:
+      required: true
