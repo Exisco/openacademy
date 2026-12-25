@@ -7,4 +7,11 @@
 #   levels: [grade-1, grade-2]
 #   subjects: [mathematics, science]
 #   languages: [en, fil]              # languages of the lessons they can check
-[]
+
+# For the demo in the how-to video. Edit or remove this entry after it.
+- github: iyanski
+  githubId: 4047
+  contributor: ian
+  levels: [grade-1]
+  subjects: [mathematics]
+  languages: [en]
