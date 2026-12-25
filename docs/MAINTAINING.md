@@ -145,7 +145,7 @@ npm run video -- publish which-has-more                       # once the lesson'
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day.
 
-**The Short** is a puzzle of about 17 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
+**The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
 `short` needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`. You can upload a video or a Short alone: `upload` tells them apart by their shape.
 
