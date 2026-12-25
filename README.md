@@ -91,7 +91,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. The [privacy notice](#privacy-notice) must be ready first, and it promises to close an account when someone asks, which nothing does yet.
+Don't do this yet. The [privacy notice](#privacy-notice) must be ready first.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
@@ -134,6 +134,8 @@ The same page pauses a teacher who shouldn't write any more. A paused teacher ca
 Drafts save as the teacher types, and open on any device they log in on. A page left open on another device can't write over newer work: it asks the teacher to reload. Once sent for review, a lesson is locked until you return it.
 
 To log in, a teacher types their email at `/teachers/#login` and opens the link we send. It works once, for 15 minutes. If our emails don't reach someone, run `npm run accounts -- login-link <email>` and send them the link it prints. That one works for one hour.
+
+If someone asks you to close their account or delete their request, check that the message really comes from them. Then run `npm run accounts -- close <email>`. It shows what we keep about them, and deletes it only when you add `--yes`. The privacy notice gives you 30 days to do it. An invitation you sent from your own mailbox stays there until you delete it.
 
 Nothing a teacher writes appears on the site by itself. These commands read lessons sent for review from the live database. Run `npx wrangler login` once first:
 

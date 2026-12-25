@@ -150,7 +150,7 @@ Also add these controls:
 
 - Delete a request after 90 days without an answer. Approving or declining deletes it, as today. (Done.)
 - Delete an invitation 30 days after it is used or expires. (Done.)
-- Give the admin script a command that closes an account. It deletes the login, profile, sessions and drafts.
+- Give the owner a command that closes an account. It deletes the login, profile, sessions, drafts, requests and codes. (Done: `npm run accounts -- close`.)
 - Delete ended sessions and old login links. (Done.)
 - Store no IP address or browser name with a session. Better Auth has a column for each and fills them in by default.
 - Keep names and email addresses out of the logs, as above.
