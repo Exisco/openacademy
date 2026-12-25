@@ -115,10 +115,15 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15', 'groups cap 5 3', 'row 5 3', 'bar 18 ? = 52', 'bar 18 34 = ?', 'bar 5 5 5 = ?', 'compare Ana 45 Ben 28 = ?', 'compare Ana 45 Ben ? = 17'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
+});
+
+it('a bar never gives away the number to find', () => {
+  expect(renderPicture('bar 18 ? = 52', 'en')).not.toContain('34');
+  expect(renderPicture('compare Ana 45 Ben 28 = ?', 'en')).not.toContain('>17<');
 });
 
 describe('reading aloud', () => {

@@ -67,6 +67,7 @@ export const lessonCompetencies: Record<string, string> = {
   'skip-counting': 'g2-math-t1-07',
   'ordinal-numbers': 'g2-math-t1-09',
   'how-tall-is-my-plant': 'g2-math-t2-04',
+  'draw-a-bar': 'g2-math-t2-07',
   'words-that-rhyme': 'g2-english-t1-01',
   'from-egg-to-butterfly': 'g2-english-t1-21',
   'words-for-finding-out': 'g2-english-t3-07',
