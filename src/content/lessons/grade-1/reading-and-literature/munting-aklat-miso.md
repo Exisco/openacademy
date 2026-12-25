@@ -66,7 +66,7 @@ Sasama si Miso.
 
 **Tapos na ang aklat. Nabasa mo ito!**
 
-Ang **maamo** ay mabait at hindi nangangagat. Alaga ni Omi si Miso.
+Ang **maamo** ay mabait at hindi mabangis. Alaga ni Omi si Miso. Magtanong muna sa matanda bago lumapit sa aso.
 
 ## Worked examples
 
@@ -114,6 +114,16 @@ boxes ma-a-mo
 
 ### Halimbawa 5
 
+Palitan ang isang tunog para makagawa ng bagong salita.
+
+Basahin: **ama**
+
+Palitan ng /o/ ang huling tunog.
+
+/a/ /m/ /o/ ... **amo**!
+
+### Halimbawa 6
+
 Hanapin ang mali.
 
 Nakita ni Sami ang salitang **oso**. Ang basa niya ay "aso".
@@ -127,7 +137,11 @@ Tingnan ang unang letra. Ito ay **o**. Ang tunog ay /o/.
 Gumawa ng sarili mong munting aklat.
 
 1. Itupi ang papel nang dalawang beses para magkaroon ng apat na bahagi.
-2. Isulat ang isa sa bawat bahagi: **Si Omi.** **"Oso! Oso!"** **Si Miso!** **Sasama si Miso.**
+2. Sumulat ng isang pangungusap sa bawat bahagi. Sundin ang ayos na ito:
+   - Si Omi.
+   - "Oso! Oso!"
+   - Si Miso!
+   - Sasama si Miso.
 3. Iguhit ang nangyari sa bawat bahagi.
 4. Basahin ang aklat mo sa isang kasama sa bahay.
 
@@ -162,6 +176,6 @@ Sabihin ang tunog ng letra at hindi ang pangalan nito. Ang tunog ng m ay "mmm". 
 
 Basahin ulit ang aklat bukas at sa makalawa. Bumibilis at sumasaya ang pagbasa sa bawat ulit. Pagkatapos, basahan siya ng mas mahabang kuwento. Masarap ding makinig.
 
-Alaga ni Omi si Miso. Ipaalala sa bata na magtanong muna sa matanda bago lumapit sa asong hindi niya kilala.
+Alaga ni Omi si Miso. Ipaalala sa bata na puwede pa ring mangagat ang maamong aso kapag nagulat o nasaktan.
 
 Bagong likha ang munting aklat na ito. Kathang-isip sina Omi, Miso at Sami.

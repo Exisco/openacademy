@@ -43,17 +43,17 @@ concepts:
         choices: ["Pagkatapos ng \"naglaro\"", "Pagkatapos ng \"ulan\"", "Pagkatapos ng \"Ben\""]
         answer: "Pagkatapos ng \"ulan\""
         why: "Nasa pagitan ng \"ulan\" at \"naglaro\" ang kuwit."
-      - ask: "Alin ang babasahin na parang nagtatanong?"
+      - ask: "Kulang ng bantas ang dulo nito: \"Kuya, puwede ba akong sumama\" Hinihintay ng bata ang sagot ni Kuya. Anong bantas ang ilalagay?"
         level: hard
-        choices: ["Kumain ka na!", "Kumain na ako.", "Kumain ka na ba?"]
-        answer: "Kumain ka na ba?"
-        why: "May ? sa dulo ng \"Kumain ka na ba?\""
+        choices: ["!", ",", "?"]
+        answer: "?"
+        why: "Nagtatanong ang bata, kaya ? ang ilalagay sa dulo."
       - ask: "Basahin: \"Tahan na,\" bulong ni Lola. Paano babasahin ang sinabi ni Lola?"
         level: hard
         choices: ["Mahina at malambing", "Malakas at galit", "Mabilis at pasigaw"]
         answer: "Mahina at malambing"
         why: "Bumulong si Lola, kaya mahina ang boses niya."
-      - ask: "Alin ang mas malinaw na pagbasa? Ang / ang nagsasabi kung saan hihinto."
+      - ask: "Alin ang mas malinaw na pagbasa? Huminto kapag nakita mo ang guhit na ito: /"
         level: hard
         choices: ["Umakyat si Matsing / sa puno.", "Umakyat si / Matsing sa / puno.", "Umakyat / si / Matsing / sa / puno."]
         answer: "Umakyat si Matsing / sa puno."
@@ -86,27 +86,32 @@ concepts:
         answer: "si Matsing"
         why: "Ayaw magbigay ni Matsing ng saging."
       - ask: "Bakit tumubo ang tanim ni Pagong?"
-        level: hard
+        level: easy
         choices: ["May dahon ito", "Mas malaki ito", "May ugat ito"]
         answer: "May ugat ito"
         why: "Kinuha ni Pagong ang ibaba, na may ugat."
+      - ask: "Paano kung ang ibaba ang kinuha ni Matsing?"
+        level: hard
+        choices: ["Tutubo ang tanim niya", "Malalanta ang tanim niya", "Lulutang ang tanim niya"]
+        answer: "Tutubo ang tanim niya"
+        why: "May ugat ang ibaba, kaya tutubo ito."
       - ask: "Bakit sinabi ni Pagong na gusto niya sa kahon?"
         level: hard
-        choices: ["Para lokohin si Matsing", "Para matulog doon", "Para itago ang saging"]
+        choices: ["Para matulog doon", "Para lokohin si Matsing", "Para itago ang saging"]
         answer: "Para lokohin si Matsing"
         why: "Gusto ni Pagong na itapon siya ni Matsing sa ilog."
       - ask: "Aling salita ang bagay kay Matsing noong kinain niya ang lahat ng saging?"
         level: hard
-        choices: ["mapagbigay", "sakim", "mahiyain"]
+        choices: ["sakim", "mapagbigay", "mahiyain"]
         answer: "sakim"
         why: "Hindi niya binigyan si Pagong, kaya sakim siya."
       - ask: "Bakit tumawa si Pagong sa dulo?"
         level: hard
-        choices: ["Nakauwi siya sa ilog", "Nakakain siya ng saging", "Nadulas si Matsing"]
+        choices: ["Nakakain siya ng saging", "Nadulas si Matsing", "Nakauwi siya sa ilog"]
         answer: "Nakauwi siya sa ilog"
         why: "Sa ilog siya nakatira, kaya doon niya gustong mapunta."
       - ask: "Alin ang huling nangyari?"
         level: hard
-        choices: ["Nakatulog si Matsing sa puno", "Nalanta ang tanim ni Matsing", "Itinapon ni Matsing si Pagong sa ilog"]
+        choices: ["Nakatulog si Matsing sa puno", "Itinapon ni Matsing si Pagong sa ilog", "Nalanta ang tanim ni Matsing"]
         answer: "Itinapon ni Matsing si Pagong sa ilog"
         why: "Nalanta muna ang tanim, saka nakatulog si Matsing. Sa ilog nagtapos ang kuwento."

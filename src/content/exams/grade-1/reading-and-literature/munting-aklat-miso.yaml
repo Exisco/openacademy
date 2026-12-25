@@ -95,18 +95,18 @@ concepts:
         choices: ["\"Oso! Oso!\"", "\"Sama, Miso!\"", "\"Sasama si Miso.\""]
         answer: "\"Oso! Oso!\""
         why: "Nasa Pahina 2 ang \"Oso! Oso!\" Nasa huli ang dalawa."
-      - ask: "Ano ang nangyari sa dulo ng aklat?"
+      - ask: "Ano ang sabi sa dulo ng aklat?"
         level: hard
-        choices: ["Umalis ang oso", "Sumama si Miso kay Omi", "Natulog si Omi"]
-        answer: "Sumama si Miso kay Omi"
+        choices: ["Aalis ang oso", "Sasama si Miso", "Matutulog si Omi"]
+        answer: "Sasama si Miso"
         why: "Sabi sa huling pahina: \"Sasama si Miso.\""
-      - ask: "Bakit hindi na natakot si Omi?"
+      - ask: "Akala ni Omi, may oso. Bakit hindi na siya takot ngayon?"
         level: hard
         choices: ["Nakita niyang si Miso ito", "Umalis na ang oso", "May dala siyang mais"]
         answer: "Nakita niyang si Miso ito"
         why: "Hindi pala ito oso. Si Miso ito, at maamo siya."
-      - ask: "Alin ang totoo sa aklat?"
+      - ask: "Bakit sinabi ni Omi ang \"Sama, Miso!\"?"
         level: hard
-        choices: ["Aso si Omi", "Oso si Miso", "Aso si Miso"]
-        answer: "Aso si Miso"
-        why: "Aso si Miso. Akala lang ni Omi ay oso siya."
+        choices: ["Takot siya kay Miso", "Gusto niyang matulog", "Gusto niyang kasama si Miso"]
+        answer: "Gusto niyang kasama si Miso"
+        why: "Alaga ni Omi si Miso, at maamo ito. Gusto niya itong isama."

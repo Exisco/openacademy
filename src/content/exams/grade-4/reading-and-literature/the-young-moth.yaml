@@ -48,7 +48,7 @@ concepts:
         choices: ["Stop reading Spanish books", "Put out the lamp every night", "Listen when someone warns him"]
         answer: "Listen when someone warns him"
         why: "The young moth did not listen to the warning, and it was in danger."
-      - ask: "Why did José feel sorry for the moth but not blame it?"
+      - ask: "Why did José not blame the moth?"
         level: hard
         choices: ["He also found the light beautiful", "He had told it to fly there", "He did not see what happened"]
         answer: "He also found the light beautiful"
@@ -72,9 +72,9 @@ concepts:
         why: "She warns him about getting burned."
       - ask: "Where can you look for clues about a motive?"
         level: easy
-        choices: ["In what the character says, thinks and feels", "Only in the title of the story", "Only in the number of pages"]
-        answer: "In what the character says, thinks and feels"
-        why: "What a character says, thinks and feels helps you work out why."
+        choices: ["In what the character says, does, thinks and feels", "Only in the title of the story", "Only in the number of pages"]
+        answer: "In what the character says, does, thinks and feels"
+        why: "What a character says, does, thinks and feels helps you work out why."
       - ask: "Which sentence shows that José kept thinking about the moth?"
         level: easy
         choices: ["The whole house was asleep.", "José lay awake for a long time.", "His mother took the book."]
@@ -85,9 +85,19 @@ concepts:
         choices: ["The moth was a boy, because boys like lamps.", "The moth was hungry, because all moths are hungry.", "The moth loved the light, because it called it beautiful."]
         answer: "The moth loved the light, because it called it beautiful."
         why: "The moth says that the light is beautiful. The story says nothing about the other two."
+      - ask: "Lito says, \"The moth was foolish.\" Which clue supports him best?"
+        level: easy
+        choices: ["The lamp used coconut oil", "The story was read in Tagalog", "The old moth had warned it"]
+        answer: "The old moth had warned it"
+        why: "The young moth had been warned, but it still flew closer."
+      - ask: "Paolo says, \"José's mother was angry about the lamp.\" What is wrong with his answer?"
+        level: easy
+        choices: ["The story gives no clue for it", "It is too short", "It uses too many clues"]
+        answer: "The story gives no clue for it"
+        why: "The story never says that she was angry about the lamp. Paolo is guessing."
       - ask: "Read this.\n\n> Ana practiced the song every night. On the day of the show, her hands shook, but she walked onto the stage.\n\nWhich clue shows that Ana was nervous?"
         level: hard
-        choices: ["She practiced every night", "She walked onto the stage", "Her hands shook"]
+        choices: ["She practiced every night", "Her hands shook", "She walked onto the stage"]
         answer: "Her hands shook"
         why: "Shaking hands are a sign of being nervous."
       - ask: "Read this.\n\n> Ben said that he did not mind losing. Then he kicked a stone and walked home without his friends.\n\nWhat do the clues tell you?"
@@ -95,18 +105,18 @@ concepts:
         choices: ["Ben did mind losing", "Ben was happy to lose", "Ben had won the game"]
         answer: "Ben did mind losing"
         why: "What he did does not match what he said. Kicking a stone and leaving alone show that he was upset."
-      - ask: "Lito says, \"The moth was foolish.\" Which clue supports him best?"
+      - ask: "Read this.\n\n> Nena saved her coins for weeks. At the store, she looked at the toy car for a long time. Then she bought medicine for Lolo.\n\nWhich clue shows that Nena wanted the toy car?"
         level: hard
-        choices: ["The lamp used coconut oil", "The old moth had warned it", "The story was read in Tagalog"]
-        answer: "The old moth had warned it"
-        why: "The young moth had been warned, but it still flew closer."
+        choices: ["She bought medicine for Lolo", "She went to the store", "She looked at it for a long time"]
+        answer: "She looked at it for a long time"
+        why: "Looking at something for a long time is a sign of wanting it."
       - ask: "Amina says, \"I understand the moth.\" Which clue supports her best?"
         level: hard
-        choices: ["The light really was beautiful", "The house was asleep", "The book was old"]
+        choices: ["The house was asleep", "The light really was beautiful", "The book was old"]
         answer: "The light really was beautiful"
         why: "The beautiful light explains why the moth went near it."
-      - ask: "Paolo says, \"José's mother was angry about the lamp.\" What is wrong with his answer?"
+      - ask: "Read this.\n\n> Omar woke up before the sun. He swept the yard and filled the water jars. When Nanay came out, he smiled and said nothing.\n\nWhich answer is supported by the clues?"
         level: hard
-        choices: ["It is too short", "It uses too many clues", "The story gives no clue for it"]
-        answer: "The story gives no clue for it"
-        why: "The story never says that she was angry about the lamp. Paolo is guessing."
+        choices: ["Omar was angry with Nanay", "Omar wanted to go back to sleep", "Omar wanted to surprise Nanay"]
+        answer: "Omar wanted to surprise Nanay"
+        why: "He did the work early, then smiled and kept quiet. These are clues of a happy surprise."

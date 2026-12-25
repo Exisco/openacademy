@@ -25,7 +25,7 @@ Sinasabi ng mga bantas kung paano magbasa.
 | Kuwit **,** | Huminto nang sandali. |
 | Tuldok **.** | Huminto at huminga. |
 | Tandang pananong **?** | Basahin na parang nagtatanong. |
-| Tandang padamdam **!** | Lakasan ang damdamin. |
+| Tandang padamdam **!** | Basahin nang may matinding damdamin, tulad ng tuwa, galit o gulat. |
 | Panipi **" "** | May nagsasalita. Gamitin ang boses niya. |
 
 Pakinggan muna ang kuwento. Pagkatapos, ikaw naman ang magbasa.

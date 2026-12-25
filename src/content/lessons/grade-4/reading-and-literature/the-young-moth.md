@@ -43,7 +43,7 @@ José lay awake for a long time. He felt sorry for the moth, but he did not blam
 The reason why a character does something is called a **motive**. A story does not always tell you the motive. You can work it out in three steps.
 
 1. **What** did the character do?
-2. **Which words** in the story are clues? Look at what the character says, thinks and feels.
+2. **Which words** in the story are clues? Look at what the character says, does, thinks and feels, and at what is happening around them.
 3. **Why?** Join them: "___ because ___. I know this because the story says ___."
 
 ## Worked examples
@@ -72,7 +72,7 @@ The young moth flew closer because it loved the light. I know this because it co
 
 Clue: "so that he would understand."
 
-She wanted José to enjoy the story and learn from it. She changed the language to help him.
+She read in Tagalog because she wanted José to understand the story. I know this because the story says that he knew only a little Spanish.
 
 ### Example 4
 
@@ -128,6 +128,6 @@ Read the story aloud once, then let the child read it. Talk about it as you woul
 
 The moth dies in this story. If the child is sad, say that José felt sad too, and that this is one reason he remembered it.
 
-Remind the child to stay away from lamps, candles and stoves, and to call an adult if there is a fire.
+Remind the child to stay away from lamps, candles and stoves. If there is a fire, the child should get out of the house right away, tell an adult, and not go back inside.
 
 José Rizal told this memory in his own account of his student days, which was published in English in 1918 as Rizal's Own Story of His Life. The words here are new, and so are the lines that the moths say. Lito, Amina and Paolo are made up.
