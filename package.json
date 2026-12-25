@@ -16,6 +16,7 @@
     "test:rules": "firebase emulators:exec --only firestore --project demo-openacademy 'vitest run tests/rules'",
     "test:site": "astro build && vitest run tests/site",
     "test:undo": "node scripts/test-undo.mjs",
+    "check:lessons": "node scripts/check-lessons.mjs",
     "admin": "node scripts/admin.mjs",
     "accounts": "node scripts/accounts.mjs",
     "deploy": "npm test && npm run test:site && wrangler d1 migrations apply openacademy --remote && wrangler deploy",

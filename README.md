@@ -28,6 +28,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
+| What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` holds the rules that still have to move there |
@@ -169,6 +170,31 @@ review:
 ```
 
 Everyone on the list is shown on the lesson with the date. The writer can't be on it.
+
+### The AI check
+
+When a pull request adds or changes a lesson or exam, four AI agents read it before you do:
+
+1. One works out every exam question without seeing the key. The script compares its answers with the key.
+2. One checks accuracy and safety.
+3. One checks competency, age fit, language and cultural sensitivity.
+4. The approver looks again at everything the others say must be fixed, and drops what is mistaken.
+
+The first three can't see each other's answers, and none of them sees how the lesson was written. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
+
+The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. A new push is checked again, and only changed lessons are read again. A person still merges.
+
+It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "not yet reviewed", and no AI may be added to a lesson's `reviewers`.
+
+To turn it on, once:
+
+1. On a computer with Claude Code, run `claude setup-token` and copy the token. The check then uses that person's Claude plan and its limits, not a paid API key.
+2. On GitHub, open **Settings > Secrets and variables > Actions > New repository secret**. Name it `CLAUDE_CODE_OAUTH_TOKEN` and paste the token. Keep it out of this repository, chat and email.
+3. Open **Settings > Actions > General**, turn on **Allow GitHub Actions to create and approve pull requests**, and save. If it is greyed out, turn it on in the organization's settings first.
+
+Without the token, the check says so and stops. It can't check pull requests from other people's copies of the repository, because GitHub gives those no secrets.
+
+To check lessons on your computer before you open a pull request, run `npm run check:lessons`. Name a lesson to check it even if it hasn't changed: `npm run check:lessons -- grade-1/mathematics/count-to-100`. Where Claude Code isn't signed in, add `--by-hand`. It writes each prompt to a file, for you to give to an agent that hasn't seen the lesson. Run it again after each round, until it prints the result.
 
 ### Lesson and exam numbers
 
