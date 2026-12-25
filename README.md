@@ -100,7 +100,7 @@ For a long work, such as a novel, retell a scene of one or two pages that makes 
 
 ### Add a video to a lesson
 
-A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository. Only maintainers can [upload to the OpenAcademy channel](docs/MAINTAINING.md#upload-a-lesson-video).
+A lesson can have one video, shown at the top of its explanation. In a mathematics lesson it comes after `### 1. Do it`, so that children try real things before they watch. It lives on YouTube, not in this repository. Only maintainers can [upload to the OpenAcademy channel](docs/MAINTAINING.md#upload-a-lesson-video).
 
 To add one from a channel of your own, upload it on YouTube. Choose **Yes, it's made for kids** under **Audience**, and leave **Allow embedding** on. **Unlisted** plays on the site, but **Private** doesn't. Then add the 11 characters that name the video to the top of the lesson's file, in quotes: `https://youtu.be/AbCdEfGh123` becomes `youtube: "AbCdEfGh123"`.
 

@@ -44,6 +44,10 @@ const fullBook = fullBooks[plan.id];
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
+/** A mathematics lesson starts with real things, so its video, which starts at the drawing, waits until after "1. Do it". */
+const videoAt = Math.max(0, parts.explanation.search(/^### 2\. Draw it$/m));
+const beforeVideo = renderLessonText(parts.explanation.slice(0, videoAt), plan.language);
+const afterVideo = renderLessonText(parts.explanation.slice(videoAt), plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
   ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Kailangan ng device na ito ng boses na Filipino para mabasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Huminto ang pagbasa nang malakas. Subukan ulit.' }
@@ -76,7 +80,9 @@ const reviewed = facts.review.status === 'approved';
       </div>
       <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube
+          ? <div class="lesson-text"><Fragment set:html={beforeVideo} /><LessonVideo id={facts.youtube} title={plan.title} language={plan.language} /><Fragment set:html={afterVideo} /></div>
+          : <div class="lesson-text" set:html={html(key)} />}</section>
       ))}
       <section class="lesson-part" data-step>
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>
