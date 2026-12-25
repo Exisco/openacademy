@@ -206,9 +206,23 @@ Writers and reviewers each have one file in `src/content/contributors/`, such as
 name: Their Public Name
 ```
 
-Ask each person which name they want shown. It can be a pen name. If it is, name the file after the pen name too, because the file name is part of their page's address, and keep the real name out of commit messages. The file holds nothing else, so emails, licence numbers and schools stay private.
+Ask each person which name they want shown. It can be a pen name. If it is, name the file after the pen name too, because the file name is part of their page's address, and keep the real name out of commit messages. Emails, licence numbers and schools stay private, so never add them.
 
-Lessons and exams refer to people by file name, without `.yaml`. Each person's page at `/contributors/` then lists what they wrote and reviewed. Someone with no published work yet isn't listed.
+A lesson or exam names only its writer and the teachers who approved it as it is now. Thank people for the rest in their own file:
+
+```yaml
+name: Their Public Name
+helped:
+  - lesson: count-to-100       # its id in src/curriculum/catalogue.ts
+    part: exam                 # or lesson
+    did: asked-for-changes     # or reported-a-mistake, or approved-earlier
+    date: 2027-01-15           # when they sent it
+    issue: 123                 # where, if it was on GitHub. The site doesn't show it
+```
+
+Anyone can be thanked for a correction, also someone we haven't confirmed as a teacher, but only if they gave a name to show. Maintainers can see [when to add an entry](docs/MAINTAINING.md#thank-people-for-corrections).
+
+Lessons and exams refer to people by file name, without `.yaml`. Each person's page at `/contributors/` then lists what they wrote, reviewed and helped improve. Someone with no published work yet isn't listed.
 
 **Mulat** (`mulat.yaml`, `ai: true`) is the tarsier that stands for the AI. Anything the AI drafts has `author: mulat` and `aiUse: drafted`, and its page then says that Mulat is an AI helper and whether a teacher has checked the work. Mulat can't be listed as a reviewer. The pictures are `public/mulat.svg` and `public/mulat-face.svg`.
 

@@ -12,6 +12,13 @@ const work = (title: string, level: string, author: string, review: Work['credit
 describe('contributor files', () => {
   const accepted = (value: object) => contributorSchema.safeParse(value).success;
   it('need only a public name', () => expect(accepted({ name: 'Pen Name' })).toBe(true));
+  it('take what the person helped improve, once each', () => {
+    const help = { lesson: 'count-to-100', part: 'exam', did: 'asked-for-changes', date: '2027-01-15', issue: 123 };
+    expect(accepted({ name: 'Ana', helped: [help, { ...help, part: 'lesson' }] })).toBe(true);
+    expect(accepted({ name: 'Ana', helped: [help, help] })).toBe(false);
+    expect(accepted({ name: 'Ana', helped: [{ ...help, github: 'ana' }] })).toBe(false);
+    expect(accepted({ name: 'Mulat', ai: true, helped: [help] })).toBe(false);
+  });
   it.each([{ name: ' ' }, { name: 'ana@example.com' }, { name: 'Ana', email: 'ana@example.com' }, { name: 'Ana', licence: '123' }, { name: 'Ana', school: 'X' }])('refuse %o', (value) =>
     expect(accepted(value)).toBe(false));
 });
@@ -47,6 +54,22 @@ describe('profiles', () => {
   it('keep what a person wrote apart from what they reviewed', () => {
     expect(profiles[0].wrote.map((w) => w.title)).toEqual(['Mine']);
     expect(profiles[0].reviewed.map((r) => r.work.title)).toEqual(['Earlier', 'Later']);
+  });
+  it('list what someone helped improve, newest first, even with nothing else to their name', () => {
+    const day = (n: number) => new Date(Date.UTC(2027, 0, n));
+    const count = { ...work('Count', 'grade-1', 'team'), lesson: 'count' };
+    const exam = { ...work('Count', 'grade-1', 'team', undefined, 'exam'), lesson: 'count' };
+    const helper = (helped: Contributor['helped']) => profilesFrom([count, exam], [person('team', true), { ...person('new'), helped }])[0];
+    const { person: { id }, reviewed, helped } = helper([
+      { lesson: 'count', part: 'lesson', did: 'reported-a-mistake', date: day(1) },
+      { lesson: 'count', part: 'exam', did: 'asked-for-changes', date: day(3) },
+      { lesson: 'count', part: 'lesson', did: 'approved-earlier', date: day(2) },
+    ]);
+    expect(id).toBe('new');
+    expect(reviewed).toEqual([]);
+    expect(helped.map((h) => [h.work.kind, h.did])).toEqual([['exam', 'asked-for-changes'], ['lesson', 'approved-earlier'], ['lesson', 'reported-a-mistake']]);
+    expect(countWorks(helped.map((h) => h.work))).toBe('1 lesson and 1 exam');
+    expect(() => helper([{ lesson: 'gone', part: 'exam', did: 'asked-for-changes', date: day(1) }])).toThrow("isn't published");
   });
   it('order written work by grade', () => expect(profiles[2].wrote.map((w) => w.title)).toEqual(['Earlier', 'Later']));
   it('count lessons and exams', () => {
