@@ -2,6 +2,7 @@
 /**
  * A lesson's video, which plays from YouTube. Nothing is asked of YouTube until someone taps the button:
  * /privacy/ and /what-we-count/ promise that. Starts hidden, because it needs src/lessons/video.ts.
+ * The note is a div, because the Listen button reads every p in a lesson aloud.
  */
 import Icon from './Icon.astro';
 import type { Language } from '../curriculum/levels';
@@ -20,7 +21,7 @@ const words = language === 'fil'
   <div class="lesson-screen">
     <button type="button"><Icon name="play" />{words.play}</button>
   </div>
-  <p class="mt-1 text-xs text-ink-3">{words.from}</p>
+  <div class="mt-1 font-sans text-xs text-ink-3">{words.from}</div>
 </div>
 <script>
   import '../lessons/video';
