@@ -1,0 +1,154 @@
+/**
+ * Uploads a lesson's video to YouTube, for `npm run video` (scripts/video.mjs). It uses YouTube's own API:
+ * https://developers.google.com/youtube/v3/docs/videos/insert
+ */
+import { getPlannedLesson, getSubject, type PlannedLesson } from '../curriculum/catalogue.ts';
+import { getLevel, type Language } from '../curriculum/levels.ts';
+
+type Fetch = typeof fetch;
+
+/** A problem to tell the person in plain words, without a stack trace. */
+export class Stop extends Error {}
+
+/** Lets us add videos to the channel, and nothing else on the account. */
+export const scope = 'https://www.googleapis.com/auth/youtube.upload';
+const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
+const tokenAddress = 'https://oauth2.googleapis.com/token';
+const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
+
+export interface Client { id: string; secret: string }
+
+/** Reads the file that Google Cloud gives for a "Desktop app" client. */
+export function readClient(json: string): Client {
+  let installed;
+  try {
+    ({ installed } = JSON.parse(json));
+  } catch {
+    // Reported below.
+  }
+  if (!installed?.client_id || !installed.client_secret) throw new Stop('That isn\'t the file of a "Desktop app" client. In Google Cloud, create a client of that type and download its JSON file.');
+  return { id: installed.client_id, secret: installed.client_secret };
+}
+
+export const signInUrl = (client: Client, redirect: string, state: string, challenge: string) =>
+  `${signInAddress}?${new URLSearchParams({
+    client_id: client.id,
+    redirect_uri: redirect,
+    response_type: 'code',
+    scope,
+    state,
+    code_challenge: challenge,
+    code_challenge_method: 'S256',
+    // Both are needed to get a token that lasts.
+    access_type: 'offline',
+    prompt: 'consent',
+  })}`;
+
+async function askForToken(client: Client, more: Record<string, string>, get: Fetch) {
+  const answer = await get(tokenAddress, { method: 'POST', body: new URLSearchParams({ client_id: client.id, client_secret: client.secret, ...more }) });
+  const reply = await answer.json().catch(() => ({}));
+  if (reply.error === 'invalid_grant') throw new Stop('Google no longer accepts the saved sign-in. Run: npm run video -- login');
+  if (!answer.ok) throw new Stop(`Google refused the sign-in: ${reply.error_description ?? reply.error ?? answer.status}`);
+  return reply;
+}
+
+/** The lasting token. Keep it as private as a password. */
+export async function finishSignIn(client: Client, code: string, verifier: string, redirect: string, get: Fetch = fetch): Promise<string> {
+  const reply = await askForToken(client, { grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirect }, get);
+  if (!reply.scope?.split(' ').includes(scope)) throw new Stop('The box that allows uploads wasn\'t ticked. Sign in again and tick it.');
+  if (!reply.refresh_token) throw new Stop('Google gave no lasting sign-in. Try again.');
+  return reply.refresh_token;
+}
+
+export const accessToken = async (client: Client, refreshToken: string, get: Fetch = fetch): Promise<string> =>
+  (await askForToken(client, { grant_type: 'refresh_token', refresh_token: refreshToken }, get)).access_token;
+
+/** Where a planned lesson's file is. */
+export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/content/lessons/${level}/${subject}/${id}.md`;
+
+const words: Record<Language, { read: string; ai: string }> = {
+  en: { read: 'Read the full lesson and try the practice exam', ai: 'Made with Mulat, our AI helper.' },
+  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', ai: 'Ginawa sa tulong ni Mulat, ang aming AI helper.' },
+};
+
+/** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
+export function describeVideo(planId: string, objective: string, site: string, siteName: string) {
+  const plan = getPlannedLesson(planId);
+  const { read, ai } = words[plan.language];
+  const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} | ${siteName}`;
+  // YouTube refuses these two signs in both, and longer titles.
+  const plain = (text: string) => text.replace(/[<>]/g, '');
+  if (title.length > 100) throw new Stop(`YouTube allows 100 characters in a title, and this one has ${title.length}: ${title}`);
+  return {
+    snippet: {
+      title: plain(title),
+      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${ai}`),
+      // Education
+      categoryId: '27',
+      defaultLanguage: plan.language,
+      defaultAudioLanguage: plan.language,
+    },
+    // Without a privacy setting, YouTube would make the video public.
+    status: { privacyStatus: 'unlisted', selfDeclaredMadeForKids: true, embeddable: true },
+  };
+}
+export type VideoDetails = ReturnType<typeof describeVideo>;
+
+async function refusal(answer: Response): Promise<Stop> {
+  const { error } = await answer.json().catch(() => ({}));
+  const reason = error?.errors?.[0]?.reason;
+  if (reason === 'youtubeSignupRequired') return new Stop('This Google account has no YouTube channel yet. Create one at https://www.youtube.com/create_channel, then sign in again.');
+  if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
+  return new Stop(`YouTube refused the video: ${error?.message ?? answer.status}`);
+}
+
+export interface Uploaded { id: string; channel?: string; privacy?: string; madeForKids?: boolean }
+
+/** Sends the video. If the connection breaks, it asks YouTube how much arrived and goes on from there. */
+export async function uploadVideo(video: Uint8Array<ArrayBuffer>, details: VideoDetails, token: string, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<Uploaded> {
+  const start = await get(`${uploadAddress}?uploadType=resumable&part=snippet,status&notifySubscribers=false`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(video.length), 'X-Upload-Content-Type': 'video/*' },
+    body: JSON.stringify(details),
+  });
+  const place = start.headers.get('location');
+  if (!start.ok || !place) throw await refusal(start);
+
+  let sent = 0;
+  let asking = false;
+  for (let tries = 1; tries <= 6; tries++) {
+    const range = asking ? `bytes */${video.length}` : `bytes ${sent}-${video.length - 1}/${video.length}`;
+    let answer: Response | undefined;
+    try {
+      answer = await get(place, { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Range': range }, body: asking ? undefined : video.subarray(sent) });
+    } catch {
+      // The connection broke. Ask below what arrived.
+    }
+    if (answer?.ok) {
+      const { id, snippet, status } = await answer.json();
+      return { id, channel: snippet?.channelTitle, privacy: status?.privacyStatus, madeForKids: status?.selfDeclaredMadeForKids };
+    }
+    if (answer?.status === 308) {
+      // YouTube names the last byte it has, or nothing if none arrived.
+      const last = answer.headers.get('range')?.match(/-(\d+)$/)?.[1];
+      sent = last ? Number(last) + 1 : 0;
+      asking = false;
+      continue;
+    }
+    if (answer && answer.status < 500) throw await refusal(answer);
+    asking = true;
+    await wait(1000 * 2 ** tries);
+  }
+  // Trying again blindly could leave two copies on the channel.
+  throw new Stop('The connection broke too often. Look in YouTube Studio to see if the video arrived before you try again.');
+}
+
+/** The lesson's file with the video named in its front matter. */
+export function addVideo(lesson: string, id: string): string {
+  if (!/^[\w-]{11}$/.test(id)) throw new Stop(`"${id}" doesn't look like the id of a YouTube video.`);
+  const end = lesson.indexOf('\n---', 3);
+  if (!lesson.startsWith('---\n') || end < 0) throw new Stop('The lesson has no facts at the top of its file.');
+  return `${lesson.slice(0, end)}\nyoutube: "${id}"${lesson.slice(end)}`;
+}
+
+export const hasVideo = (lesson: string) => /^youtube:/m.test(lesson.slice(0, lesson.indexOf('\n---', 3)));

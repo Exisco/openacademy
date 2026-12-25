@@ -27,7 +27,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
-| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts` |
+| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
@@ -165,9 +165,25 @@ A competency counts as covered once it has one lesson. Some are broad and need m
 
 A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository.
 
-1. Upload it to YouTube. Under **Audience**, choose **Yes, it's made for kids**. Leave **Allow embedding** on. **Unlisted** works too, but **Private** doesn't.
-2. Copy the 11 characters that name it: in `https://youtu.be/AbCdEfGh123` they are `AbCdEfGh123`.
-3. Add them to the top of the lesson's file, in quotes: `youtube: "AbCdEfGh123"`.
+```sh
+npm run video -- show which-has-more                            # the title and description it would get
+npm run video -- upload which-has-more ~/Movies/which-has-more.mp4
+```
+
+This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
+
+**Set it up once**, on your own computer:
+
+1. In [Google Cloud](https://console.cloud.google.com/projectcreate), create a project, such as "OpenAcademy videos".
+2. Open the [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and choose **Enable**.
+3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Give the app a name and your email, and choose **External**.
+4. Under **Audience**, choose **Publish app**. While the app is in testing, Google ends your sign-in after 7 days.
+5. Under **Clients**, create a client of the type **Desktop app** and download its JSON file.
+6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick the box that allows uploads.
+
+The sign-in is saved in `~/.config/openacademy/youtube.json`, and can only upload to that channel. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+**To upload by hand instead**, choose **Yes, it's made for kids** under **Audience**, and leave **Allow embedding** on. **Unlisted** plays on the site, but **Private** doesn't. Then add the 11 characters that name the video to the top of the lesson's file, in quotes: `https://youtu.be/AbCdEfGh123` becomes `youtube: "AbCdEfGh123"`.
 
 The AI check can't watch videos, so a person must. The lesson has to work without the video too, because some children have little data or a school that blocks YouTube.
 
