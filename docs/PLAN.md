@@ -32,7 +32,7 @@ The earlier epics are a set of 15 written before this plan. They are not in this
 Still open:
 
 - [ ] **Unreviewed lessons (story 6.6).** Recommended: the public site shows only reviewed lessons, and the preview keeps the rest. The catch is that launch waits for reviewers.
-- [ ] **Licence (story 7.1).** The product requirements suggest CC BY-NC-SA 4.0, which allows free sharing but no commercial use. CC BY 4.0 allows wider reuse. A lawyer should confirm the choice. The code repository is public and has no licence either.
+- [x] **Licence (story 7.1).** Decided on 25 December 2026: CC BY-NC-SA 4.0 for lessons and exams, because Ian wants nobody to sell them, and MIT for the code. A lawyer still has to confirm it (story 7.6).
 
 ## Stories by epic
 
@@ -55,7 +55,7 @@ Each row is one ticket. "Ready" means that work can start today. "Needs Ian" mea
 | --- | --- | --- | --- | --- |
 | 2.1 | As a parent, I can report a problem with a lesson in two taps. | The report asks for a reason, not a name or an account. An approver sees it beside the lesson, and floods of reports are limited. | Waiting | 5.1, 5.2 |
 | 2.2 | As a parent who prefers Filipino, I can switch the site's menus and pages to Filipino. | Every public page has the switch, and the device remembers the choice. A Filipino speaker's corrections are part of 4.4. | Ready |  |
-| 2.3 | As a facilitator, I can see how I may share a lesson. | Lessons, exams and their printed pages show the licence. | Waiting | 7.1 |
+| 2.3 | As a facilitator, I can see how I may share a lesson. | Lessons, exams and their printed pages show the licence. | Ready |  |
 | 2.4 | As a reader with a disability, I can use every public page. | The landing, grade, lesson and exam pages meet WCAG 2.2 AA, the accessibility standard, by keyboard, screen reader and contrast. Problems found are fixed. | Needs Ian | Merge of [pull request 10](https://github.com/Exisco/openacademy/pull/10), then a try with a real screen reader |
 | 2.5 | As a facilitator, I can print clean pages in black and white. | One lesson per grade and one exam print on A4 and short bond paper with no picture cut in half. Answers start on their own page. | Ready |  |
 
@@ -106,8 +106,8 @@ These stories assume Cloudflare. The screens exist and work on sample data, so m
 
 | No. | Story | Done when | Status | Waits on |
 | --- | --- | --- | --- | --- |
-| 7.1 | As the owner, I choose the licence for the lessons and for the code. | Both choices are written in [`docs/PRODUCT.md`](PRODUCT.md), and the repository has a licence file. | Needs Ian |  |
-| 7.2 | As a teacher, I know what I agree to when I contribute. | A terms page covers own work, the licence, no learner data, unpaid work outside class hours, and private-school permission. Sign-up links to it. | Waiting | 7.1 |
+| 7.1 | As the owner, I choose the licence for the lessons and for the code. | Both choices are written in [`docs/PRODUCT.md`](PRODUCT.md), and the repository has a licence file. | Done |  |
+| 7.2 | As a teacher, I know what I agree to when I contribute. | A terms page covers own work, the licence, no learner data, unpaid work outside class hours, and private-school permission. Sign-up links to it. | Ready |  |
 | 7.3 | As a teacher, I know what is kept about me. | A privacy notice draft lists each detail kept, the reason, how long and who can see it. The request and sign-up forms link to it. | Ready |  |
 | 7.4 | As a parent or rights holder, I can get a harmful or copied lesson removed. | A page explains how to ask. Removing a lesson takes one step, and its old link says that it was removed. The steps have been timed at under an hour. | Waiting | 1.5, 7.5 |
 | 7.5 | As a visitor, I can reach a person. | The site shows a contact address that Ian controls, and the privacy notice names the person responsible for data. | Needs Ian |  |
