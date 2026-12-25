@@ -70,13 +70,13 @@ New lessons and exams follow [five teaching principles](docs/TEACHING-PRINCIPLES
 
 ### Write the next lessons
 
-The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
+The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first. Either way, the grade with the fewest lessons goes first.
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
 
 ### Reading and Literature
 
-This subject is ours, not DepEd's. It adds story books and poems to the DepEd subjects, in the order that [England's national curriculum](https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study) uses: letter sounds, then reading aloud smoothly, then longer stories. Each lesson says that it is our own topic, so `npm run next-lessons` lists only the ones already in the plan.
+This subject is ours, not DepEd's. It adds story books and poems to the DepEd subjects, in the order that [England's national curriculum](https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study) uses: letter sounds, then reading aloud smoothly, then longer stories. Each lesson says that it is our own topic. The whole plan is in `src/curriculum/catalogue.ts`, 10 lessons a grade, and `npm run next-lessons` shows the next one.
 
 Use a new story, a retelling in new words, or a text whose copyright has ended in the Philippines, which is 50 years after the year its author died. An old folk tale is free to retell, but a modern book's wording of it isn't. In the note for adults, say where the story comes from.
 
@@ -94,7 +94,9 @@ night: child-scared 25, bear-shadow 70
 
 `src/lessons/scenes.ts` lists the places and characters, and says how to place them. Add a drawing there when a story needs a new one, with its name in English and Filipino. Each page gets its number and a Listen button by itself, and the lesson page gets a button that prints only the story. Don't send a child to a page number in the exam, because the book isn't on that screen.
 
-For a long work, such as a novel, retell a scene of one or two pages that makes sense without the rest.
+A tiny book for letter sounds uses only the sounds that its aim and the lessons before it name. Lessons to listen to, in Grade 1, are read aloud by an adult or the Listen button, so their questions are about the story and not about reading English.
+
+For a long work, such as a novel, retell a scene of one or two pages that makes sense without the rest. `src/curriculum/full-books.ts` holds the links to the full books, and the lesson page shows them to parents and teachers.
 
 ### Add a video to a lesson
 

@@ -1,6 +1,7 @@
 /**
  * Which lessons to write next: `npm run next-lessons`, or `npm run next-lessons -- 2` for two
- * per subject. For each subject, planned lessons without a file come first. Then it takes the
+ * per subject. For each subject, planned lessons without a file come first, starting with the grade
+ * that has the fewest written, so that every grade grows together. Then it takes the
  * grade with the fewest lessons, and that grade's first DepEd competency without one.
  * Subjects that src/curriculum/catalogue.ts doesn't have yet are listed at the end.
  */
@@ -23,13 +24,16 @@ const written = (p) => existsSync(`src/content/lessons/${p.level}/${p.subject}/$
 
 for (const { id, name } of subjects) {
   const planned = plannedLessons.filter((p) => p.subject === id && !written(p));
+  const done = Object.fromEntries(lists.map((l) => [l.level, plannedLessons.filter((p) => p.subject === id && p.level === l.level && written(p)).length]));
   const count = Object.fromEntries(lists.map((l) => [l.level, plannedLessons.filter((p) => p.subject === id && p.level === l.level && !p.ownTopic).length]));
   const open = lists.filter((l) => nameHere(l.subject) === id).map((l) => ({ level: l.level, left: l.competencies.filter((c) => !covered.has(c.id)) }));
   const left = open.reduce((n, l) => n + l.left.length, 0);
   console.log(`\n${name}: ${left} competencies without a lesson, ${planned.length} planned lessons without a file`);
   for (let n = 0; n < each; n++) {
-    const plan = planned.shift();
+    const plan = planned.toSorted((a, b) => done[a.level] - done[b.level])[0];
     if (plan) {
+      planned.splice(planned.indexOf(plan), 1);
+      done[plan.level]++;
       console.log(`- ${plan.level}, planned: ${plan.id}, "${plan.title}": ${plan.competency.text}`);
       continue;
     }
