@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, signInUrl, uploadVideo } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
 const client = { id: 'an-id', secret: 'a-secret' };
 const details = describeVideo('which-has-more', 'We tell **which** has more.', 'https://example.org', 'OpenAcademy');
@@ -93,10 +94,28 @@ describe('the channel', () => {
   });
 });
 
+describe('the thumbnail', () => {
+  it('has the look for the grade, with the title and the grade in words', () => {
+    const page = (id: string) => thumbnailPage(id, '<i>picture</i>', 'file:///repo', '<svg/>');
+    expect(page('which-has-more')).toMatch(/<body class="early">\n<h1>Which has more\?<\/h1>\n<main><i>picture<\/i><\/main>\n<footer>Grade 1 Mathematics</);
+    expect(page('kinds-of-angles')).toContain('<body class="middle">');
+    expect(page('equivalent-ratios')).toContain('<body class="upper">');
+  });
+  it('goes on the right video, and says what to do when YouTube refuses', async () => {
+    let asked = '';
+    const answer = (status: number, body: object) => (async (url: string) => { asked = url; return json(body, status); }) as unknown as typeof fetch;
+    await setThumbnail('AbCdEfGh123', video, 'token', answer(200, {}));
+    expect(asked).toMatch(/thumbnails\/set\?videoId=AbCdEfGh123$/);
+    await expect(setThumbnail('AbCdEfGh123', video, 'token', answer(403, { error: { message: 'Forbidden' } }))).rejects.toThrow('youtube.com/verify');
+    await expect(setThumbnail('AbCdEfGh123', new Uint8Array(2_000_001), 'token', answer(200, {}))).rejects.toThrow('2 MB');
+  });
+});
+
 it('names the video in the lesson and changes nothing else', () => {
   const lesson = readFileSync('src/content/lessons/grade-1/mathematics/count-to-100.md', 'utf8');
   const added = addVideo(lesson, '-bCdEfGh_23');
   expect([hasVideo(lesson), hasVideo(added)]).toEqual([false, true]);
+  expect([videoOf(lesson), videoOf(added)]).toEqual([undefined, '-bCdEfGh_23']);
   expect(added.replace('youtube: "-bCdEfGh_23"\n', '')).toBe(lesson);
   expect(() => addVideo(lesson, 'short')).toThrow('short');
 });

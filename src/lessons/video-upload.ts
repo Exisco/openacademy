@@ -17,6 +17,7 @@ export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
 export const scopes = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'];
 const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
 const tokenAddress = 'https://oauth2.googleapis.com/token';
+const thumbnailAddress = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set';
 const channelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
 const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
 
@@ -161,6 +162,15 @@ export async function uploadVideo(video: Uint8Array<ArrayBuffer>, details: Video
   throw new Stop('The connection broke too often. Look in YouTube Studio to see if the video arrived before you try again.');
 }
 
+/** Puts a picture on a video, in place of the frame that YouTube picked. */
+export async function setThumbnail(id: string, picture: Uint8Array<ArrayBuffer>, token: string, get: Fetch = fetch): Promise<void> {
+  if (picture.length > 2_000_000) throw new Stop('YouTube takes thumbnails of up to 2 MB, and this one is bigger.');
+  const answer = await get(`${thumbnailAddress}?videoId=${id}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'image/png' }, body: picture });
+  // YouTube says only "forbidden" here, and an unverified channel is the usual reason.
+  if (answer.status === 403) throw new Stop(`${(await refusal(answer)).message}\nYour channel may need a verified phone number before it can have thumbnails of its own: https://www.youtube.com/verify`);
+  if (!answer.ok) throw await refusal(answer);
+}
+
 /** The lesson's file with the video named in its front matter. */
 export function addVideo(lesson: string, id: string): string {
   if (!/^[\w-]{11}$/.test(id)) throw new Stop(`"${id}" doesn't look like the id of a YouTube video.`);
@@ -169,4 +179,6 @@ export function addVideo(lesson: string, id: string): string {
   return `${lesson.slice(0, end)}\nyoutube: "${id}"${lesson.slice(end)}`;
 }
 
-export const hasVideo = (lesson: string) => /^youtube:/m.test(lesson.slice(0, lesson.indexOf('\n---', 3)));
+const facts = (lesson: string) => lesson.slice(0, lesson.indexOf('\n---', 3));
+export const hasVideo = (lesson: string) => /^youtube:/m.test(facts(lesson));
+export const videoOf = (lesson: string) => facts(lesson).match(/^youtube: "([\w-]{11})"/m)?.[1];
