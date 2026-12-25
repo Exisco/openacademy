@@ -1,5 +1,5 @@
 ---
-name: Lantern Academy
+name: Parol Academy
 description: Free, teacher-written, peer-reviewed lessons in the quiet civic language of the BETTERGOV.PH National Design Guidelines.
 colors:
   ink: "#0C1B33"
@@ -183,17 +183,17 @@ components:
     textColor: "{colors.white}"
 ---
 
-# Design System: Lantern Academy
+# Design System: Parol Academy
 
 ## Overview
 
 **Creative North Star: "The Public Reading Room"**
 
-Lantern Academy speaks the quiet national civic language of the BETTERGOV.PH National Design Guidelines, adopted by the user on 6 Dec 2026, under its own name and wordmark. The page reads like a well-kept public notice board: navy-black ink on paper white, hairline steel rules that divide everything, and one working blue that means "you can act here". Nothing floats, nothing glows, nothing is rounded. Trust comes from plainness and order, not decoration.
+Parol Academy speaks the quiet national civic language of the BETTERGOV.PH National Design Guidelines, adopted by the user on 6 Dec 2026, under its own name and wordmark. The page reads like a well-kept public notice board: navy-black ink on paper white, hairline steel rules that divide everything, and one working blue that means "you can act here". Nothing floats, nothing glows, nothing is rounded. Trust comes from plainness and order, not decoration.
 
 Density is moderate and list-like. Pages are stacks of full-width bands (pre-launch strip, header, masthead, content sections, footer), each holding one centred container. Inside a band, content is organised by ruled rows (records, usage lists, contents trees) rather than by boxed cards; the card exists, but only as a bordered link to one destination. Every surface is built to survive a low-end Android phone on prepaid data and a black-and-white printout, so meaning never rides on colour alone.
 
-Lantern Academy follows BetterGov but deviates deliberately in five places, recorded here as decisions: category labels sit beneath titles, never above them; `ink-3` is a mid slate (#4A5670) rather than BetterGov's near-black #252629, which inverted the text hierarchy; `navy-soft` and `warning-tint` are added for secondary text on navy bands and warning notices; the default Tailwind palette and radius scale are switched off entirely; do and don't lists are headed by a leading check or cross icon, not coloured side bars. Lantern Academy never presents itself as BetterGov or as a government site.
+Parol Academy follows BetterGov but deviates deliberately in five places, recorded here as decisions: category labels sit beneath titles, never above them; `ink-3` is a mid slate (#4A5670) rather than BetterGov's near-black #252629, which inverted the text hierarchy; `navy-soft` and `warning-tint` are added for secondary text on navy bands and warning notices; the default Tailwind palette and radius scale are switched off entirely; do and don't lists are headed by a leading check or cross icon, not coloured side bars. Parol Academy never presents itself as BetterGov or as a government site.
 
 **Key Characteristics:**
 - Navy-black ink (#0C1B33) on paper white; hairline rules (#DBE3EF) do all the separating.
@@ -212,7 +212,7 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 - **Pressed Blue** (navy-2): button hover and the single flat fill for hero mastheads.
 - **Deep Navy Ink** (navy-ink): pressed buttons, link hover, text on navy-tint, the pre-launch strip band.
 - **Blue Wash** (navy-tint): ghost-button hover, info notices, text selection, the outer focus halo on inputs.
-- **Soft Periwinkle** (navy-soft): secondary text, ghost-button borders and link underlines on navy bands only (5.7:1 on navy-2). A Lantern Academy addition to the BetterGov set.
+- **Soft Periwinkle** (navy-soft): secondary text, ghost-button borders and link underlines on navy bands only (5.7:1 on navy-2). A Parol Academy addition to the BetterGov set.
 
 ### Secondary
 - **Civic Red** (red): urgency only: takedowns, safety reports, urgent notices, red flags, and the arrow-link icon on hover.
@@ -224,7 +224,7 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 ### Neutral
 - **Navy-Black Ink** (ink): headings, input text, strong values. 
 - **Slate Ink** (ink-2): body and lesson text; the page default.
-- **Mid Slate** (ink-3): secondary text, metadata labels, hints, placeholders, disabled text (7.4:1). Lantern Academy's correction of BetterGov's #252629.
+- **Mid Slate** (ink-3): secondary text, metadata labels, hints, placeholders, disabled text (7.4:1). Parol Academy's correction of BetterGov's #252629.
 - **Pale Slate** (ink-4): edges of form controls and exam choices, decorative marks and disabled ornaments; 3.0:1, the WCAG minimum for a control's edge. Never text.
 - **Paper** (paper): page background.
 - **Cool Paper** (paper-2): tinted bands (masthead, footer), specimen bars, inline code, disabled input fill.
@@ -235,7 +235,7 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 ### Semantic
 - **Reviewed Green** (success): reviewed, approved, saved; the peer-reviewed flag.
 - **Signal Amber** (warning): warning-notice border only; ink text sits on its tint, never on amber itself as a fill for running text.
-- **Warning Wash** (warning-tint): warning-notice fill. A Lantern Academy addition.
+- **Warning Wash** (warning-tint): warning-notice fill. A Parol Academy addition.
 - **Error Red** (error): form errors, invalid-field borders, failed checks.
 
 ### Restricted
@@ -260,7 +260,7 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 - **Display** (Figtree 700, 32 to 56 px fluid, 1.05, -0.02em): the one h1 per page and the masthead title, capped at 18ch.
 - **Section** (Figtree 600, 24 px, 1.25, -0.01em): section headers (h2/h3).
 - **Title** (Figtree 600, 20 px, 1.4): card titles and in-section headings; at weight 700 it sets the footer wordmark.
-- **Wordmark** (Figtree 700, 22 px, 1.2, -0.01em): the "Lantern Academy" wordmark in the site header only.
+- **Wordmark** (Figtree 700, 22 px, 1.2, -0.01em): the "Parol Academy" wordmark in the site header only.
 - **Sub** (Figtree 600, 18 px, 1.4): sub-headings, footer column heads and FAQ questions.
 - **Lede** (Inter 400, 18 px, 1.625): the sentence under a page title, max 55 to 60ch.
 - **Body** (Inter 400, 17 px, 1.625): lesson and guide prose, max 70ch.
@@ -348,7 +348,7 @@ Bordered, square, icon-led, 16 px padding, 15 px text.
 Mulat is a tarsier with an antenna and a screen on its chest, and stands for the AI that drafts lessons (chosen by Ian, 22 Dec 2026). It appears only where AI drafted the work: in full beside the words that say so, and as a face of 40 px or more beside the credit. The words always come with it, because the picture alone doesn't say "AI". Mulat never appears as a teacher or a reviewer, never holds a check mark, and never talks with children.
 
 ### Navigation
-- **Site header:** white band with a rule beneath; wordmark is a 36 px navy square tile holding the white mark plus "Lantern Academy" in the Wordmark style (Figtree 700, 22 px). Main nav is Inter 500 14 px ink, hover navy; the current page is navy with a 1 px underline at 0.35em offset and `aria-current="page"`. Phones wrap the nav to a two-column grid below the wordmark. On the landing page the nav is three in-page anchors plus a small primary "Join the pilot" button.
+- **Site header:** white band with a rule beneath; wordmark is a 36 px navy square tile holding the white mark plus "Parol Academy" in the Wordmark style (Figtree 700, 22 px). Main nav is Inter 500 14 px ink, hover navy; the current page is navy with a 1 px underline at 0.35em offset and `aria-current="page"`. Phones wrap the nav to a two-column grid below the wordmark. On the landing page the nav is three in-page anchors plus a small primary "Join the pilot" button.
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
 - **Language switch:** two square segmented buttons in a rule-strong frame, each named in its own language; the pressed choice fills navy with white text. Sits after the main nav, and beside the wordmark on phones. Each half is a link to the same page in that language.
@@ -402,4 +402,4 @@ Rule-strong bordered white frame with a paper-2 caption bar in 10 px mono caps (
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present Lantern Academy as BetterGov or as a government site, or use BetterGov's name or marks beyond the footer credit.
+- **Don't** present Parol Academy as BetterGov or as a government site, or use BetterGov's name or marks beyond the footer credit.
