@@ -16,9 +16,9 @@ const addresses = isTranslated(englishPath)
   ? (Object.fromEntries(siteLanguages.map((each) => [each, pathIn(each, englishPath)])) as Record<SiteLanguage, string>)
   : undefined;
 const words = say({
-  en: { skip: 'Skip to content', home: `${site.name} home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About' },
-  fil: { skip: 'Lumaktaw sa nilalaman', home: `Unang pahina ng ${site.name}`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin' },
-  ceb: { skip: 'Laktaw ngadto sa sulod', home: `Unang panid sa ${site.name}`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo' },
+  en: { skip: 'Skip to content', home: `${site.name} home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
+  fil: { skip: 'Lumaktaw sa nilalaman', home: `Unang pahina ng ${site.name}`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
+  ceb: { skip: 'Laktaw ngadto sa sulod', home: `Unang panid sa ${site.name}`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo', search: 'Pangita' },
 });
 const nav = [
   { href: '/#grades', label: words.grades },
@@ -48,7 +48,7 @@ const nav = [
     <a class="skip-link" href="#main">{words.skip}</a>
     <header class="no-print border-b border-rule bg-white">
       <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-        <a href={to('/')} class="flex items-center gap-3 text-ink" aria-label={words.home}>
+        <a id="home" href={to('/')} class="flex items-center gap-3 text-ink" aria-label={words.home}>
           <span class="grid size-9 place-items-center max-[24rem]:hidden bg-navy text-white"><Icon name="mark" class="size-6" /></span>
           <span class="font-display text-wordmark font-bold">{site.name}</span>
         </a>
@@ -59,6 +59,7 @@ const nav = [
             ))}
           </ul>
         </nav>
+        <button type="button" class="search-button" id="search"><Icon name="search" />{words.search}</button>
         {addresses && <LanguageSwitch current={language} addresses={addresses} />}
       </div>
     </header>
@@ -85,5 +86,8 @@ const nav = [
         )}
       </div>
     </footer>
+    <script>
+      import '../search/open';
+    </script>
   </body>
 </html>

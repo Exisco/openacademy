@@ -26,6 +26,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
+| Search: how words are matched, the window, and what can be found | `src/search/`. The lists are built to `/search.json`, `/fil/search.json` and `/ceb/search.json` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
@@ -338,7 +339,7 @@ The language a reader picks is kept on their device only.
 
 ```sh
 npm run check        # types
-npm test             # lessons, exams, pictures, reading aloud, counting
+npm test             # lessons, exams, pictures, reading aloud, search, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
 npm run test:undo    # the last release still works if this one is undone

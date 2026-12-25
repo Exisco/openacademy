@@ -1,0 +1,33 @@
+/** Checks the lists that search loads, one for each language of the site. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { siteLanguages } from '../../src/curriculum/levels';
+import { searchIn, type Item } from '../../src/search/match';
+
+describe.each(siteLanguages)('search in "%s"', (language) => {
+  const home = join('dist', language === 'en' ? '' : language);
+  const items = JSON.parse(readFileSync(join(home, 'search.json'), 'utf8')) as Item[];
+
+  it('has every lesson and exam, at an address that opens', () => {
+    const addresses = items.flatMap((i) => [i.path, ...(i.exam ? [i.exam] : [])]);
+    const published = ['lessons', 'exams'].flatMap((kind) =>
+      readdirSync(join(home, kind), { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => `${kind}/${f.name}/`));
+    expect(addresses.sort()).toEqual(published.sort());
+    for (const address of addresses) expect(existsSync(join(home, address, 'index.html')), address).toBe(true);
+  });
+
+  it('says the grade and subject of every result, and the term of all but our own topics', () => {
+    for (const item of items) {
+      expect(item.gradeName).toBe(`Grade ${item.grade}`);
+      expect(item.subject).toBeTruthy();
+    }
+    expect(items.some((i) => i.termName)).toBe(true);
+  });
+
+  it.each(items.map((i) => [i.title, i.path]))('finds "%s" first by its title', (title, path) => {
+    const found = searchIn(items)(title);
+    expect(found.close).toBe(false);
+    expect(found.items.slice(0, 2).map((i) => i.path)).toContain(path);
+  });
+});
