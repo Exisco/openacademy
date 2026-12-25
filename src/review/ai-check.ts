@@ -14,6 +14,7 @@ import { parts } from '../lessons/format.ts';
 import { bookPages } from '../lessons/book.ts';
 import { renderPicture } from '../lessons/pictures.ts';
 import { areasEn } from './checklist.ts';
+import { textToRead } from './text.ts';
 
 export interface Question { ask: string; choices: string[]; answer: string; why: string; level?: 'easy' | 'hard' }
 export interface ExamFile { plan?: string; concepts: { name?: string; plan?: string; questions: Question[] }[] }
@@ -53,11 +54,8 @@ export const lessonWork = /^(src\/content\/(lessons|exams)\/.+\.(md|yaml)|src\/c
 export const unitIds = (paths: string[]) =>
   [...new Set(paths.flatMap((p) => /^src\/content\/(?:lessons|exams)\/(.+)\.(?:md|yaml)$/.exec(p)?.[1] ?? []))].sort();
 
-/** Whether a lesson says the same as before, apart from the links to its video and Short, which the AI can't watch. */
-export const onlyVideoChanged = (before: string, after: string) => {
-  const withoutVideo = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, (details) => details.replace(/^(youtube|short):.*\n/gm, ''));
-  return withoutVideo(before) === withoutVideo(after);
-};
+/** Whether a lesson or exam says the same as before, apart from its reviewers and the links to its videos, which the AI can't watch. */
+export const saysTheSame = (before: string, after: string) => textToRead(before) === textToRead(after);
 
 export const planOf = (id: string) => {
   const plan = plannedLessons.find((p) => p.id === id);
