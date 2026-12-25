@@ -28,7 +28,7 @@ concepts:
         choices: ["Tapos na ang kuwento", "May mahabang hinto", "May nagsasalita"]
         answer: "May nagsasalita"
         why: "Nasa loob ng panipi ang mga salita ng nagsasalita."
-      - ask: "Aling bantas ang nagpapakita ng malakas na damdamin?"
+      - ask: "Aling bantas ang nagpapakita ng matinding damdamin?"
         level: easy
         choices: [".", "!", ","]
         answer: "!"
@@ -63,7 +63,7 @@ concepts:
         choices: ["malakas at matapang", "mahina at mahiyain", "inaantok"]
         answer: "malakas at matapang"
         why: "May ! ito, at ayaw magbigay ni Matsing."
-      - ask: "Basahin: \"Aray!\" sigaw ni Matsing. \"Sige,\" sabi ni Pagong. Paano magkaiba ang basa sa dalawa?"
+      - ask: "Basahin: \"Aray!\" sigaw ni Matsing. \"Sige,\" sabi ni Pagong. Paano babasahin ang sinabi ng bawat isa?"
         level: hard
         choices: ["Pareho silang pabulong", "Pasigaw si Matsing, at mahinahon si Pagong", "Mahinahon si Matsing, at pasigaw si Pagong"]
         answer: "Pasigaw si Matsing, at mahinahon si Pagong"

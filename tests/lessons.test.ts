@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { basisOf, plannedLessons, scienceIdeas, subjects, topicOf } from '../src/curriculum/catalogue';
+import { fullBooks } from '../src/curriculum/full-books';
 import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
 import { findProblems } from '../src/lessons/checks';
@@ -83,6 +84,13 @@ it('topics have unique ids, and lessons sit under topics of their own grade and 
     const id = topicOf(plan.id);
     if (id) expect(topics.find((t) => t.id === id)).toMatchObject({ level: plan.level, subject: plan.subject });
   }
+});
+
+it('Reading and Literature has 10 lessons in each grade, all with a topic, and links to full books that are in the plan', () => {
+  const plans = plannedLessons.filter((p) => p.subject === 'reading-and-literature');
+  for (const grade of [1, 2, 3, 4, 5, 6]) expect(plans.filter((p) => p.level === `grade-${grade}`)).toHaveLength(10);
+  for (const { id } of plans) expect(topicOf(id), id).toBeDefined();
+  for (const id of Object.keys(fullBooks)) expect(plans.map((p) => p.id)).toContain(id);
 });
 
 it('our own topics never claim to follow DepEd', () => {
