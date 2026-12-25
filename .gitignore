@@ -13,3 +13,4 @@ service-account*.json
 .wrangler/
 .lesson-check/
 /*-thumbnail.png
+/*-short.mp4

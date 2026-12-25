@@ -138,14 +138,16 @@ A person must watch each video before it goes up: see [Add a video to a lesson](
 ```sh
 npm run video -- show which-has-more                            # the title and description it would get
 npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
-npm run video -- watermark ~/Movies/which-has-more-short.mp4  # the same for its Short
-npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 ~/Movies/which-has-more-short-watermark.mp4
+npm run video -- short which-has-more scripts/short/which-has-more.js   # saves which-has-more-short.mp4
+npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4
 npm run video -- publish which-has-more                       # once the lesson's pull request is merged
 ```
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day.
 
-**The Short** is the same idea redrawn upright, 1080 by 1920, not a crop of the wide video. YouTube makes any upright or square video of [up to three minutes](https://support.google.com/youtube/answer/15424877) a Short. Its buttons cover the right side of the lower half, and the title covers the bottom, so keep both clear. The watermark goes in the upper right corner. The site doesn't show Shorts. You can upload either file alone: the command tells them apart by their shape.
+**The Short** is a puzzle of about 17 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
+
+`short` needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`. You can upload a video or a Short alone: `upload` tells them apart by their shape.
 
 **Give it a thumbnail**, or YouTube picks a frame of the video:
 

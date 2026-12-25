@@ -9,20 +9,22 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf, watermarkPlace } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
+import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
 const help = `npm run video -- <command>
 
   login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
+  short <lesson> <js>        Make the lesson's Short from a puzzle: see scripts/short. Needs ffmpeg, and Khan Explainer in KHAN_EXPLAINER
   upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
   publish <lesson>           Make the lesson's video and Short public
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
   show <lesson>              Show the titles and descriptions that the video and Short would get. Uploads nothing
 
-For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 ~/Movies/which-has-more-short-watermark.mp4`;
+For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4`;
 
 const liveSite = 'https://openacademy.ian-09e.workers.dev';
 // site.ts needs Vite, which plain Node doesn't have, so read the name as text.
@@ -101,15 +103,48 @@ const commands = {
 
   watermark(file) {
     if (!file) throw new Stop('Name the video file.');
-    const kind = kindOfFile(file);
+    if (kindOfFile(file) === 'short') throw new Stop('A Short needs no watermark, because Mulat is already in it.');
     const copy = `${file.slice(0, file.length - extname(file).length)}-watermark.mp4`;
     if (existsSync(copy)) throw new Stop(`${copy} is already there. Move it away first.`);
-    // Our videos are 1920 by 1080, or 1080 by 1920 for a Short, and the picture is sized for that.
-    const place = `[1]format=rgba,colorchannelmixer=aa=0.7[mark];[0][mark]overlay=${watermarkPlace[kind]},format=yuv420p`;
+    // Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar.
+    const place = '[1]format=rgba,colorchannelmixer=aa=0.7[mark];[0][mark]overlay=W-w-40:H-h-80,format=yuv420p';
     const made = spawnSync('ffmpeg', ['-v', 'error', '-n', '-i', file, '-i', 'scripts/video-watermark.png', '-filter_complex', place, '-c:v', 'libx264', '-crf', '16', '-c:a', 'copy', '-movflags', '+faststart', copy], { encoding: 'utf8' });
     if (made.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
     if (made.status !== 0) throw new Stop(`ffmpeg couldn't add the watermark: ${made.stderr}`);
     console.log(`Saved ${copy}`);
+  },
+
+  short(id, file) {
+    if (!id || !file) throw new Stop('Name the lesson and the file with the puzzle. scripts/short has examples.');
+    readLesson(id);
+    if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
+    const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
+    if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
+    const short = resolve(`${id}-short.mp4`);
+    // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
+    const work = join(tmpdir(), 'openacademy-shorts', id);
+    mkdirSync(work, { recursive: true });
+    const read = (path) => readFileSync(path, 'utf8');
+    writeFileSync(join(work, 'scene.js'), shortScene(id, {
+      kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
+      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName,
+    }));
+    const made = spawnSync('node', [khan, 'scene.js', 'voice.mp4'], { cwd: work, encoding: 'utf8' });
+    if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
+    console.log(made.stdout);
+    const { ticks, chime } = soundTimes(made.stdout);
+    const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
+    const sounds = [
+      'aevalsrc=0.22*sin(2*PI*880*t)*exp(-28*t):d=0.3:s=48000,asplit=3[x][y][z]',
+      ...ticks.map((time, i) => `[${'xyz'[i]}]${at(time)}[tick${i}]`),
+      `aevalsrc=0.14*(sin(2*PI*1047*t)+sin(2*PI*1568*t))*exp(-5*t):d=0.9:s=48000,${at(chime)}[chime]`,
+      '[0:a]aformat=sample_rates=48000:channel_layouts=mono[voice]',
+      '[voice][tick0][tick1][tick2][chime]amix=inputs=5:normalize=0:duration=first,alimiter=limit=0.95[sound]',
+    ].join(';');
+    const mixed = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', join(work, 'voice.mp4'), '-filter_complex', sounds, '-map', '0:v', '-map', '[sound]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', short], { encoding: 'utf8' });
+    if (mixed.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
+    if (mixed.status !== 0) throw new Stop(`ffmpeg couldn't add the sounds: ${mixed.stderr}`);
+    console.log(`Saved ${short}`);
   },
 
   thumbnail(id, file) {
