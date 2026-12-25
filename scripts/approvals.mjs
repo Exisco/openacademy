@@ -1,40 +1,20 @@
-// Puts teachers' names on the lessons they approved, in a pull request for a person to merge.
-// GitHub runs it: see .github/workflows/approvals.yml, and src/review/approvals.ts for what counts.
+// Looks after teachers' issues, with no AI. GitHub runs it: see .github/workflows/approvals.yml.
 //
-//   node scripts/approvals.mjs 123    one review issue
-//   node scripts/approvals.mjs        every open one, for approvals that were waiting for something
-import { execFileSync } from 'node:child_process';
+// - Tells a teacher when the correction they asked for is ready, with a link to its preview.
+// - Puts teachers' names on the lessons they approved, in a pull request for a person to merge.
+// - Labels a report that a person or a confirmed teacher must clear before the AI may act on it.
+//
+//   node scripts/approvals.mjs 123    one issue
+//   node scripts/approvals.mjs        every open one, for what was waiting for something
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { addReviewer, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
 import { planOf } from '../src/review/ai-check.ts';
+import { announced, announcement, branchFor, coversPlan, fixProblems, previewIn } from '../src/review/corrections.ts';
+import { all, fileAt, git, github, owner, repository } from './github.mjs';
 
-const repository = process.env.GITHUB_REPOSITORY;
-if (!repository) throw new Error('Set GITHUB_REPOSITORY, such as Exisco/openacademy');
-const [owner] = repository.split('/');
-
-function github(method, path, body) {
-  const out = execFileSync('gh', ['api', '-X', method, `repos/${repository}/${path}`, ...(body ? ['--input', '-'] : [])], { encoding: 'utf8', input: body && JSON.stringify(body), maxBuffer: 64 * 1024 * 1024 });
-  return out ? JSON.parse(out) : undefined;
-}
-function all(path) {
-  const found = [];
-  for (let page = 1; ; page++) {
-    const next = github('GET', `${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`);
-    found.push(...next);
-    if (next.length < 100) return found;
-  }
-}
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-/** A file as it is in a commit, or nothing if it isn't there. */
-function fileAt(commit, path) {
-  try {
-    return execFileSync('git', ['show', `${commit}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  } catch {
-    return undefined;
-  }
-}
 const main = git('rev-parse', 'HEAD');
+const only = process.argv[2] && Number(process.argv[2]);
 const mapParts = (parts, make) => Object.fromEntries(parts.map((part) => [part, make(part)]));
 
 /** Our own open pull requests that change what someone reads in these files. Ones from forks don't count, because anyone can open those. */
@@ -54,14 +34,62 @@ function corrections(plan, parts) {
   });
 }
 
+const reviewers = readReviewers(readFileSync('src/review/reviewers.yaml', 'utf8'));
+const label = (number, ...labels) => github('POST', `issues/${number}/labels`, { labels });
+function unlabel(issue, ...names) {
+  for (const { name } of issue.labels) if (names.includes(name)) github('DELETE', `issues/${issue.number}/labels/${encodeURIComponent(name)}`);
+}
+
 function handle(number) {
   const issue = github('GET', `issues/${number}`);
-  if (issue.pull_request || issue.state !== 'open' || !issue.labels.some((l) => l.name === 'review')) return 'not an open review';
+  const has = (name) => issue.labels.some((l) => l.name === name);
+  if (issue.pull_request || issue.state !== 'open' || !(has('review') || has('mistake'))) return 'not an open review or report';
   const comments = all(`issues/${number}/comments`);
+  const { plan, wantsChanges } = readForm(issue.body ?? '');
+  const fix = github('GET', `pulls?state=open&head=${owner}:${branchFor(number)}`)[0];
+  const done = [];
+  if (fix) done.push(announce({ issue, comments, plan, fix, review: has('review') }));
+  // Only for a new issue or comment, so that a label a person took off stays off.
+  else if (only && plan && (wantsChanges || has('mistake')) && !has('fix it') && !coversPlan(reviewers, issue.user.id, plan)) {
+    const last = comments.at(-1);
+    const cleared = last && /^\s*\/fix\b/i.test(last.body ?? '') && coversPlan(reviewers, last.user?.id, plan);
+    if (cleared) unlabel(issue, 'needs a look');
+    if (cleared || !comments.length) label(number, cleared ? 'fix it' : 'needs a look');
+    done.push(cleared ? 'cleared by a confirmed teacher' : 'waits for a go-ahead');
+  }
+  if (has('review')) done.push(approve(issue, comments));
+  return done.join(', ') || 'nothing to do';
+}
+
+/** Tells the person that their correction can be read, once every check is green and the AI check approved it. */
+function announce({ issue, comments, plan, fix, review }) {
+  const { sha } = fix.head;
+  if (fix.draft || comments.some((c) => c.user?.login === 'github-actions[bot]' && c.body.includes(announced(sha)))) return 'correction already announced';
+  git('fetch', '--quiet', 'origin', sha);
+  const base = git('merge-base', main, sha);
+  const problems = plan ? fixProblems({ plan, paths: all(`pulls/${fix.number}/files`).map((f) => f.filename), before: (path) => fileAt(base, path), after: (path) => fileAt(sha, path) }) : ['No lesson that we know.'];
+  if (problems.length) {
+    label(issue.number, 'needs a look');
+    return `correction held back: ${problems.join(' ')}`;
+  }
+  const { check_runs: runs } = github('GET', `commits/${sha}/check-runs?per_page=100`);
+  const green = ['All checks', 'AI lesson check'].every((name) => runs.some((r) => r.name === name)) && runs.every((r) => r.conclusion === 'success');
+  const approved = all(`pulls/${fix.number}/reviews`).some((r) => r.user?.login === 'github-actions[bot]' && r.state === 'APPROVED' && r.commit_id === sha);
+  const preview = previewIn(all(`issues/${fix.number}/comments`), sha);
+  if (!green || !approved || !preview) return 'correction not ready yet';
+  github('POST', `issues/${issue.number}/comments`, { body: announcement({ plan, preview, sha, changes: `https://github.com/${repository}/pull/${fix.number}/files`, review }) });
+  unlabel(issue, 'fix it', 'needs a look', 'approved');
+  if (review) label(issue.number, 'teacher to check');
+  return 'correction announced';
+}
+
+/** What an approval leads to. */
+function approve(issue, comments) {
+  const { number } = issue;
   const approval = latestApproval(issue, comments);
   if (!approval) {
     if (!readForm(issue.body ?? '').unclear) return 'no approval';
-    github('POST', `issues/${number}/labels`, { labels: ['needs a look'] });
+    label(number, 'needs a look');
     return 'unclear result';
   }
 
@@ -69,7 +97,7 @@ function handle(number) {
   const saved = before?.at === approval.at ? before : undefined;
   const plan = saved ? planOf(saved.plan) : readForm(issue.body ?? '').plan;
   if (!plan) {
-    github('POST', `issues/${number}/labels`, { labels: ['needs a look'] });
+    label(number, 'needs a look');
     return 'no lesson that we know';
   }
   const parts = saved ? Object.keys(saved.read) : approval.parts;
@@ -82,17 +110,17 @@ function handle(number) {
   const read = saved?.read ?? mapParts(parts, (part) => fingerprint(fileAt(source, pathOf(part, plan)) ?? ''));
 
   const now = mapParts(parts, (part) => fileAt(main, pathOf(part, plan)));
-  const reviewer = readReviewers(readFileSync('src/review/reviewers.yaml', 'utf8')).find((r) => r.githubId === issue.user.id);
+  const reviewer = reviewers.find((r) => r.githubId === issue.user.id);
   const outcome = decide({ reviewer, plan, read, now, correction: open.length > 0 });
   const pull = outcome === 'credit' ? credit({ number, plan, now, reviewer, approval }) : open[0]?.number;
   if (outcome === 'credit' && !pull) return 'already done';
 
   if (saved?.outcome !== outcome) {
     github('POST', `issues/${number}/comments`, { body: `${replies[outcome](pull)}\n\n${remember({ at: approval.at, plan: plan.id, read, outcome })}` });
-    for (const { name } of issue.labels) {
-      if (['needs a look', 'teacher to check', 'approved'].includes(name) && name !== labelFor[outcome]) github('DELETE', `issues/${number}/labels/${encodeURIComponent(name)}`);
-    }
-    github('POST', `issues/${number}/labels`, { labels: [labelFor[outcome]] });
+    unlabel(issue, ...['needs a look', 'teacher to check', 'approved'].filter((name) => name !== labelFor[outcome]));
+    label(number, labelFor[outcome]);
+    // Shows the person who merges that the teacher agrees with this correction.
+    if (outcome === 'waiting' && open.length === 1) label(open[0].number, 'approved');
   }
   return outcome;
 }
@@ -136,7 +164,7 @@ function credit({ number, plan, now, reviewer, approval }) {
   }).number;
 }
 
-const numbers = process.argv[2] ? [Number(process.argv[2])] : all('issues?state=open&labels=review').filter((i) => !i.pull_request).map((i) => i.number);
+const numbers = only ? [only] : ['review', 'mistake'].flatMap((name) => all(`issues?state=open&labels=${name}`)).filter((i) => !i.pull_request).map((i) => i.number);
 if (numbers.some((n) => !Number.isInteger(n) || n < 1)) throw new Error('Give the number of an issue');
 for (const number of numbers) {
   try {

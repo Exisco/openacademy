@@ -32,8 +32,8 @@ describe('the list of confirmed teachers', () => {
 describe('the review form', () => {
   it('still asks what the script reads', () => {
     expect([field('lesson').label, field('lesson-result').label, field('exam-result').label, field('changes').label]).toEqual(Object.values(questions));
-    expect(readForm(form())).toEqual({ plan, checked: ['lesson', 'exam'], approved: ['lesson', 'exam'], unclear: false });
-    expect(readForm(form(sendBack, onlyLesson))).toEqual({ plan, checked: ['lesson'], approved: [], unclear: false });
+    expect(readForm(form())).toMatchObject({ plan, checked: ['lesson', 'exam'], approved: ['lesson', 'exam'], unclear: false });
+    expect(readForm(form(sendBack, onlyLesson))).toMatchObject({ plan, checked: ['lesson'], approved: [], unclear: false });
     expect(readForm(form(approve, approve, 'https://openacademy.ian-09e.workers.dev/fil/lessons/count-to-100/').replace(/\n/g, '\r\n')).plan).toBe(plan);
     for (const { options } of [field('lesson-result'), field('exam-result')]) if (options) expect(options).toEqual(expect.arrayContaining([approve, sendBack]));
     expect(readForm(form(approve, approve, 'the one on counting')).plan).toBeUndefined();
@@ -105,6 +105,11 @@ else if (route.startsWith('GET issues/1/comments')) out = s.comments;
 else if (route === 'POST issues/1/comments') s.comments.push(out = { ...body, user: bot, created_at: 'later' });
 else if (route === 'POST issues/1/labels') out = s.issue.labels = [...new Set([...s.issue.labels.map((l) => l.name), ...body.labels])].map((name) => ({ name }));
 else if (route.startsWith('DELETE issues/1/labels/')) out = s.issue.labels = s.issue.labels.filter((l) => l.name !== decodeURIComponent(route.split('/').pop()));
+else if (route.startsWith('GET pulls?state=open&head=o:')) out = s.pulls.filter((p) => p.state === 'open' && p.head.ref === route.split('head=o:')[1]);
+else if (/^GET pulls\\/\\d+\\/reviews/.test(route)) out = s.reviews ?? [];
+else if (/^GET commits\\/.+\\/check-runs/.test(route)) out = { check_runs: s.runs ?? [] };
+else if (/^GET issues\\/\\d+\\/comments/.test(route)) out = s.pullComments ?? [];
+else if (/^POST issues\\/\\d+\\/labels/.test(route)) out = s.pullLabels = body.labels;
 else if (route.startsWith('GET pulls?state=open')) out = s.pulls.filter((p) => p.state === 'open');
 else if (route.startsWith('GET pulls?state=all&head=o:')) out = s.pulls.filter((p) => p.head.ref === route.split('head=o:')[1]);
 else if (/^GET pulls\\/\\d+\\/files/.test(route)) out = s.pulls.find((p) => p.number === +route.split('/')[1].split('/')[0]).changed.map((filename) => ({ filename }));
@@ -118,7 +123,7 @@ console.log(JSON.stringify(out));
   beforeEach(() => {
     rmSync(inRepo('.'), { recursive: true, force: true });
     mkdirSync(inRepo('src'), { recursive: true });
-    for (const path of ['package.json', 'scripts/approvals.mjs', 'src/review', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
+    for (const path of ['package.json', 'scripts/approvals.mjs', 'scripts/github.mjs', 'src/review', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
     symlinkSync(join(process.cwd(), 'node_modules'), inRepo('node_modules'));
     for (const path of Object.values(paths)) edit(path, (text) => text.replace(/^review:\n(?: .*\n)+/m, 'review:\n  status: pending\n'));
     writeFileSync(inRepo('src/content/contributors/ana.yaml'), 'name: Teacher Ana\n');
@@ -217,6 +222,48 @@ console.log(JSON.stringify(out));
     setState((s) => { s.pulls[0].state = 'closed'; });
     expect(run()).toBe('#1: credit');
     expect(credited('lesson')).toBe(true);
+  });
+
+  it('announces a correction once it is checked, and only if it changes nothing else', () => {
+    git(15, 'checkout', '--quiet', '-b', 'claude/review-1');
+    edit(paths.lesson, (text) => `${text}\nCorrected words.\n`);
+    git(15, 'commit', '--quiet', '-am', 'Fix');
+    git(15, 'branch', '--force', 'keep');
+    const sha = git(15, 'rev-parse', 'HEAD');
+    git(15, 'checkout', '--quiet', '--detach', 'main');
+    send(form(sendBack, onlyLesson));
+    setState((s) => {
+      s.pulls.push({ number: 40, state: 'open', head: { ref: 'claude/review-1', sha, repo: { full_name: 'o/r' } }, changed: [paths.lesson, 'package.json'] });
+      s.pullComments = [{ user: { login: 'cloudflare-workers-and-pages[bot]' }, body: `<a href="https://abc-openacademy.example.workers.dev">Preview</a></td><td>${sha.slice(0, 7)}</td>` }];
+      s.runs = [{ name: 'All checks', conclusion: 'success' }, { name: 'AI lesson check', conclusion: null }];
+    });
+    expect(run()).toContain('held back');
+    setState((s) => { s.pulls[0].changed = [paths.lesson]; });
+    expect(run()).toContain('not ready yet');
+    setState((s) => { s.runs[1].conclusion = 'success'; });
+    expect(run()).toContain('not ready yet');
+    setState((s) => { s.reviews = [{ user: { login: 'github-actions[bot]' }, state: 'APPROVED', commit_id: sha }]; });
+    expect(run()).toContain('correction announced');
+    expect(state().comments.at(-1).body).toContain('https://abc-openacademy.example.workers.dev/lessons/count-to-100/');
+    expect(labels()).toEqual(['review', 'teacher to check']);
+    expect(run()).toContain('already announced');
+
+    say('/approve', 20);
+    expect(run()).toContain('waiting');
+    expect([state().pullLabels, labels()]).toEqual([['approved'], ['review', 'approved']]);
+  });
+
+  it('lets only a confirmed teacher clear a report from someone else', () => {
+    send(form(sendBack, onlyLesson));
+    setState((s) => { s.issue.user.id = 9; s.issue.labels = [{ name: 'mistake' }]; });
+    expect(run()).toBe('#1: waits for a go-ahead');
+    expect(labels()).toEqual(['mistake', 'needs a look']);
+    say('/fix', 20, 9);
+    run();
+    expect(labels()).toEqual(['mistake', 'needs a look']);
+    say('/fix', 21, 7);
+    run();
+    expect(labels()).toEqual(['mistake', 'fix it']);
   });
 
   it('ignores a pull request from a fork, and one that a person closed stays closed', () => {

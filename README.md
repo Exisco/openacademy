@@ -52,6 +52,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
+| Corrections that teachers ask for: which ones the AI may draft, and what it may change | `src/review/corrections.ts`, `scripts/reviews.mjs` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |

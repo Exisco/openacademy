@@ -1,7 +1,7 @@
 name: Teacher approvals
 
-# When a confirmed teacher approves a lesson in its review issue, this opens a pull request with their name.
-# A person still merges. See "Handle reviews and reports" in docs/MAINTAINING.md.
+# Answers teachers' issues: it says when a correction is ready to read, and when a confirmed teacher approves a lesson,
+# it opens a pull request with their name. A person still merges. See "Handle reviews and reports" in docs/MAINTAINING.md.
 on:
   issues:
     types: [opened]
@@ -11,9 +11,13 @@ on:
   push:
     branches: [main]
     paths: ['src/content/lessons/**', 'src/content/exams/**', 'src/review/reviewers.yaml']
+  # A correction is ready once its checks and its preview are, and none of those starts this.
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
+  checks: read
   contents: write
   issues: write
   pull-requests: write
@@ -21,11 +25,12 @@ permissions:
 jobs:
   approvals:
     name: Teacher approvals
-    # Only what the issue's own writer says counts. The script checks everything again.
+    # Only the issue's own writer can approve, and only a confirmed teacher can clear a report with /fix. The script checks both.
     if: >-
-      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
-      (contains(github.event.issue.labels.*.name, 'review') && !github.event.issue.pull_request &&
-      (github.event_name == 'issues' || (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, '/approve'))))
+      !github.event.issue ||
+      ((contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'mistake')) && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || contains(github.event.comment.body, '/fix') ||
+      (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, '/approve'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:

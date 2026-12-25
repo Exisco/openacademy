@@ -53,6 +53,8 @@ export function readForm(body: string) {
     checked: partsWhere((r) => approves(r) || sendsBack(r)),
     approved: unclear ? [] : partsWhere(approves),
     unclear,
+    wantsChanges: wantsChanges || sendsBack(results.lesson) || sendsBack(results.exam),
+    stop: [results.lesson, results.exam].some((r) => /^stop\b/i.test(r)),
   };
 }
 
