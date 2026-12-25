@@ -1,4 +1,4 @@
-// 24px grid line icons, geometry follows Lucide (ISC licence). Inlined so pages make no extra request.
+// 24px grid line icons, geometry follows Lucide (ISC licence, in LUCIDE-LICENSE.txt). Inlined so pages make no extra request.
 export const icons = {
   'arrow-right': { viewBox: '0 0 24 24', body: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>' },
   'arrow-left': { viewBox: '0 0 24 24', body: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>' },

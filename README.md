@@ -194,3 +194,28 @@ npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
 GitHub runs the first five on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
+
+## Share and reuse
+
+Every lesson will always be free.
+
+| What | Licence | In short |
+| --- | --- | --- |
+| Lessons and exams, in `src/content/lessons/` and `src/content/exams/`, with the pictures they show | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), in [`LICENSE-LESSONS`](LICENSE-LESSONS) | Copy, print, translate and change them. Give credit, don't sell them, and share your version under the same licence |
+| The code, and everything else that isn't listed below | [MIT](https://opensource.org/license/mit), in [`LICENSE`](LICENSE) | Use it for anything, also in something you sell. Keep the copyright notice |
+
+To credit a lesson, give its title, its writer, OpenAcademy, its address and the licence, and say what you changed:
+
+> "Which has more?" by Mulat, OpenAcademy, https://openacademy.ian-09e.workers.dev/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
+
+If you send us a lesson or a change, you agree to share it under the same licences.
+
+**Not covered**, because it isn't ours or names us:
+
+- **DepEd's competencies**, in `src/curriculum/competencies/` and wherever a page quotes them. Philippine law gives government works no copyright, but using them for profit needs the agency's approval first ([RA 8293, section 176](https://chanrobles.com/legal7copyright.htm)).
+- **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
+- **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
+- **The visual style**, adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors.
+- **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
+- **Lesson videos** on YouTube.
+- **The OpenAcademy name and logo, and Mulat's pictures.** You may show them unchanged to give credit, or where a lesson you share already has them. Don't use them in a way that suggests we made or approved your version. If you run your own copy of the site, use your own name, logo and helper.

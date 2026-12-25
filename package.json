@@ -1,6 +1,7 @@
 {
   "name": "openacademy",
   "private": true,
+  "license": "SEE LICENSE IN README.md",
   "version": "0.1.0",
   "type": "module",
   "description": "OpenAcademy: free lessons for every Filipino learner.",
