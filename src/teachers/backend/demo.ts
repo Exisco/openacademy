@@ -2,7 +2,7 @@
  * Sample backend for the preview, with the same approval steps as the real one.
  * Nothing leaves the browser tab.
  */
-import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Session, type Teacher, type WaitingRequest } from './types';
+import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Session, type Teacher, type WaitingRequest } from './types';
 import { readCounts } from '../../usage/format';
 
 export const demoApprover = 'approver@example.com';
@@ -69,16 +69,13 @@ export function createDemoBackend(): Backend {
       store.requests.push({ ...request, email: request.email.trim().toLowerCase(), id: newCode(), askedAt: Date.now() });
       save();
     },
-    async signUp({ code, email: typed, name, region, teachingStatus }: Profile & { code: string; email: string }) {
+    async signUp({ code, email: typed, name, region, teachingStatus }) {
       const email = typed.trim().toLowerCase();
       const invite = store.invites.find((i) => i.code === normaliseCode(code) && i.email === email);
       if (!invite) throw badInvite();
       store.invites = store.invites.filter((i) => i !== invite);
       store.teachers.push({ uid: newCode(), email, name, region, teachingStatus, status: 'active' });
       logInAs(email);
-    },
-    async useInvite() {
-      throw badInvite();
     },
     /** No email is sent here, so asking for a link logs you in at once. */
     async askForLink(typed) {
@@ -103,7 +100,8 @@ export function createDemoBackend(): Backend {
     readCounts: async (kind, ids) => Object.fromEntries(ids.map((id, i) => [id, readCounts(kind, sampleTotals(i))])),
     approvals: {
       list: async () => structuredClone({ requests: store.requests, invites: store.invites, teachers: store.teachers }),
-      async approve({ id, name, email }) {
+      async approve(id) {
+        const { name, email } = store.requests.find((r) => r.id === id)!;
         store.requests = store.requests.filter((r) => r.id !== id);
         store.invites.push({ code: newCode(), name, email, expiresAt: Date.now() + inviteDays * 86_400_000 });
         save();

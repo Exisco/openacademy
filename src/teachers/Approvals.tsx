@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { site } from '../config/site';
-import { showCode, type Approvals as ApprovalActions, type Backend, type Invite, type InviteRequest } from './backend/types';
+import { showCode, type Approvals as ApprovalActions, type Backend, type Invite, type Role } from './backend/types';
 import { Icon, messageFor } from './ui';
 
-const roles: Record<InviteRequest['role'], string> = {
+const roles: Record<Role, string> = {
   teacher: 'Teaches now',
   'retired-teacher': 'Retired teacher',
   reviewer: 'Reviews or supervises lessons',
@@ -72,7 +72,7 @@ export function Approvals({ backend }: { backend: Backend }) {
           <List title="Waiting for approval" empty="No one is waiting.">
             {data.requests.map((r) => (
               <Row key={r.id} name={r.name} lines={[r.email, `${roles[r.role]}. Asked on ${day(r.askedAt)}`, r.interests]}>
-                {button('Approve', r.name, () => approvals.approve(r), true)}
+                {button('Approve', r.name, () => approvals.approve(r.id), true)}
                 {button('Decline', r.name, () => approvals.decline(r.id))}
               </Row>
             ))}

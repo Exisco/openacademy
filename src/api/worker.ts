@@ -1,5 +1,5 @@
 /**
- * The only code that runs on the server. Cloudflare sends it `/api/*` and nothing else (wrangler.jsonc),
+ * The only code that runs on the server. Cloudflare sends it `/api/*` and one daily call (wrangler.jsonc),
  * so lessons and exams still open if this or the database fails.
  */
 import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
@@ -38,5 +38,8 @@ export default {
     // Browsers always name the site that a write comes from, so another site can't use its visitors to add to our totals.
     if (request.headers.get('Origin') !== origin) return answer(403);
     return answer(await action(request, env));
+  },
+  async scheduled(_: unknown, env: Env): Promise<void> {
+    await (await import('./cleanup')).cleanUp(env);
   },
 };

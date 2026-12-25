@@ -1,5 +1,5 @@
 /** The real accounts, on our own server. src/api/teachers.ts enforces everything; this code only asks. */
-import { FriendlyError, type ApprovalLists, type Backend, type Session, type SessionAnswer } from './types';
+import { badInvite, FriendlyError, normaliseCode, type ApprovalLists, type Backend, type Session, type SessionAnswer } from './types';
 
 const offline = "We can't connect. Check your internet and try again.";
 
@@ -18,7 +18,7 @@ async function call<T = void>(method: 'GET' | 'POST', path: string, body?: objec
 
 const readSession = () => call<SessionAnswer>('GET', 'session');
 
-/** These move to the server in stories 5.3 and 6.3 of docs/PLAN.md. The teacher area must stay closed until then. */
+/** Drafts move to the server in story 6.3 of docs/PLAN.md, and the numbers page after that. The teacher area must stay closed until then. */
 const notYet = async () => {
   throw new FriendlyError("This part of the teacher area isn't open yet.");
 };
@@ -57,17 +57,23 @@ export async function connectToCloudflare(): Promise<Backend | null> {
       await call('POST', 'logout');
       notify({ state: 'signed-out' });
     },
-    requestInvite: notYet,
-    signUp: notYet,
-    useInvite: notYet,
+    requestInvite: (request) => call('POST', 'requests', request, { 400: 'Check your details. The email address may look incomplete.' }),
+    async signUp({ code, ...details }) {
+      await call('POST', 'join', { ...details, code: normaliseCode(code) }, {
+        400: 'Check your details, and fill in every box.',
+        409: 'This email already has an account. Log in instead.',
+        410: badInvite().message,
+      });
+      await refresh();
+    },
     listDrafts: notYet,
     saveDraft: notYet,
     readCounts: notYet,
     approvals: {
       list: () => call<ApprovalLists>('GET', 'approvals'),
-      approve: notYet,
-      decline: notYet,
-      cancelInvite: notYet,
+      approve: (id) => call('POST', 'approve', { id }, { 404: 'This request was already answered. Open the page again to see the new list.' }),
+      decline: (id) => call('POST', 'decline', { id }),
+      cancelInvite: (code) => call('POST', 'cancel-code', { code }),
       setStatus: (uid, status) => call('POST', 'status', { uid, status }),
     },
   };

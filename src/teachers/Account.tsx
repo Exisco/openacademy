@@ -128,7 +128,7 @@ export function NeedsInvite({ backend, email }: { backend: Backend; email: strin
     <>
       <h1 className="masthead-title">Enter your invitation code</h1>
       <p className="mt-3 mb-8 text-body">You're logged in as {email}, but this account hasn't used an invitation code yet.</p>
-      <Form submit="Finish joining" action={(data) => backend.useInvite(profileFrom(data))}>
+      <Form submit="Finish joining" action={(data) => backend.signUp({ ...profileFrom(data), email })}>
         <Code />
         <ProfileFields />
       </Form>

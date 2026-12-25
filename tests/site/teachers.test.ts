@@ -8,7 +8,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
 import { teacherArea } from '../../src/api/teachers';
-import type { Env } from '../../src/api/worker';
+import worker, { type Env } from '../../src/api/worker';
+import type { ApprovalLists } from '../../src/teachers/backend/types';
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 const secret = 'only-for-tests-only-for-tests-only-for-tests';
@@ -31,7 +32,7 @@ afterAll(async () => {
 const sql = async (query: string, ...values: unknown[]) => (await database.env.DB.prepare(query).bind(...values).all()).results;
 const count = async (table: string) => (await sql(`SELECT count(*) AS n FROM ${table}`))[0].n;
 
-/** Until people can join on the site (story 5.3), tests put them straight into the database. */
+/** Straight into the database. The tests under "joining" go through the site instead. */
 async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   const now = new Date().toISOString();
   await sql('INSERT INTO user (id, name, email, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)', uid, uid, `${uid}@example.com`, now, now);
@@ -39,7 +40,7 @@ async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   if (as === 'teacher') await sql("INSERT INTO teachers VALUES (?, 'NCR – National Capital Region', 'public', 'active', ?, 0)", uid, uid);
 }
 beforeEach(async () => {
-  for (const table of ['verification', 'user']) await sql(`DELETE FROM ${table}`);
+  for (const table of ['requests', 'invites', 'verification', 'user']) await sql(`DELETE FROM ${table}`);
   await addPerson('ana', 'teacher');
   await addPerson('cora', 'teacher');
   await addPerson('ian', 'approver');
@@ -177,8 +178,7 @@ describe('logging in', () => {
     expect(await answer.text()).toBe('');
   });
 
-  it('stores no address or browser name, and clears out logins that have ended', async () => {
-    await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES ('old', 'cora', 'old', '2026-01-01T00:00:00.000Z', '', '')");
+  it('stores no address or browser name', async () => {
     const { tokens: [token] } = await ask('ana@example.com');
     await visitor().send('POST', 'login', { token }, { Origin: site.origin, 'User-Agent': 'Test phone', 'CF-Connecting-IP': '203.0.113.7', 'X-Forwarded-For': '203.0.113.7' });
     const rows = await sql('SELECT * FROM session');
@@ -202,6 +202,151 @@ it('logging out ends the login itself, not only the cookie', async () => {
   expect(await browser.session()).toEqual({ state: 'signed-out' });
 });
 
+const flor = { name: 'Flor Cruz', email: 'flor@example.com', role: 'reviewer', interests: 'Grade 4\nScience' };
+const details = { name: 'Flor Cruz', email: 'flor@example.com', region: 'CAR', teachingStatus: 'private' };
+const inDays = (days: number) => Date.now() + days * 86_400_000;
+const invite = (code: string, email: string, expiresAt = inDays(7)) => sql('INSERT INTO invites (code, name, email, expires_at) VALUES (?, ?, ?, ?)', code, 'Someone', email, expiresAt);
+type Browser = ReturnType<typeof visitor>;
+const lists = async (approver: Browser): Promise<ApprovalLists> => (await approver.send('GET', 'approvals')).json();
+
+describe('asking to join', () => {
+  it('needs no account, and shows the request to approvers', async () => {
+    expect(await visitor().post('requests', { ...flor, name: ' Flor Cruz ', email: ' Flor@Example.com' })).toBe(204);
+    const { requests } = await lists(await loggedIn('ian'));
+    expect(requests).toEqual([{ ...flor, id: expect.any(String), askedAt: expect.any(Number) }]);
+    expect(Math.abs(requests[0].askedAt - Date.now())).toBeLessThan(60_000);
+  });
+
+  it('must have the right shape', async () => {
+    for (const wrong of [{ email: 'nope' }, { email: `${'x'.repeat(200)}@example.com` }, { role: 'admin' }, { role: null }, { interests: 'x'.repeat(501) }, { interests: ' ' }, { name: '' }, { name: 'x'.repeat(101) }, { name: 'Flor\nCruz' }, { name: { a: 1 } }])
+      expect(await visitor().post('requests', { ...flor, ...wrong }), JSON.stringify(wrong)).toBe(400);
+    expect(await count('requests')).toBe(0);
+  });
+});
+
+describe('approving', () => {
+  it('swaps the request for a code that works for 30 days', async () => {
+    const ian = await loggedIn('ian');
+    // Asked twice: one code is enough, and no second request stays behind.
+    for (let i = 0; i < 2; i++) await visitor().post('requests', flor);
+    const [{ id }] = (await lists(ian)).requests;
+    expect(await ian.post('approve', { id })).toBe(204);
+    const { requests, invites } = await lists(ian);
+    expect(requests).toEqual([]);
+    expect(invites).toEqual([{ code: expect.stringMatching(/^[A-Z2-9]{10}$/), name: flor.name, email: flor.email, expiresAt: expect.any(Number) }]);
+    expect(Math.abs(invites[0].expiresAt - inDays(30))).toBeLessThan(60_000);
+    // Another approver was faster.
+    expect(await ian.post('approve', { id })).toBe(404);
+    expect(await count('invites')).toBe(1);
+  });
+
+  it('again gives a new code in place of the old one', async () => {
+    const ian = await loggedIn('ian');
+    await invite('OLDERCODE2', flor.email);
+    await invite('CORASCODE2', 'someone-else@example.com');
+    await visitor().post('requests', flor);
+    await ian.post('approve', { id: (await lists(ian)).requests[0].id });
+    const codes = (await lists(ian)).invites.map(({ code }) => code);
+    expect(codes).toHaveLength(2);
+    expect(codes).toContain('CORASCODE2');
+    expect(codes).not.toContain('OLDERCODE2');
+  });
+
+  it('can be declined, and a code can be cancelled', async () => {
+    const ian = await loggedIn('ian');
+    await visitor().post('requests', flor);
+    expect(await ian.post('decline', { id: (await lists(ian)).requests[0].id })).toBe(204);
+    await invite('GOODCODE22', flor.email);
+    expect(await ian.post('cancel-code', { code: 'GOODCODE22' })).toBe(204);
+    expect(await lists(ian)).toMatchObject({ requests: [], invites: [] });
+    expect(await visitor().post('join', { ...details, code: 'GOODCODE22' })).toBe(410);
+  });
+});
+
+describe('joining', () => {
+  beforeEach(() => invite('GOODCODE22', flor.email));
+  const join = (more = {}, browser = visitor()) => browser.post('join', { ...details, code: 'GOODCODE22', ...more });
+
+  it('makes the account and logs in, whatever the capital letters in the email', async () => {
+    const browser = visitor();
+    expect(await join({ email: 'Flor@Example.com' }, browser)).toBe(204);
+    expect(await browser.session()).toEqual({ state: 'signed-in', teacher: { ...details, uid: expect.any(String), status: 'active' } });
+    const [{ accepted_terms_at: accepted }] = await sql("SELECT accepted_terms_at FROM teachers WHERE invite_code = 'GOODCODE22'");
+    expect(Math.abs(Number(accepted) - Date.now())).toBeLessThan(60_000);
+    const later = await loggedIn('flor');
+    expect(await later.session()).toMatchObject({ teacher: { name: flor.name } });
+    const { invites, teachers } = await lists(await loggedIn('ian'));
+    expect(invites).toEqual([]);
+    expect(teachers.map(({ email }) => email)).toContain(flor.email);
+  });
+
+  it('works once, even when the code is sent twice at the same moment', async () => {
+    expect((await Promise.all([join(), join(), join()])).sort()).toEqual([204, 410, 410]);
+    expect(await join()).toBe(410);
+    expect(await sql('SELECT count(*) AS n FROM user WHERE email = ?', flor.email)).toEqual([{ n: 1 }]);
+  });
+
+  it('gives one answer for a code that is used, old, made up or someone else\'s, and makes no account', async () => {
+    await invite('OLDCODE222', flor.email, inDays(-1));
+    await invite('USEDCODE22', flor.email);
+    await sql("UPDATE invites SET used_by = 'cora', used_at = 0 WHERE code = 'USEDCODE22'");
+    const before = await count('user');
+    for (const code of ['OLDCODE222', 'USEDCODE22', 'NOSUCHCODE', "' OR 1=1 --"]) expect(await join({ code }), code).toBe(410);
+    expect(await join({ email: 'eva@example.com' })).toBe(410);
+    expect(await count('user')).toBe(before);
+    expect(await sql("SELECT used_by FROM invites WHERE code = 'GOODCODE22'")).toEqual([{ used_by: null }]);
+  });
+
+  it('refuses false details, and can\'t set anything else', async () => {
+    for (const wrong of [{ name: '' }, { name: 'x'.repeat(101) }, { region: '' }, { teachingStatus: 'owner' }, { code: null }, { email: null }]) expect(await join(wrong), JSON.stringify(wrong)).toBe(400);
+    const browser = visitor();
+    expect(await join({ uid: 'ian', status: 'suspended', approver: 1 }, browser)).toBe(204);
+    expect(await browser.session()).toMatchObject({ state: 'signed-in', teacher: { status: 'active', uid: expect.not.stringMatching(/^ian$/) } });
+  });
+
+  it('never opens an account that is already in use', async () => {
+    for (const [uid, code] of [['ian', 'IANSCODE22'], ['ana', 'ANASCODE22']]) {
+      await invite(code, `${uid}@example.com`);
+      const browser = visitor();
+      expect(await join({ email: `${uid}@example.com`, code }, browser)).toBe(409);
+      expect(await browser.session()).toEqual({ state: 'signed-out' });
+      expect(await sql('SELECT name FROM user WHERE id = ?', uid)).toEqual([{ name: uid }]);
+    }
+  });
+
+  it('gives a login without a role its account', async () => {
+    await invite('DANSCODE22', 'dan@example.com');
+    const dan = await loggedIn('dan');
+    expect(await join({ name: 'Dan', email: 'dan@example.com', code: 'DANSCODE22' }, dan)).toBe(204);
+    expect(await dan.session()).toMatchObject({ state: 'signed-in', teacher: { uid: 'dan', name: 'Dan' } });
+  });
+});
+
+it('old details are deleted each day, as the privacy notice promises', async () => {
+  const ask = (id: string, askedAt: number) => sql("INSERT INTO requests VALUES (?, 'Flor', 'flor@example.com', 'other', 'Any', ?)", id, askedAt);
+  await ask('old', inDays(-89.5));
+  await ask('new', inDays(-88));
+  await invite('EXPIRED222', flor.email, inDays(-29.5));
+  await invite('JUSTEXPIRE', flor.email, inDays(-28));
+  for (const [code, used] of [['USEDLONG22', -29.5], ['USEDNOW222', -28]] as const) {
+    await invite(code, flor.email);
+    await sql("UPDATE invites SET used_by = 'ana', used_at = ? WHERE code = ?", inDays(used), code);
+  }
+  await loggedIn('ana');
+  for (const [id, expires] of [['ended', -1], ['running', 1]] as const) {
+    const time = new Date(inDays(expires)).toISOString();
+    await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES (?1, 'cora', ?1, ?2, '', '')", id, time);
+    await sql("INSERT INTO verification VALUES (?1, ?1, '{}', ?2, '', '')", id, time);
+  }
+  await worker.scheduled(null, database.env as Env);
+  const left = async (column: string, table: string) => (await sql(`SELECT ${column} AS it FROM ${table} ORDER BY it`)).map(({ it }) => it);
+  expect(await left('id', 'requests')).toEqual(['new']);
+  expect(await left('code', 'invites')).toEqual(['JUSTEXPIRE', 'USEDNOW222']);
+  expect(await left('id', "session WHERE userId = 'cora'")).toEqual(['running']);
+  expect(await left('id', "verification WHERE id IN ('ended', 'running')")).toEqual(['running']);
+  expect(await count('teachers')).toBe(2);
+});
+
 describe('pausing', () => {
   it('works at once, and only an approver can undo it', async () => {
     const [ana, ian] = [await loggedIn('ana'), await loggedIn('ian')];
@@ -223,7 +368,7 @@ describe('pausing', () => {
 });
 
 describe('what is closed', () => {
-  const routes = [['GET', 'approvals'], ['POST', 'status']] as const;
+  const routes = [['GET', 'approvals'], ['POST', 'approve'], ['POST', 'decline'], ['POST', 'cancel-code'], ['POST', 'status']] as const;
   it('approver pages, to everyone else', async () => {
     for (const [method, path] of routes) {
       expect((await visitor().send(method, path, method === 'POST' ? {} : undefined)).status).toBe(401);

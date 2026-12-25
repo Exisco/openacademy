@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link and logout are written (story 5.2) and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -92,10 +92,11 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 | `GET /api/teachers/session` | Anyone | `watchSession` (done) |
 | `POST /api/teachers/login`, `logout` | Anyone | `logIn`, `logOut` (done) |
 | `POST /api/teachers/login-links` | Anyone | `askForLink` (done) |
-| `GET /api/teachers/approvals` | Approver | `approvals.list` (done for teachers) |
+| `GET /api/teachers/approvals` | Approver | `approvals.list` (done) |
 | `POST /api/teachers/status` | Approver | `approvals.setStatus` (done) |
-| `POST /api/teachers/requests` | Anyone | `requestInvite` |
-| `POST /api/teachers/join` | Anyone with a valid code | `signUp`, `useInvite` |
+| `POST /api/teachers/approve`, `decline`, `cancel-code` | Approver | `approvals.approve`, `decline`, `cancelInvite` (done) |
+| `POST /api/teachers/requests` | Anyone | `requestInvite` (done) |
+| `POST /api/teachers/join` | Anyone with a valid code | `signUp` (done) |
 | `GET /api/teachers/drafts` | Teacher | `listDrafts` |
 | `PUT /api/teachers/drafts/:planId` | Active teacher | `saveDraft` |
 | `GET /api/teachers/counts/:kind` | Approver | `readCounts` |
@@ -114,7 +115,8 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - An approver can change only a teacher's status, and not their own.
 - No route can create an approver.
 - An invitation works once, before it expires, and for one email address. Mark it used and create the teacher in one D1 `batch()`, which is a transaction.
-- Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account. If the invitation step fails, delete the new account.
+- Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account.
+- Joining also logs the person in, because the code went only to their email. It never opens an account that a teacher or an approver already uses, since approvers can see the codes.
 - A failed code returns the same message for every cause.
 - Asking for a login link returns the same message for known and unknown email addresses.
 - A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute.
@@ -144,12 +146,14 @@ Also add these controls:
 
 `src/pages/privacy.astro` is a draft notice for teachers. Phase 3 must make these true before teacher accounts open:
 
-- Delete a request after 90 days without an answer. Approving or declining deletes it, as today.
-- Delete an invitation 30 days after it is used or expires. Today it stays in the database.
+- Delete a request after 90 days without an answer. Approving or declining deletes it, as today. (Done.)
+- Delete an invitation 30 days after it is used or expires. (Done.)
 - Give the admin script a command that closes an account. It deletes the login, profile, sessions and drafts.
-- Delete ended sessions and old login links. (Done at each login and each new link.)
+- Delete ended sessions and old login links. (Done.)
 - Store no IP address or browser name with a session. Better Auth has a column for each and fills them in by default.
 - Keep names and email addresses out of the logs, as above.
+
+The deletions run once a day, in `src/api/cleanup.ts`.
 
 D1 keeps recovery copies for 30 days on the paid plan, and the notice says so.
 

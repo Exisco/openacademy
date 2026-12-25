@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { dataContact, site } from '../config/site';
-import { inviteDays, type InviteRequest, type Profile } from '../teachers/backend/types';
+import { inviteDays, requestDays, type InviteRequest, type Profile } from '../teachers/backend/types';
 
 // A new field on either form fails `npm run check` until it's named here.
 const asked: Record<keyof InviteRequest, string> = {
@@ -26,14 +26,14 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
     title: 'When you ask for an invitation',
     kept: [...Object.values(asked), 'When you asked'],
     why: 'To check who you are, decide if you can join, and answer you.',
-    howLong: 'Until we approve or decline your request, and never more than 90 days.',
+    howLong: `Until we approve or decline your request, and never more than ${requestDays} days.`,
     who: 'Our approvers.',
   },
   {
     title: 'When we approve you',
     kept: ['Your name and email address', 'Your invitation code, when it stops working, and when you used it'],
     why: 'So the code works once, and only for you.',
-    howLong: `The code works for ${inviteDays} days. We delete this record within 30 days after you use the code or it stops working.`,
+    howLong: `The code works for ${inviteDays} days. We delete this record within ${inviteDays} days after you use the code or it stops working.`,
     who: 'Our approvers. They send the code from their own email, so a copy of that message stays in their mailbox and with their email provider.',
   },
   {
