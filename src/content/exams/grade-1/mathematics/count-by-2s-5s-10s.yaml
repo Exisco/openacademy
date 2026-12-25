@@ -132,13 +132,13 @@ concepts:
         answer: "35"
         why: "Count by 5s, one number for each bag: 5, 10, 15, 20, 25, 30, 35."
       - ask: |
-          Count by 5s. What number is missing?
+          Count by 5s. What two numbers are missing?
 
-          55, ___, 65, 70
+          70, ___, ___, 85
         level: hard
-        choices: ["56", "50", "60"]
-        answer: "60"
-        why: "5 more than 55 is 60."
+        choices: ["71 and 72", "75 and 80", "80 and 90"]
+        answer: "75 and 80"
+        why: "5 more than 70 is 75. 5 more than 75 is 80. Next is 85."
       - ask: "Ana counts by 5s from 5. Which number will she **not** say?"
         level: hard
         choices: ["55", "52", "50"]
@@ -203,11 +203,11 @@ concepts:
         choices: ["6", "10", "5"]
         answer: "6"
         why: "Count by 10s to 60: 10, 20, 30, 40, 50, 60. That is 6 bundles."
-      - ask: "Look at the numbers: 40, 50, 60, 70. How are we counting?"
+      - ask: "Ana counts by 10s from 0. Ben counts by 5s from 0. They stop at 30. Who says **more** numbers after 0?"
         level: hard
-        choices: ["by 2s", "by 10s", "by 5s"]
-        answer: "by 10s"
-        why: "Each number is 10 more."
+        choices: ["Ana", "Ben", "They say the same number."]
+        answer: "Ben"
+        why: "Ana says 10, 20, 30. Ben says 5, 10, 15, 20, 25, 30."
       - ask: "Ben counts to 20 by 10s. Rosa counts to 20 by 5s. They both start at 0. Which number do **both** of them say?"
         level: hard
         choices: ["5", "15", "10"]

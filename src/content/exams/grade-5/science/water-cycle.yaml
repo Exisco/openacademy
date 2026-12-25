@@ -1,0 +1,167 @@
+plan: water-cycle
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "The steps of the cycle"
+    questions:
+      - ask: "What is evaporation?"
+        level: easy
+        choices: ["Water vapor turns into liquid drops.", "Water falls from clouds.", "Liquid water turns into water vapor."]
+        answer: "Liquid water turns into water vapor."
+        why: "Heat changes liquid water into a gas, water vapor."
+      - ask: "What forms when water vapor cools high in the air?"
+        level: easy
+        choices: ["groundwater", "clouds", "rivers"]
+        answer: "clouds"
+        why: "The vapor turns into tiny drops, and the drops form clouds."
+      - ask: "Which of these is precipitation?"
+        level: easy
+        choices: ["mist forming on a cold mirror", "rain falling on a roof", "wet clothes drying"]
+        answer: "rain falling on a roof"
+        why: "Precipitation is water that falls from clouds."
+      - ask: "What gives the heat for most evaporation in nature?"
+        level: easy
+        choices: ["the rivers", "the sun", "the clouds"]
+        answer: "the sun"
+        why: "The sun heats the water in seas, lakes, rivers and soil."
+      - ask: "What is it called when plant leaves give off water vapor?"
+        level: easy
+        choices: ["condensation", "precipitation", "transpiration"]
+        answer: "transpiration"
+        why: "Transpiration is the process in which plants give off water vapor through their leaves."
+      - ask: "Wet shirts dry faster on a sunny day than on a cool, cloudy one. Which step is faster in the sun?"
+        level: hard
+        choices: ["condensation", "evaporation", "precipitation"]
+        answer: "evaporation"
+        why: "More heat turns liquid water into vapor faster."
+      - ask: "Early in the morning, there are drops on the grass, but no rain fell. What most likely happened?"
+        level: hard
+        choices: ["The grass melted in the night.", "Water vapor cooled on the grass and became liquid.", "Water evaporated from the grass."]
+        answer: "Water vapor cooled on the grass and became liquid."
+        why: "This is condensation. The drops are called dew."
+      - ask: "A cook lifts the lid of a pot of hot soup, and water drips from the lid. Which two steps happened in the pot, in order?"
+        level: hard
+        choices: ["condensation, then evaporation", "precipitation, then evaporation", "evaporation, then condensation"]
+        answer: "evaporation, then condensation"
+        why: "Water in the hot soup became vapor. Then the vapor cooled on the lid and became liquid."
+      - ask: "Which path can one drop of water take?"
+        level: hard
+        choices: ["lake, rain, water vapor, cloud", "cloud, lake, rain, water vapor", "lake, water vapor, cloud, rain"]
+        answer: "lake, water vapor, cloud, rain"
+        why: "The drop evaporates from the lake, forms part of a cloud, and falls as rain."
+      - ask: "A cook holds a cold spoon above steam, and the spoon becomes wet. (Steam can burn. Do not try this yourself.) Which change happened on the spoon?"
+        level: hard
+        choices: ["a liquid became a gas", "a solid became a liquid", "a gas became a liquid"]
+        answer: "a gas became a liquid"
+        why: "Steam holds water vapor, a gas. It cooled on the spoon and became liquid water. This is condensation."
+  - name: "What the cycle does for nature"
+    questions:
+      - ask: "How does the water cycle help plants?"
+        level: easy
+        choices: ["It brings rain to the soil.", "It makes the soil salty.", "It takes away sunlight."]
+        answer: "It brings rain to the soil."
+        why: "Rain waters the soil, and roots take in the water."
+      - ask: "What happens to the salt when seawater evaporates?"
+        level: easy
+        choices: ["It stays in the sea.", "It falls as rain.", "It rises into the clouds."]
+        answer: "It stays in the sea."
+        why: "Only the water becomes vapor."
+      - ask: "What refills groundwater?"
+        level: easy
+        choices: ["salt from the sea", "wind that blows over a hill", "rain that soaks into the soil"]
+        answer: "rain that soaks into the soil"
+        why: "Water that soaks in moves down between soil and rocks."
+      - ask: "Which kind of water does rain bring to land?"
+        level: easy
+        choices: ["seawater", "fresh water", "boiling water"]
+        answer: "fresh water"
+        why: "The salt stayed behind when the water evaporated, so rain is fresh."
+      - ask: "How does flowing water change the land?"
+        level: easy
+        choices: ["It carries soil and minerals to other places.", "It stops the sun from shining.", "It turns rocks into clouds."]
+        answer: "It carries soil and minerals to other places."
+        why: "Rivers and rainwater carry soil and minerals as they flow."
+      - ask: "A small island has no river, but its people have fresh water in wells. Which best explains this?"
+        level: hard
+        choices: ["Seawater loses its salt when it touches sand.", "Rain soaks into the ground of the island.", "The wells make their own water."]
+        answer: "Rain soaks into the ground of the island."
+        why: "The cycle brings fresh rain, and some of it becomes groundwater."
+      - ask: "On a hot day, the air beside a lake often feels cooler than the air in a plaza covered with cement. Which part of the cycle helps?"
+        level: hard
+        choices: ["Evaporation from the lake takes in heat.", "Rain falls on the plaza.", "Clouds form inside the lake."]
+        answer: "Evaporation from the lake takes in heat."
+        why: "Water takes in heat when it evaporates, and this cools the place that it leaves."
+      - ask: "A river keeps flowing to the sea, but it does not run dry in most years. Why?"
+        level: hard
+        choices: ["Rain and groundwater keep adding water to it.", "The sea flows back up the river.", "River water never evaporates."]
+        answer: "Rain and groundwater keep adding water to it."
+        why: "Precipitation refills the river, and so does water from under the ground."
+      - ask: "Imagine that water could no longer evaporate from the sea. What would happen **first** on land?"
+        level: hard
+        choices: ["There would be fewer clouds and less rain.", "Plants would give off more oxygen.", "Rivers would become deeper."]
+        answer: "There would be fewer clouds and less rain."
+        why: "With less vapor in the air, fewer clouds would form."
+      - ask: "A student says, \"The water cycle makes new water every day.\" What is a better sentence?"
+        level: hard
+        choices: ["The water cycle works only on rainy days.", "The water cycle moves the same water from place to place.", "The water cycle uses up water every day."]
+        answer: "The water cycle moves the same water from place to place."
+        why: "Water changes its form and place, but it is used again and again."
+  - name: "People and the water cycle"
+    questions:
+      - ask: "Why is it good to have open soil and plants in a town?"
+        level: easy
+        choices: ["The rain becomes salty.", "Clouds stop forming.", "Rain can soak into the ground."]
+        answer: "Rain can soak into the ground."
+        why: "Open soil lets water in, so less of it runs off."
+      - ask: "What is likely when heavy rain falls on ground covered with cement?"
+        level: easy
+        choices: ["Water runs off quickly.", "All the water soaks in.", "The rain goes back up at once."]
+        answer: "Water runs off quickly."
+        why: "Water can't pass through most cement, so it flows over it."
+      - ask: "Little rain falls for months. What will most likely happen to a pond?"
+        level: easy
+        choices: ["It will become a cloud all at once.", "It will get smaller.", "It will become deeper."]
+        answer: "It will get smaller."
+        why: "Water keeps evaporating, but little rain adds water."
+      - ask: "How does the water cycle help a river?"
+        level: easy
+        choices: ["It makes the river salty.", "It stops the river from flowing.", "Rain adds water to it."]
+        answer: "Rain adds water to it."
+        why: "Precipitation refills rivers."
+      - ask: "Who depends on the water cycle?"
+        level: easy
+        choices: ["only farmers", "people, plants and animals", "only fish"]
+        answer: "people, plants and animals"
+        why: "All living things need water."
+      - ask: "A hill loses its trees. Then heavy rain falls. What change is most likely in the river below?"
+        level: hard
+        choices: ["Its water becomes salty.", "It gets no water at all.", "More muddy water rushes into it."]
+        answer: "More muddy water rushes into it."
+        why: "With fewer roots and leaves, water runs off fast and carries soil with it."
+      - ask: "A school wants to use less water from its well. Which plan uses the water cycle best?"
+        level: hard
+        choices: ["Collect rain from the roof to water the garden.", "Leave the taps open when it rains.", "Pour well water on the cement every day."]
+        answer: "Collect rain from the roof to water the garden."
+        why: "The rain waters the garden, so the school takes less from the well."
+      - ask: "Oil from a repair shop is poured on the soil. Why could this harm people far away?"
+        level: hard
+        choices: ["Rain can carry the oil to groundwater and rivers.", "The oil stops the sun.", "Oil becomes a cloud and rains fish."]
+        answer: "Rain can carry the oil to groundwater and rivers."
+        why: "Water that moves over and through the soil can carry dirt and oil with it."
+      - ask: |
+          > Town A left a park and trees beside its river. Town B covered its riverside with cement.
+
+          The same rain falls on both. Which town will most likely have more water rushing in its streets?
+        level: hard
+        choices: ["neither, because the rain is the same", "Town A", "Town B"]
+        answer: "Town B"
+        why: "The rain is the same, but less of it can soak in at Town B."
+      - ask: "A farmer has a dry field, but a river is close. The rains are late. Which choice shows good use of water?"
+        level: hard
+        choices: ["watering the plants early in the morning", "watering at noon under the hot sun", "letting water flow over the road all day"]
+        answer: "watering the plants early in the morning"
+        why: "Less water evaporates in the cool morning, so more of it reaches the roots."

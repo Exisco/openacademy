@@ -97,6 +97,10 @@ const science = lesson('science', 'en');
 const reading = lesson('reading-and-literacy', 'fil');
 const english = lesson('english', 'en');
 const filipino = lesson('filipino', 'fil');
+const language = lesson('language', 'fil');
+const makabansa = lesson('makabansa', 'fil');
+const epp = lesson('epp', 'fil');
+const tle = lesson('tle', 'en');
 
 const values = lesson('life-skills', 'en');
 const own = (subject: string, language: Language) => (grade: number, id: string, title: string, aim: string): PlannedLesson => ({
@@ -129,6 +133,9 @@ export const plannedLessons: PlannedLesson[] = [
   reading(1, 'basahin-ang-salita', 'Basahin ang salita', 'Sound out words accurately.', t1q1, 'RL1PWS-I-5'),
   reading(1, 'ang-payong-ni-lena', 'Ang payong ni Lena', 'Comprehend stories.', t1q1, 'RL1CAT-I-1'),
   reading(1, 'paano-tumutubo-ang-munggo', 'Paano tumutubo ang munggo?', 'Comprehend informational text.', t1q1, 'RL1CAT-I-2'),
+  language(1, 'ang-karanasan-ko', 'Ang karanasan ko', 'Talk about one’s personal experiences.', { term: 1 }),
+  language(1, 'sumagot-at-magtanong', 'Sumagot at magtanong', 'Participate in classroom interactions using verbal and non-verbal responses.', { term: 1 }),
+  makabansa(1, 'magkakaiba-tayo', 'Magkakaiba tayo', 'Nailalarawan na ang bawat tao ay may iba’t ibang katangiang pisikal, pangangailangan, interes at kakayahan.', { term: 1 }),
 
   math(2, 'skip-counting', 'Count in jumps', 'Count by 2s, 5s, 10s, 20s, 50s, and 100s (not beyond 1000).', { term: 1 }),
   math(2, 'ordinal-numbers', 'First to twentieth', 'Describe the position of objects using ordinal numbers up to 20th.', { term: 1 }),
@@ -138,6 +145,7 @@ export const plannedLessons: PlannedLesson[] = [
   english(2, 'words-for-finding-out', 'Words for finding out', 'Use content-specific words: Science (basic terminologies).', { term: 3 }),
   filipino(2, 'pantig-sa-salita', 'Ilang pantig?', 'Natutukoy ang mga pantig sa salita (isa hanggang dalawang pantig).', t1q1),
   filipino(2, 'tunog-ng-alpabeto', 'Ang tunog ng mga titik', 'Natutukoy ang tunog ng Alpabetong Filipino.', { term: 1 }),
+  makabansa(2, 'ano-ang-komunidad', 'Ano ang komunidad?', 'Naipaliliwanag ang konsepto ng komunidad.', { term: 1 }),
 
   math(3, 'area-with-tiles', 'Find the area with tiles', 'Illustrate and estimate the area of a square or rectangle using square tile units.', { term: 1 }),
   math(3, 'numbers-to-10000', 'Numbers up to 10 000', 'Read and write numbers up to 10 000 in numerals and in words.', { term: 1 }),
@@ -155,13 +163,17 @@ export const plannedLessons: PlannedLesson[] = [
   english(4, 'literal-and-implied', 'What a word says and what it suggests', 'Use words with literal (denotative) and implied (connotative) meanings in sentences.', t1q1, 'EN4SW-I-1'),
   english(4, 'parts-of-a-story', 'The parts of a story', 'Noting important elements of a story (story grammar).', { term: 1 }),
   filipino(4, 'akda-at-karanasan', 'Ang kuwento at ang karanasan ko', 'Naiuugnay ang kaisipan ng akda sa sariling karanasan.', t1q1),
+  filipino(4, 'pagsunod-sunod-ng-pangyayari', 'Pagsunod-sunurin ang mga pangyayari', 'Napagsusunod-sunod ang mga pangyayaring hindi bababa sa anim.', { term: 1 }),
+  epp(4, 'ang-agrikultura-at-paghahalaman', 'Ang agrikultura at ang mga sangay ng paghahalaman', 'Natatalakay ang kahulugan ng agrikultura at mga sangay nito sa paghahalaman.', { term: 1 }),
 
   math(5, '24-hour-time', '12-hour and 24-hour time', 'Convert 12-hour time to 24-hour time, and vice-versa.', { term: 1 }),
   math(5, 'multiply-fractions', 'Multiply a fraction by a fraction', 'Multiply a fraction by a fraction.', { term: 1 }),
   science(5, 'solid-liquid-gas', 'Solid, liquid or gas', 'Identify objects at home and in the classroom as solid, liquid or gas.', { term: 1 }),
   science(5, 'water-cycle', 'The water cycle', 'Explain the role of the water cycle in the environment.', { term: 3 }),
   english(5, 'find-the-main-idea', 'Find the main idea', 'Identifying the main idea.', t1q1, 'EN5LR-I-1.9'),
+  english(5, 'fact-or-opinion', 'Fact or opinion?', 'Distinguishing fact from opinion (statements of facts, opinions, and fact-based statements of opinion).', { term: 1 }),
   filipino(5, 'teksto-at-karanasan', 'Ang teksto at ang karanasan ko', 'Naiuugnay ang mga pangyayari sa teksto sa sariling karanasan.', { term: 1 }),
+  epp(5, 'netiquette-sa-internet', 'Netiquette: mabuting asal sa internet', 'Natatalakay ang mga panuntunan ng netiquette sa paggamit ng internet.', { term: 1 }),
 
   math(6, 'equivalent-ratios', 'Equivalent ratios', 'Identify and write equivalent ratios.', { term: 1 }),
   math(6, 'tessellation', 'Shapes that tile', 'Explore whether or not a shape tessellates.', { term: 1 }),
@@ -169,6 +181,8 @@ export const plannedLessons: PlannedLesson[] = [
   science(6, 'reversible-changes', 'Changes you can and cannot undo', 'Explain why physical changes are reversible, and chemical changes are irreversible.', { term: 1 }),
   english(6, 'summarize-a-story', 'Summarize a story', 'Summarizing story events.', { term: 1 }),
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
+  tle(6, 'branches-of-fishery-arts', 'Fishery arts and its branches', 'Discuss fishery arts and its branches or fields.', { term: 1 }),
+  tle(6, 'why-raise-fish', 'Why people raise fish', 'Discuss the importance and benefits in fish raising.', { term: 1 }),
 
   kuwento(1, 'munting-aklat-miso', 'Ang munting aklat ni Miso', 'Read a tiny book that uses only the letter sounds m, s, a, i and o.'),
   kuwento(2, 'si-pagong-at-si-matsing', 'Si Pagong at si Matsing', 'Read a folk tale aloud smoothly, stopping at punctuation marks and giving each character a voice.'),
@@ -176,7 +190,9 @@ export const plannedLessons: PlannedLesson[] = [
 
   values(1, 'talas-snack', "Tala's snack", 'Show generosity by willingly sharing what one has.', { term: 2, guideQuarter: 3 }),
   values(1, 'this-is-me', 'This is me!', 'Show self-confidence by using basic information about oneself in the right situations.', { term: 1 }),
+  values(2, 'my-family-and-me', 'My family and me', 'Show that one values oneself by using basic information about one’s family in the right situations.', { term: 1 }),
   values(2, 'the-broken-pot', 'The broken pot', 'Show honesty by telling the truth in different situations.', { term: 2, guideQuarter: 2 }),
+  values(3, 'things-i-love-to-do', 'Things I love to do', 'Show self-confidence by being eager to develop one’s interests and abilities.', { term: 1 }),
   values(3, 'the-new-neighbor', 'The new neighbor', 'Practice respect by treating others properly in different situations.', { term: 1 }),
   values(4, 'everyone-can-join', 'Everyone can join', 'Think of ways to promote the equality of each person despite differences.', { term: 2 }),
   values(5, 'how-are-you-lolo-isko', 'How are you, Lolo Isko?', 'Express different ways of caring for others.', { term: 2 }),
@@ -264,6 +280,18 @@ const lessonTopics: Record<string, string> = {
   'munting-aklat-miso': 'g1-literature-munting-aklat',
   'si-pagong-at-si-matsing': 'g2-literature-kuwentong-bayan',
   'the-young-moth': 'g4-literature-rizal',
+  'ang-karanasan-ko': 'g1-language-pakikipag-usap',
+  'sumagot-at-magtanong': 'g1-language-pakikipag-usap',
+  'magkakaiba-tayo': 'g1-makabansa-sarili',
+  'ano-ang-komunidad': 'g2-makabansa-komunidad',
+  'pagsunod-sunod-ng-pangyayari': 'g4-filipino-alamat-pabula',
+  'ang-agrikultura-at-paghahalaman': 'g4-epp-paghahalaman',
+  'fact-or-opinion': 'g5-english-fact-opinion',
+  'netiquette-sa-internet': 'g5-epp-internet',
+  'branches-of-fishery-arts': 'g6-tle-fish',
+  'why-raise-fish': 'g6-tle-fish',
+  'my-family-and-me': 'g2-gmrc-sarili',
+  'things-i-love-to-do': 'g3-gmrc-tiwala',
   'talas-snack': 'g1-gmrc-pagbabahagi',
   'this-is-me': 'g1-gmrc-tiwala',
   'the-broken-pot': 'g2-gmrc-katapatan',

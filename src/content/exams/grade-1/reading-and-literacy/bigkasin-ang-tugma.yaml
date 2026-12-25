@@ -59,9 +59,9 @@ concepts:
         answer: "buwan"
         why: "Dalawang beses binigkas ang buwan."
       - ask: |
-          > Araw ay gising na,
+          > Sikat na, araw, sikat na,
           >
-          > manok ay tumilaok na.
+          > tilaok, manok, gising na.
           >
           > Bangon, bangon na,
           >
@@ -69,19 +69,19 @@ concepts:
 
           Ano ang linya **bago** ang "tayo'y maligo na"?
         level: hard
-        choices: ["Araw ay gising na", "manok ay tumilaok na", "Bangon, bangon na"]
+        choices: ["Sikat na, araw, sikat na", "tilaok, manok, gising na", "Bangon, bangon na"]
         answer: "Bangon, bangon na"
         why: "Bangon muna, tapos ligo."
       - ask: |
-          > Araw ay gising na,
+          > Sikat na, araw, sikat na,
           >
-          > manok ay tumilaok na.
+          > tilaok, manok, gising na.
           >
           > Bangon, bangon na,
           >
           > tayo'y maligo na.
 
-          Ilang linya ang tugma?
+          Ilan ang linya ng tugma?
         level: hard
         choices: ["3", "4", "5"]
         answer: "4"
@@ -93,11 +93,11 @@ concepts:
           >
           > lipad sa palay.
 
-          Binigkas ni Lito: "Kampay, maya, kampay, lipad sa **bahay**." Anong salita ang dapat niyang sinabi sa halip na "bahay"?
+          Binigkas ni Lito: "Kampay, maya, kampay, lipad sa bahay." Anong salita ang **mali** niyang nasabi?
         level: hard
-        choices: ["maya", "palay", "kampay"]
-        answer: "palay"
-        why: "Ang nasa tugma ay lipad sa **palay**."
+        choices: ["maya", "bahay", "kampay"]
+        answer: "bahay"
+        why: "Ang nasa tugma ay lipad sa **palay**, hindi bahay."
       - ask: |
           > Dahon sa hangin,
           >
@@ -190,7 +190,7 @@ concepts:
         choices: ["makinig", "tumakbo", "matulog"]
         answer: "makinig"
         why: "Makinig muna para malaman ang mga salita."
-      - ask: "Paano dapat ang boses sa pagbigkas?"
+      - ask: "Anong boses ang dapat gamitin sa pagbigkas?"
         level: easy
         choices: ["malinaw", "pasigaw", "pabulong na hindi marinig"]
         answer: "malinaw"
@@ -199,7 +199,7 @@ concepts:
         level: easy
         choices: ["uupo sa sahig", "uulitin ang pangalan ko", "hihinto sandali"]
         answer: "hihinto sandali"
-        why: "Ang maikling hinto ay tumutulong para sabay-sabay ang lahat."
+        why: "Nakatutulong ang maikling paghinto para magkasabay-sabay ang lahat."
       - ask: "Nakalimutan mo ang isang linya. Ano ang gagawin mo?"
         level: easy
         choices: ["Iiwan ko na ang tugma.", "Magagalit ako.", "Makikinig ulit at susubukan."]

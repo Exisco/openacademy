@@ -90,6 +90,18 @@ words umbrella
 
 ### Halimbawa 5
 
+Basahin: **aklat**
+
+Magkatabi ang **k** at **l** sa gitna. Hatiin ang salita sa pagitan nila.
+
+/a/ /k/ ... **ak**
+
+/l/ /a/ /t/ ... **lat**
+
+**ak-lat** ... **aklat**!
+
+### Halimbawa 6
+
 Hanapin ang mali.
 
 Nakita ni Ben ang salitang **baso**. Ang basa niya ay "laso".
@@ -114,7 +126,7 @@ Basahin ang salita. Iguhit ito.
 ## Self-check
 
 1. Basahin nang malakas: **lola**, **mesa**, **gatas**.
-2. Alin ang **ilong**: ang nasa mukha o ang nasa paa?
+2. Basahin: **ilong**. Nasaan ito: sa mukha o sa paa?
 3. Pagsamahin: /s/ /a/ /b/ /o/ /n/. Ano ang salita?
 
 ## Answer key
@@ -130,12 +142,12 @@ Basahin ang salita. Iguhit ito.
 **Kaya mo na ba?**
 
 1. Pakinggan ang bata. Tama kung nabasa ang lahat ng tunog.
-2. Ang nasa mukha
+2. Nasa mukha
 3. sabon
 
 ## Note for the parent or facilitator
 
-Sabihin ang tunog ng letra at hindi ang pangalan nito. Ang tunog ng m ay "mmm". Ituro ang bawat letra habang binabasa ng bata.
+Sabihin ang tunog ng letra at hindi ang pangalan nito. Kapag may guhit sa magkabilang gilid ang letra, tulad ng /m/, tunog ang sasabihin. Ang tunog ng m ay "mmm". Ituro ng daliri ang bawat letra habang binabasa ito ng bata.
 
 Kung hinulaan lang ng bata ang salita mula sa unang letra, sabihin: "Tingnan natin ang lahat ng letra." Bigyan siya ng oras. Purihin siya kapag inayos niya ang sariling basa.
 

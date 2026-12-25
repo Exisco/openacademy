@@ -86,6 +86,18 @@ Look for what fixed the problem. The solution is that **he used a milk can as a 
 
 ### Example 5
 
+**What are the events?**
+
+> Joy picked some guavas. She washed them. Then she shared them with Ramil.
+
+Ask, "What happens, one after another?"
+
+1. First, Joy picked guavas.
+2. Next, she washed them.
+3. Last, she shared them with Ramil.
+
+### Example 6
+
 **Find the mistake.**
 
 A classmate read "The Quiet Bell" and wrote, "The problem is that Mia rang a pot."
@@ -138,6 +150,6 @@ Read the story, then answer.
 
 Tell your child a story from your own childhood. Then ask, "Who was in it? Where were we? What went wrong? How did we fix it?" You can do the same after a TV show.
 
-After the fiesta story, talk about what your family does in a crowded place. A child who gets lost can stay where they are and ask a police officer, a tanod or a guard for help.
+After the fiesta story, talk about what your family does in a crowded place. A child who gets lost can stop, stay in a bright place with people around, and call out for the family. If a police officer, a tanod or a guard is near, the child can ask for help. The child should not leave with a stranger.
 
 All the stories and people in this lesson are made up.

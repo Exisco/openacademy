@@ -148,6 +148,14 @@ const solvers: Record<string, Solver> = {
     return total(ask);
   },
   'count-by-2s-5s-10s': (ask, choices) => {
+    if (/two numbers are missing/.test(ask)) {
+      const [step, start] = wholeNumbers(ask);
+      return `${start + step} and ${start + 2 * step}`;
+    }
+    if (/says \*\*more\*\* numbers/.test(ask)) {
+      const [a, b] = wholeNumbers(ask);
+      return a === b ? pick(choices, (c) => c.includes('same')) : /(\w+) counts by (\d+)s[^.]*\. (\w+) counts/.exec(ask)?.[a < b ? 1 : 3];
+    }
     const next = missing(ask);
     if (next !== undefined) return next;
     const numbers = wholeNumbers(ask);
@@ -157,6 +165,17 @@ const solvers: Record<string, Solver> = {
     if (/will s?he/.test(ask)) return pick(choices, (c) => (Number(c) % numbers[0] === 0) !== /\*\*not\*\*/.test(ask));
     if (/How many (cups|bundles)/.test(ask)) return numbers[0] / numbers[1];
     return numbers[0] * (numbers[1] ?? 2);
+  },
+  'why-raise-fish': (ask) => {
+    const amounts = [...ask.matchAll(/₱([\d,]+)/g)].map((m) => Number(m[1].replaceAll(',', '')));
+    if (/How much does it earn/.test(ask)) return `₱${amounts.reduceRight((sold, cost) => sold - cost).toLocaleString('en-US')}`;
+    if (/What is the result/.test(ask)) {
+      const left = amounts[2] - amounts[0] - amounts[1];
+      return `She ${left < 0 ? 'loses' : 'earns'} ₱${Math.abs(left).toLocaleString('en-US')}.`;
+    }
+    const numbers = wholeNumbers(ask);
+    if (/How much money comes in/.test(ask)) return `₱${((numbers[0] - numbers[1]) * numbers[2]).toLocaleString('en-US')}`;
+    return undefined;
   },
   'which-has-more': (ask, choices) => {
     const [kind, , a, b] = picture(ask);
