@@ -155,7 +155,7 @@ The right number is **42**.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 
-If one is different, draw the number. Draw a long line for each ten and a dot for each one. Count the tens. Then count the ones.
+If one is different, draw boxes for the number. Put 10 boxes in each row. Count the tens. Then count the ones.
 
 ## Answer key
 

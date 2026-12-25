@@ -132,9 +132,9 @@ How many are left?
    ```picture
    takeaway ball 10 5
    ```
-4. 15 − 6 = ___
+4. 18 − 6 = ___
    ```picture
-   takeaway egg 15 6
+   takeaway egg 18 6
    ```
 
 ## Self-check
@@ -156,7 +156,7 @@ If one is different, do it again with your caps. Then draw it.
 1. 3
 2. 2
 3. 5
-4. 9
+4. 12
 
 **Can you do it?**
 

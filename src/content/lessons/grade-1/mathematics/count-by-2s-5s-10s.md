@@ -30,7 +30,7 @@ Now use all 30 stones. Put them in groups of 10. Touch each group and say one nu
 
 ### 2. Draw it
 
-Draw a line with numbers. Draw one jump for each group.
+Draw a line with numbers. Start at 0. Draw one jump for each group of stones or each hand. Then keep jumping!
 
 **Count by 2s.** Each number is **2 more**.
 

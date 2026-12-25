@@ -35,9 +35,9 @@ concepts:
         why: "Count the caps from one end to the other. There are 7."
       - ask: "Ana's caps go from the cup to the plate, but they have big gaps. She counts 5 caps. What should she do to find how far apart they are?"
         level: hard
-        choices: ["Say 5 bottle caps", "Put the caps together and count again", "Move the cup"]
-        answer: "Put the caps together and count again"
-        why: "The caps must touch, with no gaps."
+        choices: ["Say 5 bottle caps", "Fill the gaps with more caps and count again", "Move the cup"]
+        answer: "Fill the gaps with more caps and count again"
+        why: "The caps must touch all the way from the cup to the plate. She needs more than 5 caps."
       - ask: "Ben puts caps in a line from the door to the mat. The caps touch. He counts 9 caps. How far is the mat from the door?"
         level: easy
         choices: ["9 bottle caps", "8 bottle caps", "10 bottle caps"]
@@ -204,7 +204,7 @@ concepts:
         why: "Measure both the same way. Then compare the numbers."
       - ask: "What do we do after we place the caps?"
         level: easy
-        choices: ["Hide them", "Eat them", "Count them"]
+        choices: ["Hide them", "Draw on them", "Count them"]
         answer: "Count them"
         why: "The number of caps tells how long it is."
       - ask: "Ben counts 6 big caps for a leaf. Mia counts 9 small caps for the same leaf. Why are the numbers not the same?"

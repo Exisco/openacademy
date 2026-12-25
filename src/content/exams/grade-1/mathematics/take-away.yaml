@@ -159,7 +159,7 @@ concepts:
         level: hard
         choices: ["10", "9", "18"]
         answer: "10"
-        why: "Start with 14. Count back 4. 13, 12, 11, 10."
+        why: "Start with 14. Take away 4. 10 are left."
   - name: "Take away stories"
     questions:
       - ask: "Ben has 7 balls. He gives 3 to Lena. How many balls does Ben have now?"

@@ -102,6 +102,16 @@ No. The plant is only 18 cm tall, so it cannot grow 28 cm. To find how much it g
 
 18 − 10 = 8. It grew **8 cm**.
 
+### Example 6
+
+Distance tells how far apart two things are. We can measure it in centimeters too.
+
+Lito's plant is 9 cm from the window. Mia's plant is 16 cm from the window. **How much farther from the window is Mia's plant?**
+
+We compare, so we **subtract**. 16 − 9 = 7.
+
+Mia's plant is **7 cm farther**.
+
 ## Practice
 
 Look at Ana's plant.

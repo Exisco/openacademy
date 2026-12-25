@@ -34,6 +34,12 @@ jumps 5 30
 
 We skipped 1, 2, 3 and 4!
 
+**Count by 2s.** Each jump is 2.
+
+```picture
+jumps 2 12
+```
+
 **Count by 10s.** Each jump is 10.
 
 ```picture
@@ -62,6 +68,7 @@ jumps 100 600
 
 Write the numbers where you land.
 
+- By 2s: 2, 4, 6, 8, 10, 12
 - By 5s: 5, 10, 15, 20, 25, 30
 - By 10s: 10, 20, 30, 40, 50, 60
 - By 20s: 20, 40, 60, 80, 100

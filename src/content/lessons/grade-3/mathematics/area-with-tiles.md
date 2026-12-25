@@ -22,7 +22,7 @@ You know what squares and rectangles look like. You can add equal groups and mul
 
 ### 1. Do it
 
-Cut 12 paper squares, all the same size. Put them in 3 rows, with 4 squares in each row. Leave no gaps, and put no squares on top of each other.
+Cut one small paper square. Trace it 11 times and cut out the squares. Now you have 12, all the same size. Put them in 3 rows, with 4 squares in each row. Leave no gaps, and put no squares on top of each other.
 
 You made a rectangle. Count by rows: 4, 8, 12.
 

@@ -224,7 +224,7 @@ const solvers: Record<string, Solver> = {
     const weeks = [...ask.matchAll(/Week (\d)/g)].map((m) => Number(heights[Number(m[1]) - 1]));
     if (kind) return `${weeks.length === 1 ? weeks[0] : weeks[1] - weeks[0]} cm`;
     const [a, b] = wholeNumbers(ask);
-    return `${/cm more/.test(ask) ? a + b : Math.abs(a - b)} cm`;
+    return `${/cm more|cm farther away|in all/.test(ask) ? a + b : Math.abs(a - b)} cm`;
   },
   'draw-a-bar': (ask) => {
     const [a, b] = wholeNumbers(ask);
@@ -256,7 +256,10 @@ const solvers: Record<string, Solver> = {
       return a === b ? 'They are equal' : a > b ? 'Shape A' : 'Shape B';
     }
     if (/Which rectangle/.test(ask)) return pick(choices, (c) => rowsOfTiles(c)[0] === wholeNumbers(ask)[0]);
-    if (/equal rows/.test(ask)) return wholeNumbers(ask)[0] / wholeNumbers(ask)[1];
+    if (/best estimate/.test(ask)) {
+      const [first, second] = wholeNumbers(ask);
+      return `About ${first * second} square tiles`;
+    }
     return rowsOfTiles(ask).length ? `${rowsOfTiles(ask)[0]} square tiles` : undefined;
   },
   'kinds-of-angles': (ask, choices) => {

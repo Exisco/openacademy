@@ -44,6 +44,8 @@ count mango 5
 count mango 3
 ```
 
+Draw a line from each mango in B to one mango in A. 2 mangoes in A have no partner.
+
 Count A: 1, 2, 3, 4, 5. Count B: 1, 2, 3.
 
 ### 3. Write it

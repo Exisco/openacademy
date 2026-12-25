@@ -1,7 +1,7 @@
 ---
 plan: how-long-is-the-leaf
 minutes: 25
-materials: "Paper, pencil and about 12 bottle caps of the same size"
+materials: "Paper, pencil, a fallen leaf, a small stone and about 12 bottle caps of the same size"
 author: mulat
 aiUse: drafted
 review:
@@ -33,7 +33,7 @@ Find a leaf on the ground, or use a pencil.
 
 Use caps of the **same size**.
 
-**How far apart?** Put the leaf here and a stone there. Put caps in a straight line from the leaf to the stone. Let the caps touch. Count them.
+**How far apart?** Put the leaf on the floor. Put a stone near it, about two hands away. Put caps in a straight line from the leaf to the stone. Let the caps touch. Count them. If you need more caps, move the stone closer.
 
 ### 2. Draw it
 
@@ -45,7 +45,7 @@ measure leaf 6
 
 Count her caps: 1, 2, 3, 4, 5, 6.
 
-Now draw your leaf and your caps.
+Now draw your leaf and your caps. Then draw your leaf, your stone and the caps between them.
 
 ### 3. Write it
 
@@ -151,7 +151,7 @@ The leaf is **5 bottle caps away** from the stone.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 
-If one is different, measure again. Let the caps touch.
+If one is different, read the question again. Look back at the examples. Then try again.
 
 ## Answer key
 

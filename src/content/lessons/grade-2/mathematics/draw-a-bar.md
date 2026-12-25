@@ -68,17 +68,17 @@ For the 12 eggs, we write 12 − 5 = 7. For the 52 eggs, we write:
 
 ### Example 1
 
-46 people are on a bus. 19 get off. **How many people are still on the bus?**
+46 people are on a bus. 15 get off. **How many people are still on the bus?**
 
-The whole is 46. One part is 19.
+The whole is 46. One part is 15.
 
 ```picture
-bar 19 ? = 46
+bar 15 ? = 46
 ```
 
-**46 − 19 = 27**
+**46 − 15 = 31**
 
-27 people are still on the bus.
+31 people are still on the bus.
 
 ### Example 2
 

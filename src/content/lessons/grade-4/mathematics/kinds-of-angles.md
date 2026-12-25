@@ -56,7 +56,7 @@ The length of the lines does not change the angle. Only the opening matters.
 
 ### 3. Write it
 
-We measure how wide an angle opens in **degrees**. The corner of your paper is 90 degrees. When you closed the sticks a little, the angle was less than 90 degrees. When you opened them wider, it was more than 90 degrees.
+We measure how wide an angle opens in **degrees**. The corner of your paper is 90 degrees. When you closed the sticks a little, the angle was less than 90 degrees. When you opened them wider, it was more than 90 degrees. A straight line is 180 degrees.
 
 | Angle | Size |
 | --- | --- |
@@ -136,7 +136,7 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
    ```
 3. An angle measures 85 degrees. What kind of angle is it?
 4. An angle measures 100 degrees. What kind of angle is it?
-5. Use your two sticks to make an acute angle, a right angle and an obtuse angle. Check each one with the corner of your sheet of paper. Then draw it.
+5. Use your two sticks to make an acute angle, a right angle and an obtuse angle. Check each one with the corner of your sheet of paper. Then draw all three angles.
 
 ## Self-check
 
@@ -172,6 +172,6 @@ If one is different, make the angle with your sticks. Check it with the corner o
 
 ## Note for the parent or facilitator
 
-The corner of any sheet of paper is a ready-made right angle checker. Look for angles around the house: an open door, scissors, a roof, a folding chair. Ask, "Is it smaller or larger than the paper's corner?" Your child does not need a protractor for this lesson.
+The corner of any sheet of paper is a ready-made right angle checker. Look for angles around the house: an open door, scissors, a roof, a folding chair. Ask, "Is it smaller or larger than the paper's corner?" Smaller is acute, the same is right, and wider is obtuse. Your child does not need a protractor for this lesson.
 
 It is fine to use two days for this lesson.

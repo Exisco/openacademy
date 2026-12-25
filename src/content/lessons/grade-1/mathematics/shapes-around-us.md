@@ -30,6 +30,8 @@ Make shapes with your sticks. Let the ends touch.
 
 Touch each side and count.
 
+Now make the triangle again. Walk to the other side and look at it. It looks turned. Count the sides: 1, 2, 3. It is still a triangle!
+
 ### 2. Draw it
 
 Draw each shape on your paper.
@@ -59,6 +61,10 @@ shapes triangle triangle-small
 ```
 
 A shape can turn. It is still the same shape!
+
+```picture
+shapes square square-turned
+```
 
 ### 3. Write it
 
@@ -142,6 +148,10 @@ Look at the door. It has 2 long sides and 2 short sides. It is a **rectangle**.
    ```picture
    shapes square triangle-small square-small
    ```
+5. Which one is a square? It can be turned.
+   ```picture
+   shapes square-turned circle triangle-turned
+   ```
 
 ## Self-check
 
@@ -164,6 +174,7 @@ If one is different, make the shape with sticks. Count the sides again.
 2. A
 3. A and C
 4. A and C. One is big and one is small.
+5. A. It just turned.
 
 **Can you do it?**
 
