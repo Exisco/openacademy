@@ -15,9 +15,8 @@
   "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
   // Once a day, just after 3 AM in the Philippines, src/api/cleanup.ts deletes old details.
   "triggers": { "crons": ["7 19 * * *"] },
-  // Who our emails come from. Resend's own test address reaches only the person who has the Resend account.
-  // Change it to an address at our domain once Resend has checked that domain.
-  "vars": { "EMAIL_FROM": "OpenAcademy <onboarding@resend.dev>" },
+  // Who our emails come from. Resend refuses to send from a domain that it hasn't checked.
+  "vars": { "EMAIL_FROM": "OpenAcademy <login@openacademy.xcisco.net>" },
   // Cloudflare builds a preview of each pull request, and refuses to without this. Empty, so a preview has no database and counts nothing.
   "previews": {},
   // Off, because a log entry holds the visitor's internet address and the time, and /what-we-count/ promises we keep neither.
