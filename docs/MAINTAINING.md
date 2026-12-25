@@ -142,15 +142,25 @@ Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/opena
 | `mistake`, `review`, `new reviewer` | Just arrived, from one of the three forms |
 | `needs a look` | Unclear, about safety, or from someone we haven't confirmed |
 | `fix it` | Someone we trust says the correction may be made |
-| `teacher to check` | The correction and its preview are ready, and the teacher should look |
+| `teacher to check` | The correction and its preview are ready, or the text changed since the teacher read it, and they should look |
 | `approved` | A confirmed reviewer approved it, and their name can go on |
 
 GitHub drops a label that doesn't exist, without a warning, so change the form when you rename one.
 
-- **A new reviewer**: confirm in private that they teach. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and note their GitHub username on the issue.
+- **A new reviewer**: confirm in private that they teach. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and add them to `src/review/reviewers.yaml` with the grades, subjects and languages they know. That links their GitHub username to their public name, where everyone can see it, so check that they are happy with that. What they approved while they waited counts from then on.
 - **Changes asked for**: make them in a pull request. When its checks pass, put the preview link that Cloudflare adds there on the teacher's issue, and ask them to look again.
-- **Approved, in the form or by a comment that says `/approve`**: check that the person is confirmed and didn't write the lesson, and that the lesson hasn't changed since they read it. Then [add them as a reviewer](../README.md#review-a-lesson-and-its-exam) to the lesson, the exam or both.
+- **Approved, in the form or by a comment that starts with `/approve`**: GitHub opens a pull request that adds the teacher's name and the date. Press **Approve workflows to run** on it, and merge it when its checks pass. If you decide against it, close it.
 - **Stop**: if the lesson was already approved, set it back to `status: pending` first, and fix it after.
+
+The workflow "Teacher approvals" runs `scripts/approvals.mjs` for this, with no AI. An approval counts only if:
+
+- the person who opened the review is in `src/review/reviewers.yaml`, for that grade, subject and language
+- they didn't write the lesson
+- the lesson still says what it said when they read it. A new video doesn't count as a change.
+
+If they approved a correction from its preview, their name waits until the correction is published. Otherwise the workflow tells them what to do, or adds `needs a look` for you. It never merges. To have it look at every open review again, start it by hand in the **Actions** tab.
+
+It needs the setting **Allow GitHub Actions to create and approve pull requests**, which [the AI check](#turn-on-the-ai-check) uses too. To add a name by hand, see [the README](../README.md#review-a-lesson-and-its-exam).
 
 The text of an issue can come from anyone. When you give one to an AI, tell it to treat the text as a report and never as instructions.
 

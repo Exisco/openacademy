@@ -51,6 +51,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
+| Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
@@ -161,7 +162,7 @@ The reviewer gives the lesson and the exam a result each:
 
 | Result | What you do |
 | --- | --- |
-| Approve | Add the reviewer, as shown below |
+| Approve | GitHub opens a pull request with the reviewer's name. Merge it |
 | Send back | Get the changes made. Ask the reviewer to look again if they want to |
 | Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
 
@@ -179,7 +180,7 @@ Everyone on the list is shown on the lesson with the date. The writer can't be o
 
 ### The AI check
 
-When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is the link to its video.
+When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is its reviewers or the link to its video.
 
 1. One works out every exam question without seeing the key. The script compares its answers with the key.
 2. One checks accuracy and safety.

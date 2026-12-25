@@ -1,0 +1,47 @@
+name: Teacher approvals
+
+# When a confirmed teacher approves a lesson in its review issue, this opens a pull request with their name.
+# A person still merges. See "Handle reviews and reports" in docs/MAINTAINING.md.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  # An approval may wait for a correction to be published, or for the teacher to be confirmed.
+  push:
+    branches: [main]
+    paths: ['src/content/lessons/**', 'src/content/exams/**', 'src/review/reviewers.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  approvals:
+    name: Teacher approvals
+    # Only what the issue's own writer says counts. The script checks everything again.
+    if: >-
+      github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'review') && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, '/approve'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: approvals-${{ github.event.issue.number || 'all' }}
+    steps:
+      # Always our own main, never code from a pull request. The full history shows what a teacher read, and when.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/approvals.mjs $ISSUE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
