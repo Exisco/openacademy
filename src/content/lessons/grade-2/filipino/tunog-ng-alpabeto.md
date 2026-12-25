@@ -37,13 +37,37 @@ Tunog ang ginagamit natin kapag nagbabasa.
 | A | /a/ | araw |
 | B | /b/ | bahay |
 | K | /k/ | kamay |
+| D | /d/ | daga |
+| E | /e/ | elepante |
+| G | /g/ | gatas |
+| H | /h/ | halaman |
+| I | /i/ | itlog |
 | L | /l/ | lapis |
-| S | /s/ | susi |
+| M | /m/ | mangga |
+| N | /n/ | nanay |
 | NG | /ng/ | ngipin |
+| O | /o/ | orasan |
+| P | /p/ | pusa |
+| R | /r/ | relo |
+| S | /s/ | susi |
+| T | /t/ | tatay |
+| U | /u/ | ubas |
+| W | /w/ | walis |
+| Y | /y/ | yelo |
 
-Dalawa ang guhit ng **NG** pero **isang titik** ito. Isa rin ang tunog nito.
+Isinusulat ang **NG** gamit ang N at G, pero **isang titik** lang ito. Isa rin ang tunog nito.
 
-Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay madalas makita sa mga pangalan at hiram na salita. Halimbawa: **F**ilipino, **J**ose, **z**oo.
+Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang sa mga pangalan at hiram na salita.
+
+| Titik | Tunog | Halimbawa |
+| --- | --- | --- |
+| F | /f/ | Filipino |
+| J | /j/ | Joy |
+| Ñ | /ny/ | Niño |
+| V | /v/ | Vigan |
+| Z | /z/ | zoo |
+
+Walang iisang tunog ang **C**, **Q** at **X**. Nakadepende ito sa salita.
 
 ## Worked examples
 

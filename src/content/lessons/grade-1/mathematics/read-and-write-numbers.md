@@ -30,7 +30,9 @@ Count the boxes left over. There are **4 ones**.
 
 We write **34**. We read it as **thirty-four**.
 
-The first digit tells the tens. The next digit tells the ones.
+34 has two digits: 3 and 4. The first digit, 3, tells the tens. The next digit, 4, tells the ones.
+
+The number **100** has three digits. It is 10 tens. It comes after 99.
 
 These words name the tens:
 
@@ -135,6 +137,8 @@ The right number is **42**.
 ## Note for the parent or facilitator
 
 Look for numbers around you: on a calendar, a jeepney, a house or a price tag. Ask your child to read them.
+
+If your child can't read the number words yet, read them out loud. Your child can then write or point to the number.
 
 Words such as **thirteen** and **thirty** sound almost the same. Say the end of each word slowly. If your child writes 24 for forty-two, ask, "How many tens does forty have?"
 

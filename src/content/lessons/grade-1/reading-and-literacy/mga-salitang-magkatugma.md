@@ -54,11 +54,15 @@ Pareho ang dulo: **an**. Oo, magkatugma sila.
 
 ### Halimbawa 2
 
-**Magkatugma ba ang mesa at tasa?**
+**Alin ang magkatugma sa tugmang ito?**
 
-me**sa**, ta**sa**
+> Malinis ang mesa,
+>
+> puno ang tasa.
 
-Pareho ang dulo: **sa**. Oo, magkatugma sila.
+Pakinggan ang dulo ng bawat linya: me**sa**, ta**sa**.
+
+Pareho ang dulo: **sa**. Magkatugma ang mesa at tasa.
 
 ### Halimbawa 3
 
@@ -84,7 +88,7 @@ Ang katugma ng lobo ay **abo**.
 
 **Hanapin ang mali.**
 
-Sabi ni Ben, "Magkatugma ang **baka** at **bato**. Pareho silang nagsisimula sa /b/."
+Sabi ni Ben, "Magkatugma ang **baka** at **bato**. Pareho silang nagsisimula sa **b**."
 
 Tama na pareho ang simula. Pero sa **dulo** tayo nakikinig.
 
@@ -98,9 +102,9 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 4. Alin ang katugma ng **manok**: **mangga** o **palayok**?
 5. Basahin ang tugma. Aling dalawang salita ang magkatugma?
 
-   > Umihip ang **hangin**,
+   > Umihip ang hangin,
    >
-   > kumislap ang **bituin**.
+   > kumislap ang bituin.
 
 ## Self-check
 
@@ -126,7 +130,7 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang tugma. Bagalan ang huling salita ng bawat linya. Hindi kailangang marunong nang magbasa ang bata. Sapat na ang makinig siya.
+Basahin nang malakas ang tugma. Bagalan ang huling salita ng bawat linya. Hindi kailangang marunong nang magbasa ang bata. Sapat nang makinig siya.
 
 Kung nakikinig siya sa simula ng salita, ulitin ang dulo: "U-nan. An. O-ra-san. An."
 

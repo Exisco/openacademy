@@ -84,7 +84,7 @@ Carlo reads "The girls **were** at the river" as "The girls **where** at the riv
 
 1. Write the tricky part of **friend**.
 2. Which one is spelled correctly: *hoo*, *who* or *hwo*?
-3. Make a word card for each of the twelve words. Mix them. How many can you read in one look?
+3. Choose four words that are hard for you. Make a word card for each. Mix them. How many can you read in one look?
 
 ## Answer key
 
@@ -108,6 +108,6 @@ Five minutes a day works better than one long lesson. Start with four word cards
 
 If your child gets stuck, say the word, and let them repeat it and use it in a sentence. Don't make them guess again and again.
 
-If you aren't sure how a word sounds: **once** sounds like "wuns", **laugh** like "laf", **enough** like "ee-nuf", and **through** like "throo".
+If you aren't sure how a word sounds: **once** sounds like "wuns", **laugh** like "laf", **enough** like "ee-nuf", **through** like "throo", **who** like "hoo", **could** like "kud", **friend** like "frend", **people** like "pee-pul", **were** like "wur", **where** like "wair", and **because** like "bee-kuz".
 
 Carlo is a made-up child.

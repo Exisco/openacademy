@@ -267,7 +267,8 @@ const solvers: Record<string, Solver> = {
     return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
   },
   'mga-salitang-magkatugma': (ask, choices) => {
-    if (/naiiba|hindi/.test(ask)) return pick(choices, (c) => choices.filter((other) => rhyme(other) === rhyme(c)).length === 1);
+    if (/Aling dalawang/.test(ask)) return pick(choices, (c) => new Set(c.split(' at ').map(rhyme)).size === 1);
+    if (/hindi/.test(ask)) return pick(choices, (c) => choices.filter((other) => rhyme(other) === rhyme(c)).length === 1);
     return pick(choices, (c) => rhyme(c) === rhyme(boldWords(ask)[0]));
   },
   'tunog-ng-alpabeto': (ask, choices) => {

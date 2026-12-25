@@ -26,7 +26,7 @@ A **property** tells what a material is like. You can see it, feel it or test it
 | --- | --- | --- |
 | **Hard** | It is not easy to press in or scratch. | stone |
 | **Soft** | It is easy to press in. | cotton |
-| **Shiny** | Light bounces off it, so it gleams. | clean metal spoon |
+| **Shiny** | It gleams. It looks bright when light hits it. | clean metal spoon |
 | **Dull** | It does not gleam. | cardboard |
 | **Stretchable** | It gets longer when you pull it, then goes back when you let go. | rubber band |
 
@@ -78,13 +78,14 @@ Long is about size. To test the string, Mia must pull it. This string does not g
 
 ## Practice
 
-Write the property that fits: **hard**, **soft**, **shiny** or **stretchable**.
+Write the property that fits: **hard**, **soft**, **shiny**, **dull** or **stretchable**.
 
 1. You press a stone. It does not go in.
 2. You pull the waistband of your shorts. It gets longer, then goes back.
 3. You press a pillow. It goes in easily.
 4. A new coin gleams in the light.
-5. Name two properties of a clean metal pot.
+5. You look at a brown paper bag near a window. It does not gleam.
+6. Name two properties of a clean metal pot.
 
 ## Self-check
 
@@ -100,7 +101,8 @@ Write the property that fits: **hard**, **soft**, **shiny** or **stretchable**.
 2. Stretchable
 3. Soft
 4. Shiny
-5. Hard and shiny
+5. Dull
+6. Hard and shiny
 
 **Check yourself**
 

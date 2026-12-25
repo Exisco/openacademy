@@ -26,7 +26,7 @@ It is the first day of school.
 
 Nilo sees many new faces. His tummy feels funny.
 
-Teacher Rosa smiles. "Tell us about you," she says.
+Teacher Rosa smiles. "Tell us about yourself," she says.
 
 Nilo stands up. He takes a big breath.
 
@@ -54,6 +54,8 @@ These things tell about you:
 **Who can you tell?**
 
 You can tell a new classmate your name and what you like.
+
+Someone may not want to tell you something. That is all right. Be kind and listen.
 
 Keep your address for people who help you stay safe, such as your parents, your teacher or a police officer.
 
@@ -83,7 +85,7 @@ Say, "I am six years old."
 
 Find a police officer, a guard or a seller at a stall. Say your name and your parent's name.
 
-They can help you find your family.
+They can help you find your family. Stay in the market while they help. Don't go away with anyone you don't know.
 
 ### Example 4
 
