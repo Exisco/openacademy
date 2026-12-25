@@ -136,27 +136,33 @@ The teacher sees the note of a returned lesson in the editor, but the site doesn
 A person must watch each video before it goes up: see [Add a video to a lesson](../README.md#add-a-video-to-a-lesson).
 
 ```sh
-npm run video -- show which-has-more                            # the title and description it would get
-npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
-npm run video -- short which-has-more scripts/short/which-has-more.js   # saves which-has-more-short.mp4
-npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4
-npm run video -- publish which-has-more                       # once the lesson's pull request is merged
+npm run video -- next                          # which lessons should get a video next
+npm run video -- make shapes-around-us         # makes and checks the video, its Short and its thumbnail
+npm run video -- show shapes-around-us         # the titles and descriptions they would get
+npm run video -- upload shapes-around-us shapes-around-us-video.mp4 shapes-around-us-short.mp4
+npm run video -- use-thumbnail shapes-around-us shapes-around-us-thumbnail.png
+npm run video -- publish shapes-around-us      # once the lesson's pull request is merged
 ```
+
+**`make` needs three small files**, each named after the lesson. The other files beside them are examples:
+
+| File | What you write |
+| --- | --- |
+| `scripts/full/<lesson>.js` | The lesson's lines, and what appears on the board with each. `kit.js` there has the board, the voice, the pace, and ready-made drawings such as shapes and counting boxes |
+| `scripts/short/<lesson>.js` | A puzzle for the Short |
+| `scripts/thumbnail/<lesson>.html` | The picture on the thumbnail |
+
+It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`.
+
+For a video made another way, `watermark <video>` adds Mulat, and `short` and `thumbnail` make one part alone.
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day.
 
 **The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
-`short` needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`. You can upload a video or a Short alone: `upload` tells them apart by their shape.
+You can upload a video or a Short alone: `upload` tells them apart by their shape.
 
-**Give it a thumbnail**, or YouTube picks a frame of the video:
-
-```sh
-npm run video -- thumbnail which-has-more scripts/thumbnail/which-has-more.html   # saves which-has-more-thumbnail.png
-npm run video -- use-thumbnail which-has-more which-has-more-thumbnail.png
-```
-
-The first command adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
+**The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
 **Set it up once**, on your own computer:
 

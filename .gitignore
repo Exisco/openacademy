@@ -14,3 +14,5 @@ service-account*.json
 .lesson-check/
 /*-thumbnail.png
 /*-short.mp4
+/*-video.mp4
+/*-check-*.jpg

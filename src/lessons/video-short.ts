@@ -1,6 +1,7 @@
 /** The Short of a lesson, for `npm run video -- short` (scripts/video.mjs). The drawing is in scripts/short/. */
 import { getPlannedLesson, getSubject } from '../curriculum/catalogue.ts';
 import { getLevel } from '../curriculum/levels.ts';
+import { checkVoice } from './video-full.ts';
 import { Stop } from './video-upload.ts';
 
 export interface ShortParts {
@@ -13,8 +14,8 @@ export interface ShortParts {
 
 /** A scene for Khan Explainer that needs no other file. */
 export function shortScene(planId: string, { kit, puzzle, look, font, mulat, siteName }: ShortParts): string {
+  checkVoice(planId);
   const plan = getPlannedLesson(planId);
-  if (plan.language !== 'en') throw new Stop('The voice speaks only English, and this lesson is in another language.');
   const level = getLevel(plan.level);
   const colors = look.match(new RegExp(`^\\.${level.reading} \\{(.*)\\}`, 'm'))![1];
   const color = (name: string) => colors.match(new RegExp(`--${name}: ([^;]+);`))![1];
