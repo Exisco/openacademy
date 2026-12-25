@@ -37,7 +37,7 @@ Public pages are plain HTML built by Astro. They load no framework and nothing f
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-The teacher area isn't open yet, and says so. Logging in with a link that we email, and logging out, work on Cloudflare. Joining, drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
+The teacher area isn't open yet, and says so. Asking to join, approving, joining with a code, logging in with a link that we email, and logging out work on Cloudflare. Drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Put the site online
 
@@ -90,7 +90,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. Teachers can't join or save a lesson until stories 5.3 and 6.3 in [the plan](docs/PLAN.md) are done, and until 5.4 a script can use up the day's emails. The [privacy notice](#privacy-notice) must be ready too.
+Don't do this yet. Teachers can't save a lesson until story 6.3 in [the plan](docs/PLAN.md) is done, and until 5.4 a script can use up the day's emails or fill the list of requests. The [privacy notice](#privacy-notice) must be ready too.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
@@ -124,7 +124,7 @@ This works once teacher accounts are live. Until then, try it on sample data.
 Nobody can create an account until you approve them.
 
 1. A teacher asks for an invitation on the site.
-2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**.
+2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**. Requests are deleted after 90 days.
 3. **Email the code** opens a ready message in your own mail app. The site itself emails only login links.
 4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
 
