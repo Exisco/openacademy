@@ -73,11 +73,11 @@ concepts:
         choices: ["said, enough", "friend, enough", "said, through"]
         answer: "said, enough"
         why: "**Said** tells that Lola spoke. **Enough** means as much as we need."
-      - ask: "Which two words fit? \"Lolo walked ___ the rain ___ he had no umbrella.\""
+      - ask: "Which two words fit? \"Lolo walked ___ the rain ___ he wanted to get home.\""
         level: hard
         choices: ["through, people", "through, because", "because, through"]
         answer: "through, because"
-        why: "**Through** tells where he walked. **Because** gives the reason that he got wet."
+        why: "**Through** tells where he walked. **Because** gives the reason that he walked in the rain."
       - ask: "Which two words fit? \"We ___ at the table when Mother asked ___ wanted more rice.\""
         level: hard
         choices: ["were, who", "where, who", "were, where"]
@@ -125,16 +125,16 @@ concepts:
         choices: ["once", "wunce", "onse"]
         answer: "once"
         why: "It sounds like \"wuns\", but it starts with **o** and ends with **ce**."
-      - ask: "Which one is spelled correctly?"
+      - ask: "Which word is **where**?"
         level: easy
-        choices: ["where", "wher", "whare"]
+        choices: ["were", "where", "who"]
         answer: "where"
-        why: "Look for **here** inside it: w-here."
-      - ask: "Which one is spelled correctly?"
+        why: "Look at every letter. The other words look almost the same."
+      - ask: "Which word is **through**?"
         level: easy
-        choices: ["through", "thrugh", "throgh"]
+        choices: ["thought", "enough", "through"]
         answer: "through"
-        why: "The tricky part is **ough**. You don't hear the **gh**."
+        why: "Look at every letter. The other words look almost the same."
       - ask: "Which word is **not** spelled correctly? \"My freind said the people were late.\""
         level: hard
         choices: ["people", "freind", "said"]
@@ -183,7 +183,7 @@ concepts:
         answer: "laugh"
         why: "The **gh** in **laugh** sounds like /f/."
       - ask: "Which sight word sounds like \"throo\"?"
-        level: hard
+        level: easy
         choices: ["friend", "enough", "through"]
         answer: "through"
         why: "You don't hear the **gh** in **through**."
@@ -203,7 +203,7 @@ concepts:
         answer: "We were at the market."
         why: "**Were** has no **h**. **Where** has an **h**."
       - ask: "Which sight word sounds like \"wuns\"?"
-        level: hard
+        level: easy
         choices: ["once", "who", "were"]
         answer: "once"
         why: "**Once** starts with a sound like /w/, but it is spelled with **o**."
@@ -212,3 +212,13 @@ concepts:
         choices: ["said", "could", "once"]
         answer: "could"
         why: "**Could** and **good** end with the same sound. You don't hear the letter l."
+      - ask: "Which sentence has the word **through**?"
+        level: hard
+        choices: ["They thought about the game.", "She threw the ball.", "We went through the gate."]
+        answer: "We went through the gate."
+        why: "**Through**, **thought** and **threw** look alike. Look at every letter."
+      - ask: "Which sentence has the word **where**?"
+        level: hard
+        choices: ["There is the yard.", "I know where it is.", "We were in the yard."]
+        answer: "I know where it is."
+        why: "**Where**, **were** and **there** look alike. Look at every letter."

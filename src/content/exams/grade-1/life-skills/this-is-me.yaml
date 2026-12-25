@@ -92,8 +92,8 @@ concepts:
         why: "A small voice is all right. Ben tried!"
       - ask: "What is a good way to meet a new classmate?"
         level: easy
-        choices: ["Look away and say nothing", "Take her pencil", "Say hello and tell your name"]
-        answer: "Say hello and tell your name"
+        choices: ["Look away and say nothing", "Take her pencil", "Say hello and say your name"]
+        answer: "Say hello and say your name"
         why: "Saying hello and your name helps you make a friend."
       - ask: "Aya's classmate forgets a word. What should Aya do?"
         level: hard
@@ -164,7 +164,7 @@ concepts:
         why: "It is not Ben's fault. He should tell a grown-up he trusts."
       - ask: "A stranger says, \"Tell me your address. Don't tell your mother.\" What do you do?"
         level: hard
-        choices: ["Tell him your address", "Go and tell your mother", "Keep it a secret"]
+        choices: ["Tell him your address", "Go and tell your mother", "Tell him, but tell no one else"]
         answer: "Go and tell your mother"
         why: "Always tell a grown-up you trust when someone asks you to keep a secret like that."
       - ask: "Who should know where you live?"

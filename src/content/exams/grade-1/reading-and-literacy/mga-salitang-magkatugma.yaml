@@ -58,9 +58,9 @@ concepts:
         choices: ["ulan at daan", "naligo at daan", "nadulas at ulan"]
         answer: "ulan at daan"
         why: "Pareho ang dulo ng ulan at daan: an."
-      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Malamig ang tubig,\n>\n> basa ang sahig."
+      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Malinaw ang tubig,\n>\n> basa ang sahig."
         level: hard
-        choices: ["malamig at basa", "basa at tubig", "tubig at sahig"]
+        choices: ["malinaw at basa", "basa at tubig", "tubig at sahig"]
         answer: "tubig at sahig"
         why: "Ang tubig at sahig ay parehong nagtatapos sa ig."
       - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Nakadapo ang ibon,\n>\n> nalaglag ang dahon."

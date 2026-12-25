@@ -23,7 +23,7 @@ concepts:
         choices: ["shiny", "soft", "dull", "stretchable"]
         answer: "shiny"
         why: "A shiny material gleams because light bounces off it."
-      - ask: "A cotton ball goes in easily when you press it. What property is this?"
+      - ask: "You press a cotton ball. Your finger sinks in easily. What property is this?"
         level: easy
         choices: ["soft", "shiny", "hard", "stretchable"]
         answer: "soft"

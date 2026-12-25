@@ -59,7 +59,7 @@ Someone may not want to tell you something. That is all right. Be kind and liste
 
 Your **address** tells where you live. Keep it for people who help you stay safe, such as your parents, your teacher or a police officer.
 
-A stranger asks where you live? Don't answer. Go to a grown-up you trust and tell them.
+If a stranger asks where you live, don't answer. Go to a grown-up you trust and tell them.
 
 ## Worked examples
 
@@ -135,7 +135,7 @@ It is not Ben's fault that the stranger asked.
 
 ## Note for the parent or facilitator
 
-Let your child practice with you first. Take turns: "I am ___. I am ___ years old. I like ___." Praise the try, not how loud it was.
+Let your child practice with you first. Take turns: "I am ___. I am ___ years old. I like ___." Praise your child for trying, even if their voice is small.
 
 Help your child learn your full name and how to reach you, in case they get lost. Talk about who the safe grown-ups are. Say that they can always tell you if someone asks too many questions, and that you won't be angry.
 
