@@ -9,78 +9,156 @@ concepts:
   - name: "Understand bullying"
     questions:
       - ask: "What is bullying?"
+        level: easy
         choices: ["Hurting or shaming someone again and again, when they find it hard to defend themselves", "Making one mistake and saying sorry", "Playing a game that someone wins", "Asking the teacher a question"]
         answer: "Hurting or shaming someone again and again, when they find it hard to defend themselves"
         why: "Bullying happens again and again, and the person finds it hard to defend themselves."
       - ask: "Which one is bullying on the internet?"
+        level: easy
         choices: ["Greeting a classmate on their birthday", "Sending the homework to a friend", "Sending embarrassing pictures of a classmate every day", "Asking about a project in a group chat"]
         answer: "Sending embarrassing pictures of a classmate every day"
         why: "It shames someone again and again, even though it happens only on a phone."
       - ask: "In the story, what did someone send to the group chat every day?"
+        level: easy
         choices: ["Embarrassing pictures of Kenneth", "Answers to a test", "Pictures of Rina", "Reminders from the teacher"]
         answer: "Embarrassing pictures of Kenneth"
         why: "Every day, someone sent an embarrassing picture of Kenneth with a mocking message."
       - ask: "Marco said, \"It's only a joke.\" Why was it not a joke for Kenneth?"
+        level: hard
         choices: ["He did not understand the words", "He had no phone", "He wanted to tell the joke himself", "It shamed and hurt him"]
         answer: "It shamed and hurt him"
         why: "Rina asked, \"If it's a joke, why isn't Kenneth laughing?\""
       - ask: "How does it make bullying worse when people who are watching laugh?"
+        level: hard
         choices: ["The people watching get tired", "The person who bullies thinks it is all right", "No one can hear it", "It ends too quickly"]
         answer: "The person who bullies thinks it is all right"
         why: "The one being bullied also feels more ashamed."
       - ask: "A group leaves Lara out again and again to shame her. Can this be bullying?"
+        level: hard
         choices: ["No, because no one hit her", "No, because it happened at school", "Yes, because it hurts her again and again", "Yes, but only if there is a picture"]
         answer: "Yes, because it hurts her again and again"
         why: "Bullying can be done with actions, with words, by leaving someone out, or through messages."
+      - ask: "Which one is **not** bullying?"
+        level: easy
+        choices: ["Calling someone a cruel name every day", "Two friends disagree once, then talk about it", "Shaming someone online every week", "Hitting a smaller child again and again"]
+        answer: "Two friends disagree once, then talk about it"
+        why: "A disagreement can hurt, but bullying happens again and again to someone who finds it hard to defend themselves."
+      - ask: "How may a person who is being bullied feel?"
+        level: easy
+        choices: ["always happy", "taller", "sad, afraid or alone", "never bothered"]
+        answer: "sad, afraid or alone"
+        why: "Bullying hurts, even when no one can see a wound."
+      - ask: "Ana bumped into Ben by accident and said sorry. Every day, Carlo trips Ben and laughs. What is the difference?"
+        level: hard
+        choices: ["Ana is a girl", "Carlo is funnier", "There is no difference", "Carlo does it on purpose, again and again"]
+        answer: "Carlo does it on purpose, again and again"
+        why: "Bullying is on purpose, or goes on after the person knows that it hurts."
+      - ask: "Why can online bullying be hard to get away from?"
+        level: hard
+        choices: ["It can follow a person home and spread to many people", "Phones are heavy", "It happens only at school", "Messages are always deleted"]
+        answer: "It can follow a person home and spread to many people"
+        why: "The pictures and words can reach a person at any hour, and many people can see them."
   - name: "If you are being bullied"
     questions:
       - ask: "What is a good first step if someone is bullying you?"
+        level: easy
         choices: ["Hit back right away", "Move away and go to a safe place", "Stay there alone", "Shout at everyone"]
         answer: "Move away and go to a safe place"
         why: "Your safety comes first. Then tell an adult you trust."
       - ask: "If it is safe, what can you say clearly to the person who is bullying you?"
+        level: easy
         choices: ["\"You'll be sorry!\"", "\"Go on, do it again.\"", "\"I'll tease you next.\"", "\"Stop that.\""]
         answer: "\"Stop that.\""
         why: "It is clear, and it does not hurt anyone."
       - ask: "You told an adult, but nothing happened. What will you do next?"
+        level: easy
         choices: ["Tell another adult, until someone helps", "Stop telling people", "Get even", "Stop going to school"]
         answer: "Tell another adult, until someone helps"
         why: "You can tell a parent, another teacher, a guidance counselor or the principal."
       - ask: "Why is it good to keep hurtful messages?"
+        level: easy
         choices: ["To pass them on", "To read them every day", "To show them as proof to someone who can help", "To get even"]
         answer: "To show them as proof to someone who can help"
         why: "Proof helps an adult understand what happened and act."
       - ask: "Is it the fault of the person who is being bullied?"
+        level: easy
         choices: ["Yes, if they are quiet", "No", "Yes, if they have no friends", "Yes, if they do not fight back"]
         answer: "No"
         why: "Rina told Kenneth, \"It's not your fault.\""
       - ask: "Why is hitting back not a solution?"
+        level: hard
         choices: ["It makes you tired", "No one will see it", "It takes too long", "It can make things worse and hurt more people"]
         answer: "It can make things worse and hurt more people"
         why: "Violence does not stop bullying. It can hurt more people."
+      - ask: "Someone says, \"If you tell, it will get worse.\" What should you do?"
+        level: hard
+        choices: ["Keep quiet", "Threaten them back", "Give them what they want", "Tell an adult you trust anyway, and say what the threat was"]
+        answer: "Tell an adult you trust anyway, and say what the threat was"
+        why: "Threats are made to keep you alone. An adult needs to know about them."
+      - ask: "You feel too scared to speak to a teacher face to face. What else can you do?"
+        level: hard
+        choices: ["Write a note, or ask a friend to go with you", "Wait until you are grown up", "Say nothing", "Leave the school"]
+        answer: "Write a note, or ask a friend to go with you"
+        why: "There is more than one way to tell. You don't have to do it alone."
+      - ask: "Someone posts a hurtful comment about you. Which is the best order?"
+        level: hard
+        choices: ["Reply, delete everything, then hide", "Don't reply, save a copy, then tell an adult", "Post something worse, then tell a friend", "Read it again and again, then reply"]
+        answer: "Don't reply, save a copy, then tell an adult"
+        why: "A copy is proof. A reply can make it go on."
+      - ask: "Marco stops for a week, then starts again. What should Kenneth do?"
+        level: hard
+        choices: ["Think that telling was useless", "Get even this time", "Tell the teacher again that it has come back", "Change schools without telling anyone"]
+        answer: "Tell the teacher again that it has come back"
+        why: "Helping can take more than one step. The adults need to know that it is still happening."
   - name: "If you see bullying"
     questions:
       - ask: "What did Rina do with the pictures?"
+        level: easy
         choices: ["She sent them to one friend", "She laughed at them", "She did not pass them on", "She added a new joke"]
         answer: "She did not pass them on"
         why: "Rina did not pass on any of the pictures. She kept the messages to show her teacher."
       - ask: "You see an embarrassing video of a classmate. What is the right thing to do?"
+        level: easy
         choices: ["Send it to only one friend", "Do not pass it on, and tell an adult you trust", "Watch it with others", "Write a comment"]
         answer: "Do not pass it on, and tell an adult you trust"
         why: "Even if you send it to only one person, it still spreads the shame."
       - ask: "Others always avoid one child at lunch. What is a good thing to do?"
+        level: easy
         choices: ["Sit with the child and talk", "Avoid the child too", "Laugh at the child", "Tell the child to change"]
         answer: "Sit with the child and talk"
         why: "It shows the child that they are not alone."
       - ask: "Is asking a teacher for help the same as telling tales?"
+        level: hard
         choices: ["Yes, so keep quiet", "Yes, if the person who bullies is your friend", "No, because it is fun", "No, because it helps the person who is being bullied"]
         answer: "No, because it helps the person who is being bullied"
         why: "An adult who knows about the bullying can act to stop it."
       - ask: "Leo punched the child who was teasing his brother. What would have been better?"
+        level: hard
         choices: ["Calling his friends to join the fight", "Teasing the child too", "Taking his brother away from there and getting help", "Going home without his brother"]
         answer: "Taking his brother away from there and getting help"
         why: "Violence can make things worse. Get to safety, then get help."
       - ask: "What happened after Rina and Kenneth told their teacher?"
+        level: easy
         choices: ["Everything became easy at once", "The school helped, and Kenneth was no longer alone", "Kenneth got into trouble", "Rina left the school"]
         answer: "The school helped, and Kenneth was no longer alone"
         why: "Things did not become easy all at once, but Kenneth had people on his side."
+      - ask: "A classmate is crying after being teased. What can you say?"
+        level: easy
+        choices: ["\"Stop crying.\"", "\"I saw it. That was not okay. Can I help?\"", "\"It was funny.\"", "\"What did you do?\""]
+        answer: "\"I saw it. That was not okay. Can I help?\""
+        why: "It shows that they are not alone."
+      - ask: "A crowd is watching someone being hurt. It is not safe for you to step in. What can you do?"
+        level: hard
+        choices: ["Take a video to post", "Join the crowd", "Go quickly to get an adult", "Walk home and forget it"]
+        answer: "Go quickly to get an adult"
+        why: "Getting help is brave and useful. You don't have to put yourself in danger."
+      - ask: "Your best friend is the one who bullies. What is a good thing to do?"
+        level: hard
+        choices: ["Laugh, to stay friends", "Say that you saw nothing", "Help your friend hide it", "Tell your friend that it is wrong, and tell an adult if it goes on"]
+        answer: "Tell your friend that it is wrong, and tell an adult if it goes on"
+        why: "A good friend does not help someone to hurt others."
+      - ask: "Why does it matter when even one person sits with someone who is left out?"
+        level: hard
+        choices: ["It shows the person that they are not alone, and others may follow", "It ends all bullying at once", "It makes the bully win", "It has no effect"]
+        answer: "It shows the person that they are not alone, and others may follow"
+        why: "In the story, Kenneth felt less alone. One kind person can change what others do."

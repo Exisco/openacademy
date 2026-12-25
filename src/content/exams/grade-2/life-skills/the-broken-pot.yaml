@@ -9,78 +9,156 @@ concepts:
   - name: "Who and what?"
     questions:
       - ask: "What hits the flower pot?"
+        level: easy
         choices: ["a cat", "a ball", "a stone"]
         answer: "a ball"
         why: "The story says, \"The ball hits Tita Rosa's flower pot.\""
       - ask: "Who owns the pot?"
+        level: easy
         choices: ["Tita Rosa", "Migo", "a teacher"]
         answer: "Tita Rosa"
         why: "It is Tita Rosa's flower pot."
       - ask: "Who broke the pot?"
+        level: easy
         choices: ["the cat", "Tita Rosa", "Migo"]
         answer: "Migo"
         why: "Migo was playing with the ball. His ball hit the pot."
       - ask: "Where is Migo playing?"
+        level: hard
         choices: ["at school", "beside the house", "at the beach"]
         answer: "beside the house"
         why: "The story says, \"Migo is playing with a ball beside the house.\""
       - ask: "Which animal walks by?"
+        level: easy
         choices: ["a cat", "a dog", "a hen"]
         answer: "a cat"
         why: "The story says, \"A cat walks by.\""
       - ask: "Where do they put the plant?"
+        level: hard
         choices: ["in a new pot", "in a basket", "in an old can"]
         answer: "in an old can"
         why: "Together, they put the plant in an old can."
+      - ask: "What is Migo playing with?"
+        level: easy
+        choices: ["a kite", "a ball", "a drum"]
+        answer: "a ball"
+        why: "The story says, \"Migo is playing with a ball.\""
+      - ask: "How many people saw the pot break?"
+        level: hard
+        choices: ["Tita Rosa", "many children", "no one else"]
+        answer: "no one else"
+        why: "The story says, \"No one saw it.\""
+      - ask: "Who puts the plant in an old can?"
+        level: hard
+        choices: ["Migo and Tita Rosa", "only the cat", "only Tita Rosa"]
+        answer: "Migo and Tita Rosa"
+        why: "The story says, \"Together, they put the plant in an old can.\""
+      - ask: "What was in the pot?"
+        level: hard
+        choices: ["a fish", "a plant", "a ball"]
+        answer: "a plant"
+        why: "They moved the plant from the broken pot to the can."
   - name: "What happens?"
     questions:
       - ask: "Why does Migo feel scared?"
+        level: easy
         choices: ["He lost his ball", "He broke the pot", "He saw a big dog"]
         answer: "He broke the pot"
         why: "His ball broke the pot, and he may get in trouble."
       - ask: "What does Migo tell Tita Rosa?"
+        level: hard
         choices: ["\"The cat broke it.\"", "\"I don't know.\"", "\"I broke it, Tita.\""]
         answer: "\"I broke it, Tita.\""
         why: "Migo tells the truth, even though he feels scared."
       - ask: "How does Tita Rosa feel about her pot?"
+        level: hard
         choices: ["sad", "happy", "sleepy"]
         answer: "sad"
         why: "\"I'm sad about my pot,\" says Tita Rosa."
       - ask: "Why does Tita Rosa thank Migo?"
+        level: hard
         choices: ["He buys a new pot", "He tells the truth", "He chases the cat"]
         answer: "He tells the truth"
         why: "\"Thank you for telling me the truth,\" she says."
       - ask: "What happens first?"
+        level: easy
         choices: ["They put the plant in a can", "Tita Rosa asks what happened", "The pot breaks"]
         answer: "The pot breaks"
         why: "The pot breaks first. Then Tita Rosa comes out."
       - ask: "What happens last?"
+        level: easy
         choices: ["They put the plant in a can", "The ball hits the pot", "Tita Rosa comes out"]
         answer: "They put the plant in a can"
         why: "At the end, they help the plant together."
+      - ask: "What sound does the ball make when it hits the pot?"
+        level: easy
+        choices: ["Crash!", "Meow!", "Ring!"]
+        answer: "Crash!"
+        why: "The story says, \"Crash! The ball hits Tita Rosa's flower pot.\""
+      - ask: "What does Tita Rosa ask?"
+        level: easy
+        choices: ["\"Where is my cat?\"", "\"What happened to my pot?\"", "\"Who wants a plant?\""]
+        answer: "\"What happened to my pot?\""
+        why: "She comes out and asks what happened."
+      - ask: "What does Migo do just before he tells the truth?"
+        level: hard
+        choices: ["He runs home", "He hides the pot", "He takes a deep breath"]
+        answer: "He takes a deep breath"
+        why: "The story says, \"Migo takes a deep breath.\""
+      - ask: "How do we know that Migo is sorry?"
+        level: hard
+        choices: ["He says \"I'm sorry\" and helps", "He walks away", "He laughs"]
+        answer: "He says \"I'm sorry\" and helps"
+        why: "He says sorry and helps put the plant in a can."
   - name: "Telling the truth"
     questions:
       - ask: "What does honesty mean?"
+        level: easy
         choices: ["hiding a mistake", "telling the truth", "running fast"]
         answer: "telling the truth"
         why: "Honesty means telling the truth, even when it is hard or scary."
       - ask: "You find a pencil that is not yours. What is the honest thing to do?"
+        level: easy
         choices: ["Keep it in your bag", "Throw it away", "Look for the owner"]
         answer: "Look for the owner"
         why: "The pencil is not yours. You can also give it to your teacher."
       - ask: "You spill water on a classmate's paper. No one sees it. What is the honest thing to do?"
+        level: easy
         choices: ["Tell the truth and help clean up", "Say that someone else did it", "Walk away quietly"]
         answer: "Tell the truth and help clean up"
         why: "We tell the truth even when no one saw what happened."
       - ask: "Who is being honest?"
+        level: hard
         choices: ["Ana eats the bread and says the cat ate it", "Ben tells his teacher that he tore the paper", "Carlo hides the toy he broke"]
         answer: "Ben tells his teacher that he tore the paper"
         why: "Ben tells the truth about what he did."
       - ask: "What if Migo said that the cat broke the pot? Would that be true?"
+        level: hard
         choices: ["Yes, because a cat walked by", "Yes, because no one saw it", "No, because his ball hit the pot"]
         answer: "No, because his ball hit the pot"
         why: "Migo's ball broke the pot. The cat only walked by."
       - ask: "Why is it good to tell the truth?"
+        level: hard
         choices: ["People can trust us", "We get a new toy", "We never make mistakes again"]
         answer: "People can trust us"
         why: "When we are honest, people can trust us."
+      - ask: "Which one is honest?"
+        level: easy
+        choices: ["blaming the cat", "saying nothing", "telling what really happened"]
+        answer: "telling what really happened"
+        why: "Honesty means telling the truth."
+      - ask: "You break a cup by accident. What is the honest thing to say?"
+        level: easy
+        choices: ["\"I broke the cup. I'm sorry.\"", "\"The wind did it.\"", "\"What cup?\""]
+        answer: "\"I broke the cup. I'm sorry.\""
+        why: "Tell what really happened."
+      - ask: "Telling the truth can feel scary. What can help?"
+        level: hard
+        choices: ["Wait until everyone forgets", "Take a deep breath and say it", "Tell a different story"]
+        answer: "Take a deep breath and say it"
+        why: "Migo was scared too. He took a deep breath and told the truth."
+      - ask: "Leo got 1 extra egg by mistake at the store. No one saw. What is the honest thing to do?"
+        level: hard
+        choices: ["Go home fast", "Eat it on the way", "Tell the seller and give it back"]
+        answer: "Tell the seller and give it back"
+        why: "The egg is not his. Honesty matters even when no one sees."

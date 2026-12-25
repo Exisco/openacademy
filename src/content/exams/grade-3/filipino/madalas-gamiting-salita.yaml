@@ -9,14 +9,17 @@ concepts:
   - name: "Kilalanin ang salita"
     questions:
       - ask: "Binibigkas natin itong \"ma-nga\". Paano ito isinusulat sa pangungusap na \"Maingay ang ___ bata\"?"
+        level: hard
         choices: ["mang", "mga", "nga"]
         answer: "mga"
         why: "Tatlong letra lang ang sulat ng mga, pero \"ma-nga\" ang bigkas."
       - ask: "Binibigkas natin itong \"nang\", pero dalawang letra lang ang sulat. Alin ito?"
+        level: hard
         choices: ["ng", "na", "ang"]
         answer: "ng"
         why: "ng ang sulat at \"nang\" ang bigkas, tulad ng sa baso ng tubig."
       - ask: "Alin ang tamang baybay?"
+        level: easy
         choices: ["hinde", "hendi", "hindi"]
         answer: "hindi"
         why: "Ang tamang baybay ay h-i-n-d-i."
@@ -24,6 +27,7 @@ concepts:
           > Pumunta si Ana sa ilog. Naglaba siya sa batuhan. Umuwi siya sa hapon.
 
           Ilang beses mo makikita ang salitang **sa**?
+        level: hard
         choices: ["1", "2", "3"]
         answer: "3"
         why: "sa ilog, sa batuhan, sa hapon. Tatlong beses."
@@ -31,6 +35,7 @@ concepts:
           > Ang aso at ang pusa ay natutulog. Tahimik ang bahay.
 
           Ilang beses mo makikita ang salitang **ang**?
+        level: easy
         choices: ["3", "2", "4"]
         answer: "3"
         why: "Ang aso, ang pusa, ang bahay. Tatlong beses."
@@ -38,41 +43,98 @@ concepts:
           > Bumili si Tatay ng tinapay at gatas. Kumain kami at uminom.
 
           Ilang beses mo makikita ang salitang **at**?
+        level: hard
         choices: ["1", "2", "3"]
         answer: "2"
         why: "tinapay at gatas, kumain kami at uminom. Dalawang beses. Hindi kasama ang gatas."
+      - ask: "Alin ang tamang baybay?"
+        level: easy
+        choices: ["sya", "siya", "siyaa"]
+        answer: "siya"
+        why: "Ang tamang baybay ay **siya**."
+      - ask: |
+          > Si Lito at si Ana ay magkapatid.
+
+          Ilang beses mo makikita ang salitang **si**?
+        level: easy
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "Si Lito. Si Ana."
+      - ask: |
+          > May aklat ako. May lapis din ako.
+
+          Ilang beses mo makikita ang salitang **may**?
+        level: easy
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "May aklat. May lapis."
+      - ask: |
+          > Kumain ng mangga ang mga bata. Masaya ang mga magulang nila.
+
+          Ilang beses mo makikita ang salitang **mga**?
+        level: hard
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "Mga bata. Mga magulang. Hindi kasama ang \"mangga\"."
   - name: "Buuin ang pangungusap"
     questions:
       - ask: "Nag-aaral ako ___ paaralan."
+        level: easy
         choices: ["at", "sa", "si"]
         answer: "sa"
         why: "Lugar ang paaralan, kaya sa ang gamit."
       - ask: "Kumain kami ng kanin ___ isda."
+        level: easy
         choices: ["at", "ay", "si"]
         answer: "at"
         why: "Pinagsasama ng at ang kanin at isda."
       - ask: "Lumilipad ang ___ ibon sa langit. Marami sila!"
+        level: easy
         choices: ["si", "may", "mga"]
         answer: "mga"
         why: "Marami ang ibon, kaya mga ang gamit."
       - ask: "___ Lola Ising ang nagluto ng suman."
+        level: easy
         choices: ["Si", "Sa", "At"]
         answer: "Si"
         why: "Pangalan ng tao ang Lola Ising, kaya si ang gamit."
       - ask: "Uminom ka ___ tubig."
+        level: hard
         choices: ["at", "ng", "si"]
         answer: "ng"
         why: "ng ang tama: Uminom ka ng tubig."
       - ask: "___ butas ang bubong, kaya tumutulo ang ulan."
+        level: hard
         choices: ["Si", "Mga", "May"]
         answer: "May"
         why: "May ang gamit kapag mayroon. Mayroong butas ang bubong."
+      - ask: "Pumasok ang aso ___ bahay."
+        level: easy
+        choices: ["sa", "si", "at"]
+        answer: "sa"
+        why: "Lugar ang bahay, kaya **sa** ang gamit."
+      - ask: "Akin ang lapis na ___."
+        level: hard
+        choices: ["si", "ito", "mga"]
+        answer: "ito"
+        why: "Ang **ito** ay para sa bagay na malapit."
+      - ask: "___ ako nakapasok kahapon dahil may lagnat ako."
+        level: hard
+        choices: ["May", "Sa", "Hindi"]
+        answer: "Hindi"
+        why: "May sakit siya, kaya hindi siya nakapasok."
+      - ask: "Masipag si Kuya. ___ ang naghuhugas ng pinggan."
+        level: hard
+        choices: ["Siya", "Ito", "Sa"]
+        answer: "Siya"
+        why: "Tao si Kuya, kaya **siya** ang gamit."
   - name: "Unawain ang salita"
     questions:
       - ask: |
           > May aso si Ben. Kulay puti **ito**.
 
           Ano ang tinutukoy ng **ito**?
+        level: easy
         choices: ["ang aso", "si Ben", "ang bahay"]
         answer: "ang aso"
         why: "Ang aso ang kulay puti. Ginagamit ang ito sa hayop o bagay na nabanggit."
@@ -80,22 +142,50 @@ concepts:
           > Nagbabasa si Ana ng aklat. Tahimik **siya**.
 
           Sino o ano ang tinutukoy ng **siya**?
+        level: easy
         choices: ["ang aklat", "ang guro", "si Ana"]
         answer: "si Ana"
         why: "Ginagamit ang siya sa taong nabanggit. Si Ana iyon."
       - ask: "Aling pangungusap ang nagsasabing walang ulan?"
+        level: easy
         choices: ["Umuulan ngayon.", "Hindi umuulan ngayon.", "Malakas ang ulan ngayon."]
         answer: "Hindi umuulan ngayon."
         why: "Sinasabi ng hindi na hindi ito nangyayari."
       - ask: "Aling pangungusap ang nagsasabing higit sa isa ang bata?"
+        level: easy
         choices: ["Naglalaro ang bata.", "May isang batang naglalaro.", "Naglalaro ang mga bata."]
         answer: "Naglalaro ang mga bata."
         why: "Ginagamit ang mga kapag marami."
       - ask: "Aling pangungusap ang tama?"
+        level: hard
         choices: ["Sa Nena ay mabait.", "Si Nena ay mabait.", "Mga Nena ay mabait."]
         answer: "Si Nena ay mabait."
         why: "Ginagamit ang si bago ang pangalan ng isang tao."
       - ask: "Aling pangungusap ang nagsasabi ng lugar?"
+        level: easy
         choices: ["Nasa bag ang lapis.", "Mahaba ang lapis.", "Akin ang lapis."]
         answer: "Nasa bag ang lapis."
         why: "Sinasabi ng nasa bag kung saan makikita ang lapis."
+      - ask: |
+          > Bumili si Nanay ng isda. Niluto niya **ito** sa sinigang.
+
+          Ano ang tinutukoy ng **ito**?
+        level: hard
+        choices: ["si Nanay", "ang palengke", "ang isda"]
+        answer: "ang isda"
+        why: "Ang isda ang niluto ni Nanay."
+      - ask: "Aling pangungusap ang tama?"
+        level: hard
+        choices: ["Kumain si Leo ng tinapay.", "Kumain si Leo nang tinapay.", "Kumain mga Leo ng tinapay."]
+        answer: "Kumain si Leo ng tinapay."
+        why: "**Ng** ang gamit bago ang bagay na kinain."
+      - ask: "Aling pangungusap ang nagsasabing dalawa ang binili?"
+        level: hard
+        choices: ["Bumili siya ng gatas.", "Bumili siya ng gatas at tinapay.", "Hindi siya bumili ng gatas."]
+        answer: "Bumili siya ng gatas at tinapay."
+        why: "Pinagsasama ng **at** ang gatas at tinapay."
+      - ask: "Aling pangungusap ang nagsasabing walang pasok?"
+        level: hard
+        choices: ["Papasok kami bukas.", "May pasok kami bukas.", "Hindi kami papasok bukas."]
+        answer: "Hindi kami papasok bukas."
+        why: "Sinasabi ng **hindi** na hindi ito mangyayari."

@@ -12,6 +12,7 @@ concepts:
           > Nilo's kite got stuck in a mango tree. He was wearing a blue shirt. He asked his aunt for a ladder. Together, they got the kite down.
 
           Which sentence can you leave out of a summary?
+        level: easy
         choices: ["Nilo's kite got stuck in a mango tree.", "He was wearing a blue shirt.", "He asked his aunt for a ladder.", "Together, they got the kite down."]
         answer: "He was wearing a blue shirt."
         why: "The color of his shirt does not change what happens."
@@ -19,10 +20,12 @@ concepts:
           > Grace practiced her speech every night. The hall had green curtains. During the contest, she forgot a line. She took a deep breath and made up a new one. The crowd clapped.
 
           What problem must the summary include?
+        level: hard
         choices: ["Grace forgot a line.", "The hall had green curtains.", "The crowd clapped.", "Grace practiced at night."]
         answer: "Grace forgot a line."
         why: "Forgetting a line is the problem that Grace has to solve."
       - ask: "Which of these belongs in a summary of a story?"
+        level: easy
         choices: ["every small detail", "your opinion of the story", "a new ending", "the main character's problem"]
         answer: "the main character's problem"
         why: "A summary tells the important events. The problem is one of them."
@@ -30,6 +33,7 @@ concepts:
           > A fallen tree blocked the road, and the jeepney had to stop. One passenger was eating peanuts. The passengers got off and pushed the tree aside together. The jeepney went on.
 
           Which event solves the problem?
+        level: hard
         choices: ["The jeepney had to stop.", "A passenger was eating peanuts.", "The passengers pushed the tree aside.", "A tree fell on the road."]
         answer: "The passengers pushed the tree aside."
         why: "The jeepney could go on because the passengers moved the tree."
@@ -37,6 +41,7 @@ concepts:
           > Andoy often fed a stray dog near his school. One day, the dog barked at the storeroom and would not stop. Andoy looked inside and saw smoke. He called the guard, who put out the small fire.
 
           Which detail must the summary keep?
+        level: hard
         choices: ["The dog's barking led Andoy to the smoke.", "The storeroom had a door.", "Andoy went to school that day.", "The dog had no collar."]
         answer: "The dog's barking led Andoy to the smoke."
         why: "Without the barking, Andoy would not have found the fire."
@@ -44,15 +49,49 @@ concepts:
           > Lita wanted to buy her brother a pair of shoes. She sold banana cue after class for a month. Rain kept buyers away for a week, so she sold at the covered market instead. In the end, she bought the shoes.
 
           What was Lita's goal?
+        level: easy
         choices: ["to open a store", "to stay out of the rain", "to finish class early", "to buy shoes for her brother"]
         answer: "to buy shoes for her brother"
         why: "Everything she does in the story is for the shoes."
+      - ask: |
+          > Mang Tino's boat engine stopped at sea. He had eaten fish for breakfast. He waved a red cloth, and another boat pulled him home.
+
+          Which sentence can you leave out of a summary?
+        level: easy
+        choices: ["Mang Tino's boat engine stopped at sea.", "He had eaten fish for breakfast.", "He waved a red cloth.", "Another boat pulled him home."]
+        answer: "He had eaten fish for breakfast."
+        why: "His breakfast does not change what happens."
+      - ask: |
+          > Dina wanted to learn to ride a bicycle, but she kept falling. Her sister held the seat every afternoon. At last, Dina rode alone.
+
+          What was Dina's problem?
+        level: easy
+        choices: ["She had no sister.", "She rode alone.", "She kept falling.", "It was afternoon."]
+        answer: "She kept falling."
+        why: "Her goal was to ride, and falling stood in her way."
+      - ask: |
+          > Omar wore his father's old watch to the race. He was behind at the last turn. He looked at the watch, remembered his father's words, "Finish what you start," and kept running. He came in third and smiled.
+
+          Why must a summary keep the watch?
+        level: hard
+        choices: ["It was old.", "It told him the date.", "It made him run first.", "It helped Omar decide to go on."]
+        answer: "It helped Omar decide to go on."
+        why: "An object matters in a summary when it changes what a character does."
+      - ask: |
+          > The baker's oven broke the night before the fiesta. She had painted her shop yellow. Her neighbors let her use their ovens. In the morning, there was bread for everyone.
+
+          Which two events must stay in a summary?
+        level: hard
+        choices: ["The oven broke, and the neighbors lent theirs.", "The shop was yellow, and it was morning.", "It was the fiesta, and the shop was yellow.", "It was night, and then it was morning."]
+        answer: "The oven broke, and the neighbors lent theirs."
+        why: "One is the problem and the other is how it was solved."
   - name: "Put events in order"
     questions:
       - ask: |
           > Aling Nena planted seeds on Saturday. Before that, she had cleared the weeds. When the rain came, the seeds sprouted.
 
           What happened first?
+        level: hard
         choices: ["She planted the seeds.", "She cleared the weeds.", "The rain came.", "The seeds sprouted."]
         answer: "She cleared the weeds."
         why: "\"Before that\" tells us that she cleared the weeds before planting."
@@ -60,6 +99,7 @@ concepts:
           > At the school gate, Marco saw that his project was not in his bag. He had left it on the kitchen table. He ran back, and his sister met him halfway with it.
 
           Which event happened first?
+        level: hard
         choices: ["Marco ran back.", "Marco looked in his bag at the gate.", "His sister met him halfway.", "Marco left his project on the table."]
         answer: "Marco left his project on the table."
         why: "\"Had left\" tells us that this happened before he reached the gate."
@@ -67,10 +107,12 @@ concepts:
           > Paolo could not find the key. He looked under the mat, then in his pockets. Finally, he remembered that his brother had it.
 
           What happened last?
+        level: easy
         choices: ["He remembered that his brother had the key.", "He looked under the mat.", "He looked in his pockets.", "He lost the key."]
         answer: "He remembered that his brother had the key."
         why: "\"Finally\" shows the last event."
       - ask: "Which words show that an event happened at the end of a story?"
+        level: easy
         choices: ["At first", "One morning", "In the end", "Before that"]
         answer: "In the end"
         why: "\"In the end\" introduces the last event."
@@ -78,6 +120,7 @@ concepts:
           > Sela found a wallet at the market. She gave it to the guard. The owner came back, worried. The guard returned the wallet, and the owner thanked Sela.
 
           What happened right after Sela found the wallet?
+        level: easy
         choices: ["The owner thanked her.", "She gave it to the guard.", "The owner came back.", "The guard returned it."]
         answer: "She gave it to the guard."
         why: "She gave the wallet to the guard before the owner came back."
@@ -85,15 +128,46 @@ concepts:
           > The river rose after three days of rain. The families moved to the school. When the water went down, they returned home and cleaned their houses together.
 
           Which one keeps the events in order?
+        level: hard
         choices: ["The families cleaned, the river rose, and they moved.", "The families moved, the river rose, and they cleaned.", "The river rose, the families cleaned, and they moved.", "The river rose, the families moved, and they cleaned."]
         answer: "The river rose, the families moved, and they cleaned."
         why: "First the river rose, then the families moved, and last they cleaned their houses."
+      - ask: |
+          > Ana washed the rice. Then she cooked it. After that, she fed her brothers.
+
+          What happened last?
+        level: easy
+        choices: ["She washed the rice.", "She cooked the rice.", "She bought the rice.", "She fed her brothers."]
+        answer: "She fed her brothers."
+        why: "\"After that\" shows the last event."
+      - ask: "Which words show that an event happened before another one?"
+        level: easy
+        choices: ["Before that", "At last", "In the end", "After that"]
+        answer: "Before that"
+        why: "\"Before that\" takes you back to an earlier event."
+      - ask: |
+          > Kiko arrived late, soaked and smiling. On the way, he had helped a man push a stalled tricycle. The rain had started just as he left home.
+
+          Which event happened first?
+        level: hard
+        choices: ["Kiko helped push the tricycle.", "The rain started.", "Kiko arrived.", "Kiko smiled."]
+        answer: "The rain started."
+        why: "The rain started when he left home. He helped on the way, and then he arrived."
+      - ask: |
+          > Lola Ising won the prize for her bibingka. For years, she had burned the first one of each batch. A neighbor once taught her to line the pan with banana leaf.
+
+          Which one tells the events in the order in which they happened?
+        level: hard
+        choices: ["She won, burned them, and learned from a neighbor.", "She learned from a neighbor, won, and burned them.", "She burned them, learned from a neighbor, and won.", "She burned them, won, and learned from a neighbor."]
+        answer: "She burned them, learned from a neighbor, and won."
+        why: "The story starts with the prize, but the burned ones and the lesson came earlier."
   - name: "Choose the best summary"
     questions:
       - ask: |
           > Ramil wanted to join the swimming team, but he was afraid of deep water. His cousin practiced with him every Sunday. After two months, he swam across the pool and made the team.
 
           Which is the best summary?
+        level: hard
         choices: ["Ramil has a cousin who likes Sundays.", "Ramil was afraid of deep water, but he practiced with his cousin and made the team.", "Ramil made the team because he was never afraid.", "Swimming is the best sport, and everyone should try it."]
         answer: "Ramil was afraid of deep water, but he practiced with his cousin and made the team."
         why: "It tells the problem, the action and the ending. The others miss events, change them or give an opinion."
@@ -101,6 +175,7 @@ concepts:
           > The class wanted a library corner, but they had no books. Each student asked one neighbor for an old book. By Friday, they had forty books and a full shelf.
 
           Which is the best summary?
+        level: easy
         choices: ["The class had no books for a library corner, so they asked neighbors and filled a shelf.", "The class bought forty new books on Friday.", "The class wanted a library corner.", "I think the neighbors were very generous."]
         answer: "The class had no books for a library corner, so they asked neighbors and filled a shelf."
         why: "It tells the goal, the problem, the action and the ending in order."
@@ -108,6 +183,7 @@ concepts:
           > Mira's team lost its first three games. The players blamed one another. Mira asked each one to say something good about a teammate. They began to work together and won the last game.
 
           Which is the best summary?
+        level: hard
         choices: ["Mira's team lost three games.", "Mira's team won every game because the players were strong.", "Mira's team was very rude, and I did not like them.", "Mira's team kept losing and blaming one another until she helped them work together, and they won."]
         answer: "Mira's team kept losing and blaming one another until she helped them work together, and they won."
         why: "It has the problem, what Mira did and the ending."
@@ -115,6 +191,7 @@ concepts:
           > Ben found an injured bird and wanted to help it. He did not know how, so he asked a vet. He followed her advice for two weeks. Then the bird flew away.
 
           A classmate wrote: "Ben found an injured bird and asked a vet for help." What is missing?
+        level: hard
         choices: ["the main character", "the problem", "the ending", "the writer's opinion"]
         answer: "the ending"
         why: "The summary does not say that the bird got better and flew away."
@@ -122,10 +199,41 @@ concepts:
           > Lolo's old boat had a hole. Tino and Lolo patched it with wood. The next day, they went fishing again.
 
           A classmate wrote: "Tino and Lolo fixed the hole in the boat and went fishing. It was a boring story." What should the classmate take out?
+        level: easy
         choices: ["the hole in the boat", "the opinion", "the names", "the fishing trip"]
         answer: "the opinion"
         why: "\"It was a boring story\" is an opinion. A summary leaves opinions out."
       - ask: "You are writing a summary. What should you do?"
+        level: easy
         choices: ["Copy the longest sentences.", "Tell the ending first.", "Add events that you wish had happened.", "Retell the important events in your own words."]
         answer: "Retell the important events in your own words."
         why: "A summary is a short retelling in your own words."
+      - ask: |
+          > Tess lost her voice before the play. Her friend Joy knew the lines and took her part. The play went well.
+
+          Which is the best summary?
+        level: easy
+        choices: ["Joy is a good friend, and I like plays.", "Tess lost her voice, so Joy took her part and the play went well.", "Tess lost her voice.", "The play had many lines."]
+        answer: "Tess lost her voice, so Joy took her part and the play went well."
+        why: "It gives the problem, what was done and the ending."
+      - ask: "How long should a summary be?"
+        level: easy
+        choices: ["longer than the story", "the same as the story", "shorter than the story", "always one word"]
+        answer: "shorter than the story"
+        why: "A summary keeps only what matters most."
+      - ask: |
+          > Rico wanted to win the kite contest, so he built the biggest kite. It was too heavy to fly. He gave its cloth to his little brother, who made a small one. The small kite won, and Rico cheered the loudest.
+
+          Which is the best summary?
+        level: hard
+        choices: ["Rico won the contest with the biggest kite.", "Rico built a kite, and his brother was little.", "Rico learned that big things are always bad.", "Rico's big kite was too heavy, so his brother used its cloth for a small kite that won, and Rico cheered for him."]
+        answer: "Rico's big kite was too heavy, so his brother used its cloth for a small kite that won, and Rico cheered for him."
+        why: "Check each fact. The brother's kite won, and Rico's cheering is the ending."
+      - ask: |
+          > Lea hid the vase that she had broken. She could not sleep that night. In the morning, she told her mother, and they glued it together.
+
+          A classmate wrote: "Lea broke a vase, and her mother found it and was angry." What is wrong with it?
+        level: hard
+        choices: ["It says something that did not happen.", "It is too long.", "It leaves out Lea's name.", "It copies the story word for word."]
+        answer: "It says something that did not happen."
+        why: "Lea told her mother herself, and the story does not say that her mother was angry."

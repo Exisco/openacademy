@@ -1,7 +1,12 @@
 ---
 import { icons, type IconName } from './icons';
-interface Props { name: IconName; class?: string }
-const { name, class: className } = Astro.props;
+interface Props {
+  name: IconName;
+  class?: string;
+  /** Points to the drawing in <IconSheet>, for a page that shows the icon many times. */
+  shared?: boolean;
+}
+const { name, class: className, shared } = Astro.props;
 const icon = icons[name];
 ---
-<svg class:list={['icon', className]} viewBox={icon.viewBox} aria-hidden="true" set:html={icon.body} />
+<svg class:list={['icon', className]} viewBox={icon.viewBox} aria-hidden="true" set:html={shared ? `<use href="#icon-${name}"/>` : icon.body} />

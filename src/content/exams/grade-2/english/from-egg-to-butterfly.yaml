@@ -9,78 +9,156 @@ concepts:
   - name: "Find the detail"
     questions:
       - ask: "Where does the mother butterfly lay the egg?"
+        level: easy
         choices: ["in the water", "on a leaf", "in a box"]
         answer: "on a leaf"
         why: "The text says: \"The mother lays the egg on a leaf.\""
       - ask: "What does the caterpillar eat?"
+        level: easy
         choices: ["leaves", "fish", "eggs"]
         answer: "leaves"
         why: "The text says the caterpillar eats leaves and grows bigger."
       - ask: "What keeps the pupa safe?"
+        level: easy
         choices: ["a big wing", "a nest of sticks", "a hard cover"]
         answer: "a hard cover"
         why: "The text says: \"A hard cover keeps the pupa safe.\""
       - ask: "What size is the butterfly egg?"
+        level: easy
         choices: ["tiny", "very big", "as big as a ball"]
         answer: "tiny"
         why: "The text says a butterfly starts as a tiny egg."
       - ask: "What are the wings like when the butterfly first comes out?"
+        level: hard
         choices: ["dry and hard", "small and blue", "wet and soft"]
         answer: "wet and soft"
         why: "The text says: \"Its wings are wet and soft.\""
       - ask: "What does the caterpillar do as it eats?"
+        level: hard
         choices: ["It gets smaller", "It grows bigger", "It flies away"]
         answer: "It grows bigger"
         why: "The text says it eats leaves and grows bigger."
+      - ask: "What does the butterfly start as?"
+        level: easy
+        choices: ["a leaf", "a tiny egg", "a pupa"]
+        answer: "a tiny egg"
+        why: "The text says, \"A butterfly starts as a tiny egg.\""
+      - ask: "What does the butterfly wait for before it flies?"
+        level: hard
+        choices: ["for the rain to come", "for more leaves", "for its wings to dry"]
+        answer: "for its wings to dry"
+        why: "The text says, \"It waits for them to dry.\""
+      - ask: "What does the caterpillar stop doing before it becomes a pupa?"
+        level: hard
+        choices: ["eating", "flying", "laying eggs"]
+        answer: "eating"
+        why: "The text says, \"Then the caterpillar stops eating.\""
+      - ask: "Who lays the egg?"
+        level: hard
+        choices: ["the caterpillar", "the mother butterfly", "the pupa"]
+        answer: "the mother butterfly"
+        why: "The text says, \"The mother lays the egg on a leaf.\""
   - name: "What happens next?"
     questions:
       - ask: "What comes out of the egg?"
+        level: easy
         choices: ["a butterfly", "a caterpillar", "a pupa"]
         answer: "a caterpillar"
         why: "Next, a caterpillar comes out of the egg."
       - ask: "What does the caterpillar become?"
+        level: easy
         choices: ["a pupa", "an egg", "a leaf"]
         answer: "a pupa"
         why: "Then it becomes a pupa."
       - ask: "What comes out of the pupa?"
+        level: easy
         choices: ["a caterpillar", "an egg", "a butterfly"]
         answer: "a butterfly"
         why: "Last, a butterfly comes out."
       - ask: "Which one comes first?"
+        level: easy
         choices: ["the egg", "the pupa", "the caterpillar"]
         answer: "the egg"
         why: "A butterfly starts as a tiny egg."
       - ask: "Which order is right?"
+        level: hard
         choices: ["egg, pupa, caterpillar, butterfly", "caterpillar, egg, butterfly, pupa", "egg, caterpillar, pupa, butterfly"]
         answer: "egg, caterpillar, pupa, butterfly"
         why: "Egg, then caterpillar, then pupa, then butterfly."
       - ask: "Which word in the text tells us about the end?"
+        level: hard
         choices: ["Next", "Last", "Then"]
         answer: "Last"
         why: "The text says: \"**Last**, a butterfly comes out.\""
+      - ask: "What does a caterpillar do first after it comes out?"
+        level: easy
+        choices: ["It eats leaves", "It flies away", "It dries its wings"]
+        answer: "It eats leaves"
+        why: "The caterpillar eats leaves and grows bigger."
+      - ask: "What happens just before the butterfly comes out?"
+        level: hard
+        choices: ["It lays an egg", "Its body changes inside the pupa", "It eats leaves"]
+        answer: "Its body changes inside the pupa"
+        why: "The body changes in the pupa. Then the butterfly comes out."
+      - ask: "What happens after the wings dry?"
+        level: hard
+        choices: ["The butterfly becomes a pupa", "The egg opens", "The butterfly flies away"]
+        answer: "The butterfly flies away"
+        why: "The text says, \"Then it flies away!\""
+      - ask: "Which word can take the place of **Next**?"
+        level: hard
+        choices: ["Then", "First", "Never"]
+        answer: "Then"
+        why: "**Next** and **then** both tell what comes after."
   - name: "Think about the text"
     questions:
       - ask: "Why does the new butterfly wait before it flies?"
+        level: hard
         choices: ["It wants to eat leaves", "Its wings are still wet", "It is looking for its egg"]
         answer: "Its wings are still wet"
         why: "Its wings are wet. It waits for them to dry."
       - ask: "What is this text mostly about?"
+        level: easy
         choices: ["How a butterfly grows", "How to catch a butterfly", "Why leaves are green"]
         answer: "How a butterfly grows"
         why: "The text tells each step, from egg to butterfly."
       - ask: "What kind of text is this?"
+        level: easy
         choices: ["It is a joke", "It is a song", "It gives true information"]
         answer: "It gives true information"
         why: "It tells us true things about butterflies."
       - ask: "What happens inside the pupa?"
+        level: hard
         choices: ["The body changes", "Leaves grow", "Nothing happens"]
         answer: "The body changes"
         why: "The text says: \"Inside, its body changes.\""
       - ask: "Which one can fly?"
+        level: easy
         choices: ["the caterpillar", "the pupa", "the butterfly"]
         answer: "the butterfly"
         why: "Only the butterfly has wings that can fly."
       - ask: "Ben sees a caterpillar on a plant. What is it most likely doing?"
+        level: hard
         choices: ["laying eggs", "eating leaves", "drying its wings"]
         answer: "eating leaves"
         why: "The text says a caterpillar eats leaves."
+      - ask: "Which one has wings?"
+        level: easy
+        choices: ["the caterpillar", "the egg", "the butterfly"]
+        answer: "the butterfly"
+        why: "Only the butterfly has wings that we can see."
+      - ask: "Which one eats leaves in the text?"
+        level: easy
+        choices: ["the caterpillar", "the egg", "the pupa"]
+        answer: "the caterpillar"
+        why: "The caterpillar eats leaves and grows bigger."
+      - ask: "Why does the mother most likely lay the egg on a leaf?"
+        level: hard
+        choices: ["The leaf is warm soup", "The caterpillar can eat the leaf", "The egg can read"]
+        answer: "The caterpillar can eat the leaf"
+        why: "The caterpillar eats leaves, so its food is right there."
+      - ask: "Lito finds a pupa on a twig. What should he do?"
+        level: hard
+        choices: ["Open it to look inside", "Put it in water", "Leave it alone and watch"]
+        answer: "Leave it alone and watch"
+        why: "The hard cover keeps the pupa safe while its body changes."

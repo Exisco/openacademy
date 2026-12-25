@@ -14,6 +14,7 @@ concepts:
           ```picture
           measure leaf 5
           ```
+        level: hard
         choices: ["4", "5", "6"]
         answer: "5"
         why: "Count the caps from one end to the other. There are 5."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           measure bean 9
           ```
+        level: easy
         choices: ["9", "8", "10"]
         answer: "9"
         why: "Count the caps from one end to the other. There are 9."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           measure twig 7
           ```
+        level: easy
         choices: ["6", "8", "7"]
         answer: "7"
         why: "Count the caps from one end to the other. There are 7."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           measure leaf 8
           ```
+        level: easy
         choices: ["8", "7", "9"]
         answer: "8"
         why: "Count the caps from one end to the other. There are 8."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           measure twig 4
           ```
+        level: easy
         choices: ["3", "5", "4"]
         answer: "4"
         why: "Count the caps from one end to the other. There are 4."
@@ -59,9 +64,50 @@ concepts:
           ```picture
           measure bean 10
           ```
+        level: hard
         choices: ["9", "10", "11"]
         answer: "10"
         why: "Count the caps from one end to the other. There are 10."
+      - ask: |
+          How many bottle caps long is this twig?
+
+          ```picture
+          measure twig 3
+          ```
+        level: easy
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "Count the caps. 1, 2, 3."
+      - ask: |
+          How many bottle caps long is this leaf?
+
+          ```picture
+          measure leaf 11
+          ```
+        level: hard
+        choices: ["10", "12", "11"]
+        answer: "11"
+        why: "Count the caps, one by one, up to 11."
+      - ask: |
+          How many bottle caps long is this twig?
+
+          ```picture
+          measure twig 12
+          ```
+        level: hard
+        choices: ["12", "11", "10"]
+        answer: "12"
+        why: "Count the caps, one by one, up to 12."
+      - ask: |
+          How many bottle caps long is this string bean?
+
+          ```picture
+          measure bean 11
+          ```
+        level: hard
+        choices: ["12", "11", "9"]
+        answer: "11"
+        why: "Count the caps, one by one, up to 11."
   - name: "Longer or shorter?"
     questions:
       - ask: |
@@ -70,6 +116,7 @@ concepts:
           ```picture
           measure leaf 6 4
           ```
+        level: easy
         choices: ["B", "A"]
         answer: "A"
         why: "A is 6 caps long. B is 4 caps long. 6 is more, so A is longer."
@@ -79,6 +126,7 @@ concepts:
           ```picture
           measure twig 3 7
           ```
+        level: easy
         choices: ["B", "A"]
         answer: "B"
         why: "A is 3 caps long. B is 7 caps long. 7 is more, so B is longer."
@@ -88,14 +136,17 @@ concepts:
           ```picture
           measure bean 9 6
           ```
+        level: easy
         choices: ["B", "A"]
         answer: "B"
         why: "A is 9 caps long. B is 6 caps long. 6 is less, so B is shorter."
       - ask: "The leaf is 7 bottle caps long. The twig is 10 bottle caps long. Which is longer?"
+        level: hard
         choices: ["The twig", "The leaf"]
         answer: "The twig"
         why: "10 is more than 7, so the twig is longer."
       - ask: "The twig is 12 bottle caps long. The leaf is 8 bottle caps long. Which is shorter?"
+        level: hard
         choices: ["The leaf", "The twig"]
         answer: "The leaf"
         why: "8 is less than 12, so the leaf is shorter."
@@ -105,32 +156,94 @@ concepts:
           ```picture
           measure leaf 5 8
           ```
+        level: easy
         choices: ["B", "A"]
         answer: "A"
         why: "A is 5 caps long. B is 8 caps long. 5 is less, so A is shorter."
+      - ask: |
+          Which one is longer?
+
+          ```picture
+          measure bean 4 8
+          ```
+        level: easy
+        choices: ["A", "B"]
+        answer: "B"
+        why: "A is 4. B is 8. 8 is more than 4."
+      - ask: |
+          Which one is longer?
+
+          ```picture
+          measure leaf 9 10
+          ```
+        level: hard
+        choices: ["A", "B"]
+        answer: "B"
+        why: "A is 9. B is 10. 10 is more than 9."
+      - ask: |
+          Which one is shorter?
+
+          ```picture
+          measure twig 11 10
+          ```
+        level: hard
+        choices: ["A", "B"]
+        answer: "B"
+        why: "A is 11. B is 10. 10 is less than 11."
+      - ask: "The string bean is 9 bottle caps long. The twig is 6 bottle caps long. Which is longer?"
+        level: hard
+        choices: ["The string bean", "The twig"]
+        answer: "The string bean"
+        why: "9 is more than 6. The string bean is longer."
   - name: "Measure the right way"
     questions:
       - ask: "How should the bottle caps be placed?"
+        level: easy
         choices: ["Far apart", "In a straight line, touching", "In a pile"]
         answer: "In a straight line, touching"
         why: "The caps must touch in a straight line, with no gaps."
       - ask: "Where do we start when we measure a leaf?"
+        level: easy
         choices: ["At one end", "In the middle", "Beside the leaf"]
         answer: "At one end"
         why: "Start at one end and stop at the other end."
       - ask: "Which bottle caps should we use to measure one leaf?"
+        level: easy
         choices: ["Big caps and small caps", "Only broken caps", "Caps of the same size"]
         answer: "Caps of the same size"
         why: "Caps of the same size give a fair measure."
       - ask: "Ana leaves gaps between the caps. What should she do?"
+        level: easy
         choices: ["Put the caps together", "Make the gaps bigger", "Cut the leaf"]
         answer: "Put the caps together"
         why: "Gaps give the wrong length. The caps must touch."
       - ask: "When do we stop placing caps?"
+        level: hard
         choices: ["When we are tired", "At the middle of the leaf", "At the other end of the leaf"]
         answer: "At the other end of the leaf"
         why: "We measure from one end to the other end."
       - ask: "Mia wants to know which leaf is longer. What should she do?"
+        level: hard
         choices: ["Look at the colors", "Measure both leaves with the same caps", "Measure only one leaf"]
         answer: "Measure both leaves with the same caps"
         why: "Measure both the same way. Then compare the numbers."
+      - ask: "What do we do after we place the caps?"
+        level: easy
+        choices: ["Hide them", "Eat them", "Count them"]
+        answer: "Count them"
+        why: "The number of caps tells how long it is."
+      - ask: "Ben counts 6 big caps for a leaf. Mia counts 9 small caps for the same leaf. Why are the numbers not the same?"
+        level: hard
+        choices: ["Their caps are not the same size", "The leaf grew", "Ben can't count"]
+        answer: "Their caps are not the same size"
+        why: "Big caps take more space, so we need fewer of them."
+      - ask: "Leo starts to place caps in the middle of a twig. What should he do?"
+        level: hard
+        choices: ["Start at the other side of the room", "Start at one end", "Use fewer caps"]
+        answer: "Start at one end"
+        why: "We measure from one end to the other end."
+      - ask: "Some of Lena's caps are on top of other caps. What should she do?"
+        level: hard
+        choices: ["Add more on top", "Turn off the light", "Put them side by side, touching"]
+        answer: "Put them side by side, touching"
+        why: "Caps go in a straight line. They touch, but they don't cover each other."

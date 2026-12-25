@@ -12,6 +12,7 @@ concepts:
           > Bamboo grows quickly. People use it to build houses and fences. They also make chairs, hats and flutes from it.
 
           What is the topic of this paragraph?
+        level: easy
         choices: ["Houses", "Music", "Bamboo", "Hats"]
         answer: "Bamboo"
         why: "Every sentence tells something about bamboo."
@@ -19,6 +20,7 @@ concepts:
           > Bees visit many flowers each day. They carry pollen from flower to flower. They also make honey for their hive.
 
           What is the topic of this paragraph?
+        level: easy
         choices: ["Honey", "Bees", "Flowers", "Gardens"]
         answer: "Bees"
         why: "Every sentence tells what bees do. Honey is only one part of it."
@@ -26,6 +28,7 @@ concepts:
           > Jeepneys carry many people to work and school. Some are painted in bright colors. Each one follows its own route.
 
           What is the topic of this paragraph?
+        level: easy
         choices: ["Jeepneys", "Schools", "Colors", "Work"]
         answer: "Jeepneys"
         why: "Every sentence tells something about jeepneys."
@@ -33,10 +36,12 @@ concepts:
           > The library has shelves full of books. It has quiet tables for reading. A librarian helps you find what you need.
 
           What is the topic of this paragraph?
+        level: easy
         choices: ["Tables", "Shelves", "Helping others", "The library"]
         answer: "The library"
         why: "Every sentence tells about something you find in the library."
       - ask: "What is the topic of a paragraph?"
+        level: easy
         choices: ["Its last sentence", "What it is about", "Its longest word", "A fact in the middle"]
         answer: "What it is about"
         why: "The topic is what the paragraph is about. You can often name it in one or two words."
@@ -44,15 +49,46 @@ concepts:
           > Mangoes are sweet when they are ripe. Green mangoes taste sour. Some people dry mangoes and sell them in bags.
 
           What is the topic of this paragraph?
+        level: hard
         choices: ["Bags", "Sour food", "Mangoes", "Selling"]
         answer: "Mangoes"
         why: "Every sentence tells something about mangoes."
+      - ask: |
+          > Some people sleep on mats made from it. Others wear hats woven from it. Buri has served families for a very long time.
+
+          What is the topic of this paragraph?
+        level: hard
+        choices: ["Mats", "Buri", "Hats", "Families"]
+        answer: "Buri"
+        why: "Mats and hats are examples. Every sentence tells about buri."
+      - ask: |
+          > In summer, the river is low, and children cross it on foot. In the rainy season, it is deep and fast. Fishers watch its color before they set out.
+
+          What is the topic of this paragraph?
+        level: hard
+        choices: ["Children in summer", "The color of boats", "How the river changes", "Fishing nets"]
+        answer: "How the river changes"
+        why: "Each sentence shows the river at a different time."
+      - ask: |
+          > Ants leave a trail when they find food. Bees dance to show where flowers are. Birds call out when a cat is near.
+
+          What is the topic of this paragraph?
+        level: hard
+        choices: ["Why cats are dangerous", "Where bees live", "What ants eat", "How animals send messages"]
+        answer: "How animals send messages"
+        why: "Ants, bees and birds each send a message to others. That is what all the sentences share."
+      - ask: "A paragraph tells how to plant rice, when to water it and how to harvest it. Which topic fits best?"
+        level: hard
+        choices: ["Growing rice", "Water", "Harvest festivals", "Food"]
+        answer: "Growing rice"
+        why: "\"Food\" is too wide. \"Water\" covers only one part. \"Growing rice\" covers all three."
   - name: "Find the main idea"
     questions:
       - ask: |
           > Washing your hands keeps you healthy. Soap and water take away germs. Clean hands also keep germs off your food.
 
           What is the main idea?
+        level: hard
         choices: ["Soap smells good.", "Washing your hands keeps you healthy.", "Germs are on food.", "Water is clean."]
         answer: "Washing your hands keeps you healthy."
         why: "The other sentences explain how clean hands keep you healthy."
@@ -60,6 +96,7 @@ concepts:
           > The vendor arrives before dawn. She arranges the vegetables one by one. She stands all day and calls out to buyers. A vendor's work takes a lot of effort.
 
           What is the main idea?
+        level: hard
         choices: ["The vendor arrives before dawn.", "Vegetables are arranged one by one.", "Buyers come all day.", "A vendor's work takes a lot of effort."]
         answer: "A vendor's work takes a lot of effort."
         why: "The last sentence states the main idea. The others are examples of the effort."
@@ -67,6 +104,7 @@ concepts:
           > Trees give us shade on hot days. Birds build nests in them. Their roots hold the soil when it rains hard.
 
           No sentence states the main idea. Which one is it?
+        level: hard
         choices: ["Trees help people, animals and the land.", "Birds live in nests.", "Rain can be strong.", "Hot days are tiring."]
         answer: "Trees help people, animals and the land."
         why: "Each sentence gives a different way that trees help."
@@ -74,6 +112,7 @@ concepts:
           > Dogs can be good helpers. Some guard homes at night. Some lead people who cannot see. Others help find people who are lost.
 
           What is the main idea?
+        level: easy
         choices: ["Some dogs guard homes.", "People get lost.", "Dogs can be good helpers.", "Dogs are awake at night."]
         answer: "Dogs can be good helpers."
         why: "The other sentences are examples of how dogs help."
@@ -81,6 +120,7 @@ concepts:
           > Lola plants tomatoes in old cans. She grows pechay in cut plastic bottles. She even has a pot of siling labuyo by the window.
 
           No sentence states the main idea. Which one is it?
+        level: hard
         choices: ["Lola likes tomatoes best.", "Lola grows vegetables in many kinds of containers.", "Old cans are useful for cooking.", "Chili plants need a window."]
         answer: "Lola grows vegetables in many kinds of containers."
         why: "Each sentence names a plant and the container it grows in."
@@ -88,15 +128,49 @@ concepts:
           > At the fiesta, bands play in the streets. Families cook food to share. Children join games in the plaza. The whole town enjoys the fiesta together.
 
           What is the main idea?
+        level: easy
         choices: ["Bands play in the streets.", "Children like games.", "Families cook a lot of food.", "The whole town enjoys the fiesta together."]
         answer: "The whole town enjoys the fiesta together."
         why: "The last sentence states the main idea. The others tell what different people do."
+      - ask: |
+          > Eggs are a useful food. You can boil or fry them. You can also use them to make cakes.
+
+          What is the main idea?
+        level: easy
+        choices: ["Cakes need sugar.", "Fried food is tasty.", "You can boil eggs.", "Eggs are a useful food."]
+        answer: "Eggs are a useful food."
+        why: "The first sentence states it. The others tell how eggs are used."
+      - ask: |
+          > Our town market is busy on Sundays. Buyers fill every aisle. Vendors call out their prices.
+
+          What is the main idea?
+        level: easy
+        choices: ["Our town market is busy on Sundays.", "Vendors call out their prices.", "Buyers like low prices.", "The market has aisles."]
+        answer: "Our town market is busy on Sundays."
+        why: "The other sentences show how busy the market is."
+      - ask: |
+          > Sleep helps you learn. A rested mind remembers more. It also pays attention longer.
+
+          What is the main idea?
+        level: easy
+        choices: ["Beds should be soft.", "Sleep helps you learn.", "Some people wake up early.", "A rested mind remembers more."]
+        answer: "Sleep helps you learn."
+        why: "The first sentence states it, and the others explain how."
+      - ask: |
+          > Ka Berto checks the sky each morning. He feels the wind on his face. He looks at the waves before he unties his boat.
+
+          No sentence states the main idea. Which one is it?
+        level: hard
+        choices: ["Ka Berto loves the morning.", "Boats must be tied.", "Ka Berto makes sure that it is safe before he goes to sea.", "The wind is strong every day."]
+        answer: "Ka Berto makes sure that it is safe before he goes to sea."
+        why: "The sky, the wind and the waves all tell him if it is safe to sail."
   - name: "Find supporting details"
     questions:
       - ask: |
           > Coconut trees are useful in many ways. People drink the water of the fruit. The leaves can be woven into baskets. The husk is made into rope.
 
           Which one is a supporting detail?
+        level: easy
         choices: ["Coconut trees are useful in many ways.", "Baskets are easy to buy.", "The husk is made into rope.", "Trees are tall."]
         answer: "The husk is made into rope."
         why: "The husk made into rope is one example of how the tree is useful."
@@ -104,6 +178,7 @@ concepts:
           > Walking to school is good for you. It makes your legs strong. It gives you time to talk with friends.
 
           Which detail supports the main idea?
+        level: hard
         choices: ["It makes your legs strong.", "Schools have many rooms.", "Walking to school is good for you.", "Friends are kind."]
         answer: "It makes your legs strong."
         why: "Strong legs are one reason that walking is good for you."
@@ -111,10 +186,12 @@ concepts:
           > Typhoons can cause a lot of damage. Strong winds break branches. Heavy rain floods the roads. Our school has a new roof.
 
           Which sentence does **not** support the main idea?
+        level: easy
         choices: ["Strong winds break branches.", "Heavy rain floods the roads.", "Our school has a new roof."]
         answer: "Our school has a new roof."
         why: "The new roof does not tell about the damage that typhoons cause."
       - ask: "What do supporting details do?"
+        level: easy
         choices: ["They name the writer.", "They explain the main idea with facts and examples.", "They end every paragraph.", "They change the topic."]
         answer: "They explain the main idea with facts and examples."
         why: "Supporting details are facts and examples that explain the main idea."
@@ -122,6 +199,7 @@ concepts:
           > Rain helps us in many ways. It fills the rice fields. It gives us water to drink. It cools the air.
 
           Mia says the main idea is "It cools the air." Why is she wrong?
+        level: hard
         choices: ["That sentence is not true.", "That sentence is too long.", "That sentence is about summer.", "That sentence tells only one way that rain helps."]
         answer: "That sentence tells only one way that rain helps."
         why: "It is one detail. The main idea covers all the ways that rain helps."
@@ -129,6 +207,39 @@ concepts:
           Main idea: **Our barangay keeps its river clean.**
 
           Which detail supports it?
+        level: hard
         choices: ["Neighbors pick up trash from the river every Saturday.", "The river is long.", "Some people like to swim.", "Our barangay has a basketball court."]
         answer: "Neighbors pick up trash from the river every Saturday."
         why: "Picking up trash is one way the barangay keeps the river clean."
+      - ask: |
+          > Carabaos help farmers. They pull plows through the mud. They carry heavy sacks.
+
+          Which one is a supporting detail?
+        level: easy
+        choices: ["Carabaos help farmers.", "They pull plows through the mud.", "Farmers wake up early.", "Mud is brown."]
+        answer: "They pull plows through the mud."
+        why: "It gives one way that carabaos help farmers."
+      - ask: |
+          > Reading every day helps you. You learn new words. You find out about faraway places.
+
+          Which detail supports the main idea?
+        level: easy
+        choices: ["Reading every day helps you.", "Some books are heavy.", "You learn new words.", "The library closes at five."]
+        answer: "You learn new words."
+        why: "It is one way that reading helps you."
+      - ask: |
+          Main idea: **Malunggay is easy to grow.**
+
+          Which detail supports it?
+        level: hard
+        choices: ["Malunggay soup is tasty.", "The leaves are small and green.", "Many markets sell malunggay.", "A branch pushed into the soil can grow new leaves."]
+        answer: "A branch pushed into the soil can grow new leaves."
+        why: "Only this detail tells how easily it grows."
+      - ask: |
+          > The jeepney terminal is well organized. Signs show where each route starts. Passengers wait in lines. A driver ate lunch at noon.
+
+          Which sentence does **not** support the main idea?
+        level: hard
+        choices: ["Signs show where each route starts.", "Passengers wait in lines.", "A driver ate lunch at noon."]
+        answer: "A driver ate lunch at noon."
+        why: "The signs and lines show good order. The driver's lunch does not."

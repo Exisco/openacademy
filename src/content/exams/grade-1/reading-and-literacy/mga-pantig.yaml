@@ -14,6 +14,7 @@ concepts:
           ```picture
           words tree
           ```
+        level: easy
         choices: ["1", "2", "3"]
         answer: "2"
         why: "pu-no. Dalawang palakpak. May 2 pantig."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           words star
           ```
+        level: hard
         choices: ["1", "2", "3"]
         answer: "3"
         why: "bi-tu-in. Tatlong palakpak. May 3 pantig."
@@ -32,10 +34,12 @@ concepts:
           ```picture
           words mango
           ```
+        level: easy
         choices: ["2", "3", "4"]
         answer: "2"
         why: "mang-ga. Dalawang palakpak. May 2 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **sapatos**?"
+        level: hard
         choices: ["2", "3", "4"]
         answer: "3"
         why: "sa-pa-tos. Tatlong palakpak. May 3 pantig."
@@ -45,13 +49,45 @@ concepts:
           ```picture
           words egg
           ```
+        level: easy
         choices: ["2", "1", "3"]
         answer: "2"
         why: "it-log. Dalawang palakpak. May 2 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **kutsara**?"
+        level: hard
         choices: ["1", "2", "3"]
         answer: "3"
         why: "kut-sa-ra. Tatlong palakpak. May 3 pantig."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **mata**?
+
+          ```picture
+          words eye
+          ```
+        level: easy
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "Ma-ta. Dalawang palakpak."
+      - ask: |
+          Sabihin at pumalakpak. Ilan ang pantig ng **ulap**?
+
+          ```picture
+          words cloud
+          ```
+        level: easy
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "U-lap. Dalawang palakpak."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **kalabaw**?"
+        level: hard
+        choices: ["3", "2", "4"]
+        answer: "3"
+        why: "Ka-la-baw. Tatlong palakpak."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **bulaklak**?"
+        level: hard
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "Bu-lak-lak. Tatlong palakpak."
   - name: "Hatiin ang salita"
     questions:
       - ask: |
@@ -60,6 +96,7 @@ concepts:
           ```picture
           words ball
           ```
+        level: easy
         choices: ["b-ola", "bo-la", "bol-a"]
         answer: "bo-la"
         why: "Sabihin nang mabagal: bo, la."
@@ -69,6 +106,7 @@ concepts:
           ```picture
           words house
           ```
+        level: easy
         choices: ["ba-hay", "bah-ay", "b-ahay"]
         answer: "ba-hay"
         why: "Sabihin nang mabagal: ba, hay."
@@ -78,6 +116,7 @@ concepts:
           ```picture
           words fish
           ```
+        level: hard
         choices: ["i-sda", "isd-a", "is-da"]
         answer: "is-da"
         why: "Sabihin nang mabagal: is, da."
@@ -87,6 +126,7 @@ concepts:
           ```picture
           words umbrella
           ```
+        level: easy
         choices: ["pay-ong", "pa-yong", "p-ayong"]
         answer: "pa-yong"
         why: "Sabihin nang mabagal: pa, yong."
@@ -96,13 +136,50 @@ concepts:
           ```picture
           words sun
           ```
+        level: hard
         choices: ["a-raw", "ar-aw", "ara-w"]
         answer: "a-raw"
         why: "Sabihin nang mabagal: a, raw."
       - ask: "Alin ang tamang hati ng **sapatos**?"
+        level: hard
         choices: ["sap-atos", "sapa-tos", "sa-pa-tos"]
         answer: "sa-pa-tos"
         why: "Sabihin nang mabagal: sa, pa, tos."
+      - ask: |
+          Alin ang tamang hati ng **puno**?
+
+          ```picture
+          words tree
+          ```
+        level: easy
+        choices: ["pu-no", "p-uno", "pun-o"]
+        answer: "pu-no"
+        why: "Pu-no. Dalawang palakpak."
+      - ask: |
+          Alin ang tamang hati ng **mata**?
+
+          ```picture
+          words eye
+          ```
+        level: easy
+        choices: ["mat-a", "ma-ta", "m-ata"]
+        answer: "ma-ta"
+        why: "Ma-ta. Dalawang palakpak."
+      - ask: |
+          Alin ang tamang hati ng **itlog**?
+
+          ```picture
+          words egg
+          ```
+        level: hard
+        choices: ["i-tlog", "itl-og", "it-log"]
+        answer: "it-log"
+        why: "It-log. Dalawang palakpak."
+      - ask: "Alin ang tamang hati ng **kamatis**?"
+        level: hard
+        choices: ["ka-ma-tis", "kam-a-tis", "kama-tis"]
+        answer: "ka-ma-tis"
+        why: "Ka-ma-tis. Tatlong palakpak."
   - name: "Buuin ang salita"
     questions:
       - ask: |
@@ -111,6 +188,7 @@ concepts:
           ```picture
           boxes pu-no
           ```
+        level: easy
         choices: ["puno", "bola", "pusa"]
         answer: "puno"
         why: "pu, no. Ang salita ay puno."
@@ -120,6 +198,7 @@ concepts:
           ```picture
           boxes me-sa
           ```
+        level: easy
         choices: ["masa", "mesa", "mata"]
         answer: "mesa"
         why: "me, sa. Ang salita ay mesa."
@@ -129,24 +208,64 @@ concepts:
           ```picture
           boxes tu-big
           ```
+        level: easy
         choices: ["tuhod", "bigas", "tubig"]
         answer: "tubig"
         why: "tu, big. Ang salita ay tubig."
       - ask: |
           Alin ang nawawalang pantig? Ang salita ay **bola**.
           bo-___
+        level: easy
         choices: ["la", "lo", "ba"]
         answer: "la"
         why: "bo, la. Ang salita ay bola."
       - ask: |
           Alin ang nawawalang pantig? Ang salita ay **mangga**.
           ___-ga
+        level: hard
         choices: ["man", "mang", "ma"]
         answer: "mang"
         why: "mang, ga. Ang salita ay mangga."
       - ask: |
           Alin ang nawawalang pantig? Ang salita ay **bituin**.
           bi-___-in
+        level: hard
         choices: ["ti", "ta", "tu"]
         answer: "tu"
         why: "bi, tu, in. Ang salita ay bituin."
+      - ask: |
+          Pagsamahin ang mga pantig. Anong salita ito?
+
+          ```picture
+          boxes ba-ta
+          ```
+        level: easy
+        choices: ["bato", "lata", "bata"]
+        answer: "bata"
+        why: "Ba at ta. Bata!"
+      - ask: |
+          Pagsamahin ang mga pantig. Anong salita ito?
+
+          ```picture
+          boxes ka-ba-yo
+          ```
+        level: hard
+        choices: ["kabayo", "kabaya", "kamay"]
+        answer: "kabayo"
+        why: "Ka, ba at yo. Kabayo!"
+      - ask: |
+          Alin ang nawawalang pantig? Ang salita ay **itlog**.
+
+          it-___
+        level: hard
+        choices: ["lo", "log", "og"]
+        answer: "log"
+        why: "It at log. Itlog!"
+      - ask: |
+          Alin ang nawawalang pantig? Ang salita ay **sapatos**.
+
+          sa-___-tos
+        level: hard
+        choices: ["pi", "ta", "pa"]
+        answer: "pa"
+        why: "Sa, pa at tos. Sapatos!"
