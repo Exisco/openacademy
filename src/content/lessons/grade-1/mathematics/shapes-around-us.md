@@ -7,6 +7,7 @@ aiUse: drafted
 review:
   status: pending
 youtube: "5FOlLHt7qUM"
+short: "KRy8Ampwt-w"
 ---
 
 ## Objective
