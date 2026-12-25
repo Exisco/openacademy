@@ -60,7 +60,7 @@ concepts:
         level: hard
         choices: ["horrible", "six", "bus"]
         answer: "horrible"
-        why: "\"Horrible\" judges the bus. Noise can be measured, and the time can be checked."
+        why: "\"Horrible\" judges the bus. The time can be checked."
   - name: "Fact-based opinions"
     questions:
       - ask: "What does a fact-based opinion have?"
