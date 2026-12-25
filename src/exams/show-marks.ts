@@ -1,6 +1,6 @@
-/** Shows this device's latest marks on exam cards, and lets a family clear them. */
+/** Shows this device's latest marks on exam cards, and lets a family clear them and the list of lessons read. */
 import type { SiteLanguage } from '../curriculum/levels';
-import { clearMarks, loadMarks } from './device-memory';
+import { clearMemory, hasMemory, loadMarks } from './device-memory';
 
 const labels = [...document.querySelectorAll<HTMLElement>('[data-marks-for]')];
 const lastTime = {
@@ -17,10 +17,10 @@ function show() {
     label.hidden = !marks;
     if (marks) label.textContent = lastTime(marks.right, marks.total);
   }
-  if (clear) clear.hidden = !Object.keys(saved).length;
+  if (clear) clear.hidden = !hasMemory();
 }
 clear?.querySelector('button')!.addEventListener('click', () => {
-  clearMarks();
+  clearMemory();
   show();
   // The button is gone now, so say what happened where the reader was.
   const cleared = document.getElementById('marks-cleared')!;

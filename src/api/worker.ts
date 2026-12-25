@@ -4,6 +4,7 @@
  */
 import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
 import { addOne } from './count';
+import { addTry } from './exam';
 
 export interface Env {
   /** The built site. */
@@ -24,15 +25,18 @@ const safely = (response: Response) => {
 };
 const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
+const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry };
+
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const { origin, pathname } = new URL(request.url);
     // Loaded only when a teacher needs it, so counting stays quick.
     if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
-    if (pathname !== '/api/count') return answer(404);
+    const action = Object.hasOwn(actions, pathname) && actions[pathname];
+    if (!action) return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });
     // Browsers always name the site that a write comes from, so another site can't use its visitors to add to our totals.
     if (request.headers.get('Origin') !== origin) return answer(403);
-    return answer(await addOne(request, env));
+    return answer(await action(request, env));
   },
 };

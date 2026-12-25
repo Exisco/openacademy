@@ -1,7 +1,8 @@
 /**
  * What we count: how often lessons and exams are used, never who used them.
- * Each total is one number per lesson or exam. A visitor can add 1 and nothing else (src/api/count.ts).
- * A new total also needs a column: add a file to migrations/ and name the column in src/api/count.ts.
+ * Each total is one number per lesson or exam, and src/api/ adds 1 to it.
+ * A new total also needs a column: add a file to migrations/. An exam's columns are named in src/api/exam.ts.
+ * What exam answers are kept for analysis is in ./results.ts.
  */
 export const totals = {
   /** Step by step opened, and its last step reached. */
