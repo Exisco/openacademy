@@ -16,6 +16,9 @@ export const parts: { key: PartKey; heading: string }[] = [
   { key: 'adultNote', heading: 'Note for the parent or facilitator' },
 ];
 
+/** In characters. */
+export const longestPart = 20_000;
+
 export type LessonParts = Record<PartKey, string>;
 
 export const emptyParts = (): LessonParts =>
@@ -48,7 +51,8 @@ export interface LessonFacts {
   aiUse: AiUse;
 }
 
-export type AiUse = 'none' | 'assisted' | 'drafted';
+export const aiUses = ['none', 'assisted', 'drafted'] as const;
+export type AiUse = (typeof aiUses)[number];
 
 /** The lesson file for a submitted draft. It starts unreviewed. */
 export function toMarkdown(facts: LessonFacts, text: LessonParts): string {

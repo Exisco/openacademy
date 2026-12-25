@@ -33,7 +33,11 @@ function Workspace({ backend, session, published }: { backend: Backend; session:
   const hash = useHash();
   const { teacher } = session;
   const [drafts, setDrafts] = useState<Draft[] | null>(null);
+  // Lessons the teacher left before their last changes were saved. They stay in this page, and are tried again when opened.
+  const [unsaved, setUnsaved] = useState<string[]>([]);
   const [error, setError] = useState('');
+  const keep = (draft: Draft) => setDrafts((all) => [...(all ?? []).filter((d) => d.planId !== draft.planId), draft]);
+  const isSaved = (planId: string) => setUnsaved((all) => all.filter((id) => id !== planId));
 
   useEffect(() => {
     if (teacher.status !== 'active') return;
@@ -54,9 +58,17 @@ function Workspace({ backend, session, published }: { backend: Backend; session:
   if (plan)
     return (
       <Editor key={plan.id} backend={backend} plan={plan} initial={drafts.find((d) => d.planId === plan.id) ?? newDraft(plan.id)}
-        onSaved={(saved) => setDrafts((all) => [...(all ?? []).filter((d) => d.planId !== saved.planId), saved])} />
+        unsaved={unsaved.includes(plan.id)}
+        onSaved={(saved) => {
+          keep(saved);
+          isSaved(plan.id);
+        }}
+        onLeave={(draft, saving) => {
+          keep(draft);
+          void saving.then((saved) => saved ? isSaved(plan.id) : setUnsaved((all) => [...all.filter((id) => id !== plan.id), plan.id]));
+        }} />
     );
-  return <Lessons teacher={teacher} drafts={drafts} published={published} />;
+  return <Lessons teacher={teacher} drafts={drafts} unsaved={unsaved} published={published} />;
 }
 
 const Welcome = () => (
