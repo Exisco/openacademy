@@ -13,7 +13,7 @@ import { basisOf, plannedLessons, subjects, type PlannedLesson } from '../curric
 import { renderPicture } from '../lessons/pictures.ts';
 import { areasEn } from './checklist.ts';
 
-export interface Question { ask: string; choices: string[]; answer: string; why: string }
+export interface Question { ask: string; choices: string[]; answer: string; why: string; level?: 'easy' | 'hard' }
 export interface ExamFile { plan?: string; concepts: { name?: string; plan?: string; questions: Question[] }[] }
 export interface SourceFile { path: string; text: string }
 
@@ -117,7 +117,8 @@ function checklistTask(checker: 'facts' | 'teaching', unit: Unit): Task {
   const areas = areasEn.filter((a) => areaNames[checker].includes(a.name));
   const extra = checker === 'facts'
     ? 'Work out every practice and self-check question before you read the answer key, then compare. Check the explanations of wrong and right answers in the exam too. A simplification that suits the grade is fine if it isn\'t false. A picture counts as the drawing described under it.'
-    : 'Another checker looks for wrong facts, wrong answers and danger, so leave those out. Judge the language as a teacher who grew up speaking it. For Filipino, look hard for wrong spelling, wrong affixes, wrong syllables and sentences that sound translated from English.';
+    : 'Another checker looks for wrong facts, wrong answers and danger, so leave those out. Judge the language as a teacher who grew up speaking it. For Filipino, look hard for wrong spelling, wrong affixes, wrong syllables and sentences that sound translated from English.'
+      + (unit.exam && questionsOf(unit.exam.data).some((q) => q.level) ? ' Exam questions are marked easy (one step, straight from the lesson) or hard (more steps, bigger numbers or a new situation). If a question has the wrong mark for this grade, report it as a note under Age fit.' : '');
   return {
     checker,
     prompt: [

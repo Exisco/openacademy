@@ -26,6 +26,12 @@ describe('AI check', () => {
     }
     expect(answers.prompt).toContain('## Note for the parent or facilitator');
   });
+  it('judges easy and hard marks only where an exam has them', () => {
+    const marked = (level?: 'easy') => ({ ...unit, exam: { ...unit.exam!, data: { concepts: [{ questions: [{ ...questions[0], level }] }] } } });
+    const teaching = (u: Unit) => firstTasks(u)[2].prompt;
+    expect(teaching(marked('easy'))).toContain('marked easy');
+    expect(teaching(marked())).not.toContain('marked easy');
+  });
   it('describes pictures in words', () => {
     const path = 'src/content/lessons/grade-1/reading-and-literacy/mga-pantig.md';
     const prompt = firstTasks({ id: 'x', plans: [planOf('mga-pantig')], lessons: [read(path)] })[0].prompt;
