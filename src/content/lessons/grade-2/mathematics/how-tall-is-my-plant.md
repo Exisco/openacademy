@@ -20,7 +20,7 @@ You can measure with a ruler in centimeters (cm). You can add and subtract.
 
 A plant changes as it grows. Its stem gets taller. It gets more leaves.
 
-Lito measures his mung bean plant every week. He measures from the soil to the top of the plant.
+Lito measures his mung bean (monggo) plant every week. He measures from the soil to the top of the plant.
 
 - Week 1: 4 cm
 - Week 2: 9 cm
@@ -114,6 +114,7 @@ grow 3 8 14
 2. How much did it grow from Week 1 to Week 2?
 3. How much did it grow from Week 2 to Week 3?
 4. How much did it grow from Week 1 to Week 3?
+5. Plant A is 12 cm from the wall. Plant B is 20 cm from the wall. How much farther from the wall is Plant B?
 
 ## Self-check
 
@@ -133,6 +134,7 @@ If one is different, draw a bar for the story. Then try again.
 2. 5 cm. 8 − 3 = 5.
 3. 6 cm. 14 − 8 = 6.
 4. 11 cm. 14 − 3 = 11.
+5. 8 cm. 20 − 12 = 8.
 
 **Can you do it?**
 

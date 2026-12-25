@@ -52,7 +52,13 @@ This is a **rectangle**. Here, 2 sides are long and 2 sides are short.
 shapes rectangle
 ```
 
-A shape can be big or small. A shape can turn. It is still the same shape!
+A shape can be big or small. Count the sides of each one: 1, 2, 3. Both are triangles!
+
+```picture
+shapes triangle triangle-small
+```
+
+A shape can turn. It is still the same shape!
 
 ### 3. Write it
 
@@ -84,7 +90,7 @@ It has 3 sides. It is a **triangle**. It just turned!
 shapes square-turned
 ```
 
-It has 4 sides, all the same length. It is a **square**.
+It has 4 sides, all the same length. Its corners look like the corners of a sheet of paper. It is a **square**. It just turned!
 
 ### Example 3
 
@@ -132,6 +138,10 @@ Look at the door. It has 2 long sides and 2 short sides. It is a **rectangle**.
    ```picture
    shapes rectangle triangle rectangle-tall
    ```
+4. Which two are squares?
+   ```picture
+   shapes square triangle-small square-small
+   ```
 
 ## Self-check
 
@@ -153,6 +163,7 @@ If one is different, make the shape with sticks. Count the sides again.
 1. B
 2. A
 3. A and C
+4. A and C. One is big and one is small.
 
 **Can you do it?**
 

@@ -61,7 +61,7 @@ concepts:
         choices: ["98", "97", "99"]
         answer: "98"
         why: "2 more than 96 is 98."
-      - ask: "There are 9 pairs of slippers. How many slippers?"
+      - ask: "There are 9 pairs of slippers. Each pair has 2 slippers. How many slippers?"
         level: hard
         choices: ["16", "18", "11"]
         answer: "18"

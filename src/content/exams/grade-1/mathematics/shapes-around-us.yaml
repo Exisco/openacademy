@@ -102,24 +102,24 @@ concepts:
           Which one is not a triangle?
 
           ```picture
-          shapes triangle-turned rectangle-tall triangle
+          shapes triangle-small rectangle-tall triangle
           ```
         level: hard
         choices: ["A", "B", "C"]
         answer: "B"
-        why: "B has 4 sides. It is a rectangle."
+        why: "B has 4 sides. A and C both have 3 sides. One is small and one is big."
   - name: "Find the square and the rectangle"
     questions:
       - ask: |
           Which one is a square?
 
           ```picture
-          shapes circle triangle square
+          shapes circle triangle square-small
           ```
         level: easy
         choices: ["A", "B", "C"]
         answer: "C"
-        why: "C is a square. It has 4 sides, all the same length."
+        why: "C is a small square. It has 4 sides, all the same length."
       - ask: |
           Which one is a square?
 
@@ -160,7 +160,7 @@ concepts:
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C is a rectangle. It has 2 long sides and 2 short sides."
-      - ask: "A shape has 4 sides. All the sides are the same length. All its corners look like the corner of a paper. What is it?"
+      - ask: "A shape has 4 sides. All the sides are the same length. Its corners look like the corners of a sheet of paper. What is it?"
         level: hard
         choices: ["a triangle", "a square", "a circle"]
         answer: "a square"
@@ -172,7 +172,7 @@ concepts:
           shapes square
           ```
         level: easy
-        choices: ["square", "rectangle", "triangle"]
+        choices: ["square", "circle", "triangle"]
         answer: "square"
         why: "It has 4 sides. All of them are the same length."
       - ask: |
@@ -276,7 +276,7 @@ concepts:
           Which shape has 3 sides?
 
           ```picture
-          shapes circle triangle square
+          shapes circle triangle square-small
           ```
         level: easy
         choices: ["A", "B", "C"]

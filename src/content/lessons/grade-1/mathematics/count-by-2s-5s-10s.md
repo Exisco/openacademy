@@ -26,6 +26,8 @@ Get 10 stones. Put them in groups of 2. Touch each group and say one number: 2, 
 
 Now look at your hand. It has 5 fingers. Say one number for each hand: 5, 10. Two hands have 10 fingers.
 
+Now use all 30 stones. Put them in groups of 10. Touch each group and say one number: 10, 20, 30.
+
 ### 2. Draw it
 
 Draw a line with numbers. Draw one jump for each group.

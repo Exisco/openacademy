@@ -52,12 +52,12 @@ concepts:
         level: hard
         choices: ["90", "80", "99"]
         answer: "90"
-        why: "The row of 80s ends at 89. Next is 90."
+        why: "When we count, we say 88, 89, 90."
       - ask: "What comes after 69?"
         level: hard
         choices: ["60", "70", "79"]
         answer: "70"
-        why: "The row of 60s ends at 69. Next is 70."
+        why: "When we count, we say 68, 69, 70."
   - name: "What comes before?"
     questions:
       - ask: "What comes before 12?"

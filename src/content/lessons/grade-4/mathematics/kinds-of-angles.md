@@ -56,7 +56,7 @@ The length of the lines does not change the angle. Only the opening matters.
 
 ### 3. Write it
 
-We measure angles in degrees.
+We measure how wide an angle opens in **degrees**. The corner of your paper is 90 degrees. When you closed the sticks a little, the angle was less than 90 degrees. When you opened them wider, it was more than 90 degrees.
 
 | Angle | Size |
 | --- | --- |
@@ -106,7 +106,7 @@ It is **acute**. Only an angle of exactly 90 degrees is a right angle.
 clock 9:00
 ```
 
-The hands open like the corner of a sheet of paper. They make a **right angle**.
+Look at the smaller opening between the hands. It is like the corner of a sheet of paper. The hands make a **right angle**.
 
 ### Example 5
 
@@ -136,6 +136,7 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
    ```
 3. An angle measures 85 degrees. What kind of angle is it?
 4. An angle measures 100 degrees. What kind of angle is it?
+5. Use your two sticks to make an acute angle, a right angle and an obtuse angle. Check each one with the corner of your sheet of paper. Then draw it.
 
 ## Self-check
 
@@ -147,11 +148,11 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
    ```picture
    clock 1:00
    ```
-3. Draw one obtuse angle. Use the corner of a paper to check it.
+3. Draw one obtuse angle. Use the corner of a sheet of paper to check it.
 
 Compare your answers with the answer key. If they are all right, go on to the next lesson.
 
-If one is different, make the angle with your sticks. Check it with the corner of a paper.
+If one is different, make the angle with your sticks. Check it with the corner of a sheet of paper.
 
 ## Answer key
 
@@ -161,6 +162,7 @@ If one is different, make the angle with your sticks. Check it with the corner o
 2. A is obtuse, B is acute, C is right.
 3. Acute, because 85 is less than 90.
 4. Obtuse, because 100 is more than 90.
+5. The acute angle is smaller than the paper's corner. The right angle matches it. The obtuse angle is wider.
 
 **Check yourself**
 

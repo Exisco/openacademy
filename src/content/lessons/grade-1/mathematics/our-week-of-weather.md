@@ -14,7 +14,7 @@ We will read a picture graph about the weather.
 
 ## Prior knowledge
 
-Look outside. Is it sunny, cloudy or rainy today?
+Look outside, but never look straight at the sun. It can hurt your eyes. Is it sunny, cloudy or rainy today?
 
 ## Explanation
 
@@ -65,6 +65,10 @@ pictograph sun 1 cloud 2 umbrella 4
 **Which weather came most often?**
 
 Look for the longest row. The umbrella row has 4. **Rainy** days came most often.
+
+**Which weather came least often?**
+
+Look for the shortest row. The sun row has 1. **Sunny** days came least often.
 
 ### Example 2
 
@@ -118,13 +122,14 @@ pictograph sun 4 cloud 1 umbrella 2
 2. Which weather came most often?
 3. Which weather came least often?
 4. How many days are there in all?
+5. How many more sunny days than rainy days were there?
 
 ## Self-check
 
 Look at this week.
 
 ```picture
-pictograph sun 2 cloud 3 umbrella 2
+pictograph sun 3 cloud 1 umbrella 3
 ```
 
 1. How many cloudy days were there?
@@ -143,11 +148,12 @@ If one is different, touch each picture in the row. Count again.
 2. Sunny
 3. Cloudy
 4. 7. We add 4 + 1 + 2 = 7.
+5. 2 more. 4 − 2 = 2.
 
 **Can you do it?**
 
-1. 3
-2. Sunny and rainy. They both have 2.
+1. 1
+2. Sunny and rainy. They both have 3.
 3. A sun, a cloud or an umbrella that matches the sky today.
 
 ## Note for the parent or facilitator

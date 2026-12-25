@@ -46,6 +46,8 @@ The area is **12 square tiles**.
 
 **Estimate first.** An estimate is a careful guess. Before you count, think about how many tiles fit in one row and how many rows fit. Then count to see if you were close.
 
+Use tiles of one size. Smaller tiles cover less space, so you need more of them.
+
 ## Worked examples
 
 ### Example 1
@@ -145,6 +147,7 @@ Find the area of each shape in square tiles.
    tiles 4 5
    ```
 4. A mat has 5 rows with 6 tiles in each row. What is its area?
+5. About 5 paper squares fit along the top of a tray. About 4 rows fit down the side. A thin strip is left. About how many squares cover the tray?
 
 ## Self-check
 
@@ -164,6 +167,7 @@ If one is different, build the shape with paper squares or draw it. Then count t
 2. 14 square tiles
 3. 20 square tiles
 4. 30 square tiles
+5. About 20 square tiles
 
 **Check yourself**
 

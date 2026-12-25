@@ -18,7 +18,7 @@ You can read a clock and tell a.m. from p.m. You can add and subtract 12.
 
 ## Explanation
 
-On the 12-hour clock, each time happens twice a day, so we add **a.m.** or **p.m.** The 24-hour clock counts every hour of the day once, from 00:00 to 23:59. Bus stations, airports and hospitals use it because 7:00 cannot be mistaken for the other 7:00.
+On the 12-hour clock, each time happens twice a day, so we add **a.m.** or **p.m.** The 24-hour clock counts every hour of the day once, from 00:00 to 23:59. Bus stations, airports and hospitals use it because 07:00 is always in the morning and 19:00 is always in the evening.
 
 **What is 3:20 p.m. on the 24-hour clock?**
 
@@ -51,7 +51,14 @@ bar 12 3 = 15
 | 1:00 p.m. to 11:59 p.m. | Add 12 to the hour. | 3:20 p.m. is 15:20 |
 | 12:00 midnight to 12:59 a.m. | Change 12 to 00. | 12:10 a.m. is 00:10 |
 
-**From 24-hour to 12-hour**, work backwards. If the hour is 13 or more, subtract 12 and write p.m.
+**From 24-hour to 12-hour**
+
+| Hour | What to do | Example |
+| --- | --- | --- |
+| 00 | Change it to 12. Write a.m. | 00:20 is 12:20 a.m. |
+| 01 to 11 | Keep the hour, without the 0 in front. Write a.m. | 09:15 is 9:15 a.m. |
+| 12 | Keep the hour. Write p.m. | 12:30 is 12:30 p.m. |
+| 13 to 23 | Subtract 12. Write p.m. | 15:20 is 3:20 p.m. |
 
 ## Worked examples
 
@@ -103,6 +110,16 @@ No. We add 12 only from 1:00 p.m. onward. 19:10 is 7:10 in the evening.
 
 For a morning time, keep the hour and write two digits: 7:10 a.m. is **07:10**.
 
+### Example 7
+
+A class starts at 9:40 a.m. and ends at 13:10. **How long is the class?**
+
+Write both times in 24-hour time: 09:40 and 13:10.
+
+Count the full hours first. From 09:40 to 12:40 is 3 hours. From 12:40 to 13:10 is 30 minutes more.
+
+The class is **3 hours and 30 minutes** long.
+
 ## Practice
 
 Convert to 24-hour time.
@@ -146,10 +163,10 @@ If one is different, count the hours around your circle of caps. Then try again.
 
 1. 5:00 p.m.
 2. He added 12 to 12. From noon to 12:59 p.m., the hour stays 12, so it is 12:15.
-3. 3 hours and 30 minutes
+3. 3 hours and 30 minutes. From 10:30 to 13:30 is 3 hours. From 13:30 to 14:00 is 30 minutes more.
 
 ## Note for the parent or facilitator
 
-Most mistakes happen around noon and midnight, so practise those times most. Set a phone clock to 24-hour time for a day and ask your child to read it now and then. Tickets and timetables also give good practice.
+Most mistakes happen around noon and midnight, so practice those times most. If you have a phone, set its clock to 24-hour time for a day and ask your child to read it now and then. If not, say a time from your day and ask your child to write it in 24-hour time. Tickets and timetables also give good practice.
 
 It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

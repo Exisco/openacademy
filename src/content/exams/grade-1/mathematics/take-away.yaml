@@ -154,7 +154,7 @@ concepts:
         level: hard
         choices: ["8", "10", "9"]
         answer: "9"
-        why: "Start with 12. Count back 3. 11, 10, 9."
+        why: "Start with 12. Take away 3. 9 are left."
       - ask: "14 − 4 = ___"
         level: hard
         choices: ["10", "9", "18"]

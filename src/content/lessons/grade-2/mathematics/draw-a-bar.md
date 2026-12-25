@@ -169,7 +169,7 @@ Draw a bar for each story. Then solve.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 
-If one is different, look at your bar first. Is the whole in the right place? Then subtract again.
+If one is different, look at your bar first. Is each number in the right place? Then subtract again.
 
 ## Answer key
 

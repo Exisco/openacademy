@@ -182,6 +182,8 @@ Count: 14, 15, 16, 17. We say 14 before 17.
    ```picture
    count ball 6
    ```
+4. Which is more, 13 or 16?
+5. Which is less, 20 or 18?
 
 ## Self-check
 
@@ -191,7 +193,7 @@ Count: 14, 15, 16, 17. We say 14 before 17.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 
-If one is different, make two rows of caps. Match them one to one.
+If one is different, draw two rows of small circles, one row for each number. Match them one to one.
 
 ## Answer key
 
@@ -200,6 +202,8 @@ If one is different, make two rows of caps. Match them one to one.
 1. A has more. 7 is more than 4.
 2. A has fewer. 9 is less than 10.
 3. Yes. Both have 6. They are equal.
+4. 16
+5. 18
 
 **Can you do it?**
 

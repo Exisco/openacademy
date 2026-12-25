@@ -72,7 +72,7 @@ Say it: 61, **62**, 63. The number is **62**.
 
 **Count from 87 to 93.**
 
-87, 88, 89. That is the end of the nines. Next is 90!
+87, 88, 89. What comes after 89? It is 90!
 
 90, 91, 92, 93.
 
@@ -95,6 +95,7 @@ After 48 is 49. The missing number is **49**.
 3. What comes before 70?
 4. Count from 56 to 65. Say it out loud.
 5. Count down from 20 to 10.
+6. Count from 1 to 100. Use the charts to help you.
 
 ## Self-check
 
@@ -117,6 +118,7 @@ If one is different, find the numbers on the chart. Then count again.
 3. 69
 4. 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
 5. 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10
+6. Check with the charts. The last number is 100.
 
 **Can you do it?**
 
@@ -126,7 +128,7 @@ If one is different, find the numbers on the chart. Then count again.
 
 ## Note for the parent or facilitator
 
-Do a little each day. Counting to 30 well is better than rushing to 100. The hard part is usually the change from one row to the next, such as 29 to 30 or 59 to 60, so practise those more.
+Do a little each day. Counting to 30 well is better than rushing to 100. The hard part is usually the number after a 9, such as 29 to 30 or 59 to 60, so practice those more.
 
 Count real things too: steps, spoons, or stones.
 

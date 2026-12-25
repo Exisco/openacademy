@@ -56,6 +56,8 @@ The ratio of juice to water is 1 to 4. We write it as **1 : 4**. Order matters. 
 
 **Equivalent ratios** make the same comparison with different numbers. To get one, multiply or divide both parts by the same number, as long as it is not zero.
 
+A ratio is in **simplest form** when no whole number except 1 divides both parts. Two ratios are equivalent if they have the same simplest form.
+
 Adding the same number to both parts does not work. 1 : 4 and 2 : 5 are not equivalent.
 
 ## Worked examples
@@ -146,6 +148,6 @@ If one is different, draw one batch. Then draw more batches until you reach the 
 
 ## Note for the parent or facilitator
 
-Cooking is the easiest way to see this. Double a recipe together and ask what happens to each ingredient. A common mistake is to add instead of multiply. If that happens, ask whether the drink would taste the same.
+This lesson is about making more of something while keeping the same mix. For example, 1 cup of juice needs 4 cups of water, so 2 cups of juice need 8 cups of water. When you cook, ask how much of each ingredient two batches need. Every amount doubles. A common mistake is to add instead of multiply. If that happens, ask whether the drink would taste the same.
 
 It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

@@ -140,11 +140,11 @@ concepts:
         choices: ["3 × 6", "3 + 6", "6 + 6"]
         answer: "3 × 6"
         why: "There are 3 rows with 6 tiles in each row. 3 × 6 = 18."
-      - ask: "Lito uses 20 square tiles to make 4 equal rows. How many tiles are in each row?"
+      - ask: "Lito puts tiles on a wall in 4 rows, with 9 tiles in each row. What is the area?"
         level: hard
-        choices: ["4", "16", "5"]
-        answer: "5"
-        why: "4 rows of 5 tiles make 20 tiles, because 4 × 5 = 20."
+        choices: ["13 square tiles", "32 square tiles", "36 square tiles"]
+        answer: "36 square tiles"
+        why: "4 × 9 = 36."
       - ask: "A shelf has 2 rows with 4 tiles in each row. What is its area?"
         level: easy
         choices: ["8 square tiles", "6 square tiles", "10 square tiles"]
@@ -155,16 +155,16 @@ concepts:
         choices: ["16 square tiles", "63 square tiles", "56 square tiles"]
         answer: "63 square tiles"
         why: "9 × 7 = 63."
-      - ask: "Ana uses 42 square tiles to make 6 equal rows. How many tiles are in each row?"
+      - ask: "Ana makes 6 rows of square tiles, with 7 tiles in each row. What is the area?"
         level: hard
-        choices: ["36", "8", "7"]
-        answer: "7"
-        why: "42 ÷ 6 = 7."
-      - ask: "Ben uses 27 square tiles to make 3 equal rows. How many tiles are in each row?"
+        choices: ["36 square tiles", "13 square tiles", "42 square tiles"]
+        answer: "42 square tiles"
+        why: "6 × 7 = 42."
+      - ask: "Ben makes 3 rows of square tiles, with 9 tiles in each row. What is the area?"
         level: hard
-        choices: ["9", "24", "8"]
-        answer: "9"
-        why: "27 ÷ 3 = 9."
+        choices: ["27 square tiles", "24 square tiles", "12 square tiles"]
+        answer: "27 square tiles"
+        why: "3 × 9 = 27."
   - name: "Think about area"
     questions:
       - ask: "What does area mean?"

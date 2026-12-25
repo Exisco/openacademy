@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-We will count by 2s, 5s, 10s and 100s. This is called skip counting.
+We will count by 2s, 5s, 10s, 20s, 50s and 100s. This is called skip counting.
 
 ## Prior knowledge
 
@@ -40,6 +40,18 @@ We skipped 1, 2, 3 and 4!
 jumps 10 60
 ```
 
+**Count by 20s.** Each jump is 20.
+
+```picture
+jumps 20 100
+```
+
+**Count by 50s.** Each jump is 50.
+
+```picture
+jumps 50 300
+```
+
 **Count by 100s.** Each jump is 100.
 
 ```picture
@@ -52,6 +64,8 @@ Write the numbers where you land.
 
 - By 5s: 5, 10, 15, 20, 25, 30
 - By 10s: 10, 20, 30, 40, 50, 60
+- By 20s: 20, 40, 60, 80, 100
+- By 50s: 50, 100, 150, 200, 250, 300
 - By 100s: 100, 200, 300, 400, 500, 600
 
 Skip counting is faster than counting one by one.
@@ -100,9 +114,11 @@ First, find the jump. From 45 to 50 is 5. We are counting by 5s.
 
 ### Example 5
 
-**Count by 100s from 500 to 900.**
+There are 4 bills. Each bill is 50 pesos. **How much money is there?**
 
-Only the hundreds change: 500, 600, 700, 800, 900.
+Count by 50s, one jump for each bill: 50, 100, 150, 200.
+
+There are **200** pesos.
 
 ### Example 6
 

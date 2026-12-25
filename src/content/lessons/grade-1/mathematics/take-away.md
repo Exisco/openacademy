@@ -1,7 +1,7 @@
 ---
 plan: take-away
 minutes: 25
-materials: "10 bottle caps, paper and pencil"
+materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -90,17 +90,17 @@ Count what is left: 1, 2, 3, 4, 5.
 
 ### Example 4
 
-Mia has 9 mangoes. She gives away 6. **How many mangoes are left?**
+Mia has 12 mangoes. She gives away 4. **How many mangoes are left?**
 
 ```picture
-takeaway mango 9 6
+takeaway mango 12 4
 ```
 
-Count what is left: 1, 2, 3.
+Count what is left: 1, 2, 3, 4, 5, 6, 7, 8.
 
-**9 − 6 = 3**
+**12 − 4 = 8**
 
-3 mangoes are left.
+8 mangoes are left.
 
 ### Example 5
 
@@ -132,6 +132,10 @@ How many are left?
    ```picture
    takeaway ball 10 5
    ```
+4. 15 − 6 = ___
+   ```picture
+   takeaway egg 15 6
+   ```
 
 ## Self-check
 
@@ -152,6 +156,7 @@ If one is different, do it again with your caps. Then draw it.
 1. 3
 2. 2
 3. 5
+4. 9
 
 **Can you do it?**
 

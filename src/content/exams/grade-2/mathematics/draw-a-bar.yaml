@@ -155,11 +155,11 @@ concepts:
         choices: ["82", "52", "48"]
         answer: "48"
         why: "Lolo's bar is longer. 65 − 17 = 48."
-      - ask: "Red team has 92 points. Blue team has 18 fewer points. How many points does Blue team have?"
+      - ask: "The red team has 92 points. The blue team has 18 fewer points than the red team. How many points does the blue team have?"
         level: hard
         choices: ["74", "86", "110"]
         answer: "74"
-        why: "Blue team's bar is shorter by 18. 92 − 18 = 74."
+        why: "The blue team's bar is shorter by 18. 92 − 18 = 74."
   - name: "Plan with a bar"
     questions:
       - ask: "A box has 38 toys. Dan takes out 13 toys. What is the whole?"
