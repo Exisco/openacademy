@@ -1,6 +1,6 @@
 ---
 plan: the-new-neighbor
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -49,6 +49,8 @@ After that, they dance in the morning.
 
 ## Worked examples
 
+### Example 1
+
 Let's look at what Ella did.
 
 **What was the situation?** The music disturbed a neighbor.
@@ -57,7 +59,37 @@ Let's look at what Ella did.
 
 **How did Ella show respect?** She listened, said sorry and turned the music down.
 
-Mang Nestor showed respect too. He greeted them, asked nicely and said thank you.
+### Example 2
+
+**How did Mang Nestor show respect?**
+
+Look at his words: "Good afternoon", "Could you please" and "Thank you very much".
+
+He greeted them, asked nicely and said thank you. **Respect goes both ways.**
+
+### Example 3
+
+> Lolo is telling a story. Ben wants to talk about his new game.
+
+**What does Lolo need?** He needs people to listen until he finishes.
+
+**What can Ben do?** He can wait, listen, and talk about his game after the story.
+
+### Example 4
+
+> Tess wants to play tag. Ana wants to draw. "That's a silly game," says Ana.
+
+**Is this respectful?** No. Ana can disagree without hurting Tess.
+
+**What can she say?** "I'd like to draw first. Can we play tag after?"
+
+### Example 5
+
+> Jun needs a pencil. He takes one from his sister's bag while she is out.
+
+**Is this respectful?** No. The pencil is hers, and she does not know.
+
+**What is a better thing to do?** Jun can wait and ask, "May I borrow your pencil?" If she says no, he can ask someone else.
 
 ## Practice
 

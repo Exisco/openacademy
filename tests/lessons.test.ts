@@ -40,6 +40,13 @@ describe('lesson files', () => {
     expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
     for (const { key } of parts) expect(() => renderLessonText(lesson[key], plan.language)).not.toThrow();
   });
+  it.each(files)('%s has at least five worked examples, numbered in order', (file) => {
+    const { workedExamples } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+    const plan = plannedLessons.find((p) => file.endsWith(`/${p.id}.md`))!;
+    const headings = [...workedExamples.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+    const word = plan.language === 'fil' ? 'Halimbawa' : 'Example';
+    expect(headings).toEqual(Array.from({ length: Math.max(5, headings.length) }, (_, i) => `${word} ${i + 1}`));
+  });
   it.each(files)('%s has a practice exam of its own', (file) => {
     const exam = `src/content/exams/${file.replace(/\.md$/, '.yaml')}`;
     const id = /([^/]+)\.md$/.exec(file)![1];

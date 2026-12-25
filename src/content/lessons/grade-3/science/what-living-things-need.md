@@ -1,6 +1,6 @@
 ---
 plan: what-living-things-need
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -31,14 +31,48 @@ If one of these is missing for too long, the living thing gets weak and may die.
 
 ## Worked examples
 
-Look at a carabao on a farm. How does it get what it needs?
+### Example 1
+
+Look at a carabao on a farm. **How does it get what it needs?**
 
 - **Air:** It breathes the air around it.
 - **Water:** It drinks from the river.
 - **Food:** It eats grass.
 - **Shelter:** It rests under a tree or a roof.
 
-A stone does not breathe, drink, eat or grow. A stone is not a living thing.
+### Example 2
+
+**Is a stone a living thing?**
+
+Ask: Does it breathe? Does it need food and water? Does it grow?
+
+A stone does not do any of these. A stone is **not a living thing**.
+
+### Example 3
+
+Look at a fish in a river. **How does it get what it needs?**
+
+- **Air:** It uses the air that is mixed in the water.
+- **Water:** It lives in the water.
+- **Food:** It eats tiny plants and animals.
+- **Shelter:** It hides among rocks and water plants.
+
+### Example 4
+
+Look at a tomato plant in a garden. **How does it get what it needs?**
+
+- **Air:** It takes in air through its leaves.
+- **Water:** Its roots take in water from the soil.
+- **Food:** It makes its own food using sunlight, water and air.
+- **Shelter:** A fence or taller plants protect it from strong wind.
+
+### Example 5
+
+A dog is tied in the hot sun. It has food and a bowl of water. **What is missing?**
+
+It can breathe, so it has air. It has food and water. But it has nothing to protect it from the heat.
+
+**Shelter** is missing. The dog needs a shady place.
 
 ## Practice
 

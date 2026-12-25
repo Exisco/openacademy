@@ -1,6 +1,6 @@
 ---
 plan: which-has-more
-minutes: 15
+minutes: 20
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -36,13 +36,15 @@ Count A: 1, 2, 3, 4, 5. Count B: 1, 2, 3.
 
 A has 5. B has 3.
 
-5 is **more** than 3. 3 is **less** than 5.
+5 is **more** than 3. 3 is **less** than 5. B has **fewer** mangoes.
 
 When two groups have the same number, they are **equal**.
 
 ## Worked examples
 
-Which has more eggs?
+### Example 1
+
+**Which has more eggs?**
 
 **A**
 
@@ -60,6 +62,72 @@ A has 6. B has 8. When we count, we say 8 after 6. So 8 is more.
 
 **B has more.**
 
+### Example 2
+
+**Which has more fish?**
+
+**A**
+
+```picture
+count fish 7
+```
+
+**B**
+
+```picture
+count fish 2
+```
+
+A has 7. B has 2. 7 is more than 2.
+
+**A has more.**
+
+### Example 3
+
+**Which number of mangoes is less?**
+
+**A**
+
+```picture
+count mango 5
+```
+
+**B**
+
+```picture
+count mango 4
+```
+
+A has 5. B has 4. We say 4 before 5. **4 is less.**
+
+### Example 4
+
+**Do they have the same number?**
+
+**A**
+
+```picture
+count star 3
+```
+
+**B**
+
+```picture
+count ball 3
+```
+
+There are 3 stars. There are 3 balls. The number is the same.
+
+**They are equal.**
+
+### Example 5
+
+**Which is more, 9 or 12?**
+
+Count: 9, 10, 11, 12. We say 12 after 9.
+
+**12 is more.**
+
 ## Practice
 
 1. Which has more stars?
@@ -72,7 +140,7 @@ A has 6. B has 8. When we count, we say 8 after 6. So 8 is more.
    ```picture
    count star 4
    ```
-2. Which has less fish?
+2. Which has fewer fish?
 
    **A**
    ```picture
@@ -104,7 +172,7 @@ A has 6. B has 8. When we count, we say 8 after 6. So 8 is more.
 **Your turn!**
 
 1. A has more. 7 is more than 4.
-2. A has less. 9 is less than 10.
+2. A has fewer. 9 is less than 10.
 3. Yes. Both have 6. They are equal.
 
 **Can you do it?**

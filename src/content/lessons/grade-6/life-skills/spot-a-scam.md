@@ -1,6 +1,6 @@
 ---
 plan: spot-a-scam
-minutes: 25
+minutes: 30
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -38,6 +38,8 @@ Never share a password, PIN or OTP with anyone who asks for it. Being tricked is
 
 ## Worked examples
 
+### Example 1
+
 Read this made-up message to Paolo.
 
 > CONGRATULATIONS! Your number won 50,000 pesos! Send your name and the code we texted you in 10 minutes to claim it. Do not tell anyone yet.
@@ -50,6 +52,48 @@ Read this made-up message to Paolo.
 - It tells him to keep quiet.
 
 **What should Paolo do?** He should not reply. He should show the message to an adult he trusts.
+
+### Example 2
+
+Mia answers the phone. This is a made-up call.
+
+> "This is your mother's bank. Her account will close today. Read me her PIN so I can save it."
+
+**What are the warning signs?** The caller rushes her and asks for a secret.
+
+**What should Mia do?** End the call and tell her mother. Her mother can call the bank herself, using the number on her card.
+
+### Example 3
+
+Read this made-up message to Lito.
+
+> "Your parcel is waiting. Pay a 50-peso fee now, or we will send it back."
+
+**What are the warning signs?** It asks for money first, and it rushes him.
+
+**What should Lito do?** He should not pay. He should ask at home if anyone ordered something. If someone did, they can check with the real store or delivery company.
+
+### Example 4
+
+Read this made-up message to Ana.
+
+> "Ana, this is Ate Joy from the library. The book you borrowed is due on Monday."
+
+**What are the warning signs?** There are none. It does not ask for money or a secret, and it does not tell her to keep quiet. Ana did borrow a book.
+
+If she is not sure, she can still **check** by asking at the library.
+
+### Example 5
+
+Jun got a message from someone who said they were from his favorite game. He sent them his password. Now he is worried.
+
+**What should Jun do?**
+
+- **Tell** an adult he trusts right away.
+- **Change** the password with that adult's help, on every account that uses it.
+- **Stop** replying to the message.
+
+**Is it Jun's fault?** No. The scammer did wrong. Telling someone early can stop more harm.
 
 ## Practice
 

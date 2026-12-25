@@ -1,6 +1,6 @@
 ---
 plan: kinds-of-angles
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -42,6 +42,8 @@ The length of the lines does not change the angle. Only the opening matters.
 
 ## Worked examples
 
+### Example 1
+
 Is this angle acute, right or obtuse?
 
 ```picture
@@ -51,6 +53,52 @@ angles 60
 Hold the corner of a sheet of paper at the point where the lines meet. Line up one edge of the paper with one line.
 
 The other line falls inside the paper's corner, so this angle is smaller than a right angle. It is **acute**.
+
+### Example 2
+
+Is this angle acute, right or obtuse?
+
+```picture
+angles 110
+```
+
+Use the corner of the paper again. This time, the other line opens past the paper's corner.
+
+The angle is larger than a right angle. It is **obtuse**.
+
+### Example 3
+
+An angle measures 89 degrees. **What kind of angle is it?**
+
+Compare it with 90. It is close, but 89 is less than 90.
+
+It is **acute**. Only an angle of exactly 90 degrees is a right angle.
+
+### Example 4
+
+**What angle do the hands of the clock make at 9:00?**
+
+```picture
+clock 9:00
+```
+
+The hands open like the corner of a sheet of paper. They make a **right angle**.
+
+### Example 5
+
+**What angle do the hands make at 11:00?**
+
+```picture
+clock 11:00
+```
+
+The opening is smaller than it was at 9:00. The hands make an **acute angle**.
+
+### Example 6
+
+Tess says, "If I draw longer lines, the angle gets bigger." **Is she right?**
+
+No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 degrees, and it is still **acute**.
 
 ## Practice
 

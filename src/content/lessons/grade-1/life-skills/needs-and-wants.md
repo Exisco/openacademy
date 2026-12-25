@@ -1,6 +1,6 @@
 ---
 plan: needs-and-wants
-minutes: 15
+minutes: 20
 materials: "Paper and crayons"
 author: mulat
 aiUse: drafted
@@ -38,11 +38,39 @@ It is okay to want things! We take care of our needs first.
 
 ## Worked examples
 
-Ana sees rice and a balloon at the market.
+### Example 1
+
+Ana sees rice at the market.
 
 **Is rice a need or a want?** We must eat. Rice is a **need**.
 
+### Example 2
+
+Ana sees a balloon too.
+
 **Is the balloon a need or a want?** It is fun, but Ana can live without it. The balloon is a **want**.
+
+### Example 3
+
+Ben's shirt is too small now. He gets a bigger shirt.
+
+**Is the shirt a need or a want?** We must have clothes. The shirt is a **need**.
+
+### Example 4
+
+Lita sees a kite.
+
+**Is the kite a need or a want?** It is nice to have. Lita can live without it. The kite is a **want**.
+
+### Example 5
+
+Ben is sick. Nanay can buy one thing: medicine or a ball.
+
+```picture
+words ball
+```
+
+**Which comes first?** Medicine helps Ben get well. It is a **need**. The ball can wait.
 
 ## Practice
 

@@ -1,6 +1,6 @@
 ---
 plan: do-i-have-enough
-minutes: 20
+minutes: 25
 materials: "Paper and pencil. Real coins if you have them"
 author: mulat
 aiUse: drafted
@@ -34,7 +34,9 @@ To know if you have enough:
 
 ## Worked examples
 
-Lito has these coins. A banana costs 12 pesos.
+### Example 1
+
+Lito has these coins. A banana costs 12 pesos. **Does he have enough?**
 
 ```picture
 coins 10 5 1
@@ -45,6 +47,68 @@ coins 10 5 1
 **Compare.** 16 is more than 12. Lito has enough!
 
 **What is left?** 16 take away 12 is 4. Lito gets 4 pesos back. This is called his **change**.
+
+### Example 2
+
+Ana has these coins. A small bun costs 7 pesos. **Does she have enough?**
+
+```picture
+coins 5 1 1
+```
+
+**Count.** 5, then 6, then 7. Ana has 7 pesos.
+
+**Compare.** 7 is the same as 7. Ana has enough!
+
+**What is left?** 7 take away 7 is 0. Ana gets no change.
+
+### Example 3
+
+Ben has these coins. Juice costs 15 pesos. **Does he have enough?**
+
+```picture
+coins 10 1 1
+```
+
+**Count.** 10, then 11, then 12. Ben has 12 pesos.
+
+**Compare.** 12 is less than 15. Ben does **not** have enough.
+
+15 take away 12 is 3. He needs 3 more pesos.
+
+### Example 4
+
+Mia has these coins. A toy top costs 18 pesos. **How much change will she get?**
+
+```picture
+coins 20 1 1
+```
+
+**Count.** 20, then 21, then 22. Mia has 22 pesos.
+
+**Compare.** 22 is more than 18. Mia has enough!
+
+**What is left?** 22 take away 18 is 4. Her change is **4 pesos**.
+
+### Example 5
+
+Leo has four coins. Tess has one coin. **Who has more money?**
+
+Leo:
+
+```picture
+coins 1 1 1 1
+```
+
+Tess:
+
+```picture
+coins 5
+```
+
+Leo has 4 pesos. Tess has 5 pesos. **Tess has more money**, even with only one coin.
+
+Look at the number on the coin, not only at how many coins there are.
 
 ## Practice
 

@@ -144,9 +144,17 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 
 `collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
 
-1. Read the lesson, and check it has a topic in `src/curriculum/catalogue.ts`.
+1. Read the lesson. Check that it has a topic in `src/curriculum/catalogue.ts`, and [enough examples](#write-enough-examples).
 2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
 3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
+
+### Write enough examples
+
+Every lesson has at least five worked examples, and `npm test` checks it. Give each one its own heading inside `## Worked examples`, numbered in order: `### Example 1`, or `### Halimbawa 1` in a Filipino lesson.
+
+- Go from simple to harder. End with a mistake to find, where it suits the lesson.
+- Use names, places and things that children in the Philippines know.
+- Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
 
 ### Review a lesson and its exam
 

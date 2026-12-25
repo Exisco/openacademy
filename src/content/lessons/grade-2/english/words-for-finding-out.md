@@ -1,6 +1,6 @@
 ---
 plan: words-for-finding-out
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -49,6 +49,8 @@ Then we use words to tell what we observed:
 
 ## Worked examples
 
+### Example 1
+
 Let's observe a ripe mango.
 
 ```picture
@@ -59,9 +61,39 @@ count mango 1
 - I **touch** it. It is smooth.
 - I **smell** it. It is sweet.
 
+### Example 2
+
 Complete the sentence: I ___ the bell with my ears.
 
 We use our ears to hear. The word is **hear**.
+
+### Example 3
+
+Complete the sentence: I ___ the sweet buko juice with my tongue.
+
+We use our tongue to taste. The word is **taste**.
+
+### Example 4
+
+**Which word tells how a stone feels: rough or loud?**
+
+We touch a stone to know how it feels. **Loud** is for sounds.
+
+The word is **rough**.
+
+### Example 5
+
+Let's observe the rain from the window.
+
+```picture
+words cloud
+```
+
+- I **see** dark clouds.
+- I **hear** the rain on the roof. It is loud.
+- I put out my hand and **touch** the rain. It is cold and wet.
+
+We used three senses: seeing, hearing and touching.
 
 ## Practice
 

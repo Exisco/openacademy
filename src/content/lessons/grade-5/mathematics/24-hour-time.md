@@ -1,6 +1,6 @@
 ---
 plan: 24-hour-time
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -33,17 +33,53 @@ On the 12-hour clock, each time happens twice a day, so we add **a.m.** or **p.m
 
 ## Worked examples
 
-**Example 1.** A bus to Baguio leaves at 9:45 p.m. Write this in 24-hour time.
+### Example 1
+
+A bus to Baguio leaves at 9:45 p.m. **Write this in 24-hour time.**
 
 It is after 1:00 p.m., so add 12 to the hour: 9 + 12 = 21. The minutes stay the same.
 
 9:45 p.m. is **21:45**.
 
-**Example 2.** A ferry ticket says 16:05. What time is that on a 12-hour clock?
+### Example 2
+
+A ferry ticket says 16:05. **What time is that on a 12-hour clock?**
 
 16 is more than 12, so subtract: 16 − 12 = 4. It is in the afternoon.
 
 16:05 is **4:05 p.m.**
+
+### Example 3
+
+A baby was born at 12:40 a.m. **Write this in 24-hour time.**
+
+It is just after midnight, so change 12 to 00. The minutes stay the same.
+
+12:40 a.m. is **00:40**.
+
+### Example 4
+
+Lunch starts at 12:15 p.m. **Write this in 24-hour time.**
+
+It is just after noon, so keep the hour. Do not add 12, because 24:15 is not a time.
+
+12:15 p.m. is **12:15**.
+
+### Example 5
+
+A clinic closes at 20:30. It is 7:50 p.m. now. **Is it still open?**
+
+Change both to the same kind of time. 7 + 12 = 19, so 7:50 p.m. is 19:50.
+
+19:50 comes before 20:30. Yes, the clinic is **still open**.
+
+### Example 6
+
+Ben writes 7:10 a.m. as 19:10. **Is he right?**
+
+No. We add 12 only from 1:00 p.m. onward. 19:10 is 7:10 in the evening.
+
+For a morning time, keep the hour and write two digits: 7:10 a.m. is **07:10**.
 
 ## Practice
 
