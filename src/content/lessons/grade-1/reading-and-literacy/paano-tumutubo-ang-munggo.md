@@ -88,7 +88,9 @@ Ang sagot ay **sa tubig**.
 
 ### Halimbawa 5
 
-Balikan ang babasahin tungkol sa isda.
+Basahin muli ang tungkol sa isda.
+
+> Nakatira ang isda sa tubig. May palikpik ito. Ginagamit nito ang palikpik sa paglangoy.
 
 **Ano ang ginagamit ng isda sa paglangoy?**
 

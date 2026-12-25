@@ -45,7 +45,12 @@ Read this little poem out loud.
 
 ### Example 2
 
-Look at the poem again.
+Read the poem again.
+
+> I see a **cat**
+> in a big red **hat**.
+> It looks at the **tree**
+> and waves at **me**.
 
 **Which word rhymes with tree?**
 

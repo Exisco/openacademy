@@ -78,7 +78,9 @@ The answer is **to keep them warm**.
 
 ### Example 5
 
-Go back to the text about the hen.
+Read the text about the hen again.
+
+> A hen sits on her eggs to keep them warm. After about three weeks, the chicks come out. They can walk on the same day.
 
 **When do the chicks come out?**
 
