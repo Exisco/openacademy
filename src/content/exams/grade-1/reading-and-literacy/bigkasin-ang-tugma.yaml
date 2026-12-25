@@ -1,0 +1,247 @@
+plan: bigkasin-ang-tugma
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Alalahanin ang mga linya"
+    questions:
+      - ask: |
+          > Kampay, maya, kampay,
+          >
+          > lipad sa palay.
+
+          Ano ang **unang** linya?
+        level: easy
+        choices: ["lipad sa palay", "Kampay, maya, kampay", "Tulog na, kuting"]
+        answer: "Kampay, maya, kampay"
+        why: "Ito ang nauna sa tugma."
+      - ask: |
+          > Bangka, bangka, layag,
+          >
+          > araw ay maliwanag.
+
+          Ano ang **huling** linya?
+        level: easy
+        choices: ["Bangka, bangka, layag", "araw ay maliwanag", "lipad sa palay"]
+        answer: "araw ay maliwanag"
+        why: "Ito ang nasa dulo ng tugma."
+      - ask: |
+          > Pak, pak, palakpak,
+          >
+          > tuwa at halakhak.
+
+          Anong salita ang kasunod ng "tuwa at"?
+        level: easy
+        choices: ["pak", "halakhak", "palakpak"]
+        answer: "halakhak"
+        why: "Tuwa at **halakhak**."
+      - ask: |
+          > Isda, isda, langoy,
+          >
+          > sa tubig ay tuloy.
+
+          Tungkol saan ang tugma?
+        level: easy
+        choices: ["sa aso", "sa ibon", "sa isda"]
+        answer: "sa isda"
+        why: "Isda ang tinatawag sa unang linya."
+      - ask: |
+          > Buwan, buwan, silip,
+          >
+          > ako'y nananaginip.
+
+          Anong salita ang inulit?
+        level: easy
+        choices: ["buwan", "ako", "silip"]
+        answer: "buwan"
+        why: "Dalawang beses binigkas ang buwan."
+      - ask: |
+          > Araw ay gising na,
+          >
+          > manok ay tumilaok na.
+          >
+          > Bangon, bangon na,
+          >
+          > tayo'y maligo na.
+
+          Ano ang linya **bago** ang "tayo'y maligo na"?
+        level: hard
+        choices: ["Araw ay gising na", "manok ay tumilaok na", "Bangon, bangon na"]
+        answer: "Bangon, bangon na"
+        why: "Bangon muna, tapos ligo."
+      - ask: |
+          > Araw ay gising na,
+          >
+          > manok ay tumilaok na.
+          >
+          > Bangon, bangon na,
+          >
+          > tayo'y maligo na.
+
+          Ilang linya ang tugma?
+        level: hard
+        choices: ["3", "4", "5"]
+        answer: "4"
+        why: "Bilangin ang mga linya: isa, dalawa, tatlo, apat."
+      - ask: |
+          Ito ang tugma:
+
+          > Kampay, maya, kampay,
+          >
+          > lipad sa palay.
+
+          Binigkas ni Lito: "Kampay, maya, kampay, lipad sa **bahay**." Anong salita ang dapat niyang sinabi sa halip na "bahay"?
+        level: hard
+        choices: ["maya", "palay", "kampay"]
+        answer: "palay"
+        why: "Ang nasa tugma ay lipad sa **palay**."
+      - ask: |
+          > Dahon sa hangin,
+          >
+          > sayaw nang sayaw.
+          >
+          > Nahulog sa akin,
+          >
+          > kulay ay dilaw.
+
+          Ano ang **ikatlong** linya?
+        level: hard
+        choices: ["sayaw nang sayaw", "kulay ay dilaw", "Nahulog sa akin"]
+        answer: "Nahulog sa akin"
+        why: "Dahon ang una. Sayaw ang ikalawa. Nahulog ang ikatlo."
+      - ask: |
+          > Dahon sa hangin,
+          >
+          > sayaw nang sayaw.
+          >
+          > Nahulog sa akin,
+          >
+          > kulay ay dilaw.
+
+          Binigkas ni Mia ang unang linya, tapos ang huling linya. Ilang linya ang nilaktawan niya?
+        level: hard
+        choices: ["2", "3", "1"]
+        answer: "2"
+        why: "Nilaktawan niya ang ikalawa at ikatlong linya."
+  - name: "Pumalakpak sa bawat pantig"
+    questions:
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **maya**?"
+        level: easy
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "ma-ya. Dalawang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **bangka**?"
+        level: easy
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "bang-ka. Dalawang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **pak**?"
+        level: easy
+        choices: ["3", "1", "2"]
+        answer: "1"
+        why: "pak. Isang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **palaka**?"
+        level: easy
+        choices: ["3", "4", "2"]
+        answer: "3"
+        why: "pa-la-ka. Tatlong palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **buwan**?"
+        level: easy
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "bu-wan. Dalawang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **lipad sa palay**?"
+        level: hard
+        choices: ["5", "3", "4"]
+        answer: "5"
+        why: "li-pad-sa-pa-lay. Limang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **Bangka, bangka, layag**?"
+        level: hard
+        choices: ["3", "5", "6"]
+        answer: "6"
+        why: "bang-ka-bang-ka-la-yag. Anim na palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **kulay ay dilaw**?"
+        level: hard
+        choices: ["5", "3", "6"]
+        answer: "5"
+        why: "ku-lay-ay-di-law. Limang palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Aling salita ang may **pinakamaraming** palakpak?"
+        level: hard
+        choices: ["kampay", "maliwanag", "palakpak"]
+        answer: "maliwanag"
+        why: "ma-li-wa-nag. Apat na palakpak."
+      - ask: "Isang palakpak sa bawat pantig. Aling linya ang may **apat** na palakpak?"
+        level: hard
+        choices: ["Tulog na, Ben", "Gising na", "Tulog na, kuting"]
+        answer: "Tulog na, Ben"
+        why: "tu-log-na-ben. Apat na palakpak."
+  - name: "Bigkasin nang mahusay"
+    questions:
+      - ask: "Sabay-sabay ang klase sa pagbigkas. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Tatalikod ako.", "Sasabay ako sa kanila.", "Mauuna ako nang mabilis."]
+        answer: "Sasabay ako sa kanila."
+        why: "Mas maganda ang tugma kapag sabay-sabay."
+      - ask: "Bibigkas kayo ng bagong tugma. Ano ang una mong gagawin?"
+        level: easy
+        choices: ["makinig", "tumakbo", "matulog"]
+        answer: "makinig"
+        why: "Makinig muna para malaman ang mga salita."
+      - ask: "Paano dapat ang boses sa pagbigkas?"
+        level: easy
+        choices: ["malinaw", "pasigaw", "pabulong na hindi marinig"]
+        answer: "malinaw"
+        why: "Dapat marinig at maunawaan ang bawat salita."
+      - ask: "Ano ang gagawin mo sa **dulo** ng bawat linya?"
+        level: easy
+        choices: ["uupo sa sahig", "uulitin ang pangalan ko", "hihinto sandali"]
+        answer: "hihinto sandali"
+        why: "Ang maikling hinto ay tumutulong para sabay-sabay ang lahat."
+      - ask: "Nakalimutan mo ang isang linya. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Iiwan ko na ang tugma.", "Magagalit ako.", "Makikinig ulit at susubukan."]
+        answer: "Makikinig ulit at susubukan."
+        why: "Natututuhan ang tugma sa pag-uulit."
+      - ask: |
+          > Tulog, bunso, tulog,
+          >
+          > ang buwan ay bilog.
+
+          Anong boses ang bagay?
+        level: hard
+        choices: ["marahan", "pasigaw", "galit"]
+        answer: "marahan"
+        why: "Pinatutulog ang bunso, kaya marahan ang boses."
+      - ask: |
+          > Bum, bum, ang tambol,
+          >
+          > parada ay tuloy!
+
+          Anong boses ang bagay?
+        level: hard
+        choices: ["malakas at masaya", "marahan at inaantok", "malungkot"]
+        answer: "malakas at masaya"
+        why: "Masaya at maingay ang parada."
+      - ask: "Bumibilis nang bumibilis si Leo. Hindi na siya sabay sa palakpak. Ano ang gagawin niya?"
+        level: hard
+        choices: ["Hihinto na siya sa pagbigkas.", "Bibilisan pa niya.", "Babagalan niya at susunod sa palakpak."]
+        answer: "Babagalan niya at susunod sa palakpak."
+        why: "Tinutulungan tayo ng palakpak na magsabay."
+      - ask: |
+          > Lipad, ibon, lipad,
+          >
+          > pakpak ay ibukadkad.
+
+          Aling galaw ang bagay sa tugma?
+        level: hard
+        choices: ["takpan ang mata", "umupo at matulog", "ibuka ang dalawang braso"]
+        answer: "ibuka ang dalawang braso"
+        why: "Parang pakpak ng ibon ang mga braso."
+      - ask: "Magaling bumigkas si Ana, pero nahihiya si Omar. Paano makatutulong si Ana?"
+        level: hard
+        choices: ["Pagtawanan si Omar.", "Sabayan si Omar sa pagbigkas.", "Bigkasin ang lahat nang mag-isa."]
+        answer: "Sabayan si Omar sa pagbigkas."
+        why: "Mas madaling bumigkas kapag may kasabay."
