@@ -1,0 +1,59 @@
+# The site links here with the lesson filled in, by the ids below: see src/review/issues.ts.
+name: Review a lesson
+description: For teachers. Send us your result for a lesson and its practice exam.
+title: "Review: "
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the lesson and its exam with the [checklist](https://openacademy.ian-09e.workers.dev/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://openacademy.ian-09e.workers.dev/fil/review-checklist/).
+
+        **Everyone can read what you write here.** Please leave out phone numbers, emails, your school, and the names or photos of children.
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson?
+      description: "Its title and grade, or its address. | Pamagat at grade ng aralin, o ang address nito."
+    validations:
+      required: true
+  - type: dropdown
+    id: lesson-result
+    attributes:
+      label: Your result for the lesson
+      description: "Ang resulta mo para sa aralin"
+      options:
+        - "Approve: all six areas pass"
+        - "Send back: something needs changes"
+        - "Stop: something is untrue or unsafe"
+    validations:
+      required: true
+  - type: dropdown
+    id: exam-result
+    attributes:
+      label: Your result for the practice exam
+      description: "Ang resulta mo para sa pagsusulit"
+      options:
+        - "Approve: all six areas pass"
+        - "Send back: something needs changes"
+        - "Stop: something is untrue or unsafe"
+        - "I checked only the lesson"
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What needs to change?
+      description: "For each change, say where it is, what is wrong and what it should say. | Sa bawat pagbabago: nasaan ito, ano ang mali, at ano ang dapat na nakasulat."
+  - type: input
+    id: public-name
+    attributes:
+      label: The name to show if you approve
+      description: "It can be a pen name. People can still see your GitHub username on this page. | Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I know this grade, subject and language well, and I didn't write this lesson. | Alam na alam ko ang grade, asignatura at wikang ito, at hindi ako ang sumulat ng aralin.
+          required: true

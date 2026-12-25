@@ -131,7 +131,7 @@ const resultsCeb = [
   ['Hunong', 'Dili pasado sa kahusto o kaluwasan, bisan sa usa lang ka bahin. Dili kini maaprobahan hangtod maayo ang problema ug masusi nimo kini pag-usab.'],
 ];
 
-const { say } = speak(Astro.url);
+const { to, say } = speak(Astro.url);
 const words = say({
   en: {
     title: 'Reviewer checklist', description: 'How teachers check every lesson and practice exam before we mark it as reviewed.',
@@ -147,6 +147,7 @@ const words = say({
     choose: 'Choose a result', results: resultsEn,
     send: 'What to send back',
     sendText: 'Send your two results and the date to the person who asked you for the review. For each change, say where it is, what is wrong and what it should say. When you approve, also give the name you want shown. It appears on the lesson or exam with the date, and it can be a pen name.',
+    github: 'Send your results on GitHub, step by step',
     notes: 'Changes needed (use the back too)',
   },
   fil: {
@@ -163,6 +164,7 @@ const words = say({
     choose: 'Pumili ng resulta', results: resultsFil,
     send: 'Ang ipapadala mo',
     sendText: 'Ipadala ang dalawang resulta at ang petsa sa taong humiling ng pagsusuri. Sa bawat pagbabago, sabihin kung nasaan ito, ano ang mali at ano ang dapat na nakasulat. Kapag inaprobahan mo, ibigay rin ang pangalang gusto mong ipakita. Lalabas ito sa aralin o pagsusulit kasama ng petsa, at puwedeng sagisag-panulat.',
+    github: 'Ipadala ang mga resulta sa GitHub, isa-isang hakbang',
     notes: 'Mga kailangang baguhin (gamitin din ang likod)',
   },
   ceb: {
@@ -179,6 +181,7 @@ const words = say({
     choose: 'Pagpili og resulta', results: resultsCeb,
     send: 'Ang imong ipadala',
     sendText: 'Ipadala ang duha ka resulta ug ang petsa sa tawo nga naghangyo sa pagsusi. Sa matag kausaban, isulti kon asa kini, unsa ang sayop ug unsa ang angay nga nakasulat. Kon imong aprobahan, ihatag sab ang ngalan nga gusto nimong ipakita. Mogawas kini sa leksyon o pasulit uban sa petsa, ug mahimong alyas.',
+    github: 'Ipadala ang mga resulta sa GitHub, matag lakang',
     notes: 'Mga kinahanglang usbon (gamita sab ang likod)',
   },
 });
@@ -220,6 +223,7 @@ const words = say({
 
     <h2 class="mt-10 text-section font-semibold">{words.send}</h2>
     <p class="mt-4 max-w-[65ch] text-body">{words.sendText}</p>
+    <p class="no-print mt-4 text-body"><a class="link" href={to('/help-review/')}>{words.github}</a></p>
     <p class="review-notes" aria-hidden="true">{words.notes}</p>
     <p class="mt-6 hidden text-ui print:block">{site.name}</p>
   </div>

@@ -1,0 +1,227 @@
+---
+/**
+ * Takes a teacher who has never used GitHub from no account to a finished review.
+ * GitHub's own screens are in English, so the names of its buttons stay in English in every language.
+ */
+import Base from '../layouts/Base.astro';
+import { speak } from '../config/language';
+import { repository, site } from '../config/site';
+import { plannedLessons } from '../curriculum/catalogue';
+import { levels } from '../curriculum/levels';
+import { subjectIn } from '../curriculum/names';
+import { examForLesson, examUrl } from '../exams/library';
+import { getLessons, lessonUrl } from '../lessons/library';
+import { formUrl, lessonFormUrl } from '../review/issues';
+
+const { language, to, say } = speak(Astro.url);
+
+const words = say({
+  en: {
+    title: 'Help review lessons', description: 'How teachers can check our free lessons with a GitHub account, one step at a time.',
+    lede: 'Every lesson is better after a teacher has read it. You need a free GitHub account and about an hour for one lesson and its exam. You don\'t need to know any code.',
+    what: 'What GitHub is',
+    whatText: [
+      `GitHub is a website where people work on shared files. Every ${site.name} lesson is kept there, and so is every review.`,
+      'It is public. Anyone can see your username and what you write, so leave out your school, phone number and email, and never name a child.',
+    ],
+    account: 'Create your account',
+    accountSteps: ['Open GitHub\'s sign-up page.', 'Fill in your email, a password and a username. Choose a username you are happy for people to see. It doesn\'t have to be your real name.', 'GitHub emails you to check that the address is yours. Do what the email says, and you\'re ready.'],
+    signUp: 'Open the sign-up page', have: 'If you already have an account, use that one.',
+    choose: 'Choose a lesson',
+    chooseText: 'Pick a grade, subject and language you know well. These lessons are ready for a teacher\'s review.',
+    ready: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, exam: 'Exam', send: 'Send my review', sendFor: 'Send my review of', examFor: 'Exam for',
+    none: 'A teacher has reviewed every lesson in this grade. You can still report a mistake in any of them.',
+    check: 'Check it, then send your review',
+    checkSteps: ['Do the lesson and its exam the way a child would.', 'Go through our checklist. It has six areas, and the lesson and the exam each get a result: approve, send back or stop.', 'Press "Send my review" beside the lesson above. A form opens on GitHub with the lesson filled in.', 'Answer the questions in English, Filipino or Cebuano. Then press the green "Create" button.'],
+    checklist: 'Open the checklist',
+    next: 'What happens next',
+    nextText: [
+      'Your review becomes a page on GitHub, called an issue. We answer you there, and GitHub emails you when we do. We are volunteers, so it can take some days.',
+      'If you asked for changes, we prepare them and add a link to the corrected lesson. Read it again. If you agree, write "/approve" as a comment on your issue. If you don\'t, tell us what is still wrong.',
+    ],
+    credit: 'Get credit for your review',
+    creditText: 'When a teacher we have confirmed approves a lesson, it says "Reviewed by" with their name and the date, and their own page lists everything they reviewed. Families trust those words, so we first confirm that each reviewer teaches. You only do this once, and you can send reviews while you wait.',
+    become: 'Ask to be a confirmed reviewer', people: 'See our contributors',
+    pen: 'The name can be a pen name. Your GitHub username stays visible on your issue, so people could connect the two.',
+    mistake: 'Report one mistake',
+    mistakeText: 'You don\'t have to be a teacher or review a whole lesson. Anyone with a GitHub account can tell us about one wrong answer or one unclear sentence.',
+    report: 'Report a mistake',
+    edit: 'Change the text yourself',
+    editText: 'You never have to do this to review a lesson. It is for people who want to write the correction themselves.',
+    editSteps: ['Open the lesson files on GitHub. Choose the grade, the subject and then the lesson.', 'Press the pencil. GitHub offers to make your own copy, called a fork. Press "Fork this repository".', 'Change the words, and press "Commit changes", then "Propose changes".', 'Press "Create pull request", and say what you changed and why. We read it before anything changes on the site.'],
+    files: 'Open the lesson files',
+  },
+  fil: {
+    title: 'Tumulong sa pagsusuri ng mga aralin', description: 'Kung paano masusuri ng mga guro ang aming mga libreng aralin gamit ang GitHub account, isa-isang hakbang.',
+    lede: 'Mas gumaganda ang bawat aralin kapag nabasa na ito ng guro. Kailangan mo lang ng libreng GitHub account at mga isang oras para sa isang aralin at pagsusulit nito. Hindi mo kailangang marunong mag-code.',
+    what: 'Ano ang GitHub',
+    whatText: [
+      `Ang GitHub ay website kung saan nagtutulungan ang mga tao sa iisang mga file. Naroon ang bawat aralin ng ${site.name}, pati ang bawat pagsusuri.`,
+      'Bukas ito sa lahat. Makikita ng kahit sino ang username mo at ang isinusulat mo, kaya huwag ilagay ang iyong paaralan, numero ng telepono at email, at huwag kailanman banggitin ang pangalan ng bata.',
+    ],
+    account: 'Gumawa ng account',
+    accountSteps: ['Buksan ang sign-up page ng GitHub.', 'Ilagay ang iyong email, password at username. Pumili ng username na ayos lang sa iyong makita ng iba. Hindi kailangang tunay mong pangalan.', 'Mag-e-email ang GitHub para matiyak na sa iyo ang address. Sundin ang nakasulat sa email, at handa ka na.'],
+    signUp: 'Buksan ang sign-up page', have: 'Kung may account ka na, iyon na ang gamitin mo.',
+    choose: 'Pumili ng aralin',
+    chooseText: 'Pumili ng grade, asignatura at wikang alam na alam mo. Handa na ang mga araling ito para sa pagsusuri ng guro.',
+    ready: (n: number) => `${n} aralin`, exam: 'Pagsusulit', send: 'Ipadala ang pagsusuri ko', sendFor: 'Ipadala ang pagsusuri ko ng', examFor: 'Pagsusulit para sa',
+    none: 'Nasuri na ng guro ang lahat ng aralin sa grade na ito. Puwede ka pa ring magsabi ng mali sa alinman sa mga ito.',
+    check: 'Suriin ito, saka ipadala ang pagsusuri mo',
+    checkSteps: ['Gawin ang aralin at ang pagsusulit nito gaya ng gagawin ng bata.', 'Sundan ang aming checklist. May anim itong bahagi, at may sariling resulta ang aralin at ang pagsusulit: aprobado, ibalik o itigil.', 'Pindutin ang "Ipadala ang pagsusuri ko" sa tabi ng aralin sa itaas. Magbubukas ang form sa GitHub at nakalagay na roon ang aralin.', 'Sagutin ang mga tanong sa Ingles, Filipino o Cebuano. Saka pindutin ang berdeng "Create".'],
+    checklist: 'Buksan ang checklist',
+    next: 'Ang susunod na mangyayari',
+    nextText: [
+      'Magiging pahina sa GitHub ang pagsusuri mo. Issue ang tawag dito. Doon kami sasagot, at mag-e-email sa iyo ang GitHub kapag sumagot kami. Mga boluntaryo kami, kaya maaaring abutin ito ng ilang araw.',
+      'Kung may ipinababago ka, ihahanda namin ito at maglalagay kami ng link sa naitamang aralin. Basahin mo itong muli. Kung sang-ayon ka, isulat ang "/approve" bilang comment sa issue mo. Kung hindi, sabihin sa amin kung ano pa ang mali.',
+    ],
+    credit: 'Makilala sa iyong pagsusuri',
+    creditText: 'Kapag inaprobahan ng gurong nakumpirma namin ang isang aralin, nakasulat dito ang "Sumuri" kasama ang pangalan niya at ang petsa, at nakalista sa sarili niyang pahina ang lahat ng nasuri niya. Pinagkakatiwalaan ito ng mga pamilya, kaya kinukumpirma muna namin na guro ang bawat tagasuri. Isang beses mo lang itong gagawin, at puwede kang magpadala ng pagsusuri habang naghihintay.',
+    become: 'Maging kumpirmadong tagasuri', people: 'Tingnan ang aming mga kontribyutor',
+    pen: 'Puwedeng sagisag-panulat ang pangalan. Makikita pa rin ang GitHub username mo sa iyong issue, kaya maaaring mapag-ugnay ng iba ang dalawa.',
+    mistake: 'Magsabi ng isang mali',
+    mistakeText: 'Hindi mo kailangang maging guro o magsuri ng buong aralin. Kahit sinong may GitHub account ay puwedeng magsabi ng isang maling sagot o isang malabong pangungusap.',
+    report: 'Magsabi ng mali',
+    edit: 'Ikaw mismo ang magbago ng teksto',
+    editText: 'Hindi mo ito kailangang gawin para magsuri ng aralin. Para ito sa gustong sila mismo ang sumulat ng pagtatama.',
+    editSteps: ['Buksan ang mga file ng aralin sa GitHub. Piliin ang grade, ang asignatura at saka ang aralin.', 'Pindutin ang lapis. Mag-aalok ang GitHub na gumawa ng sarili mong kopya, na tinatawag na fork. Pindutin ang "Fork this repository".', 'Baguhin ang mga salita, at pindutin ang "Commit changes", saka ang "Propose changes".', 'Pindutin ang "Create pull request", at sabihin kung ano ang binago mo at bakit. Binabasa namin ito bago may magbago sa site.'],
+    files: 'Buksan ang mga file ng aralin',
+  },
+  ceb: {
+    title: 'Tabang sa pagsusi sa mga leksyon', description: 'Giunsa pagsusi sa mga magtutudlo ang among libreng mga leksyon gamit ang GitHub account, matag lakang.',
+    lede: 'Mas moayo ang matag leksyon kon nabasa na kini sa magtutudlo. Kinahanglan lang nimo og libre nga GitHub account ug mga usa ka oras para sa usa ka leksyon ug sa pasulit niini. Dili kinahanglan nga kahibalo ka og code.',
+    what: 'Unsa ang GitHub',
+    whatText: [
+      `Ang GitHub usa ka website diin magtinabangay ang mga tawo sa samang mga file. Naa didto ang matag leksyon sa ${site.name}, ug ang matag pagsusi.`,
+      'Abli kini sa tanan. Makita ni bisan kinsa ang imong username ug ang imong gisulat, busa ayaw ibutang ang imong eskwelahan, numero sa telepono ug email, ug ayaw gayod hinganli ang bata.',
+    ],
+    account: 'Paghimo og account',
+    accountSteps: ['Ablihi ang sign-up page sa GitHub.', 'Ibutang ang imong email, password ug username. Pagpili og username nga okay ra nimo nga makita sa uban. Dili kinahanglan nga tinuod nimong ngalan.', 'Mag-email ang GitHub aron masiguro nga imoha ang address. Sunda ang giingon sa email, ug andam na ka.'],
+    signUp: 'Ablihi ang sign-up page', have: 'Kon aduna na kay account, mao na lay gamita.',
+    choose: 'Pagpili og leksyon',
+    chooseText: 'Pagpili og grade, asignatura ug pinulongan nga nahibaloan nimo pag-ayo. Andam na kining mga leksyona para sa pagsusi sa magtutudlo.',
+    ready: (n: number) => `${n} ka leksyon`, exam: 'Pasulit', send: 'Ipadala ang akong pagsusi', sendFor: 'Ipadala ang akong pagsusi sa', examFor: 'Pasulit para sa',
+    none: 'Nasusi na sa magtutudlo ang tanang leksyon niining grade. Mahimo gihapon nimong isulti ang sayop sa bisan asa niini.',
+    check: 'Susiha kini, dayon ipadala ang imong pagsusi',
+    checkSteps: ['Buhata ang leksyon ug ang pasulit niini sama sa buhaton sa bata.', 'Sunda ang among checklist. Unom ka bahin kini, ug adunay kaugalingong resulta ang leksyon ug ang pasulit: aprobado, ibalik o hunong.', 'Pislita ang "Ipadala ang akong pagsusi" tapad sa leksyon sa ibabaw. Moabli ang form sa GitHub ug nakabutang na didto ang leksyon.', 'Tubaga ang mga pangutana sa Iningles, Filipino o Cebuano. Dayon pislita ang berde nga "Create".'],
+    checklist: 'Ablihi ang checklist',
+    next: 'Ang sunod nga mahitabo',
+    nextText: [
+      'Mahimong panid sa GitHub ang imong pagsusi. Issue ang tawag niini. Didto mi motubag, ug mag-email kanimo ang GitHub kon motubag mi. Mga boluntaryo mi, busa mahimong moabot kini og pipila ka adlaw.',
+      'Kon aduna kay gipausab, among andamon kini ug magbutang mi og link sa natarong nga leksyon. Basaha kini pag-usab. Kon mouyon ka, isulat ang "/approve" isip comment sa imong issue. Kon dili, sultihi mi kon unsa pay sayop.',
+    ],
+    credit: 'Mailhan sa imong pagsusi',
+    creditText: 'Kon aprobahan sa magtutudlo nga among nakumpirma ang usa ka leksyon, nakasulat niini ang "Nagsusi" uban sa iyang ngalan ug petsa, ug nakalista sa iyang kaugalingong panid ang tanan niyang nasusi. Gisaligan kini sa mga pamilya, busa kumpirmahon una namo nga magtutudlo ang matag tigsusi. Kausa ra nimo kini buhaton, ug makapadala ka og pagsusi samtang naghulat.',
+    become: 'Mahimong kumpirmadong tigsusi', people: 'Tan-awa ang among mga kontribyutor',
+    pen: 'Mahimong alyas ang ngalan. Makita gihapon ang imong GitHub username sa imong issue, busa mahimong madugtong sa uban ang duha.',
+    mistake: 'Isulti ang usa ka sayop',
+    mistakeText: 'Dili kinahanglan nga magtutudlo ka o magsusi og tibuok leksyon. Bisan kinsa nga adunay GitHub account makasulti og usa ka sayop nga tubag o usa ka dili klaro nga tudling-pulong.',
+    report: 'Isulti ang sayop',
+    edit: 'Ikaw mismo ang mag-usab sa teksto',
+    editText: 'Dili nimo kini kinahanglang buhaton aron makasusi og leksyon. Para kini sa gustong sila mismo ang mosulat sa pagtarong.',
+    editSteps: ['Ablihi ang mga file sa leksyon sa GitHub. Pilia ang grade, ang asignatura ug dayon ang leksyon.', 'Pislita ang lapis. Motanyag ang GitHub nga maghimo sa imong kaugalingong kopya, nga gitawag og fork. Pislita ang "Fork this repository".', 'Usba ang mga pulong, ug pislita ang "Commit changes", dayon ang "Propose changes".', 'Pislita ang "Create pull request", ug isulti kon unsa ang imong giusab ug ngano. Basahon namo kini sa dili pa adunay mausab sa site.'],
+    files: 'Ablihi ang mga file sa leksyon',
+  },
+});
+
+const order = plannedLessons.map((p) => p.id);
+const waiting = (await Promise.all((await getLessons()).map(async ({ plan, facts }) => ({ plan, facts, exam: await examForLesson(plan.id) }))))
+  .filter(({ facts, exam }) => facts.review.status === 'pending' || exam?.facts.review.status === 'pending')
+  .sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
+const grades = levels.filter((l) => l.open).map((level) => {
+  const lessons = waiting.filter(({ plan }) => plan.level === level.id);
+  return { level, lessons, subjects: [...new Set(lessons.map(({ plan }) => plan.subject))] };
+});
+const parts = [words.what, words.account, words.choose, words.check, words.next, words.credit];
+const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
+---
+<Base title={words.title} description={words.description}>
+  <div class="container-narrow py-10 md:py-14">
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <ol class="mt-6 max-w-[60ch] list-decimal space-y-2 pl-6 text-body">
+      {parts.map((part, i) => <li><a class="link" href={`#${ids[i]}`}>{part}</a></li>)}
+    </ol>
+
+    <section class="mt-10" id="github">
+      <h2 class="text-section font-semibold">1. {words.what}</h2>
+      {words.whatText.map((text) => <p class="mt-4 max-w-[65ch] text-body">{text}</p>)}
+    </section>
+
+    <section class="mt-10" id="account">
+      <h2 class="text-section font-semibold">2. {words.account}</h2>
+      <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.accountSteps.map((step) => <li>{step}</li>)}</ol>
+      <p class="mt-4 max-w-[65ch] text-body">{words.have}</p>
+      <p class="mt-4"><a class="btn" href="https://github.com/signup">{words.signUp}</a></p>
+    </section>
+
+    <section class="mt-10" id="choose">
+      <h2 class="text-section font-semibold">3. {words.choose}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.chooseText}</p>
+      <div class="mt-4 divide-y divide-rule border-y border-rule">
+        {grades.map(({ level, lessons, subjects }) => (
+          <details class="grade" id={level.id}>
+            <summary class="py-4 text-title font-semibold text-ink">{level.name} <span class="text-ui font-normal text-ink-3">{words.ready(lessons.length)}</span></summary>
+            {!lessons.length && <p class="max-w-[65ch] text-body">{words.none}</p>}
+            {subjects.map((subject) => (
+              <div class="mt-4">
+                <h3 class="text-body font-semibold text-ink">{subjectIn(language, subject).name}</h3>
+                <ul class="divide-y divide-rule">
+                  {lessons.filter(({ plan }) => plan.subject === subject).map(({ plan, exam }) => (
+                    <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-body">
+                      <span><a class="link" href={to(lessonUrl(plan.id))} lang={plan.language}>{plan.title}</a>{exam && <span class="text-ui">, <a class="link" href={to(examUrl(exam.id))} aria-label={`${words.examFor} ${plan.title}`}>{words.exam}</a></span>}</span>
+                      <a class="btn btn-ghost btn-sm" href={lessonFormUrl('review', plan)} aria-label={`${words.sendFor} ${plan.title}`}>{words.send}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10" id="check">
+      <h2 class="text-section font-semibold">4. {words.check}</h2>
+      <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.checkSteps.map((step) => <li>{step}</li>)}</ol>
+      <p class="mt-4"><a class="btn" href={to('/review-checklist/')}>{words.checklist}</a></p>
+    </section>
+
+    <section class="mt-10" id="next">
+      <h2 class="text-section font-semibold">5. {words.next}</h2>
+      {words.nextText.map((text) => <p class="mt-4 max-w-[65ch] text-body">{text}</p>)}
+    </section>
+
+    <section class="mt-10" id="credit">
+      <h2 class="text-section font-semibold">6. {words.credit}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.creditText}</p>
+      <p class="mt-4 max-w-[65ch] text-body">{words.pen}</p>
+      <p class="mt-4 flex flex-wrap items-center gap-3"><a class="btn" href={formUrl('reviewer')}>{words.become}</a><a class="link text-body" href={to('/contributors/')}>{words.people}</a></p>
+    </section>
+
+    <section class="mt-10 border-t border-rule pt-6" id="mistake">
+      <h2 class="text-section font-semibold">{words.mistake}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.mistakeText}</p>
+      <p class="mt-4"><a class="btn btn-ghost" href={formUrl('mistake')}>{words.report}</a></p>
+    </section>
+
+    <section class="mt-10" id="edit">
+      <h2 class="text-section font-semibold">{words.edit}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.editText}</p>
+      <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.editSteps.map((step) => <li>{step}</li>)}</ol>
+      <p class="mt-4"><a class="btn btn-ghost" href={`${repository}/tree/main/src/content/lessons`}>{words.files}</a></p>
+    </section>
+  </div>
+</Base>
+<script>
+  // A link such as /help-review/#grade-1 opens that grade.
+  const open = () => {
+    const grade = document.getElementById(location.hash.slice(1));
+    if (grade instanceof HTMLDetailsElement) grade.open = true;
+  };
+  open();
+  addEventListener('hashchange', open);
+</script>
+<style>
+  .grade > summary { cursor: pointer; }
+  .grade[open] { padding-bottom: 1.5rem; }
+</style>

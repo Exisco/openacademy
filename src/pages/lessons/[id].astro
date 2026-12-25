@@ -18,6 +18,7 @@ import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
+import { lessonFormUrl } from '../../review/issues';
 
 export async function getStaticPaths() {
   const lessons = await getLessons();
@@ -35,9 +36,9 @@ const level = getLevel(plan.level);
 const { language, to, say } = speak(Astro.url);
 const subject = subjectIn(language, plan.subject);
 const page = say({
-  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', book: 'Full book, for parents and teachers', needs: 'Free on Project Gutenberg. It needs internet.', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson' },
-  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', book: 'Buong aklat, para sa magulang at guro', needs: 'Libre sa Project Gutenberg. Kailangan ng internet.', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito' },
-  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', book: 'Tibuok libro, para sa ginikanan ug magtutudlo', needs: 'Libre sa Project Gutenberg. Nagkinahanglan og internet.', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona' },
+  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', book: 'Full book, for parents and teachers', needs: 'Free on Project Gutenberg. It needs internet.', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson', mistake: 'Report a mistake', review: 'Review this lesson as a teacher', account: 'Both use GitHub, with a free account.' },
+  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', book: 'Buong aklat, para sa magulang at guro', needs: 'Libre sa Project Gutenberg. Kailangan ng internet.', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito', mistake: 'Magsabi ng mali', review: 'Suriin ang araling ito bilang guro', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.' },
+  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', book: 'Tibuok libro, para sa ginikanan ug magtutudlo', needs: 'Libre sa Project Gutenberg. Nagkinahanglan og internet.', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona', mistake: 'Isulti ang sayop', review: 'Susiha kining leksyona isip magtutudlo', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
 });
 const fullBook = fullBooks[plan.id];
 const scienceIdea = scienceIdeaIn(language, plan.id);
@@ -111,6 +112,11 @@ const reviewed = facts.review.status === 'approved';
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
     {!isDemo && html('explanation').includes('class="book"') && <button class="no-print btn btn-ghost mt-3" type="button" id="print-story"><Icon name="book" />{page.story}</button>}
+    <p class="no-print mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
+      <a class="link" href={lessonFormUrl('mistake', plan)}>{page.mistake}</a>
+      <a class="link" href={to(`/help-review/#${level.id}`)}>{page.review}</a>
+      <span>{page.account}</span>
+    </p>
     <Contribute compact level={level} />
     </div>
   </article>
