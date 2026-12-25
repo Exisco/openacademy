@@ -53,7 +53,7 @@ concepts:
         choices: ["stretchable", "hard", "dull", "soft"]
         answer: "dull"
         why: "A dull material does not gleam. A shiny one does."
-      - ask: "A sock gets longer when you pull it, then goes back. It goes in easily when you press it. Which two words describe it?"
+      - ask: "A sock gets longer when you pull it, then goes back to its old shape. It goes in easily when you press it. Which two words describe it?"
         level: hard
         choices: ["hard and stretchable", "soft and stretchable", "hard and dull", "soft and shiny"]
         answer: "soft and stretchable"

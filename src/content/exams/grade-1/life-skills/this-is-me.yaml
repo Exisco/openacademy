@@ -13,7 +13,7 @@ concepts:
         choices: ["His birthday", "His age", "His name"]
         answer: "His age"
         why: "His age is how many years old he is."
-      - ask: "Ben says, \"I am Ben. I live with Lola.\" What did he **not** tell?"
+      - ask: "Ben says, \"I am Ben. I live with Lola.\" What did he **not** tell us?"
         level: hard
         choices: ["His age", "His name", "His family"]
         answer: "His age"

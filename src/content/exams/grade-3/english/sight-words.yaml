@@ -157,8 +157,8 @@ concepts:
         choices: ["once", "who", "were"]
         answer: "once"
         why: "**Once** starts with a sound like /w/, but it is spelled with **o**."
-      - ask: "How many words from our list are in this sentence? \"My friend could run fast.\""
+      - ask: "Which sight word rhymes with \"good\"?"
         level: hard
-        choices: ["3", "2", "1"]
-        answer: "2"
-        why: "The words from our list are **friend** and **could**."
+        choices: ["said", "could", "once"]
+        answer: "could"
+        why: "**Could** sounds like \"kud\". You don't hear the letter l."

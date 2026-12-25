@@ -275,7 +275,7 @@ const solvers: Record<string, Solver> = {
     return pick(choices, (c) => rhyme(c) === rhyme(boldWords(ask)[0]));
   },
   'tunog-ng-alpabeto': (ask, choices) => {
-    const pair = /parehong (unang|huling)/.exec(ask)?.[1];
+    const pair = /parehong (unang|huling)|(unang|huling) tunog na kapareho/.exec(ask)?.slice(1).find(Boolean);
     if (pair) {
       const heard = pair === 'unang' ? firstSound : lastSound;
       const word = boldWords(ask)[0];

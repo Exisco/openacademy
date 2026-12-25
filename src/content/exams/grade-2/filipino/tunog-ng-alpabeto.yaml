@@ -53,7 +53,7 @@ concepts:
         choices: ["/n/", "/p/", "/b/"]
         answer: "/p/"
         why: "Sabihin nang mabagal: p-u-n-o. Ang una ay /p/."
-      - ask: "Aling salita ang may kaparehong unang tunog ng **hangin**?"
+      - ask: "Aling salita ang may unang tunog na kapareho ng sa **hangin**?"
         level: hard
         choices: ["araw", "ngipin", "halaman"]
         answer: "halaman"
@@ -100,7 +100,7 @@ concepts:
         choices: ["sabon", "papel", "lapis"]
         answer: "papel"
         why: "Papel: ang huling tunog ay /l/."
-      - ask: "Aling salita ang may kaparehong huling tunog ng **ulap**?"
+      - ask: "Aling salita ang may huling tunog na kapareho ng sa **ulap**?"
         level: hard
         choices: ["sarap", "ulan", "sapatos"]
         answer: "sarap"
