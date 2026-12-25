@@ -1,0 +1,164 @@
+plan: ang-agrikultura-at-paghahalaman
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang agrikultura?"
+    questions:
+      - ask: "Ano ang agrikultura?"
+        level: easy
+        choices: ["pagtatanim ng halaman at pag-aalaga ng hayop para sa pangangailangan ng tao", "pagtitinda ng mga damit", "pag-aayos ng mga sirang gamit"]
+        answer: "pagtatanim ng halaman at pag-aalaga ng hayop para sa pangangailangan ng tao"
+        why: "Halaman at hayop ang sakop ng agrikultura."
+      - ask: "Alin ang gawain sa agrikultura?"
+        level: easy
+        choices: ["pagkukumpuni ng radyo", "pag-aalaga ng kambing", "pagmamaneho ng dyip"]
+        answer: "pag-aalaga ng kambing"
+        why: "Pag-aalaga ng hayop ang pag-aalaga ng kambing."
+      - ask: "Alin ang ibinibigay sa atin ng agrikultura?"
+        level: easy
+        choices: ["ulan", "pagkain", "kuryente"]
+        answer: "pagkain"
+        why: "Galing sa pagtatanim at pag-aalaga ng hayop ang pagkain natin."
+      - ask: "Bakit tinatawag na **agham** ang agrikultura?"
+        level: easy
+        choices: ["Gumagamit ito ng maraming kulay.", "Ginagawa ito sa loob ng silid-aralan.", "Pinag-aaralan dito ang lupa, tubig at halaman."]
+        answer: "Pinag-aaralan dito ang lupa, tubig at halaman."
+        why: "Kailangan ng pag-aaral para lumaki nang maayos ang mga tanim."
+      - ask: "Ano ang paghahalaman?"
+        level: easy
+        choices: ["pagtatanim ng gulay, prutas, bulaklak at halamang pampaganda", "panghuhuli ng isda sa dagat", "paggawa ng mesa at upuan"]
+        answer: "pagtatanim ng gulay, prutas, bulaklak at halamang pampaganda"
+        why: "Bahagi ito ng agrikultura na tungkol sa mga tanim na ito."
+      - ask: "Sina Lando at Mia ay kapwa nagtatrabaho sa agrikultura. Si Lando ay nag-aalaga ng baboy. Alin ang maaaring gawain ni Mia?"
+        level: hard
+        choices: ["nagtatanim ng monggo", "nagtatahi ng uniporme", "nagtuturo ng sayaw"]
+        answer: "nagtatanim ng monggo"
+        why: "Kasama sa agrikultura ang pagtatanim at ang pag-aalaga ng hayop."
+      - ask: "Ang tela ng kamiseta ay galing sa bulak. Paano nakatulong ang agrikultura?"
+        level: hard
+        choices: ["Tinahi ng magsasaka ang butones.", "Itinanim ang bulak na ginawang tela.", "Pininturahan ang tela sa bukid."]
+        answer: "Itinanim ang bulak na ginawang tela."
+        why: "Nagbibigay din ng materyales ang agrikultura."
+      - ask: "Nagtatanim ng mais si Mang Ben. Nag-aalaga ng manok si Aling Rosa. Sino ang gumagawa ng gawain sa agrikultura?"
+        level: hard
+        choices: ["si Mang Ben lamang", "si Aling Rosa lamang", "silang dalawa"]
+        answer: "silang dalawa"
+        why: "Kasama sa agrikultura ang pagtatanim at ang pag-aalaga ng hayop."
+      - ask: "May mga baka, talong at santol si Mang Isko. Alin sa mga gawain niya ang agrikultura pero **hindi** paghahalaman?"
+        level: hard
+        choices: ["pagtatanim ng talong", "pag-aalaga ng baka", "pagtatanim ng santol"]
+        answer: "pag-aalaga ng baka"
+        why: "Hayop ang baka. Halaman ang talong at santol."
+      - ask: "Nagsusukat si Rina ng tubig para sa punla at inaayos niya nang maganda ang hanay ng mga paso. Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["Laro lang ang agrikultura.", "Agham at sining ang agrikultura.", "Para sa hayop lang ang agrikultura."]
+        answer: "Agham at sining ang agrikultura."
+        why: "Agham ang pagsusukat. Sining ang magandang pag-aayos."
+  - name: "Ang tatlong sangay ng paghahalaman"
+    questions:
+      - ask: "Aling sangay ang tungkol sa mga **gulay**?"
+        level: easy
+        choices: ["pomolohiya", "florikultura", "olerikultura"]
+        answer: "olerikultura"
+        why: "Gulay ang itinatanim sa olerikultura."
+      - ask: "Aling sangay ang tungkol sa mga **prutas**?"
+        level: easy
+        choices: ["pomolohiya", "olerikultura", "florikultura"]
+        answer: "pomolohiya"
+        why: "Prutas ang itinatanim sa pomolohiya."
+      - ask: "Aling sangay ang tungkol sa mga **bulaklak at halamang pampaganda**?"
+        level: easy
+        choices: ["florikultura", "olerikultura", "pomolohiya"]
+        answer: "florikultura"
+        why: "Mula sa salitang Latin para sa bulaklak ang flori-."
+      - ask: "Aling sangay ang pagtatanim ng **mangga**?"
+        level: easy
+        choices: ["pomolohiya", "olerikultura", "florikultura"]
+        answer: "pomolohiya"
+        why: "Prutas ang mangga."
+      - ask: "Aling sangay ang pagtatanim ng **rosas**?"
+        level: easy
+        choices: ["pomolohiya", "olerikultura", "florikultura"]
+        answer: "florikultura"
+        why: "Bulaklak ang rosas."
+      - ask: "Aling pangkat ang **puro** olerikultura?"
+        level: hard
+        choices: ["bayabas, okra, orkidyas", "talong, rosas, mangga", "talong, sitaw, okra"]
+        answer: "talong, sitaw, okra"
+        why: "Gulay ang talong, sitaw at okra."
+      - ask: "Aling pangkat ang **puro** pomolohiya?"
+        level: hard
+        choices: ["santol, abokado, dalandan", "santol, kangkong, dalandan", "abokado, gumamela, rosas"]
+        answer: "santol, abokado, dalandan"
+        why: "Prutas ang santol, abokado at dalandan."
+      - ask: "Aling pangkat ang may **tig-isang** tanim mula sa tatlong sangay?"
+        level: hard
+        choices: ["rosas, gumamela, saging", "kangkong, bayabas, orkidyas", "kangkong, talong, sitaw"]
+        answer: "kangkong, bayabas, orkidyas"
+        why: "Gulay ang kangkong, prutas ang bayabas, at bulaklak ang orkidyas."
+      - ask: "Alin ang tamang tambalan?"
+        level: hard
+        choices: ["pomolohiya at kangkong", "olerikultura at orkidyas", "florikultura at gumamela"]
+        answer: "florikultura at gumamela"
+        why: "Bulaklak ang gumamela. Gulay ang kangkong, at bulaklak ang orkidyas."
+      - ask: "Bakit **hindi** kasama sa tatlong sangay ang pag-aalaga ng itik?"
+        level: hard
+        choices: ["Hindi ito kinakain.", "Maliit ito.", "Hayop ang itik at hindi tanim."]
+        answer: "Hayop ang itik at hindi tanim."
+        why: "Mga tanim lang ang sakop ng paghahalaman."
+  - name: "Kilalanin ang gawain"
+    questions:
+      - ask: "Nagtatanim ng labanos at karot si Mang Tino. Anong sangay ito?"
+        level: easy
+        choices: ["florikultura", "pomolohiya", "olerikultura"]
+        answer: "olerikultura"
+        why: "Gulay ang labanos at karot."
+      - ask: "Nagpaparami ng orkidyas si Aling Cora. Anong sangay ito?"
+        level: easy
+        choices: ["pomolohiya", "florikultura", "olerikultura"]
+        answer: "florikultura"
+        why: "Bulaklak ang orkidyas."
+      - ask: "May mga puno ng rambutan si Mang Lito para sa bunga. Anong sangay ito?"
+        level: easy
+        choices: ["florikultura", "pomolohiya", "olerikultura"]
+        answer: "pomolohiya"
+        why: "Prutas ang rambutan."
+      - ask: "Gusto ni Ella na magtanim ng halamang magpapaganda sa harap ng bahay. Alin ang bagay?"
+        level: easy
+        choices: ["sibuyas", "palay", "gumamela"]
+        answer: "gumamela"
+        why: "Halamang may bulaklak na pampaganda ang gumamela."
+      - ask: "Kailangan ng gulay ang kusina ng paaralan para sa sopas. Alin ang itatanim?"
+        level: easy
+        choices: ["petsay", "santan", "rosas"]
+        answer: "petsay"
+        why: "Gulay ang petsay."
+      - ask: "May binhi si Paolo ng sitaw, okra at petsay. Gusto niyang bigyan ng pangalan ang hardin niya. Alin ang angkop?"
+        level: hard
+        choices: ["Hardin ng Olerikultura", "Hardin ng Florikultura", "Hardin ng Pomolohiya"]
+        answer: "Hardin ng Olerikultura"
+        why: "Gulay ang lahat ng binhi niya."
+      - ask: "Umorder ang simbahan ng mga bulaklak para sa altar. Sino ang dapat lapitan?"
+        level: hard
+        choices: ["ang nag-aalaga ng kalabaw", "ang nagtatanim ng talong", "ang nagtatanim ng krisantemo"]
+        answer: "ang nagtatanim ng krisantemo"
+        why: "Bulaklak ang krisantemo, kaya florikultura ang gawain ng nagtatanim nito."
+      - ask: "Dati, talong ang tanim ni Aling Susan. Ngayon, mga puno ng kalamansi at suha na ang itinatanim niya. Paano nagbago ang sangay niya?"
+        level: hard
+        choices: ["mula sa florikultura, naging pomolohiya", "mula sa olerikultura, naging pomolohiya", "mula sa pomolohiya, naging olerikultura"]
+        answer: "mula sa olerikultura, naging pomolohiya"
+        why: "Gulay ang talong. Prutas ang kalamansi at suha."
+      - ask: "May 3 paso ng rosas, 2 paso ng talong at 4 na paso ng orkidyas si Ben. Ilang paso ang para sa florikultura?"
+        level: hard
+        choices: ["5", "7", "9"]
+        answer: "7"
+        why: "Rosas at orkidyas ang mga bulaklak: 3 + 4 = 7."
+      - ask: "Mainit ang lugar at malawak ang lupa ni Mang Rey. Gusto niyang magbenta ng prutas na maasim kapag hilaw at matamis kapag hinog. Alin ang bagay sa kaniya?"
+        level: hard
+        choices: ["taniman ng rosas", "taniman ng kangkong", "manggahan"]
+        answer: "manggahan"
+        why: "Prutas ang gusto niyang ibenta, at kinakain ang mangga nang hilaw at hinog."

@@ -18,7 +18,7 @@ Nakarinig ka na ng mga awit at tugma. Kaya mong pumalakpak.
 
 ## Explanation
 
-Ang **tugma** ay maikling tula. Masarap itong bigkasin nang sabay-sabay.
+Ang **tugma** ay maikling tula. May mga salita itong magkatunog ang dulo, tulad ng *mata* at *pa*. Masarap itong bigkasin nang sabay-sabay.
 
 Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 
@@ -30,16 +30,18 @@ Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 >
 > maglaro ka pa.
 
+Ang **pantig** ay bahagi ng salita. Ang *kuting* ay may dalawang pantig: ku-ting.
+
 **Paano bibigkasin?**
 
 1. **Makinig** sa buong tugma.
 2. **Ulitin** ang bawat linya.
 3. **Pumalakpak** nang isang beses sa bawat pantig: tu-log-na-ku-ting. Limang palakpak!
-4. **Bigkasin** ang buong tugma, mula una hanggang huli.
+4. **Bigkasin** ang buong tugma, mula sa unang linya hanggang sa huli.
 
 Linawan ang boses para marinig ang bawat salita. Huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
 
-Ibagay ang boses sa tugma. Tulog na ang kuting, kaya marahan ang boses natin.
+Ibagay ang boses sa tugma. Pinatutulog natin ang kuting, kaya marahan ang boses natin.
 
 ## Worked examples
 
@@ -118,12 +120,12 @@ Pakinggan at bigkasin ang tugma.
 **Kaya mo na ba?**
 
 1. Kung may nakalimutan, makinig ulit at subukan.
-2. Marahan ang boses dahil tulog na ang kuting.
+2. Marahan ang boses dahil pinatutulog ang kuting.
 3. Halimbawa: ang tugma tungkol sa palaka
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang tugma. Ulitin ito nang dalawa o tatlong beses bago sumabay ang bata. Hindi pa kailangang basahin ng bata ang mga salita. Sapat nang marinig at mabigkas niya ang mga ito.
+Basahin nang malakas ang tugma. Ulitin ito nang dalawa o tatlong beses bago sumabay ang bata. Hindi pa kailangang basahin ng bata ang mga salita. Sapat nang marinig at mabigkas niya ang mga ito. Sa pagsusulit, basahin nang malakas sa bata ang mga tugma, tanong at pagpipilian.
 
 Bigkasin din ang mga tugmang alam ng inyong pamilya, sa wikang gamit ninyo sa bahay. Maghanap ng ligtas na lugar para lumundag.
 

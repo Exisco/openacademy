@@ -18,7 +18,7 @@ Kaya mo nang pagsamahin ang mga tunog para mabasa ang isang salita. May mga sali
 
 ## Explanation
 
-Ang **sight word** ay salitang nababasa mo agad, sa isang tingin lang. Hindi mo na kailangang tunugin ang bawat letra nito.
+Ang **sight word** ay salitang nababasa mo agad, sa isang tingin lang. Hindi mo na kailangang bigkasin ang tunog ng bawat letra nito.
 
 Maikli ang marami sa mga ito, at madalas lumabas sa mga kuwento. Kapag kilala mo na ang mga ito, mas mabilis at mas madali ang pagbasa.
 
@@ -33,11 +33,11 @@ Basahin ang mga sight word sa ibaba:
 
 1. **Tingnan** ang buong salita.
 2. **Sabihin** ito nang malakas.
-3. **Takpan** ang salita at isipin ang itsura nito.
+3. **Takpan** ang salita at isipin ang hitsura nito.
 4. **Isulat** ito.
 5. **Tingnan** ulit kung tama.
 
-**Mag-ingat sa magkakahawig.** Halos pareho ang itsura ng **kami** at **kama**, pero magkaiba ang basa at kahulugan.
+**Mag-ingat sa magkakahawig.** Halos pareho ang hitsura ng **kami** at **kama**, pero magkaiba ang basa at kahulugan.
 
 ## Worked examples
 
@@ -93,7 +93,7 @@ Hindi nagwawalis ang kama! Tingnan ang huling letra. Ito ay **i**. Ang tamang ba
 2. Hanapin ang sight word na **para** sa pangungusap: "Bumili si Nanay ng bigas para sa hapunan." Pang-ilang salita ito?
 3. Ilang beses lumabas ang **na**? "Gising na si Ate. Kumain na rin siya."
 4. Aling salita ang bagay: "Umuwi kami (dahil, ikaw) gabi na."
-5. Isulat sa maliliit na papel ang limang sight word mula sa talaan. Basahin ang mga ito nang mabilis.
+5. Magpatulong sa nakatatanda sa paggupit ng maliliit na papel. Pumili ng limang sight word mula sa talaan. Isulat ang bawat isa sa isang papel. Basahin ang mga ito nang mabilis.
 
 ## Self-check
 
@@ -123,7 +123,7 @@ Basahin nang malakas.
 
 ## Note for the parent or facilitator
 
-Isulat ang mga salita sa maliliit na papel at tulungan ang bata sa paggamit ng gunting. Ipakita ang isa nang dalawang segundo, saka itago. Ano ang nabasa niya? Limang salita sa isang araw ay sapat na.
+Isulat ang mga salita sa maliliit na papel at tulungan ang bata sa paggamit ng gunting. Ipakita ang isa nang dalawang segundo, saka itago. Ano ang nabasa niya? Sapat na ang limang salita sa isang araw.
 
 Kung mali ang basa, ipakita ulit ang salita at sabay ninyo itong bigkasin. Maglaro ng hanapan: "Hanapin mo ang **para** sa pahinang ito."
 
