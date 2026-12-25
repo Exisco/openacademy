@@ -60,16 +60,16 @@ concepts:
         why: "/m/ /a/ /s/ /a/ ... masa."
   - name: "Ang munting aklat"
     questions:
-      - ask: "Sino ang nasa Pahina 1?"
+      - ask: "Sino ang sumigaw ng \"Oso! Oso!\"?"
         level: easy
         choices: ["si Sami", "si Ama", "si Omi"]
         answer: "si Omi"
-        why: "Sabi sa Pahina 1: \"Si Omi.\""
+        why: "Si Omi ang nakakita ng malaking anino, kaya siya ang sumigaw."
       - ask: "Ano ang isinigaw ni Omi?"
         level: easy
         choices: ["\"Isa! Isa!\"", "\"Oso! Oso!\"", "\"Mais! Mais!\""]
         answer: "\"Oso! Oso!\""
-        why: "Sabi sa Pahina 2: \"Oso! Oso!\""
+        why: "Sabi sa aklat: \"Oso! Oso!\""
       - ask: "Ano si Miso?"
         level: easy
         choices: ["aso", "oso", "pusa"]
@@ -79,7 +79,7 @@ concepts:
         level: easy
         choices: ["\"Isa, Miso!\"", "\"Sama, Miso!\"", "\"Oo, Miso!\""]
         answer: "\"Sama, Miso!\""
-        why: "Sabi sa Pahina 7: \"Sama, Miso!\""
+        why: "Sabi sa aklat: \"Sama, Miso!\""
       - ask: "Aling salita ang tungkol kay Miso?"
         level: easy
         choices: ["maasim", "masama", "maamo"]
@@ -94,13 +94,13 @@ concepts:
         level: hard
         choices: ["\"Oso! Oso!\"", "\"Sama, Miso!\"", "\"Sasama si Miso.\""]
         answer: "\"Oso! Oso!\""
-        why: "Nasa Pahina 2 ang \"Oso! Oso!\" Nasa huli ang dalawa."
+        why: "Sumigaw muna si Omi ng \"Oso! Oso!\" Nasa huli ang dalawa."
       - ask: "Ano ang sabi sa dulo ng aklat?"
-        level: hard
+        level: easy
         choices: ["Aalis ang oso", "Sasama si Miso", "Matutulog si Omi"]
         answer: "Sasama si Miso"
         why: "Sabi sa huling pahina: \"Sasama si Miso.\""
-      - ask: "Akala ni Omi, may oso. Bakit hindi na siya takot ngayon?"
+      - ask: "Akala ni Omi, may oso. Bakit niya nalamang hindi pala ito oso?"
         level: hard
         choices: ["Nakita niyang si Miso ito", "Umalis na ang oso", "May dala siyang mais"]
         answer: "Nakita niyang si Miso ito"
@@ -110,3 +110,8 @@ concepts:
         choices: ["Takot siya kay Miso", "Gusto niyang matulog", "Gusto niyang kasama si Miso"]
         answer: "Gusto niyang kasama si Miso"
         why: "Alaga ni Omi si Miso, at maamo ito. Gusto niya itong isama."
+      - ask: "Alin ang tamang ayos ng kuwento?"
+        level: hard
+        choices: ["Sumama si Miso, saka sumigaw si Omi", "Nakilala ni Omi si Miso, saka sumigaw si Omi", "Sumigaw si Omi, saka niya nakilala si Miso"]
+        answer: "Sumigaw si Omi, saka niya nakilala si Miso"
+        why: "Akala muna ni Omi ay may oso. Pagkatapos, nakita niyang si Miso ito."

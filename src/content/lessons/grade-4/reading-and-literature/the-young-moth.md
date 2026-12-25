@@ -22,21 +22,33 @@ José Rizal is a hero of our country, and he was also a writer. When he was grow
 
 **The Young Moth and the Lamp**
 
+```book
+room: lamp 50 small, woman 25, child 75
 The whole house was asleep, except for José and his mother. One small lamp, filled with coconut oil, lit the room.
+---
+room: child-reading 32, woman 68, lamp 88 small
+José was learning to read from an old Spanish book. He knew only a little Spanish, so he read badly.
+---
+room: woman-reading 40, child 66, lamp 88 small
+His mother took the book. "Listen," she said. "I will read you a story." She read it aloud in Tagalog, so that he would understand. This was the story.
+---
+dark: lamp 80, moth 32 40 big, old-moth 14 65
+A young moth saw a lamp. "How beautiful the light is!" it said.
 
-José was learning to read from an old Spanish book. He knew only a little Spanish, so he read badly. His mother took the book. "Listen," she said. "I will read you a story." She read it aloud in Tagalog, so that he would understand.
-
-> A young moth saw a lamp. "How beautiful the light is!" it said.
->
-> "Stay away from it," said an old moth. "That flame can burn you."
->
-> But the young moth could think only of the light. It flew closer and closer.
-
+"Stay away from it," said an old moth. "That flame can burn you."
+---
+dark: lamp 65, moth 45 45 big
+But the young moth could think only of the light. It flew closer and closer.
+---
+room: child-sad 22, lamp 65, moth 48 50, moth 84 60 small, moth 82 30 small
 As José listened, he watched the lamp. Real moths were circling it, just like in the story. Then one moth flew too close. The flame burned its wings. It fell into the oil and lay still.
-
+---
+room: woman 40, child-sad 62, lamp 88 small
 "Do not be like the young moth," his mother told him. "Listen to me, or you may get burned too."
-
+---
+room: child-in-bed 50
 José lay awake for a long time. He felt sorry for the moth, but he did not blame it. The light really was beautiful. Many years later, he still remembered that night.
+```
 
 **Finding the reason**
 
@@ -123,6 +135,8 @@ Look for a clue. Does the story say she was angry about the lamp? It does not. P
 3. Answers will differ. Check that the reason is clear.
 
 ## Note for the parent or facilitator
+
+The whole story is in this lesson, so no other book is needed. You can also print only the story, for a child without a phone or computer.
 
 Read the story aloud once, then let the child read it. Talk about it as you would about a film. Ask "Why do you think so?" and "Where does the story say that?" There can be more than one good answer.
 

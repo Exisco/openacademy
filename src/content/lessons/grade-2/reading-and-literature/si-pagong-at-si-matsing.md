@@ -28,37 +28,48 @@ Sinasabi ng mga bantas kung paano magbasa.
 | Tandang padamdam **!** | Basahin nang may matinding damdamin, tulad ng tuwa, galit o gulat. |
 | Panipi **" "** | May nagsasalita. Gamitin ang boses niya. |
 
-Pakinggan muna ang kuwento. Pagkatapos, ikaw naman ang magbasa.
+Narito ang buong kuwento. Pakinggan muna ito. Pagkatapos, ikaw naman ang magbasa.
 
 **Si Pagong at si Matsing**
 
+```book
+river: turtle 11 small, monkey 30 small, banana-floating 70 1
 Isang umaga, may nakitang puno ng saging sina Pagong at Matsing. Lumulutang ito sa ilog.
-
+---
+day: monkey 15, banana-top 38, banana-bottom 62, turtle 86 flip
 "Hatiin natin!" sabi ni Matsing. "Akin ang itaas. Ang ganda ng mga dahon!"
 
 "Sige," sabi ni Pagong. "Akin ang ibaba. May ugat ito."
-
+---
+day: monkey 15, banana-wilted 38, banana-plant 64, turtle 86 flip
 Itinanim nila ang mga hati nila. Nalanta ang tanim ni Matsing, dahil wala itong ugat. Tumubo ang tanim ni Pagong. Ang dami nitong bunga!
-
+---
+day: turtle 20, banana-plant 55, monkey 85 flip
 "Hindi ako marunong umakyat," sabi ni Pagong. "Matsing, tutulungan mo ba ako?"
-
+---
+day: turtle 20, banana-plant 65, monkey 60 38
 Umakyat si Matsing. Kumain siya nang kumain.
 
 "Bigyan mo naman ako!" sabi ni Pagong.
 
 "Ayaw ko!" sagot ni Matsing. "Akin lahat ito!"
-
+---
+day: turtle 18, banana-empty 65, monkey-asleep 60 38, thorns 65
 Naubos ni Matsing ang saging. Nakatulog siya sa puno. Naglagay si Pagong ng matitinik na sanga sa ibaba.
-
+---
+day: monkey-angry 25, turtle 53, box 83
 "Aray!" sigaw ni Matsing pagbaba niya. Hinuli niya si Pagong. "Ikukulong kita sa kahon!"
-
+---
+river: turtle 11 small, monkey-angry 31 small flip
 "Sige," sabi ni Pagong. "Gusto ko sa kahon. Huwag mo lang akong itapon sa ilog!"
 
 "Ah, takot ka sa ilog?" sabi ni Matsing. "Doon kita itatapon!"
-
+---
+river: monkey-angry 20, turtle-swimming 72 3
 Plas! Lumangoy si Pagong at tumawa.
 
 "Salamat, Matsing!" sabi niya. "Sa ilog ako nakatira!"
+```
 
 ## Worked examples
 
@@ -80,7 +91,7 @@ May **?** sa dulo. Nagtatanong si Pagong. Pataasin ang boses sa dulo.
 
 Basahin: "Akin lahat ito!"
 
-May **!** sa dulo. Ano ang damdamin ni Matsing? Sakim siya at ayaw magbigay.
+May **!** sa dulo. Ano ang damdamin ni Matsing? Galit siya at ayaw magbigay.
 
 Basahin ito nang malakas at matapang.
 
@@ -100,7 +111,7 @@ Hanapin ang mali.
 
 Ganito ang basa ni Nilo: Lumangoy ... si ... Pagong ... at ... tumawa.
 
-Huminto siya sa bawat salita. Pagsamahin ang mga salitang magkasama:
+Huminto siya sa bawat salita. Basahin nang tuloy-tuloy ang mga salitang magkakasama:
 
 **Lumangoy si Pagong** ... **at tumawa.**
 
@@ -144,6 +155,8 @@ Pagkatapos, sagutin ang mga ito.
 ## Note for the parent or facilitator
 
 Basahin muna ang kuwento nang malakas, na may boses ang bawat tauhan. Kapag ang bata na ang nagbabasa, hayaan muna siyang tapusin ang pangungusap bago mo siya tulungan.
+
+Nasa araling ito ang buong kuwento, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento para sa batang walang telepono.
 
 Hindi paligsahan sa bilis ang pagbasa. Maganda ang basa kung naiintindihan ng nakikinig ang kuwento. Puwede kayong maghati: ikaw si Matsing, siya si Pagong.
 

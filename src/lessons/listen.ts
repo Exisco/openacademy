@@ -8,6 +8,17 @@ import { chooseVoice, speechChunks } from './speech';
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const note = document.getElementById('listen-note')!;
 const buttons = [...article.querySelectorAll<HTMLButtonElement>('[data-listen]')];
+/** In a story book, each page has a button too, so a child can hear one page again. */
+const pageButtons = [...article.querySelectorAll<HTMLElement>('.book-page')].map((page) => {
+  const button = buttons[0].cloneNode(true) as HTMLButtonElement;
+  button.addEventListener('click', () => {
+    const reading = button.hasAttribute('data-reading-now');
+    stopListening();
+    if (!reading) read(button, linesIn(page, 'p'));
+  });
+  page.append(button);
+  return button;
+});
 const language = article.dataset.language as 'en' | 'fil';
 const rate = { early: 0.8, middle: 0.9, upper: 1 }[article.dataset.reading as 'early' | 'middle' | 'upper'];
 // Missing in some in-app browsers.
@@ -23,8 +34,8 @@ let staysOn = false;
 
 type Line = { block: HTMLElement; text: string };
 
-function linesIn(part: HTMLElement): Line[] {
-  const blocks = [...part.querySelectorAll<HTMLElement>('h2, .lesson-text :is(p, li, tr, h3, h4), .exam-choices p')].filter(
+function linesIn(part: HTMLElement, what = 'h2, .lesson-text :is(p, li, tr, h3, h4), .exam-choices p'): Line[] {
+  const blocks = [...part.querySelectorAll<HTMLElement>(what)].filter(
     // An item's own paragraphs are read with the item. Folded answers are not read out.
     (block) => !block.parentElement!.closest('li') && (block.checkVisibility?.() ?? block.offsetParent !== null),
   );
@@ -71,7 +82,7 @@ export function stopListening() {
   turn++;
   speech?.cancel();
   article.querySelector('.being-read')?.classList.remove('being-read');
-  for (const button of buttons) button.removeAttribute('data-reading-now');
+  for (const button of [...buttons, ...pageButtons]) button.removeAttribute('data-reading-now');
 }
 
 function read(button: HTMLButtonElement, lines: Line[]) {
@@ -124,7 +135,7 @@ article.querySelector<HTMLDetailsElement>('[data-step] .answers')?.addEventListe
 
 function findVoice() {
   voice = speech && chooseVoice(speech.getVoices(), language);
-  for (const button of buttons) button.hidden = !voice;
+  for (const button of [...buttons, ...pageButtons]) button.hidden = !voice;
   if (voice) {
     // Android lists Filipino even when its voice isn't installed, then reads in English. Pages can't detect that.
     const mayBeMissing = language === 'fil' && /Android/.test(navigator.userAgent);

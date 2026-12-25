@@ -77,6 +77,22 @@ This subject is ours, not DepEd's. It adds story books and poems to the DepEd su
 
 Use a new story, a retelling in new words, or a text whose copyright has ended in the Philippines, which is 50 years after the year its author died. An old folk tale is free to retell, but a modern book's wording of it isn't. In the note for adults, say where the story comes from.
 
+**The screen is the book.** A child may have no other book, so the whole story goes inside the lesson, page by page, and `npm test` checks it. Put the title in bold on its own line, then a `book` block. A line of three dashes starts a new page. The first line of each page is its picture, and the rest is what the child reads:
+
+````
+```book
+night: child 25
+Si Omi.
+---
+night: child-scared 25, bear-shadow 70
+"Oso! Oso!"
+```
+````
+
+`src/lessons/scenes.ts` lists the places and characters, and says how to place them. Add a drawing there when a story needs a new one, with its name in English and Filipino. Each page gets its number and a Listen button by itself, and the lesson page gets a button that prints only the story. Don't send a child to a page number in the exam, because the book isn't on that screen.
+
+For a long work, such as a novel, retell a scene of one or two pages that makes sense without the rest.
+
 ### Add a video to a lesson
 
 A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository. Only maintainers can [upload to the OpenAcademy channel](docs/MAINTAINING.md#upload-a-lesson-video).

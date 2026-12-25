@@ -58,6 +58,16 @@ concepts:
         choices: ["Umakyat si Matsing / sa puno.", "Umakyat si / Matsing sa / puno.", "Umakyat / si / Matsing / sa / puno."]
         answer: "Umakyat si Matsing / sa puno."
         why: "Magkasama ang \"Umakyat si Matsing\", at magkasama ang \"sa puno\"."
+      - ask: "Sinabi ni Matsing: \"Akin lahat ito!\" Anong boses ang bagay dito?"
+        level: easy
+        choices: ["malakas at matapang", "mahina at mahiyain", "inaantok"]
+        answer: "malakas at matapang"
+        why: "May ! ito, at ayaw magbigay ni Matsing."
+      - ask: "Basahin: \"Aray!\" sigaw ni Matsing. \"Sige,\" sabi ni Pagong. Paano magkaiba ang basa sa dalawa?"
+        level: hard
+        choices: ["Pareho silang pabulong", "Pasigaw si Matsing, at mahinahon si Pagong", "Mahinahon si Matsing, at pasigaw si Pagong"]
+        answer: "Pasigaw si Matsing, at mahinahon si Pagong"
+        why: "Sumigaw si Matsing dahil nasaktan siya. Walang ! sa sinabi ni Pagong, kaya mahinahon ito."
   - name: "Sino at bakit?"
     questions:
       - ask: "Alin ang kinuhang hati ni Matsing?"
@@ -90,10 +100,10 @@ concepts:
         choices: ["May dahon ito", "Mas malaki ito", "May ugat ito"]
         answer: "May ugat ito"
         why: "Kinuha ni Pagong ang ibaba, na may ugat."
-      - ask: "Paano kung ang ibaba ang kinuha ni Matsing?"
+      - ask: "Ano kaya ang mangyayari sa tanim ni Matsing kung ang ibaba ang kinuha niya?"
         level: hard
-        choices: ["Tutubo ang tanim niya", "Malalanta ang tanim niya", "Lulutang ang tanim niya"]
-        answer: "Tutubo ang tanim niya"
+        choices: ["Tutubo ito", "Malalanta ito", "Lulutang ito"]
+        answer: "Tutubo ito"
         why: "May ugat ang ibaba, kaya tutubo ito."
       - ask: "Bakit sinabi ni Pagong na gusto niya sa kahon?"
         level: hard

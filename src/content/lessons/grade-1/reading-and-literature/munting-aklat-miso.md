@@ -28,41 +28,35 @@ Pagsamahin ang mga tunog para makabasa.
 boxes o-so
 ```
 
-Handa ka na sa munting aklat. Ituro ang bawat salita habang nagbabasa.
+Handa ka na! Narito ang buong munting aklat. Ituro ang bawat salita habang nagbabasa.
 
 **Si Omi at si Miso**
 
-*Pahina 1*
-
+```book
+night: house 80, child 30
 Si Omi.
-
-*Pahina 2*
-
+---
+night: child-scared 25, bear-shadow 70
 "Oso! Oso!"
-
-*Pahina 3*
-
+---
+night: child-scared 25, dog 68 flip, bush 72
 Oso?
-
-*Pahina 4*
-
+---
+night: child-waving 30, dog 68 flip
 Si Miso!
-
-*Pahina 5*
-
+---
+night: dog 50 big
 Aso si Miso.
-
-*Pahina 6*
-
+---
+night: child 38, dog 62 flip, heart 51 55
 Maamo si Miso.
-
-*Pahina 7*
-
+---
+night: house 82, child-waving 46, dog 18
 "Sama, Miso!"
-
-*Pahina 8*
-
+---
+night: house 82, child 58, dog 34
 Sasama si Miso.
+```
 
 **Tapos na ang aklat. Nabasa mo ito!**
 
@@ -142,7 +136,7 @@ Gumawa ng sarili mong munting aklat.
    - "Oso! Oso!"
    - Si Miso!
    - Sasama si Miso.
-3. Iguhit ang nangyari sa bawat bahagi.
+3. Pumili ng isang bahagi at iguhit ang nangyari. Puwedeng ituloy bukas ang iba pang guhit.
 4. Basahin ang aklat mo sa isang kasama sa bahay.
 
 ## Self-check
@@ -170,7 +164,9 @@ Gumawa ng sarili mong munting aklat.
 
 ## Note for the parent or facilitator
 
-Bago magbasa, ikuwento ito: "Madilim na. May nakita si Omi na malaking anino. Ano kaya iyon?" Hayaang ang bata ang bumasa sa aklat.
+Bago magbasa, ikuwento ito: "Madilim na. May nakita si Omi na malaking anino. Ano kaya iyon?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng mga panuto, mga tanong at mga pagpipilian.
+
+Nasa araling ito ang buong aklat, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento para sa batang walang telepono.
 
 Sabihin ang tunog ng letra at hindi ang pangalan nito. Ang tunog ng m ay "mmm". Kung nahirapan ang bata, sabay ninyong sabihin ang bawat tunog, saka pagsamahin.
 

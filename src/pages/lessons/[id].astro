@@ -1,4 +1,5 @@
 ---
+import '../../styles/book.css';
 import Base from '../../layouts/Base.astro';
 import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
@@ -33,9 +34,9 @@ const level = getLevel(plan.level);
 const { language, to, say } = speak(Astro.url);
 const subject = subjectIn(language, plan.subject);
 const page = say({
-  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', print: 'Print this lesson' },
-  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', print: 'I-print ang araling ito' },
-  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', print: 'I-print kining leksyona' },
+  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson' },
+  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito' },
+  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona' },
 });
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
@@ -106,6 +107,7 @@ const reviewed = facts.review.status === 'approved';
       {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
+    {!isDemo && html('explanation').includes('class="book"') && <button class="no-print btn btn-ghost mt-3" type="button" id="print-story"><Icon name="book" />{page.story}</button>}
     <Contribute compact level={level} />
     </div>
   </article>

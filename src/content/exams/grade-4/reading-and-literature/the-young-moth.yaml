@@ -49,7 +49,7 @@ concepts:
         answer: "Listen when someone warns him"
         why: "The young moth did not listen to the warning, and it was in danger."
       - ask: "Why did José not blame the moth?"
-        level: hard
+        level: easy
         choices: ["He also found the light beautiful", "He had told it to fly there", "He did not see what happened"]
         answer: "He also found the light beautiful"
         why: "José thought that the light really was beautiful, so he understood the moth."
@@ -58,6 +58,11 @@ concepts:
         choices: ["He wanted to keep the fish dry", "He was racing with a friend", "He was afraid of the fish"]
         answer: "He wanted to keep the fish dry"
         why: "Dark clouds are a clue that rain is coming. Rain would wet the fish."
+      - ask: "Read this.\n\n> Lina heard the school bell. She put her half-eaten mango in her bag and ran.\n\nWhy did Lina most likely run?"
+        level: hard
+        choices: ["She did not like the mango", "She did not want to be late", "She was looking for her bag"]
+        answer: "She did not want to be late"
+        why: "The bell is a clue that class was starting. She did not even finish her mango."
   - name: "Use a clue"
     questions:
       - ask: "Which words show that the young moth liked the lamp?"
@@ -111,7 +116,7 @@ concepts:
         answer: "She looked at it for a long time"
         why: "Looking at something for a long time is a sign of wanting it."
       - ask: "Amina says, \"I understand the moth.\" Which clue supports her best?"
-        level: hard
+        level: easy
         choices: ["The house was asleep", "The light really was beautiful", "The book was old"]
         answer: "The light really was beautiful"
         why: "The beautiful light explains why the moth went near it."
@@ -120,3 +125,8 @@ concepts:
         choices: ["Omar was angry with Nanay", "Omar wanted to go back to sleep", "Omar wanted to surprise Nanay"]
         answer: "Omar wanted to surprise Nanay"
         why: "He did the work early, then smiled and kept quiet. These are clues of a happy surprise."
+      - ask: "Read this.\n\n> Jun said that the dark did not scare him. He held his sister's hand tightly all the way home.\n\nWhich clue shows how Jun really felt?"
+        level: hard
+        choices: ["He walked home", "He said that he was not scared", "He held his sister's hand tightly"]
+        answer: "He held his sister's hand tightly"
+        why: "What Jun did shows that the dark scared him, even though he said that it did not."

@@ -130,5 +130,13 @@ addEventListener('beforeprint', () => {
   wasOpen = answers.open;
   answers.open = true;
 });
-addEventListener('afterprint', () => (answers.open = wasOpen));
+addEventListener('afterprint', () => {
+  answers.open = wasOpen;
+  delete article.dataset.print;
+});
 document.getElementById('print')?.addEventListener('click', () => print());
+/** Only the story book, to copy for children without a phone or computer. */
+document.getElementById('print-story')?.addEventListener('click', () => {
+  article.dataset.print = 'story';
+  print();
+});
