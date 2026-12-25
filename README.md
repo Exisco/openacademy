@@ -95,7 +95,7 @@ Don't do this yet. Teachers can't save a lesson until story 6.3 in [the plan](do
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
 1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
-2. In `wrangler.jsonc`, change `EMAIL_FROM` to an address at that domain, and merge it. With Resend's test address, emails reach only the owner of the Resend account.
+2. Check that `EMAIL_FROM` in `wrangler.jsonc` is an address at that domain. It is `login@openacademy.xcisco.net` now. If you use another domain, change it and merge that first.
 3. In Resend, create an API key with **Sending access** to that domain only.
 4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
 5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
