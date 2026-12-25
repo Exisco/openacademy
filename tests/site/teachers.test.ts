@@ -1,6 +1,6 @@
 /** Runs the teacher accounts with Cloudflare's own server and a new, empty database on this computer. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getMigrations } from 'better-auth/db/migration';
@@ -414,11 +414,13 @@ describe('floods', () => {
   });
 });
 
+const full = Object.fromEntries(Object.keys(emptyParts()).map((key) => [key, 'Text']));
+const draft = { planId: 'make-ten', status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(), savedBy: 'phone' };
+const sent = { ...draft, status: 'submitted', materials: 'Paper', parts: full };
+const readAll = async (browser: Browser): Promise<SavedDraft[]> => (await browser.send('GET', 'drafts')).json();
+
 describe('drafts', () => {
-  const full = Object.fromEntries(Object.keys(emptyParts()).map((key) => [key, 'Text']));
-  const draft = { planId: 'make-ten', status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(), savedBy: 'phone' };
-  const sent = { ...draft, status: 'submitted', materials: 'Paper', parts: full };
-  const read = async (browser: Browser): Promise<SavedDraft[]> => (await browser.send('GET', 'drafts')).json();
+  const read = async (browser: Browser) => (await readAll(browser)).map(({ note, ...rest }) => (expect(note).toBeNull(), rest));
 
   it('started on one device open on another', async () => {
     const phone = await loggedIn('ana');
@@ -590,6 +592,60 @@ describe('npm run accounts', () => {
     expect(await ana.session()).toMatchObject({ teacher: { uid: 'ana' } });
     expect(() => run('login-link', 'nobody@example.com')).toThrow(/No one has an account/);
   }, 30_000);
+});
+
+describe('npm run admin', () => {
+  // A folder of its own, because collecting a lesson writes files.
+  const folder = join(state, 'copy');
+  const run = (...args: string[]) => execFileSync('node', [join(process.cwd(), 'scripts/admin.mjs'), ...args, '--local', '--persist-to', state], { cwd: folder, encoding: 'utf8', stdio: 'pipe' });
+  beforeAll(() => {
+    mkdirSync(join(folder, 'src/content/contributors'), { recursive: true });
+    writeFileSync(join(folder, 'src/content/contributors/maria.yaml'), '');
+  });
+
+  it('returns a lesson with a note, which only its teacher sees', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    for (const teacher of [ana, cora]) await teacher.post('drafts', sent);
+    const note = "Don't say \"heavy\"; say 'mass'.\nThe answer to 2 is 7 -- not 8.";
+    expect(run('return', 'make-ten', ' Ana@example.com', note)).toContain('ana@example.com can change this lesson again');
+    expect(await readAll(ana)).toEqual([{ ...sent, status: 'draft', note }]);
+    expect(await readAll(cora)).toMatchObject([{ status: 'submitted', note: null }]);
+    // The teacher can't change the note, and it stays for the next reviewer.
+    expect(await ana.post('drafts', { ...sent, note: 'Perfect' })).toBe(204);
+    expect(await readAll(ana)).toMatchObject([{ status: 'submitted', note }]);
+    expect(run('drafts')).toMatch(/make-ten.*ana@example\.com.*yes[^]*make-ten.*cora@example\.com.*no|cora@example\.com.*no[^]*ana@example\.com.*yes/);
+  }, 30_000);
+
+  it('needs a note, and a lesson that is waiting', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', { ...sent, status: 'draft' });
+    expect(run('drafts')).toContain('No lesson is waiting');
+    for (const [args, message] of [
+      [['return', 'make-ten', 'ana@example.com', ' '], /Say what to fix/],
+      [['return', 'make-ten', 'ana@example.com', 'x'.repeat(2001)], /under 2000/],
+      [['return', 'make-ten', 'ana@example.com', 'Fix it'], /No lesson like that/],
+      [['return', 'no-such-lesson', 'ana@example.com', 'Fix it'], /is not a lesson/],
+      [['read', 'make-ten'], /No lesson like that/],
+    ] as const) expect(() => run(...args), args.join(' ').slice(0, 60)).toThrow(message);
+    expect(await readAll(ana)).toMatchObject([{ status: 'draft', note: null }]);
+  }, 60_000);
+
+  it('shows a lesson, and saves it as a file with an exam to fill in', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    await ana.post('drafts', { ...sent, parts: { ...full, explanation: "It's 10.\u001b[2J\n## Mine" } });
+    await cora.post('drafts', sent);
+    expect(() => run('read', 'make-ten')).toThrow(/More than one teacher/);
+    const shown = run('read', 'make-ten', 'ana@example.com');
+    expect(shown).toContain("It's 10.[2J\n### Mine");
+    expect(shown).not.toContain('\u001b');
+    expect(() => run('collect', 'make-ten', '../maria', 'ana@example.com')).toThrow(/Name the writer/);
+    run('collect', 'make-ten', 'maria', 'ana@example.com');
+    const place = 'grade-1/mathematics/make-ten';
+    const lesson = readFileSync(join(folder, `src/content/lessons/${place}.md`), 'utf8');
+    expect(lesson).toMatch(/^---\nplan: make-ten\nminutes: 15\nmaterials: "Paper"\nauthor: maria\naiUse: none\nreview:\n  status: pending\n---/);
+    expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
+    expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
+  }, 60_000);
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {

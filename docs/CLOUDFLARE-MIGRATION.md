@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4) and drafts (story 6.3) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -80,7 +80,7 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
 | `tries` | `key`, `n`, `ends_at` | Counts for the limits. `key` is a hash with the session secret, so no internet address is stored. Deleted within a day after the hour or day ends |
-| `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `saved_by`, `updated_at` | One per teacher and plan. `saved_by` is a random code for the open page that saved last |
+| `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `saved_by`, `updated_at`, `note` | One per teacher and plan. `saved_by` is a random code for the open page that saved last. `note` says what to fix in a returned lesson |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
 
@@ -199,7 +199,7 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
 4. Keep the forms in `Account.tsx`, without the passwords. (Done.)
 5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
-6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
+6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. (Done. `return` now needs a note, and `read` is new.) The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
 
@@ -220,7 +220,7 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 ### Phase 5: remove Firebase
 
 1. Delete `firebase.json` and `firestore.rules`.
-2. Remove `firebase`, `firebase-admin`, `firebase-tools` and `@firebase/rules-unit-testing`.
+2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`.
 3. Update `README.md`, `.env.example` and the privacy page.
 4. Delete the service account key, then the Firebase project.
 

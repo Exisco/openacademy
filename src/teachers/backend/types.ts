@@ -66,6 +66,8 @@ export interface Draft {
   materials: string;
   aiUse: AiUse;
   parts: LessonParts;
+  /** What to fix, from the person who returned it. The teacher can't change this. */
+  note?: string | null;
 }
 
 /** `savedBy` is a random code for the open page that saved it last. */

@@ -42,7 +42,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "firebase": "^13.5.1",
-    "firebase-admin": "^14.7.0",
     "firebase-tools": "^16.0.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
