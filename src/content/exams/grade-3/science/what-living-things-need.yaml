@@ -9,78 +9,161 @@ concepts:
   - name: "Name the need"
     questions:
       - ask: "A bird builds a nest. Which need does the nest give?"
+        level: easy
         choices: ["water", "shelter", "air"]
         answer: "shelter"
         why: "A nest is a safe place to live. It is a shelter."
       - ask: "A goat eats leaves. Which need is this?"
+        level: easy
         choices: ["food", "shelter", "air"]
         answer: "food"
         why: "Leaves are food for the goat. Food gives it energy to move and grow."
       - ask: "A dog breathes fast after running. Which need is this?"
+        level: easy
         choices: ["food", "shelter", "air"]
         answer: "air"
         why: "The dog breathes in air."
       - ask: "A crab hides in a hole in the sand. Which need does the hole give?"
+        level: hard
         choices: ["food", "shelter", "water"]
         answer: "shelter"
         why: "The hole keeps the crab safe from danger. It is a shelter."
       - ask: "A carabao drinks from the river. Which need is this?"
+        level: easy
         choices: ["water", "shelter", "air"]
         answer: "water"
         why: "The carabao drinks water to stay alive."
       - ask: "A monkey picks a ripe banana and eats it. Which need is this?"
+        level: easy
         choices: ["shelter", "air", "food"]
         answer: "food"
         why: "The banana is food for the monkey."
+      - ask: "Ana gives her hen corn to eat. Which need is this?"
+        level: hard
+        choices: ["shelter", "food", "air"]
+        answer: "food"
+        why: "Corn is food for the hen."
+      - ask: "A snail pulls its body into its shell when it is in danger. Which need does the shell give?"
+        level: hard
+        choices: ["water", "food", "shelter"]
+        answer: "shelter"
+        why: "The shell protects the snail. It works as a shelter."
+      - ask: "Rain falls on dry soil, and the roots of the grass take it in. Which need is this?"
+        level: hard
+        choices: ["water", "shelter", "food"]
+        answer: "water"
+        why: "Rain is water. Roots take it in."
+      - ask: "A whale swims in the sea, but it comes up to the top to breathe. Which need is this?"
+        level: hard
+        choices: ["food", "air", "shelter"]
+        answer: "air"
+        why: "A whale breathes the air above the water."
+      - ask: "A fish tank has a small pump that makes bubbles. Which need does it help to give?"
+        level: hard
+        choices: ["food", "shelter", "air"]
+        answer: "air"
+        why: "The bubbles mix air into the water, and fish use it."
   - name: "How living things get what they need"
     questions:
       - ask: "How do most plants take in water?"
+        level: easy
         choices: ["Through their flowers", "Through their roots", "Through their fruits"]
         answer: "Through their roots"
         why: "Plants take in water from the soil through their roots."
       - ask: "How do fish get air?"
+        level: hard
         choices: ["They use the air mixed in the water", "They do not need air", "They get it from the sand"]
         answer: "They use the air mixed in the water"
         why: "Air is mixed in the water, and fish use it."
       - ask: "What do plants use to make their own food?"
+        level: hard
         choices: ["Stones, sand and wind", "Leaves from other plants", "Sunlight, water and air"]
         answer: "Sunlight, water and air"
         why: "Plants make their own food using sunlight, water and air."
       - ask: "When do you breathe air?"
+        level: easy
         choices: ["Only when you run", "All day and all night", "Only when you are awake"]
         answer: "All day and all night"
         why: "You breathe air all the time, even when you sleep."
       - ask: "Why do animals need food?"
+        level: hard
         choices: ["It gives them energy to move and grow", "It keeps the rain away", "It helps them hide"]
         answer: "It gives them energy to move and grow"
         why: "Food gives energy to move and grow."
       - ask: "What does a good shelter do?"
+        level: easy
         choices: ["It makes food", "It gives sunlight", "It protects from rain, heat and danger"]
         answer: "It protects from rain, heat and danger"
         why: "A shelter is a safe place to live. It protects from rain, heat and danger."
+      - ask: "What do carabaos and goats eat?"
+        level: easy
+        choices: ["plants", "stones", "sunlight"]
+        answer: "plants"
+        why: "Carabaos and goats eat grass and leaves."
+      - ask: "Where can a bird find shelter?"
+        level: easy
+        choices: ["in a spoon", "in a nest", "in the soup"]
+        answer: "in a nest"
+        why: "A nest is a safe place for a bird and its eggs."
+      - ask: "How is a plant's food different from a goat's food?"
+        level: hard
+        choices: ["A plant eats grass", "A goat makes its own food", "A plant makes its own food"]
+        answer: "A plant makes its own food"
+        why: "Plants use sunlight, water and air to make food. Goats must eat."
+      - ask: "Why do people need shelter?"
+        level: hard
+        choices: ["It protects us from rain, heat and danger", "It gives us energy to run", "It helps us breathe"]
+        answer: "It protects us from rain, heat and danger"
+        why: "A house keeps us safe and dry."
   - name: "Living or not living"
     questions:
       - ask: "Which one is a living thing?"
+        level: easy
         choices: ["a stone", "a mango tree", "a chair"]
         answer: "a mango tree"
         why: "A mango tree grows and needs air, water and food. A stone and a chair do not."
       - ask: "Which one is **not** a living thing?"
+        level: easy
         choices: ["a spoon", "a chicken", "a gumamela plant"]
         answer: "a spoon"
         why: "A spoon does not breathe, eat or grow."
       - ask: "Ana puts a plant in a dark box and gives it no water. What will happen after a long time?"
+        level: hard
         choices: ["It will grow faster", "Nothing will change", "It will get weak and may die"]
         answer: "It will get weak and may die"
         why: "The plant needs water, and it needs sunlight to make its food."
       - ask: "Which list names four things that living things need?"
+        level: hard
         choices: ["air, food, toys, water", "air, food, water, shelter", "food, water, shelter, money"]
         answer: "air, food, water, shelter"
         why: "Living things need air, food, water and shelter."
       - ask: "Ben says a stone is a living thing. Why is he wrong?"
+        level: hard
         choices: ["A stone does not breathe, eat or grow", "A stone is too small", "A stone is hard to find"]
         answer: "A stone does not breathe, eat or grow"
         why: "Living things breathe, need food and grow. A stone does none of these."
       - ask: "Which of these grows and needs water and food?"
+        level: easy
         choices: ["a ball", "a bag", "a kitten"]
         answer: "a kitten"
         why: "A kitten is a living thing. A ball and a bag are not."
+      - ask: "Which one needs food and water?"
+        level: easy
+        choices: ["a cup", "a rock", "a cat"]
+        answer: "a cat"
+        why: "A cat is a living thing."
+      - ask: "Which group has only living things?"
+        level: easy
+        choices: ["a dog, a tree, a child", "a dog, a chair, a child", "a tree, a stone, a cup"]
+        answer: "a dog, a tree, a child"
+        why: "All three grow and need air, food and water."
+      - ask: "A toy robot moves and makes sounds. Is it a living thing?"
+        level: hard
+        choices: ["Yes, because it moves", "No, because it does not grow or need food", "Yes, because it makes sounds"]
+        answer: "No, because it does not grow or need food"
+        why: "Moving is not enough. A living thing grows and needs air, food and water."
+      - ask: "A fish jumps out of its bowl onto the floor. Why is it in danger?"
+        level: hard
+        choices: ["It has no toys", "The floor is too clean", "It can't use the air outside the water"]
+        answer: "It can't use the air outside the water"
+        why: "Most fish can only use the air that is mixed in the water."

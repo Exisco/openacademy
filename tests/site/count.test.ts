@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import type { Env } from '../../src/api/worker';
+import { drawExam } from '../../src/exams/drawing';
 import type { ExamKey } from '../../src/exams/key';
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
@@ -110,6 +111,17 @@ describe('a finished exam', () => {
     expect(kept).toHaveLength(total);
     for (const [place, choice] of sent.answers) expect(kept).toContainEqual({ exam, question: questions[place].id, lesson: 'finished', first: 1, choice, times: 2 });
   });
+
+  it('is accepted whichever questions were drawn, for every lesson', async () => {
+    for (const id of exams.filter((e) => keyOf(e).each)) {
+      const { each, questions } = keyOf(id);
+      const hard = [...readFileSync(`dist/exams/${id}/index.html`, 'utf8').matchAll(/data-level="(easy|hard)"/g)].map((m) => m[1] === 'hard');
+      expect(hard).toHaveLength(questions.length);
+      const concepts = [...new Set(questions.map((q) => q.concept))].map((c) => questions.flatMap((q, place) => (q.concept === c ? [place] : [])));
+      const answers = drawExam(concepts, each!, [], hard).map((place) => [place, questions[place].right]);
+      expect([id, (await finish(tryOf(id, { answers }))).status]).toEqual([id, 204]);
+    }
+  }, 60_000);
 
   it('keeps a later try, a wrong answer and a missing answer apart', async () => {
     const sent = tryOf(exam, { before: 3, lessons: ['none'] });

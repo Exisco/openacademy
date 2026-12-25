@@ -1,14 +1,16 @@
 /**
  * One practice exam is one YAML file in src/content/exams: a pool of questions grouped by
  * concept. There are two kinds.
- * - A lesson exam names its lesson once, in `plan`. Each try draws `each` questions from
- *   every concept, so a child who tries again meets new ones.
+ * - A lesson exam names its lesson once, in `plan`, and is a bank of easy and hard questions.
+ *   Each try draws `each` questions from every concept, some of each level, so every try is about
+ *   as hard as the last and a child who tries again meets new ones.
  * - A mixed exam covers several lessons. Every concept names its own lesson, and each try
  *   asks all the questions.
  * Grade, subject, language and competencies come from src/curriculum/catalogue.ts.
  */
 import { z } from 'astro/zod';
 import { plannedLessons } from '../curriculum/catalogue';
+import { perLevel } from './drawing';
 import { credits } from '../lessons/credits';
 
 const plan = z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts');
@@ -17,6 +19,8 @@ const question = z
   .object({
     /** Lesson Markdown, pictures included. */
     ask: z.string().min(1),
+    /** Easy: one step, straight from the lesson. Hard: more steps, bigger numbers, or a new situation. Lesson exams need it. */
+    level: z.enum(['easy', 'hard']).optional(),
     choices: z.array(z.string().min(1)).min(2).max(5),
     /** The right choice, word for word. */
     answer: z.string(),
@@ -32,7 +36,7 @@ const concept = z
     /** What the child practises, in the exam's language. A mixed exam uses the lesson's title. */
     name: z.string().min(1).optional(),
     plan: plan.optional(),
-    questions: z.array(question).min(1).max(20),
+    questions: z.array(question).min(1).max(40),
   })
   .strict();
 
@@ -48,12 +52,21 @@ const lessonExam = z
   .object({
     plan,
     ...facts,
-    each: z.number().int().min(1).max(5),
+    /** At least one easy and one hard question. */
+    each: z.number().int().min(2).max(5),
     concepts: z.array(concept.refine((c) => c.name && !c.plan, 'A lesson exam gives each concept a name, and the lesson once at the top')).min(2).max(4),
   })
   .strict()
-  // Three tries' worth, or trying again would bring the same questions back at once.
-  .refine((exam) => exam.concepts.every((c) => c.questions.length >= exam.each * 3), 'Write at least three times `each` questions for every concept')
+  .superRefine((exam, context) =>
+    exam.concepts.forEach((c, i) => {
+      const report = (message: string) => context.addIssue({ code: 'custom', path: ['concepts', i, 'questions'], message });
+      if (c.questions.some((q) => !q.level)) return report('Give every question a `level`: easy or hard');
+      for (const level of ['easy', 'hard']) {
+        const written = c.questions.filter((q) => q.level === level).length;
+        if (written < perLevel) report(`Write at least ${perLevel} ${level} questions. There are ${written}`);
+      }
+    }),
+  )
   .refine((exam) => {
     const asked = exam.concepts.flatMap((c) => c.questions).map((q) => `${q.ask} ${[...q.choices].sort()}`);
     return new Set(asked).size === asked.length;

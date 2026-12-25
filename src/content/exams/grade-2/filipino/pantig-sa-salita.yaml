@@ -9,10 +9,12 @@ concepts:
   - name: "Ilan ang pantig?"
     questions:
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **trak**?"
+        level: easy
         choices: ["1", "2", "3"]
         answer: "1"
         why: "Isang palakpak. Isa ang patinig: a. May 1 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **pusa**?"
+        level: easy
         choices: ["1", "2", "3"]
         answer: "2"
         why: "pu-sa. Dalawang palakpak. May 2 pantig."
@@ -22,70 +24,151 @@ concepts:
           ```picture
           words sun
           ```
+        level: hard
         choices: ["3", "1", "2"]
         answer: "2"
         why: "a-raw. Dalawang palakpak. May 2 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **bus**?"
+        level: easy
         choices: ["2", "1", "3"]
         answer: "1"
         why: "Isang palakpak. Isa ang patinig: u. May 1 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **ulan**?"
+        level: easy
         choices: ["2", "3", "1"]
         answer: "2"
         why: "u-lan. Dalawang palakpak. May 2 pantig."
       - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **tren**?"
+        level: easy
         choices: ["3", "2", "1"]
         answer: "1"
         why: "Isang palakpak. Isa ang patinig: e. May 1 pantig."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **bintana**?"
+        level: hard
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "Bin-ta-na. Tatlong palakpak."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **eskuwela**?"
+        level: hard
+        choices: ["3", "2", "4"]
+        answer: "4"
+        why: "Es-ku-we-la. Apat na palakpak."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **ilaw**?"
+        level: hard
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "I-law. Dalawang palakpak."
+      - ask: "Sabihin at pumalakpak. Ilan ang pantig ng **mag-aaral**?"
+        level: hard
+        choices: ["3", "4", "2"]
+        answer: "4"
+        why: "Mag-a-a-ral. Apat na palakpak."
   - name: "Hatiin ang salita"
     questions:
       - ask: "Alin ang tamang hati ng **manok**?"
+        level: easy
         choices: ["ma-nok", "man-ok", "mano-k"]
         answer: "ma-nok"
         why: "Sabihin nang mabagal: ma, nok."
       - ask: "Alin ang tamang hati ng **lapis**?"
+        level: easy
         choices: ["lap-is", "la-pis", "l-apis"]
         answer: "la-pis"
         why: "Sabihin nang mabagal: la, pis."
       - ask: "Alin ang tamang hati ng **pinto**?"
+        level: hard
         choices: ["pi-nto", "pint-o", "pin-to"]
         answer: "pin-to"
         why: "Sabihin nang mabagal: pin, to."
       - ask: "Alin ang tamang hati ng **ulap**?"
+        level: hard
         choices: ["ul-ap", "u-lap", "ula-p"]
         answer: "u-lap"
         why: "Sabihin nang mabagal: u, lap."
       - ask: "Alin ang tamang hati ng **bundok**?"
+        level: hard
         choices: ["bun-dok", "bu-ndok", "bund-ok"]
         answer: "bun-dok"
         why: "Sabihin nang mabagal: bun, dok."
       - ask: "Alin ang tamang hati ng **damit**?"
+        level: easy
         choices: ["dam-it", "dami-t", "da-mit"]
         answer: "da-mit"
         why: "Sabihin nang mabagal: da, mit."
+      - ask: "Alin ang tamang hati ng **baso**?"
+        level: easy
+        choices: ["ba-so", "bas-o", "b-aso"]
+        answer: "ba-so"
+        why: "Ba-so. Dalawang palakpak."
+      - ask: "Alin ang tamang hati ng **gulay**?"
+        level: easy
+        choices: ["gul-ay", "gu-lay", "gula-y"]
+        answer: "gu-lay"
+        why: "Gu-lay. Dalawang palakpak."
+      - ask: "Alin ang tamang hati ng **tinapay**?"
+        level: hard
+        choices: ["tin-a-pay", "tina-pay", "ti-na-pay"]
+        answer: "ti-na-pay"
+        why: "Ti-na-pay. Tatlong palakpak."
+      - ask: "Alin ang tamang hati ng **kandila**?"
+        level: hard
+        choices: ["kan-di-la", "ka-ndi-la", "kand-i-la"]
+        answer: "kan-di-la"
+        why: "Kan-di-la. Tatlong palakpak."
   - name: "Isa o dalawa?"
     questions:
       - ask: "Alin ang may 1 pantig?"
+        level: easy
         choices: ["baso", "tren", "mesa"]
         answer: "tren"
         why: "Isang palakpak ang tren. ba-so at me-sa ang iba."
       - ask: "Alin ang may 2 pantig?"
+        level: easy
         choices: ["bus", "trak", "keso"]
         answer: "keso"
         why: "ke-so. Dalawang palakpak. Isang palakpak lang ang bus at trak."
       - ask: "Alin ang may 1 pantig?"
+        level: easy
         choices: ["nars", "nanay", "guro"]
         answer: "nars"
         why: "Isang palakpak ang nars. na-nay at gu-ro ang iba."
       - ask: "Alin ang may 2 pantig?"
+        level: easy
         choices: ["dyip", "gulay", "tren"]
         answer: "gulay"
         why: "gu-lay. Dalawang palakpak. Isang palakpak lang ang dyip at tren."
       - ask: "Alin ang may 1 pantig?"
+        level: easy
         choices: ["ilaw", "lolo", "trak"]
         answer: "trak"
         why: "Isang palakpak ang trak. i-law at lo-lo ang iba."
       - ask: "Alin ang may 2 pantig?"
+        level: easy
         choices: ["aso", "nars", "bus"]
         answer: "aso"
         why: "a-so. Dalawang palakpak. Isang palakpak lang ang nars at bus."
+      - ask: "Alin ang may 3 pantig?"
+        level: hard
+        choices: ["baso", "bus", "kabayo"]
+        answer: "kabayo"
+        why: "Ka-ba-yo. Tatlong palakpak."
+      - ask: "Alin ang may 3 pantig?"
+        level: hard
+        choices: ["sapatos", "medyas", "nars"]
+        answer: "sapatos"
+        why: "Sa-pa-tos. Tatlong palakpak."
+      - ask: "Alin ang may 4 pantig?"
+        level: hard
+        choices: ["silya", "paaralan", "bintana"]
+        answer: "paaralan"
+        why: "Pa-a-ra-lan. Apat na palakpak."
+      - ask: "Alin ang may 2 pantig?"
+        level: hard
+        choices: ["dyip", "kalabasa", "ulap"]
+        answer: "ulap"
+        why: "U-lap. Dalawang palakpak."
+      - ask: "Alin ang may 1 pantig?"
+        level: hard
+        choices: ["bus", "ube", "aso"]
+        answer: "bus"
+        why: "Isa lang ang patinig ng bus: u."

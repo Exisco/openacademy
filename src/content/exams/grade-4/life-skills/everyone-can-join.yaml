@@ -9,78 +9,156 @@ concepts:
   - name: "Understand the story"
     questions:
       - ask: "Which language was Banna used to speaking?"
+        level: easy
         choices: ["Cebuano", "Ilokano", "English"]
         answer: "Ilokano"
         why: "Banna had just moved from another province, and he was used to speaking Ilokano."
       - ask: "What did Banna do for the group?"
+        level: easy
         choices: ["He drew the flag", "He cooked food", "He won a race"]
         answer: "He drew the flag"
         why: "Banna drew the group's flag."
       - ask: "Why did someone say, \"Don't pick Banna\"?"
+        level: hard
         choices: ["He was noisy", "He did not like games", "He took a long time to answer in Filipino"]
         answer: "He took a long time to answer in Filipino"
         why: "Someone judged Banna because of his language."
       - ask: "Why did Dino walk over to Banna?"
+        level: hard
         choices: ["The teacher told him to", "He remembered his own first day at school", "He wanted to borrow a pencil"]
         answer: "He remembered his own first day at school"
         why: "Dino had not known anyone on his first day either."
       - ask: "What does \"Agbiag!\" mean in the story?"
+        level: hard
         choices: ["Long live!", "Goodbye!", "Thank you!"]
         answer: "Long live!"
         why: "Banna taught the group that \"Agbiag!\" means \"Long live!\""
       - ask: "What did the group shout on sports day?"
+        level: easy
         choices: ["\"Run!\"", "\"We won!\"", "\"Agbiag!\""]
         answer: "\"Agbiag!\""
         why: "They shouted the word that Banna taught them."
+      - ask: "What was the class getting ready for?"
+        level: easy
+        choices: ["a birthday", "a sports day", "a field trip"]
+        answer: "a sports day"
+        why: "The story says that the class was getting ready for a sports day."
+      - ask: "Where did Banna move from?"
+        level: easy
+        choices: ["another planet", "the next room", "another province"]
+        answer: "another province"
+        why: "He had just moved from another province."
+      - ask: "What did Dino ask Banna that showed respect?"
+        level: hard
+        choices: ["\"What would you like to do?\"", "\"Why are you so slow?\"", "\"Can you leave?\""]
+        answer: "\"What would you like to do?\""
+        why: "He let Banna choose how to help."
+      - ask: "How did Banna's language become something good for the group?"
+        level: hard
+        choices: ["He stopped using it", "He taught them a word that they all shouted", "He translated a test"]
+        answer: "He taught them a word that they all shouted"
+        why: "They shouted \"Agbiag!\" together."
   - name: "What fairness means"
     questions:
       - ask: "What is fairness?"
+        level: easy
         choices: ["Picking only the best players", "Giving everyone a chance to join, to learn and to be respected", "Giving a prize to one person"]
         answer: "Giving everyone a chance to join, to learn and to be respected"
         why: "Fairness means that everyone gets a chance."
       - ask: "Does being fair always mean giving everyone the same thing?"
+        level: hard
         choices: ["No, because people sometimes need different kinds of help", "Yes, even if it does not help", "Yes, because all people are the same"]
         answer: "No, because people sometimes need different kinds of help"
         why: "Sometimes people need different kinds of help so that they can all join."
       - ask: "Ana needs glasses to read. Her classmates do not. Is it fair that only Ana has glasses?"
+        level: hard
         choices: ["No, everyone should wear glasses", "No, Ana should take hers off", "Yes, because she needs them to read"]
         answer: "Yes, because she needs them to read"
         why: "The glasses give Ana the same chance to read as her classmates."
       - ask: "Which one shows fairness?"
+        level: easy
         choices: ["Only the boys may answer", "Everyone gets a turn to speak", "Only the fastest child is called"]
         answer: "Everyone gets a turn to speak"
         why: "It is fair when everyone gets a chance."
       - ask: "Which one judges a person before getting to know them?"
+        level: easy
         choices: ["\"Don't pick her. She talks differently.\"", "\"What would you like to do?\"", "\"Come and join us.\""]
         answer: "\"Don't pick her. She talks differently.\""
         why: "It judges the child only because of the way she speaks."
       - ask: "People have different languages and looks. What should we do?"
+        level: easy
         choices: ["Laugh at those who are different", "Stay away from them", "Respect each person"]
         answer: "Respect each person"
         why: "We are all different, and everyone should be respected."
+      - ask: "Which one is fair?"
+        level: easy
+        choices: ["Everyone gets a turn on the swing", "The biggest child always goes first", "New children can't play"]
+        answer: "Everyone gets a turn on the swing"
+        why: "Everyone gets a chance."
+      - ask: "Leo's hand is hurt, so the teacher lets him answer out loud instead of writing. Is this fair?"
+        level: hard
+        choices: ["No, because the others must write", "Yes, because it lets him show what he knows", "No, because he should skip the test"]
+        answer: "Yes, because it lets him show what he knows"
+        why: "Different help can give everyone the same chance."
+      - ask: "A game has a rule that new classmates must wait a month to play. What is unfair about it?"
+        level: hard
+        choices: ["The month is too short", "Games should have no rules", "It keeps some children out for no good reason"]
+        answer: "It keeps some children out for no good reason"
+        why: "Being new is not a good reason to be left out."
+      - ask: "Who can be left out by a sign that is only in small print?"
+        level: hard
+        choices: ["Someone who can't see well", "Someone who runs fast", "Someone who is tall"]
+        answer: "Someone who can't see well"
+        why: "Bigger letters, or someone to read it aloud, would help."
   - name: "Help everyone join"
     questions:
       - ask: "Your classmate is new and has no one to sit with at recess. How can you help?"
+        level: easy
         choices: ["Leave your classmate alone", "Invite your classmate to sit with you", "Stare from far away"]
         answer: "Invite your classmate to sit with you"
         why: "Like Dino, you can walk over and invite someone."
       - ask: "Your friend uses crutches, and your group is playing a chasing game. What is a good thing to do?"
+        level: easy
         choices: ["Ask what your friend would like to play", "Tell your friend to just watch", "Hide from your friend"]
         answer: "Ask what your friend would like to play"
         why: "Ask first. You can also change the game so your friend can join."
       - ask: "Your classmate sits at the back and can't hear the teacher well. What can help?"
+        level: hard
         choices: ["Say, \"Listen harder.\"", "Talk during the lesson", "Trade seats so your classmate can sit closer"]
         answer: "Trade seats so your classmate can sit closer"
         why: "It is easier to hear the teacher from a closer seat."
       - ask: "In your group, the same person always does the talking. What is a good thing to do?"
+        level: easy
         choices: ["Let it go on", "Give each person a turn to speak", "Stop meeting"]
         answer: "Give each person a turn to speak"
         why: "Everyone should get a chance to speak."
       - ask: "You want to help a child who has a disability. What should you do first?"
+        level: hard
         choices: ["Ask, \"Would you like some help?\"", "Pull the child along", "Decide for the child"]
         answer: "Ask, \"Would you like some help?\""
         why: "The child knows best what help is needed, so ask first."
       - ask: "Your friends don't want a child to join. What could you say?"
+        level: hard
         choices: ["\"All right, leave them out.\"", "\"I don't care.\"", "\"Let's ask them to join. It's more fun when everyone can play.\""]
         answer: "\"Let's ask them to join. It's more fun when everyone can play.\""
         why: "We can speak up so that everyone gets a chance."
+      - ask: "A classmate drops their books. How can you help?"
+        level: easy
+        choices: ["Step over them", "Laugh", "Pick them up together"]
+        answer: "Pick them up together"
+        why: "A small act helps someone feel included."
+      - ask: "A new child doesn't know the rules of your game. What can you do?"
+        level: easy
+        choices: ["Teach the rules", "Start without them", "Call them names"]
+        answer: "Teach the rules"
+        why: "When you teach the rules, everyone can play."
+      - ask: "Your group is making a poster. Ana can't draw well but writes neatly. What is a good plan?"
+        level: hard
+        choices: ["Give her nothing to do", "Ask if she would like to write the words", "Tell her to learn to draw first"]
+        answer: "Ask if she would like to write the words"
+        why: "Everyone can help in a way that suits them, and it is good to ask."
+      - ask: "Your classmate speaks a different language at home and is shy to answer. What can help?"
+        level: hard
+        choices: ["Answer for them every time", "Tell them to stop talking", "Give them time, and listen without laughing"]
+        answer: "Give them time, and listen without laughing"
+        why: "Time and kind listeners help people feel safe to speak."

@@ -9,36 +9,64 @@ concepts:
   - name: "Unawain ang pabula"
     questions:
       - ask: "Bakit pinagtatawanan ni Maya si Kalabaw?"
+        level: easy
         choices: ["Mabagal siyang maglakad", "Takot siya sa ulan", "Ayaw niyang magtrabaho"]
         answer: "Mabagal siyang maglakad"
         why: "Sabi ni Maya, \"Ang bagal mo!\""
       - ask: "Ano ang ginawa ni Kalabaw nang pagtawanan siya?"
+        level: easy
         choices: ["Nagalit siya", "Ngumiti siya at nagpatuloy", "Hinabol niya si Maya"]
         answer: "Ngumiti siya at nagpatuloy"
         why: "Ngumiti lang si Kalabaw at nagpatuloy sa paglalakad."
       - ask: "Bakit hindi makalipad si Maya?"
+        level: easy
         choices: ["Gabi na", "Inaantok siya", "Basang-basa ang mga pakpak niya"]
         answer: "Basang-basa ang mga pakpak niya"
         why: "Bumagsak si Maya sa putik habang umuulan, at nabasa ang mga pakpak niya."
       - ask: "Paano tinulungan ni Kalabaw si Maya?"
+        level: easy
         choices: ["Binigyan niya ito ng pagkain", "Isinakay niya ito sa likod niya", "Tinawag niya ang ibang ibon"]
         answer: "Isinakay niya ito sa likod niya"
         why: "\"Sumakay ka sa likod ko,\" sabi ni Kalabaw."
       - ask: "Ano ang pabula?"
+        level: hard
         choices: ["Kuwentong may mga hayop na parang tao kung kumilos", "Balita tungkol sa mga hayop", "Listahan ng mga hayop sa bukid"]
         answer: "Kuwentong may mga hayop na parang tao kung kumilos"
         why: "Sa pabula, nagsasalita at kumikilos na parang tao ang mga hayop. May aral din ito."
       - ask: "Alin ang huling nangyari sa pabula?"
+        level: easy
         choices: ["Bumagsak si Maya sa putik", "Biglang lumakas ang hangin", "Humingi ng tawad si Maya"]
         answer: "Humingi ng tawad si Maya"
         why: "Nang ligtas na sila sa ilalim ng puno, sinabi ni Maya, \"Patawad, Kalabaw.\""
+      - ask: "Ano ang hindi napansin ni Maya kay Kalabaw noong una?"
+        level: hard
+        choices: ["Mahilig siyang umawit", "Matatag siyang maglakad kahit sa putik", "Mabilis siyang lumipad"]
+        answer: "Matatag siyang maglakad kahit sa putik"
+        why: "Bilis lang ang tiningnan ni Maya. Ang tatag ni Kalabaw ang nagligtas sa kaniya."
+      - ask: "Ano ang ipinakita ni Kalabaw nang tulungan niya ang tumawa sa kaniya?"
+        level: hard
+        choices: ["inggit", "takot", "kabutihan"]
+        answer: "kabutihan"
+        why: "Tinulungan niya si Maya kahit pinagtawanan siya nito."
+      - ask: "Bakit nakatulong ang bagal ni Kalabaw sa bagyo?"
+        level: hard
+        choices: ["Maingat at matatag ang bawat hakbang niya", "Nakarating siya nang mas maaga sa ulan", "Hindi siya nabasa"]
+        answer: "Maingat at matatag ang bawat hakbang niya"
+        why: "Mabagal pero matatag ang lakad niya sa putik."
+      - ask: "Ano ang ibig sabihin ni Kalabaw sa \"Ganoon din ako\"?"
+        level: hard
+        choices: ["Gusto rin niyang lumipad", "May kaya rin siyang gawin na hindi kaya ni Maya", "Nagsisisi rin siya"]
+        answer: "May kaya rin siyang gawin na hindi kaya ni Maya"
+        why: "Sinasabi niyang magkaiba ang kakayahan nila, at parehong mahalaga."
   - name: "Hanapin ang kaisipan"
     questions:
       - ask: "Ano ang kaisipan ng isang kuwento?"
+        level: easy
         choices: ["Ang pangalan ng mga tauhan", "Ang mahalagang ideya na nais iparating nito", "Ang unang pangungusap nito"]
         answer: "Ang mahalagang ideya na nais iparating nito"
         why: "Ang kaisipan ang mahalagang ideya. Totoo rin ito sa ating buhay."
       - ask: "Ano ang kaisipan ng pabula nina Maya at Kalabaw?"
+        level: easy
         choices: ["Huwag maliitin ang iba, dahil may kakayahan ang bawat isa", "Mas mabuti ang mabilis kaysa mabagal", "Huwag lumabas kapag umuulan"]
         answer: "Huwag maliitin ang iba, dahil may kakayahan ang bawat isa"
         why: "Nakita ni Maya na may kayang gawin si Kalabaw na hindi niya kaya."
@@ -46,6 +74,7 @@ concepts:
           > Araw-araw, nag-ipon si Langgam ng kaunting pagkain. Nang dumating ang tag-ulan, may makakain siya.
 
           Ano ang kaisipan nito?
+        level: easy
         choices: ["Malakas ang ulan", "Maliit ang langgam", "Mabuting maghanda para sa hinaharap"]
         answer: "Mabuting maghanda para sa hinaharap"
         why: "May pagkain si Langgam sa tag-ulan dahil naghanda siya."
@@ -53,6 +82,7 @@ concepts:
           > Ayaw magbahagi ni Unggoy ng saging. Nang magutom siya, walang gustong magbahagi sa kaniya.
 
           Ano ang kaisipan nito?
+        level: easy
         choices: ["Masarap ang saging", "Matutong magbahagi sa iba", "Matalino ang unggoy"]
         answer: "Matutong magbahagi sa iba"
         why: "Ipinakikita ng nangyari kay Unggoy kung bakit mahalaga ang magbahagi."
@@ -60,24 +90,58 @@ concepts:
           > Ilang ulit na nahulog si Inakay habang nag-aaral lumipad. Sumubok siya ulit bawat araw. Isang umaga, nakalipad siya.
 
           Ano ang kaisipan nito?
+        level: easy
         choices: ["Huwag agad sumuko", "Mapanganib ang puno", "Maagang gumising ang mga ibon"]
         answer: "Huwag agad sumuko"
         why: "Nakalipad si Inakay dahil patuloy siyang sumubok."
       - ask: "Alin sa mga sinabi ni Maya ang nagpapakita na nagbago ang isip niya?"
+        level: hard
         choices: ["\"Ang bagal mo!\"", "\"Nakapunta na ako sa ilog.\"", "\"Akala ko, bilis lang ang mahalaga.\""]
         answer: "\"Akala ko, bilis lang ang mahalaga.\""
         why: "Naunawaan ni Maya na hindi lang bilis ang mahalaga."
+      - ask: |
+          > Pinagtawanan ni Pagong ang bagong bahay ni Suso dahil maliit ito. Nang bumagyo, iyon lang ang bahay na hindi nasira.
+
+          Ano ang kaisipan nito?
+        level: hard
+        choices: ["Huwag husgahan ang isang bagay sa laki nito", "Masarap tumira sa malaking bahay", "Laging umuulan"]
+        answer: "Huwag husgahan ang isang bagay sa laki nito"
+        why: "Maliit ang bahay, pero ito ang pinakamatibay."
+      - ask: |
+          > Dalawang kambing ang nagsalubong sa makitid na tulay. Walang gustong magbigay-daan, kaya pareho silang nahulog.
+
+          Ano ang kaisipan nito?
+        level: hard
+        choices: ["Huwag tumawid ng tulay", "Matutong magbigay sa iba", "Masarap lumangoy"]
+        answer: "Matutong magbigay sa iba"
+        why: "Kung nagbigay ang isa, pareho sana silang nakatawid."
+      - ask: |
+          > Nangako si Aso na babantayan ang manok. Kahit inaantok, hindi siya natulog. Nakaligtas ang manok.
+
+          Ano ang kaisipan nito?
+        level: hard
+        choices: ["Matulog nang maaga", "Mag-alaga ng manok", "Tuparin ang pangako"]
+        answer: "Tuparin ang pangako"
+        why: "Tinupad ni Aso ang sinabi niya kahit mahirap."
+      - ask: "Alin ang kaisipan at hindi lang pangyayari?"
+        level: hard
+        choices: ["Mahalaga ang tulong ng bawat isa", "Lumakas ang hangin", "Sumakay si Maya kay Kalabaw"]
+        answer: "Mahalaga ang tulong ng bawat isa"
+        why: "Ang dalawa pa ay nangyari sa kuwento. Ang kaisipan ay totoo rin sa ating buhay."
   - name: "Iugnay sa karanasan"
     questions:
       - ask: "Aling karanasan ang nag-uugnay sa kaisipan ng pabula nina Maya at Kalabaw?"
+        level: hard
         choices: ["Nakasakay na ako sa kalabaw.", "Minaliit ko ang tahimik kong kaklase. Siya pala ang nakalutas ng bugtong.", "Malapit sa bukid ang bahay namin."]
         answer: "Minaliit ko ang tahimik kong kaklase. Siya pala ang nakalutas ng bugtong."
         why: "Katulad ni Maya, nakita ng bata na may kakayahan ang taong minaliit niya."
       - ask: "Sabi ni Tess, \"Nakakita na ako ng kalabaw.\" Ano ang kulang sa pag-uugnay niya?"
+        level: easy
         choices: ["Ang kaisipan ng kuwento", "Ang kulay ng kalabaw", "Ang pangalan ng bukid"]
         answer: "Ang kaisipan ng kuwento"
         why: "Tungkol lang sa hayop ang sinabi ni Tess. Hindi pa nito naipaliliwanag ang kaisipan."
       - ask: "Alin ang magandang simula kapag iniuugnay ang kuwento sa sarili?"
+        level: easy
         choices: ["Noong unang panahon", "Ang wakas ng kuwento ay", "Naalala ko noong"]
         answer: "Naalala ko noong"
         why: "Sinisimulan nito ang pagkukuwento ng nangyari sa iyo."
@@ -85,6 +149,7 @@ concepts:
           Kaisipan: **Mabuting maghanda para sa hinaharap.**
 
           Aling karanasan ang katulad nito?
+        level: easy
         choices: ["Inihanda ko ang bag ko sa gabi, kaya hindi ako nahuli kinaumagahan.", "Kumain ako ng saging kahapon.", "Nakakita ako ng langgam sa mesa."]
         answer: "Inihanda ko ang bag ko sa gabi, kaya hindi ako nahuli kinaumagahan."
         why: "Naghanda ang bata nang maaga, at nakatulong ito sa kaniya."
@@ -92,10 +157,32 @@ concepts:
           Kaisipan: **Huwag agad sumuko.**
 
           Aling karanasan ang katulad nito?
+        level: easy
         choices: ["May bisikleta ang pinsan ko.", "Ilang ulit akong natumba bago ako natutong magbisikleta.", "Pula ang gusto kong bisikleta."]
         answer: "Ilang ulit akong natumba bago ako natutong magbisikleta."
         why: "Patuloy na sumubok ang bata kahit natumba siya."
       - ask: "May kagrupo kang mabagal sumulat. Ano ang gagawin mo kung isasabuhay mo ang kaisipan ng pabula?"
+        level: hard
         choices: ["Pagtatawanan siya", "Aalisin siya sa grupo", "Hihintayin siya at aalamin kung saan siya mahusay"]
         answer: "Hihintayin siya at aalamin kung saan siya mahusay"
         why: "May kakayahan ang bawat isa, kaya hindi dapat maliitin ang kagrupo."
+      - ask: "Alin ang karanasan?"
+        level: easy
+        choices: ["Ang pabula ay may mga hayop.", "Mabagal ang kalabaw.", "Tinulungan ko si Lola na magdilig kahapon."]
+        answer: "Tinulungan ko si Lola na magdilig kahapon."
+        why: "Ang karanasan ay bagay na nangyari sa iyo."
+      - ask: "Kaisipan: **Matutong magbahagi.** Aling karanasan ang katulad nito?"
+        level: hard
+        choices: ["Hinati ko ang baon ko nang makalimutan ng kaibigan ko ang sa kaniya.", "Masarap ang baon kong adobo.", "Bago ang lalagyan ng baon ko."]
+        answer: "Hinati ko ang baon ko nang makalimutan ng kaibigan ko ang sa kaniya."
+        why: "Ibinahagi niya ang sariling baon."
+      - ask: "\"Naalala ko noong tinulungan ako ng bunso kong kapatid. Katulad ito ng kuwento dahil ___.\" Alin ang pinakamahusay na karugtong?"
+        level: hard
+        choices: ["may kapatid din si Maya", "may kaya siyang gawin na hindi ko inasahan", "umulan din noon"]
+        answer: "may kaya siyang gawin na hindi ko inasahan"
+        why: "Ito ang nag-uugnay sa kaisipan na may kakayahan ang bawat isa."
+      - ask: "Sabi ni Leo, \"Mabilis din akong tumakbo, tulad ni Maya.\" Paano niya ito maiuugnay sa kaisipan?"
+        level: hard
+        choices: ["Sabihin kung gaano siya kabilis", "Ilarawan ang sapatos niya", "Ikuwento kung paano niya nakita ang husay ng mas mabagal sa kaniya"]
+        answer: "Ikuwento kung paano niya nakita ang husay ng mas mabagal sa kaniya"
+        why: "Ang kaisipan ay tungkol sa paggalang sa kakayahan ng iba, hindi sa bilis."

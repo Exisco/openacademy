@@ -9,40 +9,69 @@ concepts:
   - name: "Unawain ang akda"
     questions:
       - ask: "Bakit may listahan sa pamimigay ng tulong?"
+        level: easy
         choices: ["Para walang makakuha nang doble", "Para malaman kung sino ang mayaman", "Para mapabilis ang bagyo", "Para may mabasa si Mika"]
         answer: "Para walang makakuha nang doble"
         why: "Alam ni Mika na ginawa ang listahan para walang makakuha nang doble."
       - ask: "Bakit maaaring hindi nailista ang mga taga-tabing-ilog?"
+        level: hard
         choices: ["Ayaw nilang magpalista", "Naputol ng baha ang daan papunta sa kanila", "Lumipat na sila ng bahay", "Nakatanggap na sila ng tulong"]
         answer: "Naputol ng baha ang daan papunta sa kanila"
         why: "Naalala ni Mika na naputol ng baha ang daan, kaya baka walang nakarating doon."
       - ask: "Ano ang ginawa ni Mika nang wala sa listahan si Aling Sela?"
+        level: easy
         choices: ["Pinauwi niya ito", "Isinulat niya ang ibang pangalan", "Lihim niya itong binigyan ng dalawang supot", "Sinabi niya ito kay Kagawad Ramos"]
         answer: "Sinabi niya ito kay Kagawad Ramos"
         why: "Nilapitan ni Mika ang kagawad, na may kakayahang ayusin ang listahan."
       - ask: "Ano ang nalaman ng mga ipinadala ng kagawad?"
+        level: easy
         choices: ["Labing-isang pamilya ang hindi nailista", "Walang nakatira sa tabing-ilog", "Dalawang beses nakakuha si Aling Sela", "Nawala ang mga supot ng bigas"]
         answer: "Labing-isang pamilya ang hindi nailista"
         why: "Sabi sa kuwento: \"Labing-isang pamilya pala ang hindi nailista.\""
       - ask: "Ano ang ipinakikita ng putik sa mga paa ni Aling Sela?"
+        level: hard
         choices: ["Mahilig siyang magtanim", "Ayaw niyang maglinis", "Mahirap ang dinaanan niya", "Malapit lang ang bahay niya"]
         answer: "Mahirap ang dinaanan niya"
         why: "Binaha ang daan sa tabing-ilog, kaya maputik ang nilakaran niya."
       - ask: "Ano ang ipinahihiwatig ng bagong pahina ng listahan?"
+        level: hard
         choices: ["Naubos ang papel", "Naisama na ang mga nakaligtaan", "Nagkamali si Dante ng sulat", "Tapos na ang pamimigay"]
         answer: "Naisama na ang mga nakaligtaan"
         why: "Nasa unang linya ng bagong pahina ang pangalan ni Aling Sela."
+      - ask: "Ano ang laman ng mga supot?"
+        level: easy
+        choices: ["damit at sapatos", "bigas at de-lata", "aklat at lapis", "gamot at tubig"]
+        answer: "bigas at de-lata"
+        why: "Bigas at de-lata ang ipinamimigay."
+      - ask: "Kanino lumapit si Mika para ayusin ang listahan?"
+        level: easy
+        choices: ["kay Dante", "sa guro", "kay Kagawad Ramos", "sa tindera"]
+        answer: "kay Kagawad Ramos"
+        why: "Sinabi ni Mika sa kagawad ang tungkol kay Aling Sela."
+      - ask: "Bakit mahalagang sinabi ni Mika sa kagawad ang nakita niya at hindi lang siya nagbigay ng supot?"
+        level: hard
+        choices: ["Naubos ang bigas", "Nakauwi siya nang maaga", "Nawala ang listahan", "Natuklasan ding may iba pang hindi nailista"]
+        answer: "Natuklasan ding may iba pang hindi nailista"
+        why: "Dahil sinabi niya, natagpuan ang labing-isang pamilya."
+      - ask: "Ano ang ipinakikita ng kagawad nang magpadala siya ng mga tao sa tabing-ilog?"
+        level: hard
+        choices: ["Nakinig siya at agad kumilos", "Ayaw niyang maniwala kay Mika", "Gusto niyang matapos ang trabaho", "Natakot siya sa ilog"]
+        answer: "Nakinig siya at agad kumilos"
+        why: "Hindi niya binalewala ang sinabi ni Mika."
   - name: "Tukuyin ang kaisipan"
     questions:
       - ask: "Ano ang kaisipan ng \"Ang Listahan\"?"
+        level: easy
         choices: ["Walang silbi ang mga listahan", "Mapanganib tumira sa tabing-ilog", "Sa pagtulong, tiyaking walang nakakaligtaan", "Masarap ang de-lata"]
         answer: "Sa pagtulong, tiyaking walang nakakaligtaan"
         why: "Naisama ang mga nakaligtaang pamilya dahil may nakapansin at nagsalita."
       - ask: "Aling detalye ang pinakamahusay na nagpapakita ng kaisipan ng akda?"
+        level: easy
         choices: ["Nilapitan ni Mika ang kagawad para sa mga hindi nailista.", "May bigas at de-lata sa mga supot.", "Tatlong araw na ang nakalipas mula nang bumagyo.", "Kasama ni Mika si Dante."]
         answer: "Nilapitan ni Mika ang kagawad para sa mga hindi nailista."
         why: "Ipinakikita nito na may nagsalita para sa mga nakaligtaan."
       - ask: "Alin ang kaisipan at hindi lang pangyayari sa kuwento?"
+        level: hard
         choices: ["Lumapit si Aling Sela kay Mika.", "Binasa ni Mika ang listahan.", "Nagpadala ng mga tao ang kagawad.", "Magsalita kapag may nakita kang kulang."]
         answer: "Magsalita kapag may nakita kang kulang."
         why: "Ideya ito na magagamit din sa tunay na buhay. Nangyari lang sa kuwento ang iba."
@@ -50,6 +79,7 @@ concepts:
           > Tuwing Sabado, isang puno ang itinatanim ni Mang Doro sa gilid ng kalbong burol. "Isang puno lang?" tanong ng mga tao. Makalipas ang dalawampung taon, may gubat na roon.
 
           Ano ang kaisipan nito?
+        level: hard
         choices: ["Mahirap umakyat sa burol", "May malaking nagagawa ang maliit na gawaing inuulit", "Sabado ang pinakamabuting araw", "Huwag makinig sa iba"]
         answer: "May malaking nagagawa ang maliit na gawaing inuulit"
         why: "Isang puno lang sa isang linggo, pero naging gubat ito dahil hindi siya tumigil."
@@ -57,32 +87,65 @@ concepts:
           > Nakapulot si Lara ng pitaka. Kailangan niya ng pera, pero hinanap niya ang may-ari at isinauli ito.
 
           Ano ang kaisipan nito?
+        level: easy
         choices: ["Maging matapat kahit mahirap", "Huwag magdala ng pitaka", "Madaling mawala ang pera", "Laging tumingin sa lupa"]
         answer: "Maging matapat kahit mahirap"
         why: "Isinauli ni Lara ang pitaka kahit kailangan niya ng pera."
       - ask: "Sabi ng isang mambabasa, \"Itinuturo ng 'Ang Listahan' na huwag nang gumamit ng listahan.\" Bakit hindi ito tama?"
+        level: hard
         choices: ["Walang listahan sa kuwento", "Si Dante ang gumawa ng listahan", "Kinumpleto ang listahan at hindi itinapon", "Nawala ang listahan sa baha"]
         answer: "Kinumpleto ang listahan at hindi itinapon"
         why: "Nakatulong ang listahan. Kailangan lang itong dagdagan ng mga nakaligtaan."
+      - ask: |
+          > Hinati ni Berto ang nag-iisa niyang tinapay para sa kapatid. Pareho silang nabusog kahit kaunti.
+
+          Ano ang kaisipan nito?
+        level: easy
+        choices: ["Bumili ng maraming tinapay", "Huwag kumain ng tinapay", "Mas mabuti ang mag-isa", "Mabuti ang magbahagi kahit kaunti ang mayroon"]
+        answer: "Mabuti ang magbahagi kahit kaunti ang mayroon"
+        why: "Kaunti lang ang tinapay, pero ibinahagi pa rin niya."
+      - ask: "Ano ang kaisipan ng isang akda?"
+        level: easy
+        choices: ["ang mahalagang mensahe tungkol sa buhay", "ang pangalan ng tauhan", "ang bilang ng pahina", "ang unang pangungusap"]
+        answer: "ang mahalagang mensahe tungkol sa buhay"
+        why: "Ang kaisipan ay mensaheng magagamit din sa labas ng kuwento."
+      - ask: |
+          > Nagtawanan ang mga bata nang madapa si Nilo sa takbuhan. Bumalik si Karen at inalalayan siya. Huli silang dalawa, pero sila ang pinalakpakan.
+
+          Ano ang kaisipan nito?
+        level: hard
+        choices: ["Huwag sumali sa takbuhan", "Mas mahalaga ang pagtulong kaysa manalo", "Laging nananalo ang huli", "Masama ang pumalakpak"]
+        answer: "Mas mahalaga ang pagtulong kaysa manalo"
+        why: "Nawala kay Karen ang panalo, pero pinahalagahan ng lahat ang pagtulong niya."
+      - ask: "Aling pangungusap ang masyadong makitid para maging kaisipan ng \"Ang Listahan\"?"
+        level: hard
+        choices: ["Tiyaking walang naiiwan sa pagtulong.", "Makinig sa mga hindi napapansin.", "Dapat ilista si Aling Sela.", "Magsalita kapag may mali."]
+        answer: "Dapat ilista si Aling Sela."
+        why: "Tungkol lang ito sa isang tauhan. Ang kaisipan ay para sa lahat."
   - name: "Iugnay sa tunay na buhay"
     questions:
       - ask: "Alin ang tunay na pangyayari?"
+        level: easy
         choices: ["Tinulungan ng diwata ang mga nabahaan.", "Nagsalita ang ilog kay Aling Sela.", "Nagbukas ng mga community pantry sa Pilipinas noong 2021.", "Lumipad si Mika sa ibabaw ng baha."]
         answer: "Nagbukas ng mga community pantry sa Pilipinas noong 2021."
         why: "Talagang nangyari ito sa panahon ng pandemya. Hindi maaaring mangyari ang iba."
       - ask: "Aling tunay na pangyayari ang may kaisipang katulad ng \"Ang Listahan\"?"
+        level: hard
         choices: ["Napansin ng kaklase kong hindi natanong ang mga lumiban, kaya sinabi niya ito sa guro.", "Bumili ang kapitbahay namin ng bagong payong.", "Nanood kami ng pelikula tungkol sa bagyo.", "Umulan noong kaarawan ko."]
         answer: "Napansin ng kaklase kong hindi natanong ang mga lumiban, kaya sinabi niya ito sa guro."
         why: "May nakapansin sa mga nakaligtaan at nagsalita para sa kanila."
       - ask: "Sabi ni Arnel, \"Binagyo rin kami noon, kaya katulad ito ng akda.\" Ano ang kulang?"
+        level: hard
         choices: ["Ang pangalan ng bagyo", "Ang paliwanag kung paano ito kaugnay ng kaisipan", "Ang bilang ng mga supot", "Ang edad ni Arnel"]
         answer: "Ang paliwanag kung paano ito kaugnay ng kaisipan"
         why: "Bagyo lang ang pagkakatulad na binanggit niya. Hindi pa niya naiuugnay ang kaisipan."
       - ask: "Ano ang dapat na laman ng mahusay na pag-uugnay?"
+        level: hard
         choices: ["Buod lang ng akda", "Opinyon lang tungkol sa may-akda", "Listahan ng mahihirap na salita", "Detalye mula sa akda, detalye mula sa pangyayari, at ang ugnayan ng dalawa"]
         answer: "Detalye mula sa akda, detalye mula sa pangyayari, at ang ugnayan ng dalawa"
         why: "Kailangan ang dalawang panig at ang malinaw na paliwanag kung ano ang nag-uugnay sa kanila."
       - ask: "Gagamitin mong halimbawa ang isang post sa social media. Ano ang una mong gagawin?"
+        level: hard
         choices: ["Ibabahagi ito agad", "Bibilangin ang mga nag-like", "Aalamin kung totoo at kung sino ang nag-ulat", "Papalitan ang petsa"]
         answer: "Aalamin kung totoo at kung sino ang nag-ulat"
         why: "Dapat munang tiyaking talagang nangyari ang gagamiting halimbawa."
@@ -90,6 +153,27 @@ concepts:
           Kaisipan: **May malaking nagagawa ang maliit na gawaing inuulit.**
 
           Aling tunay na pangyayari ang katulad nito?
+        level: easy
         choices: ["Naghulog si Ate ng limang piso araw-araw. Pagkaraan ng isang taon, nabili niya ang kailangan niyang sapatos.", "Nakatanggap si Kuya ng bagong sapatos sa kaniyang kaarawan.", "Nawala ang isang tsinelas ko sa ilog.", "Mahal ang mga sapatos sa mall."]
         answer: "Naghulog si Ate ng limang piso araw-araw. Pagkaraan ng isang taon, nabili niya ang kailangan niyang sapatos."
         why: "Maliit ang limang piso, pero lumaki ang ipon dahil araw-araw itong ginawa."
+      - ask: "Aling tunay na karanasan ang tungkol sa pagtulong pagkatapos ng sakuna?"
+        level: easy
+        choices: ["Nanalo kami sa basketball.", "Nagbigay kami ng damit sa mga nasunugan sa aming barangay.", "Bumili ako ng bagong lapis.", "Namasyal kami sa parke."]
+        answer: "Nagbigay kami ng damit sa mga nasunugan sa aming barangay."
+        why: "Ang sunog ay sakuna, at nagbigay sila ng tulong."
+      - ask: "Aling pangungusap ang nag-uugnay ng akda sa tunay na buhay?"
+        level: easy
+        choices: ["Si Mika ay may listahan.", "Maulan kahapon.", "Tulad ni Mika, sinabi ko sa guro na may kaklase kaming walang aklat.", "Marami kaming aklat."]
+        answer: "Tulad ni Mika, sinabi ko sa guro na may kaklase kaming walang aklat."
+        why: "Binanggit nito ang ginawa ng tauhan at ang katulad na nangyari sa sumulat."
+      - ask: "Saan ka makahahanap ng tunay na pangyayari?"
+        level: easy
+        choices: ["sa alamat", "sa kuwentong pambata", "sa pabula", "sa mapagkakatiwalaang balita"]
+        answer: "sa mapagkakatiwalaang balita"
+        why: "Iniuulat ng balita ang mga totoong nangyari. Alamin din kung sino ang nag-ulat."
+      - ask: "Alin ang **pinakamahinang** pag-uugnay sa kaisipan ng \"Ang Listahan\"?"
+        level: hard
+        choices: ["May bigas din sa bahay namin.", "Napansin kong walang upuan ang isang bisita, kaya ikinuha ko siya.", "Isinama namin ang bagong lipat sa pagpupulong.", "Ipinaalala ko sa lider ang kagrupong hindi natawag."]
+        answer: "May bigas din sa bahay namin."
+        why: "Bagay lang ang pareho rito. Ang tatlo pa ay tungkol sa pagtiyak na walang nakakaligtaan."

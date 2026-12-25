@@ -230,7 +230,7 @@ const solvers: Record<string, Solver> = {
   'save-little-by-little': (ask, choices) => {
     const [a, b, c] = wholeNumbers(ask);
     const answer =
-      /How much does/.test(ask) ? a * b
+      /How much does/.test(ask) ? a * b - (/spends/.test(ask) ? c : 0)
       : /How many more weeks/.test(ask) ? (a - b) / c
       : /How much more/.test(ask) ? b - a
       : /How many (weeks|days) will it take\?/.test(ask) ? a / b

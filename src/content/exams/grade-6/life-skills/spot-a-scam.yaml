@@ -9,78 +9,156 @@ concepts:
   - name: "Find the warning sign"
     questions:
       - ask: "\"You won 50,000 pesos in our contest!\" You never joined a contest. What is the warning sign?"
+        level: easy
         choices: ["It is too short", "It sounds too good to be true", "It uses numbers", "It is polite"]
         answer: "It sounds too good to be true"
         why: "You can't win a contest that you never joined."
       - ask: "\"Send the money in the next 5 minutes, or you will lose your account!\" What is the warning sign?"
+        level: easy
         choices: ["It rushes you", "It is from a bank", "It is in English", "It has a number in it"]
         answer: "It rushes you"
         why: "Scammers rush people so they don't stop, think or ask someone."
       - ask: "\"Pay 300 pesos first, then you can start your new job.\" What is the warning sign?"
+        level: easy
         choices: ["It offers a uniform", "It tells you to rest", "It gives you time to think", "It asks for money first"]
         answer: "It asks for money first"
         why: "Asking for a fee before you get a prize or a job is a warning sign."
       - ask: "\"To get free game coins, just type your password.\" What is the warning sign?"
+        level: easy
         choices: ["It is about a game", "The coins are not real money", "It asks for a secret", "It uses the word \"free\""]
         answer: "It asks for a secret"
         why: "A password is a secret. No one who asks for it should get it."
       - ask: "\"Don't tell your parents about this gift.\" What is the warning sign?"
+        level: easy
         choices: ["The gift may be small", "It asks you to keep quiet", "It talks about parents", "It is a short message"]
         answer: "It asks you to keep quiet"
         why: "A scammer wants you to keep quiet so that no one can stop the trick."
       - ask: "Which message has **no** warning sign?"
+        level: hard
         choices: ["\"Send your PIN to unlock your prize.\"", "\"Hurry! Pay now or lose your place.\"", "\"Keep this secret and send 200 pesos.\"", "\"Our teacher told us in class to bring art paper on Friday.\""]
         answer: "\"Our teacher told us in class to bring art paper on Friday.\""
         why: "It asks for no money or secret, and you heard it from your teacher."
+      - ask: "\"Congratulations, valued customer! Your parcel is waiting. Pay a 50-peso fee at this link today.\" You did not order anything. How many warning signs can you find?"
+        level: hard
+        choices: ["None, because the fee is small", "More than one", "None, because it is polite", "Only the word \"parcel\""]
+        answer: "More than one"
+        why: "You ordered nothing, it asks for money first and it rushes you. A small fee can still be a trick."
+      - ask: "\"Hi! I sent 500 pesos to your mother by mistake. Please send it back now to this number.\" What should make you careful?"
+        level: hard
+        choices: ["The message says \"please\"", "Mistakes never happen", "You don't know yet if any money really came", "The amount is not large"]
+        answer: "You don't know yet if any money really came"
+        why: "Ask an adult to check the account first. Scammers often invent the mistake."
+      - ask: "A page looks like your favorite store, but its address has extra letters, and it asks for a card number to give a prize. What are the warning signs?"
+        level: hard
+        choices: ["The colors and the pictures", "The store's name and the prize", "The page loads quickly", "A strange address and a request for private information"]
+        answer: "A strange address and a request for private information"
+        why: "Anyone can copy how a page looks. Check the address, and don't give card details."
+      - ask: "Which message is the most likely to be a scam?"
+        level: hard
+        choices: ["\"Your account closes tonight. Reply with your code.\"", "\"Practice moves to 3:00. See Coach if you have questions.\"", "\"Your library book is due on Monday.\"", "\"Lunch is ready. Come home.\""]
+        answer: "\"Your account closes tonight. Reply with your code.\""
+        why: "It rushes you and asks for a secret code."
   - name: "Decide what to do"
     questions:
       - ask: "You get a strange message that asks for a code. What should you do first?"
+        level: easy
         choices: ["Send the code quickly", "Reply and ask who it is", "Stop, and do not reply", "Send it to all your friends"]
         answer: "Stop, and do not reply"
         why: "Stop. Do not reply, tap or send anything. Then tell an adult you trust."
       - ask: "A message says, \"This is your cousin. New number. Send 500 pesos now.\" How can you check?"
+        level: hard
         choices: ["Reply to the new number", "Call your cousin's old number", "Send 100 pesos first", "Ask the sender for a photo"]
         answer: "Call your cousin's old number"
         why: "Use a number you already know. The person at the new number could be a scammer."
       - ask: "You already sent your password to a stranger. What should you do?"
+        level: easy
         choices: ["Tell an adult you trust right away and change the password", "Keep it a secret", "Wait to see what happens", "Send a new password to the stranger"]
         answer: "Tell an adult you trust right away and change the password"
         why: "Telling someone quickly helps you stay safe. It is not your fault."
       - ask: "A message says your family's bank account is locked and gives a number to call. What is the safest way to check?"
+        level: easy
         choices: ["Call the number in the message", "Reply with the account number", "Tap the link in the message", "Have an adult call the bank's official number"]
         answer: "Have an adult call the bank's official number"
         why: "The number in the message could belong to the scammer. Use an official number that your family finds itself."
       - ask: "Your friend was tricked and is afraid to tell anyone. What is the most helpful thing to say?"
+        level: hard
         choices: ["\"You should have known better.\"", "\"Don't tell anyone.\"", "\"It's not your fault. Let's tell an adult you trust.\"", "\"Ask the stranger to give it back.\""]
         answer: "\"It's not your fault. Let's tell an adult you trust.\""
         why: "Being tricked is not your friend's fault. An adult can help."
       - ask: "Who should you give your OTP to when someone asks for it?"
+        level: easy
         choices: ["A caller who says they are from the bank", "No one who asks for it", "A new friend online", "Anyone who sounds kind"]
         answer: "No one who asks for it"
         why: "Never share a password, PIN or OTP with anyone who asks for it."
+      - ask: "A stranger online asks for your address. What should you do?"
+        level: easy
+        choices: ["Give only the street", "Ask for theirs first", "Give it if they are kind", "Do not give it, and tell an adult you trust"]
+        answer: "Do not give it, and tell an adult you trust"
+        why: "Your address is private."
+      - ask: "A caller knows your full name and says that they are from the bank. They ask for a code \"to prove it is you.\" What should you do?"
+        level: hard
+        choices: ["End the call, and tell an adult to call the bank's official number", "Give the code, because they know your name", "Give half of the code", "Ask them for their name, then give the code"]
+        answer: "End the call, and tell an adult to call the bank's official number"
+        why: "Names are easy to find. A real bank does not ask you for your code."
+      - ask: "Your classmate's account sends you a link and says, \"Is this you in the video?\" What is the safest thing to do?"
+        level: hard
+        choices: ["Open it quickly", "Don't open the link, and ask your classmate in person", "Send it to others to check", "Log in on the page that opens"]
+        answer: "Don't open the link, and ask your classmate in person"
+        why: "Someone else may be using the account. Ask in another way."
+      - ask: "You clicked a strange link and typed nothing. What should you do next?"
+        level: hard
+        choices: ["Go back and fill in the form", "Hide the phone", "Close it, and tell an adult you trust", "Send the link to a friend"]
+        answer: "Close it, and tell an adult you trust"
+        why: "Tell someone early. An adult can check that the phone is safe."
   - name: "Know how scams work"
     questions:
       - ask: "What is a scam?"
+        level: easy
         choices: ["A trick to get someone's money or private information", "A game with prizes", "A kind of phone", "A message from a friend"]
         answer: "A trick to get someone's money or private information"
         why: "A scammer tricks people to get money or private information."
       - ask: "Why do scammers rush people?"
+        level: easy
         choices: ["They have many friends", "They want to be polite", "Phones run out of power", "They don't want people to stop, think or ask someone"]
         answer: "They don't want people to stop, think or ask someone"
         why: "When people stop and ask, the trick often fails."
       - ask: "What is an OTP?"
+        level: hard
         choices: ["A prize code from a store", "A kind of phone number", "A one-time code sent to a phone", "A name for a scammer"]
         answer: "A one-time code sent to a phone"
         why: "An OTP is a one-time code. Keep it secret, like a password."
       - ask: "How can a scam reach you?"
+        level: easy
         choices: ["Only by text", "By text, call, chat, a game or face to face", "Only by letter", "Only from people far away"]
         answer: "By text, call, chat, a game or face to face"
         why: "A scam can come in many ways, so watch for the warning signs everywhere."
       - ask: "Who did wrong when someone is tricked by a scam?"
+        level: easy
         choices: ["The scammer", "The person who was tricked", "The person's family", "The phone company"]
         answer: "The scammer"
         why: "Being tricked is not your fault. The scammer is the one who did wrong."
       - ask: "Which of these is private and should be kept secret?"
+        level: easy
         choices: ["Your favorite color", "The day of the week", "The weather today", "The PIN of your family's bank card"]
         answer: "The PIN of your family's bank card"
         why: "A PIN protects money, so it must stay secret."
+      - ask: "Why might a scammer pretend to be someone you know?"
+        level: hard
+        choices: ["They forgot their own name", "You may trust them and not check", "It makes the phone faster", "They want to be friends"]
+        answer: "You may trust them and not check"
+        why: "Trust makes people less careful. That is why checking another way helps."
+      - ask: "Why can smart, careful adults still be tricked?"
+        level: hard
+        choices: ["Only careless people have phones", "Scammers know the future", "Scammers use fear, hurry and trust to stop people from thinking", "Adults don't read messages"]
+        answer: "Scammers use fear, hurry and trust to stop people from thinking"
+        why: "Anyone can be tricked, so no one should be ashamed to tell."
+      - ask: "Why do some scams ask for only a small amount at first?"
+        level: hard
+        choices: ["Scammers don't like money", "Small amounts are never lost", "Banks don't allow large amounts", "People think less about it, and may be asked for more later"]
+        answer: "People think less about it, and may be asked for more later"
+        why: "A small first payment also shows the scammer that a person will pay."
+      - ask: "How can telling others about a scam help?"
+        level: hard
+        choices: ["They can notice the same trick and avoid it", "It makes the scam come true", "It gets the scammer more money", "It has no use"]
+        answer: "They can notice the same trick and avoid it"
+        why: "When people know the signs, the trick works less often."

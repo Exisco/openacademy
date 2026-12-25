@@ -14,6 +14,7 @@ concepts:
           ```picture
           takeaway mango 5 2
           ```
+        level: easy
         choices: ["2", "3", "5"]
         answer: "3"
         why: "Count the mangoes with no line. 1, 2, 3. There are 3 left."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           takeaway egg 8 3
           ```
+        level: hard
         choices: ["5", "4", "3"]
         answer: "5"
         why: "Count the eggs with no line. 1, 2, 3, 4, 5. There are 5 left."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           takeaway star 4 1
           ```
+        level: easy
         choices: ["1", "4", "3"]
         answer: "3"
         why: "Count the stars with no line. 1, 2, 3. There are 3 left."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           takeaway fish 6 4
           ```
+        level: easy
         choices: ["4", "2", "3"]
         answer: "2"
         why: "Count the fish with no line. 1, 2. There are 2 left."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           takeaway ball 10 5
           ```
+        level: hard
         choices: ["5", "6", "10"]
         answer: "5"
         why: "Count the balls with no line. 1, 2, 3, 4, 5. There are 5 left."
@@ -59,54 +64,126 @@ concepts:
           ```picture
           takeaway sun 12 4
           ```
+        level: hard
         choices: ["7", "9", "8"]
         answer: "8"
         why: "Count the suns with no line. 1, 2, 3, 4, 5, 6, 7, 8. There are 8 left."
+      - ask: |
+          How many balls are left?
+
+          ```picture
+          takeaway ball 3 2
+          ```
+        level: easy
+        choices: ["2", "1", "3"]
+        answer: "1"
+        why: "Count the balls with no line. 1. One ball is left."
+      - ask: |
+          How many eggs are left?
+
+          ```picture
+          takeaway egg 6 1
+          ```
+        level: easy
+        choices: ["6", "4", "5"]
+        answer: "5"
+        why: "Count the eggs with no line. 1, 2, 3, 4, 5."
+      - ask: |
+          How many fish are left?
+
+          ```picture
+          takeaway fish 13 4
+          ```
+        level: hard
+        choices: ["9", "8", "10"]
+        answer: "9"
+        why: "Count the fish with no line. There are 9."
+      - ask: |
+          How many stars are left?
+
+          ```picture
+          takeaway star 15 6
+          ```
+        level: hard
+        choices: ["10", "9", "8"]
+        answer: "9"
+        why: "Count the stars with no line. There are 9."
   - name: "Subtract the numbers"
     questions:
       - ask: "5 − 3 = ___"
+        level: easy
         choices: ["3", "2", "1"]
         answer: "2"
         why: "Start with 5. Take away 3. 2 are left."
       - ask: "9 − 2 = ___"
+        level: easy
         choices: ["7", "8", "6"]
         answer: "7"
         why: "Start with 9. Take away 2. 7 are left."
       - ask: "7 − 1 = ___"
+        level: easy
         choices: ["7", "5", "6"]
         answer: "6"
         why: "Start with 7. Take away 1. 6 are left."
       - ask: "10 − 4 = ___"
+        level: hard
         choices: ["5", "6", "7"]
         answer: "6"
         why: "Start with 10. Take away 4. 6 are left."
       - ask: "8 − 5 = ___"
+        level: hard
         choices: ["3", "4", "2"]
         answer: "3"
         why: "Start with 8. Take away 5. 3 are left."
       - ask: "15 − 5 = ___"
+        level: hard
         choices: ["5", "11", "10"]
         answer: "10"
         why: "Start with 15. Take away 5. 10 are left."
+      - ask: "4 − 2 = ___"
+        level: easy
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "Start with 4. Take away 2. 2 are left."
+      - ask: "6 − 1 = ___"
+        level: easy
+        choices: ["6", "5", "4"]
+        answer: "5"
+        why: "Start with 6. Take away 1. 5 are left."
+      - ask: "12 − 3 = ___"
+        level: hard
+        choices: ["8", "10", "9"]
+        answer: "9"
+        why: "Start with 12. Count back 3. 11, 10, 9."
+      - ask: "14 − 4 = ___"
+        level: hard
+        choices: ["10", "9", "18"]
+        answer: "10"
+        why: "Start with 14. Count back 4. 13, 12, 11, 10."
   - name: "Take away stories"
     questions:
       - ask: "Ben has 7 balls. He gives 3 to Lena. How many balls does Ben have now?"
+        level: easy
         choices: ["3", "4", "5"]
         answer: "4"
         why: "7 − 3 = 4. Ben has 4 balls."
       - ask: "Nanay has 6 eggs. She cooks 2. How many eggs are left?"
+        level: easy
         choices: ["4", "3", "8"]
         answer: "4"
         why: "6 − 2 = 4. There are 4 eggs left."
       - ask: "There are 9 birds in a tree. 4 fly away. How many birds are left?"
+        level: hard
         choices: ["4", "6", "5"]
         answer: "5"
         why: "9 − 4 = 5. There are 5 birds left."
       - ask: "Mia has 10 candies. She eats 1. How many candies are left?"
+        level: easy
         choices: ["11", "9", "8"]
         answer: "9"
         why: "10 − 1 = 9. There are 9 candies left."
       - ask: "Tatay buys 12 bananas. We eat 6. How many bananas are left?"
+        level: hard
         choices: ["6", "7", "5"]
         answer: "6"
         why: "12 − 6 = 6. There are 6 bananas left."
@@ -116,6 +193,27 @@ concepts:
           ```picture
           takeaway fish 8 2
           ```
+        level: hard
         choices: ["8 + 2", "2 + 8", "8 − 2"]
         answer: "8 − 2"
         why: "We take away 2 from 8. 8 − 2 = 6."
+      - ask: "Lena has 5 stickers. She gives away 1. How many stickers are left?"
+        level: easy
+        choices: ["5", "6", "4"]
+        answer: "4"
+        why: "5 − 1 = 4. 4 stickers are left."
+      - ask: "There are 4 cups. 3 fall down. How many cups are still up?"
+        level: easy
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "4 − 3 = 1. 1 cup is still up."
+      - ask: "There are 13 children in the yard. 3 go home. How many children are left?"
+        level: hard
+        choices: ["9", "10", "16"]
+        answer: "10"
+        why: "13 − 3 = 10. 10 children are left."
+      - ask: "Lolo has 11 mangoes. He sells 5. How many mangoes are left?"
+        level: hard
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "11 − 5 = 6. 6 mangoes are left."

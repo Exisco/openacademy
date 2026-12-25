@@ -14,6 +14,7 @@ concepts:
           ```picture
           grow 3 7 12
           ```
+        level: easy
         choices: ["6 cm", "7 cm", "9 cm"]
         answer: "7 cm"
         why: "The top of the plant in Week 2 is beside 7."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           grow 5 10 16
           ```
+        level: hard
         choices: ["16 cm", "15 cm", "18 cm"]
         answer: "16 cm"
         why: "The top of the plant in Week 3 is beside 16."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           grow 4 8 13
           ```
+        level: easy
         choices: ["3 cm", "6 cm", "4 cm"]
         answer: "4 cm"
         why: "The top of the plant in Week 1 is beside 4."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           grow 2 6 11
           ```
+        level: hard
         choices: ["11 cm", "10 cm", "13 cm"]
         answer: "11 cm"
         why: "The top of the plant in Week 3 is beside 11."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           grow 5 9 14
           ```
+        level: easy
         choices: ["8 cm", "11 cm", "9 cm"]
         answer: "9 cm"
         why: "The top of the plant in Week 2 is beside 9."
@@ -59,9 +64,50 @@ concepts:
           ```picture
           grow 6 11 17
           ```
+        level: easy
         choices: ["5 cm", "6 cm", "8 cm"]
         answer: "6 cm"
         why: "The top of the plant in Week 1 is beside 6."
+      - ask: |
+          How tall is the plant in Week 3?
+
+          ```picture
+          grow 4 11 18
+          ```
+        level: hard
+        choices: ["17 cm", "18 cm", "20 cm"]
+        answer: "18 cm"
+        why: "The top of the plant in Week 3 is at 18."
+      - ask: |
+          How tall is the plant in Week 2?
+
+          ```picture
+          grow 7 13 19
+          ```
+        level: hard
+        choices: ["12 cm", "15 cm", "13 cm"]
+        answer: "13 cm"
+        why: "The top of the plant in Week 2 is at 13."
+      - ask: |
+          How tall is the plant in Week 4?
+
+          ```picture
+          grow 2 5 9 14
+          ```
+        level: hard
+        choices: ["14 cm", "15 cm", "9 cm"]
+        answer: "14 cm"
+        why: "The top of the plant in Week 4 is at 14."
+      - ask: |
+          How tall is the plant in Week 1?
+
+          ```picture
+          grow 10 15
+          ```
+        level: easy
+        choices: ["15 cm", "10 cm", "5 cm"]
+        answer: "10 cm"
+        why: "The top of the plant in Week 1 is at 10."
   - name: "How much did it grow?"
     questions:
       - ask: |
@@ -70,6 +116,7 @@ concepts:
           ```picture
           grow 3 7 12
           ```
+        level: easy
         choices: ["7 cm", "4 cm", "5 cm"]
         answer: "4 cm"
         why: "Week 2 is 7 cm. Week 1 is 3 cm. 7 − 3 = 4."
@@ -79,6 +126,7 @@ concepts:
           ```picture
           grow 5 10 16
           ```
+        level: easy
         choices: ["6 cm", "16 cm", "7 cm"]
         answer: "6 cm"
         why: "Week 3 is 16 cm. Week 2 is 10 cm. 16 − 10 = 6."
@@ -88,6 +136,7 @@ concepts:
           ```picture
           grow 4 8 13
           ```
+        level: hard
         choices: ["13 cm", "10 cm", "9 cm"]
         answer: "9 cm"
         why: "Week 3 is 13 cm. Week 1 is 4 cm. 13 − 4 = 9."
@@ -97,6 +146,7 @@ concepts:
           ```picture
           grow 2 6 11
           ```
+        level: easy
         choices: ["5 cm", "11 cm", "6 cm"]
         answer: "5 cm"
         why: "Week 3 is 11 cm. Week 2 is 6 cm. 11 − 6 = 5."
@@ -106,6 +156,7 @@ concepts:
           ```picture
           grow 5 9 14
           ```
+        level: hard
         choices: ["14 cm", "10 cm", "9 cm"]
         answer: "9 cm"
         why: "Week 3 is 14 cm. Week 1 is 5 cm. 14 − 5 = 9."
@@ -115,32 +166,99 @@ concepts:
           ```picture
           grow 6 11 17
           ```
+        level: easy
         choices: ["11 cm", "5 cm", "6 cm"]
         answer: "5 cm"
         why: "Week 2 is 11 cm. Week 1 is 6 cm. 11 − 6 = 5."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 2?
+
+          ```picture
+          grow 2 5
+          ```
+        level: easy
+        choices: ["3 cm", "5 cm", "7 cm"]
+        answer: "3 cm"
+        why: "5 − 2 = 3."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 3?
+
+          ```picture
+          grow 3 9 17
+          ```
+        level: hard
+        choices: ["17 cm", "14 cm", "20 cm"]
+        answer: "14 cm"
+        why: "17 − 3 = 14."
+      - ask: |
+          How much did the plant grow from Week 2 to Week 4?
+
+          ```picture
+          grow 3 6 11 18
+          ```
+        level: hard
+        choices: ["18 cm", "7 cm", "12 cm"]
+        answer: "12 cm"
+        why: "18 − 6 = 12."
+      - ask: |
+          How much did the plant grow from Week 1 to Week 4?
+
+          ```picture
+          grow 4 7 12 19
+          ```
+        level: hard
+        choices: ["15 cm", "19 cm", "3 cm"]
+        answer: "15 cm"
+        why: "19 − 4 = 15."
   - name: "Solve the problem"
     questions:
       - ask: "Rosa's plant is 24 cm tall. It grows 5 cm more. How tall is it now?"
+        level: easy
         choices: ["19 cm", "29 cm", "39 cm"]
         answer: "29 cm"
         why: "It gets taller, so we add. 24 + 5 = 29."
       - ask: "Ben's plant is 36 cm tall. It grows 8 cm more. How tall is it now?"
+        level: hard
         choices: ["44 cm", "28 cm", "54 cm"]
         answer: "44 cm"
         why: "It gets taller, so we add. 36 + 8 = 44."
       - ask: "Ana's plant was 15 cm tall. Now it is 23 cm tall. How much did it grow?"
+        level: easy
         choices: ["38 cm", "9 cm", "8 cm"]
         answer: "8 cm"
         why: "Subtract the first height from the new height. 23 − 15 = 8."
       - ask: "Lito's plant was 28 cm tall. Now it is 40 cm tall. How much did it grow?"
+        level: hard
         choices: ["12 cm", "68 cm", "13 cm"]
         answer: "12 cm"
         why: "Subtract the first height from the new height. 40 − 28 = 12."
       - ask: "Plant A is 45 cm tall. Plant B is 32 cm tall. How much taller is Plant A?"
+        level: easy
         choices: ["77 cm", "11 cm", "13 cm"]
         answer: "13 cm"
         why: "45 − 32 = 13."
       - ask: "Plant A is 50 cm tall. Plant B is 26 cm tall. How much taller is Plant A?"
+        level: hard
         choices: ["76 cm", "24 cm", "22 cm"]
         answer: "24 cm"
         why: "50 − 26 = 24."
+      - ask: "Mia's plant is 10 cm tall. It grows 6 cm more. How tall is it now?"
+        level: easy
+        choices: ["4 cm", "15 cm", "16 cm"]
+        answer: "16 cm"
+        why: "10 + 6 = 16."
+      - ask: "Leo's plant was 12 cm tall. Now it is 17 cm tall. How much did it grow?"
+        level: easy
+        choices: ["5 cm", "29 cm", "6 cm"]
+        answer: "5 cm"
+        why: "17 − 12 = 5."
+      - ask: "Tess's plant is 47 cm tall. It grows 15 cm more. How tall is it now?"
+        level: hard
+        choices: ["52 cm", "62 cm", "32 cm"]
+        answer: "62 cm"
+        why: "47 + 15 = 62."
+      - ask: "Plant A is 71 cm tall. Plant B is 48 cm tall. How much taller is Plant A?"
+        level: hard
+        choices: ["33 cm", "119 cm", "23 cm"]
+        answer: "23 cm"
+        why: "71 − 48 = 23."

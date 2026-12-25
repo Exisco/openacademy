@@ -14,6 +14,7 @@ concepts:
           ```picture
           words mango
           ```
+        level: easy
         choices: ["/m/", "/b/", "/p/"]
         answer: "/m/"
         why: "Mmm-angga. Ang unang tunog ay /m/."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           words ball
           ```
+        level: easy
         choices: ["/p/", "/b/", "/m/"]
         answer: "/b/"
         why: "B-ola. Ang unang tunog ay /b/."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           words tree
           ```
+        level: easy
         choices: ["/b/", "/m/", "/p/"]
         answer: "/p/"
         why: "P-uno. Ang unang tunog ay /p/."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           words sun
           ```
+        level: easy
         choices: ["/a/", "/i/", "/b/"]
         answer: "/a/"
         why: "A-raw. Ang unang tunog ay /a/."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           words fish
           ```
+        level: easy
         choices: ["/a/", "/i/", "/m/"]
         answer: "/i/"
         why: "I-sda. Ang unang tunog ay /i/."
@@ -59,9 +64,50 @@ concepts:
           ```picture
           words umbrella
           ```
+        level: easy
         choices: ["/b/", "/a/", "/p/"]
         answer: "/p/"
         why: "P-ayong. Ang unang tunog ay /p/."
+      - ask: |
+          Ano ang unang tunog ng **kamay**?
+
+          ```picture
+          words hand
+          ```
+        level: hard
+        choices: ["/m/", "/k/", "/a/"]
+        answer: "/k/"
+        why: "K-amay. Ang unang tunog ay /k/."
+      - ask: |
+          Ano ang unang tunog ng **dila**?
+
+          ```picture
+          words tongue
+          ```
+        level: hard
+        choices: ["/l/", "/b/", "/d/"]
+        answer: "/d/"
+        why: "D-ila. Ang unang tunog ay /d/."
+      - ask: |
+          Ano ang unang tunog ng **tainga**?
+
+          ```picture
+          words ear
+          ```
+        level: hard
+        choices: ["/t/", "/p/", "/k/"]
+        answer: "/t/"
+        why: "T-ainga. Ang unang tunog ay /t/."
+      - ask: "Ano ang unang tunog ng **lapis**?"
+        level: hard
+        choices: ["/p/", "/l/", "/s/"]
+        answer: "/l/"
+        why: "L-apis. Ang unang tunog ay /l/."
+      - ask: "Ano ang unang tunog ng **sapatos**?"
+        level: hard
+        choices: ["/p/", "/t/", "/s/"]
+        answer: "/s/"
+        why: "S-apatos. Ang unang tunog ay /s/."
   - name: "Alin ang nagsisimula sa tunog?"
     questions:
       - ask: |
@@ -70,6 +116,7 @@ concepts:
           ```picture
           words mango house egg
           ```
+        level: easy
         choices: ["mangga", "bahay", "itlog"]
         answer: "bahay"
         why: "B-ahay. Ang bahay ay nagsisimula sa /b/."
@@ -79,6 +126,7 @@ concepts:
           ```picture
           words tree ball sun
           ```
+        level: easy
         choices: ["puno", "bola", "araw"]
         answer: "puno"
         why: "P-uno. Ang puno ay nagsisimula sa /p/."
@@ -88,6 +136,7 @@ concepts:
           ```picture
           words star fish mango
           ```
+        level: easy
         choices: ["bituin", "isda", "mangga"]
         answer: "mangga"
         why: "Mmm-angga. Ang mangga ay nagsisimula sa /m/."
@@ -97,6 +146,7 @@ concepts:
           ```picture
           words umbrella egg house
           ```
+        level: easy
         choices: ["payong", "itlog", "bahay"]
         answer: "itlog"
         why: "I-tlog. Ang itlog ay nagsisimula sa /i/."
@@ -106,13 +156,40 @@ concepts:
           ```picture
           words sun ball fish
           ```
+        level: easy
         choices: ["araw", "bola", "isda"]
         answer: "araw"
         why: "A-raw. Ang araw ay nagsisimula sa /a/."
       - ask: "Alin ang nagsisimula sa **/m/**?"
+        level: hard
         choices: ["bata", "puno", "mesa"]
         answer: "mesa"
         why: "Mmm-esa. Ang mesa ay nagsisimula sa /m/."
+      - ask: "Alin ang nagsisimula sa **/t/**?"
+        level: hard
+        choices: ["tubig", "gatas", "lata"]
+        answer: "tubig"
+        why: "T-ubig. Ang tubig ay nagsisimula sa /t/."
+      - ask: "Alin ang nagsisimula sa **/s/**?"
+        level: hard
+        choices: ["bintana", "sabon", "lapis"]
+        answer: "sabon"
+        why: "S-abon. Ang sabon ay nagsisimula sa /s/."
+      - ask: |
+          Alin ang nagsisimula sa **/k/**?
+
+          ```picture
+          words nose hand tongue
+          ```
+        level: hard
+        choices: ["ilong", "dila", "kamay"]
+        answer: "kamay"
+        why: "K-amay. Ang kamay ay nagsisimula sa /k/."
+      - ask: "Alin ang nagsisimula sa **/l/**?"
+        level: hard
+        choices: ["lola", "bola", "mesa"]
+        answer: "lola"
+        why: "L-ola. Ang lola ay nagsisimula sa /l/."
   - name: "Pareho ba ang unang tunog?"
     questions:
       - ask: |
@@ -121,6 +198,7 @@ concepts:
           ```picture
           words house star
           ```
+        level: easy
         choices: ["Oo", "Hindi"]
         answer: "Oo"
         why: "B-ahay. B-ituin. Pareho silang nagsisimula sa /b/."
@@ -130,6 +208,7 @@ concepts:
           ```picture
           words fish egg
           ```
+        level: easy
         choices: ["Oo", "Hindi"]
         answer: "Oo"
         why: "I-sda. I-tlog. Pareho silang nagsisimula sa /i/."
@@ -139,6 +218,7 @@ concepts:
           ```picture
           words ball tree
           ```
+        level: easy
         choices: ["Oo", "Hindi"]
         answer: "Hindi"
         why: "Ang bola ay /b/. Ang puno ay /p/."
@@ -148,6 +228,7 @@ concepts:
           ```picture
           words sun mango
           ```
+        level: easy
         choices: ["Oo", "Hindi"]
         answer: "Hindi"
         why: "Ang araw ay /a/. Ang mangga ay /m/."
@@ -157,10 +238,32 @@ concepts:
           ```picture
           words tree umbrella
           ```
+        level: easy
         choices: ["Oo", "Hindi"]
         answer: "Oo"
         why: "P-uno. P-ayong. Pareho silang nagsisimula sa /p/."
       - ask: "Alin ang kapareho ng unang tunog ng **manok**?"
+        level: hard
         choices: ["bola", "mata", "isda"]
         answer: "mata"
         why: "Mmm-anok. Mmm-ata. Pareho silang nagsisimula sa /m/."
+      - ask: "Pareho ba ang unang tunog ng **bata** at **pata**?"
+        level: hard
+        choices: ["Oo", "Hindi"]
+        answer: "Hindi"
+        why: "Ang bata ay /b/. Ang pata ay /p/."
+      - ask: "Pareho ba ang unang tunog ng **sabon** at **suka**?"
+        level: hard
+        choices: ["Oo", "Hindi"]
+        answer: "Oo"
+        why: "S-abon. S-uka. Pareho silang nagsisimula sa /s/."
+      - ask: "Alin ang kapareho ng unang tunog ng **tubig**?"
+        level: hard
+        choices: ["bibig", "tasa", "baso"]
+        answer: "tasa"
+        why: "T-ubig. T-asa. Pareho silang nagsisimula sa /t/."
+      - ask: "Alin ang kapareho ng unang tunog ng **lapis**?"
+        level: hard
+        choices: ["pala", "sapa", "lobo"]
+        answer: "lobo"
+        why: "L-apis. L-obo. Pareho silang nagsisimula sa /l/."

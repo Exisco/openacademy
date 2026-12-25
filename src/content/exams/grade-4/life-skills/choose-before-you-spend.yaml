@@ -9,78 +9,156 @@ concepts:
   - name: "Can you buy it?"
     questions:
       - ask: "You have 60 pesos. A notebook costs 25 pesos, stickers cost 20 pesos and juice costs 15 pesos. Can you buy all three?"
+        level: hard
         choices: ["No, you need 5 pesos more", "Yes, they cost exactly 60 pesos", "Yes, and you will have 10 pesos left"]
         answer: "Yes, they cost exactly 60 pesos"
         why: "25 + 20 + 15 = 60. That is exactly what you have."
       - ask: "Carlo has 50 pesos. A toy ring costs 45 pesos and a pencil costs 12 pesos. Can he buy both?"
+        level: easy
         choices: ["No, they cost 57 pesos", "Yes, they cost 47 pesos", "Yes, they cost 50 pesos"]
         answer: "No, they cost 57 pesos"
         why: "45 + 12 = 57. That is more than 50 pesos."
       - ask: "You have 60 pesos and buy a toy car for 55 pesos. How much is left?"
+        level: easy
         choices: ["15 pesos", "10 pesos", "5 pesos"]
         answer: "5 pesos"
         why: "60 − 55 = 5."
       - ask: "Mia has 80 pesos. She buys a 35-peso notebook and a 15-peso pencil. How much is left?"
+        level: hard
         choices: ["50 pesos", "30 pesos", "45 pesos"]
         answer: "30 pesos"
         why: "35 + 15 = 50, and 80 − 50 = 30."
       - ask: "Ben has 40 pesos. Which two things can he buy together?"
+        level: hard
         choices: ["A 25-peso snack and a 15-peso pen", "A 30-peso ball and a 15-peso pen", "A 25-peso snack and a 30-peso ball"]
         answer: "A 25-peso snack and a 15-peso pen"
         why: "25 + 15 = 40, which is exactly what he has. The other pairs cost 45 and 55 pesos."
       - ask: "Lena has 100 pesos and buys slippers for 65 pesos. How much can she save?"
+        level: easy
         choices: ["45 pesos", "25 pesos", "35 pesos"]
         answer: "35 pesos"
         why: "100 − 65 = 35."
+      - ask: "Ana has 20 pesos. A pen costs 12 pesos. Can she buy it?"
+        level: easy
+        choices: ["No, she needs 8 pesos more", "Yes, and she will have 8 pesos left", "Yes, and she will have 12 pesos left"]
+        answer: "Yes, and she will have 8 pesos left"
+        why: "20 − 12 = 8."
+      - ask: "Leo has 30 pesos. A ball costs 45 pesos. How much more does he need?"
+        level: easy
+        choices: ["75 pesos", "25 pesos", "15 pesos"]
+        answer: "15 pesos"
+        why: "45 − 30 = 15."
+      - ask: "Tess has 100 pesos. She buys 3 notebooks for 25 pesos each. How much is left?"
+        level: hard
+        choices: ["25 pesos", "75 pesos", "72 pesos"]
+        answer: "25 pesos"
+        why: "3 × 25 = 75. Then 100 − 75 = 25."
+      - ask: "Nico has 75 pesos. A snack costs 18 pesos, a pen costs 12 pesos and a cap costs 50 pesos. Which can he **not** do?"
+        level: hard
+        choices: ["Buy the snack and the pen", "Buy all three", "Buy the pen and the cap"]
+        answer: "Buy all three"
+        why: "18 + 12 + 50 = 80. That is more than 75."
   - name: "Questions to ask first"
     questions:
       - ask: "Which question helps you most before you buy something?"
+        level: easy
         choices: ["What color is the store?", "Do I need it, or do I want it?", "Who is behind me in line?"]
         answer: "Do I need it, or do I want it?"
         why: "Asking if it is a need or a want helps you choose."
       - ask: "You want a new bag. Your old bag has a small tear. Which question should you ask?"
+        level: easy
         choices: ["Can the old one be fixed?", "Is the new bag popular?", "Can I hide the old one?"]
         answer: "Can the old one be fixed?"
         why: "Something you already have may be fixed, so you may not need to buy a new one."
       - ask: "What happens when you spend money on one thing?"
+        level: easy
         choices: ["You can spend the same money again", "You always save money", "You give up another thing you could have had"]
         answer: "You give up another thing you could have had"
         why: "Money can be used only once."
       - ask: "Why is it good to ask, \"How long will it last?\""
+        level: hard
         choices: ["Things that last are always free", "A thing that lasts longer may be the better choice", "Cheap things never last"]
         answer: "A thing that lasts longer may be the better choice"
         why: "Something that lasts longer may cost you less over time."
       - ask: "Which sentence is true?"
+        level: hard
         choices: ["A cheaper thing is not always the better choice", "A cheaper thing is always better", "A thing that costs more is always better"]
         answer: "A cheaper thing is not always the better choice"
         why: "Price is only one clue. Think about your need and how long the thing will last."
       - ask: "Ana has a ruler that works. She sees a new one with stars. What can she ask herself?"
+        level: easy
         choices: ["Is the store far away?", "Will I lose my old ruler?", "Do I have something like it already?"]
         answer: "Do I have something like it already?"
         why: "She already has a ruler that works, so she may not need the new one."
+      - ask: "Which question helps you tell a need from a want?"
+        level: easy
+        choices: ["Can I live and study well without it?", "Is it blue?", "Does the store have music?"]
+        answer: "Can I live and study well without it?"
+        why: "If you can't do without it, it is a need."
+      - ask: "Joy can borrow a book from the library or buy it. She will read it once. Which question helps her decide?"
+        level: hard
+        choices: ["Is the cover shiny?", "Can I borrow it instead of buying it?", "Did my friend buy it?"]
+        answer: "Can I borrow it instead of buying it?"
+        why: "If she will use it only once, borrowing saves money."
+      - ask: "A poster says, \"Last day! Buy now!\" What should you still ask?"
+        level: hard
+        choices: ["How fast can I run?", "Who made the poster?", "Would I want this if there were no sale?"]
+        answer: "Would I want this if there were no sale?"
+        why: "A sale can rush you. The same questions still help."
+      - ask: "Why is \"How much does it cost?\" not enough by itself?"
+        level: hard
+        choices: ["A price doesn't tell if you need it or how long it will last", "Prices are always wrong", "Only stores may ask it"]
+        answer: "A price doesn't tell if you need it or how long it will last"
+        why: "You also need to think about need, use and what you give up."
   - name: "Think it through"
     questions:
       - ask: "Carlo has a class tomorrow and his pencil is almost used up. Which should he buy first?"
+        level: easy
         choices: ["a toy ring", "a pencil", "a biscuit"]
         answer: "a pencil"
         why: "He needs the pencil for class. The others can wait."
       - ask: "Slippers A cost 60 pesos and last 3 months. Slippers B cost 100 pesos and last 10 months. Which cost less for each month?"
+        level: easy
         choices: ["Slippers A", "They cost the same", "Slippers B"]
         answer: "Slippers B"
         why: "60 ÷ 3 = 20 pesos a month for A. 100 ÷ 10 = 10 pesos a month for B."
       - ask: "You are saving for a book. Your friends are buying a toy. Which choice keeps you on your plan?"
+        level: easy
         choices: ["Keep saving for the book", "Buy the toy too", "Borrow money for the toy"]
         answer: "Keep saving for the book"
         why: "If you buy the toy, you give up money for the book."
       - ask: "Pencil A costs 10 pesos and lasts 2 weeks. Pencil B costs 12 pesos and lasts 4 weeks. Which cost less for each week?"
+        level: hard
         choices: ["Pencil A", "Pencil B", "They cost the same"]
         answer: "Pencil B"
         why: "10 ÷ 2 = 5 pesos a week for A. 12 ÷ 4 = 3 pesos a week for B."
       - ask: "Dino has 30 pesos and buys a 30-peso toy. What did he give up?"
+        level: hard
         choices: ["Other things he could have bought with that money", "Nothing at all", "His next birthday"]
         answer: "Other things he could have bought with that money"
         why: "He has no money left, so he gave up other things he could have had."
       - ask: "You really want a toy, but you are not sure. What is a careful thing to do?"
+        level: hard
         choices: ["Buy it fast before you think", "Ask for two", "Wait a few days and see if you still want it"]
         answer: "Wait a few days and see if you still want it"
         why: "Waiting gives you time to think."
+      - ask: "You have money for one thing: a notebook for class or a yo-yo. Your notebook is full. What should you buy?"
+        level: easy
+        choices: ["the yo-yo", "nothing, ever", "the notebook"]
+        answer: "the notebook"
+        why: "You need the notebook for class."
+      - ask: "Ben's umbrella has a small hole. What can he try before he buys a new one?"
+        level: easy
+        choices: ["Fix the hole", "Throw it away", "Leave it in the rain"]
+        answer: "Fix the hole"
+        why: "A small repair can make it useful again."
+      - ask: "A pack of 4 soaps costs 60 pesos. One soap costs 18 pesos. Your family will use all 4. Which costs less for 4 soaps?"
+        level: hard
+        choices: ["Four single soaps, by 12 pesos", "The pack, by 12 pesos", "They cost the same"]
+        answer: "The pack, by 12 pesos"
+        why: "4 × 18 = 72, and 72 − 60 = 12."
+      - ask: "Lea spends 10 pesos on chips every school day. What could she have after 5 days if she saves it instead?"
+        level: hard
+        choices: ["15 pesos for something bigger", "nothing, because chips are cheap", "50 pesos for something bigger"]
+        answer: "50 pesos for something bigger"
+        why: "5 × 10 = 50. Small amounts add up."

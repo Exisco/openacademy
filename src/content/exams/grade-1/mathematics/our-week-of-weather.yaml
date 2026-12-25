@@ -14,6 +14,7 @@ concepts:
           ```picture
           pictograph sun 3 cloud 2 umbrella 2
           ```
+        level: easy
         choices: ["2", "3", "4"]
         answer: "3"
         why: "Count the pictures in the sun row. There are 3."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           pictograph sun 2 cloud 1 umbrella 4
           ```
+        level: easy
         choices: ["4", "3", "5"]
         answer: "4"
         why: "Count the pictures in the umbrella row. There are 4."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           pictograph sun 1 cloud 4 umbrella 2
           ```
+        level: easy
         choices: ["3", "5", "4"]
         answer: "4"
         why: "Count the pictures in the cloud row. There are 4."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           pictograph sun 5 cloud 1 umbrella 1
           ```
+        level: hard
         choices: ["5", "4", "6"]
         answer: "5"
         why: "Count the pictures in the sun row. There are 5."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           pictograph sun 3 cloud 3 umbrella 1
           ```
+        level: easy
         choices: ["2", "3", "1"]
         answer: "1"
         why: "Count the pictures in the umbrella row. There is 1."
@@ -59,9 +64,50 @@ concepts:
           ```picture
           pictograph sun 4 cloud 2 umbrella 1
           ```
+        level: hard
         choices: ["1", "2", "3"]
         answer: "2"
         why: "Count the pictures in the cloud row. There are 2."
+      - ask: |
+          How many rainy days were there?
+
+          ```picture
+          pictograph sun 4 cloud 1 umbrella 2
+          ```
+        level: easy
+        choices: ["1", "2", "4"]
+        answer: "2"
+        why: "Count the umbrellas. 1, 2."
+      - ask: |
+          How many sunny days were there?
+
+          ```picture
+          pictograph sun 6 cloud 2 umbrella 2
+          ```
+        level: hard
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "Count the suns. 1, 2, 3, 4, 5, 6."
+      - ask: |
+          How many cloudy days were there?
+
+          ```picture
+          pictograph sun 2 cloud 7 umbrella 1
+          ```
+        level: hard
+        choices: ["7", "6", "8"]
+        answer: "7"
+        why: "Count the clouds. 1, 2, 3, 4, 5, 6, 7."
+      - ask: |
+          How many rainy days were there?
+
+          ```picture
+          pictograph sun 1 cloud 1 umbrella 8
+          ```
+        level: hard
+        choices: ["7", "8", "9"]
+        answer: "8"
+        why: "Count the umbrellas. 1, 2, 3, 4, 5, 6, 7, 8."
   - name: "Which came most or least?"
     questions:
       - ask: |
@@ -70,6 +116,7 @@ concepts:
           ```picture
           pictograph sun 4 cloud 2 umbrella 1
           ```
+        level: easy
         choices: ["Cloudy", "Sunny", "Rainy"]
         answer: "Sunny"
         why: "The sun row is the longest. It has 4."
@@ -79,6 +126,7 @@ concepts:
           ```picture
           pictograph sun 1 cloud 2 umbrella 4
           ```
+        level: easy
         choices: ["Rainy", "Sunny", "Cloudy"]
         answer: "Rainy"
         why: "The umbrella row is the longest. It has 4."
@@ -88,6 +136,7 @@ concepts:
           ```picture
           pictograph sun 2 cloud 4 umbrella 1
           ```
+        level: easy
         choices: ["Sunny", "Rainy", "Cloudy"]
         answer: "Cloudy"
         why: "The cloud row is the longest. It has 4."
@@ -97,6 +146,7 @@ concepts:
           ```picture
           pictograph sun 3 cloud 1 umbrella 3
           ```
+        level: hard
         choices: ["Cloudy", "Sunny", "Rainy"]
         answer: "Cloudy"
         why: "The cloud row is the shortest. It has 1."
@@ -106,6 +156,7 @@ concepts:
           ```picture
           pictograph sun 1 cloud 3 umbrella 3
           ```
+        level: hard
         choices: ["Cloudy", "Rainy", "Sunny"]
         answer: "Sunny"
         why: "The sun row is the shortest. It has 1."
@@ -115,9 +166,50 @@ concepts:
           ```picture
           pictograph sun 2 cloud 4 umbrella 1
           ```
+        level: hard
         choices: ["Sunny", "Rainy", "Cloudy"]
         answer: "Rainy"
         why: "The umbrella row is the shortest. It has 1."
+      - ask: |
+          Which weather came most often?
+
+          ```picture
+          pictograph sun 6 cloud 1 umbrella 2
+          ```
+        level: easy
+        choices: ["Sunny", "Cloudy", "Rainy"]
+        answer: "Sunny"
+        why: "The sun row is the longest."
+      - ask: |
+          Which weather came least often?
+
+          ```picture
+          pictograph sun 4 cloud 5 umbrella 1
+          ```
+        level: easy
+        choices: ["Sunny", "Rainy", "Cloudy"]
+        answer: "Rainy"
+        why: "The umbrella row is the shortest."
+      - ask: |
+          Which weather came most often?
+
+          ```picture
+          pictograph sun 5 cloud 4 umbrella 6
+          ```
+        level: hard
+        choices: ["Sunny", "Cloudy", "Rainy"]
+        answer: "Rainy"
+        why: "There are 6 umbrellas. 6 is more than 5 and 4."
+      - ask: |
+          Which weather came least often?
+
+          ```picture
+          pictograph sun 5 cloud 3 umbrella 4
+          ```
+        level: hard
+        choices: ["Cloudy", "Sunny", "Rainy"]
+        answer: "Cloudy"
+        why: "There are 3 clouds. 3 is less than 4 and 5."
   - name: "How many more? How many in all?"
     questions:
       - ask: |
@@ -126,6 +218,7 @@ concepts:
           ```picture
           pictograph sun 4 cloud 1 umbrella 2
           ```
+        level: hard
         choices: ["3", "2", "1"]
         answer: "2"
         why: "4 sunny days and 2 rainy days. 4 − 2 = 2."
@@ -135,6 +228,7 @@ concepts:
           ```picture
           pictograph sun 1 cloud 2 umbrella 4
           ```
+        level: easy
         choices: ["3", "4", "2"]
         answer: "3"
         why: "4 rainy days and 1 sunny day. 4 − 1 = 3."
@@ -144,6 +238,7 @@ concepts:
           ```picture
           pictograph sun 2 cloud 3 umbrella 2
           ```
+        level: hard
         choices: ["2", "3", "1"]
         answer: "1"
         why: "3 cloudy days and 2 sunny days. 3 − 2 = 1."
@@ -153,6 +248,7 @@ concepts:
           ```picture
           pictograph sun 3 cloud 1 umbrella 3
           ```
+        level: easy
         choices: ["4", "3", "5"]
         answer: "4"
         why: "3 + 1 = 4."
@@ -162,6 +258,7 @@ concepts:
           ```picture
           pictograph sun 1 cloud 2 umbrella 4
           ```
+        level: hard
         choices: ["5", "7", "6"]
         answer: "6"
         why: "2 + 4 = 6."
@@ -171,6 +268,47 @@ concepts:
           ```picture
           pictograph sun 4 cloud 2 umbrella 1
           ```
+        level: hard
         choices: ["4", "5", "6"]
         answer: "5"
         why: "4 + 1 = 5."
+      - ask: |
+          How many cloudy days and rainy days were there altogether?
+
+          ```picture
+          pictograph sun 5 cloud 1 umbrella 1
+          ```
+        level: easy
+        choices: ["1", "5", "2"]
+        answer: "2"
+        why: "1 + 1 = 2."
+      - ask: |
+          How many more sunny days than cloudy days were there?
+
+          ```picture
+          pictograph sun 3 cloud 2 umbrella 1
+          ```
+        level: easy
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "3 − 2 = 1."
+      - ask: |
+          How many sunny days and rainy days were there altogether?
+
+          ```picture
+          pictograph sun 2 cloud 3 umbrella 1
+          ```
+        level: easy
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "2 + 1 = 3."
+      - ask: |
+          How many more cloudy days than rainy days were there?
+
+          ```picture
+          pictograph sun 1 cloud 6 umbrella 2
+          ```
+        level: hard
+        choices: ["6", "3", "4"]
+        answer: "4"
+        why: "6 − 2 = 4."

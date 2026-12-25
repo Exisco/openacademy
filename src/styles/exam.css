@@ -27,9 +27,10 @@
   }
   .exam-verdict { display: none; align-items: center; flex-wrap: wrap; gap: 0.5rem; font: 700 var(--lesson-size)/1.4 var(--lesson-font); color: var(--color-ink); }
   .exam-verdict[data-for="right"] { color: var(--color-success); }
-  .exam-question[data-result="right"] [data-for="right"],
-  .exam-question[data-result="wrong"] [data-for="wrong"],
-  .exam-question[data-result="unanswered"] [data-for="unanswered"] { display: flex; }
+  .exam-question[data-result="right"] .exam-verdict[data-for="right"],
+  .exam-question:is([data-result="wrong"], [data-result="unanswered"]) .exam-verdict[data-for="other"] { display: flex; }
+  .exam-question[data-result="wrong"] .exam-verdict [data-for="unanswered"],
+  .exam-question[data-result="unanswered"] .exam-verdict [data-for="wrong"] { display: none; }
 
   .exam-marks { border: 1px solid var(--color-navy); padding: 1.5rem; }
   .exam-marks > h2 { font: 700 1.5rem/1.35 var(--lesson-heading); }

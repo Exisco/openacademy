@@ -24,7 +24,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
-| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, which holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
+| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
@@ -165,6 +165,15 @@ Every lesson has at least five worked examples, and `npm test` checks it. Give e
 - Go from simple to harder. End with a mistake to find, where it suits the lesson.
 - Use names, places and things that children in the Philippines know.
 - Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
+
+### Write the question bank
+
+An exam tests one lesson, whose competency is in the catalogue. Each concept in it is one skill from that lesson. Every concept has at least five easy and five hard questions, marked with `level`, and `npm test` checks it. Each try draws one of each level from every concept at random, and prefers questions the child has seen least.
+
+- **Easy**: one step, straight from the lesson.
+- **Hard**: more steps, bigger numbers, a new situation, or two ideas that are easy to mix up. Stay inside the lesson's competency.
+- Follow the wording of the questions already there. For most mathematics and word exams, `tests/work-out-answers.ts` then works the answer out by itself and catches a wrong key.
+- To add questions, put them after the others in their concept. Don't reword one that children have answered unless it is wrong, because its totals start again.
 
 ### Review a lesson and its exam
 

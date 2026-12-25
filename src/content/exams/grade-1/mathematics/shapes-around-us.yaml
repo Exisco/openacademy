@@ -14,6 +14,7 @@ concepts:
           ```picture
           shapes square triangle circle
           ```
+        level: easy
         choices: ["A", "B", "C"]
         answer: "B"
         why: "B is a triangle. It has 3 sides."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           shapes triangle rectangle square
           ```
+        level: easy
         choices: ["A", "B", "C"]
         answer: "A"
         why: "A is a triangle. It has 3 sides."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           shapes circle square-turned triangle-turned
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C is a triangle. It has 3 sides. It is turned, but it is still a triangle."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           shapes triangle-turned circle rectangle-tall
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "A"
         why: "A is a triangle. It has 3 sides. It just turned!"
@@ -50,6 +54,7 @@ concepts:
           ```picture
           shapes triangle triangle-turned square
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C is not a triangle. It has 4 sides. A and B have 3 sides."
@@ -59,9 +64,50 @@ concepts:
           ```picture
           shapes triangle-turned
           ```
+        level: hard
         choices: ["square", "circle", "triangle"]
         answer: "triangle"
         why: "Count the sides. 1, 2, 3. A shape with 3 sides is a triangle."
+      - ask: |
+          Which one is a triangle?
+
+          ```picture
+          shapes circle square triangle
+          ```
+        level: easy
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: "C has 3 sides."
+      - ask: |
+          Which one is a triangle?
+
+          ```picture
+          shapes rectangle triangle square
+          ```
+        level: easy
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B has 3 sides."
+      - ask: |
+          What is this shape?
+
+          ```picture
+          shapes triangle
+          ```
+        level: easy
+        choices: ["triangle", "square", "circle"]
+        answer: "triangle"
+        why: "It has 3 sides. It is a triangle."
+      - ask: |
+          Which one is not a triangle?
+
+          ```picture
+          shapes triangle-turned rectangle-tall triangle
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B has 4 sides. It is a rectangle."
   - name: "Find the square and the rectangle"
     questions:
       - ask: |
@@ -70,6 +116,7 @@ concepts:
           ```picture
           shapes circle triangle square
           ```
+        level: easy
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C is a square. It has 4 sides, all the same length."
@@ -79,6 +126,7 @@ concepts:
           ```picture
           shapes square-turned triangle circle
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "A"
         why: "A is a square. Its 4 sides are the same length. It just turned!"
@@ -88,6 +136,7 @@ concepts:
           ```picture
           shapes rectangle square rectangle-tall
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "B"
         why: "B is a square. All 4 sides are the same length. A and C have 2 long sides and 2 short sides."
@@ -97,6 +146,7 @@ concepts:
           ```picture
           shapes rectangle
           ```
+        level: easy
         choices: ["rectangle", "triangle", "circle"]
         answer: "rectangle"
         why: "It has 4 sides. 2 sides are long and 2 sides are short. It is a rectangle."
@@ -106,13 +156,55 @@ concepts:
           ```picture
           shapes square circle rectangle-tall
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C is a rectangle. It has 2 long sides and 2 short sides."
       - ask: "A shape has 4 sides. All the sides are the same length. All its corners look like the corner of a paper. What is it?"
+        level: hard
         choices: ["a triangle", "a square", "a circle"]
         answer: "a square"
         why: "A square has 4 sides, all the same length."
+      - ask: |
+          What is this shape? All its sides are the same length.
+
+          ```picture
+          shapes square
+          ```
+        level: easy
+        choices: ["square", "rectangle", "triangle"]
+        answer: "square"
+        why: "It has 4 sides. All of them are the same length."
+      - ask: |
+          Which one is a square?
+
+          ```picture
+          shapes triangle square circle
+          ```
+        level: easy
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B has 4 sides, all the same length."
+      - ask: |
+          Which one has 2 long sides and 2 short sides?
+
+          ```picture
+          shapes rectangle circle triangle
+          ```
+        level: easy
+        choices: ["A", "B", "C"]
+        answer: "A"
+        why: "A has 2 long sides and 2 short sides. It is a rectangle."
+      - ask: |
+          Which one is a square?
+
+          ```picture
+          shapes rectangle-tall triangle-turned square-turned
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: "C has 4 sides, all the same length. It just turned."
   - name: "Count the sides"
     questions:
       - ask: |
@@ -121,6 +213,7 @@ concepts:
           ```picture
           shapes triangle
           ```
+        level: easy
         choices: ["2", "3", "4"]
         answer: "3"
         why: "Count the sides. 1, 2, 3."
@@ -130,6 +223,7 @@ concepts:
           ```picture
           shapes square
           ```
+        level: easy
         choices: ["3", "4", "5"]
         answer: "4"
         why: "Count the sides. 1, 2, 3, 4."
@@ -139,10 +233,12 @@ concepts:
           ```picture
           shapes rectangle-tall
           ```
+        level: hard
         choices: ["4", "3", "2"]
         answer: "4"
         why: "Count the sides. 1, 2, 3, 4."
       - ask: "How many sides does a triangle have?"
+        level: easy
         choices: ["3", "4", "5"]
         answer: "3"
         why: "Every triangle has 3 sides, big or small."
@@ -152,6 +248,7 @@ concepts:
           ```picture
           shapes rectangle square-turned triangle
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "C"
         why: "C has 3 sides. A and B have 4 sides."
@@ -161,6 +258,47 @@ concepts:
           ```picture
           shapes square circle triangle
           ```
+        level: hard
         choices: ["A", "B", "C"]
         answer: "B"
         why: "B is a circle. It is round, so it has no straight sides."
+      - ask: |
+          How many sides does this shape have?
+
+          ```picture
+          shapes rectangle
+          ```
+        level: easy
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "Count the sides. 1, 2, 3, 4."
+      - ask: |
+          Which shape has 3 sides?
+
+          ```picture
+          shapes circle triangle square
+          ```
+        level: easy
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "Count the sides of B. 1, 2, 3."
+      - ask: |
+          How many sides does this shape have?
+
+          ```picture
+          shapes triangle-turned
+          ```
+        level: hard
+        choices: ["4", "3", "2"]
+        answer: "3"
+        why: "It turned, but it still has 3 sides."
+      - ask: |
+          How many sides does this shape have?
+
+          ```picture
+          shapes square-turned
+          ```
+        level: hard
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "It turned, but it still has 4 sides."

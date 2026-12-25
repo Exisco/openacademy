@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArtSheet from '../../components/ArtSheet.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
@@ -14,6 +15,7 @@ import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { wordsFor } from '../../exams/words';
 import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
+import { artSheet } from '../../lessons/pictures';
 import { renderLessonText } from '../../lessons/render';
 
 export async function getStaticPaths() {
@@ -32,7 +34,13 @@ export async function getStaticPaths() {
 }
 const { exam, edition, readable, lessonExams } = Astro.props as { exam: Exam; edition: string; readable: string[]; lessonExams: Record<string, string> };
 const { facts, language, concepts, lesson, title } = exam;
-const questions = concepts.flatMap((c, concept) => c.questions.map((q) => ({ ...q, concept })));
+/** A bank of 40 questions repeats its pictures, so the page keeps each drawing once. */
+const { share, sheet } = artSheet();
+const html = (text: string) => share(renderLessonText(text, language));
+const questions = concepts.flatMap((c, concept) =>
+  c.questions.map((q) => ({
+    ...q, concept, right: q.choices.indexOf(q.answer), html: { ask: html(q.ask), choices: q.choices.map(html), answer: html(q.answer), why: html(q.why) },
+  })));
 /** Practising one concept asks up to this many at a time. */
 const more = 5;
 const longestTry = Math.max(exam.length, lesson ? more : 0);
@@ -64,19 +72,14 @@ const page = say({
   },
 });
 const words = wordsFor(level.reading, language);
-const html = (text: string) => renderLessonText(text, language);
 const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace('{total}', String(questions.length));
 const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
 const adultTitle = headingsFor(level.reading, language).adultNote;
 const named = nameCredits(facts, await getContributors());
 const early = level.reading === 'early';
-const verdicts = [
-  { result: 'right', icon: 'check', text: words.right },
-  { result: 'wrong', icon: 'x', text: words.wrong },
-  { result: 'unanswered', icon: 'x', text: words.unanswered },
-] as const;
 ---
 <Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'}>
+  <ArtSheet icons={['speaker', 'stop', 'check', 'x']} pictures={sheet()} />
   <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-edition={edition} data-lessons={exam.plans.map((p) => p.id).join(' ')} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
     <p class="no-print text-ui"><a class="link" href={to(`/exams/#${level.id}`)}>{page.all}</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
@@ -136,26 +139,27 @@ const verdicts = [
       </div>
       <div class="lesson-scroll" id="step-scroll">
         {questions.map((q, i) => (
-          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-concept={q.concept}>
-            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
-            <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
+          <section class="lesson-part exam-question" data-step data-answer={q.right} data-concept={q.concept} data-level={q.level}>
+            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen {language} shared /></div>
+            <div class="lesson-text" id={`ask-${i + 1}`} set:html={q.html.ask} />
             <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>
-              {q.choices.map((choice, c) => (
-                <label data-right={choice === q.answer ? '' : undefined}>
+              {q.html.choices.map((choice, c) => (
+                <label data-right={c === q.right ? '' : undefined}>
                   <input class="check" type="radio" name={`question-${i + 1}`} value={c} />
-                  <span set:html={html(choice)} />
-                  {choice === q.answer && <Icon name="check" class="exam-tick" />}
+                  <span set:html={choice} />
+                  {c === q.right && <Icon name="check" class="exam-tick" shared />}
                 </label>
               ))}
             </div>
             <div class="exam-why">
-              {verdicts.map((v) => <p class="exam-verdict" data-for={v.result}><Icon name={v.icon} />{v.text}{v.result !== 'right' && <span>{words.answer} {q.answer.replace(/\.$/, '')}.</span>}</p>)}
-              <div class="lesson-text" set:html={html(q.why)} />
+              <p class="exam-verdict" data-for="right"><Icon name="check" shared />{words.right}</p>
+              <p class="exam-verdict" data-for="other"><Icon name="x" shared /><span data-for="wrong">{words.wrong}</span><span data-for="unanswered">{words.unanswered}</span><span>{words.answer} {q.answer.replace(/\.$/, '')}.</span></p>
+              <div class="lesson-text" set:html={q.html.why} />
             </div>
           </section>
         ))}
         <section class="lesson-part exam-check no-print" data-step>
-          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2><Listen language={language} /></div>
+          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2><Listen {language} shared /></div>
           <p class="lesson-text" id="all-answered">{words.allAnswered}</p>
           <div id="skipped">
             <p class="lesson-text">{words.skipped}</p>
@@ -171,7 +175,7 @@ const verdicts = [
 
     <section class="lesson-part exam-key" lang={language}>
       <div class="lesson-head"><h2>{words.key}</h2></div>
-      <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={html(q.answer)} /><Fragment set:html={html(q.why)} /></li>)}</ol></details>
+      <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={q.html.answer} /><Fragment set:html={q.html.why} /></li>)}</ol></details>
     </section>
 
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
