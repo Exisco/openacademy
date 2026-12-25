@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Families trust the words "Reviewed by", so a person on our team first confirms that each reviewer teaches. We reply here and arrange that with you in private. | Kinukumpirma muna namin na guro ang bawat tagasuri. Sasagot kami rito at pribado naming aayusin iyon kasama mo.
+        Families trust the words "Reviewed by", so a person on our team first confirms that each reviewer teaches. You show us that in private, never here: [see how](https://openacademy.ian-09e.workers.dev/help-review/#credit). | Kinukumpirma muna namin na guro ang bawat tagasuri. Pribado mo itong ipapakita sa amin, hindi rito: [tingnan kung paano](https://openacademy.ian-09e.workers.dev/fil/help-review/#credit).
 
         **Everyone can read what you write here.** Please leave out your school, licence number, phone number and email.
   - type: textarea

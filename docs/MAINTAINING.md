@@ -26,6 +26,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
+| Where teachers write in private to show that they teach | `reviewerEmail` in `src/config/site.ts` |
 | The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
 
 ## Put the site online
@@ -147,7 +148,7 @@ Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/opena
 
 GitHub drops a label that doesn't exist, without a warning, so change the form when you rename one.
 
-- **A new reviewer**: confirm in private that they teach. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and note their GitHub username on the issue.
+- **A new reviewer**: confirm in private that they teach. They write to `reviewerEmail` in `src/config/site.ts`, and the GitHub username in the email must match the one on the issue. Reply to them there, and delete the email once you've answered, within 90 days at most, because the privacy notice says so. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and note their GitHub username on the issue.
 - **Changes asked for**: make them in a pull request. When its checks pass, put the preview link that Cloudflare adds there on the teacher's issue, and ask them to look again.
 - **Approved, in the form or by a comment that says `/approve`**: check that the person is confirmed and didn't write the lesson, and that the lesson hasn't changed since they read it. Then [add them as a reviewer](../README.md#review-a-lesson-and-its-exam) to the lesson, the exam or both.
 - **Stop**: if the lesson was already approved, set it back to `status: pending` first, and fix it after.

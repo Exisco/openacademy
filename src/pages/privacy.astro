@@ -5,7 +5,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { dataContact, site } from '../config/site';
+import { dataContact, reviewerEmail, site } from '../config/site';
 import { inviteDays, requestDays, type InviteRequest, type Profile } from '../teachers/backend/types';
 
 // A new field on either form fails `npm run check` until it's named here.
@@ -36,6 +36,13 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
     howLong: `The code works for ${inviteDays} days. We delete this record within ${inviteDays} days after you use the code or it stops working.`,
     who: 'Our approvers. They send the code from their own email, so a copy of that message stays in their mailbox and with their email provider.',
   },
+  ...(reviewerEmail ? [{
+    title: 'When you email us to become a confirmed reviewer',
+    kept: ['Your email address, and what you wrote or attached', 'Your GitHub username'],
+    why: 'To confirm that you teach, so that families can trust the words "Reviewed by".',
+    howLong: `Until we have answered you, and never more than ${requestDays} days. We then delete your email. Your request on GitHub stays public.`,
+    who: 'The people on our team who confirm reviewers, and the company that provides our mailbox.',
+  }] : []),
   {
     title: 'When you have an account',
     kept: [
@@ -80,7 +87,9 @@ const rights = [
     <p class="mt-4 max-w-[60ch] text-lede">What {site.name} keeps about teachers who join us, why, for how long, and who can see it. We keep nothing that says who the children who learn here are.</p>
     <div class="notice notice-warning mt-8 max-w-(--container-prose)" role="note">
       <Icon name="alert" />
-      <p><strong>This is a draft, written on 23 December 2026 and changed on 25 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
+      <p><strong>This is a draft, written on 23 December 2026 and changed on 25 December 2026.</strong> A lawyer hasn't checked it yet. {reviewerEmail
+        ? "Teacher accounts aren't open yet. Today we hold only the emails that teachers send us to become confirmed reviewers. The rest is what we plan to do when accounts open."
+        : "Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open."}</p>
     </div>
 
     <div class="prose-oa mt-10">

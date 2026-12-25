@@ -5,7 +5,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { speak } from '../config/language';
-import { repository, site } from '../config/site';
+import { repository, reviewerEmail, site } from '../config/site';
 import { plannedLessons } from '../curriculum/catalogue';
 import { levels } from '../curriculum/levels';
 import { subjectIn } from '../curriculum/names';
@@ -41,6 +41,7 @@ const words = say({
     ],
     credit: 'Get credit for your review',
     creditText: 'When a teacher we have confirmed approves a lesson, it says "Reviewed by" with their name and the date, and their own page lists everything they reviewed. Families trust those words, so we first confirm that each reviewer teaches. You only do this once, and you can send reviews while you wait.',
+    write: ['First send the request below. Then write to', 'with your GitHub username and something that shows you teach. Writing from your school email address is enough. Your email is private, unlike the request. Please leave out anything about your learners.'],
     become: 'Ask to be a confirmed reviewer', people: 'See our contributors',
     pen: 'The name can be a pen name. Your GitHub username stays visible on your issue, so people could connect the two.',
     mistake: 'Report one mistake',
@@ -76,6 +77,7 @@ const words = say({
     ],
     credit: 'Makilala sa iyong pagsusuri',
     creditText: 'Kapag inaprobahan ng gurong nakumpirma namin ang isang aralin, nakasulat dito ang "Sumuri" kasama ang pangalan niya at ang petsa, at nakalista sa sarili niyang pahina ang lahat ng nasuri niya. Pinagkakatiwalaan ito ng mga pamilya, kaya kinukumpirma muna namin na guro ang bawat tagasuri. Isang beses mo lang itong gagawin, at puwede kang magpadala ng pagsusuri habang naghihintay.',
+    write: ['Ipadala muna ang kahilingan sa ibaba. Pagkatapos, sumulat sa', 'at ibigay ang GitHub username mo at anumang magpapakita na guro ka. Sapat na ang sumulat gamit ang email address mo sa paaralan. Pribado ang email mo, hindi tulad ng kahilingan. Huwag magsama ng anuman tungkol sa mga mag-aaral mo.'],
     become: 'Humiling na maging kumpirmadong tagasuri', people: 'Tingnan ang aming mga kontribyutor',
     pen: 'Puwedeng sagisag-panulat ang pangalan. Makikita pa rin ang GitHub username mo sa iyong issue, kaya maaaring mapag-ugnay ng iba ang dalawa.',
     mistake: 'Magsabi ng isang mali',
@@ -111,6 +113,7 @@ const words = say({
     ],
     credit: 'Mailhan sa imong pagsusi',
     creditText: 'Kon aprobahan sa magtutudlo nga among nakumpirma ang usa ka leksyon, nakasulat niini ang "Nagsusi" uban sa iyang ngalan ug petsa, ug nakalista sa iyang kaugalingong panid ang tanan niyang nasusi. Gisaligan kini sa mga pamilya, busa kumpirmahon una namo nga magtutudlo ang matag tigsusi. Kausa ra nimo kini buhaton, ug makapadala ka og pagsusi samtang naghulat.',
+    write: ['Ipadala una ang hangyo sa ubos. Dayon, sulat sa', 'ug ihatag ang imong GitHub username ug bisan unsa nga magpakita nga magtutudlo ka. Igo na nga mosulat gamit ang imong email address sa eskwelahan. Pribado ang imong email, dili sama sa hangyo. Ayaw ilakip ang bisan unsa bahin sa imong mga tinun-an.'],
     become: 'Hangyo nga mahimong kumpirmadong tigsusi', people: 'Tan-awa ang among mga kontribyutor',
     pen: 'Mahimong alyas ang ngalan. Makita gihapon ang imong GitHub username sa imong issue, busa mahimong madugtong sa uban ang duha.',
     mistake: 'Isulti ang usa ka sayop',
@@ -195,6 +198,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
       <h2 class="text-section font-semibold">6. {words.credit}</h2>
       <p class="mt-4 max-w-[65ch] text-body">{words.creditText}</p>
       <p class="mt-4 max-w-[65ch] text-body">{words.pen}</p>
+      {reviewerEmail && <p class="mt-4 max-w-[65ch] text-body">{words.write[0]} <a class="link" href={`mailto:${reviewerEmail}`}>{reviewerEmail}</a> {words.write[1]}</p>}
       <p class="mt-4 flex flex-wrap items-center gap-3"><a class="btn" href={formUrl('reviewer')}>{words.become}</a><a class="link text-body" href={to('/contributors/')}>{words.people}</a></p>
     </section>
 

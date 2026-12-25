@@ -21,6 +21,12 @@ export const siteCeb = {
 /** Where people send reviews and report mistakes. The forms are in .github/ISSUE_TEMPLATE. */
 export const repository = 'https://github.com/Exisco/openacademy';
 
+/**
+ * Where a teacher writes in private to show that they teach, on /help-review/ and /privacy/.
+ * Everyone can read it, so use an address kept for this. While it's null, neither page mentions one.
+ */
+export const reviewerEmail: string | null = null;
+
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */
 export const dataContact: { name: string; email: string } | null = null;
 
