@@ -1,0 +1,203 @@
+plan: my-family-and-me
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Facts about a family"
+    questions:
+      - ask: "Which one is a fact about a family?"
+        level: easy
+        choices: ["My brother's name is Paul.", "The sky is blue.", "Fish live in water."]
+        answer: "My brother's name is Paul."
+        why: "It tells the name of a person in the family."
+      - ask: |
+          > Ria lives with her mother and her grandfather.
+
+          How many people are in Ria's family?
+        level: easy
+        choices: ["2", "4", "3"]
+        answer: "3"
+        why: "Count Ria, her mother and her grandfather."
+      - ask: |
+          > Mark's father bakes bread.
+
+          What fact does this tell?
+        level: easy
+        choices: ["where Mark lives", "the work his father does", "how old Mark is"]
+        answer: "the work his father does"
+        why: "Baking bread is the father's work."
+      - ask: "Which one tells how Liza is **related** to Ana?"
+        level: easy
+        choices: ["Liza is Ana's sister.", "Liza likes mangoes.", "Liza has a red bag."]
+        answer: "Liza is Ana's sister."
+        why: "Sister tells how two people in a family are related."
+      - ask: |
+          > We eat dinner together every night.
+
+          What does this tell about the family?
+        level: easy
+        choices: ["what they do together", "where they live", "what their names are"]
+        answer: "what they do together"
+        why: "Eating dinner is something that they do together."
+      - ask: |
+          > Tita Fe is Mama's sister. Carl is Tita Fe's son.
+
+          How is Carl related to me?
+        level: hard
+        choices: ["He is my brother.", "He is my cousin.", "He is my grandfather."]
+        answer: "He is my cousin."
+        why: "The son of my mother's sister is my cousin."
+      - ask: |
+          > Sam lives with Lolo, Lola and two sisters. One sister is a baby.
+
+          How many people are in Sam's family?
+        level: hard
+        choices: ["5", "4", "6"]
+        answer: "5"
+        why: "Count Sam, Lolo, Lola and two sisters. The baby is one of the two sisters."
+      - ask: |
+          > Bea draws her family. She draws Papa, her brother and Lola. She has three people on her paper. She lives with them.
+
+          Who is missing from her picture?
+        level: hard
+        choices: ["Bea", "Lola", "Papa"]
+        answer: "Bea"
+        why: "Bea is part of her family too."
+      - ask: "Which sentence has **two** facts about a family?"
+        level: hard
+        choices: ["I have a pencil.", "My aunt Luz sells fish.", "Fish are sold at the market."]
+        answer: "My aunt Luz sells fish."
+        why: "It tells the aunt's name and her work."
+      - ask: |
+          > Joy is Dan's big sister. Dan is seven years old.
+
+          Which sentence must be true?
+        level: hard
+        choices: ["Joy is older than Dan.", "Dan is older than Joy.", "Joy is seven years old."]
+        answer: "Joy is older than Dan."
+        why: "A big sister is older than her brother."
+  - name: "My family is part of me"
+    questions:
+      - ask: "Why is it good to know about your family?"
+        level: easy
+        choices: ["It makes the day longer.", "It makes me taller.", "It helps me know who I am."]
+        answer: "It helps me know who I am."
+        why: "Your names, songs, food and stories come from your family."
+      - ask: |
+          > Tatay showed Rico how to plant beans. Now Rico plants beans too.
+
+          What did Rico learn from Tatay?
+        level: easy
+        choices: ["to plant beans", "to drive a bus", "to play the drum"]
+        answer: "to plant beans"
+        why: "Tatay showed him how to plant beans."
+      - ask: "Some families are big, and some are small. Which are real families?"
+        level: easy
+        choices: ["only the big families", "both big and small families", "only the small families"]
+        answer: "both big and small families"
+        why: "Families come in many sizes. They love and care for one another."
+      - ask: |
+          > Mina lives with her aunt, who loves her and takes care of her.
+
+          Is Mina's aunt part of her family?
+        level: easy
+        choices: ["No, only a mother can be.", "No, only a father can be.", "Yes, she is."]
+        answer: "Yes, she is."
+        why: "An aunt who loves and cares for a child is part of the child's family."
+      - ask: "You want to show your family to your class. What can you do?"
+        level: easy
+        choices: ["hide your paper", "draw only a car", "draw a picture of them"]
+        answer: "draw a picture of them"
+        why: "A picture can show the people in your family."
+      - ask: |
+          > Noel's last name is Reyes. His father and his grandfather are named Reyes too.
+
+          What did Noel get from his family?
+        level: hard
+        choices: ["his school bag", "his last name", "his seat in class"]
+        answer: "his last name"
+        why: "The name Reyes comes from his father's family."
+      - ask: |
+          > Lola tells Jen how she came to the city long ago. Jen says, "Now I know why we cook food from Lola's town!"
+
+          What did Lola's story help Jen to know?
+        level: hard
+        choices: ["how to ride a bus", "how old Jen is", "where the family's food comes from"]
+        answer: "where the family's food comes from"
+        why: "The story tells about the town where the food comes from."
+      - ask: |
+          > Pat's family has two people. Pat feels shy about telling the class.
+
+          What is a kind thing to say to Pat?
+        level: hard
+        choices: ["\"That is too small.\"", "\"My family is better.\"", "\"I would like to hear about your family.\""]
+        answer: "\"I would like to hear about your family.\""
+        why: "Every family is different. Kind words help Pat feel proud."
+      - ask: "Which one shows that a child is **proud** of the family?"
+        level: hard
+        choices: ["\"Please don't ask me about my drawing.\"", "\"I have two pencils in my bag.\"", "\"My mother fixes nets. She is very good at it!\""]
+        answer: "\"My mother fixes nets. She is very good at it!\""
+        why: "The child tells something good about the mother's work."
+      - ask: |
+          > Ken is good at telling jokes. His mother tells jokes at dinner. His sister is good at drawing.
+
+          Who do you think taught Ken to tell jokes?
+        level: hard
+        choices: ["his teacher", "his mother", "his sister"]
+        answer: "his mother"
+        why: "His mother is the one who tells jokes at home."
+  - name: "When to share"
+    questions:
+      - ask: "Your teacher says, \"Tell us what your family does on Sundays.\" What do you do?"
+        level: easy
+        choices: ["Tell the class about our Sundays.", "Tell the class our phone number.", "Run out of the room."]
+        answer: "Tell the class about our Sundays."
+        why: "The teacher asks what you do together. That is good to share in class."
+      - ask: "Who should know your family's phone number?"
+        level: easy
+        choices: ["a stranger at the park", "a stranger on a bus", "my teacher"]
+        answer: "my teacher"
+        why: "Your teacher helps you stay safe and may need to call your family."
+      - ask: "A stranger asks, \"Where is your house?\" What do you do?"
+        level: easy
+        choices: ["Show the stranger the way.", "Go to a grown-up I trust and tell them.", "Write the address on paper."]
+        answer: "Go to a grown-up I trust and tell them."
+        why: "Your address is private. A grown-up you trust can help you."
+      - ask: "You are lost in a big store. Whom can you tell your mother's name?"
+        level: easy
+        choices: ["nobody at all", "a guard", "any person who gives candy"]
+        answer: "a guard"
+        why: "A guard can help you find your mother."
+      - ask: "Which one is **private**?"
+        level: easy
+        choices: ["my favorite color", "our address", "a song I like"]
+        answer: "our address"
+        why: "An address tells where you live. Share it only with people who keep you safe."
+      - ask: "You feel sick at school. The nurse asks two things: who takes care of you, and how to call them. What do you do?"
+        level: hard
+        choices: ["Answer nothing.", "Tell only what food I like.", "Answer both."]
+        answer: "Answer both."
+        why: "The nurse helps you stay safe and needs to call your family."
+      - ask: "A new friend asks about your family. What can you share?"
+        level: hard
+        choices: ["\"Our house is number 12, and no one is home now.\"", "\"I have a brother, and we like to draw.\"", "\"Here is my father's phone number.\""]
+        answer: "\"I have a brother, and we like to draw.\""
+        why: "It is a happy fact, and it does not tell where you live or how to call your family."
+      - ask: "A person you don't know says, \"I am your father's friend. Tell me where you live.\" What do you do?"
+        level: hard
+        choices: ["Don't tell. Go to a grown-up I trust.", "Go with the person.", "Tell, because the person knows Papa."]
+        answer: "Don't tell. Go to a grown-up I trust."
+        why: "Anyone can say that. A grown-up you trust can check."
+      - ask: "A stranger asked Mia about her family. Now Mia feels scared. What should she know?"
+        level: hard
+        choices: ["She did something bad.", "She must keep it a secret.", "It is not her fault, and she can tell a grown-up she trusts."]
+        answer: "It is not her fault, and she can tell a grown-up she trusts."
+        why: "The stranger asked. Telling a grown-up helps to keep Mia safe."
+      - ask: "Your class makes a poster for the hall. **Everyone** can read it. Which one belongs on the poster?"
+        level: hard
+        choices: ["\"My family loves to sing.\"", "\"My family lives at 8 Rizal Street.\"", "\"My mother's phone number is here.\""]
+        answer: "\"My family loves to sing.\""
+        why: "Everyone in the hall can see the poster, so keep the address and phone number off it."

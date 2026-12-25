@@ -1,0 +1,215 @@
+plan: count-by-2s-5s-10s
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Count by 2s"
+    questions:
+      - ask: |
+          Count by 2s. What number comes next?
+
+          4, 6, 8, ___
+        level: easy
+        choices: ["12", "10", "9"]
+        answer: "10"
+        why: "2 more than 8 is 10."
+      - ask: |
+          Count by 2s. What number comes next?
+
+          12, 14, 16, ___
+        level: easy
+        choices: ["18", "17", "20"]
+        answer: "18"
+        why: "2 more than 16 is 18."
+      - ask: |
+          Count by 2s. What number is missing?
+
+          20, ___, 24, 26
+        level: easy
+        choices: ["21", "22", "23"]
+        answer: "22"
+        why: "2 more than 20 is 22."
+      - ask: |
+          Count by 2s. What number comes next?
+
+          6, 8, 10, ___
+        level: easy
+        choices: ["12", "14", "11"]
+        answer: "12"
+        why: "2 more than 10 is 12."
+      - ask: "There are 4 bikes. Each bike has 2 wheels. How many wheels?"
+        level: easy
+        choices: ["6", "8", "10"]
+        answer: "8"
+        why: "Count by 2s: 2, 4, 6, 8."
+      - ask: |
+          Count by 2s. What number comes next?
+
+          54, 56, 58, ___
+        level: hard
+        choices: ["62", "59", "60"]
+        answer: "60"
+        why: "2 more than 58 is 60."
+      - ask: |
+          Count by 2s. What number is missing?
+
+          94, 96, ___, 100
+        level: hard
+        choices: ["98", "97", "99"]
+        answer: "98"
+        why: "2 more than 96 is 98."
+      - ask: "There are 9 pairs of slippers. How many slippers?"
+        level: hard
+        choices: ["16", "18", "11"]
+        answer: "18"
+        why: "Count by 2s, one number for each pair: 2, 4, 6, 8, 10, 12, 14, 16, 18."
+      - ask: |
+          Count by 2s. What number comes next?
+
+          74, 76, 78, ___
+        level: hard
+        choices: ["79", "82", "80"]
+        answer: "80"
+        why: "2 more than 78 is 80."
+      - ask: "Lito counts by 2s from 2. Which number will he say?"
+        level: hard
+        choices: ["15", "16", "13"]
+        answer: "16"
+        why: "He says 2, 4, 6, 8, 10, 12, 14, 16. He skips 13 and 15."
+  - name: "Count by 5s"
+    questions:
+      - ask: |
+          Count by 5s. What number comes next?
+
+          5, 10, 15, ___
+        level: easy
+        choices: ["20", "16", "25"]
+        answer: "20"
+        why: "5 more than 15 is 20."
+      - ask: |
+          Count by 5s. What number comes next?
+
+          30, 35, 40, ___
+        level: easy
+        choices: ["50", "45", "41"]
+        answer: "45"
+        why: "5 more than 40 is 45."
+      - ask: |
+          Count by 5s. What number is missing?
+
+          10, 15, ___, 25
+        level: easy
+        choices: ["20", "24", "16"]
+        answer: "20"
+        why: "5 more than 15 is 20."
+      - ask: "There are 2 hands. Each hand has 5 fingers. How many fingers?"
+        level: easy
+        choices: ["15", "7", "10"]
+        answer: "10"
+        why: "Count by 5s: 5, 10."
+      - ask: |
+          Count by 5s. What number comes next?
+
+          45, 50, 55, ___
+        level: easy
+        choices: ["60", "65", "56"]
+        answer: "60"
+        why: "5 more than 55 is 60."
+      - ask: |
+          Count by 5s. What number is missing?
+
+          80, 85, 90, ___, 100
+        level: hard
+        choices: ["95", "91", "99"]
+        answer: "95"
+        why: "5 more than 90 is 95."
+      - ask: "There are 7 bags. Each bag has 5 eggs. How many eggs?"
+        level: hard
+        choices: ["35", "30", "12"]
+        answer: "35"
+        why: "Count by 5s, one number for each bag: 5, 10, 15, 20, 25, 30, 35."
+      - ask: |
+          Count by 5s. What two numbers are missing?
+
+          70, ___, ___, 85
+        level: hard
+        choices: ["71 and 72", "75 and 80", "80 and 90"]
+        answer: "75 and 80"
+        why: "5 more than 70 is 75. 5 more than 75 is 80. Next is 85."
+      - ask: "Ana counts by 5s from 5. Which number will she **not** say?"
+        level: hard
+        choices: ["55", "52", "50"]
+        answer: "52"
+        why: "Her numbers end in 5 or 0. 52 ends in 2."
+      - ask: "Tala has 30 stones. She puts 5 stones in each cup. How many cups does she fill?"
+        level: hard
+        choices: ["5", "6", "7"]
+        answer: "6"
+        why: "Count by 5s to 30: 5, 10, 15, 20, 25, 30. That is 6 cups."
+  - name: "Count by 10s"
+    questions:
+      - ask: |
+          Count by 10s. What number comes next?
+
+          10, 20, 30, ___
+        level: easy
+        choices: ["31", "50", "40"]
+        answer: "40"
+        why: "10 more than 30 is 40."
+      - ask: |
+          Count by 10s. What number comes next?
+
+          50, 60, 70, ___
+        level: easy
+        choices: ["90", "71", "80"]
+        answer: "80"
+        why: "10 more than 70 is 80."
+      - ask: |
+          Count by 10s. What number is missing?
+
+          20, ___, 40, 50
+        level: easy
+        choices: ["21", "35", "30"]
+        answer: "30"
+        why: "10 more than 20 is 30."
+      - ask: "There are 3 boxes. Each box has 10 crayons. How many crayons?"
+        level: easy
+        choices: ["30", "20", "13"]
+        answer: "30"
+        why: "Count by 10s: 10, 20, 30."
+      - ask: |
+          Count by 10s. What number comes next?
+
+          70, 80, 90, ___
+        level: easy
+        choices: ["95", "91", "100"]
+        answer: "100"
+        why: "10 more than 90 is 100."
+      - ask: "There are 8 packs. Each pack has 10 cards. How many cards?"
+        level: hard
+        choices: ["70", "80", "18"]
+        answer: "80"
+        why: "Count by 10s, one number for each pack: 10, 20, 30, 40, 50, 60, 70, 80."
+      - ask: "Ana counts by 10s. She says 60, 70, 90, 100. Which number did she miss?"
+        level: hard
+        choices: ["85", "75", "80"]
+        answer: "80"
+        why: "10 more than 70 is 80. She went from 70 to 90."
+      - ask: "Mia has 60 sticks. She ties 10 sticks in each bundle. How many bundles does she make?"
+        level: hard
+        choices: ["6", "10", "5"]
+        answer: "6"
+        why: "Count by 10s to 60: 10, 20, 30, 40, 50, 60. That is 6 bundles."
+      - ask: "Ana counts by 10s from 0. Ben counts by 5s from 0. They stop at 30. Who says **more** numbers after 0?"
+        level: hard
+        choices: ["Ana", "Ben", "They say the same number."]
+        answer: "Ben"
+        why: "Ana says 10, 20, 30. Ben says 5, 10, 15, 20, 25, 30."
+      - ask: "Ben counts to 20 by 10s. Rosa counts to 20 by 5s. They both start at 0. Which number do **both** of them say?"
+        level: hard
+        choices: ["5", "15", "10"]
+        answer: "10"
+        why: "Ben says 10, 20. Rosa says 5, 10, 15, 20. Both say 10."

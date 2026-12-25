@@ -1,0 +1,171 @@
+plan: sumagot-at-magtanong
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sundin ang panuto"
+    questions:
+      - ask: "Sabi ng guro: \"Umupo na.\" Ano ang gagawin mo?"
+        level: easy
+        choices: ["Uupo ako.", "Tatakbo ako.", "Aawit ako."]
+        answer: "Uupo ako."
+        why: "Ginagawa natin ang sinasabi ng panuto."
+      - ask: "Sabi ng guro: \"Buksan ang aklat.\" Ano ang gagawin mo?"
+        level: easy
+        choices: ["Itatago ko ang aklat.", "Bubuksan ko ang aklat.", "Isasara ko ang pinto."]
+        answer: "Bubuksan ko ang aklat."
+        why: "Aklat ang bubuksan."
+      - ask: "Alin ang isang **panuto**?"
+        level: easy
+        choices: ["Ako si Ben.", "Maganda ang araw.", "Isulat ang pangalan mo."]
+        answer: "Isulat ang pangalan mo."
+        why: "Sinasabi ng panuto kung ano ang gagawin."
+      - ask: "Sabi ng guro: \"Ituro ang mata mo.\" Alin ang ituturo mo?"
+        level: easy
+        choices: ["ang mata ko", "ang paa ko", "ang bag ko"]
+        answer: "ang mata ko"
+        why: "Mata ang sinabi ng guro."
+      - ask: "May panuto ang guro. Ano ang una mong gagawin?"
+        level: easy
+        choices: ["umalis", "matulog", "makinig"]
+        answer: "makinig"
+        why: "Makinig muna para malaman ang gagawin."
+      - ask: "Sabi ng guro: \"Itaas ang kamay, tapos tumayo.\" Ano ang **una** mong gagawin?"
+        level: hard
+        choices: ["itaas ang kamay", "umupo", "tumayo"]
+        answer: "itaas ang kamay"
+        why: "Ang kasunod ng **tapos** ang ikalawa."
+      - ask: "Sabi ng guro: \"**Bago** ka kumain, maghugas ka ng kamay.\" Ano ang mauuna?"
+        level: hard
+        choices: ["matulog", "maghugas ng kamay", "kumain"]
+        answer: "maghugas ng kamay"
+        why: "Ang paghuhugas ay **bago** ang pagkain."
+      - ask: "Sabi ng guro: \"Kunin ang lapis. Isulat ang pangalan mo. Ipasa ang papel.\" Ano ang **huli**?"
+        level: hard
+        choices: ["isulat ang pangalan", "ipasa ang papel", "kunin ang lapis"]
+        answer: "ipasa ang papel"
+        why: "Tatlo ang panuto. Ang huli ay ipasa ang papel."
+      - ask: "Sabi ng guro: \"Kung may lapis ka na, umupo ka.\" May lapis na si Tala. Ano ang gagawin niya?"
+        level: hard
+        choices: ["Uupo siya.", "Mananatili siyang nakatayo.", "Maghahanap siya ng lapis."]
+        answer: "Uupo siya."
+        why: "May lapis na siya, kaya uupo na siya."
+      - ask: "Sabi ng guro: \"Pumalakpak nang dalawang beses, tapos tumahimik.\" Alin ang tama?"
+        level: hard
+        choices: ["tahimik, pak, pak", "pak, pak, tahimik", "pak, tahimik, pak"]
+        answer: "pak, pak, tahimik"
+        why: "Dalawang palakpak muna bago tumahimik."
+  - name: "Sumagot"
+    questions:
+      - ask: "Tumango si Ana. Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["oo", "hindi", "paalam"]
+        answer: "oo"
+        why: "Pagtango ang paraan ng pagsasabi ng oo nang walang salita."
+      - ask: "Tanong: \"**Sino** ang guro mo?\" Alin ang sagot?"
+        level: easy
+        choices: ["Si Titser Rosa po.", "Sa silid po.", "Kahapon po."]
+        answer: "Si Titser Rosa po."
+        why: "Tao ang hinahanap ng **sino**."
+      - ask: "Tanong: \"**Nasaan** ang bag mo?\" Alin ang sagot?"
+        level: easy
+        choices: ["Si Leo po.", "Nasa upuan po.", "Pula po."]
+        answer: "Nasa upuan po."
+        why: "Lugar ang hinahanap ng **nasaan**."
+      - ask: |
+          Tanong: "**Ilan** ang itlog?"
+
+          ```picture
+          count egg 4
+          ```
+
+          Alin ang sagot?
+        level: easy
+        choices: ["Nasa mesa po.", "Puti po.", "Apat po."]
+        answer: "Apat po."
+        why: "Bilang ang hinahanap ng **ilan**."
+      - ask: "Ayaw mo na ng tubig. Paano mo ito sasabihin nang **walang salita**?"
+        level: easy
+        choices: ["papalakpak", "iiling", "tatango"]
+        answer: "iiling"
+        why: "Ang pag-iling ay nagsasabi ng **hindi**."
+      - ask: "Tanong ng guro: \"Tapos na ba kayo?\" Hindi pa tapos si Omar. Alin ang mabuting sagot?"
+        level: hard
+        choices: ["\"Hindi pa po, Titser.\"", "\"Ako po si Omar.\"", "\"Opo, tapos na.\""]
+        answer: "\"Hindi pa po, Titser.\""
+        why: "Totoo at magalang ang sagot na ito."
+      - ask: "Umiiling si Lina habang nakahawak sa tiyan. Tanong ng guro: \"Mabuti ba ang pakiramdam mo?\" Ano ang sinasabi ni Lina?"
+        level: hard
+        choices: ["Masakit ang tiyan ko.", "Busog at masaya ako.", "Gusto kong umawit."]
+        answer: "Masakit ang tiyan ko."
+        why: "Ang pag-iling ay nagsasabi ng **hindi**, at tiyan ang hawak niya."
+      - ask: "Tanong: \"**Bakit** basa ang sapatos mo?\" Alin ang sagot?"
+        level: hard
+        choices: ["Dalawa po.", "Akin po.", "Dahil umulan po."]
+        answer: "Dahil umulan po."
+        why: "Dahilan ang hinahanap ng **bakit**."
+      - ask: "Tanong ng guro: \"Ano ang gusto mong basahin, at bakit?\" Alin ang sumagot sa **dalawang** tanong?"
+        level: hard
+        choices: ["Dahil gusto ko po.", "Ang aklat po tungkol sa isda, dahil mahilig ako sa dagat.", "Ang aklat po tungkol sa isda."]
+        answer: "Ang aklat po tungkol sa isda, dahil mahilig ako sa dagat."
+        why: "Sinabi ang aklat at ang dahilan."
+      - ask: "Hindi alam ni Ben ang sagot. Alin ang mabuting sabihin niya?"
+        level: hard
+        choices: ["\"Hindi po mahalaga iyan.\"", "\"Ayaw ko pong sumagot.\"", "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""]
+        answer: "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""
+        why: "Mabuting humingi ng tulong kapag hindi pa alam ang sagot."
+  - name: "Magtanong at makinig"
+    questions:
+      - ask: "Gusto mong magsalita sa klase. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Tatayo ako sa upuan.", "Sisigaw ako.", "Itataas ko ang kamay ko."]
+        answer: "Itataas ko ang kamay ko."
+        why: "Ang nakataas na kamay ay senyas na gusto mong magsalita."
+      - ask: "Alin ang isang **tanong**?"
+        level: easy
+        choices: ["Ano po ang gagawin natin?", "Umupo ako.", "Salamat po."]
+        answer: "Ano po ang gagawin natin?"
+        why: "Humihingi ng sagot ang tanong."
+      - ask: "Nagsasalita ang kaklase mo. Paano mo ipakikitang nakikinig ka?"
+        level: easy
+        choices: ["tatakpan ang tainga", "makikipag-usap sa iba", "tatahimik at haharap sa kaniya"]
+        answer: "tatahimik at haharap sa kaniya"
+        why: "Nakikita niyang nakikinig ka."
+      - ask: "Gusto mong malaman ang oras ng uwian. Alin ang itatanong mo?"
+        level: easy
+        choices: ["Sino po ang uuwi?", "Anong oras po ang uwian?", "Nasaan po ang lapis?"]
+        answer: "Anong oras po ang uwian?"
+        why: "Oras ang gusto mong malaman."
+      - ask: "Sinagot ng guro ang tanong mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Paalam po.", "Ayaw ko po.", "Salamat po."]
+        answer: "Salamat po."
+        why: "Nagpapasalamat tayo kapag tinulungan."
+      - ask: "Sabi ng guro: \"Gamitin ang pulang krayola.\" Wala kang pulang krayola. Ano ang itatanong mo?"
+        level: hard
+        choices: ["Puwede po bang humiram ng pulang krayola?", "Ilan po ang upuan?", "Bakit po mainit ngayon?"]
+        answer: "Puwede po bang humiram ng pulang krayola?"
+        why: "Tungkol sa kailangan mo ang tanong."
+      - ask: "Sabay na itinaas nina Mia at Leo ang kamay. Tinawag si Leo. Ano ang gagawin ni Mia?"
+        level: hard
+        choices: ["Uuwi na siya.", "Maghihintay habang nagsasalita si Leo.", "Sasabay kay Leo."]
+        answer: "Maghihintay habang nagsasalita si Leo."
+        why: "Isa-isa tayong nagsasalita."
+      - ask: "Ang sagot ay \"Nasa ilalim po ng mesa.\" Ano ang tanong?"
+        level: hard
+        choices: ["Ilan ang bola?", "Nasaan ang bola?", "Kanino ang bola?"]
+        answer: "Nasaan ang bola?"
+        why: "Lugar ang sagot, kaya **nasaan** ang tanong."
+      - ask: "Hindi marinig ni Sara ang guro dahil maingay sa labas. Ano ang mabuting gawin niya?"
+        level: hard
+        choices: ["Hulaan ang sinabi ng guro.", "Sumigaw nang malakas.", "Itaas ang kamay at sabihing, \"Pakiulit po, Titser.\""]
+        answer: "Itaas ang kamay at sabihing, \"Pakiulit po, Titser.\""
+        why: "Magalang na paraan ito para marinig ang panuto."
+      - ask: "Gumagamit ng senyas ng kamay si Dan sa pakikipag-usap. Paano ka makikipag-usap sa kaniya?"
+        level: hard
+        choices: ["Pagtatawanan ko ang senyas niya.", "Hindi ko siya papansinin.", "Haharap ako at pag-aaralan ang mga senyas niya."]
+        answer: "Haharap ako at pag-aaralan ang mga senyas niya."
+        why: "Paraan ng pakikipag-usap ang senyas."

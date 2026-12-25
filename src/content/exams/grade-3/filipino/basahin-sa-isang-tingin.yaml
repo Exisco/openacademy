@@ -1,0 +1,199 @@
+plan: basahin-sa-isang-tingin
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Kilalanin ang buong salita"
+    questions:
+      - ask: "Alin ang kapareho ng salitang **dahil**?"
+        level: easy
+        choices: ["dahon", "dahil", "dalhin"]
+        answer: "dahil"
+        why: "d-a-h-i-l. Pareho ang lahat ng letra."
+      - ask: "Alin ang kapareho ng salitang **ikaw**?"
+        level: easy
+        choices: ["ikaw", "ilaw", "ihaw"]
+        answer: "ikaw"
+        why: "i-k-a-w. Sa **k** ito naiiba sa ilaw at ihaw."
+      - ask: "Alin ang kapareho ng salitang **para**?"
+        level: easy
+        choices: ["para", "pera", "pala"]
+        answer: "para"
+        why: "p-a-r-a. Pareho ang lahat ng letra."
+      - ask: "Alin ang kapareho ng salitang **nasa**?"
+        level: easy
+        choices: ["basa", "nars", "nasa"]
+        answer: "nasa"
+        why: "n-a-s-a. Nagsisimula ito sa **n** at nagtatapos sa **a**."
+      - ask: "Alin ang kapareho ng salitang **lang**?"
+        level: easy
+        choices: ["alang", "ilang", "lang"]
+        answer: "lang"
+        why: "l-a-n-g. Apat ang letra nito."
+      - ask: "Aling hanay ang may **iisang** salita lang na inulit?"
+        level: hard
+        choices: ["kung, kong, kung", "kung, kung, gung", "kung, kung, kung"]
+        answer: "kung, kung, kung"
+        why: "Tingnan ang bawat letra. Sa unang tingin, magkakahawig ang mga hanay."
+      - ask: "Aling pangungusap ang may salitang **kami**?"
+        level: hard
+        choices: ["Naglaro kami sa ulan.", "Hinugasan ko ang kamay ko.", "Malambot ang kama ko."]
+        answer: "Naglaro kami sa ulan."
+        why: "Ang kama at kamay ay kahawig lang ng kami."
+      - ask: "Aling pangungusap ang may salitang **din**?"
+        level: hard
+        choices: ["Dinala niya ang aklat.", "Malakas din si Ana.", "Madilim ang dingding."]
+        answer: "Malakas din si Ana."
+        why: "Buong salita ang hanapin. Bahagi lang ng ibang salita ang din sa dingding at dinala."
+      - ask: "Ayusin ang mga letra: **l, a, h, i, d**. Aling sight word ang mabubuo?"
+        level: hard
+        choices: ["dahil", "sila", "wala"]
+        answer: "dahil"
+        why: "Limang letra ang dahil: d, a, h, i, l."
+      - ask: "Binasa ni Omar: \"**Wala** ang bangka sa pampang.\" Ang nakasulat ay \"**Nawala** ang bangka sa pampang.\" Ano ang dapat niyang gawin?"
+        level: hard
+        choices: ["Laktawan ang salita.", "Basahin din ang simula ng salita, ang \"na\".", "Palitan ang bangka."]
+        answer: "Basahin din ang simula ng salita, ang \"na\"."
+        why: "May **na** sa unahan ng nawala. Tingnan ang buong salita."
+  - name: "Hanapin sa pangungusap"
+    questions:
+      - ask: |
+          > Ako ang nagsara ng pinto.
+
+          Ilang beses lumabas ang salitang **ako**?
+        level: easy
+        choices: ["1", "3", "2"]
+        answer: "1"
+        why: "Nasa simula ng pangungusap ang Ako."
+      - ask: |
+          > Ang pusa ay tulog. Ang ibon ay gising.
+
+          Ilang beses lumabas ang salitang **ay**?
+        level: easy
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "Ay tulog. Ay gising. Dalawang beses."
+      - ask: |
+          > Tapos na ako. Handa na ang mesa. Kumain na tayo.
+
+          Ilang beses lumabas ang salitang **na**?
+        level: easy
+        choices: ["4", "3", "2"]
+        answer: "3"
+        why: "Tapos na, handa na, kumain na. Tatlong beses."
+      - ask: |
+          > Ikaw ba ang tumawag? Gutom ka ba?
+
+          Ilang beses lumabas ang salitang **ba**?
+        level: easy
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "Ikaw ba. Gutom ka ba. Dalawang beses."
+      - ask: |
+          > Pumitas sila ng bulaklak para kay Lola.
+
+          Alin sa mga ito ang nasa pangungusap?
+        level: easy
+        choices: ["ikaw", "kami", "sila"]
+        answer: "sila"
+        why: "Ang ikalawang salita ay sila."
+      - ask: |
+          > Ang mangga ay para sa bata. Ang tubig ay para sa lahat. Paraan ito ni Aling Nena ng pagtulong.
+
+          Ilang beses lumabas ang salitang **para**?
+        level: hard
+        choices: ["2", "3", "1"]
+        answer: "2"
+        why: "Para sa bata. Para sa lahat. Ibang salita ang paraan."
+      - ask: |
+          > Nasa bag ang baon ko. Basa ang bag, kaya nasa araw ito ngayon. Nasaan ang bag mo?
+
+          Ilang beses lumabas ang salitang **nasa**?
+        level: hard
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "Nasa bag. Nasa araw. Ibang salita ang basa at nasaan."
+      - ask: |
+          > Kung maaga ka, sasakay tayo. Kung hindi, maglalakad tayo. Ang kulungan ng manok ay malapit sa daan.
+
+          Ilang beses lumabas ang salitang **kung**?
+        level: hard
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "Kung maaga. Kung hindi. Ibang salita ang kulungan."
+      - ask: |
+          > Wala ang aso sa lawa. Walo ang itik doon. Wala ring tao.
+
+          Ilang beses lumabas ang salitang **wala**?
+        level: hard
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "Wala ang aso. Wala ring tao. Ibang salita ang lawa at walo."
+      - ask: |
+          > Iyan ang bahay namin. Malapit iyan sa ilog. Iyon naman ang paaralan.
+
+          Ilang beses lumabas ang salitang **iyan**?
+        level: hard
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "Iyan ang bahay. Malapit iyan. Ibang salita ang iyon."
+  - name: "Piliin ang sight word"
+    questions:
+      - ask: "Aling salita ang bagay sa patlang? \"___ garapon ang asukal.\""
+        level: easy
+        choices: ["Ako", "Dahil", "Nasa"]
+        answer: "Nasa"
+        why: "Sinasabi ng **nasa** kung saan makikita ang asukal."
+      - ask: "Aling salita ang bagay sa patlang? \"Hindi ako pumasok ___ may lagnat ako.\""
+        level: easy
+        choices: ["ikaw", "dahil", "nasa"]
+        answer: "dahil"
+        why: "Ibinibigay ng **dahil** ang dahilan."
+      - ask: "Aling salita ang bagay sa patlang? \"Ang regalong ito ay ___ sa iyo.\""
+        level: easy
+        choices: ["ba", "para", "kami"]
+        answer: "para"
+        why: "Sinasabi ng **para** kung sino ang bibigyan."
+      - ask: "Aling salita ang bagay sa patlang? \"___ nang tubig sa baso. Ubos na.\""
+        level: easy
+        choices: ["Wala", "Ikaw", "Sila"]
+        answer: "Wala"
+        why: "Ubos na ang tubig, kaya **wala** na."
+      - ask: "Aling salita ang bagay sa patlang? \"Magkakaibigan sina Ana, Leo at Tina. ___ ay laging magkakasama.\""
+        level: easy
+        choices: ["Sila", "Ako", "Ikaw"]
+        answer: "Sila"
+        why: "Tatlong tao ang pinag-uusapan, kaya **sila** ang gamit."
+      - ask: "Aling salita ang bagay sa patlang? \"Nagluto ako kasama si Kuya. ___ ang naghanda ng hapunan.\""
+        level: hard
+        choices: ["Sila", "Ikaw", "Kami"]
+        answer: "Kami"
+        why: "Kasama ang nagsasalita, kaya **kami** ang gamit."
+      - ask: "Aling salita ang bagay sa patlang? \"Kumain ka na ___?\""
+        level: easy
+        choices: ["ba", "ang", "ay"]
+        answer: "ba"
+        why: "Ginagamit ang **ba** sa pagtatanong."
+      - ask: "Aling salita ang bagay sa patlang? \"Sasama ako sa palengke ___ papayagan ako ni Nanay.\""
+        level: hard
+        choices: ["iyan", "kung", "ay"]
+        answer: "kung"
+        why: "May kondisyon: kailangan muna siyang payagan."
+      - ask: "Aling pangungusap ang tama?"
+        level: hard
+        choices: ["Dahil ang kakanta, at nasa ang sasayaw.", "Ay ang kakanta, at ba ang sasayaw.", "Ikaw ang kakanta, at ako ang sasayaw."]
+        answer: "Ikaw ang kakanta, at ako ang sasayaw."
+        why: "Tao ang kumakanta at sumasayaw, kaya **ikaw** at **ako** ang gamit."
+      - ask: "Aling salita ang bagay sa patlang? \"Isang lapis ___ ang dala ko, kaya salitan tayo sa paggamit nito.\""
+        level: hard
+        choices: ["lang", "dahil", "kung"]
+        answer: "lang"
+        why: "Isa at wala nang iba ang ibig sabihin ng isa **lang**."
+      - ask: "Aling salita ang bagay sa patlang? \"Tinawag ___ ni Nanay, kaya tumakbo ako pauwi sa kaniya.\""
+        level: hard
+        choices: ["dahil", "ikaw", "ako"]
+        answer: "ako"
+        why: "Ang nagsasalita ang tumakbo pauwi, kaya **ako** ang tinawag."
