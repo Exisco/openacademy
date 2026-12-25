@@ -95,7 +95,10 @@ const solvers: Record<string, Solver> = {
   'read-and-write-numbers': (ask) => {
     const [kind, , shown] = picture(ask);
     if (kind === 'chart') return Number(shown);
-    const [a, b] = wholeNumbers(ask);
+    const [a, b, c] = wholeNumbers(ask);
+    if (/full boxes/.test(ask)) return a * b + c;
+    if (/ones and \d/.test(ask)) return b * 10 + a;
+    if (/is \*\*\d+ tens/.test(ask)) return a * 10;
     if (/How do we read/.test(ask)) return inWords(a);
     if (/tens? and \d/.test(ask)) return a * 10 + b;
     if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
@@ -272,11 +275,18 @@ const solvers: Record<string, Solver> = {
     return pick(choices, (c) => rhyme(c) === rhyme(boldWords(ask)[0]));
   },
   'tunog-ng-alpabeto': (ask, choices) => {
-    const sound = boldWords(ask)[0];
+    const pair = /parehong (unang|huling)/.exec(ask)?.[1];
+    if (pair) {
+      const heard = pair === 'unang' ? firstSound : lastSound;
+      const word = boldWords(ask)[0];
+      return pick(choices, (c) => (word ? heard(c) === heard(word) : new Set(c.split(' at ').map(heard)).size === 1));
+    }
+    const not = /\*\*hindi\*\*/.test(ask);
+    const sound = boldWords(ask).at(-1)!;
     if (/Ano ang unang/.test(ask)) return firstSound(sound);
     if (/Ano ang huling/.test(ask)) return lastSound(sound);
-    if (/nagsisimula/.test(ask)) return pick(choices, (c) => firstSound(c) === sound);
-    if (/nagtatapos/.test(ask)) return pick(choices, (c) => lastSound(c) === sound);
+    if (/nagsisimula/.test(ask)) return pick(choices, (c) => (firstSound(c) === sound) !== not);
+    if (/nagtatapos/.test(ask)) return pick(choices, (c) => (lastSound(c) === sound) !== not);
     return undefined;
   },
   'unang-tunog': (ask, choices) => {

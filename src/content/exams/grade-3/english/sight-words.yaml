@@ -9,126 +9,156 @@ concepts:
   - name: "Choose the word that fits"
     questions:
       - ask: "\"I am hungry,\" ___ Tala."
+        level: easy
         choices: ["enough", "because", "said"]
         answer: "said"
         why: "The words in quotation marks are what Tala said. **Said** tells that she spoke."
       - ask: "___ is singing outside? It is Aunt Nena."
+        level: hard
         choices: ["Where", "Could", "Who"]
         answer: "Who"
         why: "The answer is a person. **Who** asks about a person."
       - ask: "___ is my bag? It is under the table."
+        level: hard
         choices: ["Where", "Were", "Who"]
         answer: "Where"
         why: "The answer is a place. **Where** asks about a place."
       - ask: "The children ___ happy at the fiesta last week."
+        level: hard
         choices: ["were", "who", "where"]
         answer: "were"
         why: "**Were** tells how the children felt last week. **Where** asks about a place."
       - ask: "Lito wore a jacket ___ it was cold."
+        level: easy
         choices: ["because", "enough", "people"]
         answer: "because"
         why: "The cold is the reason. **Because** gives a reason."
       - ask: "We have ___ rice for everyone, so nobody will be hungry."
+        level: hard
         choices: ["enough", "through", "laugh"]
         answer: "enough"
         why: "**Enough** means as much as we need."
       - ask: "The bird flew in ___ the open window."
+        level: hard
         choices: ["could", "through", "enough"]
         answer: "through"
         why: "**Through** means going in one side and out the other."
       - ask: "Many ___ rode the jeepney this morning."
+        level: easy
         choices: ["once", "people", "said"]
         answer: "people"
         why: "**People** means more than one person."
       - ask: "___ upon a time, a turtle lived by the sea."
+        level: easy
         choices: ["Were", "Once", "Said"]
         answer: "Once"
         why: "Many stories start with **Once upon a time**."
       - ask: "That joke always makes me ___."
+        level: easy
         choices: ["through", "people", "laugh"]
         answer: "laugh"
         why: "**Laugh** is what you do when something is funny."
   - name: "Look at every letter"
     questions:
       - ask: "Which one is spelled correctly?"
+        level: easy
         choices: ["frend", "freind", "friend"]
         answer: "friend"
         why: "The tricky part is **ie**: fr-ie-nd."
       - ask: "Which one is spelled correctly?"
+        level: hard
         choices: ["because", "becuase", "becose"]
         answer: "because"
         why: "The tricky part is **au**: bec-au-se."
       - ask: "Which one is spelled correctly?"
+        level: hard
         choices: ["pepole", "peaple", "people"]
         answer: "people"
         why: "The tricky part is **eo**: p-eo-ple."
       - ask: "Which one is spelled correctly?"
+        level: hard
         choices: ["could", "coud", "cuold"]
         answer: "could"
         why: "The tricky part is **oul**. You can't hear the **l**."
       - ask: "Which one is spelled correctly?"
+        level: easy
         choices: ["laf", "laugh", "lagh"]
         answer: "laugh"
         why: "The tricky part is **augh**. The **gh** sounds like /f/."
       - ask: "Which one is spelled correctly?"
+        level: hard
         choices: ["enuf", "enough", "enogh"]
         answer: "enough"
         why: "The tricky part is **ough**. The **gh** sounds like /f/."
       - ask: "Which one is spelled correctly?"
+        level: easy
         choices: ["said", "sed", "siad"]
         answer: "said"
         why: "The tricky part is **ai**. It sounds like \"sed\"."
       - ask: "Which one is spelled correctly?"
+        level: easy
         choices: ["once", "wunce", "onse"]
         answer: "once"
         why: "It sounds like \"wuns\", but it starts with **o** and ends with **ce**."
       - ask: "Which one is spelled correctly?"
+        level: easy
         choices: ["where", "wher", "whare"]
         answer: "where"
         why: "Look for **here** inside it: w-here."
       - ask: "Which one is spelled correctly?"
+        level: hard
         choices: ["through", "thrugh", "throgh"]
         answer: "through"
         why: "The tricky part is **ough**. You don't hear the **gh**."
   - name: "Find the sight word"
     questions:
       - ask: "Two of these words are easy to sound out. Which one is the tricky sight word?"
+        level: easy
         choices: ["sad", "sit", "said"]
         answer: "said"
         why: "The letters **ai** in **said** do not make the sound you expect."
       - ask: "Two of these words are easy to sound out. Which one is the tricky sight word?"
+        level: easy
         choices: ["on", "nap", "once"]
         answer: "once"
         why: "**Once** starts with a sound like /w/, but there is no **w**."
       - ask: "Two of these words are easy to sound out. Which one is the tricky sight word?"
+        level: easy
         choices: ["people", "pet", "plan"]
         answer: "people"
         why: "You don't hear the **o** in **people**."
       - ask: "Two of these words are easy to sound out. Which one is the tricky sight word?"
+        level: easy
         choices: ["flag", "lap", "laugh"]
         answer: "laugh"
         why: "The **gh** in **laugh** sounds like /f/."
       - ask: "Which sight word sounds like \"throo\"?"
+        level: hard
         choices: ["friend", "enough", "through"]
         answer: "through"
         why: "You don't hear the **gh** in **through**."
       - ask: "Which sight word is in this sentence? \"My friend has a red hat.\""
+        level: easy
         choices: ["friend", "hat", "red"]
         answer: "friend"
         why: "**Friend** is on our list. You can sound out **red** and **hat**."
-      - ask: "Which sight word is in this sentence? \"The cat could jump on the bed.\""
-        choices: ["could", "jump", "bed"]
-        answer: "could"
-        why: "**Could** is on our list. You can sound out **jump** and **bed**."
+      - ask: "Which sentence has every word spelled correctly?"
+        level: hard
+        choices: ["She could not find her hat.", "She cud not find her hat.", "She coud not find her hat."]
+        answer: "She could not find her hat."
+        why: "The tricky part of **could** is **oul**."
       - ask: "Which sentence has the sight word **were**?"
+        level: hard
         choices: ["Where is the market?", "We are at the market.", "We were at the market."]
         answer: "We were at the market."
         why: "**Were** has no **h**. **Where** has an **h**."
       - ask: "Which sight word sounds like \"wuns\"?"
+        level: hard
         choices: ["once", "who", "were"]
         answer: "once"
         why: "**Once** starts with a sound like /w/, but it is spelled with **o**."
-      - ask: "Which sight word is in this sentence? \"Who has the big cup?\""
-        choices: ["big", "cup", "who"]
-        answer: "who"
-        why: "**Who** is on our list. You can sound out **big** and **cup**."
+      - ask: "How many words from our list are in this sentence? \"My friend could run fast.\""
+        level: hard
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "The words from our list are **friend** and **could**."
