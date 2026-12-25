@@ -122,7 +122,7 @@ Fish raising *can* take pressure off wild fish. But mangroves are homes for youn
 
 ## Note for the parent or facilitator
 
-You don't need a pond for this lesson. Go with your child to the market to compare the price of two kinds of fish, or to talk with someone who sells or raises fish.
+You don't need a pond for this lesson. If you have time on another day, go with your child to the market to compare the price of two kinds of fish, or to talk with someone who sells or raises fish.
 
 If your child wants to try raising fish, start by listing the costs, the daily work and what could go wrong. Children need an adult with them near ponds, tanks and any other water, even if it is shallow.
 

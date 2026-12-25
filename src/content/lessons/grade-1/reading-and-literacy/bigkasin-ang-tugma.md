@@ -18,7 +18,7 @@ Nakarinig ka na ng mga awit at tugma. Kaya mong pumalakpak.
 
 ## Explanation
 
-Ang **tugma** ay maikling tula. Masarap itong bigkasin nang sabay-sabay.
+Ang **tugma** ay maikling tula. May mga salita itong magkatunog ang dulo, tulad ng *mata* at *pa*. Masarap itong bigkasin nang sabay-sabay.
 
 Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 
@@ -37,7 +37,7 @@ Ang **pantig** ay bahagi ng salita. Ang *kuting* ay may dalawang pantig: ku-ting
 1. **Makinig** sa buong tugma.
 2. **Ulitin** ang bawat linya.
 3. **Pumalakpak** nang isang beses sa bawat pantig: tu-log-na-ku-ting. Limang palakpak!
-4. **Bigkasin** ang buong tugma, mula una hanggang huli.
+4. **Bigkasin** ang buong tugma, mula sa unang linya hanggang sa huli.
 
 Linawan ang boses para marinig ang bawat salita. Huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
 

@@ -57,7 +57,7 @@ Read this card. **Who is the scientist, and what is the invention?**
 
 Read this card. **What problem did the invention solve?**
 
-> **Fe del Mundo** was a Filipino doctor for children. Some babies are born too early and need a warm place called an incubator. Many far villages had no electricity to run one. She made an incubator out of bamboo.
+> **Fe del Mundo** was a Filipino doctor for children. Some babies are born too early and need a warm place called an incubator. Many faraway villages had no electricity to run one. She made an incubator out of bamboo.
 
 **Step 1:** Look for what was hard. Villages had **no electricity** for an incubator.
 

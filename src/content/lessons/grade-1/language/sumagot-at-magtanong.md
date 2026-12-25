@@ -79,6 +79,8 @@ count ball 3
 
 Bilang ang hinahanap ng **ilan**. Sagot ni Ben: "**Tatlo po**."
 
+Tao ang hinahanap ng **sino**. Lugar ang hinahanap ng **nasaan**. Dahilan ang hinahanap ng **bakit**.
+
 ### Halimbawa 4
 
 **Magtanong.**

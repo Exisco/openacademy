@@ -94,11 +94,11 @@ concepts:
         choices: ["to plant beans", "to drive a bus", "to play the drum"]
         answer: "to plant beans"
         why: "Tatay showed him how to plant beans."
-      - ask: "Some families are big, and some are small. Some families are big, and some are small. Which are real families?"
+      - ask: "Some families are big, and some are small. Which are real families?"
         level: easy
-        choices: ["only the big one", "both of them", "only the small one"]
-        answer: "both of them"
-        why: "Families can be big or small."
+        choices: ["only the big families", "both big and small families", "only the small families"]
+        answer: "both big and small families"
+        why: "Families come in many sizes. They love and care for one another."
       - ask: |
           > Mina lives with her aunt, who loves her and takes care of her.
 

@@ -68,7 +68,7 @@ Sa **palengke** nagtitinda ng gulay. Bahagi ito ng komunidad.
 
 **Paano sila nagtutulungan?**
 
-Bumagsak ang puno sa daan. Pinagtulungan ng matatandang kapitbahay na alisin ito. Lumayo muna ang mga bata para ligtas sila.
+Bumagsak ang puno sa daan. Nagtulungan ang mga tatay, nanay at iba pang malalaki na para alisin ito. Lumayo muna ang mga bata para ligtas sila.
 
 Nakadaan ulit ang lahat. **Nakatutulong ang bawat isa** sa komunidad.
 

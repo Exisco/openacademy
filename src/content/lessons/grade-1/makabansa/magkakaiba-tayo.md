@@ -94,7 +94,7 @@ Alin ito: katangiang pisikal, pangangailangan, interes o kakayahan?
 
 ## Self-check
 
-Iguhit ang sarili mo. Pagkatapos, tapusin ang mga pangungusap.
+Tingnan ang mukha mo sa salamin kung mayroon. Iguhit ang sarili mo. Pagkatapos, tapusin ang mga pangungusap.
 
 1. Ang buhok ko ay ___.
 2. Kailangan ko ng ___.

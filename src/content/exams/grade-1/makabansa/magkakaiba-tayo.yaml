@@ -74,7 +74,7 @@ concepts:
         level: easy
         choices: ["malamig na tubig", "holen", "tuyong damit"]
         answer: "tuyong damit"
-        why: "Pinananatiling mainit ng tuyong damit ang katawan."
+        why: "Hindi tayo giginawin kapag tuyo ang damit natin."
       - ask: "Bakit kailangan natin ng tirahan?"
         level: easy
         choices: ["para ligtas sa ulan at init", "para dumami ang laruan", "para bumilis ang takbo"]

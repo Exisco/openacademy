@@ -123,7 +123,7 @@ Basahin nang malakas.
 
 ## Note for the parent or facilitator
 
-Isulat ang mga salita sa maliliit na papel at tulungan ang bata sa paggamit ng gunting. Ipakita ang isa nang dalawang segundo, saka itago. Ano ang nabasa niya? Limang salita sa isang araw ay sapat na.
+Isulat ang mga salita sa maliliit na papel at tulungan ang bata sa paggamit ng gunting. Ipakita ang isa nang dalawang segundo, saka itago. Ano ang nabasa niya? Sapat na ang limang salita sa isang araw.
 
 Kung mali ang basa, ipakita ulit ang salita at sabay ninyo itong bigkasin. Maglaro ng hanapan: "Hanapin mo ang **para** sa pahinang ito."
 

@@ -85,7 +85,7 @@ We can check a calendar, so this is not an opinion. It is a **false statement**.
 
 ## Practice
 
-Write **fact**, **opinion** or **fact-based opinion**.
+For numbers 1 to 5, write **fact**, **opinion** or **fact-based opinion**. For number 6, write a new sentence.
 
 1. Water boils when it gets hot enough.
 2. Adobo is tastier than sinigang.

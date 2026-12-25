@@ -75,7 +75,7 @@ concepts:
         choices: ["Young fish live and hide there.", "Mangroves are nets.", "Mangroves make the sea sweet."]
         answer: "Young fish live and hide there."
         why: "The roots of mangroves give young fish shelter and food."
-      - ask: "Which use of space can be a benefit of fish raising?"
+      - ask: "Which of these is a good use of space for raising fish?"
         level: easy
         choices: ["a pond in place of a mangrove forest", "a tank on land that is too rocky for crops", "a cage in the middle of a road"]
         answer: "a tank on land that is too rocky for crops"

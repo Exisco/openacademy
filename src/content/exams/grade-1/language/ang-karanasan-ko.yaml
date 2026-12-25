@@ -57,13 +57,13 @@ concepts:
         answer: "naghugas ng mga mangkok"
         why: "Si Nanay ang nagluto. Si Dan ang naghugas."
       - ask: |
-          Sabi ni Mina: "Noong una, takot ako sa aso. Inamoy nito ang kamay ko. Ngayon, kaibigan ko na ito."
+          Sabi ni Mina: "Noong una, takot ako sa aso ni Lola. Tinulungan ako ni Lola na lumapit dito. Ngayon, kaibigan ko na ito."
 
           Ano ang naramdaman ni Mina **noong una**?
         level: hard
         choices: ["natuwa", "natakot", "nainip"]
         answer: "natakot"
-        why: "Sabi niya, \"Noong una, takot ako sa aso.\""
+        why: "Sabi niya, \"Noong una, takot ako sa aso ni Lola.\""
       - ask: |
           Sabi ni Jun: "Sumakay kami ng bangka. Si Kuya ang nasa unahan. Si Tatay ang nasa likod ko."
 
@@ -99,7 +99,7 @@ concepts:
         level: easy
         choices: ["Gumuhit si Ben ng bahay.", "Gumuhit sila ng bahay.", "Gumuhit ako ng bahay."]
         answer: "Gumuhit ako ng bahay."
-        why: "Ikaw ang gumawa, kaya **ako** ang gamit."
+        why: "Ikaw ang gumuhit, kaya **ako** ang gagamitin mo."
       - ask: "Alin ang sagot sa tanong na \"**Sino** ang kasama mo?\""
         level: easy
         choices: ["Masaya ako.", "Kasama ko si Lola.", "Pumunta ako sa ilog."]
@@ -173,11 +173,11 @@ concepts:
         choices: ["inaantok", "masaya", "naiinip"]
         answer: "masaya"
         why: "Marami ang natutuwa kapag nananalo sila."
-      - ask: "Sabi ng kaibigan mo: \"Ikuwento mo sa klase ang lihim ko.\" Pero ang gusto mong ikuwento ay ang alaga mong manok. Ano ang puwede mong sabihin?"
+      - ask: "Pumunta si Lina sa dagat at nagtanim ng munggo. Sabi ni Ben: \"Ikuwento mo ang dagat.\" Pero munggo ang gustong ikuwento ni Lina. Ano ang puwede niyang gawin?"
         level: hard
-        choices: ["\"Bawal magkuwento.\"", "\"Ang manok ko ang ikukuwento ko.\"", "\"Ikaw ang pumili para sa akin.\""]
-        answer: "\"Ang manok ko ang ikukuwento ko.\""
-        why: "Ikaw ang pipili ng ikukuwento mo."
+        choices: ["Ikuwento ang munggo.", "Ikuwento ang ginawa ni Ben.", "Huwag nang magsalita kailanman."]
+        answer: "Ikuwento ang munggo."
+        why: "Si Lina ang pipili ng ikukuwento niya."
       - ask: "Sabi ng kaklase mo: \"Nawala ang alaga kong pusa.\" Ano ang mabuting itanong?"
         level: hard
         choices: ["Kailan mo siya huling nakita?", "Bakit bilog ang bola?", "Ano ang ulam namin?"]

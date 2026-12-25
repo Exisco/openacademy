@@ -53,7 +53,7 @@ concepts:
         choices: ["lake, rain, water vapor, cloud", "cloud, lake, rain, water vapor", "lake, water vapor, cloud, rain"]
         answer: "lake, water vapor, cloud, rain"
         why: "The drop evaporates from the lake, forms part of a cloud, and falls as rain."
-      - ask: "A cold spoon is held above steam and becomes wet. Which change happened on the spoon?"
+      - ask: "A cook holds a cold spoon above steam, and the spoon becomes wet. (Steam can burn. Do not try this yourself.) Which change happened on the spoon?"
         level: hard
         choices: ["a liquid became a gas", "a solid became a liquid", "a gas became a liquid"]
         answer: "a gas became a liquid"

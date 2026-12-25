@@ -74,7 +74,7 @@ concepts:
         choices: ["Umalis ang inahin.", "Dumating ang agila.", "Tinawag sila ng inahin."]
         answer: "Tinawag sila ng inahin."
         why: "Nakita ng inahin ang anino at tinawag ang mga sisiw. Nagtago sila bago dumating ang agila."
-      - ask: "Naglaba si Ate. ___ siya naglaba, inigib niya ang tubig. ___, isinampay niya ang mga damit. Aling dalawang salita ang bagay sa mga patlang?"
+      - ask: "Naglaba si Ate. ___ siya naglaba, nag-igib muna siya ng tubig. ___, isinampay niya ang mga damit. Aling dalawang salita ang bagay sa mga patlang?"
         level: hard
         choices: ["Bago, Pagkatapos", "Pagkatapos, Bago", "Sa huli, Una"]
         answer: "Bago, Pagkatapos"

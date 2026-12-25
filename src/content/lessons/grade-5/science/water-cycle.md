@@ -1,7 +1,7 @@
 ---
 plan: water-cycle
 minutes: 30
-materials: "Paper, pencil, a cup of water, a plate, and ice if you have it"
+materials: "Paper, pencil, a cup of water, a plate, and ice if you have it (or a mirror or glass window)"
 author: mulat
 aiUse: drafted
 review:

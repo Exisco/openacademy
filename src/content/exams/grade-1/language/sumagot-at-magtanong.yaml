@@ -33,7 +33,7 @@ concepts:
         choices: ["umalis", "matulog", "makinig"]
         answer: "makinig"
         why: "Makinig muna para malaman ang gagawin."
-      - ask: "Sabi ng guro: \"Itaas ang kamay, tapos tumayo.\" Ano ang gagawin mo **una**?"
+      - ask: "Sabi ng guro: \"Itaas ang kamay, tapos tumayo.\" Ano ang **una** mong gagawin?"
         level: hard
         choices: ["itaas ang kamay", "umupo", "tumayo"]
         answer: "itaas ang kamay"

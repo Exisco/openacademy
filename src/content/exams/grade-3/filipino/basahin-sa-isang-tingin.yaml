@@ -20,7 +20,7 @@ concepts:
         why: "i-k-a-w. Sa **k** ito naiiba sa ilaw at ihaw."
       - ask: "Alin ang kapareho ng salitang **para**?"
         level: easy
-        choices: ["para", "pera", "paru"]
+        choices: ["para", "pera", "pala"]
         answer: "para"
         why: "p-a-r-a. Pareho ang lahat ng letra."
       - ask: "Alin ang kapareho ng salitang **nasa**?"

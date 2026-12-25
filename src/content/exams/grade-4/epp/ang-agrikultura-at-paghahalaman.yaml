@@ -48,11 +48,11 @@ concepts:
         choices: ["si Mang Ben lamang", "si Aling Rosa lamang", "silang dalawa"]
         answer: "silang dalawa"
         why: "Kasama sa agrikultura ang pagtatanim at ang pag-aalaga ng hayop."
-      - ask: "Alin ang agrikultura pero **hindi** paghahalaman?"
+      - ask: "May mga baka, talong at santol si Mang Isko. Alin sa mga gawain niya ang agrikultura pero **hindi** paghahalaman?"
         level: hard
-        choices: ["pag-aalaga ng manok", "pagtatanim ng kamatis", "pagtatanim ng santol"]
-        answer: "pag-aalaga ng manok"
-        why: "Hayop ang manok. Mga tanim ang sakop ng paghahalaman."
+        choices: ["pagtatanim ng talong", "pag-aalaga ng baka", "pagtatanim ng santol"]
+        answer: "pag-aalaga ng baka"
+        why: "Hayop ang baka. Halaman ang talong at santol."
       - ask: "Nagsusukat si Rina ng tubig para sa punla at inaayos niya nang maganda ang hanay ng mga paso. Ano ang ipinakikita nito?"
         level: hard
         choices: ["Laro lang ang agrikultura.", "Agham at sining ang agrikultura.", "Para sa hayop lang ang agrikultura."]
@@ -157,7 +157,7 @@ concepts:
         choices: ["5", "7", "9"]
         answer: "7"
         why: "Rosas at orkidyas ang mga bulaklak: 3 + 4 = 7."
-      - ask: "Mainit ang lugar at malawak ang lupa ni Mang Rey. Gusto niyang magbenta ng bungang matamis na kinakain nang hilaw at hinog. Alin ang bagay sa kaniya?"
+      - ask: "Mainit ang lugar at malawak ang lupa ni Mang Rey. Gusto niyang magbenta ng prutas na maasim kapag hilaw at matamis kapag hinog. Alin ang bagay sa kaniya?"
         level: hard
         choices: ["taniman ng rosas", "taniman ng kangkong", "manggahan"]
         answer: "manggahan"

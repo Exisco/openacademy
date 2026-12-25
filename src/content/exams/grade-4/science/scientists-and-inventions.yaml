@@ -33,7 +33,7 @@ concepts:
         answer: "the World Wide Web"
         why: "The card says that he thought of the World Wide Web."
       - ask: |
-          > Mary Anderson was an inventor from the United States. In 1903, she received a patent, a paper that protects an inventor's idea, for a tool that wipes the front window of a car.
+          > Mary Anderson was an inventor from the United States. In 1903, she received a patent for a tool that wipes the front window of a car. A patent is a government paper that protects an inventor's idea.
 
           Who is the inventor?
         level: easy
@@ -49,7 +49,7 @@ concepts:
         answer: "writing with raised dots"
         why: "The card says that he made a way of writing with raised dots."
       - ask: |
-          > Volta made a battery in 1800. Bell received a patent for his telephone, a paper that protects an inventor's idea, in 1876. Berners-Lee thought of the World Wide Web in 1989.
+          > Volta made a battery in 1800. In 1876, Bell received a patent for his telephone. A patent is a government paper that protects an inventor's idea. Berners-Lee thought of the World Wide Web in 1989.
 
           Which of the three inventions came last?
         level: hard
@@ -57,7 +57,7 @@ concepts:
         answer: "the World Wide Web"
         why: "1989 is later than 1800 and 1876."
       - ask: |
-          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan for a machine that washes dishes, and a mechanic named George Butters helped her build it. In 1886, she received a patent for the machine, a paper that protects an inventor's idea.
+          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan for a machine that washes dishes, and a mechanic named George Butters helped her build it. In 1886, she received a patent for the machine. A patent is a government paper that protects an inventor's idea.
 
           Whose idea was the machine?
         level: hard
@@ -196,7 +196,7 @@ concepts:
         answer: "\"Volta made a battery. I read it in our Science textbook.\""
         why: "This note names the source: the Science textbook."
       - ask: |
-          > Book A says that Bell received the patent, the paper that protects his idea, for the telephone in 1876. Book B says 1786.
+          > Book A says that Bell received the patent for the telephone in 1876. Book B says 1786.
 
           What is the best thing to do?
         level: hard

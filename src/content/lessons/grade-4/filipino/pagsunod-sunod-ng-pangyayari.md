@@ -142,7 +142,7 @@ Basahin ang alamat. Ang **alamat** ay kuwentong nagsasabi kung saan nagmula ang 
 
 **Subukin ang sarili**
 
-1. Alinmang dalawa: una, pagkatapos, saka, sumunod, kinabukasan, sa huli
+1. Halimbawa: una, pagkatapos, saka, sumunod, kinabukasan, sa huli. Tama rin ang ibang salitang nagpapakita ng ayos, tulad ng bago
 2. Ang pagbabasa
 3. Magkakaiba ang sagot. Tingnan kung tama ang ayos mula umaga hanggang gabi.
 

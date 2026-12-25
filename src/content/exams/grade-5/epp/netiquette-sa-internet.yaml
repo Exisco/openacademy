@@ -53,7 +53,7 @@ concepts:
         choices: ["Humingi ng tawad at mag-ingat sa susunod.", "Magpadala ng mas masakit.", "Magkunwaring iba ang nagpadala."]
         answer: "Humingi ng tawad at mag-ingat sa susunod."
         why: "Pananagutan natin ang isinusulat natin."
-      - ask: "Aling tuntunin ang nilabag? \"Nagpadala si Rita ng 30 magkakaparehong sticker habang nagkaklase ang grupo.\""
+      - ask: "Aling panuntunan ng netiquette ang nilabag? \"Nagpadala si Rita ng 30 magkakaparehong sticker habang nagkaklase ang grupo.\""
         level: hard
         choices: ["igalang ang oras ng iba", "ingatan ang password", "kilalanin ang gumawa"]
         answer: "igalang ang oras ng iba"
@@ -85,7 +85,7 @@ concepts:
         choices: ["Isusulat ko ang password sa mesa.", "Magla-log out ako.", "Iiwan ko itong bukas."]
         answer: "Magla-log out ako."
         why: "Hindi mabubuksan ng iba ang account mo kapag naka-log out ka."
-      - ask: "May larawan ka na nakasuot ng uniporme sa harap ng paaralan. Bakit dapat mag-ingat sa pag-post nito sa lahat?"
+      - ask: "Sa isang larawan mo, nakasuot ka ng uniporme at nasa harap ng paaralan. Bakit dapat mag-ingat sa pag-post nito sa lahat?"
         level: hard
         choices: ["Malalaman ng hindi mo kilala kung saan ka nag-aaral.", "Mapupuno ang internet.", "Magiging malabo ang uniporme."]
         answer: "Malalaman ng hindi mo kilala kung saan ka nag-aaral."
@@ -136,7 +136,7 @@ concepts:
         level: hard
         choices: ["Dinagdagan ang tukso.", "Hindi sumagot, itinabi ang mensahe, at nagsabi sa guro.", "Isinali ang ibang kaklase sa away."]
         answer: "Hindi sumagot, itinabi ang mensahe, at nagsabi sa guro."
-        why: "Hindi lumalala ang away kapag huminto, at may tutulong sa kaniya. Hindi niya kasalanan ang panunukso."
+        why: "Makatutulong ang hindi pagsagot para hindi na lumaki ang away, at matutulungan siya ng guro kahit magpatuloy ang panunukso. Hindi niya kasalanan ang panunukso."
       - ask: "Nakita mong tinutukso si Nina sa group chat, at tumatawa ang iba. Ano ang makatutulong sa kaniya?"
         level: hard
         choices: ["Maglagay rin ng tawa.", "Umalis sa chat at kalimutan ito.", "Kumustahin siya at sabihin sa guro."]

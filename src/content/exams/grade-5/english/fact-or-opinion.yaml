@@ -48,14 +48,11 @@ concepts:
         choices: ["Dino's kite is the prettiest in our class.", "Dino's kite is the longest in our class.", "Dino's kite is more fun than mine."]
         answer: "Dino's kite is the longest in our class."
         why: "You can measure all the kites to find the longest one."
-      - ask: |
-          > The new bridge is 200 meters long. It is a wonder!
-
-          How many statements of fact are here?
+      - ask: "The new bridge is 200 meters long. It is a wonder! It opened in May, and it is prettier than the old one. How many **facts** and how many **opinions** are here?"
         level: hard
-        choices: ["1", "2", "0"]
-        answer: "1"
-        why: "The length can be checked. \"It is a wonder\" is an opinion."
+        choices: ["3 facts and 1 opinion", "2 facts and 2 opinions", "1 fact and 3 opinions"]
+        answer: "2 facts and 2 opinions"
+        why: "The length and the month can be checked. \"A wonder\" and \"prettier\" are opinions."
       - ask: "Which word would you take out to turn this into a statement of fact? \"The **horrible** **bus** left at **six**.\""
         level: hard
         choices: ["horrible", "six", "bus"]
