@@ -254,7 +254,7 @@ When a pull request adds or changes a lesson or exam, four AI agents read it bef
 3. One checks competency, age fit, language and cultural sensitivity.
 4. The approver looks again at everything the others say must be fixed, and drops what is mistaken.
 
-The first three can't see each other's answers, and none of them sees how the lesson was written. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
+The first three can't see each other's answers, and none of them sees how the lesson was written. The first runs on Claude Sonnet and the others on Claude Opus. To run them all on one model, set `LESSON_CHECK_MODEL`. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
 
 The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. A new push is checked again, and only changed lessons are read again. A person still merges.
 
