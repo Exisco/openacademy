@@ -75,6 +75,22 @@ function translated<T>(names: Names<T>, language: SiteLanguage, key: string, eng
 
 export const subjectIn = (language: SiteLanguage, id: string): Pick<Subject, 'name' | 'about'> => translated(subjects, language, id, getSubject(id));
 
+/** DepEd subjects that are in the competency list but have no lessons of their own here. */
+const listedOnly: Record<string, Record<SiteLanguage, string>> = {
+  language: { en: 'Language', fil: 'Wika', ceb: 'Pinulongan' },
+  ...Object.fromEntries(
+    Object.entries({
+      makabansa: 'Makabansa',
+      gmrc: 'Good Manners and Right Conduct (GMRC)',
+      epp: 'Edukasyong Pantahanan at Pangkabuhayan (EPP)',
+      tle: 'Technology and Livelihood Education (TLE)',
+    }).map(([id, name]) => [id, { en: name, fil: name, ceb: name }]),
+  ),
+};
+
+/** A subject's name on the competency pages, which follow DepEd's subjects and not ours. */
+export const competencySubjectIn = (language: SiteLanguage, id: string): string => listedOnly[id]?.[language] ?? subjectIn(language, id).name;
+
 export const groupIn = (language: SiteLanguage, group: string) => translated(groups, language, group, group);
 
 export const scienceIdeaIn = (language: SiteLanguage, planId: string): string | undefined =>

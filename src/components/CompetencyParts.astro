@@ -1,0 +1,8 @@
+---
+/** The skills printed under a competency, nested as printed. */
+import type { Part } from '../curriculum/competencies';
+interface Props { parts: Part[] }
+---
+<ul class="mt-1 list-disc space-y-1 pl-6">
+  {Astro.props.parts.map((part) => typeof part === 'string' ? <li>{part}</li> : <li>{part.text}<Astro.self parts={part.parts} /></li>)}
+</ul>
