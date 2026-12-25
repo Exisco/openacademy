@@ -36,6 +36,11 @@ describe('AI check', () => {
     }
     expect(answers.prompt).toContain('## Note for the parent or facilitator');
   });
+  it('looks for the three steps only in mathematics', () => {
+    const steps = /"Do it"/;
+    expect(firstTasks(unit)[2].prompt).not.toMatch(steps);
+    expect(firstTasks({ ...unit, plans: [planOf('put-together')] })[2].prompt).toMatch(steps);
+  });
   it('judges easy and hard marks only where an exam has them', () => {
     const marked = (level?: 'easy') => ({ ...unit, exam: { ...unit.exam!, data: { concepts: [{ questions: [{ ...questions[0], level }] }] } } });
     const teaching = (u: Unit) => firstTasks(u)[2].prompt;

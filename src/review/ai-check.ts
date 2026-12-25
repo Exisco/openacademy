@@ -129,7 +129,8 @@ function checklistTask(checker: 'facts' | 'teaching', unit: Unit): Task {
   const extra = checker === 'facts'
     ? 'Work out every practice and self-check question before you read the answer key, then compare. Check the explanations of wrong and right answers in the exam too. A simplification that suits the grade is fine if it isn\'t false. A picture counts as the drawing described under it.'
     : 'Another checker looks for wrong facts, wrong answers and danger, so leave those out. Judge the language as a teacher who grew up speaking it. For Filipino, look hard for wrong spelling, wrong affixes, wrong syllables and sentences that sound translated from English.'
-      + (unit.exam && questionsOf(unit.exam.data).some((q) => q.level) ? ' Exam questions are marked easy (one step, straight from the lesson) or hard (more steps, bigger numbers or a new situation). If a question has the wrong mark for this grade, report it as a note under Age fit.' : '');
+      + (unit.exam && questionsOf(unit.exam.data).some((q) => q.level) ? ' Exam questions are marked easy (one step, straight from the lesson) or hard (more steps, bigger numbers or a new situation). If a question has the wrong mark for this grade, report it as a note under Age fit.' : '')
+      + (unit.lessons.length && unit.plans[0].subject === 'mathematics' ? ' A mathematics lesson goes from real things ("Do it") to a drawing ("Draw it") to numbers ("Write it"), with one story through all three. If a step is missing, doesn\'t match the others or needs something that many homes don\'t have, report it as a note under Competency.' : '');
   return {
     checker,
     prompt: [

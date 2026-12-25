@@ -112,6 +112,30 @@ Every lesson has at least five worked examples, and `npm test` checks it. Give e
 - Use names, places and things that children in the Philippines know.
 - Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
 
+### Write a mathematics lesson
+
+Every mathematics lesson goes from real things to a drawing to numbers. DepEd's [mathematics guide](https://www.deped.gov.ph/wp-content/uploads/MATATAG-Mathematics-CG-Grades1-4-and-7.pdf) recommends the same order. Start each step in `## Explanation` with its own heading, and `npm test` checks them:
+
+| Heading | What the child does |
+| --- | --- |
+| `### 1. Do it` | Moves, folds or measures something the family already has, such as bottle caps, sticks or paper |
+| `### 2. Draw it` | Draws the same story: a row of boxes or a bar, or the shape, clock or number line that the lesson is about |
+| `### 3. Write it` | Writes it with numbers, signs or the right words |
+
+- Tell one story through all three steps. The examples can then drop the real things bit by bit.
+- Put the practice in the same order.
+- End `## Self-check` with what to do next: go on if every answer is right, or go back to the real things or the drawing.
+- In the note for adults, say that taking two days is fine, and to keep small things away from babies and toddlers.
+- Draw a bar for a story problem wherever it fits: one box for each thing in Grade 1, whole bars from Grade 2, equal parts for multiplying and dividing in Grade 3, and fractions, decimals and ratio after that.
+
+| Picture | Draws |
+| --- | --- |
+| `row 5 3` | A row of 5 shaded and 3 white boxes |
+| `bar 18 ? = 52` | One bar with its parts, and the whole under it. Write `?` for the number to find |
+| `compare Ana 45 Ben 28 = ?` | Two bars from the same starting line, and the difference |
+
+Use our own stories and drawings, never those of a textbook, and name no method or brand on the page.
+
 ### Write the question bank
 
 An exam tests one lesson, whose competency is in the catalogue. Each concept in it is one skill from that lesson. Every concept has at least five easy and five hard questions, marked with `level`, and `npm test` checks it. Each try draws one of each level from every concept at random, and prefers questions the child has seen least.
