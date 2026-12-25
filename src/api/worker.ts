@@ -2,7 +2,7 @@
  * The only code that runs on the server. Cloudflare sends it `/api/*` and nothing else (wrangler.jsonc),
  * so lessons and exams still open if this or the database fails.
  */
-import type { D1Database } from '@cloudflare/workers-types';
+import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
 import { addOne } from './count';
 import { addTry } from './exam';
 
@@ -10,17 +10,28 @@ export interface Env {
   /** The built site. */
   ASSETS: { fetch: typeof fetch };
   DB: D1Database;
+  /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see README.md. */
+  BETTER_AUTH_SECRET?: string;
+  /** Lets us send email. */
+  RESEND_API_KEY?: string;
+  EMAIL_FROM: string;
 }
 
 /** public/_headers covers files only, so answers from here set their own. */
-const answer = (status: number, headers: Record<string, string> = {}) =>
-  new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers } });
+const safely = (response: Response) => {
+  response.headers.set('Cache-Control', 'no-store');
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  return response;
+};
+const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
 const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry };
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const { origin, pathname } = new URL(request.url);
+    // Loaded only when a teacher needs it, so counting stays quick.
+    if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
     const action = Object.hasOwn(actions, pathname) && actions[pathname];
     if (!action) return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });

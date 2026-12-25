@@ -1,6 +1,6 @@
 /**
  * Sample backend for the preview, with the same approval steps as the real one.
- * Nothing leaves the browser tab, and passwords are not kept.
+ * Nothing leaves the browser tab.
  */
 import { badInvite, FriendlyError, inviteDays, newCode, normaliseCode, type Backend, type Draft, type Invite, type Profile, type Session, type Teacher, type WaitingRequest } from './types';
 import { readCounts } from '../../usage/format';
@@ -80,15 +80,18 @@ export function createDemoBackend(): Backend {
     async useInvite() {
       throw badInvite();
     },
-    async logIn(typed) {
+    /** No email is sent here, so asking for a link logs you in at once. */
+    async askForLink(typed) {
       const email = typed.trim().toLowerCase();
-      if (email !== demoApprover && !store.teachers.some((t) => t.email === email)) throw new FriendlyError("The email or password isn't right. Try again, or reset your password.");
+      if (email !== demoApprover && !store.teachers.some((t) => t.email === email)) throw new FriendlyError('Nobody has joined this preview with that email yet.');
       logInAs(email);
+    },
+    async logIn() {
+      throw new FriendlyError('The preview has no login links.');
     },
     async logOut() {
       logInAs(null);
     },
-    async resetPassword() {},
     async listDrafts() {
       return structuredClone(store.drafts[me()!.uid] ?? []);
     },

@@ -3,7 +3,7 @@ import { isDemo } from '../config/site';
 import { plannedLessons } from '../curriculum/catalogue';
 import { levels } from '../curriculum/levels';
 import { Approvals } from './Approvals';
-import { Join, LogIn, NeedsInvite, RequestInvite, ResetPassword } from './Account';
+import { Enter, Join, LogIn, NeedsInvite, RequestInvite } from './Account';
 import type { Backend, Draft, Session } from './backend/types';
 import { Editor, newDraft } from './Editor';
 import { Lessons } from './Lessons';
@@ -80,7 +80,7 @@ function SignedOut({ backend }: { backend: Backend }) {
   const hash = useHash();
   return (
     <div className="max-w-[36rem]">
-      {hash === 'login' ? <LogIn backend={backend} /> : hash === 'join' ? <Join backend={backend} /> : hash.startsWith('request') ? <RequestInvite backend={backend} level={levels.find((l) => hash === `request-${l.id}`)} /> : hash === 'reset' ? <ResetPassword backend={backend} /> : <Welcome />}
+      {hash === 'login' ? <LogIn backend={backend} /> : hash === 'join' ? <Join backend={backend} /> : hash.startsWith('request') ? <RequestInvite backend={backend} level={levels.find((l) => hash === `request-${l.id}`)} /> : <Welcome />}
     </div>
   );
 }
@@ -101,7 +101,12 @@ function ApproverPages({ backend, published, exams }: { backend: Backend; publis
 
 export function App({ backend, published, exams }: { backend: Backend; published: string[]; exams: ExamName[] }) {
   const [session, setSession] = useState<Session>({ state: 'loading' });
+  const [logOutError, setLogOutError] = useState('');
   useEffect(() => backend.watchSession(setSession), [backend]);
+  // Shown even if someone is logged in, because the link may be for another person who shares this device.
+  const loginToken = useHash().match(/^enter-(.+)$/)?.[1];
+  // Someone on a shared computer must know if they are still logged in.
+  const logOut = () => backend.logOut().then(() => setLogOutError(''), (e) => setLogOutError(messageFor(e)));
   const loggedIn = session.state !== 'loading' && session.state !== 'signed-out';
 
   return (
@@ -111,16 +116,22 @@ export function App({ backend, published, exams }: { backend: Backend; published
           <Icon name="info" />
           <div>
             <p><strong>Preview.</strong> Nothing is sent, and it all goes when you close this tab. To try it: ask for an invitation, approve it in the approval list, then join with the code you see there. The approver can also see how often lessons and exams are used.</p>
-            {session.state !== 'approver' && <button type="button" className="link mt-1 py-1.5" onClick={() => void backend.logIn('approver@example.com', '')}>Open the approval list</button>}
+            {session.state !== 'approver' && <button type="button" className="link mt-1 py-1.5" onClick={() => void backend.askForLink('approver@example.com')}>Open the approval list</button>}
           </div>
         </div>
       )}
-      {loggedIn && <p className="mb-6 text-right text-ui"><button type="button" className="link py-2" onClick={() => void backend.logOut()}>Log out</button></p>}
-      {session.state === 'loading' && <p role="status">Opening</p>}
-      {session.state === 'signed-out' && <SignedOut backend={backend} />}
-      {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
-      {session.state === 'approver' && <ApproverPages backend={backend} published={published} exams={exams} />}
-      {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
+      {loginToken && <div className="max-w-[36rem]"><Enter key={loginToken} backend={backend} token={loginToken} /></div>}
+      {!loginToken && (
+        <>
+          {loggedIn && <p className="mb-6 text-right text-ui"><button type="button" className="link py-2" onClick={() => void logOut()}>Log out</button></p>}
+          {loggedIn && logOutError && <p className="field-error mb-6" role="alert"><Icon name="alert" />You're still logged in. {logOutError}</p>}
+          {session.state === 'loading' && <p role="status">Opening</p>}
+          {session.state === 'signed-out' && <SignedOut backend={backend} />}
+          {session.state === 'needs-invite' && <div className="max-w-[36rem]"><NeedsInvite backend={backend} email={session.email} /></div>}
+          {session.state === 'approver' && <ApproverPages backend={backend} published={published} exams={exams} />}
+          {session.state === 'signed-in' && <Workspace backend={backend} session={session} published={published} />}
+        </>
+      )}
     </>
   );
 }
