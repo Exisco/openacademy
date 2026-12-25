@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-You will find the area of a square or a rectangle by counting square tiles.
+You will estimate the area of a square or a rectangle with square tiles, then find it by counting.
 
 ## Prior knowledge
 
@@ -33,6 +33,8 @@ Count by rows: 4, 8, 12.
 The area is **12 square tiles**.
 
 You can also multiply the number of rows by the number of tiles in each row: 3 × 4 = 12.
+
+Before we count, we can **estimate**. An estimate is a careful guess. Think about how many tiles fit in one row and how many rows fit. Then count to see if you were close.
 
 ## Worked examples
 
@@ -106,6 +108,16 @@ No. Each row has 7 tiles, so we add 7 three times: 7 + 7 + 7 = 21. We can also m
 
 The area is **21 square tiles**.
 
+### Example 6
+
+Ana wants to cover the front of a book with paper squares, all the same size. **About how many will she need?**
+
+She puts squares along the top edge. About 4 fit. She puts squares down the side. About 6 fit.
+
+Estimate: 6 rows of 4. 6 × 4 = 24, so she needs **about 24 squares**.
+
+Then she covers the book and counts. There are 6 full rows of 4, and a thin strip is left. Her estimate was close.
+
 ## Practice
 
 Find the area of each shape in square tiles.
@@ -128,7 +140,7 @@ Find the area of each shape in square tiles.
 
 1. Two shapes are covered with the same kind of tile. Shape A has 3 rows of 6. Shape B has 4 rows of 4. Which one has the larger area?
 2. Draw a rectangle with an area of 8 square tiles.
-3. Look at your notebook. About how many of your palms would cover it? Guess first, then check.
+3. Cut some paper squares, all the same size. About how many would cover your notebook? Estimate first, then check.
 
 ## Answer key
 
@@ -143,8 +155,8 @@ Find the area of each shape in square tiles.
 
 1. Shape A. It has 18 square tiles, and Shape B has 16.
 2. Examples: 1 row of 8, or 2 rows of 4.
-3. Answers will be different. A good guess is close to what you counted.
+3. Answers will be different. A good estimate is close to what you counted.
 
 ## Note for the parent or facilitator
 
-Use bottle caps, matchboxes or squares cut from old paper to cover a book or a tray. The pieces must be the same size. If your child counts the edges instead of the tiles inside, trace one row with a finger and ask, "How many tiles in this row? How many rows like it?"
+Cut squares from old paper to cover a book or a tray. They must all be the same size. Round or long things, such as bottle caps or matchboxes, leave gaps or are not square. If your child counts the edges instead of the tiles inside, trace one row with a finger and ask, "How many tiles in this row? How many rows like it?"

@@ -128,6 +128,7 @@ Sabihin at pumalakpak. Ilan ang pantig?
    ```picture
    words egg
    ```
+4. sibuyas
 
 ## Self-check
 
@@ -142,6 +143,7 @@ Sabihin at pumalakpak. Ilan ang pantig?
 1. pu-no, 2 pantig
 2. mang-ga, 2 pantig
 3. it-log, 2 pantig
+4. si-bu-yas, 3 pantig
 
 **Kaya mo na ba?**
 

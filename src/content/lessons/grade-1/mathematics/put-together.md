@@ -122,11 +122,15 @@ Count them all. Write the number.
    ```picture
    groups egg 8 3
    ```
+5. 9 + 7 = ___
+   ```picture
+   groups star 9 7
+   ```
 
 ## Self-check
 
 1. 3 + 3 = ___
-2. 6 + 2 = ___
+2. 10 + 8 = ___
 3. There are 5 birds in a tree. 5 more birds come. How many birds in all?
 
 You can draw circles to help you.
@@ -139,11 +143,12 @@ You can draw circles to help you.
 2. 6
 3. 9
 4. 11
+5. 16
 
 **Can you do it?**
 
 1. 6
-2. 8
+2. 18
 3. 10 birds
 
 ## Note for the parent or facilitator

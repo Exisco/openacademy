@@ -36,7 +36,7 @@ Count A: 1, 2, 3, 4, 5. Count B: 1, 2, 3.
 
 A has 5. B has 3.
 
-5 is **more** than 3. 3 is **less** than 5.
+5 is **more** than 3. 3 is **less** than 5. B has **fewer** mangoes.
 
 When two groups have the same number, they are **equal**.
 
@@ -140,7 +140,7 @@ Count: 9, 10, 11, 12. We say 12 after 9.
    ```picture
    count star 4
    ```
-2. Which has less fish?
+2. Which has fewer fish?
 
    **A**
    ```picture
@@ -172,7 +172,7 @@ Count: 9, 10, 11, 12. We say 12 after 9.
 **Your turn!**
 
 1. A has more. 7 is more than 4.
-2. A has less. 9 is less than 10.
+2. A has fewer. 9 is less than 10.
 3. Yes. Both have 6. They are equal.
 
 **Can you do it?**

@@ -24,7 +24,7 @@ This is a **triangle**. It has 3 sides.
 shapes triangle
 ```
 
-This is a **square**. It has 4 sides. All the sides are the same length.
+This is a **square**. It has 4 sides. All the sides are the same length. Its corners look like the corners of a sheet of paper.
 
 ```picture
 shapes square
@@ -128,7 +128,7 @@ Look at the door. It has 2 long sides and 2 short sides. It is a **rectangle**.
 
 1. 3 sides
 2. C
-3. The drawing has 4 sides, all about the same length.
+3. The drawing has 4 sides, all about the same length. Its corners look like the corners of a sheet of paper.
 
 ## Note for the parent or facilitator
 
