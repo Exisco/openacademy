@@ -74,6 +74,10 @@ Look for the shortest row. The sun row has 1. **Sunny** days came least often.
 
 Look at the same graph.
 
+```picture
+pictograph sun 1 cloud 2 umbrella 4
+```
+
 **How many more rainy days than cloudy days?**
 
 4 rainy days. 2 cloudy days. 4 − 2 = 2. There were **2 more** rainy days.
@@ -81,6 +85,10 @@ Look at the same graph.
 ### Example 3
 
 Look at the same graph.
+
+```picture
+pictograph sun 1 cloud 2 umbrella 4
+```
 
 **How many days are there in all?**
 

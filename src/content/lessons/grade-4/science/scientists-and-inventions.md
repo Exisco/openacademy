@@ -85,9 +85,13 @@ Rosa wants to learn about Fe del Mundo. **Which source should she use?**
 
 ### Example 5
 
-**Find the mistake.** Paolo read the cards in Examples 1 and 3. He wrote:
+**Find the mistake.** Paolo read these two cards.
 
-> Gregorio Zara made the palayok oven.
+> **Gregorio Zara** showed a telephone with a screen. Two people could see each other while they talked.
+
+> **Maria Orosa** made the palayok oven, a clay pot that could bake food over a fire.
+
+He wrote: "Gregorio Zara made the palayok oven."
 
 He mixed up two cards. Go back to the source. **Maria Orosa** made the palayok oven. Gregorio Zara made the telephone with a screen.
 

@@ -76,7 +76,7 @@ const reviewed = facts.review.status === 'approved';
       </div>
       <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part" data-step><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
       ))}
       <section class="lesson-part" data-step>
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>

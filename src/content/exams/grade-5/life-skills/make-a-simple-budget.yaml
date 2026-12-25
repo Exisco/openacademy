@@ -35,8 +35,8 @@ concepts:
         why: "Money set aside helps when something unexpected happens."
       - ask: "Your needs cost more than you have. How does the budget still help?"
         level: hard
-        choices: ["It shows the problem early, so you can look for a way", "It makes the money grow", "It turns needs into wants", "It hides the problem"]
-        answer: "It shows the problem early, so you can look for a way"
+        choices: ["It shows the problem early, so you can look for a way to solve it", "It makes the money grow", "It turns needs into wants", "It hides the problem"]
+        answer: "It shows the problem early, so you can look for a way to solve it"
         why: "You can look for a lower price, share the cost or ask for help."
       - ask: "Which one is a need in a school project budget?"
         level: easy
@@ -127,10 +127,10 @@ concepts:
         choices: ["25 pesos", "45 pesos", "35 pesos", "20 pesos"]
         answer: "25 pesos"
         why: "155 + 20 = 175, and 200 − 175 = 25."
-      - ask: "A 100 mL soap costs 20 pesos. A 300 mL soap costs 45 pesos. Which gives more soap for each peso?"
+      - ask: "A 100 mL bottle of liquid soap costs 20 pesos. A 300 mL bottle costs 45 pesos. Which gives more soap for each peso?"
         level: hard
-        choices: ["The 100 mL soap", "They are the same", "You cannot tell", "The 300 mL soap"]
-        answer: "The 300 mL soap"
+        choices: ["The 100 mL bottle", "They are the same", "You cannot tell", "The 300 mL bottle"]
+        answer: "The 300 mL bottle"
         why: "Three small ones give 300 mL and cost 20 × 3 = 60 pesos. The big one costs only 45 pesos."
       - ask: "One pencil costs 8 pesos. A pack of 5 costs 35 pesos. How much do you save by buying the pack instead of 5 single pencils?"
         level: hard
