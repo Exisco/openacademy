@@ -594,6 +594,41 @@ describe('npm run accounts', () => {
   }, 30_000);
 });
 
+it('closing an account deletes everything about that person, and nothing else', async () => {
+  const run = (...args: string[]) => execFileSync('node', ['scripts/accounts.mjs', 'close', ...args, '--local', '--persist-to', state], { encoding: 'utf8', stdio: 'pipe' });
+  const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+  await ana.post('drafts', sent);
+  await ana.post('drafts', { ...draft, planId: 'count-to-100' });
+  await cora.post('drafts', draft);
+  for (const uid of ['ana', 'cora']) {
+    await sql("INSERT INTO requests VALUES (?1, ?1, ?2, 'other', 'Any', 0)", uid, `${uid}@example.com`);
+    await invite(`${uid}UNUSED`, `${uid}@example.com`);
+    await invite(`${uid}USED`, `${uid}@example.com`);
+    await sql('UPDATE invites SET used_by = ?, used_at = 0 WHERE code = ?', uid, `${uid}USED`);
+    await sql("DELETE FROM verification WHERE json_extract(value, '$.email') = ?", `${uid}@example.com`);
+    await ask(`${uid}@example.com`);
+  }
+  // Every table, so one that is added later can't be forgotten.
+  const tables = (await sql("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE '%cf_%' AND name NOT LIKE 'sqlite_%' AND name <> 'd1_migrations'")).map(({ name }) => String(name));
+  const mentions = async (uid: string) => {
+    const found = [];
+    for (const table of tables) if (new RegExp(`"${uid}"|${uid}@`).test(JSON.stringify(await sql(`SELECT * FROM ${table}`)))) found.push(table);
+    return found.sort();
+  };
+  const everywhere = ['drafts', 'invites', 'requests', 'session', 'teachers', 'user', 'verification'];
+  expect(await mentions('ana')).toEqual(everywhere);
+
+  const shown = run('Ana@example.com');
+  for (const line of ['an account named ana', '2 unfinished or sent lessons, 1 of them waiting', '1 requests', '2 invitation codes', 'Nothing is deleted yet']) expect(shown).toContain(line);
+  expect(await mentions('ana')).toEqual(everywhere);
+
+  expect(run('ana@example.com', '--yes')).toContain('Deleted.');
+  expect(await mentions('ana')).toEqual([]);
+  expect(await ana.session()).toEqual({ state: 'signed-out' });
+  expect(await mentions('cora')).toEqual(everywhere);
+  expect(() => run('ana@example.com', '--yes')).toThrow(/We keep nothing/);
+}, 60_000);
+
 describe('npm run admin', () => {
   // A folder of its own, because collecting a lesson writes files.
   const folder = join(state, 'copy');
