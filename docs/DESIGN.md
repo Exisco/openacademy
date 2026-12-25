@@ -280,7 +280,7 @@ Headings balance (`text-wrap: balance`); paragraphs and list items wrap pretty. 
 
 ## Layout
 
-Pages are stacks of full-width bands, each holding one centred container. Two containers: **page** (1504 px max) for directories, lesson grids and this guide; **narrow** (1040 px max) for lessons and anything read top to bottom. Prose inside either caps at 70ch. Gutters step 18 px on phones, 24 px from 768 px, 32 px from 1280 px.
+Pages are stacks of full-width bands, each holding one centred container. Two containers: **page** (1504 px max) for directories, lesson grids and this guide; **narrow** (1040 px max) for lessons and anything read top to bottom. Prose inside either caps at 70ch. Gutters are 28 px on phones (24 px below 384 px wide, 18 px below 360 px), 24 px from 768 px, 32 px from 1280 px. A lesson video runs edge to edge up to 480 px.
 
 Spacing is a 4 px grid, used in steps 4, 8, 12, 16, 24, 32, 48, 64 px. Band rhythm: masthead 40 px on phones, 64 px from 768 px (the landing hero masthead uses 40 px top padding at every width, with the meta line under its actions 24 px below them); content sections 48 px (32 px on phones); card padding 24 px. Leave more space above a heading than below it. The smallest supported layout is 320 px wide.
 

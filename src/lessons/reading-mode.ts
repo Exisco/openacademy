@@ -140,7 +140,14 @@ for (const button of modeButtons)
   });
 addEventListener('popstate', () => choose(history.state?.steps ? 'steps' : 'full'));
 addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && article.dataset.mode === 'steps') close();
+  if (article.dataset.mode !== 'steps') return;
+  if (event.key === 'Escape') return close();
+  // Holding a key down must not race through the lesson, and Alt with an arrow is the browser's own Back.
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  // In a wide table, the arrows scroll the table.
+  if ((event.target as Element).closest('.table-scroll')) return;
+  if (event.key === 'ArrowLeft' && current > 0) showStep(current - 1);
+  if (event.key === 'ArrowRight' && current < steps.length - 1) showStep(current + 1);
 });
 byId('step-close').addEventListener('click', close);
 done.addEventListener('click', close);

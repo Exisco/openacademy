@@ -1,6 +1,6 @@
 # OpenAcademy
 
-Free lessons for Filipino children, by grade. Anyone can read or print them without an account. Teachers ask to join, a person approves them, and they draft lessons from a fixed plan.
+Free lessons for Filipino children, by grade. Anyone can read or print them without an account. Teachers review them on GitHub.
 
 ## Run it
 
@@ -51,6 +51,8 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
+| Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
+| Corrections that teachers ask for: which ones the AI may draft, and what it may change | `src/review/corrections.ts`, `scripts/reviews.mjs` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
@@ -62,7 +64,7 @@ Public pages are plain HTML built by Astro. They load no framework and nothing f
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-The teacher area isn't open yet, and says so. Asking to join, approving, joining with a code, logging in with a link that we email, logging out, saving drafts, sending them for review and returning them work on Cloudflare. The numbers page doesn't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](docs/MAINTAINING.md#open-the-teacher-area). A finished lesson is a file in this repository.
+The teacher area is closed, and nothing on the site links to it. Teachers review lessons on GitHub instead, and `/teachers/` says so. Its code is kept: asking to join, approving, joining with a code, logging in with a link that we email, logging out, saving drafts, sending them for review and returning them work on Cloudflare. The numbers page doesn't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). To open it, see [Open the teacher area](docs/MAINTAINING.md#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Write lessons
 
@@ -161,7 +163,7 @@ The reviewer gives the lesson and the exam a result each:
 
 | Result | What you do |
 | --- | --- |
-| Approve | Add the reviewer, as shown below |
+| Approve | GitHub opens a pull request with the reviewer's name. Merge it |
 | Send back | Get the changes made. Ask the reviewer to look again if they want to |
 | Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
 
@@ -179,7 +181,7 @@ Everyone on the list is shown on the lesson with the date. The writer can't be o
 
 ### The AI check
 
-When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is the link to its video.
+When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is its reviewers or the link to its video.
 
 1. One works out every exam question without seeing the key. The script compares its answers with the key.
 2. One checks accuracy and safety.

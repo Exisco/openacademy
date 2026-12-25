@@ -1,0 +1,52 @@
+name: Teacher approvals
+
+# Answers teachers' issues: it says when a correction is ready to read, and when a confirmed teacher approves a lesson,
+# it opens a pull request with their name. A person still merges. See "Handle reviews and reports" in docs/MAINTAINING.md.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  # An approval may wait for a correction to be published, or for the teacher to be confirmed.
+  push:
+    branches: [main]
+    paths: ['src/content/lessons/**', 'src/content/exams/**', 'src/review/reviewers.yaml']
+  # A correction is ready once its checks and its preview are, and none of those starts this.
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  checks: read
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  approvals:
+    name: Teacher approvals
+    # Only the issue's own writer can approve, and only a confirmed teacher can clear a report with /fix. The script checks both.
+    if: >-
+      !github.event.issue ||
+      ((contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'mistake')) && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || contains(github.event.comment.body, '/fix') ||
+      (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, '/approve'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: approvals-${{ github.event.issue.number || 'all' }}
+    steps:
+      # Always our own main, never code from a pull request. The full history shows what a teacher read, and when.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node scripts/approvals.mjs $ISSUE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
