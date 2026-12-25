@@ -10,10 +10,14 @@ type Fetch = typeof fetch;
 /** A problem to tell the person in plain words, without a stack trace. */
 export class Stop extends Error {}
 
-/** Lets us add videos to the channel, and nothing else on the account. */
-export const scope = 'https://www.googleapis.com/auth/youtube.upload';
+/** Our channel, where every lesson video goes. YouTube Studio shows this id under Settings > Channel > Advanced settings. */
+export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
+
+/** The first lets us add videos. The second only reads, to tell which channel was picked. Neither can change or delete a video. */
+export const scopes = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'];
 const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
 const tokenAddress = 'https://oauth2.googleapis.com/token';
+const channelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
 const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
 
 export interface Client { id: string; secret: string }
@@ -35,13 +39,13 @@ export const signInUrl = (client: Client, redirect: string, state: string, chall
     client_id: client.id,
     redirect_uri: redirect,
     response_type: 'code',
-    scope,
+    scope: scopes.join(' '),
     state,
     code_challenge: challenge,
     code_challenge_method: 'S256',
-    // Both are needed to get a token that lasts.
+    // "offline" and "consent" give a token that lasts. "select_account" asks again who you are, so you can pick another channel.
     access_type: 'offline',
-    prompt: 'consent',
+    prompt: 'select_account consent',
   })}`;
 
 async function askForToken(client: Client, more: Record<string, string>, get: Fetch) {
@@ -55,13 +59,24 @@ async function askForToken(client: Client, more: Record<string, string>, get: Fe
 /** The lasting token. Keep it as private as a password. */
 export async function finishSignIn(client: Client, code: string, verifier: string, redirect: string, get: Fetch = fetch): Promise<string> {
   const reply = await askForToken(client, { grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirect }, get);
-  if (!reply.scope?.split(' ').includes(scope)) throw new Stop('The box that allows uploads wasn\'t ticked. Sign in again and tick it.');
+  const allowed = reply.scope?.split(' ') ?? [];
+  if (!scopes.every((scope) => allowed.includes(scope))) throw new Stop('Both boxes need a tick: one to upload, one to see which channel it is. Sign in again and tick them.');
   if (!reply.refresh_token) throw new Stop('Google gave no lasting sign-in. Try again.');
   return reply.refresh_token;
 }
 
 export const accessToken = async (client: Client, refreshToken: string, get: Fetch = fetch): Promise<string> =>
   (await askForToken(client, { grant_type: 'refresh_token', refresh_token: refreshToken }, get)).access_token;
+
+/** Stops unless the sign-in is for our channel. YouTube ties each sign-in to one channel, so an upload can't name another. */
+export async function checkChannel(access: string, get: Fetch = fetch): Promise<string> {
+  const answer = await get(channelAddress, { headers: { Authorization: `Bearer ${access}` } });
+  if (!answer.ok) throw await refusal(answer);
+  const [found] = (await answer.json()).items ?? [];
+  if (!found) throw new Stop(noChannel);
+  if (found.id !== channelId) throw new Stop(`This sign-in is for the channel "${found.snippet.title}" (${found.id}), but lesson videos go to ${channelId}. Run npm run video -- login and pick that channel.`);
+  return found.snippet.title;
+}
 
 /** Where a planned lesson's file is. */
 export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/content/lessons/${level}/${subject}/${id}.md`;
@@ -94,12 +109,15 @@ export function describeVideo(planId: string, objective: string, site: string, s
 }
 export type VideoDetails = ReturnType<typeof describeVideo>;
 
+const noChannel = 'This Google account has no YouTube channel yet. Create one at https://www.youtube.com/create_channel, then sign in again.';
+
 async function refusal(answer: Response): Promise<Stop> {
   const { error } = await answer.json().catch(() => ({}));
   const reason = error?.errors?.[0]?.reason;
-  if (reason === 'youtubeSignupRequired') return new Stop('This Google account has no YouTube channel yet. Create one at https://www.youtube.com/create_channel, then sign in again.');
+  if (reason === 'youtubeSignupRequired') return new Stop(noChannel);
+  if (reason === 'insufficientPermissions') return new Stop('The saved sign-in is too old to show its channel. Run: npm run video -- login');
   if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
-  return new Stop(`YouTube refused the video: ${error?.message ?? answer.status}`);
+  return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
 }
 
 export interface Uploaded { id: string; channel?: string; privacy?: string; madeForKids?: boolean }

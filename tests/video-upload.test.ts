@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, describeVideo, finishSignIn, hasVideo, readClient, scope, signInUrl, uploadVideo } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, signInUrl, uploadVideo } from '../src/lessons/video-upload';
 
 const client = { id: 'an-id', secret: 'a-secret' };
 const details = describeVideo('which-has-more', 'We tell **which** has more.', 'https://example.org', 'OpenAcademy');
@@ -63,19 +63,33 @@ describe('uploading', () => {
 
 describe('signing in', () => {
   const reply = (body: object, status?: number) => (async () => json(body, status)) as unknown as typeof fetch;
-  it('asks only for uploads', () => {
+  const scope = scopes.join(' ');
+  it('asks to upload and to read, and lets you pick another account', () => {
     const asked = new URL(signInUrl(client, 'http://127.0.0.1:1234', 'state', 'challenge')).searchParams;
-    expect(Object.fromEntries(asked)).toMatchObject({ scope, state: 'state', code_challenge_method: 'S256', access_type: 'offline' });
+    expect(Object.fromEntries(asked)).toMatchObject({ scope, state: 'state', code_challenge_method: 'S256', access_type: 'offline', prompt: 'select_account consent' });
     expect(asked.has('client_secret')).toBe(false);
   });
   it('needs the box ticked, and says when to sign in again', async () => {
     expect(await finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope, refresh_token: 'lasting' }))).toBe('lasting');
-    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: '', refresh_token: 'lasting' }))).rejects.toThrow('ticked');
+    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: scopes[0], refresh_token: 'lasting' }))).rejects.toThrow('Both boxes');
     await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow('npm run video -- login');
   });
   it('takes only the file of a desktop client', () => {
     expect(readClient('{"installed":{"client_id":"an-id","client_secret":"a-secret"}}')).toEqual(client);
     for (const file of ['{"web":{"client_id":"x","client_secret":"y"}}', 'not json']) expect(() => readClient(file)).toThrow('Desktop app');
+  });
+});
+
+describe('the channel', () => {
+  const answer = (body: object, status?: number) => (async () => json(body, status)) as unknown as typeof fetch;
+  const signedInTo = (id: string, title: string) => answer({ items: [{ id, snippet: { title } }] });
+  it('is ours, or the upload stops', async () => {
+    expect(await checkChannel('token', signedInTo(channelId, 'OpenAcademy'))).toBe('OpenAcademy');
+    await expect(checkChannel('token', signedInTo('UC-other', 'My channel'))).rejects.toThrow('"My channel" (UC-other)');
+    await expect(checkChannel('token', answer({}))).rejects.toThrow('no YouTube channel');
+  });
+  it('asks for a new sign-in when the old one can\'t show it', async () => {
+    await expect(checkChannel('token', answer({ error: { errors: [{ reason: 'insufficientPermissions' }] } }, 403))).rejects.toThrow('login');
   });
 });
 

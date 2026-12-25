@@ -179,9 +179,11 @@ This uploads the video as unlisted and made for kids, and adds its id to the les
 3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Give the app a name and your email, and choose **External**.
 4. Under **Audience**, choose **Publish app**. While the app is in testing, Google ends your sign-in after 7 days.
 5. Under **Clients**, create a client of the type **Desktop app** and download its JSON file.
-6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick the box that allows uploads.
+6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the account and then the OpenAcademy channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick both boxes: one to upload, one to see which channel you picked.
 
-The sign-in is saved in `~/.config/openacademy/youtube.json`, and can only upload to that channel. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
+
+The sign-in is saved in `~/.config/openacademy/youtube.json`. It can upload videos and look at that YouTube account, but not change or delete anything. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
 
 **To upload by hand instead**, choose **Yes, it's made for kids** under **Audience**, and leave **Allow embedding** on. **Unlisted** plays on the site, but **Private** doesn't. Then add the 11 characters that name the video to the top of the lesson's file, in quotes: `https://youtu.be/AbCdEfGh123` becomes `youtube: "AbCdEfGh123"`.
 

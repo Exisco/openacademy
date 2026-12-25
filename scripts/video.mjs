@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, describeVideo, finishSignIn, hasVideo, lessonFile, readClient, signInUrl, Stop, uploadVideo } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, lessonFile, readClient, signInUrl, Stop, uploadVideo } from '../src/lessons/video-upload.ts';
 
 const help = `npm run video -- <command>
 
@@ -53,7 +53,7 @@ const commands = {
     await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
     const redirect = `http://127.0.0.1:${server.address().port}`;
     const address = signInUrl(client, redirect, state, createHash('sha256').update(verifier).digest('base64url'));
-    console.log(`Sign in with the Google account that owns the channel. If your browser doesn't open, go to:\n\n${address}\n`);
+    console.log(`Sign in, and pick the channel for lesson videos. If your browser doesn't open, go to:\n\n${address}\n`);
     execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [address], () => {});
     const code = await new Promise((resolve, reject) => {
       server.on('request', (request, answer) => {
@@ -65,10 +65,11 @@ const commands = {
       });
     }).finally(() => server.close());
     const token = await finishSignIn(client, code, verifier, redirect);
+    const channel = await checkChannel(await accessToken(client, token));
     mkdirSync(dirname(saved), { recursive: true, mode: 0o700 });
     writeFileSync(saved, JSON.stringify({ client, token }), { mode: 0o600 });
     chmodSync(saved, 0o600);
-    console.log(`Signed in. This is kept in ${saved}, which only you can read.${file ? ` You can delete ${file} now.` : ''}`);
+    console.log(`Signed in to ${channel}. This is kept in ${saved}, which only you can read.${file ? ` You can delete ${file} now.` : ''}`);
   },
 
   async upload(id, file) {
@@ -80,10 +81,10 @@ const commands = {
     const { client, token } = JSON.parse(readFileSync(saved, 'utf8'));
     show(lesson.details);
     const access = await accessToken(client, token);
-    console.log('Uploading...');
+    console.log(`Uploading to ${await checkChannel(access)}...`);
     const video = await uploadVideo(new Uint8Array(readFileSync(file)), lesson.details, access);
     // Said first, so the address isn't lost if the lesson can't be changed.
-    console.log(`Uploaded to ${video.channel ?? 'your channel'}: https://youtu.be/${video.id}`);
+    console.log(`Uploaded: https://youtu.be/${video.id}`);
     writeFileSync(lesson.path, addVideo(lesson.text, video.id));
     console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
     if (video.privacy !== 'unlisted' || video.madeForKids !== true)
