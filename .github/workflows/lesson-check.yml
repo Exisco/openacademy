@@ -30,7 +30,7 @@ jobs:
           TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
-          else echo '::warning::The AI check did not run, because the secret CLAUDE_CODE_OAUTH_TOKEN is missing. See "The AI check" in README.md.'; fi
+          else echo '::warning::The AI check did not run, because the secret CLAUDE_CODE_OAUTH_TOKEN is missing. See "Turn on the AI check" in docs/MAINTAINING.md.'; fi
       - if: steps.setup.outputs.ready
         uses: actions/checkout@v7
         with:

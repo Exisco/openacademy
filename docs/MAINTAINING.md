@@ -1,0 +1,210 @@
+# Maintain the live site
+
+> [!IMPORTANT]
+> **For maintainers only.** These steps run the live OpenAcademy site and its YouTube channel. They need accounts and keys that aren't in this repository, so in a fork they stop with an error or ask you to log in. That is expected, and nothing in your copy is broken.
+>
+> To build the site, change it, or write lessons, you need none of this. Start with the [README](../README.md).
+
+| To | You need |
+| --- | --- |
+| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
+| [Open the teacher area](#open-the-teacher-area) | That account, a Resend account and a domain |
+| [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
+| [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
+| [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
+
+## Run your own copy
+
+You can put a copy online with accounts of your own. Follow the steps below, and first change what names our site:
+
+| What | Where |
+| --- | --- |
+| The site's name | `src/config/site.ts` |
+| The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
+| The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
+| The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
+| The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
+
+## Put the site online
+
+Do this once. The public pages and the totals fit Cloudflare's free plan.
+
+1. Create an account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) and confirm your email.
+2. Go to **Storage & databases > D1** and create a database named `openacademy`, with **Asia-Pacific** as its location. The location can't be changed later.
+3. Go to **Workers & Pages > Create application > GitHub**, and allow Cloudflare to read this repository only.
+4. Choose the repository, and set:
+
+   | Setting | Value |
+   | --- | --- |
+   | Name | `openacademy`, the same as in `wrangler.jsonc` |
+   | Production branch | `main` |
+   | Build command | `npm test && npm run test:site` |
+   | Deploy command | `npx wrangler d1 migrations apply openacademy --remote && npx wrangler deploy` |
+
+5. Choose **Save and Deploy**. The first try stops at the database, because the key that Cloudflare made for these builds can't change databases. Go to **My Profile > API Tokens**, edit that token and add the permission **Account > D1 > Edit**. Then run the build again.
+6. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
+7. On a phone, open an address that doesn't exist, go through a lesson step by step and finish an exam. Then check [the numbers](#lesson-and-exam-numbers).
+8. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
+
+After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
+
+To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
+
+## Undo a release
+
+If a merge to `main` breaks the live site, bring back the previous version first and look for the cause after.
+
+1. In the Cloudflare dashboard, open the `openacademy` Worker, then **Deployments**. Open the menu beside the previous version and choose **Rollback**. From a computer that has run `npx wrangler login`, `npm run undo` does the same.
+2. On GitHub, open the pull request that broke the site, choose **Revert**, and merge the new pull request. Until then `main` still holds the fault, and the next merge puts it back online.
+
+If the pull request added a file to `migrations/`, keep that file when you revert. It has already run on the live database, and the **Undo** check fails without it.
+
+- To go back further than one version, choose an older one in the dashboard. `npm run undo` always picks the version that was live before the current one, so running it twice brings the fault back.
+
+**The database is not undone.** The old version runs with the new tables, and every total stays, including those counted since the release. That works only if the old code can use the new tables, so on every pull request the **Undo** check runs the last release's own tests against them. It covers one step back.
+
+To remove or rename something in the database, take two releases: first stop using it, then remove it. A new column needs a default value or must allow `NULL`.
+
+Restoring an earlier copy of the database is a separate, last step, for when a release has damaged the totals themselves. It overwrites the live database, so everything counted since that moment is lost. Cloudflare keeps the last 7 days on the free plan:
+
+```sh
+npx wrangler d1 time-travel info openacademy      # note this bookmark first: it undoes the restore
+npx wrangler d1 time-travel restore openacademy --timestamp=2027-01-15T08:00:00+08:00
+```
+
+A restore also takes the tables back. Roll the site back first, to a version from before that moment.
+
+## Open the teacher area
+
+Don't do this yet. The [privacy notice](#privacy-notice) must be ready first.
+
+People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
+
+1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
+2. In `wrangler.jsonc`, change `EMAIL_FROM` to an address at that domain, and merge it. With Resend's test address, emails reach only the owner of the Resend account.
+3. In Resend, create an API key with **Sending access** to that domain only.
+4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
+5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
+6. Run `openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET`. The teacher area opens at once. Nobody needs to know this secret, so don't save it anywhere.
+7. Open the link from step 5 within an hour. Then log out, and ask for a link at `/teachers/#login` to check that emails arrive.
+
+Cloudflare's free plan allows 10 ms of computing time for each request. Check under the Worker's **Metrics** that logins stay below it, because nobody has measured them there yet.
+
+To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
+
+To try it on your computer first, see [Try the teacher area](../README.md#try-the-teacher-area).
+
+## Run it day to day
+
+This works once teacher accounts are live. Until then, try it on sample data.
+
+Nobody can create an account until you approve them.
+
+1. A teacher asks for an invitation on the site.
+2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**. Requests are deleted after 90 days.
+3. **Email the code** opens a ready message in your own mail app. The site itself emails only login links.
+4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
+
+The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
+
+Drafts save as the teacher types, and open on any device they log in on. A page left open on another device can't write over newer work: it asks the teacher to reload. Once sent for review, a lesson is locked until you return it.
+
+To log in, a teacher types their email at `/teachers/#login` and opens the link we send. It works once, for 15 minutes. If our emails don't reach someone, run `npm run accounts -- login-link <email>` and send them the link it prints. That one works for one hour.
+
+If someone asks you to close their account or delete their request, check that the message really comes from them. Then run `npm run accounts -- close <email>`. It shows what we keep about them, and deletes it only when you add `--yes`. The privacy notice gives you 30 days to do it. An invitation you sent from your own mailbox stays there until you delete it.
+
+Nothing a teacher writes appears on the site by itself. These commands read lessons sent for review from the live database. Run `npx wrangler login` once first:
+
+| To | Run |
+| --- | --- |
+| See lessons sent for review | `npm run admin -- drafts` |
+| Read one | `npm run admin -- read <lesson>` |
+| Send a lesson back for changes | `npm run admin -- return <lesson> <email> "<what to fix>"` |
+| Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
+
+The teacher sees the note of a returned lesson in the editor, but the site doesn't email them, so let them know. Add the teacher's email to `read` and `collect` if two teachers sent the same lesson.
+
+`collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
+
+1. Read the lesson. Check that it has a topic in `src/curriculum/catalogue.ts`, and [enough examples](../README.md#write-enough-examples).
+2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
+3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
+
+## Upload a lesson video
+
+A person must watch each video before it goes up: see [Add a video to a lesson](../README.md#add-a-video-to-a-lesson).
+
+```sh
+npm run video -- show which-has-more                            # the title and description it would get
+npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
+npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4
+```
+
+This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
+
+**Give it a thumbnail**, or YouTube picks a frame of the video:
+
+```sh
+npm run video -- thumbnail which-has-more scripts/thumbnail/which-has-more.html   # saves which-has-more-thumbnail.png
+npm run video -- use-thumbnail which-has-more which-has-more-thumbnail.png
+```
+
+The first command adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
+
+**Set it up once**, on your own computer:
+
+1. In [Google Cloud](https://console.cloud.google.com/projectcreate), create a project, such as "OpenAcademy videos".
+2. Open the [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and choose **Enable**.
+3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Give the app a name and your email, and choose **External**.
+4. Under **Audience**, choose **Publish app**. While the app is in testing, Google ends your sign-in after 7 days.
+5. Under **Clients**, create a client of the type **Desktop app** and download its JSON file.
+6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the account and then the OpenAcademy channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick both boxes: one to upload, one to see which channel you picked.
+
+Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
+
+The sign-in is saved in `~/.config/openacademy/youtube.json`. It can upload videos and look at that YouTube account, but not change or delete anything. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+## Turn on the AI check
+
+What it does is in [the README](../README.md#the-ai-check). To turn it on, once:
+
+1. On a computer with Claude Code, run `claude setup-token` and copy the token. The check then uses that person's Claude plan and its limits, not a paid API key.
+2. On GitHub, open **Settings > Secrets and variables > Actions > New repository secret**. Name it `CLAUDE_CODE_OAUTH_TOKEN` and paste the token. Keep it out of this repository, chat and email.
+3. Open **Settings > Actions > General**, turn on **Allow GitHub Actions to create and approve pull requests**, and save. If it is greyed out, turn it on in the organization's settings first.
+
+Without the token, the check says so and stops.
+
+## Lesson and exam numbers
+
+Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.
+
+- The numbers count tries, not children.
+- Anyone can add to the totals, because children don't log in. The server refuses everything else, but can't stop someone sending made-up tries again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
+- If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
+
+## Do the lessons help?
+
+Bring your copy of `main` up to date, then run `npm run results`. For a file, run `npm run --silent results > results.md`. The report shows, for each exam:
+
+- average marks on a first try, by how much of the lesson was read on that device first
+- points gained on a later try, by how much of the lesson was read since the last one
+- the hardest questions, the wrong choice picked most, and questions that look faulty
+- marks before and after you change the wording of the lesson or exam, because each wording ("edition") is kept apart.
+
+Read it with care:
+
+- It compares children who chose to read with children who didn't. Later tries are the fairer sign.
+- "Finished" means step by step. Someone who read the full page counts as "opened", because the site can't tell if they reached the end.
+- "Not opened" means not on that device. A child may have read the lesson in class or on another phone, and children who share a device look like one.
+- A difference shows only from 30 tries on each side, and "no clear difference" means that it could be luck. With many exams, a few will still look clear by chance.
+- "Practise more" rounds and exams with no answers aren't kept.
+- A finished exam writes about 10 rows, and Cloudflare's free plan allows 100,000 a day, so about 10,000 finished exams a day are free.
+
+The tables are `exam_results` and `answer_results`, explained in `migrations/0002_exam_results.sql`.
+
+## Privacy notice
+
+`/privacy/` (`src/pages/privacy.astro`) tells teachers what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
+
+- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/site.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
+- Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.

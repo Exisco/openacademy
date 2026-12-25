@@ -46,7 +46,7 @@ export type Session =
   | { state: 'signed-out' }
   /** Has a login but is neither a teacher nor an approver, such as someone who used to approve. Joins with a code like anyone else. */
   | { state: 'needs-invite'; email: string }
-  /** Someone who approves requests. Made by hand, never through the site: see README.md. */
+  /** Someone who approves requests. Made by hand, never through the site: see docs/MAINTAINING.md. */
   | { state: 'approver'; email: string }
   | { state: 'signed-in'; teacher: Teacher };
 

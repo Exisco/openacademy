@@ -1,4 +1,4 @@
-// Uploads a lesson's video to YouTube and names it in the lesson. README.md has the setup, under "Add a video to a lesson".
+// Uploads a lesson's video to YouTube and names it in the lesson. docs/MAINTAINING.md has the setup, under "Upload a lesson video".
 // The sign-in is kept outside this repository, in a file that only you can read.
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
@@ -14,7 +14,7 @@ import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
 const help = `npm run video -- <command>
 
-  login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see README.md
+  login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
   upload <lesson> <video>    Upload a video as unlisted and made for kids, and add it to the lesson
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
