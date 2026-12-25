@@ -46,14 +46,14 @@ concepts:
       - ask: |
           Which number is missing?
           70, 75, 80, ___
-        level: easy
+        level: hard
         choices: ["81", "90", "85"]
         answer: "85"
         why: "We count by 5s. 70, 75, 80, 85."
       - ask: |
           What comes next when we count by 5s?
           40, 45, 50, ___
-        level: hard
+        level: easy
         choices: ["51", "55", "60"]
         answer: "55"
         why: "Each jump is 5. After 50 comes 55."
@@ -72,7 +72,7 @@ concepts:
         choices: ["50", "49", "51"]
         answer: "50"
         why: "Each jump is 2. 48 and 2 more is 50."
-  - name: "Count by 10s and 100s"
+  - name: "Count by 10s, 20s, 50s and 100s"
     questions:
       - ask: |
           Which number is missing?
@@ -102,13 +102,11 @@ concepts:
         choices: ["300", "201", "210"]
         answer: "300"
         why: "We count by 100s. 100, 200, 300, 400."
-      - ask: |
-          Which number is missing?
-          500, 600, 700, ___
+      - ask: "Which number is missing? 20, 40, ___, 80"
         level: easy
-        choices: ["701", "710", "800"]
-        answer: "800"
-        why: "We count by 100s. 500, 600, 700, 800."
+        choices: ["41", "60", "50"]
+        answer: "60"
+        why: "Each jump is 20. 40 and 20 more is 60."
       - ask: |
           What comes next when we count by 100s?
           350, 450, 550, ___
@@ -116,26 +114,26 @@ concepts:
         choices: ["560", "650", "600"]
         answer: "650"
         why: "Each jump is 100. After 550 comes 650."
-      - ask: "Which number is missing? 10, ___, 30, 40"
+      - ask: "Which number is missing? 50, 100, ___, 200"
         level: easy
-        choices: ["20", "11", "15"]
-        answer: "20"
-        why: "Each jump is 10. 10 and 10 more is 20."
-      - ask: "Which number is missing? 370, 380, 390, ___"
+        choices: ["110", "101", "150"]
+        answer: "150"
+        why: "Each jump is 50. 100 and 50 more is 150."
+      - ask: "Which number is missing? 140, 160, ___, 200"
         level: hard
-        choices: ["391", "400", "490"]
-        answer: "400"
-        why: "Each jump is 10. 390 and 10 more is 400."
+        choices: ["170", "180", "161"]
+        answer: "180"
+        why: "Each jump is 20. 160 and 20 more is 180."
       - ask: "Which number is missing? 250, ___, 450, 550"
         level: hard
         choices: ["260", "300", "350"]
         answer: "350"
         why: "Each jump is 100. 250 and 100 more is 350."
-      - ask: "Which number is missing? 700, 800, ___, 1000"
+      - ask: "Which number is missing? 450, 500, 550, ___"
         level: hard
-        choices: ["900", "810", "850"]
-        answer: "900"
-        why: "Each jump is 100. 800 and 100 more is 900."
+        choices: ["600", "560", "650"]
+        answer: "600"
+        why: "Each jump is 50. 550 and 50 more is 600."
   - name: "Count equal groups"
     questions:
       - ask: |

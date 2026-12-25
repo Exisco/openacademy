@@ -34,7 +34,7 @@ Isang hapon, biglang lumakas ang hangin. Bumuhos ang ulan. Sinubukan ni Maya na 
 
 Dahan-dahang lumapit si Kalabaw. "Sumakay ka sa likod ko," sabi niya. "Ihahatid kita."
 
-Mabagal ang lakad ni Kalabaw, pero matatag ang mga paa niya sa putik. Ligtas silang nakarating sa ilalim ng malaking puno.
+Mabagal ang lakad ni Kalabaw, pero matatag ang mga paa niya sa putik. Ligtas silang nakarating sa loob ng matibay na kamalig.
 
 "Patawad, Kalabaw," sabi ni Maya. "Akala ko, bilis lang ang mahalaga."
 
@@ -94,7 +94,9 @@ Maliit siya, pero nagawa niya ang hindi kaya ni Palaka. Ang kaisipan: **May naga
 
 ### Halimbawa 5
 
-**Iugnay ang pabula nina Palaka at Langgam sa sariling karanasan.**
+**Iugnay ang pabula nina Palaka at Langgam sa sariling karanasan.** Basahin muli ang pabula.
+
+> Malakas tumalon si Palaka. "Ang liit mo naman," sabi niya kay Langgam. Isang araw, nahulog ang pagkain ni Palaka sa makitid na butas. Hindi siya magkasya roon. Pumasok si Langgam at inilabas ang pagkain.
 
 **Karla:** "Naalala ko noong nahulog ang susi namin sa ilalim ng kabinet. Ako ang pinakamaliit sa pamilya, kaya kamay ko lang ang nagkasya roon. Katulad ito ng kuwento dahil nakatulong ang pagiging maliit ko."
 
@@ -104,7 +106,7 @@ Mahusay ito dahil may **nangyari**, at may **dahilan** kung bakit ito katulad ng
 
 1. Bakit pinagtatawanan ni Maya si Kalabaw?
 2. Bakit hindi nakalipad si Maya?
-3. Ano ang napag-isipan ni Maya sa dulo?
+3. Ano ang natutuhan ni Maya sa dulo?
 4. Alin ang nag-uugnay sa kaisipan ng kuwento?
    - A: "Naulanan na rin ako."
    - B: "Akala ko, hindi marunong ang bago kong kagrupo. Siya pala ang pinakamahusay gumuhit sa amin."
@@ -128,7 +130,7 @@ Mahusay ito dahil may **nangyari**, at may **dahilan** kung bakit ito katulad ng
 
 1. Halimbawa: Magkakaiba tayo ng kayang gawin, kaya dapat igalang ang lahat.
 2. Iba-iba ang sagot. Tama ito kung ipinaliliwanag kung paano naging katulad ng kuwento ang karanasan.
-3. Halimbawa: Hindi ako makikitawa. Tutulungan ko siya o hihintayin.
+3. Halimbawa: Hindi ako makikitawa. Tutulungan ko siya o hihintayin. Sasabihin ko rin ito sa guro, magulang o ibang nakatatandang pinagkakatiwalaan ko.
 
 ## Note for the parent or facilitator
 
@@ -136,4 +138,4 @@ Magbahagi muna ng sarili mong karanasan. Mas madaling magkuwento ang bata kapag 
 
 Huwag pilitin ang bata kung ayaw niyang magbahagi. Maaari siyang magkuwento tungkol sa ibang tao nang hindi binabanggit ang pangalan.
 
-Bagong likha ang pabulang ito. Kathang-isip din sina Nilo at Tess.
+Bagong likha ang pabulang ito. Kathang-isip din sina Nilo, Tess, Lea, Ben at Karla.

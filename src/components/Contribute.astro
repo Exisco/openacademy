@@ -4,15 +4,16 @@ import type { Level } from '../curriculum/levels';
 /** With a level, the words name that grade and the request form opens with it filled in. */
 interface Props { compact?: boolean; level?: Level }
 const { compact = false, level } = Astro.props;
-const { say } = speak(Astro.url);
+const { to, say } = speak(Astro.url);
 const request = `/teachers/#request${level ? `-${level.id}` : ''}`;
 const words = say({
   en: {
     teach: `Do you teach${level ? ` ${level.name}` : ''}?`,
     compact: 'Help us write and check lessons like this one. We welcome teachers, reviewers and other education professionals.',
     help: 'Help build these lessons',
-    write: level ? `Help us write the next ${level.name} lesson.` : "We're looking for teachers to write lessons.",
-    check: 'We also need experienced teachers, subject specialists and other education professionals to check lessons. Tell us who you are. We check each request before we send an invitation.',
+    check: 'We need teachers, subject specialists and other education professionals to check lessons. You can start today with a free GitHub account.',
+    review: 'Review a lesson',
+    write: `${level ? `You can also help us write the next ${level.name} lesson.` : "We're also looking for teachers to write lessons."} Tell us who you are. We check each request before we send an invitation.`,
     ask: 'Ask for an invitation',
     code: 'I have a code',
     facts: ["It's volunteer work, done outside class hours.", "You don't need a DepEd email.", "Lessons never include a learner's name, photo or work."],
@@ -21,8 +22,9 @@ const words = say({
     teach: `Nagtuturo ka ba${level ? ` ng ${level.name}` : ''}?`,
     compact: 'Tulungan kaming sumulat at sumuri ng mga araling tulad nito. Bukas ito sa mga guro, tagasuri at iba pang propesyonal sa edukasyon. Nasa Ingles pa ang form.',
     help: 'Tumulong sa paggawa ng mga aralin',
-    write: level ? `Tulungan kaming isulat ang susunod na aralin sa ${level.name}.` : 'Naghahanap kami ng mga gurong magsusulat ng mga aralin.',
-    check: 'Kailangan din namin ng mga bihasang guro, espesyalista sa asignatura at iba pang propesyonal sa edukasyon na susuri ng mga aralin. Magpakilala sa amin. Sinusuri namin ang bawat kahilingan bago kami magpadala ng imbitasyon. Nasa Ingles pa ang form.',
+    check: 'Kailangan namin ng mga guro, espesyalista sa asignatura at iba pang propesyonal sa edukasyon na susuri ng mga aralin. Puwede kang magsimula ngayon gamit ang libreng GitHub account.',
+    review: 'Magsuri ng aralin',
+    write: `${level ? `Puwede mo rin kaming tulungang isulat ang susunod na aralin sa ${level.name}.` : 'Naghahanap din kami ng mga gurong magsusulat ng mga aralin.'} Magpakilala sa amin. Sinusuri namin ang bawat kahilingan bago kami magpadala ng imbitasyon. Nasa Ingles pa ang form.`,
     ask: 'Humingi ng imbitasyon',
     code: 'May code na ako',
     facts: ['Boluntaryo ang gawaing ito, sa labas ng oras ng klase.', 'Hindi kailangan ng DepEd email.', 'Walang pangalan, larawan o gawa ng mag-aaral sa mga aralin.'],
@@ -31,8 +33,9 @@ const words = say({
     teach: `Nagtudlo ka ba${level ? ` sa ${level.name}` : ''}?`,
     compact: 'Tabangi mi sa pagsulat ug pagsusi sa mga leksyon nga sama niini. Abli kini sa mga magtutudlo, tigsusi ug uban pang propesyonal sa edukasyon. Naa pa sa Iningles ang form.',
     help: 'Tabang sa paghimo sa mga leksyon',
-    write: level ? `Tabangi mi sa pagsulat sa sunod nga leksyon sa ${level.name}.` : 'Nangita mi og mga magtutudlo nga mosulat og mga leksyon.',
-    check: 'Nagkinahanglan sab mi og mga batid nga magtutudlo, espesyalista sa asignatura ug uban pang propesyonal sa edukasyon nga mosusi sa mga leksyon. Ipaila ang imong kaugalingon kanamo. Susihon namo ang matag hangyo sa dili pa mi magpadala og imbitasyon. Naa pa sa Iningles ang form.',
+    check: 'Nagkinahanglan mi og mga magtutudlo, espesyalista sa asignatura ug uban pang propesyonal sa edukasyon nga mosusi sa mga leksyon. Makasugod ka karon gamit ang libre nga GitHub account.',
+    review: 'Pagsusi og leksyon',
+    write: `${level ? `Mahimo sab nga tabangan mi nimo sa pagsulat sa sunod nga leksyon sa ${level.name}.` : 'Nangita sab mi og mga magtutudlo nga mosulat og mga leksyon.'} Ipaila ang imong kaugalingon kanamo. Susihon namo ang matag hangyo sa dili pa mi magpadala og imbitasyon. Naa pa sa Iningles ang form.`,
     ask: 'Pangayo og imbitasyon',
     code: 'Naa na koy code',
     facts: ['Boluntaryo kini nga trabaho, gawas sa oras sa klase.', 'Dili kinahanglan og DepEd email.', 'Walay ngalan, litrato o buhat sa estudyante sa mga leksyon.'],
@@ -49,9 +52,10 @@ const words = say({
     <div class="container-page grid gap-8 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 id="contribute-title" class="text-section font-semibold">{level ? words.teach : words.help}</h2>
-        <p class="mt-3 max-w-[55ch] text-body">{words.write} {words.check}</p>
+        <p class="mt-3 max-w-[55ch] text-body">{words.check} {words.write}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a class="btn" href={request}>{words.ask}</a>
+          <a class="btn" href={to(`/help-review/${level ? `#${level.id}` : ''}`)}>{words.review}</a>
+          <a class="btn btn-ghost" href={request}>{words.ask}</a>
           <a class="btn btn-ghost" href="/teachers/#join">{words.code}</a>
         </div>
       </div>

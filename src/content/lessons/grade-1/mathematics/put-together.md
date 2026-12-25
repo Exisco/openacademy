@@ -74,7 +74,7 @@ Nanay has 9 eggs.
 
 There are 7 birds in a tree. 3 more birds come. **How many birds in all?**
 
-**Draw it.** Start at 7. Count on: 8, 9, 10.
+**Draw it.** We know there are 7 birds, so we don't count them again. Start at 7. Touch each new box and count on: 8, 9, 10.
 
 ```picture
 row 7 3
@@ -86,17 +86,17 @@ There are 10 birds.
 
 ### Example 3
 
-Tatay has 9 fish. He gets 3 more. **How many fish in all?**
+Tatay has 9 fish. He gets 6 more. **How many fish in all?**
 
-**Draw it.** Start at 9. Count on: 10, 11, 12.
+**Draw it.** Start at 9. Count on: 10, 11, 12, 13, 14, 15.
 
 ```picture
-row 9 3
+row 9 6
 ```
 
-**Write it.** 9 + 3 = 12
+**Write it.** 9 + 6 = 15
 
-Tatay has 12 fish.
+Tatay has 15 fish.
 
 ### Example 4
 

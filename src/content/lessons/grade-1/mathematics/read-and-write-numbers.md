@@ -1,7 +1,7 @@
 ---
 plan: read-and-write-numbers
 minutes: 20
-materials: "Paper and pencil"
+materials: "34 small sticks or stones, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -20,7 +20,15 @@ You can count to 100. Count from 1 to 20 out loud.
 
 ## Explanation
 
-Look at this chart. Each full row has **10** boxes.
+### 1. Do it
+
+Get 34 small sticks. Put them in groups of **10**.
+
+You have 3 groups of ten. 4 sticks are left over.
+
+### 2. Draw it
+
+Draw a box for each stick. Put 10 boxes in each row.
 
 ```picture
 chart 1 34
@@ -29,6 +37,8 @@ chart 1 34
 Count the full rows. There are **3 tens**.
 
 Count the boxes left over. There are **4 ones**.
+
+### 3. Write it
 
 We write **34**. We read it as **thirty-four**.
 
@@ -143,6 +153,10 @@ The right number is **42**.
 2. Which one is **fifteen**: 15 or 50?
 3. Write the number that comes after 99. Then read it.
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, draw boxes for the number. Put 10 boxes in each row. Count the tens. Then count the ones.
+
 ## Answer key
 
 **Your turn!**
@@ -171,3 +185,5 @@ Words such as **thirteen** and **thirty** sound almost the same. Say the end of 
 Children often hear numbers in Filipino, Spanish or another language at home. That is fine. Say the number in both languages.
 
 Ben is a made-up child.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

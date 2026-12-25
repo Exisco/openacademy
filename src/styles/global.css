@@ -555,7 +555,7 @@
   .lesson-part:has(.answers:not([open])) .listen { display: none; }
   .being-read { background: var(--color-navy-tint); box-shadow: 0 0 0 0.375rem var(--color-navy-tint); }
 }
-/* Step by step fills the window with one part at a time. It covers the page itself
+/* Step by step fills the window with one part, or one worked example, at a time. It covers the page itself
    because iPhone browsers don't offer real full screen to pages. Paper always gets every part. */
 @media screen {
   html:has(.lesson[data-mode="steps"]) { overflow: hidden; }
@@ -566,7 +566,9 @@
     .lesson-part { border: 0; padding-block: 0; }
     .lesson-part:not([data-current]) { display: none; }
     &:not([data-last-step]) .lesson-adult { display: none; }
-    .lesson-head > h2:focus { outline: none; }
+    [data-other-example] { display: none; }
+    [data-examples] .lesson-text > h3 { margin-top: 0; padding-top: 0; border: 0; }
+    :is(.lesson-head > h2, [data-examples] h3):focus { outline: none; }
     .lesson-adult { margin-top: 2rem; }
     .lesson-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; padding-block: 0.5rem 0.75rem; }
     .lesson-progress progress { grid-column: 1 / -1; }

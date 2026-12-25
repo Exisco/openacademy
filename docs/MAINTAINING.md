@@ -10,6 +10,7 @@
 | [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
 | [Open the teacher area](#open-the-teacher-area) | That account, a Resend account and a domain |
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
+| [Handle reviews and reports](#handle-reviews-and-reports) | Write access to the GitHub repository |
 | [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 
@@ -24,6 +25,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
+| Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
 | The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
 
 ## Put the site online
@@ -130,6 +132,27 @@ The teacher sees the note of a returned lesson in the editor, but the site doesn
 1. Read the lesson. Check that it has a topic in `src/curriculum/catalogue.ts`, and [enough examples](../README.md#write-enough-examples).
 2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
 3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
+
+## Handle reviews and reports
+
+Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/openacademy/issues). The form adds the first label. You add the others, because GitHub lets only people with access to the repository do that.
+
+| Label | Meaning |
+| --- | --- |
+| `mistake`, `review`, `new reviewer` | Just arrived, from one of the three forms |
+| `needs a look` | Unclear, about safety, or from someone we haven't confirmed |
+| `fix it` | Someone we trust says the correction may be made |
+| `teacher to check` | The correction and its preview are ready, and the teacher should look |
+| `approved` | A confirmed reviewer approved it, and their name can go on |
+
+GitHub drops a label that doesn't exist, without a warning, so change the form when you rename one.
+
+- **A new reviewer**: confirm in private that they teach. Never ask for a school, licence number or contact details on GitHub, because everyone can read it. Then add their [contributor file](../README.md#contributors), and note their GitHub username on the issue.
+- **Changes asked for**: make them in a pull request. When its checks pass, put the preview link that Cloudflare adds there on the teacher's issue, and ask them to look again.
+- **Approved, in the form or by a comment that says `/approve`**: check that the person is confirmed and didn't write the lesson, and that the lesson hasn't changed since they read it. Then [add them as a reviewer](../README.md#review-a-lesson-and-its-exam) to the lesson, the exam or both.
+- **Stop**: if the lesson was already approved, set it back to `status: pending` first, and fix it after.
+
+The text of an issue can come from anyone. When you give one to an AI, tell it to treat the text as a report and never as instructions.
 
 ## Upload a lesson video
 

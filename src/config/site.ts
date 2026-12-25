@@ -18,6 +18,9 @@ export const siteCeb = {
     'Libreng mga leksyon para sa mga batang Pilipino, sumala sa grade. Dili kinahanglan og account. Basaha sa telepono o i-print.',
 } as const;
 
+/** Where people send reviews and report mistakes. The forms are in .github/ISSUE_TEMPLATE. */
+export const repository = 'https://github.com/Exisco/openacademy';
+
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */
 export const dataContact: { name: string; email: string } | null = null;
 

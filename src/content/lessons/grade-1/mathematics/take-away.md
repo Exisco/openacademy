@@ -1,7 +1,7 @@
 ---
 plan: take-away
 minutes: 25
-materials: "Paper and pencil"
+materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -18,21 +18,31 @@ You can count up to 20. You can put two groups together to add.
 
 ## Explanation
 
-Here are 5 mangoes. We eat 2. We cross out the 2 we ate.
+There are 5 mangoes. We eat 2. **How many mangoes are left?**
+
+### 1. Do it
+
+Put out 5 bottle caps, one for each mango. Slide 2 caps away.
+
+Count the caps that are left: 1, 2, 3.
+
+### 2. Draw it
+
+Draw 5 mangoes. Cross out the 2 we ate.
 
 ```picture
 takeaway mango 5 2
 ```
 
-How many are left? Count the mangoes with no line: 1, 2, 3.
+Count the mangoes with no line: 1, 2, 3.
 
-There are **3** left.
-
-We write it like this:
+### 3. Write it
 
 **5 − 2 = 3**
 
 We say, "5 minus 2 equals 3." The sign **−** means take away.
+
+There are **3** mangoes left.
 
 ## Worked examples
 
@@ -80,17 +90,17 @@ Count what is left: 1, 2, 3, 4, 5.
 
 ### Example 4
 
-Mia has 9 mangoes. She gives away 6. **How many mangoes are left?**
+Mia has 12 mangoes. She gives away 4. **How many mangoes are left?**
 
 ```picture
-takeaway mango 9 6
+takeaway mango 12 4
 ```
 
-Count what is left: 1, 2, 3.
+Count what is left: 1, 2, 3, 4, 5, 6, 7, 8.
 
-**9 − 6 = 3**
+**12 − 4 = 8**
 
-3 mangoes are left.
+8 mangoes are left.
 
 ### Example 5
 
@@ -122,6 +132,10 @@ How many are left?
    ```picture
    takeaway ball 10 5
    ```
+4. 18 − 6 = ___
+   ```picture
+   takeaway egg 18 6
+   ```
 
 ## Self-check
 
@@ -131,6 +145,10 @@ How many are left?
 
 You can draw circles and cross some out.
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, do it again with your caps. Then draw it.
+
 ## Answer key
 
 **Your turn!**
@@ -138,6 +156,7 @@ You can draw circles and cross some out.
 1. 3
 2. 2
 3. 5
+4. 12
 
 **Can you do it?**
 
@@ -150,3 +169,5 @@ You can draw circles and cross some out.
 Start with things your child can hold and move away, such as bottle caps. Say the story out loud: "There were 5. We took 2. Now there are 3."
 
 If your child counts the crossed-out ones too, cover those with a hand and count again.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

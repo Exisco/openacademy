@@ -242,23 +242,23 @@ concepts:
         choices: ["76 cm", "24 cm", "22 cm"]
         answer: "24 cm"
         why: "50 − 26 = 24."
-      - ask: "Mia's plant is 10 cm tall. It grows 6 cm more. How tall is it now?"
+      - ask: "Plant A is 14 cm from the wall. Plant B is 25 cm from the wall. How much farther from the wall is Plant B?"
         level: easy
-        choices: ["4 cm", "15 cm", "16 cm"]
-        answer: "16 cm"
-        why: "10 + 6 = 16."
-      - ask: "Leo's plant was 12 cm tall. Now it is 17 cm tall. How much did it grow?"
+        choices: ["39 cm", "12 cm", "11 cm"]
+        answer: "11 cm"
+        why: "We compare, so we subtract. 25 − 14 = 11."
+      - ask: "A cup is 20 cm from the window. Leo moves it 5 cm farther away. How far from the window is it now?"
         level: easy
-        choices: ["5 cm", "29 cm", "6 cm"]
-        answer: "5 cm"
-        why: "17 − 12 = 5."
-      - ask: "Tess's plant is 47 cm tall. It grows 15 cm more. How tall is it now?"
+        choices: ["25 cm", "15 cm", "20 cm"]
+        answer: "25 cm"
+        why: "It is farther now, so we add. 20 + 5 = 25."
+      - ask: "An ant walks 47 cm to a leaf. Then it walks 15 cm to a stone. How far does it walk in all?"
         level: hard
         choices: ["52 cm", "62 cm", "32 cm"]
         answer: "62 cm"
-        why: "47 + 15 = 62."
-      - ask: "Plant A is 71 cm tall. Plant B is 48 cm tall. How much taller is Plant A?"
+        why: "Add the two distances. 47 + 15 = 62."
+      - ask: "Plant A is 71 cm from the door. Plant B is 48 cm from the door. How much farther from the door is Plant A?"
         level: hard
         choices: ["33 cm", "119 cm", "23 cm"]
         answer: "23 cm"
-        why: "71 − 48 = 23."
+        why: "We compare, so we subtract. 71 − 48 = 23."

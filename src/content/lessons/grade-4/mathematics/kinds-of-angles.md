@@ -1,7 +1,7 @@
 ---
 plan: kinds-of-angles
 minutes: 25
-materials: "Paper and pencil"
+materials: "Two sticks or pencils, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -20,25 +20,49 @@ You know that lines can meet at a point, and that a square has four corners.
 
 An **angle** is made when two lines meet at a point. The size of an angle tells how wide it opens.
 
-A **right angle** looks like the corner of a sheet of paper. It measures 90 degrees. We mark it with a small square.
+### 1. Do it
+
+Hold two sticks so that they touch at one end. Open them slowly, like a door.
+
+Now use the corner of a sheet of paper to check.
+
+- Open the sticks to match the paper's corner. This is a **right angle**.
+- Close them a little. This is an **acute angle**.
+- Open them wider than the paper's corner, but not all the way to a straight line. This is an **obtuse angle**.
+
+### 2. Draw it
+
+Draw each angle you made.
+
+A right angle has a small square to mark it.
 
 ```picture
 angles 90
 ```
 
-An **acute angle** is smaller than a right angle.
+An acute angle is smaller than a right angle.
 
 ```picture
 angles 45
 ```
 
-An **obtuse angle** is larger than a right angle, but it does not open all the way to a straight line.
+An obtuse angle is larger than a right angle.
 
 ```picture
 angles 130
 ```
 
 The length of the lines does not change the angle. Only the opening matters.
+
+### 3. Write it
+
+We measure how wide an angle opens in **degrees**. The corner of your paper is 90 degrees. When you closed the sticks a little, the angle was less than 90 degrees. When you opened them wider, it was more than 90 degrees. A straight line is 180 degrees.
+
+| Angle | Size |
+| --- | --- |
+| Acute | Less than 90 degrees |
+| Right | Exactly 90 degrees |
+| Obtuse | More than 90 degrees and less than 180 degrees |
 
 ## Worked examples
 
@@ -82,7 +106,7 @@ It is **acute**. Only an angle of exactly 90 degrees is a right angle.
 clock 9:00
 ```
 
-The hands open like the corner of a sheet of paper. They make a **right angle**.
+Look at the smaller opening between the hands. It is like the corner of a sheet of paper. The hands make a **right angle**.
 
 ### Example 5
 
@@ -112,6 +136,7 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
    ```
 3. An angle measures 85 degrees. What kind of angle is it?
 4. An angle measures 100 degrees. What kind of angle is it?
+5. Use your two sticks to make an acute angle, a right angle and an obtuse angle. Check each one with the corner of your sheet of paper. Then draw all three angles.
 
 ## Self-check
 
@@ -123,7 +148,11 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
    ```picture
    clock 1:00
    ```
-3. Draw one obtuse angle. Use the corner of a paper to check it.
+3. Draw one obtuse angle. Use the corner of a sheet of paper to check it.
+
+Compare your answers with the answer key. If they are all right, go on to the next lesson.
+
+If one is different, make the angle with your sticks. Check it with the corner of a sheet of paper.
 
 ## Answer key
 
@@ -133,6 +162,7 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
 2. A is obtuse, B is acute, C is right.
 3. Acute, because 85 is less than 90.
 4. Obtuse, because 100 is more than 90.
+5. The acute angle is smaller than the paper's corner. The right angle matches it. The obtuse angle is wider.
 
 **Check yourself**
 
@@ -142,4 +172,6 @@ No. Longer lines do not open the angle any wider. A 45-degree angle is still 45 
 
 ## Note for the parent or facilitator
 
-The corner of any sheet of paper is a ready-made right angle checker. Look for angles around the house: an open door, scissors, a roof, a folding chair. Ask, "Is it smaller or larger than the paper's corner?" Your child does not need a protractor for this lesson.
+The corner of any sheet of paper is a ready-made right angle checker. Look for angles around the house: an open door, scissors, a roof, a folding chair. Ask, "Is it smaller or larger than the paper's corner?" Smaller is acute, the same is right, and wider is obtuse. Your child does not need a protractor for this lesson.
+
+It is fine to use two days for this lesson.
