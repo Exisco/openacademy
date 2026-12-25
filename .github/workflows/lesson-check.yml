@@ -75,13 +75,15 @@ jobs:
           # GitHub refuses a review longer than 65,536 characters.
           head -c 60000 .lesson-check/report.md > body.md
           post() { gh api "$REVIEWS" -f commit_id="$COMMIT" -f event="$1" -F body=@body.md --silent; }
-          if ! post "$event"; then
+          # Nothing for the AI to read, such as when only a video link changed: no review.
+          if [ "$event" = SKIP ]; then echo 'No lesson text or exam changed, so there is no review.'
+          elif ! post "$event"; then
             [ "$event" = APPROVE ] || exit 1
             printf '\nGitHub refused the approval. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.\n' >> body.md
             post COMMENT
           fi
-          # A comment doesn't lift an earlier "changes requested", which would go on blocking the merge.
+          # A comment doesn't lift an earlier "changes requested", which would go on showing on the pull request.
           if [ "$event" != REQUEST_CHANGES ]; then
-            gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and .state == "CHANGES_REQUESTED") | .id' |
+            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
               while read -r id; do gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message='A later AI check found nothing that must be fixed.' --silent; done
           fi

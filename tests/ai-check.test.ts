@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { approverTask, findingsFrom, firstTasks, judge, planOf, report, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
+import { approverTask, findingsFrom, firstTasks, judge, onlyVideoChanged, planOf, report, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
 
 const id = 'grade-3/science/what-living-things-need';
 const read = (path: string) => ({ path, text: readFileSync(path, 'utf8') });
@@ -16,6 +16,15 @@ const files = [unit.lessons[0].path, exam.path, 'src/curriculum/catalogue.ts'];
 describe('AI check', () => {
   it('finds lessons and exams among changed files, once each', () => {
     expect(unitIds([...files, 'src/content/contributors/mulat.yaml', 'README.md'])).toEqual([id]);
+  });
+  it('leaves a lesson alone when only its video link changed', () => {
+    const text = unit.lessons[0].text;
+    const withVideo = text.replace('\n---\n', '\nyoutube: "r4nb2yLy4h4"\n---\n');
+    expect(withVideo).not.toBe(text);
+    expect(onlyVideoChanged(text, withVideo)).toBe(true);
+    expect(onlyVideoChanged(withVideo, withVideo.replace('r4nb2yLy4h4', 'o7z1dYWA9gw'))).toBe(true);
+    expect(onlyVideoChanged(text, withVideo.replace('## Objective', '## Objective\n\nNew words.'))).toBe(false);
+    expect(onlyVideoChanged(text, `${text}\nyoutube: words in the lesson\n`)).toBe(false);
   });
   it('never shows the key to the checker that works out the answers', () => {
     const [answers, facts] = firstTasks(unit);

@@ -52,6 +52,12 @@ export const lessonWork = /^(src\/content\/(lessons|exams)\/.+\.(md|yaml)|src\/c
 export const unitIds = (paths: string[]) =>
   [...new Set(paths.flatMap((p) => /^src\/content\/(?:lessons|exams)\/(.+)\.(?:md|yaml)$/.exec(p)?.[1] ?? []))].sort();
 
+/** Whether a lesson says the same as before, apart from the link to its video, which the AI can't watch. */
+export const onlyVideoChanged = (before: string, after: string) => {
+  const withoutVideo = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, (details) => details.replace(/^youtube:.*\n/m, ''));
+  return withoutVideo(before) === withoutVideo(after);
+};
+
 export const planOf = (id: string) => {
   const plan = plannedLessons.find((p) => p.id === id);
   if (!plan) throw new Error(`"${id}" is not in src/curriculum/catalogue.ts`);

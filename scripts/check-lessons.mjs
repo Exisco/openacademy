@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
-import { approverTask, findingsFrom, firstTasks, judge, planOf, report, unitIds, verdict } from '../src/review/ai-check.ts';
+import { approverTask, findingsFrom, firstTasks, judge, onlyVideoChanged, planOf, report, unitIds, verdict } from '../src/review/ai-check.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -106,7 +106,20 @@ async function check(id) {
   return judged && { unit, findings: [...judged, ...findings.filter((f) => f.severity === 'note')] };
 }
 
-const ids = unitIds(changed).filter((id) => existsSync(`src/content/lessons/${id}.md`) || existsSync(`src/content/exams/${id}.yaml`));
+/** The lesson as it was before this change, or nothing if it is new. */
+function before(path) {
+  try {
+    return execFileSync('git', ['show', `${git('merge-base', values.base, 'HEAD')[0]}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return undefined;
+  }
+}
+const worthReading = positionals.length ? changed : changed.filter((path) => {
+  if (!/^src\/content\/lessons\/.+\.md$/.test(path) || !existsSync(path)) return true;
+  const old = before(path);
+  return old === undefined || !onlyVideoChanged(old, readFileSync(path, 'utf8'));
+});
+const ids = unitIds(worthReading).filter((id) => existsSync(`src/content/lessons/${id}.md`) || existsSync(`src/content/exams/${id}.yaml`));
 const save = (event, body) => {
   writeFileSync(`${folder}/event`, event);
   writeFileSync(`${folder}/report.md`, body);
@@ -137,7 +150,7 @@ if (failures.length) {
   console.log(`Give each prompt to a different agent that hasn't seen how the lesson was written. Then run this again.\n${waiting.map((w) => `${w.prompt}  ${w.checker}, ${w.unit}`).join('\n')}`);
   process.exitCode = 2;
 } else if (!ids.length) {
-  save('COMMENT', '## AI check: nothing to read\n\nThis change leaves no new or edited lesson or exam to check.\n');
+  save('SKIP', '## AI check: nothing to read\n\nThis change leaves no new or edited lesson or exam to check.\n');
 } else {
   const outcome = verdict(results, changed);
   save(outcome.toUpperCase().replace('-', '_'), report(results, changed));
