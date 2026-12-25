@@ -27,6 +27,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
+| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
@@ -34,7 +35,7 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
 
-Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
+Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [lesson video](#add-a-video-to-a-lesson).
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
@@ -159,6 +160,16 @@ The teacher sees the note of a returned lesson in the editor, but the site doesn
 The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
+
+### Add a video to a lesson
+
+A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository.
+
+1. Upload it to YouTube. Under **Audience**, choose **Yes, it's made for kids**. Leave **Allow embedding** on. **Unlisted** works too, but **Private** doesn't.
+2. Copy the 11 characters that name it: in `https://youtu.be/AbCdEfGh123` they are `AbCdEfGh123`.
+3. Add them to the top of the lesson's file, in quotes: `youtube: "AbCdEfGh123"`.
+
+The AI check can't watch videos, so a person must. The lesson has to work without the video too, because some children have little data or a school that blocks YouTube.
 
 ### Write enough examples
 

@@ -13,6 +13,9 @@ const rate = { early: 0.8, middle: 0.9, upper: 1 }[article.dataset.reading as 'e
 // Missing in some in-app browsers.
 const speech = window.speechSynthesis as SpeechSynthesis | undefined;
 let voice: SpeechSynthesisVoice | undefined;
+/** Sent when a step opens or closes, or reading starts: anything else that makes sound must stop. */
+export const quiet = 'lesson-quiet';
+const askForQuiet = () => document.dispatchEvent(new Event(quiet));
 /** Rises each time reading starts or stops, so late events from an old reading are ignored. */
 let turn = 0;
 /** Step by step: once a child taps Listen, each step they open is read until they turn it off or close. */
@@ -48,12 +51,14 @@ function keepOn(on: boolean) {
 
 /** Call this from the tap itself: iPhones refuse speech that no tap started. */
 export function openedStep(step: HTMLElement) {
+  askForQuiet();
   stopListening();
   keepOn(staysOn);
   if (staysOn && voice) readStep(step);
 }
 
 export function closedSteps() {
+  askForQuiet();
   stopListening();
   keepOn(false);
 }
@@ -71,6 +76,7 @@ export function stopListening() {
 
 function read(button: HTMLButtonElement, lines: Line[]) {
   stopListening();
+  askForQuiet();
   const mine = turn;
   button.setAttribute('data-reading-now', '');
   const say = (i: number) => {

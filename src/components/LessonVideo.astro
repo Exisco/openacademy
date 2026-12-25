@@ -1,0 +1,27 @@
+---
+/**
+ * A lesson's video, which plays from YouTube. Nothing is asked of YouTube until someone taps the button:
+ * /privacy/ and /what-we-count/ promise that. Starts hidden, because it needs src/lessons/video.ts.
+ */
+import Icon from './Icon.astro';
+import type { Language } from '../curriculum/levels';
+interface Props {
+  /** The id at the end of the video's YouTube address. */
+  id: string;
+  title: string;
+  language: Language;
+}
+const { id, title, language } = Astro.props;
+const words = language === 'fil'
+  ? { video: 'Video', play: 'Panoorin ang video', from: 'Mula sa YouTube ang video at gumagamit ito ng internet. Kapag pinindot mo ito, makikita ng YouTube ang internet address mo.' }
+  : { video: 'Video', play: 'Watch the video', from: 'The video comes from YouTube and uses the internet. When you tap it, YouTube sees your internet address.' };
+---
+<div class="lesson-video no-print" data-video={id} data-title={`${words.video}: ${title}`} data-language={language} hidden>
+  <div class="lesson-screen">
+    <button type="button"><Icon name="play" />{words.play}</button>
+  </div>
+  <p class="mt-2 text-ui text-ink-3">{words.from}</p>
+</div>
+<script>
+  import '../lessons/video';
+</script>
