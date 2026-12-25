@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -137,6 +138,25 @@ describe('the Short', () => {
     const printed = [0.3, 1.65, 4.17, 7.39, 9.19, 10.87, 12.39, 14.91].map((at, i) => `beat ${i + 1}  ${at}s  +1.00s  Words`).join('\n');
     expect(soundTimes(`voice Phonon Juniper\n${printed}\nok`)).toEqual({ ticks: [4.17, 5.17, 6.17], chime: 10.87 });
     expect(() => soundTimes('beat 1  0.30s')).toThrow('8 beats');
+  });
+});
+
+describe('the full video', () => {
+  const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
+  const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
+  it('passes when the size, length, voice and warnings are fine', () => {
+    expect(problemsOf('youtube', printed, good)).toEqual([]);
+    expect(problemsOf('short', printed, { width: 1080, height: 1920, seconds: 18, volume: -22 })).toEqual([]);
+  });
+  it('says what is wrong, also when the voice is missing', () => {
+    expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 90, volume: NaN }))
+      .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('90 seconds'), expect.stringContaining('silent')]);
+  });
+  it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
+    const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');
+    expect(queue.every((plan) => plan.language === 'en')).toBe(true);
+    expect(queue.slice(0, 3).map((plan) => plan.subject)).not.toContain('mathematics');
+    expect(videoQueue((plan) => plan.id === 'which-has-more', () => false).map((plan) => plan.id)).toEqual(['which-has-more']);
   });
 });
 
