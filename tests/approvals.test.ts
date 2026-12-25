@@ -54,6 +54,8 @@ describe('the review form', () => {
     expect(latestApproval(issue, [comment(7, 'I will /approve later')])).toBeUndefined();
     expect(latestApproval(issue, [comment(8, '/approve')])).toBeUndefined();
     expect(latestApproval(issue, [comment(7, '/approve, thank you')])).toEqual({ at: '2', from: 'comment', parts: ['lesson'] });
+    for (const yes of ['Approve', ' approve. ', 'APPROVE!\n']) expect(latestApproval(issue, [comment(7, yes)])?.parts).toEqual(['lesson']);
+    for (const no of ['Approve once the typo is fixed', 'Approve?', 'I can\'t approve', '> Approve']) expect(latestApproval(issue, [comment(7, no)])).toBeUndefined();
   });
 });
 
