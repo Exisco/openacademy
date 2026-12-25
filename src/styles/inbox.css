@@ -50,6 +50,9 @@
 .inbox-checklist li + li { margin-top: 0.25rem; }
 
 @media (max-width: 63.99rem) {
+  /* The page's side space goes inside the inbox, so the words have the same room as on other pages. */
+  .inbox { margin-inline: calc(-1 * var(--gutter)); border-inline: 0; }
+  .inbox :is(.inbox-filters, .inbox-head, .inbox-tools, .inbox-note, .inbox-review, .inbox-side li a), .inbox-preview .lesson { padding-inline: var(--gutter); }
   .inbox[data-view="list"] :is(.inbox-reader, .inbox-review), .inbox[data-view="lesson"] .inbox-side { display: none; }
 }
 @media (max-width: 79.99rem) {
