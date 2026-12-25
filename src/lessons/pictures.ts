@@ -326,10 +326,12 @@ export function renderPicture(source: string, lang: Language): string {
       if (rows.length < 2 || rows.length > 5) throw new PictureError('Give 2 to 5 rows, for example pictograph sun 3 cloud 2.');
       const word = (name: ObjectName) => (lang === 'fil' ? objects[name].fil : objects[name].en[0]);
       const width = 118 + Math.max(...rows.map((r) => r.n)) * 50;
-      const body = rows
-        .map(({ name, n }, r) => `<rect x="1" y="${r * 54 + 1}" width="${width - 2}" height="54" fill="none" stroke="${INK}"/>${text(56, r * 54 + 35, word(name), 18)}${Array.from({ length: n }, (_, i) => at(i * 50 + 115, r * 54 + 4, objects[name].art)).join('')}`)
-        .join('');
-      return svg(width, rows.length * 54 + 2, `${lang === 'fil' ? 'Piktograp' : 'Picture graph'}: ${rows.map((r) => `${word(r.name)}, ${r.n}`).join('; ')}`, `${body}<path d="M112 1v${rows.length * 54}" stroke="${INK}"/>`);
+      // Lines and words share one style each: an exam can hold 30 of these graphs, and its page must stay light.
+      const lines = rows.map((_, r) => `M1 ${r * 54 + 1}h${width - 2}v54H1z`).join('');
+      const words = rows.map(({ name }, r) => `<text x="56" y="${r * 54 + 35}">${word(name)}</text>`).join('');
+      const art = rows.map(({ name, n }, r) => Array.from({ length: n }, (_, i) => at(i * 50 + 115, r * 54 + 4, objects[name].art)).join('')).join('');
+      const label = `${lang === 'fil' ? 'Piktograp' : 'Picture graph'}: ${rows.map((r) => `${word(r.name)}, ${r.n}`).join('; ')}`;
+      return svg(width, rows.length * 54 + 2, label, `<path d="${lines}M112 1v${rows.length * 54}" fill="none" stroke="${INK}"/><g text-anchor="middle" font-family="Andika, sans-serif" font-size="18" fill="${INK}">${words}</g>${art}`);
     }
     case 'measure': {
       // Things above a row of bottle caps: measure leaf 6, or measure leaf 6 4 to compare two.
