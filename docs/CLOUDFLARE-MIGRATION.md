@@ -79,6 +79,7 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
+| `tries` | `key`, `n`, `ends_at` | Counts for the limits. `key` is a hash with the session secret, so no internet address is stored. Deleted within a day after the hour or day ends |
 | `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `updated_at` | One per teacher and plan |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
@@ -128,7 +129,7 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Add a rate limit to `requests`, `join`, `login-links` and `login`. Resend's daily limit covers everyone, so a script could use it up.
+- Limit `requests`, `join`, `login-links` and `login` for each internet connection, login links for each account, and requests from everyone together. (Done, in `src/api/limits.ts`.) We count in D1 and not with Cloudflare's rate limiting binding: that one counts for a minute at most, separately in each location, and its page does not say if the free plan includes it.
 - Store the session secret and the Resend key as Worker secrets.
 
 ## Privacy

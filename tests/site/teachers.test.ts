@@ -7,6 +7,7 @@ import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
+import { isTooMany, sourceOf } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import type { ApprovalLists } from '../../src/teachers/backend/types';
@@ -40,7 +41,7 @@ async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   if (as === 'teacher') await sql("INSERT INTO teachers VALUES (?, 'NCR – National Capital Region', 'public', 'active', ?, 0)", uid, uid);
 }
 beforeEach(async () => {
-  for (const table of ['requests', 'invites', 'verification', 'user']) await sql(`DELETE FROM ${table}`);
+  for (const table of ['tries', 'requests', 'invites', 'verification', 'user']) await sql(`DELETE FROM ${table}`);
   await addPerson('ana', 'teacher');
   await addPerson('cora', 'teacher');
   await addPerson('ian', 'approver');
@@ -333,6 +334,7 @@ it('old details are deleted each day, as the privacy notice promises', async () 
     await sql("UPDATE invites SET used_by = 'ana', used_at = ? WHERE code = ?", inDays(used), code);
   }
   await loggedIn('ana');
+  await sql("INSERT INTO tries VALUES ('past', 1, ?), ('now', 1, ?)", inDays(-0.01), inDays(0.01));
   for (const [id, expires] of [['ended', -1], ['running', 1]] as const) {
     const time = new Date(inDays(expires)).toISOString();
     await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES (?1, 'cora', ?1, ?2, '', '')", id, time);
@@ -342,9 +344,73 @@ it('old details are deleted each day, as the privacy notice promises', async () 
   const left = async (column: string, table: string) => (await sql(`SELECT ${column} AS it FROM ${table} ORDER BY it`)).map(({ it }) => it);
   expect(await left('id', 'requests')).toEqual(['new']);
   expect(await left('code', 'invites')).toEqual(['JUSTEXPIRE', 'USEDNOW222']);
+  expect(await left('key', "tries WHERE key IN ('past', 'now')")).toEqual(['now']);
   expect(await left('id', "session WHERE userId = 'cora'")).toEqual(['running']);
   expect(await left('id', "verification WHERE id IN ('ended', 'running')")).toEqual(['running']);
   expect(await count('teachers')).toBe(2);
+});
+
+describe('floods', () => {
+  const env = () => ({ ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: '' }) as Env;
+  const from = async (address: string, path: string, body: unknown = {}) => {
+    const request = new Request(`https://example.org/api/teachers/${path}`, { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify(body) });
+    return (await teacherArea(request, env(), () => {})).status;
+  };
+
+  it.each([['requests', 30], ['join', 60], ['login-links', 60], ['login', 60]])('of %s from one connection stop at %i an hour, while others go on', async (path, most) => {
+    const answers = [];
+    for (let i = 0; i < most + 2; i++) answers.push(await from('203.0.113.7', path));
+    expect(answers).toEqual([...Array(most).fill(400), 429, 429]);
+    expect(await from('203.0.113.8', path)).toBe(400);
+    // Someone who tried too many codes can still log in.
+    expect(await from('203.0.113.7', path === 'login' ? 'join' : 'login')).toBe(400);
+  }, 20_000);
+
+  it('are counted exactly, even at the same moment, and start again after the hour', async () => {
+    const hour = 1_800_000_000_000;
+    const tries = await Promise.all(Array.from({ length: 8 }, () => isTooMany(env(), 'test', 'ana', 5, 1, hour)));
+    expect(tries.filter((refused) => !refused)).toHaveLength(5);
+    expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_599_999)).toBe(true);
+    expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_600_000)).toBe(false);
+  });
+
+  it('of links to one person stop at 10 a day, and look the same from outside', async () => {
+    const answers = [];
+    let sent = 0;
+    for (let i = 0; i < 12; i++) {
+      await sql('DELETE FROM verification');
+      const asked = await ask('ana@example.com');
+      answers.push(...asked.answers);
+      sent += asked.sent.length;
+    }
+    expect(sent).toBe(10);
+    expect(answers).toEqual(Array(12).fill([204, '']));
+    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+  });
+
+  it('of requests from many connections stop at 200 a day', async () => {
+    for (let i = 0; i < 199; i++) await isTooMany(env(), 'requests', 'everyone', 200, 24);
+    expect(await from('203.0.113.1', 'requests', flor)).toBe(204);
+    expect(await from('203.0.113.2', 'requests', flor)).toBe(503);
+    expect(await count('requests')).toBe(1);
+  });
+
+  it('are counted without keeping an address or an email', async () => {
+    await from('203.0.113.7', 'login');
+    await ask('ana@example.com');
+    const rows = await sql('SELECT * FROM tries');
+    expect(rows.length).toBeGreaterThan(1);
+    for (const { key } of rows) expect(key).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('see one home as one connection', () => {
+    const source = (address: string) => sourceOf(new Request('https://example.org', { headers: { 'CF-Connecting-IP': address } }));
+    expect(source('203.0.113.7')).toBe('203.0.113.7');
+    for (const same of ['2001:db8:0:12::1', '2001:DB8::12:a:b:c:d', '2001:0db8:0000:0012:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
+    expect(source('2001:db8:0:13::1')).toBe('2001:db8:0:13');
+    expect(source('2001:db8::1')).toBe('2001:db8:0:0');
+    expect(source('::1')).toBe('0:0:0:0');
+  });
 });
 
 describe('pausing', () => {

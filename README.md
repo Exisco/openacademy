@@ -90,7 +90,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. Teachers can't save a lesson until story 6.3 in [the plan](docs/PLAN.md) is done, and until 5.4 a script can use up the day's emails or fill the list of requests. The [privacy notice](#privacy-notice) must be ready too.
+Don't do this yet. Teachers can't save a lesson until story 6.3 in [the plan](docs/PLAN.md) is done. The [privacy notice](#privacy-notice) must be ready too.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
