@@ -9,6 +9,7 @@ import LessonVideo from '../../components/LessonVideo.astro';
 import Listen from '../../components/Listen.astro';
 import { speak } from '../../config/language';
 import { plannedLessons } from '../../curriculum/catalogue';
+import { fullBooks } from '../../curriculum/full-books';
 import { basisIn, competencyLanguage, languageIn, scienceIdeaIn, subjectIn } from '../../curriculum/names';
 import { getLevel, headingsFor, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
@@ -34,10 +35,11 @@ const level = getLevel(plan.level);
 const { language, to, say } = speak(Astro.url);
 const subject = subjectIn(language, plan.subject);
 const page = say({
-  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson' },
-  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito' },
-  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona' },
+  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', book: 'Full book, for parents and teachers', needs: 'Free on Project Gutenberg. It needs internet.', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson' },
+  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', book: 'Buong aklat, para sa magulang at guro', needs: 'Libre sa Project Gutenberg. Kailangan ng internet.', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito' },
+  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', book: 'Tibuok libro, para sa ginikanan ug magtutudlo', needs: 'Libre sa Project Gutenberg. Nagkinahanglan og internet.', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona' },
 });
+const fullBook = fullBooks[plan.id];
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
@@ -105,6 +107,7 @@ const reviewed = facts.review.status === 'approved';
       <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, language)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd><span lang={competencyLanguage(plan)}>{plan.competency.text}</span> <span class="text-ink-3">{basisIn(language, plan)}</span></dd></div>
       {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}
+      {fullBook && <div class="record-row"><dt class="label">{page.book}</dt><dd><span lang="en"><a class="link" href={fullBook.url} rel="noopener">{fullBook.title}</a>, {fullBook.note}.</span> <span class="text-ink-3">{page.needs}</span></dd></div>}
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
     {!isDemo && html('explanation').includes('class="book"') && <button class="no-print btn btn-ghost mt-3" type="button" id="print-story"><Icon name="book" />{page.story}</button>}

@@ -84,7 +84,7 @@ The young moth flew closer because it loved the light. I know this because it co
 
 Clue: "so that he would understand."
 
-She read in Tagalog because she wanted José to understand the story. I know this because the story says that he knew only a little Spanish.
+She read in Tagalog because she wanted to help José. I know this because the story says that she read it that way "so that he would understand."
 
 ### Example 4
 
@@ -98,7 +98,7 @@ Two readers can see the same event in different ways.
 
 ### Example 5
 
-Find what is missing.
+Check Paolo's answer. Is there a clue for it in the story?
 
 **Paolo:** "José's mother told him about the moth because she was angry about the lamp."
 
