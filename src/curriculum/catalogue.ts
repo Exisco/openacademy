@@ -11,7 +11,9 @@
  *   pages say "based on" and never quote them as DepEd's words. That document prints no codes.
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
- * the child's first language. English and Filipino start in Grade 2, Science in Grade 3
+ * the child's first language, and Language, which ours teach in Filipino too. English and
+ * Filipino start in Grade 2, Makabansa runs from Grade 1 to 3, and EPP (Grades 4 and 5)
+ * becomes TLE in Grade 6. Science starts in Grade 3
  * (`scienceIdeas` below brings some into earlier lessons). Life Skills joins DepEd's
  * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
  * Filipino; ours is in English by choice, so its competencies are our translations.
@@ -47,9 +49,23 @@ export interface PlannedLesson {
 export const subjects: Subject[] = [
   { id: 'mathematics', name: 'Mathematics' },
   { id: 'science', name: 'Science' },
+  { id: 'language', name: 'Language', about: 'Talking, listening, and sharing ideas in the language children know best. Schools teach it in Grade 1.' },
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
   { id: 'english', name: 'English' },
   { id: 'filipino', name: 'Filipino' },
+  { id: 'makabansa', name: 'Makabansa', about: 'Myself, my family, my school, my community and being Filipino.' },
+  {
+    id: 'epp',
+    name: 'EPP',
+    about: 'Edukasyong Pantahanan at Pangkabuhayan: gardening, caring for myself and my home, making things and using computers.',
+    officialName: 'Edukasyong Pantahanan at Pangkabuhayan (EPP)',
+  },
+  {
+    id: 'tle',
+    name: 'TLE',
+    about: 'Technology and Livelihood Education: raising fish, running a home, making things and using computers.',
+    officialName: 'Technology and Livelihood Education (TLE)',
+  },
   {
     id: 'life-skills',
     name: 'Life Skills',

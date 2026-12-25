@@ -32,6 +32,9 @@ describe('AI check', () => {
     expect(teaching(marked('easy'))).toContain('marked easy');
     expect(teaching(marked())).not.toContain('marked easy');
   });
+  it('tells every checker which headings the page shows', () => {
+    for (const { prompt } of [...firstTasks(unit), approverTask(unit, [problem])]) expect(prompt).toContain('"Self-check" as "Check yourself"');
+  });
   it('describes pictures in words', () => {
     const path = 'src/content/lessons/grade-1/reading-and-literacy/mga-pantig.md';
     const prompt = firstTasks({ id: 'x', plans: [planOf('mga-pantig')], lessons: [read(path)] })[0].prompt;

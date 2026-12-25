@@ -17,7 +17,7 @@ const nameHere = (subject) => (subject === 'gmrc' ? 'life-skills' : subject);
 
 // competencies.ts loads its files through Vite, which plain Node can't, so read the pairs as text.
 const pairs = readFileSync('src/curriculum/competencies.ts', 'utf8').split('lessonCompetencies')[1];
-const covered = new Set([...pairs.matchAll(/: '(g\d-[a-z]+-t\d-\d+)'/g)].map((m) => m[1]));
+const covered = new Set([...pairs.matchAll(/: '(g\d-[^']+)'/g)].map((m) => m[1]));
 
 const written = (p) => existsSync(`src/content/lessons/${p.level}/${p.subject}/${p.id}.md`);
 
