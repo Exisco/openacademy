@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { addReviewer, approve, pathOf, type Reviewer } from '../src/review/approvals';
+import { contributorSchema } from '../src/contributors/format';
 import { planOf } from '../src/review/ai-check';
-import { fixProblems, previewIn, visible, workFor, type Issue } from '../src/review/corrections';
+import { fixProblems, previewIn, thank, visible, workFor, type Issue } from '../src/review/corrections';
 
 const plan = planOf('count-to-100');
 const path = pathOf('lesson', plan);
@@ -68,6 +69,15 @@ describe('what a correction may change', () => {
     ['nothing', () => check(old, old, [])],
   ])('refuses %s', (_, problems) => expect(problems()).toHaveLength(1));
   it('lets a reviewed lesson go back to waiting for a review', () => expect(check(better, addReviewer(old, 'ana', '2027-01-15'))).toEqual([]));
+});
+
+it('thanks a person once for each correction, and keeps the rest of their file', () => {
+  const entry = { lesson: 'count-to-100', part: 'lesson', did: 'asked-for-changes', date: '2027-01-15', issue: 3 } as const;
+  const once = thank('# Chosen by them\nname: Ana\n', [entry]);
+  expect(once).toMatch(/^# Chosen by them\nname: Ana\n/);
+  expect(thank(once, [{ ...entry, issue: 9 }])).toBe(once);
+  const twice = thank(once, [entry, { ...entry, part: 'exam' }]);
+  expect(contributorSchema.parse(parse(twice)).helped.map((h) => h.part)).toEqual(['lesson', 'exam']);
 });
 
 it('takes a preview only from Cloudflare, for this commit', () => {

@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { addReviewer, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
 import { planOf } from '../src/review/ai-check.ts';
-import { announced, announcement, branchFor, coversPlan, fixProblems, previewIn } from '../src/review/corrections.ts';
+import { announced, announcement, branchFor, coversPlan, fixProblems, previewIn, thank } from '../src/review/corrections.ts';
 import { all, fileAt, git, github, owner, repository } from './github.mjs';
 
 const main = git('rev-parse', 'HEAD');
@@ -112,7 +112,7 @@ function approve(issue, comments) {
   const now = mapParts(parts, (part) => fileAt(main, pathOf(part, plan)));
   const reviewer = reviewers.find((r) => r.githubId === issue.user.id);
   const outcome = decide({ reviewer, plan, read, now, correction: open.length > 0 });
-  const pull = outcome === 'credit' ? credit({ number, plan, now, reviewer, approval }) : open[0]?.number;
+  const pull = outcome === 'credit' ? credit({ issue, plan, now, reviewer, approval }) : open[0]?.number;
   if (outcome === 'credit' && !pull) return 'already done';
 
   if (saved?.outcome !== outcome) {
@@ -126,9 +126,18 @@ function approve(issue, comments) {
 }
 
 /** Opens or renews the pull request that adds the name. Gives its number, or nothing if there is nothing left to add. */
-function credit({ number, plan, now, reviewer, approval }) {
+function credit({ issue, plan, now, reviewer, approval }) {
+  const { number } = issue;
+  // They also get thanks for the corrections they asked for here, now that those are on the site.
+  const changed = new Set(github('GET', `pulls?state=all&head=${owner}:${branchFor(number)}`).filter((p) => p.merged_at)
+    .flatMap((p) => all(`pulls/${p.number}/files`).map((f) => f.filename)));
+  const helped = Object.keys(now).filter((part) => changed.has(pathOf(part, plan)))
+    .map((part) => ({ lesson: plan.id, part, did: 'asked-for-changes', date: issue.created_at.slice(0, 10), issue: number }));
+  const profile = `src/content/contributors/${reviewer.contributor}.yaml`;
+  const person = readFileSync(profile, 'utf8');
   const wanted = Object.entries(now)
     .map(([part, text]) => ({ path: pathOf(part, plan), before: text, after: addReviewer(text, reviewer.contributor, approval.at.slice(0, 10)) }))
+    .concat({ path: profile, before: person, after: thank(person, helped) })
     .filter(({ before, after }) => before !== after);
   if (!wanted.length) return undefined;
 
@@ -142,7 +151,7 @@ function credit({ number, plan, now, reviewer, approval }) {
     if (wanted.every(({ path, after }) => fileAt(current.head.sha, path) === after)) return current.number;
   }
 
-  const { name } = parse(readFileSync(`src/content/contributors/${reviewer.contributor}.yaml`, 'utf8'));
+  const { name } = parse(person);
   const what = Object.keys(now).map((part) => (part === 'exam' ? 'practice exam' : part)).join(' and ');
   const title = `Add ${name} as a reviewer of "${plan.title}"`;
   git('checkout', '--quiet', '--force', '-B', branch, main);
@@ -156,11 +165,11 @@ function credit({ number, plan, now, reviewer, approval }) {
   }
   if (current) return current.number;
   // The issue stays open if the teacher asked for changes to the other part.
-  const { checked } = readForm(github('GET', `issues/${number}`).body ?? '');
+  const { checked } = readForm(issue.body ?? '');
   const link = checked.every((part) => part in now) ? 'Closes' : 'Part of';
   return github('POST', 'pulls', {
     title, head: branch, base: 'main',
-    body: `${name} is a confirmed reviewer and approved the ${what} in #${number}. This adds their name and the date, and changes nothing else.\n\nGitHub starts the checks once you press **Approve workflows to run**. Then merge it.\n\n${link} #${number}`,
+    body: `${name} is a confirmed reviewer and approved the ${what} in #${number}. This adds their name and the date${helped.length ? ', thanks them on their page for the correction they asked for,' : ','} and changes nothing else.\n\nGitHub starts the checks once you press **Approve workflows to run**. Then merge it.\n\n${link} #${number}`,
   }).number;
 }
 
