@@ -1,6 +1,6 @@
 ---
 plan: literal-and-implied
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -49,21 +49,51 @@ Choose your words with care. They tell people how you feel.
 
 ## Worked examples
 
+### Example 1
+
 **Is the word literal or implied?**
 
 > A **snake** crossed the path behind the house.
 
 Could this be a real snake? Yes. The meaning is **literal**.
 
+### Example 2
+
+**Is the word literal or implied?**
+
 > Do not tell him your secret. He is a **snake**.
 
 Is he a real snake? No. The word suggests that he cannot be trusted. The meaning is **implied**.
+
+### Example 3
 
 **Use the word "sweet" in both ways.**
 
 Literal: The ripe mango is **sweet**. (It tastes like sugar.)
 
 Implied: It was **sweet** of you to visit me. (You were kind.)
+
+### Example 4
+
+**What does "bright" mean in each sentence?**
+
+> The lamp is **bright**.
+
+A lamp gives light. The meaning is **literal**.
+
+> Nena had a **bright** idea.
+
+An idea does not give light. Here, **bright** suggests that the idea was clever. The meaning is **implied**.
+
+### Example 5
+
+**Which word suggests a good feeling: "cozy" or "cramped"?**
+
+> Our house is small and ___.
+
+Both words can describe a small space. **Cramped** suggests that there is not enough room to move. **Cozy** suggests that it is warm and comfortable.
+
+The word with the good feeling is **cozy**.
 
 ## Practice
 

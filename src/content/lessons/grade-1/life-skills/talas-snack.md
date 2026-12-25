@@ -1,6 +1,6 @@
 ---
 plan: talas-snack
-minutes: 15
+minutes: 20
 materials: "Paper and crayons"
 author: mulat
 aiUse: drafted
@@ -46,13 +46,51 @@ They eat together. Yum!
 
 ## Worked examples
 
-Let's answer the first question.
+### Example 1
+
+Let's answer a question about the story.
 
 **How many mangoes does Tala have?**
 
 Look back at the story. Find: "Tala has two mangoes."
 
 The answer is **two**.
+
+### Example 2
+
+**What does Tala do before she smiles?**
+
+Look back at the story. Find: "Tala thinks. Then she smiles."
+
+The answer is **she thinks**.
+
+### Example 3
+
+Read this.
+
+> Ben has four stars. Mia has no stars. "Here are two for you," says Ben.
+
+```picture
+groups star 2 2
+```
+
+**Does Ben share?** Yes. He gives some of what he has.
+
+### Example 4
+
+Read this.
+
+> Leo has no red crayon. "You can use my red one," says Ana.
+
+**Does Ana share?** Yes. When we let a friend use our things, we share too.
+
+### Example 5
+
+Read this.
+
+> Ben takes Mia's ball. He does not ask her.
+
+**Is this sharing?** No. Mia did not give the ball. Ben can ask first: "May I play too?"
 
 ## Practice
 

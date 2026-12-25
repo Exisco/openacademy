@@ -1,6 +1,6 @@
 ---
 plan: put-together
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -36,7 +36,9 @@ We say, "3 plus 2 equals 5." The sign **+** means put together.
 
 ## Worked examples
 
-Mia has 4 mangoes. Lolo gives her 3 more. How many mangoes in all?
+### Example 1
+
+Mia has 4 mangoes. Lolo gives her 3 more. **How many mangoes in all?**
 
 ```picture
 groups mango 4 3
@@ -47,6 +49,58 @@ Start at 4. Count on: 5, 6, 7.
 **4 + 3 = 7**
 
 Mia has 7 mangoes.
+
+### Example 2
+
+Ben sees 1 star. Then he sees 4 more. **How many stars in all?**
+
+```picture
+groups star 1 4
+```
+
+Count them all: 1, 2, 3, 4, 5.
+
+**1 + 4 = 5**
+
+Ben sees 5 stars.
+
+### Example 3
+
+Tatay has 7 fish. He gets 2 more. **How many fish in all?**
+
+```picture
+groups fish 7 2
+```
+
+Start at 7. Count on: 8, 9.
+
+**7 + 2 = 9**
+
+Tatay has 9 fish.
+
+### Example 4
+
+There are 9 balls in a box and 4 balls on the floor. **How many balls in all?**
+
+```picture
+groups ball 9 4
+```
+
+Start at 9. Count on: 10, 11, 12, 13.
+
+**9 + 4 = 13**
+
+There are 13 balls.
+
+### Example 5
+
+4 cats sit on a mat. No other cat comes. **How many cats in all?**
+
+No other cat means 0.
+
+**4 + 0 = 4**
+
+There are still 4 cats.
 
 ## Practice
 

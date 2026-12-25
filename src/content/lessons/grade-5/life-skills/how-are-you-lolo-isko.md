@@ -1,6 +1,6 @@
 ---
 plan: how-are-you-lolo-isko
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -53,6 +53,8 @@ You don't need money to care for someone.
 
 ## Worked examples
 
+### Example 1
+
 Let's find the ways people cared in the story.
 
 | Who | What they did | Way of caring |
@@ -62,6 +64,36 @@ Let's find the ways people cared in the story.
 | Jessa and Paolo | Listened to his stories | Time |
 
 Notice what Jessa did first. She saw that something had changed.
+
+### Example 2
+
+Lolo Isko said, "I didn't want to bother anyone." Jessa answered, "You're not bothering us."
+
+**Which way of caring is this?** She did not give him anything or do a task. What she said made him feel welcome. This is caring with **words**.
+
+### Example 3
+
+> Mama comes home tired from work. Ben sets the table and washes the rice.
+
+**What did Ben notice?** Mama was tired.
+
+**Which way of caring is this?** He helped with a task. This is caring with **actions**.
+
+### Example 4
+
+> Tess is sad because her dog died.
+
+**What does Tess need?** Nobody can bring the dog back. She may need someone to listen.
+
+**What can a friend do?** Sit with her and let her talk. That is **time**. Say, "I'm sorry about your dog." That is **words**. One kind act can use more than one way.
+
+### Example 5
+
+> Your grandmother suddenly feels dizzy and can't stand. You are at home with your little brother.
+
+**Can you do this alone?** No. This needs an adult right away.
+
+**What is the best way to care?** Call an adult in the house or a neighbor at once, then stay near her. This is **getting help**.
 
 ## Practice
 

@@ -1,6 +1,6 @@
 ---
 plan: area-with-tiles
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -36,17 +36,75 @@ You can also multiply the number of rows by the number of tiles in each row: 3 �
 
 ## Worked examples
 
-Lito covers a small table with tiles. The tiles make 2 rows, with 5 tiles in each row. What is the area?
+### Example 1
+
+Lito covers a small table with tiles. The tiles make 2 rows, with 5 tiles in each row. **What is the area?**
 
 ```picture
 tiles 2 5
 ```
 
 Step 1: Count the rows. There are 2.
+
 Step 2: Count the tiles in one row. There are 5.
+
 Step 3: Add or multiply. 5 + 5 = 10, or 2 × 5 = 10.
 
 The area is **10 square tiles**.
+
+### Example 2
+
+**What is the area of this square?**
+
+```picture
+tiles 5 5
+```
+
+There are 5 rows, with 5 tiles in each row. In a square, these two numbers are the same.
+
+5 + 5 + 5 + 5 + 5 = 25, or 5 × 5 = 25.
+
+The area is **25 square tiles**.
+
+### Example 3
+
+**Which shape has the bigger area?**
+
+A:
+
+```picture
+tiles 2 8
+```
+
+B:
+
+```picture
+tiles 7 2
+```
+
+A: 2 × 8 = 16 square tiles. B: 7 × 2 = 14 square tiles.
+
+16 is more than 14. **A has the bigger area**, even though B is taller.
+
+### Example 4
+
+A garden path has 8 rows, with 4 tiles in each row. **What is its area?**
+
+There is no picture, but we know the rows. Multiply: 8 × 4 = 32.
+
+The area is **32 square tiles**.
+
+### Example 5
+
+Ben looks at this shape. "3 rows and 7 tiles. 3 + 7 = 10, so the area is 10." **Is he right?**
+
+```picture
+tiles 3 7
+```
+
+No. Each row has 7 tiles, so we add 7 three times: 7 + 7 + 7 = 21. We can also multiply: 3 × 7 = 21.
+
+The area is **21 square tiles**.
 
 ## Practice
 

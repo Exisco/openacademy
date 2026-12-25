@@ -1,6 +1,6 @@
 ---
 plan: high-frequency-words
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -46,6 +46,8 @@ Read every letter from left to right. Then ask, "Does this word make sense here?
 
 ## Worked examples
 
+### Example 1
+
 Read these sentences out loud.
 
 > The dog saw a cat. The cat was on the roof. "Come down," said Ben. The cat sat there, and then it slept.
@@ -56,11 +58,47 @@ Look at each word. "The dog", "the cat", "the roof" and "the cat" again. That ma
 
 Do not count **there** and **then**. They start with the same letters, but they are different words.
 
+### Example 2
+
 **Which word fits: "was" or "saw"?**
 
 > Ana ___ a rainbow.
 
 Try both. "Ana was a rainbow" does not make sense. "Ana saw a rainbow" does. The word is **saw**.
+
+### Example 3
+
+**Which word fits: "of" or "off"?**
+
+> Please turn ___ the light.
+
+We turn a light on or **off**. The word has two f's. The word is **off**.
+
+### Example 4
+
+**Which word fits: "were" or "where"?**
+
+> We ___ at the beach on Sunday.
+
+**Where** asks about a place. This sentence does not ask anything. The word is **were**.
+
+### Example 5
+
+**Which word fits: "they", "then" or "there"?**
+
+> First we ate. ___ we washed the plates.
+
+**They** means people. **There** means a place. This sentence tells what happened next. The word is **Then**.
+
+### Example 6
+
+**Find the mistake.**
+
+> I was a bird in the tree. It was singing.
+
+"I was a bird" does not make sense. The writer mixed up the letters. It should be: "I **saw** a bird in the tree."
+
+The second **was** is right. "It was singing" makes sense.
 
 ## Practice
 

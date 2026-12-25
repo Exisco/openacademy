@@ -1,6 +1,6 @@
 ---
 plan: pantig-sa-salita
-minutes: 15
+minutes: 20
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -45,6 +45,8 @@ Tingnan ang mga patinig: **a, e, i, o, u**. May isang patinig ang bawat pantig.
 
 ## Worked examples
 
+### Halimbawa 1
+
 Ilan ang pantig ng **payong**?
 
 ```picture
@@ -57,11 +59,49 @@ Tingnan ang mga patinig: **a** at **o**. Dalawa rin!
 
 May **2 pantig** ang **payong**.
 
+### Halimbawa 2
+
 Ilan ang pantig ng **dyip**?
 
 Isang palakpak. Isa ang patinig: **i**.
 
 May **1 pantig** ang **dyip**.
+
+### Halimbawa 3
+
+Ilan ang pantig ng **kabayo**?
+
+```picture
+boxes ka-ba-yo
+```
+
+Tatlong palakpak. Tatlo ang patinig: **a, a, o**.
+
+May **3 pantig** ang **kabayo**.
+
+### Halimbawa 4
+
+Ilan ang pantig ng **paaralan**?
+
+```picture
+boxes pa-a-ra-lan
+```
+
+Magkatabi ang dalawang **a** sa simula, pero magkahiwalay ang palakpak: pa, a.
+
+Apat na palakpak. May **4 na pantig** ang **paaralan**.
+
+### Halimbawa 5
+
+Sabi ni Lito, may 1 pantig ang **aso** dahil maikli ito. **Tama ba siya?**
+
+Pumalakpak: a, so. Dalawa ang patinig: **a** at **o**.
+
+```picture
+boxes a-so
+```
+
+Hindi tama. May **2 pantig** ang **aso**.
 
 ## Practice
 

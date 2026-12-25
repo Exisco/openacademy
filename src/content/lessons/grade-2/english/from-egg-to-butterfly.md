@@ -1,6 +1,6 @@
 ---
 plan: from-egg-to-butterfly
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -40,17 +40,51 @@ Now look for **details**. Details are small pieces of information. Ask: Who? Wha
 
 ## Worked examples
 
+### Example 1
+
 **Where does the mother lay the egg?**
 
 Go back to the text. Look for the word **egg**: "The mother lays the egg on a leaf."
 
 The answer is **on a leaf**.
 
+### Example 2
+
 **What happens after the egg?**
 
 Look for the word **Next**: "Next, a caterpillar comes out of the egg."
 
 The words **next**, **then** and **last** tell us the order.
+
+### Example 3
+
+**When does the butterfly fly away?**
+
+Look for the word **flies**: "It waits for them to dry. Then it flies away!"
+
+It flies **after its wings dry**.
+
+### Example 4
+
+Read this new text.
+
+> A hen sits on her eggs to keep them warm. After about three weeks, the chicks come out. They can walk on the same day.
+
+**Why does the hen sit on her eggs?**
+
+Look for the word **sits**: "A hen sits on her eggs to keep them warm."
+
+The answer is **to keep them warm**.
+
+### Example 5
+
+Go back to the text about the hen.
+
+**When do the chicks come out?**
+
+The question asks **when**, so look for a time: "After about three weeks, the chicks come out."
+
+The answer is **after about three weeks**.
 
 ## Practice
 

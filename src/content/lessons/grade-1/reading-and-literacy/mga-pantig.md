@@ -1,6 +1,6 @@
 ---
 plan: mga-pantig
-minutes: 15
+minutes: 20
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -36,6 +36,8 @@ Ang **pantig** ay bahagi ng salita.
 
 ## Worked examples
 
+### Halimbawa 1
+
 Subukan natin ang **bituin**.
 
 ```picture
@@ -49,6 +51,66 @@ boxes bi-tu-in
 ```
 
 Tatlong palakpak. May **3 pantig** ang **bituin**.
+
+### Halimbawa 2
+
+Subukan natin ang **isda**.
+
+```picture
+words fish
+```
+
+Pumalakpak: is, da.
+
+```picture
+boxes is-da
+```
+
+Dalawang palakpak. May **2 pantig** ang **isda**.
+
+### Halimbawa 3
+
+Subukan natin ang **araw**.
+
+```picture
+words sun
+```
+
+Pumalakpak: a, raw.
+
+```picture
+boxes a-raw
+```
+
+Dalawang palakpak. May **2 pantig** ang **araw**.
+
+### Halimbawa 4
+
+Subukan natin ang mahabang salita: **paruparo**.
+
+```picture
+words butterfly
+```
+
+Pumalakpak: pa, ru, pa, ro.
+
+```picture
+boxes pa-ru-pa-ro
+```
+
+Apat na palakpak. May **4 na pantig** ang **paruparo**.
+
+### Halimbawa 5
+
+Sabi ni Ben, may 2 pantig ang **halaman**. **Tama ba siya?**
+
+Pumalakpak tayo: ha, la, man.
+
+```picture
+boxes ha-la-man
+```
+
+Tatlong palakpak! Hindi 2. May **3 pantig** ang **halaman**.
 
 ## Practice
 

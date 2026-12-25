@@ -1,6 +1,6 @@
 ---
 plan: skip-counting
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -44,7 +44,9 @@ Skip counting is faster than counting one by one.
 
 ## Worked examples
 
-Rosa has 4 bags. Each bag has 5 calamansi. How many calamansi in all?
+### Example 1
+
+Rosa has 4 bags. Each bag has 5 calamansi. **How many calamansi in all?**
 
 Count by 5s, one jump for each bag: 5, 10, 15, 20.
 
@@ -53,6 +55,48 @@ jumps 5 20
 ```
 
 Rosa has **20** calamansi.
+
+### Example 2
+
+There are 7 bicycles. Each bicycle has 2 wheels. **How many wheels in all?**
+
+Count by 2s, one jump for each bicycle: 2, 4, 6, 8, 10, 12, 14.
+
+```picture
+jumps 2 14
+```
+
+There are **14** wheels.
+
+### Example 3
+
+There are 3 boxes. Each box has 10 crayons. **How many crayons in all?**
+
+Count by 10s, one jump for each box: 10, 20, 30.
+
+There are **30** crayons.
+
+### Example 4
+
+**What number is missing?** 45, 50, ___, 60
+
+First, find the jump. From 45 to 50 is 5. We are counting by 5s.
+
+50 and 5 more is **55**.
+
+### Example 5
+
+**Count by 100s from 500 to 900.**
+
+Only the hundreds change: 500, 600, 700, 800, 900.
+
+### Example 6
+
+Ben counts by 10s: 10, 20, 30, 50, 60. **Is he right?**
+
+Look at each jump. From 30 to 50 is 20. That jump is too big!
+
+Ben skipped **40**. The right way is 10, 20, 30, 40, 50, 60.
 
 ## Practice
 

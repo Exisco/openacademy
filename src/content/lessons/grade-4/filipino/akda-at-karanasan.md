@@ -1,6 +1,6 @@
 ---
 plan: akda-at-karanasan
-minutes: 25
+minutes: 30
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -56,6 +56,8 @@ Maaari mong gamitin ito: "Naalala ko noong ___. Katulad ito ng kuwento dahil ___
 
 ## Worked examples
 
+### Halimbawa 1
+
 Tingnan ang sagot ng dalawang bata.
 
 **Nilo:** "Naalala ko noong pinagtawanan ko ang pinsan kong mabagal magbasa. Siya pala ang makapag-aayos ng sira kong laruan. Katulad ito ng kuwento dahil may kakayahan siyang hindi ko agad nakita."
@@ -65,6 +67,38 @@ Tingnan ang sagot ng dalawang bata.
 **Alin ang nag-uugnay sa kaisipan?** Ang kay Nilo. Ipinaliwanag niya kung paano naging katulad ng kuwento ang karanasan niya.
 
 Totoo ang sinabi ni Tess, pero tungkol lang ito sa hayop. Wala pa rito ang kaisipan.
+
+### Halimbawa 2
+
+**Lea:** "Naalala ko noong hindi ko mabuksan ang garapon. Ang bunso kong kapatid ang nakaisip na balutin ng tela ang takip. Katulad ito ng kuwento dahil may naisip siyang hindi ko naisip."
+
+**Naiugnay ba ni Lea ang kaisipan?** Oo. Sinabi niya ang nangyari, at ipinaliwanag niya pagkatapos ng salitang "dahil" kung paano ito naging katulad ng kuwento.
+
+### Halimbawa 3
+
+**Ben:** "Naalala ko noong nadapa ako sa putik."
+
+**Ano ang kulang?** Wala pa ang kaisipan. Katulad lang ito ng nangyari kay Maya.
+
+**Paano ito bubuuin?** "Naalala ko noong nadapa ako sa putik. Tinulungan ako ng kaklase kong lagi kong tinutukso. Katulad ito ng kuwento dahil natutuhan kong huwag maliitin ang iba."
+
+### Halimbawa 4
+
+Basahin ang isa pang maikling pabula.
+
+> Malakas tumalon si Palaka. "Ang liit mo naman," sabi niya kay Langgam. Isang araw, nahulog ang pagkain ni Palaka sa makitid na butas. Hindi siya magkasya roon. Pumasok si Langgam at inilabas ang pagkain.
+
+**Ano ang kaisipan?** Tanungin ang sarili: Ano ang nagbago sa tingin natin kay Langgam?
+
+Maliit siya, pero nagawa niya ang hindi kaya ni Palaka. Ang kaisipan: **May nagagawa ang maliliit na hindi kaya ng malalaki.**
+
+### Halimbawa 5
+
+**Iugnay ang pabula nina Palaka at Langgam sa sariling karanasan.**
+
+**Karla:** "Naalala ko noong nahulog ang susi namin sa ilalim ng kabinet. Ako ang pinakamaliit sa pamilya, kaya kamay ko lang ang nagkasya roon. Katulad ito ng kuwento dahil nakatulong ang pagiging maliit ko."
+
+Mahusay ito dahil may **nangyari**, at may **dahilan** kung bakit ito katulad ng pabula.
 
 ## Practice
 

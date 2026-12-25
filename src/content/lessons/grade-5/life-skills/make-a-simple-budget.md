@@ -1,6 +1,6 @@
 ---
 plan: make-a-simple-budget
-minutes: 25
+minutes: 30
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -32,6 +32,8 @@ If the needs cost more than you have, the plan still helps. It shows the problem
 
 ## Worked examples
 
+### Example 1
+
 A class has 500 pesos for a small Buwan ng Wika program. They write:
 
 | Item | Need or want | Cost |
@@ -48,6 +50,50 @@ A class has 500 pesos for a small Buwan ng Wika program. They write:
 They can buy the snacks but not the balloons. They decide to make paper flowers instead.
 
 **Check:** 270 + 50 + 180 = 500 pesos.
+
+### Example 2
+
+Ben has 100 pesos for two school days. He needs 40 pesos for fare and 35 pesos for lunch.
+
+**Needs:** 40 + 35 = 75 pesos. **Left:** 100 − 75 = 25 pesos.
+
+**Savings:** 10 pesos. **Left for wants:** 25 − 10 = 15 pesos.
+
+**Check:** 75 + 10 + 15 = 100 pesos.
+
+### Example 3
+
+Ben's fare goes up from 40 to 50 pesos. **How does his plan change?**
+
+**New needs:** 50 + 35 = 85 pesos. **Left:** 100 − 85 = 15 pesos.
+
+He still saves 10 pesos, so he has 15 − 10 = 5 pesos for wants.
+
+When a need costs more, the **wants** get smaller first.
+
+### Example 4
+
+Mara has 150 pesos. She needs 90 pesos for project materials and 80 pesos for fare. **Does she have enough?**
+
+**Needs:** 90 + 80 = 170 pesos. That is 170 − 150 = 20 pesos more than she has.
+
+**What can she do?** She shares a bottle of glue with a classmate, so her materials cost only 65 pesos.
+
+**New needs:** 65 + 80 = 145 pesos. Now she has enough, with 5 pesos left.
+
+### Example 5
+
+**Find the mistake.** Leo has 300 pesos. This is his plan:
+
+| Part | Amount |
+| --- | --- |
+| Needs | 180 pesos |
+| Savings | 50 pesos |
+| Wants | 90 pesos |
+
+**Check:** 180 + 50 + 90 = 320 pesos. That is 20 pesos more than he has.
+
+**Fix it.** He lowers his wants from 90 to 70 pesos: 180 + 50 + 70 = 300 pesos. Now the plan works.
 
 ## Practice
 

@@ -1,6 +1,6 @@
 ---
 plan: shapes-around-us
-minutes: 15
+minutes: 20
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -40,7 +40,9 @@ A shape can be big or small. A shape can turn. It is still the same shape!
 
 ## Worked examples
 
-Look at this shape. Count the sides: 1, 2, 3.
+### Example 1
+
+**What shape is this?** Count the sides: 1, 2, 3.
 
 ```picture
 shapes triangle-turned
@@ -48,13 +50,47 @@ shapes triangle-turned
 
 It has 3 sides. It is a **triangle**. It just turned!
 
-Now look at this one. Count the sides: 1, 2, 3, 4.
+### Example 2
+
+**What shape is this?** Count the sides: 1, 2, 3, 4.
 
 ```picture
 shapes square-turned
 ```
 
 It has 4 sides, all the same length. It is a **square**.
+
+### Example 3
+
+**What shape is this?** Count the sides: 1, 2, 3, 4.
+
+```picture
+shapes rectangle-tall
+```
+
+2 sides are long. 2 sides are short. It is a **rectangle**. It is standing up!
+
+### Example 4
+
+**Is this a triangle?**
+
+```picture
+shapes circle
+```
+
+It is round. It has no straight sides. It is **not** a triangle. It is a circle.
+
+### Example 5
+
+**What shapes can you find in the house?**
+
+```picture
+words house
+```
+
+Look at the roof. It has 3 sides. It is a **triangle**.
+
+Look at the door. It has 2 long sides and 2 short sides. It is a **rectangle**.
 
 ## Practice
 

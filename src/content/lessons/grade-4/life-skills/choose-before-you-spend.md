@@ -1,6 +1,6 @@
 ---
 plan: choose-before-you-spend
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -31,6 +31,8 @@ A cheaper thing is not always the better choice. A thing that costs more is not 
 
 ## Worked examples
 
+### Example 1
+
 Carlo has 50 pesos. His pencil is almost used up, and he has a class tomorrow. He sees these at the store:
 
 | Item | Price |
@@ -41,9 +43,42 @@ Carlo has 50 pesos. His pencil is almost used up, and he has a class tomorrow. H
 
 **Can he buy the toy ring and the pencil?** 45 + 12 = 57. No, that is more than 50 pesos.
 
+### Example 2
+
+Look at Carlo's list again.
+
 **What does he need?** He needs the pencil for class.
 
 **What can he do?** He can buy the pencil and the biscuit. 12 + 10 = 22, so he keeps 28 pesos. He can save it for the ring if he still wants it next week.
+
+### Example 3
+
+Liza sees a new bag for 150 pesos. Her old bag is strong, but its zipper is broken. A repair costs 30 pesos.
+
+**Does she have something like it already?** Yes. It can be fixed.
+
+**How much does she keep if she repairs it?** 150 − 30 = 120. She keeps **120 pesos**, and she still has a good bag.
+
+### Example 4
+
+Slippers A cost 40 pesos and last 2 months. Slippers B cost 90 pesos and last 6 months.
+
+**Which costs less for 6 months?**
+
+- A: she needs 3 pairs. 3 × 40 = 120 pesos.
+- B: she needs 1 pair. That is 90 pesos.
+
+**Slippers B** cost more today, but less over 6 months. If she has only 40 pesos now, A may still be the right choice.
+
+### Example 5
+
+Ben has 35 pesos. He wants a comic book that costs 35 pesos. He also likes ice candy, which costs 10 pesos.
+
+**What will he give up if he buys ice candy for 3 days?**
+
+3 × 10 = 30, and 35 − 30 = 5. He will have only 5 pesos left, so he gives up the **comic book** for now.
+
+Either choice can be all right. What matters is that Ben knows what he is giving up.
 
 ## Practice
 

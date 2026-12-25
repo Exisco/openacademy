@@ -1,6 +1,6 @@
 ---
 plan: the-broken-pot
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -46,13 +46,49 @@ Together, they put the plant in an old can.
 
 ## Worked examples
 
-Let's answer the first question.
+### Example 1
+
+Let's answer a question about the story.
 
 **What hit the pot?**
 
 Look back at the story. Find: "The ball hits Tita Rosa's flower pot."
 
 The answer is **the ball**.
+
+### Example 2
+
+**Migo could say that the cat did it. Is that the truth?**
+
+Look back at the story. The ball broke the pot, not the cat.
+
+It is **not** the truth. So Migo does not say it.
+
+### Example 3
+
+Read this.
+
+> Ana finds a pencil on the floor. It is not hers. "Whose pencil is this?" she asks.
+
+**Is Ana honest?** Yes. She does not say that the pencil is hers.
+
+### Example 4
+
+Read this.
+
+> "Who ate the last banana?" asks Nanay. "I did, Nanay," says Lito.
+
+**Is Lito honest?** Yes. He tells what he really did.
+
+### Example 5
+
+Read this.
+
+> Dina did not do her homework. "I lost it," she tells her teacher.
+
+**Is Dina honest?** No. She did not lose it.
+
+**What could she say?** "I did not do it, Ma'am. I'm sorry. I will do it today."
 
 ## Practice
 
