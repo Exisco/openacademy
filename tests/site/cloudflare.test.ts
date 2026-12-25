@@ -39,7 +39,7 @@ it('an address without its last slash goes to the page', async () => {
 it.each(['/no-such-page/', '/no-such-page', '/lessons/no-such-lesson/'])('%s says that the page is missing', async (address) => {
   const answer = await get(address);
   expect(answer.status).toBe(404);
-  expect(await answer.text()).toContain("We can't find that page");
+  expect(await answer.text()).toContain("Let's find your lesson");
 });
 
 it('keeps styles, scripts and fonts on the device, but asks for a fresh page each time', async () => {

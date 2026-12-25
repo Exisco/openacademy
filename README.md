@@ -216,6 +216,10 @@ An exam tests one lesson, whose competency is in the catalogue. Each concept in 
 - Follow the wording of the questions already there. For most mathematics and word exams, `tests/work-out-answers.ts` then works the answer out by itself and catches a wrong key.
 - To add questions, put them after the others in their concept. Don't reword one that children have answered unless it is wrong, because its totals start again.
 
+### Word things positively
+
+On pages for pupils and parents, say what is there or what comes next, not what is missing: "Ready for a teacher's review", not "No teacher has checked it yet". Never hide a fact to sound positive. A page must still say that AI drafted it and that a teacher's review is still to come. Safety warnings, privacy and legal facts keep their exact meaning.
+
 ### Review a lesson and its exam
 
 Every reviewer uses the same one-page checklist, at `/review-checklist/` (`src/pages/review-checklist.astro`). Choose a teacher who knows the grade, subject and language, and who isn't the writer or from the writer's school.
@@ -228,7 +232,7 @@ The reviewer gives the lesson and the exam a result each:
 | Send back | Get the changes made. Ask the reviewer to look again if they want to |
 | Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
 
-A lesson or exam says "not yet reviewed" until its own file names at least one reviewer:
+A lesson or exam says "ready for a teacher's review" until its own file names at least one reviewer:
 
 ```yaml
 review:
@@ -253,7 +257,7 @@ The first three can't see each other's answers, and none of them sees how the le
 
 The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. A new push is checked again, and only changed lessons are read again. A person still merges.
 
-It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "not yet reviewed", and no AI may be added to a lesson's `reviewers`.
+It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "ready for a teacher's review", and no AI may be added to a lesson's `reviewers`.
 
 To turn it on, once:
 

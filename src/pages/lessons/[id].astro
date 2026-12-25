@@ -42,8 +42,8 @@ const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
-  ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Walang boses na Filipino ang device na ito, kaya hindi nito mababasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Hindi mabasa nang malakas ang aralin ngayon. Subukan ulit.' }
-  : { show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device has no English voice, so it can't read the lesson aloud.", install: '', failed: "We can't read the lesson aloud right now. Try again." };
+  ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Kailangan ng device na ito ng boses na Filipino para mabasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Huminto ang pagbasa nang malakas. Subukan ulit.' }
+  : { show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device needs an English voice to read the lesson aloud.", install: '', failed: "Reading aloud has stopped. Try again." };
 const exam = await examForLesson(plan.id);
 const takeExam = plan.language === 'fil' ? 'Subukan ang pagsusulit' : level.reading === 'early' ? 'Try the practice exam' : 'Take the practice exam';
 const named = nameCredits(facts, await getContributors());
@@ -100,7 +100,7 @@ const reviewed = facts.review.status === 'approved';
 
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
-      <CreditRows {...named} what="lesson" />
+      <CreditRows {...named} />
       <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, language)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd><span lang={competencyLanguage(plan)}>{plan.competency.text}</span> <span class="text-ink-3">{basisIn(language, plan)}</span></dd></div>
       {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}

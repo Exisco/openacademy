@@ -1,32 +1,30 @@
 ---
-/** Says plainly that Mulat, our AI helper, drafted this page and whether a teacher has checked it. */
+/** Says plainly that Mulat, our AI helper, drafted this page, and whether a teacher has checked it or still will. */
 import type { Contributor } from '../contributors/credits';
 import type { SiteLanguage } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
 interface Props { author: Contributor; review: Credits['review']; what: 'lesson' | 'exam'; language: SiteLanguage; class?: string }
 const { author: { name }, review, what, language, class: extra } = Astro.props;
 const checked = review.status === 'approved';
+const lesson = what === 'lesson';
 const words = {
   en: {
-    who: `${name} is an AI helper, not a person.`,
-    did: what === 'lesson' ? `${name} wrote this lesson.` : `${name} wrote these questions and answers.`,
-    check: what === 'lesson'
-      ? checked ? 'A teacher has checked it.' : 'No teacher has checked it yet.'
-      : checked ? 'A teacher has checked them.' : 'No teacher has checked them yet.',
+    who: `${name}, our AI helper, drafted ${lesson ? 'this lesson' : 'these questions and answers'}.`,
+    check: lesson
+      ? checked ? 'A teacher has checked it.' : "It is ready for a teacher's review."
+      : checked ? 'A teacher has checked them.' : "They are ready for a teacher's review.",
   },
   fil: {
-    who: `AI helper si ${name}, hindi tao.`,
-    did: what === 'lesson' ? `Si ${name} ang sumulat ng araling ito.` : `Si ${name} ang sumulat ng mga tanong at sagot na ito.`,
-    check: checked ? 'Nasuri na ito ng isang guro.' : 'Hindi pa ito nasusuri ng isang guro.',
+    who: `Si ${name}, ang aming AI helper, ang gumawa ng draft ng ${lesson ? 'araling ito' : 'mga tanong at sagot na ito'}.`,
+    check: checked ? 'Nasuri na ito ng isang guro.' : 'Handa na ito para sa pagsusuri ng isang guro.',
   },
   ceb: {
-    who: `AI helper si ${name}, dili tawo.`,
-    did: what === 'lesson' ? `Si ${name} ang nagsulat niining leksyona.` : `Si ${name} ang nagsulat niining mga pangutana ug tubag.`,
-    check: checked ? 'Nasusi na kini sa usa ka magtutudlo.' : 'Wala pa kini masusi sa usa ka magtutudlo.',
+    who: `Si ${name}, ang among AI helper, ang naghimo sa draft niining ${lesson ? 'leksyona' : 'mga pangutana ug tubag'}.`,
+    check: checked ? 'Nasusi na kini sa usa ka magtutudlo.' : 'Andam na kini para sa pagsusi sa usa ka magtutudlo.',
   },
 }[language];
 ---
 <div class:list={['drafter', extra]} lang={language}>
   <img src="/mulat.svg" width="120" height="120" alt="" />
-  <p><strong>{words.who}</strong> {words.did} {words.check}</p>
+  <p><strong>{words.who}</strong> {words.check}</p>
 </div>

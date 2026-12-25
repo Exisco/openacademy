@@ -280,7 +280,7 @@ export function report(results: UnitResult[], changed: string[]): string {
   };
   return [
     `## AI check: ${outcome === 'request-changes' ? `${count} ${count === 1 ? 'thing' : 'things'} to fix` : outcome === 'approve' ? 'approved' : 'nothing to fix in the lessons'}`,
-    `Three AI checkers read ${results.length} ${results.length === 1 ? 'lesson or exam' : 'lessons and exams'}, and one worked out every exam answer without the key. **This is not a teacher's review.** The pages keep saying "not yet reviewed" until a teacher has checked them.`,
+    `Three AI checkers read ${results.length} ${results.length === 1 ? 'lesson or exam' : 'lessons and exams'}, and one worked out every exam answer without the key. **This is not a teacher's review.** The pages keep saying "ready for a teacher's review" until a teacher has checked them.`,
     ...(outcome === 'comment' && other.length ? [`Not approved, because this pull request also changes files that the AI didn't check: ${other.slice(0, 10).map((p) => `\`${p}\``).join(', ')}${other.length > 10 ? ` and ${other.length - 10} more` : ''}.`] : []),
     ...group('Must fix', stops),
     ...group('Notes', (f) => f.severity === 'note'),
