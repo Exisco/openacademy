@@ -60,7 +60,7 @@ Press it. It goes in easily, so it is **soft**. Look at it. It does not gleam, s
 
 **A rubber band**
 
-Pull it gently. It gets longer. Let go slowly. It goes back to its size. It is **stretchable**.
+Pull it gently. It gets longer. Let go slowly. It goes back to its old size. It is **stretchable**.
 
 ### Example 4
 

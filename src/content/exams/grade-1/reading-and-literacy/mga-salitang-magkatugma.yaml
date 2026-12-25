@@ -9,126 +9,166 @@ concepts:
   - name: "Hanapin ang katugma"
     questions:
       - ask: "Alin ang katugma ng **araw**?"
+        level: easy
         choices: ["bahay", "ulan", "ilaw"]
         answer: "ilaw"
         why: "Pareho ang dulo ng araw at ilaw: aw."
       - ask: "Alin ang katugma ng **palay**?"
+        level: easy
         choices: ["gulay", "ulap", "tubig"]
         answer: "gulay"
         why: "Pareho ang dulo ng palay at gulay: ay."
       - ask: "Alin ang katugma ng **dahon**?"
+        level: easy
         choices: ["kahon", "puno", "dagat"]
         answer: "kahon"
         why: "Pareho ang dulo ng dahon at kahon: on."
       - ask: "Alin ang katugma ng **aso**?"
+        level: easy
         choices: ["baso", "mesa", "ahas"]
         answer: "baso"
         why: "Pareho ang dulo ng aso at baso: so."
       - ask: "Alin ang katugma ng **bola**?"
+        level: easy
         choices: ["lobo", "bibe", "kola"]
         answer: "kola"
         why: "Pareho ang dulo ng bola at kola: la."
       - ask: "Alin ang katugma ng **bulaklak**?"
+        level: hard
         choices: ["pakpak", "bulate", "bahay"]
         answer: "pakpak"
         why: "Pareho ang dulo ng bulaklak at pakpak: ak."
       - ask: "Alin ang katugma ng **gulong**?"
+        level: hard
         choices: ["buhok", "gulay", "talong"]
         answer: "talong"
         why: "Pareho ang dulo ng gulong at talong: ong."
       - ask: "Alin ang katugma ng **baboy**?"
+        level: hard
         choices: ["baka", "damit", "kahoy"]
         answer: "kahoy"
         why: "Pareho ang dulo ng baboy at kahoy: oy."
       - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Masarap ang tinapay,\n>\n> hinog na ang palay."
+        level: hard
         choices: ["masarap at hinog", "hinog at palay", "tinapay at palay"]
         answer: "tinapay at palay"
         why: "Pareho ang dulo ng tinapay at palay: ay."
       - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Naligo sa ulan,\n>\n> nadulas sa daan."
+        level: hard
         choices: ["ulan at daan", "naligo at daan", "nadulas at ulan"]
         answer: "ulan at daan"
         why: "Pareho ang dulo ng ulan at daan: an."
+      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Malinaw ang tubig,\n>\n> basa ang sahig."
+        level: hard
+        choices: ["malinaw at basa", "basa at tubig", "tubig at sahig"]
+        answer: "tubig at sahig"
+        why: "Ang tubig at sahig ay parehong nagtatapos sa ig."
+      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Nakadapo ang ibon,\n>\n> nalaglag ang dahon."
+        level: hard
+        choices: ["nalaglag at ibon", "ibon at dahon", "nakadapo at dahon"]
+        answer: "ibon at dahon"
+        why: "Ang ibon at dahon ay parehong nagtatapos sa on."
   - name: "Alin ang naiiba?"
     questions:
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: easy
         choices: ["mais", "kamatis", "papel"]
         answer: "papel"
         why: "Ang kamatis at mais ay nagtatapos sa is. Iba ang papel."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
-        choices: ["balon", "damit", "talon"]
-        answer: "damit"
-        why: "Ang talon at balon ay nagtatapos sa on. Iba ang damit."
+        level: hard
+        choices: ["talong", "talon", "balon"]
+        answer: "talong"
+        why: "Ang talon at balon ay nagtatapos sa on. Ang talong ay nagtatapos sa ong."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
-        choices: ["pinto", "kamay", "kulay"]
-        answer: "pinto"
-        why: "Ang kulay at kamay ay nagtatapos sa ay. Iba ang pinto."
+        level: hard
+        choices: ["kulay", "kamay", "kama"]
+        answer: "kama"
+        why: "Ang kulay at kamay ay nagtatapos sa ay. Pareho ang simula ng kama at kamay, pero iba ang dulo."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: hard
         choices: ["sapatos", "kalabaw", "sabaw"]
         answer: "sapatos"
         why: "Ang sabaw at kalabaw ay nagtatapos sa aw. Iba ang sapatos."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
-        choices: ["buwan", "ulan", "bulaklak"]
-        answer: "bulaklak"
-        why: "Ang ulan at buwan ay nagtatapos sa an. Iba ang bulaklak."
+        level: hard
+        choices: ["ulan", "ulap", "buwan"]
+        answer: "ulap"
+        why: "Ang ulan at buwan ay nagtatapos sa an. Pareho ang simula ng ulap at ulan, pero iba ang dulo."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: easy
         choices: ["buhok", "salamin", "ngipin"]
         answer: "buhok"
         why: "Ang salamin at ngipin ay nagtatapos sa in. Iba ang buhok."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: hard
         choices: ["saging", "sabon", "singsing"]
         answer: "sabon"
         why: "Ang saging at singsing ay nagtatapos sa ing. Iba ang sabon."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: easy
         choices: ["mesa", "kahoy", "apoy"]
         answer: "mesa"
         why: "Ang apoy at kahoy ay nagtatapos sa oy. Iba ang mesa."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: easy
         choices: ["bubong", "ilong", "sanga"]
         answer: "sanga"
         why: "Ang bubong at ilong ay nagtatapos sa ong. Iba ang sanga."
       - ask: "Alin ang **hindi** katugma ng dalawa?"
+        level: easy
         choices: ["isda", "bulaklak", "pakpak"]
         answer: "isda"
         why: "Ang pakpak at bulaklak ay nagtatapos sa ak. Iba ang isda."
   - name: "Buuin ang tugma"
     questions:
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Tumatakbo ang **aso**,\n>\n> natumba ang ___."
+        level: easy
         choices: ["baso", "tubig", "gatas"]
         answer: "baso"
         why: "Magkatugma ang aso at baso."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Nahulog ang **dahon**,\n>\n> pumasok sa ___."
+        level: easy
         choices: ["bahay", "kahon", "sapatos"]
         answer: "kahon"
         why: "Magkatugma ang dahon at kahon."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Mainit ang **sabaw**,\n>\n> maliwanag ang ___."
+        level: hard
         choices: ["buwan", "apoy", "ilaw"]
         answer: "ilaw"
         why: "Magkatugma ang sabaw at ilaw."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Umuwi na sa **bahay**,\n>\n> naghugas ng ___."
+        level: hard
         choices: ["baso", "plato", "kamay"]
         answer: "kamay"
         why: "Magkatugma ang bahay at kamay."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Maliwanag ang **buwan**,\n>\n> wala nang ___."
+        level: hard
         choices: ["ulap", "ulan", "hangin"]
         answer: "ulan"
         why: "Magkatugma ang buwan at ulan."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Ubos na ang **mais**,\n>\n> kunin ang ___."
+        level: easy
         choices: ["tubig", "plato", "walis"]
         answer: "walis"
         why: "Magkatugma ang mais at walis."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Umiikot ang **gulong**,\n>\n> nadaanan ang ___."
+        level: easy
         choices: ["talong", "plato", "bola"]
         answer: "talong"
         why: "Magkatugma ang gulong at talong."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Umakyat sa **bundok**,\n>\n> may dalang ___."
+        level: easy
         choices: ["palayok", "payong", "tubig"]
         answer: "palayok"
         why: "Magkatugma ang bundok at palayok."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Nagdala ng **kahoy**,\n>\n> si Nanay ang nagsindi ng ___."
+        level: hard
         choices: ["ilaw", "kandila", "apoy"]
         answer: "apoy"
         why: "Magkatugma ang kahoy at apoy."
       - ask: "Aling salita ang bubuo sa tugma?\n\n> Nakasabit ang **payong**,\n>\n> tumutulo ang ___."
+        level: hard
         choices: ["bubong", "kisame", "gripo"]
         answer: "bubong"
         why: "Magkatugma ang payong at bubong."

@@ -36,12 +36,12 @@ Tunog ang ginagamit natin kapag nagbabasa.
 | --- | --- | --- |
 | A | /a/ | araw |
 | B | /b/ | bahay |
-| K | /k/ | kamay |
 | D | /d/ | daga |
 | E | /e/ | elepante |
 | G | /g/ | gatas |
 | H | /h/ | halaman |
 | I | /i/ | itlog |
+| K | /k/ | kamay |
 | L | /l/ | lapis |
 | M | /m/ | mangga |
 | N | /n/ | nanay |
@@ -57,7 +57,7 @@ Tunog ang ginagamit natin kapag nagbabasa.
 
 Isinusulat ang **NG** gamit ang N at G, pero **isang titik** lang ito. Isa rin ang tunog nito.
 
-Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang sa mga pangalan at hiram na salita.
+Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang sa mga pangalan at hiram na salita. Ang **hiram na salita** ay salitang galing sa ibang wika, gaya ng **zoo**.
 
 | Titik | Tunog | Halimbawa |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang 
 | V | /v/ | Vigan |
 | Z | /z/ | zoo |
 
-Walang iisang tunog ang **C**, **Q** at **X**. Nakadepende ito sa salita.
+Walang iisang tunog ang **C**, **Q** at **X**. Nakadepende ito sa salita. Halimbawa, ang tunog ng C ay /k/ sa **Carlo**, pero /s/ sa **Celia**. Ang tunog ng Q ay /k/ sa **Quezon**. Ang tunog ng X ay /ks/ sa **Alex**.
 
 ## Worked examples
 
