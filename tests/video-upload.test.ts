@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
 const client = { id: 'an-id', secret: 'a-secret' };
@@ -31,18 +31,9 @@ describe('what YouTube is told', () => {
     expect(details.snippet.description).toMatch(/^We tell which has more\.\n\n.*https:\/\/example\.org\/lessons\/which-has-more\/\n\n.*Mulat/);
   });
   it.each(plannedLessons.map((p) => p.id))('has a title that fits for %s', (id) => {
-    for (const kind of ['youtube', 'short'] as const) {
-      const { snippet } = describeVideo(id, 'x < y', 'https://example.org', 'OpenAcademy', kind);
-      expect(snippet.title.length).toBeLessThanOrEqual(100);
-      expect(snippet.title + snippet.description).not.toMatch(/[<>]/);
-    }
-  });
-  it('is a Short when it is upright, and says so in the title', () => {
-    expect([kindOf(1920, 1080, 57), kindOf(1080, 1920, 57), kindOf(1080, 1080, 180)]).toEqual(['youtube', 'short', 'short']);
-    expect(() => kindOf(1080, 1920, 181)).toThrow('three minutes');
-    const short = describeVideo('which-has-more', 'Text', 'https://example.org', 'OpenAcademy', 'short');
-    expect(short.snippet.title).toBe('Which has more? | Grade 1 Mathematics #Shorts');
-    expect(short.status).toEqual(details.status);
+    const { snippet } = describeVideo(id, 'x < y', 'https://example.org', 'OpenAcademy');
+    expect(snippet.title.length).toBeLessThanOrEqual(100);
+    expect(snippet.title + snippet.description).not.toMatch(/[<>]/);
   });
 });
 
@@ -73,14 +64,15 @@ describe('uploading', () => {
 
 describe('signing in', () => {
   const reply = (body: object, status?: number) => (async () => json(body, status)) as unknown as typeof fetch;
-  it('asks to manage videos, and lets you pick another account', () => {
+  const scope = scopes.join(' ');
+  it('asks to upload and to read, and lets you pick another account', () => {
     const asked = new URL(signInUrl(client, 'http://127.0.0.1:1234', 'state', 'challenge')).searchParams;
     expect(Object.fromEntries(asked)).toMatchObject({ scope, state: 'state', code_challenge_method: 'S256', access_type: 'offline', prompt: 'select_account consent' });
     expect(asked.has('client_secret')).toBe(false);
   });
-  it('needs that permission, and says when to sign in again', async () => {
+  it('needs the box ticked, and says when to sign in again', async () => {
     expect(await finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope, refresh_token: 'lasting' }))).toBe('lasting');
-    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: 'openid', refresh_token: 'lasting' }))).rejects.toThrow('no permission');
+    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: scopes[0], refresh_token: 'lasting' }))).rejects.toThrow('Both boxes');
     await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow('npm run video -- login');
   });
   it('takes only the file of a desktop client', () => {
@@ -119,35 +111,11 @@ describe('the thumbnail', () => {
   });
 });
 
-describe('making a video public', () => {
-  const had = { privacyStatus: 'unlisted', embeddable: true, license: 'youtube', publicStatsViewable: true, madeForKids: true, uploadStatus: 'processed' };
-  const publish = async (...answers: Response[]) => {
-    const asked: RequestInit[] = [];
-    await publishVideo('AbCdEfGh123', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
-    return asked;
-  };
-  it('changes who can see it and keeps the rest, since YouTube resets what is left out', async () => {
-    const asked = await publish(json({ items: [{ status: had }] }), json({ status: { privacyStatus: 'public', selfDeclaredMadeForKids: true } }));
-    expect(asked[1].method).toBe('PUT');
-    expect(JSON.parse(asked[1].body as string)).toEqual({
-      id: 'AbCdEfGh123',
-      status: { privacyStatus: 'public', selfDeclaredMadeForKids: true, embeddable: true, license: 'youtube', publicStatsViewable: true },
-    });
-  });
-  it('says so when it did not work', async () => {
-    await expect(publish(json({ items: [] }))).rejects.toThrow('no video');
-    await expect(publish(json({ items: [{ status: had }] }), json({ status: had }))).rejects.toThrow('YouTube Studio');
-    await expect(publish(json({ error: { errors: [{ reason: 'insufficientPermissions' }] } }, 403))).rejects.toThrow('npm run video -- login');
-  });
-});
-
 it('names the video in the lesson and changes nothing else', () => {
   const lesson = readFileSync('src/content/lessons/grade-1/mathematics/count-to-100.md', 'utf8');
   const added = addVideo(lesson, '-bCdEfGh_23');
   expect([hasVideo(lesson), hasVideo(added)]).toEqual([false, true]);
   expect([videoOf(lesson), videoOf(added)]).toEqual([undefined, '-bCdEfGh_23']);
   expect(added.replace('youtube: "-bCdEfGh_23"\n', '')).toBe(lesson);
-  const both = addVideo(added, 'ShortShort1', 'short');
-  expect([videoOf(both), videoOf(both, 'short'), hasVideo(added, 'short')]).toEqual(['-bCdEfGh_23', 'ShortShort1', false]);
   expect(() => addVideo(lesson, 'short')).toThrow('short');
 });
