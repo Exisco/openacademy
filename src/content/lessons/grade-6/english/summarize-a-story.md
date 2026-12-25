@@ -95,7 +95,7 @@ Mabini Street won second place. But the following week, children from the other 
 - **So what did she do?** She told the story from memory.
 - **How did it end?** Her brother fell asleep.
 
-> Nita wanted to read to her little brother, but the power went out. She told him the story from memory until he fell asleep.
+> Nita planned to read her brother a story, but the power went out. She told it from memory instead, and he fell asleep.
 
 ### Example 4
 

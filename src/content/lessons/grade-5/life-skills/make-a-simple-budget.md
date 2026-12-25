@@ -30,6 +30,8 @@ To make one:
 
 If the needs cost more than you have, the plan still helps. It shows the problem early, so you can look for a lower price, share the cost or ask for help.
 
+A good buy leaves more money for the rest of your plan. A bigger pack is a good buy only if it costs less for the same amount, you will use it all, and you can pay for it now.
+
 ## Worked examples
 
 ### Example 1
@@ -82,6 +84,14 @@ Mara has 150 pesos. She needs 90 pesos for project materials and 80 pesos for fa
 **New needs:** 65 + 80 = 145 pesos. Now she has enough, with 5 pesos left.
 
 ### Example 5
+
+Ben's family needs shampoo. A small bottle holds 100 mL and costs 25 pesos. A big one holds 200 mL and costs 40 pesos. **Which gives more shampoo for each peso?**
+
+Find the cost of the same amount. Two small bottles hold 200 mL and cost 2 × 25 = 50 pesos. The big bottle holds 200 mL and costs 40 pesos.
+
+The **big bottle** gives more for each peso. It saves 50 − 40 = 10 pesos, if the family will use it all.
+
+### Example 6
 
 **Find the mistake.** Leo has 300 pesos. This is his plan:
 

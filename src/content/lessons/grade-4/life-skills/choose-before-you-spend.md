@@ -59,7 +59,7 @@ Look at Carlo's list again. He has 50 pesos, and his pencil is almost used up.
 
 ### Example 3
 
-Liza sees a new bag for 150 pesos. Her old bag is strong, but its zipper is broken. A repair costs 30 pesos.
+Liza has 150 pesos. She sees a new bag that costs 150 pesos. Her old bag is strong, but its zipper is broken. A repair costs 30 pesos.
 
 **Does she have something like it already?** Yes. It can be fixed.
 
@@ -67,12 +67,17 @@ Liza sees a new bag for 150 pesos. Her old bag is strong, but its zipper is brok
 
 ### Example 4
 
-Slippers A cost 40 pesos and last 2 months. Slippers B cost 90 pesos and last 6 months.
+Rosa needs slippers. Slippers A cost 40 pesos and last 2 months. Slippers B cost 90 pesos and last 6 months.
 
 **Which costs less for 6 months?**
 
 - A: she needs 3 pairs. 3 × 40 = 120 pesos.
 - B: she needs 1 pair. That is 90 pesos.
+
+You can also find the cost for each month.
+
+- A: 40 ÷ 2 = 20 pesos a month.
+- B: 90 ÷ 6 = 15 pesos a month.
 
 **Slippers B** cost more today, but less over 6 months. If she has only 40 pesos now, A may still be the right choice.
 
