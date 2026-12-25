@@ -41,3 +41,8 @@ body:
     attributes:
       label: What should it say?
       description: "If you know. | Kung alam mo."
+  - type: input
+    id: public-name
+    attributes:
+      label: The name to show on the site
+      description: "Only if you want us to thank you there once it is corrected. It can be a pen name. People can still see your GitHub username on this page. | Kung gusto mo lang na pasalamatan ka namin doon kapag naitama na. Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
