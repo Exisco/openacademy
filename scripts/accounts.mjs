@@ -1,4 +1,4 @@
-// Does what the site itself never can: makes an approver, or a login link when email doesn't work.
+// Does what the site itself never can: makes an approver, makes a login link when email doesn't work, or closes an account.
 // It changes the live database through your Cloudflare login (npx wrangler login).
 import { createHash, randomUUID } from 'node:crypto';
 import { databaseHelp, readEmail, run, start, Stop, take, text } from './database.mjs';
@@ -9,12 +9,14 @@ const help = `npm run accounts -- <command>
 
   approver <email> "<full name>"   Let this person approve teachers, and make a login link for them
   login-link <email>               Make a login link for someone who has an account, if our emails don't reach them
+  close <email>                    Show what we keep about someone. Add --yes to delete it all
 
 Options:
   --site <address>   The site's address, if it isn't ${liveSite}
 ${databaseHelp}`;
 
 const site = take('--site', true) ?? liveSite;
+const sure = take('--yes');
 
 /** The same record as Better Auth makes for a login link, which keeps only a hash of it. */
 function makeLink(email) {
@@ -44,6 +46,39 @@ const commands = {
     makeLink(email);
   },
   'login-link': (typedEmail) => makeLink(readEmail(typedEmail)),
+  /** /privacy/ promises this to anyone who asks, also to someone who only asked for an invitation. */
+  close(typedEmail) {
+    const email = readEmail(typedEmail);
+    const theirs = `email = ${text(email)}`;
+    const drafts = `FROM drafts JOIN user ON user.id = user_id WHERE ${theirs}`;
+    const [kept] = run(
+      `SELECT (SELECT name FROM user WHERE ${theirs}) AS name,
+        EXISTS (SELECT 1 FROM approvers JOIN user ON user.id = user_id WHERE ${theirs}) AS approver,
+        (SELECT count(*) ${drafts}) AS drafts, (SELECT count(*) ${drafts} AND drafts.status = 'submitted') AS sent,
+        (SELECT count(*) FROM requests WHERE ${theirs}) AS requests, (SELECT count(*) FROM invites WHERE ${theirs}) AS invites`,
+    );
+    const { name, approver, drafts: lessons, sent, requests, invites } = kept;
+    if (name === null && !requests && !invites) throw new Stop(`We keep nothing under the email ${email}.`);
+    const found = [
+      name === null ? 'no account' : `${approver ? 'an approver' : 'an'} account named ${name}`,
+      `${lessons} unfinished or sent lessons, ${sent} of them waiting for review`,
+      `${requests} requests to join`,
+      `${invites} invitation codes`,
+    ];
+    console.log(`${email} has:\n- ${found.join('\n- ')}\n`);
+    if (!sure) {
+      console.log('Nothing is deleted yet. To delete all of it for good, run this again with --yes at the end.');
+      return;
+    }
+    // Logins, roles, used codes and drafts go with the account (ON DELETE CASCADE).
+    run(
+      `DELETE FROM requests WHERE ${theirs}`,
+      `DELETE FROM invites WHERE ${theirs}`,
+      `DELETE FROM verification WHERE json_extract(value, '$.email') = ${text(email)}`,
+      `DELETE FROM user WHERE ${theirs}`,
+    );
+    console.log('Deleted. Cloudflare\'s recovery copies still hold it for up to 30 days. Published lessons stay: if they want their public name removed, change it in src/content/contributors.');
+  },
 };
 
 start(commands, help);
