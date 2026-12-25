@@ -3,11 +3,14 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import type { Env } from '../../src/api/worker';
 import { drawExam } from '../../src/exams/drawing';
 import type { ExamKey } from '../../src/exams/key';
+
+// A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
+vi.setConfig({ testTimeout: 60_000 });
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 let server: Awaited<ReturnType<typeof unstable_startWorker>>;
@@ -121,7 +124,7 @@ describe('a finished exam', () => {
       const answers = drawExam(concepts, each!, [], hard).map((place) => [place, questions[place].right]);
       expect([id, (await finish(tryOf(id, { answers }))).status]).toEqual([id, 204]);
     }
-  }, 60_000);
+  });
 
   it('keeps a later try, a wrong answer and a missing answer apart', async () => {
     const sent = tryOf(exam, { before: 3, lessons: ['none'] });

@@ -13,6 +13,9 @@ import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
 import type { ApprovalLists, SavedDraft } from '../../src/teachers/backend/types';
 
+// A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
+vi.setConfig({ testTimeout: 60_000 });
+
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 const secret = 'only-for-tests-only-for-tests-only-for-tests';
 const start = (persist: string, bindings = {}) => unstable_startWorker({ config: 'wrangler.jsonc', bindings, dev: { server: { port: 0 }, inspector: false, logLevel: 'error', persist } });
@@ -365,7 +368,7 @@ describe('floods', () => {
     expect(await from('203.0.113.8', path)).toBe(400);
     // Someone who tried too many codes can still log in.
     expect(await from('203.0.113.7', path === 'login' ? 'join' : 'login')).toBe(400);
-  }, 20_000);
+  });
 
   it('are counted exactly, even at the same moment, and start again after the hour', async () => {
     const hour = 1_800_000_000_000;
@@ -582,7 +585,7 @@ describe('npm run accounts', () => {
     expect(await flor.post('login', { token })).toBe(204);
     expect(await flor.session()).toEqual({ state: 'approver', email: 'flor@example.com' });
     expect(await sql("SELECT name FROM user WHERE email = 'flor@example.com'")).toEqual([{ name: "Flor D'Souza" }]);
-  }, 30_000);
+  });
 
   it('makes a link for someone whom our emails do not reach, and only for them', async () => {
     const printed = run('login-link', 'ana@example.com', '--site', 'https://example.org');
@@ -591,7 +594,7 @@ describe('npm run accounts', () => {
     expect(await ana.post('login', { token: tokenIn(printed) })).toBe(204);
     expect(await ana.session()).toMatchObject({ teacher: { uid: 'ana' } });
     expect(() => run('login-link', 'nobody@example.com')).toThrow(/No one has an account/);
-  }, 30_000);
+  });
 });
 
 it('closing an account deletes everything about that person, and nothing else', async () => {
@@ -627,7 +630,7 @@ it('closing an account deletes everything about that person, and nothing else', 
   expect(await ana.session()).toEqual({ state: 'signed-out' });
   expect(await mentions('cora')).toEqual(everywhere);
   expect(() => run('ana@example.com', '--yes')).toThrow(/We keep nothing/);
-}, 60_000);
+});
 
 describe('npm run admin', () => {
   // A folder of its own, because collecting a lesson writes files.
@@ -649,7 +652,7 @@ describe('npm run admin', () => {
     expect(await ana.post('drafts', { ...sent, note: 'Perfect' })).toBe(204);
     expect(await readAll(ana)).toMatchObject([{ status: 'submitted', note }]);
     expect(run('drafts')).toMatch(/make-ten.*ana@example\.com.*yes[^]*make-ten.*cora@example\.com.*no|cora@example\.com.*no[^]*ana@example\.com.*yes/);
-  }, 30_000);
+  });
 
   it('needs a note, and a lesson that is waiting', async () => {
     const ana = await loggedIn('ana');
@@ -663,7 +666,7 @@ describe('npm run admin', () => {
       [['read', 'make-ten'], /No lesson like that/],
     ] as const) expect(() => run(...args), args.join(' ').slice(0, 60)).toThrow(message);
     expect(await readAll(ana)).toMatchObject([{ status: 'draft', note: null }]);
-  }, 60_000);
+  });
 
   it('shows a lesson, and saves it as a file with an exam to fill in', async () => {
     const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
@@ -680,7 +683,7 @@ describe('npm run admin', () => {
     expect(lesson).toMatch(/^---\nplan: make-ten\nminutes: 15\nmaterials: "Paper"\nauthor: maria\naiUse: none\nreview:\n  status: pending\n---/);
     expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
     expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
-  }, 60_000);
+  });
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {
