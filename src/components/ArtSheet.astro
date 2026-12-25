@@ -4,4 +4,4 @@ import { icons, type IconName } from './icons';
 interface Props { icons: IconName[]; pictures: string }
 const { icons: names, pictures } = Astro.props;
 ---
-<svg width="0" height="0" class="absolute" aria-hidden="true"><defs set:html={names.map((name) => `<g id="icon-${name}">${icons[name].body}</g>`).join('') + pictures} /></svg>
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs set:html={names.map((name) => `<symbol id="icon-${name}" viewBox="${icons[name].viewBox}">${icons[name].body}</symbol>`).join('') + pictures} /></svg>
