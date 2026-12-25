@@ -1,0 +1,79 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { approverTask, findingsFrom, firstTasks, judge, planOf, report, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
+
+const id = 'grade-3/science/what-living-things-need';
+const read = (path: string) => ({ path, text: readFileSync(path, 'utf8') });
+const exam = read(`src/content/exams/${id}.yaml`);
+const unit: Unit = { id, plans: [planOf('what-living-things-need')], lessons: [read(`src/content/lessons/${id}.md`)], exam: { ...exam, data: parse(exam.text) } };
+const questions = unit.exam!.data.concepts.flatMap((c) => c.questions);
+const right = questions.map((q, i) => ({ question: i + 1, right: ['ABCDE'[q.choices.indexOf(q.answer)]], taught: true, reason: 'Because.' }));
+const problem: Finding = { area: 'Accuracy', severity: 'must-fix', file: unit.lessons[0].path, quote: 'It drinks from the river.', problem: 'Wrong. Ask @someone.', suggestion: 'Right.' };
+const files = [unit.lessons[0].path, exam.path, 'src/curriculum/catalogue.ts'];
+
+describe('AI check', () => {
+  it('finds lessons and exams among changed files, once each', () => {
+    expect(unitIds([...files, 'src/content/contributors/mulat.yaml', 'README.md'])).toEqual([id]);
+  });
+  it('never shows the key to the checker that works out the answers', () => {
+    const [answers, facts] = firstTasks(unit);
+    expect(answers.checker).toBe('answers');
+    for (const secret of ['## Answer key', 'answer:', 'why:', questions[0].why]) {
+      expect(answers.prompt).not.toContain(secret);
+      expect(facts.prompt).toContain(secret);
+    }
+    expect(answers.prompt).toContain('## Note for the parent or facilitator');
+  });
+  it('judges easy and hard marks only where an exam has them', () => {
+    const marked = (level?: 'easy') => ({ ...unit, exam: { ...unit.exam!, data: { concepts: [{ questions: [{ ...questions[0], level }] }] } } });
+    const teaching = (u: Unit) => firstTasks(u)[2].prompt;
+    expect(teaching(marked('easy'))).toContain('marked easy');
+    expect(teaching(marked())).not.toContain('marked easy');
+  });
+  it('describes pictures in words', () => {
+    const path = 'src/content/lessons/grade-1/reading-and-literacy/mga-pantig.md';
+    const prompt = firstTasks({ id: 'x', plans: [planOf('mga-pantig')], lessons: [read(path)] })[0].prompt;
+    expect(prompt).toMatch(/words ball\n```\n\(The child sees a drawing here: .*bola/);
+  });
+
+  it('agrees with a right key, and stops a wrong or doubtful one', () => {
+    expect(findingsFrom(unit, 'answers', { answers: right })).toEqual([]);
+    for (const letters of [[], ['A', 'B'], [right[0].right[0] === 'A' ? 'B' : 'A']]) {
+      const found = findingsFrom(unit, 'answers', { answers: [{ ...right[0], right: letters }, ...right.slice(1)] });
+      expect(found).toMatchObject([{ area: 'Accuracy', severity: 'must-fix', file: exam.path }]);
+    }
+  });
+  it('refuses an unfinished or made-up answer, so half a check never passes', () => {
+    expect(() => findingsFrom(unit, 'answers', { answers: right.slice(1) })).toThrow('Expected one answer');
+    expect(() => findingsFrom(unit, 'answers', { answers: [...right.slice(1), right[1]] })).toThrow('Expected one answer');
+    expect(() => findingsFrom(unit, 'facts', {})).toThrow('no list');
+    expect(() => findingsFrom(unit, 'facts', { findings: [{ ...problem, area: 'Language' }] })).toThrow('Unknown area');
+    expect(() => findingsFrom(unit, 'facts', { findings: [{ ...problem, file: 'README.md' }] })).toThrow('Unknown file');
+    expect(() => judge([problem], { decisions: [] })).toThrow('Expected one answer');
+  });
+
+  it('approves only lessons that need no fixes, in a pull request that holds nothing else', () => {
+    const stands = judge([problem], { decisions: [{ problem: 1, stands: true, reason: 'Yes.' }] });
+    const dropped = judge([problem], { decisions: [{ problem: 1, stands: false, reason: 'It is right.' }] });
+    const note: Finding = { ...problem, severity: 'note' };
+    expect(verdict([{ unit, findings: stands }], files)).toBe('request-changes');
+    expect(verdict([{ unit, findings: [...dropped, note] }], files)).toBe('approve');
+    expect(verdict([{ unit, findings: [] }], [...files, 'src/api/worker.ts'])).toBe('comment');
+    expect(verdict([], files)).toBe('comment');
+  });
+  it('says where each problem is, that it is no teacher\'s review, and what was dropped', () => {
+    const text = report([{ unit, findings: [problem, { ...problem, dropped: 'It is right.' }] }], files);
+    expect(text).toContain('1 thing to fix');
+    expect(text).toMatch(/what-living-things-need\.md:\d+`/);
+    expect(text).toContain("not a teacher's review");
+    expect(text).toContain('Dropped by the approver: It is right.');
+    expect(text).not.toContain('@someone');
+  });
+  it('numbers the problems for the approver', () => expect(approverTask(unit, [problem, problem]).prompt).toContain('Problem 2 (Accuracy)'));
+  it('has a command that starts', () => {
+    // Node runs it without Vite, so a file it imports must name its own imports with their .ts ending.
+    expect(spawnSync(process.execPath, ['scripts/check-lessons.mjs', 'no-such-lesson'], { encoding: 'utf8' }).stderr).toContain('Name each lesson like');
+  }, 20_000);
+});
