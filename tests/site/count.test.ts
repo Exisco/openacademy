@@ -24,7 +24,15 @@ afterAll(async () => {
   rmSync(state, { recursive: true, force: true });
 });
 
-const rows = async (table: string) => (await database.env.DB.prepare(`SELECT * FROM ${table} ORDER BY 1, 2, 3`).all()).results;
+// Columns are named, because scripts/test-undo.mjs runs these tests on a newer database that may have more of them.
+const columns = {
+  lesson_counts: 'id, started, finished',
+  exam_counts: 'id, not_passed, passed, perfect',
+  exam_results: 'exam, edition, lesson, before, right, total, tries',
+  answer_results: 'exam, question, lesson, first, choice, times',
+};
+const rows = async (table: keyof typeof columns) =>
+  (await database.env.DB.prepare(`SELECT ${columns[table]} FROM ${table} ORDER BY 1, 2, 3`).all()).results;
 beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts; DELETE FROM exam_results; DELETE FROM answer_results'));
 
 const [lesson] = readdirSync('dist/lessons', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
@@ -141,6 +149,6 @@ describe('a finished exam', () => {
     ['nothing', () => null, 400],
   ])('is refused with %s', async (_, sent, status) => {
     expect((await finish(sent())).status).toBe(status);
-    for (const table of ['exam_counts', 'exam_results', 'answer_results']) expect(await rows(table)).toEqual([]);
+    for (const table of ['exam_counts', 'exam_results', 'answer_results'] as const) expect(await rows(table)).toEqual([]);
   });
 });
