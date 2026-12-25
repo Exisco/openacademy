@@ -29,7 +29,7 @@ concepts:
         answer: "The second box"
         why: "The first box has 5. The second box has 8. 8 is more than 5."
       - ask: |
-          Which box has less fish?
+          Which box has fewer fish?
 
           ```picture
           groups fish 9 10
@@ -39,7 +39,7 @@ concepts:
         answer: "The first box"
         why: "The first box has 9. The second box has 10. 9 is less than 10."
       - ask: |
-          Which box has less mangoes?
+          Which box has fewer mangoes?
 
           ```picture
           groups mango 6 2

@@ -217,3 +217,8 @@ concepts:
         choices: ["He needs fewer tiles", "The number stays the same", "He needs more tiles"]
         answer: "He needs more tiles"
         why: "Each smaller tile covers less space, so more tiles fit."
+      - ask: "Mia covers a tray with square tiles. About 5 fit along one side, and about 6 rows fit. A thin strip is left. Which is the best estimate of the area?"
+        level: hard
+        choices: ["About 11 square tiles", "About 30 square tiles", "About 60 square tiles"]
+        answer: "About 30 square tiles"
+        why: "6 rows of 5 make 6 × 5 = 30. The strip is thin, so the area is about 30 square tiles."
