@@ -51,7 +51,17 @@ These words name the tens:
 
 The numbers from 11 to 19 have their own names:
 
-eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.
+| Number | We read |
+| --- | --- |
+| 11 | eleven |
+| 12 | twelve |
+| 13 | thirteen |
+| 14 | fourteen |
+| 15 | fifteen |
+| 16 | sixteen |
+| 17 | seventeen |
+| 18 | eighteen |
+| 19 | nineteen |
 
 ## Worked examples
 

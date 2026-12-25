@@ -27,7 +27,7 @@ concepts:
         level: easy
         choices: ["/s/", "/d/", "/i/"]
         answer: "/i/"
-        why: "Ang isda ay nagsisimula sa patinig na /i/."
+        why: "Sabihin nang mabagal ang isda. Ang una ay /i/."
       - ask: "Aling salita ang nagsisimula sa **/t/**?"
         level: easy
         choices: ["puno", "damit", "tulay"]
@@ -123,7 +123,7 @@ concepts:
         answer: "/b/"
         why: "Ang titik na B ay may tunog na /b/, gaya ng simula ng bahay."
       - ask: "Ano ang tunog ng titik na **Ñ**?"
-        level: hard
+        level: easy
         choices: ["/ny/", "/ng/", "/n/"]
         answer: "/ny/"
         why: "Ang titik na Ñ ay may tunog na /ny/, gaya ng sa Niño."
@@ -138,7 +138,7 @@ concepts:
         answer: "A"
         why: "Ang A ay may tunog na /a/, gaya ng simula ng araw."
       - ask: "Alin ang binibilang na isang titik sa Alpabetong Filipino?"
-        level: hard
+        level: easy
         choices: ["NG", "PL", "TS"]
         answer: "NG"
         why: "Isinusulat ang NG gamit ang N at G, pero isang titik lang ito. Isa rin ang tunog nito."
@@ -148,7 +148,7 @@ concepts:
         answer: "Z"
         why: "Karaniwang ginagamit lang ang Z sa mga pangalan at hiram na salita, gaya ng zoo."
       - ask: "Ang pangalan ng titik na ito ay \"em\". Ano ang **tunog** nito?"
-        level: hard
+        level: easy
         choices: ["/m/", "/n/", "/e/"]
         answer: "/m/"
         why: "Ang \"em\" ay pangalan ng M. Ang tunog nito ay /m/."
@@ -158,7 +158,27 @@ concepts:
         answer: "/k/"
         why: "Ang titik na K ay may tunog na /k/, gaya ng simula ng kamay."
       - ask: "Aling titik ang may tunog na **/ng/**?"
-        level: hard
+        level: easy
         choices: ["G", "NG", "N"]
         answer: "NG"
         why: "Isinusulat ang NG gamit ang N at G, pero isang titik lang ito at isa ang tunog."
+      - ask: "Ilan ang titik ng salitang **ngiti**? Tandaan: isang titik ang NG."
+        level: hard
+        choices: ["5", "4", "3"]
+        answer: "4"
+        why: "Ang mga titik ay NG, I, T at I. Apat ang mga ito."
+      - ask: "Aling salita ang may titik na **NG** sa gitna?"
+        level: hard
+        choices: ["bunso", "bigas", "bunga"]
+        answer: "bunga"
+        why: "Ang bunga ay may tunog na /ng/ sa gitna. Ang bunso ay may N, pero walang NG."
+      - ask: "Aling salita ang **walang** titik na NG?"
+        level: hard
+        choices: ["bundok", "bangus", "singsing"]
+        answer: "bundok"
+        why: "Ang bundok ay may N, pero walang NG."
+      - ask: "\"Em\" ang pangalan ng unang titik ng isang salita. Aling salita ito?"
+        level: hard
+        choices: ["nipa", "mesa", "elepante"]
+        answer: "mesa"
+        why: "Ang \"em\" ay ang titik na M. Ang tunog nito ay /m/, gaya ng simula ng mesa."

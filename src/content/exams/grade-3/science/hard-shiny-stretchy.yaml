@@ -29,17 +29,17 @@ concepts:
         answer: "soft"
         why: "A soft material is easy to press in."
       - ask: "A piece of cardboard does not gleam, even near a window. Which word describes how it looks?"
-        level: hard
+        level: easy
         choices: ["hard", "stretchable", "shiny", "dull"]
         answer: "dull"
         why: "Dull means that it does not gleam. The question asks how the cardboard looks."
       - ask: "What does **stretchable** mean?"
-        level: hard
+        level: easy
         choices: ["It gets longer when pulled, then goes back", "It gleams in the light", "It is not easy to scratch", "It is very long"]
         answer: "It gets longer when pulled, then goes back"
         why: "To be stretchable, it must change when you pull it and go back when you let go."
       - ask: "What does **hard** mean?"
-        level: hard
+        level: easy
         choices: ["It gleams in the light", "It is not easy to press in or scratch", "It gets longer when pulled", "It is heavy to lift"]
         answer: "It is not easy to press in or scratch"
         why: "Hard is about pressing and scratching, not about weight."
@@ -58,6 +58,21 @@ concepts:
         choices: ["hard and stretchable", "soft and stretchable", "hard and dull", "soft and shiny"]
         answer: "soft and stretchable"
         why: "Pulling shows that it is stretchable. Pressing shows that it is soft."
+      - ask: "Clay gets longer when you pull it. When you let go, it stays long. Why do we **not** call it stretchable?"
+        level: hard
+        choices: ["It is too soft", "It does not go back", "It is not shiny", "It gets longer"]
+        answer: "It does not go back"
+        why: "A stretchable material gets longer when pulled, then goes back when you let go."
+      - ask: "A dirty metal lid is hard but does not gleam. After Mia wipes it, it gleams. Which property changed?"
+        level: hard
+        choices: ["how soft it is", "how shiny it is", "how hard it is", "how stretchable it is"]
+        answer: "how shiny it is"
+        why: "The lid was dull and now it is shiny. It is still hard."
+      - ask: "A stone goes in a box marked **hard and dull**. Which of these goes in the same box?"
+        level: hard
+        choices: ["a brick", "a rubber band", "a cotton ball", "a clean metal spoon"]
+        answer: "a brick"
+        why: "A brick is hard and does not gleam. A clean metal spoon is hard too, but it is shiny."
   - name: "Test the material"
     questions:
       - ask: "How do you find out if a material is stretchable?"

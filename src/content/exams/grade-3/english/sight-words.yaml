@@ -19,7 +19,7 @@ concepts:
         answer: "Who"
         why: "The answer is a person. **Who** asks about a person."
       - ask: "___ is my bag? It is under the table."
-        level: hard
+        level: easy
         choices: ["Where", "Were", "Who"]
         answer: "Where"
         why: "The answer is a place. **Where** asks about a place."
@@ -58,6 +58,11 @@ concepts:
         choices: ["through", "people", "laugh"]
         answer: "laugh"
         why: "**Laugh** is what you do when something is funny."
+      - ask: "Which two words fit? \"___ are my shoes? I looked ___ the whole bag.\""
+        level: hard
+        choices: ["Where, enough", "Where, through", "Who, through"]
+        answer: "Where, through"
+        why: "**Where** asks about a place. **Through** means from one end to the other."
   - name: "Look at every letter"
     questions:
       - ask: "Which one is spelled correctly?"
@@ -137,11 +142,11 @@ concepts:
         choices: ["friend", "enough", "through"]
         answer: "through"
         why: "You don't hear the **gh** in **through**."
-      - ask: "Which sight word is in this sentence? \"My friend has a red hat.\""
+      - ask: "Which word from our lesson's list is in this sentence? \"My friend has a big hat.\""
         level: easy
-        choices: ["friend", "hat", "red"]
+        choices: ["friend", "hat", "has"]
         answer: "friend"
-        why: "**Friend** is on our list. You can sound out **red** and **hat**."
+        why: "**Friend** is on our list. The words **has** and **hat** are not."
       - ask: "Which sentence has every word spelled correctly?"
         level: hard
         choices: ["She could not find her hat.", "She cud not find her hat.", "She coud not find her hat."]
@@ -161,4 +166,4 @@ concepts:
         level: hard
         choices: ["said", "could", "once"]
         answer: "could"
-        why: "**Could** sounds like \"kud\". You don't hear the letter l."
+        why: "**Could** and **good** end with the same sound. You don't hear the letter l."

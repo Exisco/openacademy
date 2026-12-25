@@ -36,12 +36,12 @@ Tunog ang ginagamit natin kapag nagbabasa.
 | --- | --- | --- |
 | A | /a/ | araw |
 | B | /b/ | bahay |
-| K | /k/ | kamay |
 | D | /d/ | daga |
 | E | /e/ | elepante |
 | G | /g/ | gatas |
 | H | /h/ | halaman |
 | I | /i/ | itlog |
+| K | /k/ | kamay |
 | L | /l/ | lapis |
 | M | /m/ | mangga |
 | N | /n/ | nanay |
@@ -57,7 +57,7 @@ Tunog ang ginagamit natin kapag nagbabasa.
 
 Isinusulat ang **NG** gamit ang N at G, pero **isang titik** lang ito. Isa rin ang tunog nito.
 
-Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang sa mga pangalan at hiram na salita.
+Ang mga titik na **C, F, J, Ñ, Q, V, X** at **Z** ay karaniwang ginagamit lang sa mga pangalan at hiram na salita. Ang **hiram na salita** ay salitang galing sa ibang wika, gaya ng **zoo**.
 
 | Titik | Tunog | Halimbawa |
 | --- | --- | --- |

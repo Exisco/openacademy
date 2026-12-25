@@ -9,7 +9,7 @@ concepts:
   - name: "Things about me"
     questions:
       - ask: "Nilo is six years old. What does **six** tell us?"
-        level: hard
+        level: easy
         choices: ["His birthday", "His age", "His name"]
         answer: "His age"
         why: "His age is how many years old he is."
@@ -18,7 +18,7 @@ concepts:
         choices: ["His age", "His name", "His family"]
         answer: "His age"
         why: "He told his name and his family. He did not say how old he is."
-      - ask: "Which one tells your **name**?"
+      - ask: "Which one tells a **name**?"
         level: easy
         choices: ["\"I am Nilo.\"", "\"I am six.\"", "\"I like fish.\""]
         answer: "\"I am Nilo.\""
@@ -58,6 +58,11 @@ concepts:
         choices: ["His name and his age", "His name and his family", "His age and his address"]
         answer: "His name and his age"
         why: "Nilo is his name. Six years old is his age."
+      - ask: "Aya's teacher asks, \"How old are you?\" Aya says, \"My birthday is on June 3.\" What did Aya tell?"
+        level: hard
+        choices: ["Where she lives", "The day she was born", "How old she is"]
+        answer: "The day she was born"
+        why: "A birthday is a day. To tell her age, Aya can say, \"I am six years old.\""
   - name: "Being confident"
     questions:
       - ask: "What does **confidence** mean?"
@@ -66,7 +71,7 @@ concepts:
         answer: "You trust yourself and try"
         why: "You can feel shy and still try. That is confidence."
       - ask: "In the story, why does Nilo's tummy feel funny?"
-        level: hard
+        level: easy
         choices: ["He is sleepy", "He sees many new faces", "He ate too much"]
         answer: "He sees many new faces"
         why: "It is the first day of school, and Nilo sees many new faces. Many children feel this way."
@@ -110,6 +115,11 @@ concepts:
         choices: ["\"No one likes me.\"", "\"I am bad.\"", "\"I can try!\""]
         answer: "\"I can try!\""
         why: "Kind words help you trust yourself."
+      - ask: "You want a new friend, but you feel shy. What can you do?"
+        level: hard
+        choices: ["Take a big breath, then say hello", "Wait for the shy feeling to go away", "Hide behind your bag"]
+        answer: "Take a big breath, then say hello"
+        why: "You can feel shy and still try. A big breath helps."
   - name: "Who can I tell?"
     questions:
       - ask: "Someone you don't know asks which house is yours. What do you do?"
@@ -138,7 +148,7 @@ concepts:
         answer: "Tell her"
         why: "Your teacher is a grown-up who helps you stay safe."
       - ask: "A stranger asks Ben too many questions. Is it Ben's fault?"
-        level: hard
+        level: easy
         choices: ["No. Ben did nothing wrong", "Yes. Ben was bad", "Yes. Ben was too quiet"]
         answer: "No. Ben did nothing wrong"
         why: "It is not Ben's fault. He should tell a grown-up he trusts."
@@ -159,6 +169,11 @@ concepts:
         why: "Everyone can choose what to tell. Being kind helps her feel safe."
       - ask: "Someone you don't know calls you by your name. He says, \"Come with me.\" What do you do?"
         level: hard
-        choices: ["Go, because he knows your name", "Stay, and tell a grown-up you trust", "Go, but walk slowly"]
-        answer: "Stay, and tell a grown-up you trust"
-        why: "Knowing your name does not make someone safe. Stay and tell a grown-up you trust."
+        choices: ["Go, because he knows your name", "Get away, and tell a grown-up you trust", "Go, but walk slowly"]
+        answer: "Get away, and tell a grown-up you trust"
+        why: "Knowing your name does not make someone safe. Get away from him. Go to a grown-up you trust and tell them."
+      - ask: "A man you don't know says, \"I am your father's friend. Where do you live?\" What do you do?"
+        level: hard
+        choices: ["Don't tell him. Go to a grown-up you trust", "Tell him, because he knows your father", "Show him the way to your house"]
+        answer: "Don't tell him. Go to a grown-up you trust"
+        why: "Anyone can say that they know your father. Go to a grown-up you trust and tell them."

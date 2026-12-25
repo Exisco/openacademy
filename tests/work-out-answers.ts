@@ -99,7 +99,7 @@ const solvers: Record<string, Solver> = {
     if (/full boxes/.test(ask)) return a * b + c;
     if (/ones and \d/.test(ask)) return b * 10 + a;
     if (/is \*\*\d+ tens/.test(ask)) return a * 10;
-    if (/How do we read/.test(ask)) return inWords(a);
+    if (/How do we read/.test(ask)) return inWords(/tens and/.test(ask) ? a * 10 + b : a);
     if (/tens? and \d/.test(ask)) return a * 10 + b;
     if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
     return Array.from({ length: 101 }, (_, n) => n).find((n) => inWords(n) === boldWords(ask)[0]);

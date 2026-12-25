@@ -57,7 +57,7 @@ You can tell a new classmate your name and what you like.
 
 Someone may not want to tell you something. That is all right. Be kind and listen.
 
-Keep your address for people who help you stay safe, such as your parents, your teacher or a police officer.
+Your **address** tells where you live. Keep it for people who help you stay safe, such as your parents, your teacher or a police officer.
 
 A stranger asks where you live? Don't answer. Go to a grown-up you trust and tell them.
 
@@ -83,7 +83,7 @@ Say, "I am six years old."
 
 **You are lost in the market.**
 
-Find a police officer, a guard or a seller at a stall. Say your name and your parent's name.
+Find a police officer, a guard or a seller at a stall. Say your name and the name of the grown-up who takes care of you.
 
 They can help you find your family. Stay in the market while they help. Don't go away with anyone you don't know.
 
@@ -108,7 +108,7 @@ It is not Ben's fault that the stranger asked.
 ## Practice
 
 1. What is the boy's name in the story?
-2. What does Nilo like to draw?
+2. You feel sick at school. The nurse wants to call your family. What can you tell her?
 3. What does Nilo do before he speaks?
 4. Your teacher asks, "When were you born?" What does she want to know?
 
@@ -123,7 +123,7 @@ It is not Ben's fault that the stranger asked.
 **Your turn!**
 
 1. Nilo
-2. Fish
+2. Your name and the name of the grown-up who takes care of you
 3. He stands up and takes a big breath.
 4. Your birthday
 

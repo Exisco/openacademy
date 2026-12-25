@@ -108,6 +108,6 @@ Five minutes a day works better than one long lesson. Start with four word cards
 
 If your child gets stuck, say the word, and let them repeat it and use it in a sentence. Don't make them guess again and again.
 
-If you aren't sure how a word sounds: **once** sounds like "wuns", **laugh** like "laf", **enough** like "ee-nuf", **through** like "throo", **who** like "hoo", **could** like "kud", **friend** like "frend", **people** like "pee-pul", **were** like "wur", **where** like "wair", and **because** like "bee-kuz".
+If you aren't sure how a word sounds: **once** sounds like "wuns", **laugh** like "laf", **enough** like "ee-nuf", **through** like "throo", **who** like "hoo", **could** rhymes with "good", **friend** like "frend", **people** like "pee-pul", **were** like "wur", **where** like "wair", and **because** like "bee-kuz".
 
 Carlo is a made-up child.

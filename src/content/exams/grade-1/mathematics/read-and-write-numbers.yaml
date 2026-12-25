@@ -39,7 +39,7 @@ concepts:
         answer: "sixty-six"
         why: "66 has 6 tens and 6 ones: sixty and six."
       - ask: "How do we read **88**?"
-        level: hard
+        level: easy
         choices: ["eighty-eight", "eighty", "eighteen"]
         answer: "eighty-eight"
         why: "88 has 8 tens and 8 ones: eighty and eight."
@@ -58,6 +58,11 @@ concepts:
         choices: ["four", "forty", "fourteen"]
         answer: "forty"
         why: "40 is 4 tens. We read it as forty."
+      - ask: "How do we read the number with **7 tens and 1 one**?"
+        level: hard
+        choices: ["seven-one", "seventeen", "seventy-one"]
+        answer: "seventy-one"
+        why: "7 tens is seventy. 1 one is one. We read seventy-one."
   - name: "Write the number"
     questions:
       - ask: "Which number is **forty-eight**?"
@@ -166,7 +171,7 @@ concepts:
         level: hard
         choices: ["38", "83", "80"]
         answer: "83"
-        why: "Tens always come first. 8 tens and 3 ones is 83."
+        why: "When we write a two-digit number, we write the tens first. 8 tens and 3 ones is 83."
       - ask: "Which number is **10 tens**?"
         level: hard
         choices: ["10", "1", "100"]
