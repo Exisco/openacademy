@@ -23,6 +23,7 @@ describe('AI check', () => {
     expect(withVideo).not.toBe(text);
     expect(onlyVideoChanged(text, withVideo)).toBe(true);
     expect(onlyVideoChanged(withVideo, withVideo.replace('r4nb2yLy4h4', 'o7z1dYWA9gw'))).toBe(true);
+    expect(onlyVideoChanged(text, withVideo.replace('\n---\n', '\nshort: "o7z1dYWA9gw"\n---\n'))).toBe(true);
     expect(onlyVideoChanged(text, withVideo.replace('## Objective', '## Objective\n\nNew words.'))).toBe(false);
     expect(onlyVideoChanged(text, `${text}\nyoutube: words in the lesson\n`)).toBe(false);
   });

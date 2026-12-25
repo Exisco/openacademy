@@ -15,6 +15,8 @@ const lessons = defineCollection({
       materials: z.string().min(1),
       /** The id at the end of a YouTube address, such as the part after "v=". Put it in quotes. */
       youtube: z.string().regex(/^[\w-]{11}$/, 'Give only the 11 characters that name the video, not its address').optional(),
+      /** The same for the lesson's YouTube Short. The site doesn't show it: scripts/video.mjs reads it. */
+      short: z.string().regex(/^[\w-]{11}$/, 'Give only the 11 characters that name the Short, not its address').optional(),
       ...credits,
     })
     .strict(),
