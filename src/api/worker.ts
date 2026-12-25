@@ -2,15 +2,18 @@
  * The only code that runs on the server. Cloudflare sends it `/api/*` and nothing else (wrangler.jsonc),
  * so lessons and exams still open if this or the database fails.
  */
-import type { D1Database } from '@cloudflare/workers-types';
+import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
 import { addOne } from './count';
 
 export interface Env {
   /** The built site. */
   ASSETS: { fetch: typeof fetch };
   DB: D1Database;
-  /** Protects teachers' logins. Until the owner adds it, the teacher area is closed: see README.md. */
+  /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see README.md. */
   BETTER_AUTH_SECRET?: string;
+  /** Lets us send email. */
+  RESEND_API_KEY?: string;
+  EMAIL_FROM: string;
 }
 
 /** public/_headers covers files only, so answers from here set their own. */
@@ -22,10 +25,10 @@ const safely = (response: Response) => {
 const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const { origin, pathname } = new URL(request.url);
     // Loaded only when a teacher needs it, so counting stays quick.
-    if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env));
+    if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
     if (pathname !== '/api/count') return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });
     // Browsers always name the site that a write comes from, so another site can't use its visitors to add to our totals.

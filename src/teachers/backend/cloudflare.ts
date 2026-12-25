@@ -1,5 +1,5 @@
 /** The real accounts, on our own server. src/api/teachers.ts enforces everything; this code only asks. */
-import { FriendlyError, type ApprovalLists, type Backend, type ResetLink, type Session, type SessionAnswer } from './types';
+import { FriendlyError, type ApprovalLists, type Backend, type Session, type SessionAnswer } from './types';
 
 const offline = "We can't connect. Check your internet and try again.";
 
@@ -48,21 +48,14 @@ export async function connectToCloudflare(): Promise<Backend | null> {
         document.removeEventListener('visibilitychange', onReturn);
       };
     },
-    async logIn(email, password) {
-      await call('POST', 'login', { email: email.trim(), password }, { 401: "The email or password isn't right. Try again, or reset your password." });
+    askForLink: (email) => call('POST', 'login-links', { email }),
+    async logIn(token) {
+      await call('POST', 'login', { token }, { 410: 'This link has stopped working. Links work once, for 15 minutes. Ask for a new one.' });
       await refresh();
     },
     async logOut() {
       await call('POST', 'logout');
       notify({ state: 'signed-out' });
-    },
-    askForReset: (email) => call('POST', 'reset-requests', { email }),
-    async setPassword(token, password) {
-      await call('POST', 'password', { token, password }, {
-        400: 'Use a password of 8 to 128 characters.',
-        410: 'This link has stopped working. Ask for a new one.',
-      });
-      await refresh();
     },
     requestInvite: notYet,
     signUp: notYet,
@@ -76,7 +69,6 @@ export async function connectToCloudflare(): Promise<Backend | null> {
       decline: notYet,
       cancelInvite: notYet,
       setStatus: (uid, status) => call('POST', 'status', { uid, status }),
-      makeResetLink: (uid) => call<ResetLink>('POST', 'reset-links', { uid }, { 404: 'This request has ended. Ask the teacher to send a new one.' }),
     },
   };
 }

@@ -3,11 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { hashPassword } from 'better-auth/crypto';
 import { getMigrations } from 'better-auth/db/migration';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
+import { teacherArea } from '../../src/api/teachers';
 import type { Env } from '../../src/api/worker';
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
@@ -16,14 +16,11 @@ const start = (persist: string, bindings = {}) => unstable_startWorker({ config:
 let server: Awaited<ReturnType<typeof start>>;
 let database: Awaited<ReturnType<typeof getPlatformProxy<Pick<Env, 'DB'>>>>;
 let site: URL;
-let scrambled: string;
-const password = 'mabuhay-1898';
 beforeAll(async () => {
   execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'openacademy', '--local', '--persist-to', state], { stdio: 'pipe' });
   server = await start(state, { BETTER_AUTH_SECRET: { type: 'secret_text', value: secret } });
   site = await server.url;
   database = await getPlatformProxy({ configPath: 'wrangler.jsonc', persist: { path: join(state, 'v3') } });
-  scrambled = await hashPassword(password);
 }, 60_000);
 afterAll(async () => {
   await server?.dispose();
@@ -38,7 +35,6 @@ const count = async (table: string) => (await sql(`SELECT count(*) AS n FROM ${t
 async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   const now = new Date().toISOString();
   await sql('INSERT INTO user (id, name, email, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)', uid, uid, `${uid}@example.com`, now, now);
-  await sql("INSERT INTO account (id, userId, accountId, providerId, password, createdAt, updatedAt) VALUES (?, ?, ?, 'credential', ?, ?, ?)", uid, uid, uid, scrambled, now, now);
   if (as === 'approver') await sql('INSERT INTO approvers VALUES (?)', uid);
   if (as === 'teacher') await sql("INSERT INTO teachers VALUES (?, 'NCR – National Capital Region', 'public', 'active', ?, 0)", uid, uid);
 }
@@ -49,6 +45,30 @@ beforeEach(async () => {
   await addPerson('ian', 'approver');
   await addPerson('dan', 'nothing');
 });
+
+/**
+ * Asks for login links with the same code and database, but run here, so the emails can be caught instead of sent.
+ * Returns the answer and what would have reached Resend.
+ */
+async function ask(...emails: unknown[]) {
+  const sent: { url: string; headers: Record<string, string>; body: { from: string; to: string[]; subject: string; text: string } }[] = [];
+  const later: Promise<unknown>[] = [];
+  vi.stubGlobal('fetch', async (url: string, { headers, body }: { headers: Record<string, string>; body: string }) => {
+    sent.push({ url, headers, body: JSON.parse(body) });
+    return new Response(null, { status: 200 });
+  });
+  const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'OpenAcademy <hello@example.org>' } as Env;
+  const answers = [];
+  for (const email of emails) {
+    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org' }, body: JSON.stringify({ email }) });
+    const answer = await teacherArea(request, env, (work) => void later.push(work));
+    answers.push([answer.status, await answer.text()]);
+    await Promise.all(later);
+  }
+  vi.unstubAllGlobals();
+  return { answers, sent, tokens: sent.map(({ body }) => /#enter-(\w+)/.exec(body.text)![1]) };
+}
+afterEach(() => vi.unstubAllGlobals());
 
 /** A browser: it keeps the cookie it was given. */
 function visitor() {
@@ -62,7 +82,6 @@ function visitor() {
   return {
     send,
     post: async (path: string, body: unknown = {}) => (await send('POST', path, body)).status,
-    logIn: async (email: string, typed = password) => (await send('POST', 'login', { email, password: typed })).status,
     session: async () => (await send('GET', 'session')).json(),
     cookie: () => cookie,
     useCookie: (stolen: string) => void (cookie = stolen),
@@ -70,9 +89,53 @@ function visitor() {
 }
 async function loggedIn(uid: string) {
   const browser = visitor();
-  expect(await browser.logIn(`${uid}@example.com`)).toBe(204);
+  // The wait between two links is tested by itself.
+  await sql('DELETE FROM verification');
+  const { tokens } = await ask(`${uid}@example.com`);
+  expect(await browser.post('login', { token: tokens[0] })).toBe(204);
   return browser;
 }
+
+describe('asking for a login link', () => {
+  it('emails it to the person, and only them', async () => {
+    const { answers, sent } = await ask('Ana@Example.com ');
+    expect(answers).toEqual([[204, '']]);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ url: 'https://api.resend.com/emails', headers: { Authorization: 'Bearer test-key' }, body: { from: 'OpenAcademy <hello@example.org>', to: ['ana@example.com'], subject: 'Log in to OpenAcademy' } });
+    expect(sent[0].body.text).toContain('Hello ana,');
+    expect(sent[0].body.text).toMatch(/https:\/\/example\.org\/teachers\/#enter-\w{32}\n/);
+  });
+
+  it('answers the same for an unknown email, but sends nothing', async () => {
+    const { answers, sent } = await ask('eva@example.com', "' OR 1=1 --", 'ana@example.com');
+    expect(answers).toEqual(Array(3).fill([204, '']));
+    expect(sent.map(({ body }) => body.to)).toEqual([['ana@example.com']]);
+    for (const nonsense of [null, '', { $ne: '' }, 'x'.repeat(201)]) expect((await ask(nonsense)).answers).toEqual([[400, '']]);
+  });
+
+  it('sends one link a minute at most', async () => {
+    expect((await ask('ana@example.com', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com', 'cora@example.com']);
+    await sql('UPDATE verification SET createdAt = ?', new Date(Date.now() - 61_000).toISOString());
+    expect((await ask('ana@example.com')).sent).toHaveLength(1);
+  });
+
+  it('answers the same if the email cannot be sent, and logs no address', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const later: Promise<unknown>[] = [];
+    vi.stubGlobal('fetch', async () => new Response('no such address: ana@example.com', { status: 403 }));
+    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org' }, body: '{"email":"ana@example.com"}' });
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: '' } as Env;
+    expect((await teacherArea(request, env, (work) => void later.push(work))).status).toBe(204);
+    await Promise.all(later);
+    expect(log.mock.calls).toEqual([['A login link was not sent.', 'Resend answered 403']]);
+    log.mockRestore();
+  });
+
+  it('keeps no copy of the link that would open it', async () => {
+    const { tokens } = await ask('ana@example.com');
+    expect(JSON.stringify(await sql('SELECT * FROM verification'))).not.toContain(tokens[0]);
+  });
+});
 
 describe('logging in', () => {
   it('shows each person their own part of the teacher area', async () => {
@@ -85,22 +148,28 @@ describe('logging in', () => {
     expect(await (await loggedIn('dan')).session()).toEqual({ state: 'needs-invite', email: 'dan@example.com' });
   });
 
-  it('ignores capital letters in the email', async () => {
-    expect(await visitor().logIn('Ana@Example.com')).toBe(204);
+  it('works once for each link, and not with an old or made-up one', async () => {
+    const { tokens: [token] } = await ask('ana@example.com');
+    expect(await visitor().post('login', { token })).toBe(204);
+    expect(await visitor().post('login', { token })).toBe(410);
+    const { tokens: [old] } = await ask('cora@example.com');
+    await sql("UPDATE verification SET expiresAt = '2026-01-01T00:00:00.000Z'");
+    for (const bad of [old, 'made-up']) expect(await visitor().post('login', { token: bad })).toBe(410);
+    for (const bad of [null, '', {}]) expect(await visitor().post('login', { token: bad })).toBe(400);
+    expect(await count('session')).toBe(1);
   });
 
-  it('answers the same for a wrong password, an unknown email and nonsense', async () => {
-    const answers = [];
-    for (const body of [{ email: 'ana@example.com', password: 'wrong-password' }, { email: 'eva@example.com', password }, { email: 'ana', password }, { email: { $ne: '' }, password }, null]) {
-      const answer = await visitor().send('POST', 'login', body);
-      answers.push([answer.status, await answer.text(), answer.headers.get('set-cookie')]);
-    }
-    expect(answers).toEqual(Array(5).fill([401, '', null]));
-    expect(await count('session')).toBe(0);
+  it('stops working if the account is deleted after the link is sent', async () => {
+    const { tokens: [token] } = await ask('ana@example.com');
+    await sql("DELETE FROM user WHERE id = 'ana'");
+    const before = await count('user');
+    expect(await visitor().post('login', { token })).toBe(410);
+    expect(await count('user')).toBe(before);
   });
 
   it('keeps the cookie from scripts, from other sites and from the lesson pages', async () => {
-    const answer = await visitor().send('POST', 'login', { email: 'ana@example.com', password });
+    const { tokens: [token] } = await ask('ana@example.com');
+    const answer = await visitor().send('POST', 'login', { token });
     const cookie = answer.headers.get('set-cookie')!;
     for (const setting of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/api/teachers/']) expect(cookie).toContain(setting);
     expect(cookie).not.toContain('Domain');
@@ -108,9 +177,10 @@ describe('logging in', () => {
     expect(await answer.text()).toBe('');
   });
 
-  it("stores no address or browser name, and clears out logins that have ended", async () => {
+  it('stores no address or browser name, and clears out logins that have ended', async () => {
     await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES ('old', 'cora', 'old', '2026-01-01T00:00:00.000Z', '', '')");
-    await visitor().send('POST', 'login', { email: 'ana@example.com', password }, { Origin: site.origin, 'User-Agent': 'Test phone', 'CF-Connecting-IP': '203.0.113.7', 'X-Forwarded-For': '203.0.113.7' });
+    const { tokens: [token] } = await ask('ana@example.com');
+    await visitor().send('POST', 'login', { token }, { Origin: site.origin, 'User-Agent': 'Test phone', 'CF-Connecting-IP': '203.0.113.7', 'X-Forwarded-For': '203.0.113.7' });
     const rows = await sql('SELECT * FROM session');
     expect(rows).toHaveLength(1);
     expect(JSON.stringify(rows)).not.toMatch(/Test phone|203\.0/);
@@ -130,62 +200,6 @@ it('logging out ends the login itself, not only the cookie', async () => {
   expect(browser.cookie()).toBe('');
   browser.useCookie(copy);
   expect(await browser.session()).toEqual({ state: 'signed-out' });
-});
-
-describe('a forgotten password', () => {
-  const ask = (uid: string) => visitor().post('reset-requests', { email: `${uid}@example.com` });
-  const makeLink = async (uid: string) => (await (await loggedIn('ian')).send('POST', 'reset-links', { uid })).json() as Promise<{ token: string; expiresAt: number }>;
-  const fresh = 'a-new-password';
-
-  it('goes from asking, through an approver, to a new password', async () => {
-    const before = await loggedIn('ana');
-    expect(await ask('ana')).toBe(204);
-    const approver = await loggedIn('ian');
-    const { resets } = await (await approver.send('GET', 'approvals')).json();
-    expect(resets).toEqual([{ uid: 'ana', name: 'ana', email: 'ana@example.com', askedAt: expect.any(Number) }]);
-
-    const { token, expiresAt } = await makeLink('ana');
-    expect(expiresAt - Date.now()).toBeLessThanOrEqual(3_600_000);
-    expect(JSON.stringify(await sql('SELECT * FROM verification'))).not.toContain(token);
-    expect(await visitor().post('password', { token, password: fresh })).toBe(204);
-
-    expect(await before.session()).toEqual({ state: 'signed-out' });
-    expect(await visitor().logIn('ana@example.com')).toBe(401);
-    expect(await visitor().logIn('ana@example.com', fresh)).toBe(204);
-    expect(await visitor().post('password', { token, password: 'once-more-please' })).toBe(410);
-    expect(await count('verification')).toBe(0);
-    expect(await count('reset_requests')).toBe(0);
-  });
-
-  it('answers the same for every email, and lists only teachers', async () => {
-    for (const uid of ['ana', 'nobody', 'ian', 'dan']) expect(await ask(uid)).toBe(204);
-    expect(await ask('ana')).toBe(204);
-    expect(await sql('SELECT user_id FROM reset_requests')).toEqual([{ user_id: 'ana' }]);
-  });
-
-  it('gives no link for someone who did not ask, or for an approver', async () => {
-    const approver = await loggedIn('ian');
-    await addPerson('second', 'approver');
-    for (const uid of ['ana', 'second', 'ian', 'nobody']) expect(await approver.post('reset-links', { uid })).toBe(404);
-    expect(await count('verification')).toBe(0);
-  });
-
-  it('refuses an old link, a replaced link, a made-up link and a weak password', async () => {
-    await ask('ana');
-    const replaced = await makeLink('ana');
-    const { token } = await makeLink('ana');
-    for (const bad of [replaced.token, 'made-up']) expect(await visitor().post('password', { token: bad, password: fresh })).toBe(410);
-    for (const weak of ['short', '', 'x'.repeat(129), null]) expect(await visitor().post('password', { token, password: weak })).toBe(400);
-    await sql("UPDATE verification SET expiresAt = '2026-01-01T00:00:00.000Z'");
-    expect(await visitor().post('password', { token, password: fresh })).toBe(410);
-    expect(await visitor().logIn('ana@example.com')).toBe(204);
-  });
-
-  it('forgets a request that no one answered', async () => {
-    await sql("INSERT INTO reset_requests VALUES ('ana', ?)", Date.now() - 8 * 86_400_000);
-    expect((await (await (await loggedIn('ian')).send('GET', 'approvals')).json()).resets).toEqual([]);
-    expect(await count('reset_requests')).toBe(0);
-  });
 });
 
 describe('pausing', () => {
@@ -209,7 +223,7 @@ describe('pausing', () => {
 });
 
 describe('what is closed', () => {
-  const routes = [['GET', 'approvals'], ['POST', 'reset-links'], ['POST', 'status']] as const;
+  const routes = [['GET', 'approvals'], ['POST', 'status']] as const;
   it('approver pages, to everyone else', async () => {
     for (const [method, path] of routes) {
       expect((await visitor().send(method, path, method === 'POST' ? {} : undefined)).status).toBe(401);
@@ -226,9 +240,14 @@ describe('what is closed', () => {
 
   it("the library's own addresses, such as open sign-up", async () => {
     const before = await count('user');
-    for (const path of ['sign-up/email', 'update-user', 'constructor', '']) expect(await visitor().post(path, { email: 'eva@example.com', password, name: 'Eva' })).toBe(404);
+    for (const path of ['sign-up/email', 'sign-in/magic-link', 'update-user', 'constructor', '']) expect(await visitor().post(path, { email: 'eva@example.com', password: 'mabuhay-1898', name: 'Eva' })).toBe(404);
     expect((await fetch(new URL('/api/auth/sign-up/email', site), { method: 'POST', headers: { Origin: site.origin } })).status).toBe(404);
     expect(await count('user')).toBe(before);
+  });
+
+  it('everything on the real site, until it can send email', async () => {
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret, EMAIL_FROM: '' } as Env;
+    expect(await (await teacherArea(new Request('https://example.org/api/teachers/session'), env, () => {})).json()).toEqual({ state: 'closed' });
   });
 
   it('everything, until the owner adds the secret', async () => {
@@ -237,7 +256,7 @@ describe('what is closed', () => {
     try {
       const { origin } = await closed.url;
       expect(await (await fetch(`${origin}/api/teachers/session`)).json()).toEqual({ state: 'closed' });
-      expect((await fetch(`${origin}/api/teachers/login`, { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ email: 'ana@example.com', password }) })).status).toBe(404);
+      expect((await fetch(`${origin}/api/teachers/login-links`, { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ email: 'ana@example.com' }) })).status).toBe(404);
       expect((await fetch(`${origin}/teachers/`)).status).toBe(200);
     } finally {
       await closed.dispose();
@@ -247,22 +266,23 @@ describe('what is closed', () => {
 
 describe('npm run accounts', () => {
   const run = (...args: string[]) => execFileSync('node', ['scripts/accounts.mjs', ...args, '--local', '--persist-to', state], { encoding: 'utf8', stdio: 'pipe' });
-  const tokenIn = (printed: string) => /#new-password-(\w+)/.exec(printed)![1];
+  const tokenIn = (printed: string) => /#enter-(\w+)/.exec(printed)![1];
 
-  it('makes an approver, who chooses a password with the link', async () => {
-    const first = tokenIn(run('approver', 'Flor@Example.com', "Flor D'Souza"));
-    const link = run('reset-link', 'flor@example.com', '--site', 'https://example.org');
-    expect(link).toContain('https://example.org/teachers/#new-password-');
-    expect(await visitor().post('password', { token: first, password })).toBe(410);
-    expect(await visitor().post('password', { token: tokenIn(link), password })).toBe(204);
+  it('makes an approver, who logs in with the link', async () => {
+    const token = tokenIn(run('approver', 'Flor@Example.com', "Flor D'Souza"));
     const flor = visitor();
-    expect(await flor.logIn('flor@example.com')).toBe(204);
+    expect(await flor.post('login', { token })).toBe(204);
     expect(await flor.session()).toEqual({ state: 'approver', email: 'flor@example.com' });
     expect(await sql("SELECT name FROM user WHERE email = 'flor@example.com'")).toEqual([{ name: "Flor D'Souza" }]);
-  }, 60_000);
+  }, 30_000);
 
-  it('makes no link for someone without a login', () => {
-    expect(() => run('reset-link', 'nobody@example.com')).toThrow(/No one has a login/);
+  it('makes a link for someone whom our emails do not reach, and only for them', async () => {
+    const printed = run('login-link', 'ana@example.com', '--site', 'https://example.org');
+    expect(printed).toContain('https://example.org/teachers/#enter-');
+    const ana = visitor();
+    expect(await ana.post('login', { token: tokenIn(printed) })).toBe(204);
+    expect(await ana.session()).toMatchObject({ teacher: { uid: 'ana' } });
+    expect(() => run('login-link', 'nobody@example.com')).toThrow(/No one has an account/);
   }, 30_000);
 });
 

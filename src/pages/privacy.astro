@@ -41,15 +41,14 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
     kept: [
       ...Object.values(joined),
       'Your email address',
-      'Your password, scrambled so that nobody can read it',
       'The code you joined with, and when you agreed to our rules for writers',
       'Whether your account is active or paused',
       'When you logged in, so that you stay logged in',
-      'If you forget your password, when you asked for a new one',
+      'When you ask for a login link: a scrambled copy of it that nobody can open, your email address and the time',
     ],
     why: 'To let you log in, keep other people out of your lessons, and know who writes for us.',
-    howLong: 'Until you ask us to close your account. We then delete it within 30 days. Login records go when you log out or they run out.',
-    who: 'You and our approvers. Nobody can see your password.',
+    howLong: 'Until you ask us to close your account. We then delete it within 30 days. Login records go when you log out or they run out. A login link stops working after 15 minutes.',
+    who: 'You and our approvers. Resend, the company that delivers our emails, sees your name, your email address and each login email.',
   },
   {
     title: 'When you write a lesson',
@@ -118,7 +117,8 @@ const rights = [
 
       <h2>Who else handles these details</h2>
       <p>Cloudflare runs our website and will hold our database. Like any company that delivers websites, it receives your internet (IP) address when you open a page, and uses it to send the page and stop attacks. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Read Cloudflare's privacy policy</a>.</p>
-      <p>Cloudflare works in many countries, so your details may be kept outside the Philippines. We give them to nobody else, unless the law requires it.</p>
+      <p>Resend delivers the emails we send you, such as login links. It receives your name and email address for that. <a class="link" href="https://resend.com/legal/privacy-policy">Read Resend's privacy policy</a>.</p>
+      <p>Both companies work outside the Philippines, so your details may be kept there. We give them to nobody else, unless the law requires it.</p>
 
       <h2>How we protect them</h2>
       <p>Details travel to us in scrambled form, so others on the network can't read them. On the site, only approvers can open the list of teachers, and no one can make themselves an approver. The few people who run our database could open what's in it, but they do so only to collect lessons, answer your requests or fix a problem. If a leak could seriously harm you, we'll tell you and the National Privacy Commission within 72 hours of learning about it.</p>

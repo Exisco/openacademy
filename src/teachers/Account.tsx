@@ -32,12 +32,6 @@ const Email = ({ hint = "You don't need a DepEd email." }) => (
   </Field>
 );
 
-const PasswordField = () => (
-  <Field label="Password" hint="At least 8 characters.">
-    {(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />}
-  </Field>
-);
-
 /** Same address as the footer link, which the preview rewrites. A new tab keeps what was typed. */
 const PrivacyLink = () => <a className="link" href={document.querySelector<HTMLAnchorElement>('footer a[rel="privacy-policy"]')?.href} target="_blank">Read our privacy notice (opens a new tab)</a>;
 
@@ -77,10 +71,9 @@ export function Join({ backend }: { backend: Backend }) {
     <>
       <h1 className="masthead-title">Create your account</h1>
       <p className="mt-3 mb-8 text-body">Already have an account? <a className="link" href="#login">Log in</a>. No code yet? <a className="link" href="#request">Ask for an invitation</a>.</p>
-      <Form submit="Create my account" action={(data) => backend.signUp({ ...profileFrom(data), email: field(data, 'email'), password: field(data, 'password') })}>
+      <Form submit="Create my account" action={(data) => backend.signUp({ ...profileFrom(data), email: field(data, 'email') })}>
         <Code />
         <Email hint="Use the address you asked with. The code works only with that one." />
-        <PasswordField />
         <ProfileFields />
       </Form>
     </>
@@ -144,55 +137,36 @@ export function NeedsInvite({ backend, email }: { backend: Backend; email: strin
 }
 
 export function LogIn({ backend }: { backend: Backend }) {
-  return (
-    <>
-      <h1 className="masthead-title">Log in</h1>
-      <p className="mt-3 mb-8 text-body">New here? <a className="link" href="#join">Create an account with your code</a>, or <a className="link" href="#request">ask for one</a>.</p>
-      <Form submit="Log in" action={(data) => backend.logIn(field(data, 'email'), field(data, 'password'))}>
-        <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
-        <Field label="Password">{(ids) => <input {...ids} className="input" name="password" type="password" autoComplete="current-password" required />}</Field>
-      </Form>
-      <p className="mt-6 text-ui"><a className="link" href="#reset">I forgot my password</a></p>
-    </>
-  );
-}
-
-export function ResetPassword({ backend }: { backend: Backend }) {
-  const [sent, setSent] = useState(false);
-  return (
-    <>
-      <h1 className="masthead-title">Reset your password</h1>
-      {sent ? (
-        <p className="mt-4 text-body" role="status">We got your request. If that email has an account, one of our approvers will email you a link. A person sends it, so it can take a while. It works for one hour after they send it, so check your spam folder too. <a className="link" href="#login">Back to log in</a></p>
-      ) : (
-        <div className="mt-8">
-          <Form submit="Ask for a reset link" action={async (data) => { await backend.askForReset(field(data, 'email')); setSent(true); }}>
-            <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
-          </Form>
-        </div>
-      )}
-    </>
-  );
-}
-
-/** Opened from the link that an approver sends. */
-export function NewPassword({ backend, token }: { backend: Backend; token: string }) {
-  const [saved, setSaved] = useState(false);
-  if (saved)
+  const [sentTo, setSentTo] = useState('');
+  if (sentTo)
     return (
       <div role="status">
-        <h1 className="masthead-title">Your new password is saved</h1>
-        <p className="mt-4 text-body">You're logged out everywhere. Log in with your new password.</p>
-        <p className="mt-6"><a className="btn" href="#login">Log in</a></p>
+        <h1 className="masthead-title">Check your email</h1>
+        <p className="mt-4 text-body">If {sentTo} has an account, we've sent it a login link. It works once, for 15 minutes.</p>
+        <p className="mt-3 text-body">Nothing after a few minutes? Check your spam folder, then <button type="button" className="link" onClick={() => setSentTo('')}>ask again</button>.</p>
       </div>
     );
   return (
     <>
-      <h1 className="masthead-title">Choose a new password</h1>
-      <p className="mt-3 mb-8 text-body">Link not working? <a className="link" href="#reset">Ask for a new one</a>.</p>
-      <Form submit="Save my new password" action={async (data) => { await backend.setPassword(token, field(data, 'password')); setSaved(true); }}>
-        <PasswordField />
+      <h1 className="masthead-title">Log in</h1>
+      <p className="mt-3 mb-8 text-body">There's no password. We email you a link that logs you in.</p>
+      <Form submit="Email me a login link" action={async (data) => { await backend.askForLink(field(data, 'email')); setSentTo(field(data, 'email')); }}>
+        <Field label="Email">{(ids) => <input {...ids} className="input" name="email" type="email" autoComplete="email" required />}</Field>
       </Form>
+      <p className="mt-6 text-body">New here? <a className="link" href="#join">Create an account with your code</a>, or <a className="link" href="#request">ask for one</a>.</p>
+    </>
+  );
+}
+
+/** Opened from the emailed link. It waits for a press, because some mail apps open every link to check it, which would use this one up. */
+export function Enter({ backend, token }: { backend: Backend; token: string }) {
+  return (
+    <>
+      <h1 className="masthead-title">Welcome back</h1>
+      <p className="mt-3 mb-8 text-body">On a shared phone or computer, log out when you finish.</p>
+      {/* A used link must not stay in the address, where going back would open it again. */}
+      <Form submit="Log in" action={async () => { await backend.logIn(token); location.replace('#'); }}>{null}</Form>
+      <p className="mt-6 text-ui"><a className="link" href="#login">Get a new link</a></p>
     </>
   );
 }

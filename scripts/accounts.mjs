@@ -1,4 +1,4 @@
-// Does what the site itself never can: makes an approver, or a password link for one.
+// Does what the site itself never can: makes an approver, or a login link when email doesn't work.
 // It changes the live database through your Cloudflare login (npx wrangler login).
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -7,8 +7,8 @@ const liveSite = 'https://openacademy.ian-09e.workers.dev';
 
 const help = `npm run accounts -- <command>
 
-  approver <email> "<full name>"   Let this person approve teachers, and make their first password link
-  reset-link <email>               Make a password link for someone who has a login
+  approver <email> "<full name>"   Let this person approve teachers, and make a login link for them
+  login-link <email>               Make a login link for someone who has an account, if our emails don't reach them
 
 Options:
   --site <address>   The site's address, if it isn't ${liveSite}
@@ -42,19 +42,19 @@ const readEmail = () => {
   return email;
 };
 
-/** The same link as Better Auth makes, which keeps only a hash of it. A newer link replaces an older one. */
+/** The same record as Better Auth makes for a login link, which keeps only a hash of it. */
 function makeLink(email) {
   const token = randomUUID().replaceAll('-', '');
-  const identifier = createHash('sha256').update(`reset-password:${token}`).digest('base64url');
+  const identifier = `magic-link:${createHash('sha256').update(token).digest('base64url')}`;
   const now = Date.now();
   const time = (ms) => text(new Date(ms).toISOString());
+  const value = JSON.stringify({ type: 'magic-link', email });
   const found = run(
-    `DELETE FROM verification WHERE value IN (SELECT id FROM user WHERE email = ${text(email)})`,
     `INSERT INTO verification (id, identifier, value, expiresAt, createdAt, updatedAt)
-     SELECT ${text(randomUUID())}, ${text(identifier)}, id, ${time(now + 3_600_000)}, ${time(now)}, ${time(now)} FROM user WHERE email = ${text(email)} RETURNING id`,
+     SELECT ${text(randomUUID())}, ${text(identifier)}, ${text(value)}, ${time(now + 3_600_000)}, ${time(now)}, ${time(now)} FROM user WHERE email = ${text(email)} RETURNING id`,
   );
-  if (!found.length) throw new Stop(`No one has a login with the email ${email}.`);
-  console.log(`Open this link to choose a password. It works once, for one hour. Keep it private.\n\n${new URL(`/teachers/#new-password-${token}`, site)}`);
+  if (!found.length) throw new Stop(`No one has an account with the email ${email}.`);
+  console.log(`Open this link to log in. It works once, for one hour. Keep it private.\n\n${new URL(`/teachers/#enter-${token}`, site)}`);
 }
 
 const commands = {
@@ -69,7 +69,7 @@ const commands = {
     console.log(`${email} is an approver.`);
     makeLink(email);
   },
-  'reset-link': () => makeLink(readEmail()),
+  'login-link': () => makeLink(readEmail()),
 };
 
 if (!Object.hasOwn(commands, command ?? '')) {

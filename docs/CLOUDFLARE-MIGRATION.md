@@ -1,10 +1,10 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login, logout and password reset are written (story 5.2) and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link and logout are written (story 5.2) and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
-One Cloudflare Worker serves the whole site. A Worker is code that runs on the Cloudflare network. Lessons and exams stay static HTML files. Teacher accounts, drafts and totals move to D1, the Cloudflare SQL database. Sign-up stays as it is today: an approved invitation, an email address and a password. After Cloudflare can send our email, the site sends the codes and reset links itself.
+One Cloudflare Worker serves the whole site. A Worker is code that runs on the Cloudflare network. Lessons and exams stay static HTML files. Teacher accounts, drafts and totals move to D1, the Cloudflare SQL database. Sign-up stays as it is today: an approved invitation and an email address. There are no passwords: the site emails a login link. The owner chose this on 2026-12-24.
 
 ```text
 Browser
@@ -13,7 +13,7 @@ Browser
   |
   +-- /api/*                      ->  Worker  ->  D1
                                         |
-                                        +-- Email Service (later)
+                                        +-- Resend (login links)
 ```
 
 ## What replaces what
@@ -22,7 +22,7 @@ Browser
 | --- | --- |
 | Firebase Hosting | Workers Static Assets |
 | Headers in `firebase.json` | `public/_headers` for pages, Worker code for `/api/*` |
-| Firebase Authentication with a password | Better Auth with a password, with users and sessions in D1 |
+| Firebase Authentication with a password | Better Auth with emailed login links, with users and sessions in D1 |
 | Firestore | D1 |
 | `firestore.rules` | Permission checks in the Worker |
 | Direct Firestore calls in `src/usage/count.ts` | `POST /api/count` |
@@ -51,24 +51,22 @@ The steps do not change for teachers or approvers:
 2. An approver logs in at `/teachers/#login`, checks who the person is, and chooses "Approve" or "Decline".
 3. The site makes a code of 10 characters. It works once, for 30 days, and only with the approved email.
 4. The approver chooses "Email the code". A ready message opens in their own mail app, for example Gmail.
-5. The person creates an account with the code, name, email, region, type of teaching and a password, and accepts the terms.
+5. The person creates an account with the code, name, email, region, and type of teaching, and accepts the terms.
 6. The teacher can write lessons. Without a valid code, there is no account.
 
-Use the Better Auth library for passwords and sessions. This is our choice, not a Cloudflare recommendation. Version 1.7.32 supports D1 directly. The version is fixed in `package.json`, and a test fails if an update needs other tables.
+Use the Better Auth library for login links and sessions. This is our choice, not a Cloudflare recommendation. Version 1.7.32 supports D1 directly. The version is fixed in `package.json`, and a test fails if an update needs other tables.
 
-Better Auth protects passwords with scrypt, a hash that is slow by design. The Workers Free plan allows only 10 ms of CPU time per request, and scrypt can exceed that. Plan for the Workers Paid plan from Phase 3. It costs at least $5 per month. Do not weaken the hash to stay on the free plan.
+Without passwords there is no slow hash to compute, so the Workers Free plan may be enough. It allows 10 ms of CPU time per request. Measure login on the live Worker before teachers join.
 
-### Send email from Gmail until Email Service is ready
+### Send login links with Resend
 
-The approver page already opens a ready invitation in the approver's own mail app. Keep that button. The Worker does not connect to Gmail, so there is no Gmail password to protect.
+1. The teacher types their email at `/teachers/#login`.
+2. If the email has an account, the site makes a link that works once, for 15 minutes, and Resend delivers it. The database keeps only a hash of the link.
+3. The link opens a page with a "Log in" button. Mail scanners open links by themselves, and the button stops them from using the link up.
 
-Password reset needs a new step, because Firebase sends those emails today:
+The owner chose Resend on 2026-12-24. Its free plan sends 100 emails per day and 3,000 per month, and it needs a domain. Firebase's free plan sends 5 login emails per day. Brevo cannot turn off link tracking on ordinary plans. Cloudflare Email Service needs the Workers Paid plan. The code that sends is one small file, `src/api/email.ts`, so a change of service is a small job.
 
-1. The teacher asks for a reset on the site.
-2. The request appears on the approver page.
-3. The approver chooses "Email a reset link". The site makes a link that works once, for one hour, and opens a ready message.
-
-An approver can see that link, so this step is temporary. Phase 6 removes it. An approver who forgets their own password gets a link from `npm run accounts`.
+The approver page still opens a ready invitation in the approver's own mail app. If our emails do not reach someone, `npm run accounts` makes a login link.
 
 ## Database
 
@@ -81,7 +79,6 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
-| `reset_requests` | `user_id`, `asked_at` | Until Phase 6 only. Holds no link. Deleted after 7 days |
 | `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `updated_at` | One per teacher and plan |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
@@ -94,10 +91,8 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 | --- | --- | --- |
 | `GET /api/teachers/session` | Anyone | `watchSession` (done) |
 | `POST /api/teachers/login`, `logout` | Anyone | `logIn`, `logOut` (done) |
-| `POST /api/teachers/reset-requests` | Anyone | `askForReset` (done) |
-| `POST /api/teachers/password` | Anyone with a reset link | `setPassword` (done) |
-| `GET /api/teachers/approvals` | Approver | `approvals.list` (done for teachers and reset requests) |
-| `POST /api/teachers/reset-links` | Approver | `approvals.makeResetLink` (done) |
+| `POST /api/teachers/login-links` | Anyone | `askForLink` (done) |
+| `GET /api/teachers/approvals` | Approver | `approvals.list` (done for teachers) |
 | `POST /api/teachers/status` | Approver | `approvals.setStatus` (done) |
 | `POST /api/teachers/requests` | Anyone | `requestInvite` |
 | `POST /api/teachers/join` | Anyone with a valid code | `signUp`, `useInvite` |
@@ -121,8 +116,8 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - An invitation works once, before it expires, and for one email address. Mark it used and create the teacher in one D1 `batch()`, which is a transaction.
 - Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account. If the invitation step fails, delete the new account.
 - A failed code returns the same message for every cause.
-- A reset request returns the same message for known and unknown email addresses.
-- Passwords have at least 8 characters. A password reset ends all other sessions.
+- Asking for a login link returns the same message for known and unknown email addresses.
+- A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute.
 - Keep every length and value limit from the rules file.
 - Accept only known lesson and exam IDs in `/api/count`, and add exactly 1.
 
@@ -131,8 +126,8 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Add a rate limit to `requests`, `join`, `login`, `reset-requests` and `password`.
-- Store the session secret as a Worker secret.
+- Add a rate limit to `requests`, `join`, `login-links` and `login`. Resend's daily limit covers everyone, so a script could use it up.
+- Store the session secret and the Resend key as Worker secrets.
 
 ## Privacy
 
@@ -152,7 +147,7 @@ Also add these controls:
 - Delete a request after 90 days without an answer. Approving or declining deletes it, as today.
 - Delete an invitation 30 days after it is used or expires. Today it stays in the database.
 - Give the admin script a command that closes an account. It deletes the login, profile, sessions and drafts.
-- Delete ended sessions and finished password reset requests.
+- Delete ended sessions and old login links. (Done at each login and each new link.)
 - Store no IP address or browser name with a session. Better Auth has a column for each and fills them in by default.
 - Keep names and email addresses out of the logs, as above.
 
@@ -163,7 +158,7 @@ D1 keeps recovery copies for 30 days on the paid plan, and the notice says so.
 ### Phase 0: prepare
 
 1. Get the answers to the questions at the end of this plan.
-2. Create the Cloudflare account and add the domain to Cloudflare DNS. Email Service needs Cloudflare DNS.
+2. Create the Cloudflare account and add the domain to it.
 
 ### Phase 1: host the static site
 
@@ -193,12 +188,12 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 
 ### Phase 3: move the teacher area
 
-1. Add password login and sessions (done). The teacher area stays closed until the owner moves the account to the Workers Paid plan and adds the secret `BETTER_AUTH_SECRET`.
+1. Add login links and sessions (done). The teacher area stays closed until the owner adds the secrets `BETTER_AUTH_SECRET` and `RESEND_API_KEY`.
 2. Build the remaining routes with their permission checks.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
-4. Keep the forms in `Account.tsx`. Add the reset requests to the approver page. (Done.)
+4. Keep the forms in `Account.tsx`, without the passwords. (Done.)
 5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
-6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. The commands to create an approver and to make a reset link are in `scripts/accounts.mjs`. (Done.)
+6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
 
@@ -208,7 +203,7 @@ If there is no live Firebase project, skip steps 1 to 3.
 
 1. Pause teacher changes and export Firestore.
 2. Import the data into D1. Compare the number of records in each table.
-3. Create an account for each old teacher with the same email. Passwords do not move, so send each teacher a reset link.
+3. Create an account for each old teacher with the same email. They log in with an emailed link.
 4. Create the first approver with `npm run accounts`.
 5. Point the domain to the Worker.
 6. Connect the GitHub repository to Workers Builds. Run the tests before each deployment.
@@ -223,17 +218,9 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 3. Update `README.md`, `.env.example` and the privacy page.
 4. Delete the service account key, then the Firebase project.
 
-### Phase 6: send email with Cloudflare
+### Phase 6: email invitations
 
-Before this phase, set up the domain for sending. This also needs the Workers Paid plan from Phase 3. On the free plan, Email Service sends only to addresses that you verified in your own account.
-
-1. Add a `send_email` binding named `EMAIL`. It needs no API key.
-2. After an approver chooses "Approve", send the invitation. Include text and HTML versions.
-3. Send password reset links directly to teachers. Remove the reset step from the approver page.
-4. Keep the Gmail button for failed invitation sends.
-5. Handle the daily limit error, `E_DAILY_LIMIT_EXCEEDED`. New accounts start with a low limit.
-
-The paid plan includes 3,000 emails per month. More emails cost $0.35 per 1,000.
+After an approver chooses "Approve", send the invitation with `src/api/email.ts`. Keep the button that opens the approver's own mail app, for invitations that do not arrive.
 
 ## Handover to the owner
 
@@ -244,10 +231,10 @@ The owner holds the Cloudflare account and the domain. The owner can invite a de
 ### Owner setup, one time
 
 1. Create the Cloudflare account and add the domain to it.
-2. Move the account to the Workers Paid plan.
+2. Create the Resend account and add the domain to it.
 3. Create the D1 database and run the migrations. The migrations create the tables.
 4. Connect the GitHub repository to the Worker in the Cloudflare dashboard. Each push to `main` then builds and deploys the site.
-5. Add one secret to the Worker: a random session secret. Never put it in the repository, chat or email.
+5. Add two secrets to the Worker: a random session secret and the Resend key. Never put them in the repository, chat or email.
 6. Create the first approver with `npm run accounts`. The site cannot create one.
 
 ### Switch day
@@ -265,7 +252,7 @@ The owner does not need a copy of the repository for normal deployments. Command
 
 ## Cost and limits
 
-The free plan can cover Phases 1 and 2 at low traffic. Phase 3 needs the paid plan because of password hashing.
+The free plan can cover Phases 1 and 2 at low traffic. It may cover Phase 3 too: see "Keep the current sign-up".
 
 | Item | Workers Free limit |
 | --- | --- |
@@ -290,6 +277,6 @@ Each lesson start, lesson finish and exam finish uses one Worker request. Measur
 - [Run the Worker before static files](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
 - [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
 - [D1 limits](https://developers.cloudflare.com/d1/platform/limits/)
-- [Email Service pricing](https://developers.cloudflare.com/email-service/platform/pricing/)
+- [Resend limits](https://resend.com/docs/knowledge-base/account-quotas-and-limits)
 - [Email Service limits](https://developers.cloudflare.com/email-service/platform/limits/)
-- [Better Auth: email and password](https://www.better-auth.com/docs/authentication/email-password)
+- [Better Auth: magic link](https://www.better-auth.com/docs/plugins/magic-link)

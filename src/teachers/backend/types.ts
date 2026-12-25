@@ -49,25 +49,10 @@ export type Session =
 /** What the server says. 'closed' until the owner opens the teacher area. */
 export type SessionAnswer = Exclude<Session, { state: 'loading' }> | { state: 'closed' };
 
-/** A teacher who forgot their password. The site can't send email yet, so an approver sends the link. */
-export interface ResetRequest {
-  uid: string;
-  name: string;
-  email: string;
-  askedAt: number;
-}
-
-/** Works once. Whoever has the token can set the password. */
-export interface ResetLink {
-  token: string;
-  expiresAt: number;
-}
-
 export interface ApprovalLists {
   requests: WaitingRequest[];
   invites: Invite[];
   teachers: Teacher[];
-  resets: ResetRequest[];
 }
 
 export interface Draft {
@@ -83,14 +68,13 @@ export interface Draft {
 export interface Backend {
   requestInvite(request: InviteRequest): Promise<void>;
   watchSession(onChange: (session: Session) => void): () => void;
-  signUp(input: Profile & { code: string; email: string; password: string }): Promise<void>;
+  signUp(input: Profile & { code: string; email: string }): Promise<void>;
   useInvite(input: Profile & { code: string }): Promise<void>;
-  logIn(email: string, password: string): Promise<void>;
+  /** Emails a link that logs them in. Says nothing about whether the email has an account. */
+  askForLink(email: string): Promise<void>;
+  /** With the token from that link. */
+  logIn(token: string): Promise<void>;
   logOut(): Promise<void>;
-  /** Asks an approver for a link. Says nothing about whether the email has an account. */
-  askForReset(email: string): Promise<void>;
-  /** With the token from the link. */
-  setPassword(token: string, password: string): Promise<void>;
   listDrafts(): Promise<Draft[]>;
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
@@ -105,7 +89,6 @@ export interface Approvals {
   decline(requestId: string): Promise<void>;
   cancelInvite(code: string): Promise<void>;
   setStatus(uid: string, status: TeacherStatus): Promise<void>;
-  makeResetLink(uid: string): Promise<ResetLink>;
 }
 
 export const inviteDays = 30;

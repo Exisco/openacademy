@@ -24,7 +24,7 @@ CREATE TABLE session (
 ) STRICT;
 CREATE INDEX session_user ON session (userId);
 
--- Holds the scrambled password. The token columns are for logging in through other companies, which we don't use.
+-- Stays empty. Better Auth looks here for passwords and for logins through other companies, and we use neither.
 CREATE TABLE account (
   id TEXT PRIMARY KEY,
   userId TEXT NOT NULL REFERENCES user (id) ON DELETE CASCADE,
@@ -42,7 +42,7 @@ CREATE TABLE account (
 ) STRICT;
 CREATE INDEX account_user ON account (userId);
 
--- Password reset links that still work. identifier is a hash of the link, and value is the person's user id.
+-- Login links that still work. identifier holds a hash of the link, and value the person's email.
 CREATE TABLE verification (
   id TEXT PRIMARY KEY,
   identifier TEXT NOT NULL,
@@ -67,10 +67,4 @@ CREATE TABLE teachers (
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'suspended')),
   invite_code TEXT NOT NULL UNIQUE,
   accepted_terms_at INTEGER NOT NULL
-) STRICT, WITHOUT ROWID;
-
--- Teachers who forgot their password and wait for an approver to send a link. One each, so asking again adds nothing.
-CREATE TABLE reset_requests (
-  user_id TEXT PRIMARY KEY REFERENCES teachers (user_id) ON DELETE CASCADE,
-  asked_at INTEGER NOT NULL
 ) STRICT, WITHOUT ROWID;
