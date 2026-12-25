@@ -57,7 +57,7 @@ async function ask(...emails: unknown[]) {
     sent.push({ url, headers, body: JSON.parse(body) });
     return new Response(null, { status: 200 });
   });
-  const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'OpenAcademy <hello@example.org>' } as Env;
+  const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Lantern Academy <hello@example.org>' } as Env;
   const answers = [];
   for (const email of emails) {
     const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org' }, body: JSON.stringify({ email }) });
@@ -101,7 +101,7 @@ describe('asking for a login link', () => {
     const { answers, sent } = await ask('Ana@Example.com ');
     expect(answers).toEqual([[204, '']]);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ url: 'https://api.resend.com/emails', headers: { Authorization: 'Bearer test-key' }, body: { from: 'OpenAcademy <hello@example.org>', to: ['ana@example.com'], subject: 'Log in to OpenAcademy' } });
+    expect(sent[0]).toMatchObject({ url: 'https://api.resend.com/emails', headers: { Authorization: 'Bearer test-key' }, body: { from: 'Lantern Academy <hello@example.org>', to: ['ana@example.com'], subject: 'Log in to Lantern Academy' } });
     expect(sent[0].body.text).toContain('Hello ana,');
     expect(sent[0].body.text).toMatch(/https:\/\/example\.org\/teachers\/#enter-\w{32}\n/);
   });
