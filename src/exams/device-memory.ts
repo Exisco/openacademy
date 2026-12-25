@@ -1,8 +1,10 @@
 /**
- * What this device remembers about exams. None of it is ever sent anywhere.
- * Answers last until the tab is closed. The latest marks stay until someone clears them.
+ * What this device remembers about exams, and which lessons were opened. A finished exam sends its answers,
+ * the marks before it and how far its lessons were read (src/usage/results.ts), and never a time.
+ * Answers last until the tab is closed. The latest marks and lessons stay until someone clears them.
  * Storage may be blocked or damaged, and exams must still work, so every failure reads as "nothing saved".
  */
+import type { LessonState } from '../usage/results';
 import type { Answer } from './marking';
 
 export interface Progress {
@@ -17,9 +19,12 @@ export interface Progress {
 export interface Marks {
   right: number;
   total: number;
+  /** When the try was finished. Only compared with when a lesson was read. */
+  at?: number;
 }
 
 const marksKey = 'exam-marks';
+const lessonsKey = 'lessons-read';
 const seenKey = (exam: string) => `exam-seen:${exam}`;
 const progressKey = (exam: string) => `exam-progress:${exam}`;
 
@@ -82,5 +87,27 @@ export function loadMarks(): Record<string, Marks> {
     ),
   );
 }
-export const saveMarks = (exam: string, marks: Marks) => write(thisDevice, marksKey, { ...loadMarks(), [exam]: marks });
-export const clearMarks = () => write(thisDevice, marksKey, null);
+export const saveMarks = (exam: string, marks: Marks) => write(thisDevice, marksKey, { ...loadMarks(), [exam]: { ...marks, at: Date.now() } });
+
+/** When each lesson was last opened, and last finished step by step. */
+function loadLessons(): Record<string, unknown> {
+  const saved = read(thisDevice, lessonsKey);
+  return isRecord(saved) ? saved : {};
+}
+export function rememberLesson(lesson: string, state: Exclude<LessonState, 'none'>) {
+  const saved = loadLessons();
+  const own = saved[lesson];
+  write(thisDevice, lessonsKey, { ...saved, [lesson]: { ...(isRecord(own) && own), [state]: Date.now() } });
+}
+/** How far this lesson was read since the exam's last marks, or ever if it has none. */
+export function lessonSince(lesson: string, marks?: Marks): LessonState {
+  const own = loadLessons()[lesson];
+  const since = (state: string) => isRecord(own) && Number(own[state]) > (marks?.at ?? 0);
+  return since('finished') ? 'finished' : since('opened') ? 'opened' : 'none';
+}
+
+export const hasMemory = () => Object.keys(loadMarks()).length + Object.keys(loadLessons()).length > 0;
+export function clearMemory() {
+  write(thisDevice, marksKey, null);
+  write(thisDevice, lessonsKey, null);
+}

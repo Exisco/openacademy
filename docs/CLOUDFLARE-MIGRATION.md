@@ -132,10 +132,10 @@ Also add these controls:
 
 ## Privacy
 
-`src/pages/what-we-count.astro` promises no cookies for learners, no stored IP addresses and no list of the times of tries.
+`src/pages/what-we-count.astro` promises no cookies for learners, no stored IP addresses, no list of the times of tries, and no record of one child's answers together. `/api/exam` receives a whole try, so never store or log its body.
 
 - Set cookies only in the teacher area.
-- Keep Workers Logs and Traces off. A log entry for each count makes a list of those times, with the visitor's IP address in its headers. One route cannot be excluded. The dashboard still shows the number of requests and errors. Before Phase 3 turns on logs for the teacher routes, find a way to leave `/api/count` out, for example a second Worker.
+- Keep Workers Logs and Traces off. A log entry for each count makes a list of those times, with the visitor's IP address in its headers. One route cannot be excluded. The dashboard still shows the number of requests and errors. Before Phase 3 turns on logs for the teacher routes, find a way to leave `/api/count` and `/api/exam` out, for example a second Worker.
 - D1 can restore the database to any minute of the last 7 days, or 30 on the paid plan. It holds totals only, and the "What we count" page says that older copies exist.
 - Never log names, email addresses, codes or draft text.
 - Leave Cloudflare Web Analytics off.

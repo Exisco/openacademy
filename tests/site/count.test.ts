@@ -1,11 +1,12 @@
 /** Runs the counting code with Cloudflare's own server and a new, empty database on this computer. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import type { Env } from '../../src/api/worker';
+import type { ExamKey } from '../../src/exams/key';
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 let server: Awaited<ReturnType<typeof unstable_startWorker>>;
@@ -23,29 +24,22 @@ afterAll(async () => {
   rmSync(state, { recursive: true, force: true });
 });
 
-const rows = async (table: string) => (await database.env.DB.prepare(`SELECT * FROM ${table} ORDER BY id`).all()).results;
-beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts'));
+const rows = async (table: string) => (await database.env.DB.prepare(`SELECT * FROM ${table} ORDER BY 1, 2, 3`).all()).results;
+beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts; DELETE FROM exam_results; DELETE FROM answer_results'));
 
-const [exam] = readdirSync('dist/exams', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
 const [lesson] = readdirSync('dist/lessons', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
-const send = (body: string, options: RequestInit = {}) =>
-  fetch(new URL('/api/count', site), { method: 'POST', body, headers: { Origin: site.origin }, ...options });
+const send = (body: string, options: RequestInit = {}, address = '/api/count') =>
+  fetch(new URL(address, site), { method: 'POST', body, headers: { Origin: site.origin }, ...options });
 const add = (kind: string, id: string, total: string) => send(JSON.stringify({ kind, id, total }));
 
-it('a finished exam adds 1 to one total, and nothing else is kept', async () => {
-  const { status, headers } = await add('exam', exam, 'passed');
+it('a lesson adds 1 to one total, and nothing else is kept', async () => {
+  const { status, headers } = await add('lesson', lesson, 'started');
   expect(status).toBe(204);
   expect(headers.get('set-cookie')).toBeNull();
   expect(headers.get('cache-control')).toBe('no-store');
-  expect(await rows('exam_counts')).toEqual([{ id: exam, not_passed: 0, passed: 1, perfect: 0 }]);
-  expect(await rows('lesson_counts')).toEqual([]);
-});
-
-it('every total can be added to', async () => {
-  for (const total of ['notPassed', 'passed', 'perfect']) expect((await add('exam', exam, total)).status).toBe(204);
-  for (const total of ['started', 'finished']) expect((await add('lesson', lesson, total)).status).toBe(204);
-  expect(await rows('exam_counts')).toEqual([{ id: exam, not_passed: 1, passed: 1, perfect: 1 }]);
+  expect((await add('lesson', lesson, 'finished')).status).toBe(204);
   expect(await rows('lesson_counts')).toEqual([{ id: lesson, started: 1, finished: 1 }]);
+  expect(await rows('exam_counts')).toEqual([]);
 });
 
 it('tries at the same moment all count', async () => {
@@ -56,7 +50,8 @@ it('tries at the same moment all count', async () => {
 it.each([
   ['a lesson that does not exist', { kind: 'lesson', id: 'no-such-lesson', total: 'started' }, 404],
   ['an address in place of a lesson', { kind: 'lesson', id: '../exams', total: 'started' }, 400],
-  ['a total of the other kind', { kind: 'lesson', id: lesson, total: 'perfect' }, 400],
+  ['a total of an exam', { kind: 'lesson', id: lesson, total: 'perfect' }, 400],
+  ['an exam, which has its own address', { kind: 'exam', id: lesson, total: 'perfect' }, 400],
   ['a total that every object has', { kind: 'lesson', id: lesson, total: 'constructor' }, 400],
   ['a kind that every object has', { kind: 'constructor', id: lesson, total: 'started' }, 400],
   ['SQL', { kind: 'lesson', id: lesson, total: 'started = 100, started' }, 400],
@@ -81,4 +76,71 @@ it('refuses other sites, other methods and text that is not JSON', async () => {
   expect([opened.status, await opened.text()]).toEqual([405, '']);
   expect((await fetch(new URL('/api/drafts', site))).status).toBe(404);
   expect(await rows('lesson_counts')).toEqual([]);
+});
+
+describe('a finished exam', () => {
+  const keyOf = (id: string): ExamKey => JSON.parse(readFileSync(`dist/exams/${id}/key.json`, 'utf8'));
+  const exams = readdirSync('dist/exams', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
+  const exam = exams.find((id) => keyOf(id).each)!;
+  const mixed = exams.find((id) => keyOf(id).lessons.length > 1)!;
+  /** A try the page could send: the first questions of each concept, all answered right. */
+  const tryOf = (id: string, change: object = {}) => {
+    const { edition, each, lessons, questions } = keyOf(id);
+    const asked = questions.flatMap((q, place) => (questions.slice(0, place).filter((o) => o.concept === q.concept).length < (each ?? Infinity) ? [place] : []));
+    return { exam: id, edition, lessons: lessons.map(() => 'finished'), before: null as number | null, answers: asked.map((place): [number, number | null] => [place, questions[place].right]), ...change };
+  };
+  const finish = (sent: unknown) => send(JSON.stringify(sent), {}, '/api/exam');
+
+  it('is split into totals, and tries that went the same way share them', async () => {
+    const sent = tryOf(exam);
+    const { edition, questions } = keyOf(exam);
+    const total = sent.answers.length;
+    for (let i = 0; i < 2; i++) expect((await finish({ ...sent, name: 'Ana' })).status).toBe(204);
+    expect(await rows('exam_counts')).toEqual([{ id: exam, not_passed: 0, passed: 0, perfect: 2 }]);
+    expect(await rows('exam_results')).toEqual([{ exam, edition, lesson: 'finished', before: -1, right: total, total, tries: 2 }]);
+    const kept = await rows('answer_results');
+    expect(kept).toHaveLength(total);
+    for (const [place, choice] of sent.answers) expect(kept).toContainEqual({ exam, question: questions[place].id, lesson: 'finished', first: 1, choice, times: 2 });
+  });
+
+  it('keeps a later try, a wrong answer and a missing answer apart', async () => {
+    const sent = tryOf(exam, { before: 3, lessons: ['none'] });
+    const { questions } = keyOf(exam);
+    const [[a], [b]] = sent.answers;
+    sent.answers[0][1] = questions[a].right === 0 ? 1 : 0;
+    sent.answers[1][1] = null;
+    expect((await finish(sent)).status).toBe(204);
+    const total = sent.answers.length;
+    expect(await rows('exam_results')).toMatchObject([{ lesson: 'none', before: 3, right: total - 2, total, tries: 1 }]);
+    const kept = await rows('answer_results');
+    expect(kept).toContainEqual({ exam, question: questions[a].id, lesson: 'none', first: 0, choice: sent.answers[0][1], times: 1 });
+    expect(kept).toContainEqual({ exam, question: questions[b].id, lesson: 'none', first: 0, choice: -1, times: 1 });
+  });
+
+  it('on several lessons ties each question to its own lesson', async () => {
+    const { lessons, questions } = keyOf(mixed);
+    expect((await finish(tryOf(mixed, { lessons: lessons.map((_, i) => (i ? 'none' : 'finished')) }))).status).toBe(204);
+    expect(await rows('exam_results')).toMatchObject([{ lesson: 'opened' }]);
+    const kept = await rows('answer_results');
+    for (const q of questions) expect(kept).toContainEqual(expect.objectContaining({ question: q.id, lesson: q.lesson ? 'none' : 'finished' }));
+  });
+
+  it.each<[string, () => unknown, number]>([
+    ['an exam that does not exist', () => tryOf(exam, { exam: 'no-such-exam' }), 404],
+    ['an address in place of an exam', () => tryOf(exam, { exam: '../lessons' }), 400],
+    ['an older wording', () => tryOf(exam, { edition: '000000000000' }), 409],
+    ['no answers', () => tryOf(exam, { answers: [] }), 400],
+    ['only empty answers', () => tryOf(exam, { answers: tryOf(exam).answers.map(([place]) => [place, null]) }), 400],
+    ['too few questions', () => tryOf(exam, { answers: tryOf(exam).answers.slice(1) }), 400],
+    ['the same question twice', () => tryOf(exam, { answers: tryOf(exam).answers.map((_, __, all) => all[0]) }), 400],
+    ['a question that is not there', () => tryOf(exam, { answers: [[999, 0], ...tryOf(exam).answers.slice(1)] }), 400],
+    ['a choice that is not there', () => tryOf(exam, { answers: tryOf(exam).answers.map(([place]) => [place, 9]) }), 400],
+    ['a made-up lesson state', () => tryOf(exam, { lessons: ['constructor'] }), 400],
+    ['more right before than there are questions', () => tryOf(exam, { before: 99 }), 400],
+    ['marks before that were left out', () => ({ ...tryOf(exam), before: undefined }), 400],
+    ['nothing', () => null, 400],
+  ])('is refused with %s', async (_, sent, status) => {
+    expect((await finish(sent())).status).toBe(status);
+    for (const table of ['exam_counts', 'exam_results', 'answer_results']) expect(await rows(table)).toEqual([]);
+  });
 });

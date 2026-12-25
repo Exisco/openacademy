@@ -4,6 +4,7 @@
  */
 import type { D1Database } from '@cloudflare/workers-types';
 import { addOne } from './count';
+import { addTry } from './exam';
 
 export interface Env {
   /** The built site. */
@@ -15,13 +16,16 @@ export interface Env {
 const answer = (status: number, headers: Record<string, string> = {}) =>
   new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers } });
 
+const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry };
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { origin, pathname } = new URL(request.url);
-    if (pathname !== '/api/count') return answer(404);
+    const action = Object.hasOwn(actions, pathname) && actions[pathname];
+    if (!action) return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });
     // Browsers always name the site that a write comes from, so another site can't use its visitors to add to our totals.
     if (request.headers.get('Origin') !== origin) return answer(403);
-    return answer(await addOne(request, env));
+    return answer(await action(request, env));
   },
 };

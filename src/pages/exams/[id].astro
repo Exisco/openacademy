@@ -8,6 +8,7 @@ import { speak } from '../../config/language';
 import { basisIn, competencyLanguage, languageIn, subjectIn, termIn } from '../../curriculum/names';
 import { getLevel, headingsFor } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
+import { examKey } from '../../exams/key';
 import { examUrl, getExams, type Exam } from '../../exams/library';
 import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
@@ -16,18 +17,20 @@ import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
 
 export async function getStaticPaths() {
-  const lessons = new Set((await getLessons()).map((l) => l.plan.id));
+  const published = await getLessons();
+  const lessons = new Set(published.map((l) => l.plan.id));
   const exams = await getExams();
   return exams.map((exam) => ({
     params: { id: exam.id },
     props: {
       exam,
+      edition: examKey(exam, published).edition,
       readable: exam.plans.filter((p) => lessons.has(p.id)).map((p) => p.id),
       lessonExams: Object.fromEntries(exams.flatMap((e) => (e.lesson ? [[e.lesson.id, e.id]] : []))),
     },
   }));
 }
-const { exam, readable, lessonExams } = Astro.props as { exam: Exam; readable: string[]; lessonExams: Record<string, string> };
+const { exam, edition, readable, lessonExams } = Astro.props as { exam: Exam; edition: string; readable: string[]; lessonExams: Record<string, string> };
 const { facts, language, concepts, lesson, title } = exam;
 const questions = concepts.flatMap((c, concept) => c.questions.map((q) => ({ ...q, concept })));
 /** Practising one concept asks up to this many at a time. */
@@ -42,21 +45,21 @@ const page = say({
     title: `${title}, ${level.name} practice exam`, description: `A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`,
     all: `${level.name} practice exams`, length: `${exam.length} questions${lesson ? ' each time' : ''}`, minutes: `About ${facts.minutes} minutes, no timer`,
     pending: facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.',
-    privacy: "No name and no account. You can take the exam as many times as you like. Your answers and marks stay on this device. When you finish, we only count one more try, and if it got most or all of the answers right. We don't know it was you.",
+    privacy: "No name and no account. You can take the exam as many times as you like. This device remembers your marks. When you finish, we add your answers to our totals, so we can make our lessons better. We don't know they are yours.",
     count: 'What we count', about: 'About this exam', ai: 'AI use', curriculum: 'Curriculum', unofficial: 'This is not an official DepEd exam.', print: 'Print this exam',
   },
   fil: {
     title: `${title}, pagsusulit sa ${level.name}`, description: `Libreng pagsusulit sa ${subject.name} para sa ${level.name}. Makikita agad ang marka. Hindi kailangan ng account.`,
     all: `Mga pagsusulit sa ${level.name}`, length: `${exam.length} tanong${lesson ? ' bawat pagsubok' : ''}`, minutes: `Mga ${facts.minutes} minuto, walang orasan`,
     pending: facts.aiUse === 'drafted' ? 'AI ang sumulat ng mga tanong at sagot na ito, at wala pang gurong sumuri ng mga ito.' : 'Wala pang gurong sumuri ng mga tanong na ito.',
-    privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Sa device na ito lang naka-save ang mga sagot at marka mo. Kapag natapos ka, nagdaragdag lang kami ng isa sa bilang ng mga pagsubok, at kung nakuha ang karamihan o lahat ng tamang sagot. Hindi namin alam na ikaw iyon.',
+    privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Natatandaan ng device na ito ang mga marka mo. Kapag natapos ka, idinaragdag namin ang mga sagot mo sa aming mga bilang para mapaganda ang mga aralin. Hindi namin alam na sa iyo ang mga iyon.',
     count: 'Ang binibilang namin', about: 'Tungkol sa pagsusulit na ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', unofficial: 'Hindi ito opisyal na pagsusulit ng DepEd.', print: 'I-print ang pagsusulit na ito',
   },
   ceb: {
     title: `${title}, pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
     all: `Mga pasulit sa ${level.name}`, length: `${exam.length} ka pangutana${lesson ? ' matag sulay' : ''}`, minutes: `Mga ${facts.minutes} ka minuto, walay orasan`,
     pending: facts.aiUse === 'drafted' ? 'AI ang nagsulat niining mga pangutana ug tubag, ug wala pay magtutudlo nga nagsusi niini.' : 'Wala pay magtutudlo nga nagsusi niining mga pangutana.',
-    privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Niini ra nga device na-save ang imong mga tubag ug iskor. Inig human nimo, magdugang lang mi og usa sa ihap sa mga pagsulay, ug kon nakuha ba ang kadaghanan o tanang hustong tubag. Wala mi masayod nga ikaw kadto.',
+    privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Mahinumdoman niining device ang imong mga iskor. Inig human nimo, among idugang ang imong mga tubag sa among mga ihap aron mapaayo ang mga leksyon. Wala mi masayod nga imoha kadto.',
     count: 'Ang among giihap', about: 'Mahitungod niining pasulita', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', unofficial: 'Dili kini opisyal nga pasulit sa DepEd.', print: 'I-print kining pasulita',
   },
 });
@@ -74,7 +77,7 @@ const verdicts = [
 ] as const;
 ---
 <Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'}>
-  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
+  <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-edition={edition} data-lessons={exam.plans.map((p) => p.id).join(' ')} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
     <p class="no-print text-ui"><a class="link" href={to(`/exams/#${level.id}`)}>{page.all}</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
     <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">

@@ -30,7 +30,7 @@ describe('counting', () => {
   });
 
   it('sends only which total to add to, without cookies', async () => {
-    (await load()).count('lesson', 'count-to-100', 'started');
+    (await load()).countLesson('count-to-100', 'started');
     expect(request).toHaveBeenCalledOnce();
     const [address, options] = request.mock.calls[0];
     expect(address).toBe('/api/count');
@@ -40,7 +40,7 @@ describe('counting', () => {
   });
   it('waits for a connection, then sends once', async () => {
     request.mockRejectedValueOnce(new TypeError('offline'));
-    (await load()).count('exam', 'numbers', 'perfect');
+    (await load()).countLesson('numbers', 'finished');
     await new Promise((done) => setTimeout(done));
     page.dispatchEvent(new Event('online'));
     page.dispatchEvent(new Event('online'));
@@ -48,7 +48,7 @@ describe('counting', () => {
   });
   it.each([['in the preview', () => vi.stubEnv('PUBLIC_DEMO', '1')], ['while developing', () => vi.stubEnv('PROD', false)]])('sends nothing %s', async (_, set) => {
     set();
-    (await load()).count('lesson', 'count-to-100', 'started');
+    (await load()).countLesson('count-to-100', 'started');
     expect(request).not.toHaveBeenCalled();
   });
 });

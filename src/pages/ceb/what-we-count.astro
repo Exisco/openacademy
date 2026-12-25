@@ -3,24 +3,30 @@
 import Base from '../../layouts/Base.astro';
 import { passMark } from '../../usage/format';
 ---
-<Base title="Ang among giihap" description="Among giihap kon kapila gigamit ang mga leksyon ug pasulit, ug dili kon kinsa ang migamit.">
+<Base title="Ang among giihap" description="Among giihap kon giunsa paggamit ang mga leksyon ug pasulit ug unsa ang resulta, ug dili kon kinsa ang migamit.">
   <div class="container-narrow py-10 md:py-14">
     <h1 class="masthead-title">Ang among giihap</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">Among giihap kon kapila gigamit ang mga leksyon ug pasulit aron mahibaloan kon hain ang makatabang. Wala gayod mi magtala og bisan unsa bahin sa kon kinsa ang migamit niini.</p>
+    <p class="mt-4 max-w-[60ch] text-lede">Among giihap kon giunsa paggamit ang mga leksyon ug pasulit ug unsa ang resulta aron mapaayo pa namo kini. Wala gayod mi magtala og bisan unsa bahin sa kon kinsa ang migamit niini.</p>
     <div class="prose-oa mt-10">
       <h2>Ang among gitala</h2>
       <p>Sa matag leksyon, duha ka ihap: kon kapila kini gisugdan sa tinagsa nga lakang, ug kon kapila naabot ang katapusang lakang.</p>
       <p>Sa matag pasulit, tulo ka ihap: kon pila ka pagsulay ang nakakuha sa tanang hustong tubag, pila sa uban ang nakakuha og {passMark}% pataas, ug pila ang mas ubos niana.</p>
-      <p>Kon magsugod o mahuman ang usa ka bata, magdugang mi og 1 sa usa niining mga ihapa. Mao ra kana ang among gitala.</p>
+      <p>Gusto sab namong mahibaloan kon makatabang ba ang mga leksyon. Busa kon adunay makahuman og pasulit, ipadala kanamo sa panid ang mga tubag ug tulo ka butang:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Kon pila sa leksyon ang nabasa una niadtong device: wala, adunay nabasa, o nahuman tanan sa tinagsa nga lakang.</li>
+        <li>Kon mao ba kadto ang unang pagsulay niadtong device. Kon dili, kon pila ang hustong tubag sa miaging higayon.</li>
+        <li>Kon hain nga bersyon sa mga pulong sa pasulit ang gigamit.</li>
+      </ul>
+      <p>Among bahinon kini ug magdugang mi og 1 sa matag ihap nga nahisakopan niini: kon pila ka pagsulay ang nakakuha niadtong iskor, ug kon pila ang mipili sa matag tubag. Dili namo tipigan ang pagsulay mismo. Mao ra kana ang among gitala.</p>
       <h2>Ang wala namo itala</h2>
       <ul class="list-disc space-y-2 pl-6">
         <li>Mga ngalan, account, edad, eskwelahan o lugar.</li>
-        <li>Mga tubag, o ang iskor ni bisan kinsa.</li>
-        <li>Bisan unsa nga timailhan sa telepono o computer, sama sa cookie o ID. Dili namo mahibaloan kon usa ra ka bata ang naghimo sa duha ka pagsulay.</li>
+        <li>Ang tanang tubag sa usa ka bata nga magkauban, o kon kang kinsa ang mga iskor.</li>
+        <li>Bisan unsa nga timailhan sa telepono o computer, sama sa cookie o ID. Mahibalo mi kon unang pagsulay kadto sa device, apan dili kon hain pang mga pagsulay ang gikan didto.</li>
         <li>Mga internet (IP) address, o listahan sa oras sa mga pagsulay.</li>
       </ul>
       <h2>Ang magpabilin sa imong device</h2>
-      <p>Mahinumdoman sa imong telepono o computer ang imong mga tubag hangtod sirad-an nimo ang tab. Mahinumdoman sab niini ang imong mga bag-ong iskor, giunsa nimo gusto pagbasa ug ang pinulongan nga imong gipili. Mapapas nimo ang imong mga iskor sa <a class="link" href="/ceb/exams/">panid sa mga pasulit</a>.</p>
+      <p>Mahinumdoman sa imong telepono o computer ang imong mga tubag hangtod sirad-an nimo ang tab. Mahinumdoman sab niini ang imong mga bag-ong iskor, kon hain nga mga leksyon ang imong giablihan ug kanus-a, giunsa nimo gusto pagbasa ug ang pinulongan nga imong gipili. Dili gayod mobiya sa imong device ang mga oras. Mapapas nimo ang imong mga iskor ug leksyon sa <a class="link" href="/ceb/exams/">panid sa mga pasulit</a>.</p>
       <h2>Kinsa pa ang nalambigit</h2>
       <p>Cloudflare ang naghatod sa among mga panid ug nagtipig sa among mga ihap. Sama sa bisan unsang website, moabot ang imong internet address sa kompanya nga naghatod sa panid. Dili namo kini idugang sa among mga ihap. Magtipig ang Cloudflare og mga karaang kopya sa mga ihap hangtod sa 30 ka adlaw, aron matul-id namo kon adunay sayop. Wala mi mogamit og anunsyo o bisan unsang himan sa pagsubay.</p>
     </div>
