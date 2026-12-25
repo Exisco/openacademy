@@ -56,6 +56,8 @@ bar 18 ? = 52
 
 We know the whole and one part. To find the other part, subtract.
 
+For the 12 eggs, we write 12 − 5 = 7. For the 52 eggs, we write:
+
 **52 − 18 = 34**
 
 34 eggs are left.
@@ -189,7 +191,7 @@ If one is different, look at your bar first. Is the whole in the right place? Th
 
 The bar helps your child see what the story says before choosing to add or subtract. It doesn't need a ruler. A longer bar for the bigger number is enough.
 
-Ask three questions: "What is the whole? Which part do we know? Where does the question mark go?" Let your child answer by pointing to the bar.
+When a story has parts, ask: "What is the whole? Which part do we know? Where does the question mark go?" When it compares, ask: "Whose bar is longer? Where does the question mark go?" Let your child answer by pointing to the bar.
 
 If bars feel too hard today, go back to caps with a small story, such as 9 eggs with 4 cooked. It is fine to use two days for this lesson.
 

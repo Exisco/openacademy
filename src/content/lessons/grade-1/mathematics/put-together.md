@@ -102,7 +102,7 @@ Tatay has 12 fish.
 
 6 cats sit on a mat. No other cat comes. **How many cats in all?**
 
-No other cat means 0.
+**Draw it.** Draw 6 boxes. No other cat comes, so draw no more boxes. That is 0.
 
 **Write it.** 6 + 0 = 6
 
