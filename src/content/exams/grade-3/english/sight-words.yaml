@@ -24,7 +24,7 @@ concepts:
         answer: "Where"
         why: "The answer is a place. **Where** asks about a place."
       - ask: "The children ___ happy at the fiesta last week."
-        level: hard
+        level: easy
         choices: ["were", "who", "where"]
         answer: "were"
         why: "**Were** tells how the children felt last week. **Where** asks about a place."
@@ -39,10 +39,10 @@ concepts:
         answer: "enough"
         why: "**Enough** means as much as we need."
       - ask: "The bird flew in ___ the open window."
-        level: hard
+        level: easy
         choices: ["could", "through", "enough"]
         answer: "through"
-        why: "**Through** means going in one side and out the other."
+        why: "**Through** tells that the bird went in one side of the window and came out on the other side, into the room."
       - ask: "Many ___ rode the jeepney this morning."
         level: easy
         choices: ["once", "people", "said"]
@@ -73,6 +73,16 @@ concepts:
         choices: ["said, enough", "friend, enough", "said, through"]
         answer: "said, enough"
         why: "**Said** tells that Lola spoke. **Enough** means as much as we need."
+      - ask: "Which two words fit? \"Lolo walked ___ the rain ___ he had no umbrella.\""
+        level: hard
+        choices: ["through, people", "through, because", "because, through"]
+        answer: "through, because"
+        why: "**Through** tells where he walked. **Because** gives the reason that he got wet."
+      - ask: "Which two words fit? \"We ___ at the table when Mother asked ___ wanted more rice.\""
+        level: hard
+        choices: ["were, who", "where, who", "were, where"]
+        answer: "were, who"
+        why: "**Were** tells about the past. **Who** asks about a person."
   - name: "Look at every letter"
     questions:
       - ask: "Which one is spelled correctly?"

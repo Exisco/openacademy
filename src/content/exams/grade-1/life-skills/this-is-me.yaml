@@ -44,7 +44,7 @@ concepts:
         answer: "Where you live"
         why: "Your address tells where you live."
       - ask: "Aya tells Nilo, \"I like fish too!\" What is she telling about herself?"
-        level: hard
+        level: easy
         choices: ["Where she lives", "How old she is", "What she likes"]
         answer: "What she likes"
         why: "Aya likes fish. That is something she likes."
@@ -63,6 +63,11 @@ concepts:
         choices: ["Where she lives", "The day she was born", "How old she is"]
         answer: "The day she was born"
         why: "A birthday is a day. To tell her age, Aya can say, \"I am six years old.\""
+      - ask: "Ben wants to tell two things: his name and what he likes. What can he say?"
+        level: hard
+        choices: ["\"I am Ben. I like to sing.\"", "\"I am Ben. I am six.\"", "\"I like to sing. I am six.\""]
+        answer: "\"I am Ben. I like to sing.\""
+        why: "\"I am Ben\" tells his name. \"I like to sing\" tells what he likes."
   - name: "Being confident"
     questions:
       - ask: "What does **confidence** mean?"
@@ -141,7 +146,7 @@ concepts:
         level: easy
         choices: ["Your name and the name of the grown-up who takes care of you", "A funny story", "Your favorite color"]
         answer: "Your name and the name of the grown-up who takes care of you"
-        why: "Your names help the police officer find your family."
+        why: "These two names help the police officer find your family."
       - ask: "What can you tell a new classmate?"
         level: easy
         choices: ["Your name and what you like", "That you don't want friends", "A secret about your friend"]

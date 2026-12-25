@@ -94,10 +94,11 @@ const solvers: Record<string, Solver> = {
     if (/count down/.test(ask)) return wholeNumbers(ask).at(-1)! - 1;
     return missing(ask);
   },
-  'read-and-write-numbers': (ask) => {
+  'read-and-write-numbers': (ask, choices) => {
     const [kind, , shown] = picture(ask);
     if (kind === 'chart') return Number(shown);
     const [a, b, c] = wholeNumbers(ask);
+    if (/same number of/.test(ask)) return pick(choices, (c) => c[0] === String(a)[0]);
     if (/full boxes/.test(ask)) return a * b + c;
     const [first, second] = boldWords(ask).map((word) => (/^\d+$/.test(word) ? Number(word) : upTo100.find((n) => inWords(n) === word)!));
     const next = /comes just (after|before)/.exec(ask)?.[1];
@@ -290,6 +291,11 @@ const solvers: Record<string, Solver> = {
       const heard = pair === 'unang' ? firstSound : lastSound;
       const word = boldWords(ask)[0];
       return pick(choices, (c) => (word ? heard(c) === heard(word) : new Set(c.split(' at ').map(heard)).size === 1));
+    }
+    const odd = /naiibang (unang|huling)/.exec(ask)?.[1];
+    if (odd) {
+      const heard = odd === 'unang' ? firstSound : lastSound;
+      return pick(choices, (c) => choices.filter((other) => heard(other) === heard(c)).length === 1);
     }
     if (/simula at dulo/.test(ask)) return pick(choices, (c) => firstSound(c) === lastSound(c));
     if (/nagtatapos sa unang tunog/.test(ask)) return pick(choices, (c) => lastSound(c) === firstSound(boldWords(ask)[0]));

@@ -168,11 +168,11 @@ concepts:
         answer: "52"
         why: "Write 5 for the tens. Then write 2 for the ones."
       - ask: "Which number has **4 tens and 0 ones**?"
-        level: hard
+        level: easy
         choices: ["4", "14", "40"]
         answer: "40"
         why: "Write 4 for the tens. Write 0 for the ones."
-      - ask: "Which number has **1 ten and 5 ones**?"
+      - ask: "Which number has **5 ones and 1 ten**?"
         level: hard
         choices: ["51", "50", "15"]
         answer: "15"
@@ -188,7 +188,7 @@ concepts:
         answer: "83"
         why: "When we write a two-digit number, we write the tens first. 8 tens and 3 ones is 83."
       - ask: "Which number is **10 tens**?"
-        level: hard
+        level: easy
         choices: ["10", "1", "100"]
         answer: "100"
         why: "Count by tens ten times: 10, 20, 30, up to 100."
@@ -197,3 +197,13 @@ concepts:
         choices: ["63", "36", "19"]
         answer: "36"
         why: "3 full boxes is 3 tens. 6 more is 6 ones. That is 36."
+      - ask: "Which number has **0 ones and 7 tens**?"
+        level: hard
+        choices: ["70", "7", "17"]
+        answer: "70"
+        why: "The 7 tells the tens, so it comes first. Write 0 for the ones."
+      - ask: "Which number has the same number of **tens** as 64?"
+        level: hard
+        choices: ["54", "68", "46"]
+        answer: "68"
+        why: "64 has 6 tens. 68 has 6 tens too."

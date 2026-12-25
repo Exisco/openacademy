@@ -29,7 +29,7 @@ Here are twelve sight words to learn:
 **How to learn a sight word**
 
 1. **Look** at the whole word.
-2. **Say** it.
+2. **Say** it. If you don't know how it sounds, ask someone to read it to you first.
 3. **Find the tricky part.** In **friend**, it is the letters **ie**.
 4. **Cover** the word and write it.
 5. **Check** each letter.

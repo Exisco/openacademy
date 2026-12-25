@@ -91,17 +91,17 @@ concepts:
         answer: "Press it gently"
         why: "Pressing shows if it goes in easily."
       - ask: "Ana gently pulls a paper strip. It does not get longer. What does this tell her?"
-        level: hard
+        level: easy
         choices: ["The paper is shiny", "The paper is not stretchable", "The paper is hard", "The paper is heavy"]
         answer: "The paper is not stretchable"
         why: "A stretchable material gets longer when you pull it. This paper did not."
       - ask: "Rosa says a thick rope is stretchable because it is thick. What should she do to check?"
-        level: hard
+        level: easy
         choices: ["Cut it in two", "Use a thicker rope", "Pull it gently", "Paint it"]
         answer: "Pull it gently"
         why: "Thick is about size. Only pulling shows if it stretches."
       - ask: "A big plate and a small plate are made of the same material. The big plate is hard. What is true of the small one?"
-        level: hard
+        level: easy
         choices: ["It is hard too", "It is hard only when wet", "It is stretchable", "It is soft because it is small"]
         answer: "It is hard too"
         why: "Size does not change what the material is like."
@@ -125,6 +125,21 @@ concepts:
         choices: ["Let it snap at a friend", "Pull it until it breaks", "Hold it near your eyes", "Let it go back slowly, away from faces"]
         answer: "Let it go back slowly, away from faces"
         why: "A rubber band that snaps can hurt someone. Keep it away from faces."
+      - ask: "Rosa wants to know which of two balls is softer. What is a fair way to test them?"
+        level: hard
+        choices: ["Look at both near a window", "Press both gently in the same way", "Press only the bigger ball", "Press one and pull the other"]
+        answer: "Press both gently in the same way"
+        why: "Pressing tells if something is soft. To compare two things, test both in the same way."
+      - ask: "Nena wants to find out if a cloth is soft **and** if it is shiny. What should she do?"
+        level: hard
+        choices: ["Press it, then look at it near a light", "Look at it near a light, then smell it", "Pull it, then press it", "Pull it, then look at it near a light"]
+        answer: "Press it, then look at it near a light"
+        why: "Pressing tells if it is soft. Looking near a light tells if it is shiny."
+      - ask: "Mia looks at a metal lid in a dark room. It does not gleam, so she says it is dull. What should she do first?"
+        level: hard
+        choices: ["Look at it near a light", "Look at a bigger lid", "Pull it gently", "Press it harder"]
+        answer: "Look at it near a light"
+        why: "A shiny thing needs light to gleam. Mia can only tell if she looks at the lid near a light."
   - name: "Choose the right material"
     questions:
       - ask: "The waist of a skirt must fit before and after a big meal. Which property helps most?"

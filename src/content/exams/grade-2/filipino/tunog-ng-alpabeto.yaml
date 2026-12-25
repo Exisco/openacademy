@@ -44,7 +44,7 @@ concepts:
         answer: "ngipin"
         why: "Ang ngipin ay nagsisimula sa /ng/, hindi sa /n/."
       - ask: "Aling salita ang nagsisimula sa **/ng/**?"
-        level: hard
+        level: easy
         choices: ["ngayon", "gulay", "nanay"]
         answer: "ngayon"
         why: "Ngayon: ang unang tunog ay /ng/."
@@ -63,6 +63,11 @@ concepts:
         choices: ["tinapay", "salamin", "sapatos"]
         answer: "sapatos"
         why: "Ang sapatos ay nagsisimula sa /s/ at nagtatapos din sa /s/."
+      - ask: "Alin ang may naiibang unang tunog?"
+        level: hard
+        choices: ["nipa", "ngayon", "nguya"]
+        answer: "nipa"
+        why: "Ang nguya at ngayon ay nagsisimula sa /ng/. Ang nipa ay nagsisimula sa /n/."
   - name: "Ang huling tunog"
     questions:
       - ask: "Ano ang huling tunog ng **walis**?"
@@ -96,7 +101,7 @@ concepts:
         answer: "ilong"
         why: "Ang ilong ay nagtatapos sa /ng/, hindi sa /n/."
       - ask: "Aling salita ang nagtatapos sa **/ng/**?"
-        level: hard
+        level: easy
         choices: ["dahon", "talong", "ngipin"]
         answer: "talong"
         why: "Talong: ang huling tunog ay /ng/."
@@ -120,6 +125,11 @@ concepts:
         choices: ["sapatos", "sabon", "saging"]
         answer: "sabon"
         why: "Ang unang tunog ng nanay ay /n/. Ang sabon ay nagtatapos sa /n/. Ang saging ay nagtatapos sa /ng/."
+      - ask: "Alin ang may naiibang huling tunog?"
+        level: hard
+        choices: ["balon", "talong", "bubong"]
+        answer: "balon"
+        why: "Ang bubong at talong ay nagtatapos sa /ng/. Ang balon ay nagtatapos sa /n/."
   - name: "Titik at tunog"
     questions:
       - ask: "Ano ang tunog ng titik na **R**?"
@@ -152,11 +162,11 @@ concepts:
         choices: ["NG", "PL", "TS"]
         answer: "NG"
         why: "Isinusulat ang NG gamit ang N at G, pero isang titik lang ito. Isa rin ang tunog nito."
-      - ask: "Aling titik ang karaniwang ginagamit **lang** sa mga pangalan at hiram na salita?"
+      - ask: "Ano ang tunog ng titik na **Z**, gaya ng simula ng **zoo**?"
         level: easy
-        choices: ["L", "B", "Z"]
-        answer: "Z"
-        why: "Karaniwang ginagamit lang ang Z sa mga pangalan at hiram na salita, gaya ng zoo."
+        choices: ["/s/", "/k/", "/z/"]
+        answer: "/z/"
+        why: "Ang titik na Z ay may tunog na /z/, gaya ng simula ng zoo."
       - ask: "Ang pangalan ng titik na ito ay \"em\". Ano ang **tunog** nito?"
         level: easy
         choices: ["/m/", "/n/", "/e/"]

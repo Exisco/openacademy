@@ -114,9 +114,9 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 
 1. Basahin ang tugma. Aling dalawang salita ang magkatugma?
 
-   > Kinain ko ang tinapay,
+   > Ubos na ang tinapay,
    >
-   > naghugas ako ng kamay.
+   > malinis ang kamay.
 
 2. Alin ang hindi katugma ng dalawa: **lapis**, **ipis**, **papel**?
 3. Magsabi ng isang salitang katugma ng **araw**.
