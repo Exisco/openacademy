@@ -20,29 +20,43 @@ You can count by 1s up to 100.
 
 Counting one by one takes a long time. We can count in groups.
 
-**Count by 2s.** Put your stones in groups of 2. Say one number for each group.
+### 1. Do it
+
+Get 10 stones. Put them in groups of 2. Touch each group and say one number: 2, 4, 6, 8, 10.
+
+Now look at your hand. It has 5 fingers. Say one number for each hand: 5, 10. Two hands have 10 fingers.
+
+Now use all 30 stones. Put them in groups of 10. Touch each group and say one number: 10, 20, 30.
+
+### 2. Draw it
+
+Draw a line with numbers. Start at 0. Draw one jump for each group of stones or each hand. Then keep jumping!
+
+**Count by 2s.** Each number is **2 more**.
 
 ```picture
 jumps 2 10
 ```
 
-2, 4, 6, 8, 10. Each number is **2 more**.
-
-**Count by 5s.** Each hand has 5 fingers. Say one number for each hand.
+**Count by 5s.** Each number is **5 more**.
 
 ```picture
 jumps 5 25
 ```
 
-5, 10, 15, 20, 25. Each number is **5 more**.
-
-**Count by 10s.** Two hands have 10 fingers. Say one number for each pair of hands.
+**Count by 10s.** Each number is **10 more**.
 
 ```picture
 jumps 10 50
 ```
 
-10, 20, 30, 40, 50. Each number is **10 more**.
+### 3. Write it
+
+Write the numbers where you land.
+
+- By 2s: 2, 4, 6, 8, 10
+- By 5s: 5, 10, 15, 20, 25
+- By 10s: 10, 20, 30, 40, 50
 
 We can go on up to 100.
 
@@ -116,6 +130,10 @@ Write the missing number.
 2. Count by 5s: 75, 80, ___, 90
 3. Put 14 stones in groups of 2. Count by 2s. Do you get 14?
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, make groups with your stones. Say one number for each group.
+
 ## Answer key
 
 **Your turn!**
@@ -139,3 +157,5 @@ Count real things with your child: slippers by 2s, fingers by 5s, and bundles of
 If your child gets stuck, count by 1s, say the numbers in the middle softly, and say the group numbers loudly: one, **two**, three, **four**. Keep small stones away from younger children.
 
 Mia and Ben are made-up children.
+
+It is fine to use two days for this lesson.

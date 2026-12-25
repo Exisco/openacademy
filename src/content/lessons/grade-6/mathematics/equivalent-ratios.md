@@ -1,7 +1,7 @@
 ---
 plan: equivalent-ratios
 minutes: 30
-materials: "Paper and pencil"
+materials: "3 bottle caps, 12 small stones, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -18,19 +18,45 @@ You can simplify fractions and multiply or divide two numbers by the same number
 
 ## Explanation
 
-A **ratio** compares two quantities. If a drink uses 1 cup of calamansi juice for every 4 cups of water, the ratio of juice to water is 1 to 4. We write it as **1 : 4**.
+A **ratio** compares two quantities. A drink uses 1 cup of calamansi juice for every 4 cups of water. **What if you make more of it?**
 
-Order matters. The ratio of water to juice is 4 : 1.
+### 1. Do it
+
+Use a bottle cap for each cup of juice and a stone for each cup of water. Put out 1 cap and 4 stones. This is one batch.
+
+Make a second batch beside it. Now you have 2 caps and 8 stones. Make a third batch: 3 caps and 12 stones.
+
+Each cap still has 4 stones. All the drinks taste the same.
+
+### 2. Draw it
+
+Draw a shaded box for each cup of juice and a white box for each cup of water.
+
+One batch:
+
+```picture
+row 1 4
+```
+
+Two batches:
+
+```picture
+row 2 8
+```
+
+### 3. Write it
+
+The ratio of juice to water is 1 to 4. We write it as **1 : 4**. Order matters. The ratio of water to juice is 4 : 1.
+
+| Batches | Juice (cups) | Water (cups) | Ratio |
+| --- | --- | --- | --- |
+| 1 | 1 | 4 | 1 : 4 |
+| 2 | 2 | 8 | 2 : 8 |
+| 3 | 3 | 12 | 3 : 12 |
 
 **Equivalent ratios** make the same comparison with different numbers. To get one, multiply or divide both parts by the same number, as long as it is not zero.
 
-| Juice (cups) | Water (cups) | Ratio |
-| --- | --- | --- |
-| 1 | 4 | 1 : 4 |
-| 2 | 8 | 2 : 8 |
-| 3 | 12 | 3 : 12 |
-
-All three mixtures taste the same, because there are always 4 cups of water for each cup of juice.
+A ratio is in **simplest form** when no whole number except 1 divides both parts. Two ratios are equivalent if they have the same simplest form.
 
 Adding the same number to both parts does not work. 1 : 4 and 2 : 5 are not equivalent.
 
@@ -100,6 +126,10 @@ Adding changes the comparison. Multiply both parts by 2 instead: 2 : 6 = **4 : 1
 2. A class has 16 girls and 20 boys. Write the ratio of girls to boys in simplest form.
 3. Dan says 2 : 3 and 4 : 5 are equivalent because he added 2 to both parts. Explain his mistake.
 
+Compare your answers with the answer key. If they are all right, go on to the next lesson.
+
+If one is different, draw one batch. Then draw more batches until you reach the numbers in the question.
+
 ## Answer key
 
 **Practice**
@@ -118,4 +148,6 @@ Adding changes the comparison. Multiply both parts by 2 instead: 2 : 6 = **4 : 1
 
 ## Note for the parent or facilitator
 
-Cooking is the easiest way to see this. Double a recipe together and ask what happens to each ingredient. A common mistake is to add instead of multiply. If that happens, ask whether the drink would taste the same.
+This lesson is about making more of something while keeping the same mix. For example, 1 cup of juice needs 4 cups of water, so 2 cups of juice need 8 cups of water. When you cook, ask how much of each ingredient two batches need. Every amount doubles. A common mistake is to add instead of multiply. If that happens, ask whether the drink would taste the same.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

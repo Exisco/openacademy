@@ -6,18 +6,13 @@ aiUse: drafted
 review:
   status: pending
 concepts:
-  - name: "Measure with bottle caps"
+  - name: "How long? How far apart?"
     questions:
-      - ask: |
-          How many bottle caps long is this leaf?
-
-          ```picture
-          measure leaf 5
-          ```
-        level: hard
-        choices: ["4", "5", "6"]
-        answer: "5"
-        why: "Count the caps from one end to the other. There are 5."
+      - ask: "A leaf and a stone are apart. Mia puts caps in a straight line between them. The caps touch. She counts 6 caps. How far is the leaf from the stone?"
+        level: easy
+        choices: ["5 bottle caps", "6 bottle caps", "7 bottle caps"]
+        answer: "6 bottle caps"
+        why: "The number of caps tells how far apart they are."
       - ask: |
           How many bottle caps long is this string bean?
 
@@ -38,36 +33,21 @@ concepts:
         choices: ["6", "8", "7"]
         answer: "7"
         why: "Count the caps from one end to the other. There are 7."
-      - ask: |
-          How many bottle caps long is this leaf?
-
-          ```picture
-          measure leaf 8
-          ```
-        level: easy
-        choices: ["8", "7", "9"]
-        answer: "8"
-        why: "Count the caps from one end to the other. There are 8."
-      - ask: |
-          How many bottle caps long is this twig?
-
-          ```picture
-          measure twig 4
-          ```
-        level: easy
-        choices: ["3", "5", "4"]
-        answer: "4"
-        why: "Count the caps from one end to the other. There are 4."
-      - ask: |
-          How many bottle caps long is this string bean?
-
-          ```picture
-          measure bean 10
-          ```
+      - ask: "Ana's caps go from the cup to the plate, but they have big gaps. She counts 5 caps. What should she do to find how far apart they are?"
         level: hard
-        choices: ["9", "10", "11"]
-        answer: "10"
-        why: "Count the caps from one end to the other. There are 10."
+        choices: ["Say 5 bottle caps", "Fill the gaps with more caps and count again", "Move the cup"]
+        answer: "Fill the gaps with more caps and count again"
+        why: "The caps must touch all the way from the cup to the plate. She needs more than 5 caps."
+      - ask: "Ben puts caps in a line from the door to the mat. The caps touch. He counts 9 caps. How far is the mat from the door?"
+        level: easy
+        choices: ["9 bottle caps", "8 bottle caps", "10 bottle caps"]
+        answer: "9 bottle caps"
+        why: "He counts 9 caps, so the mat is 9 bottle caps away."
+      - ask: "The cup is 7 bottle caps away from the plate. The spoon is 12 bottle caps away from the plate. Which is farther from the plate?"
+        level: hard
+        choices: ["The spoon", "The cup"]
+        answer: "The spoon"
+        why: "12 is more than 7, so the spoon is farther."
       - ask: |
           How many bottle caps long is this twig?
 
@@ -98,16 +78,11 @@ concepts:
         choices: ["12", "11", "10"]
         answer: "12"
         why: "Count the caps, one by one, up to 12."
-      - ask: |
-          How many bottle caps long is this string bean?
-
-          ```picture
-          measure bean 11
-          ```
+      - ask: "The twig is 11 bottle caps away from the stone. The leaf is 8 bottle caps away from the stone. Which is closer to the stone?"
         level: hard
-        choices: ["12", "11", "9"]
-        answer: "11"
-        why: "Count the caps, one by one, up to 11."
+        choices: ["The twig", "The leaf"]
+        answer: "The leaf"
+        why: "8 is less than 11, so the leaf is closer."
   - name: "Longer or shorter?"
     questions:
       - ask: |
@@ -229,12 +204,12 @@ concepts:
         why: "Measure both the same way. Then compare the numbers."
       - ask: "What do we do after we place the caps?"
         level: easy
-        choices: ["Hide them", "Eat them", "Count them"]
+        choices: ["Hide them", "Draw on them", "Count them"]
         answer: "Count them"
         why: "The number of caps tells how long it is."
       - ask: "Ben counts 6 big caps for a leaf. Mia counts 9 small caps for the same leaf. Why are the numbers not the same?"
         level: hard
-        choices: ["Their caps are not the same size", "The leaf grew", "Ben can't count"]
+        choices: ["Their caps are not the same size", "The leaf grew", "The leaf is green"]
         answer: "Their caps are not the same size"
         why: "Big caps take more space, so we need fewer of them."
       - ask: "Leo starts to place caps in the middle of a twig. What should he do?"

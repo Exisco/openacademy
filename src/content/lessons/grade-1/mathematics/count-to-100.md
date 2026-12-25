@@ -1,7 +1,7 @@
 ---
 plan: count-to-100
 minutes: 25
-materials: "Paper and pencil"
+materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -18,7 +18,17 @@ You can count from 1 to 10. Say it out loud: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!
 
 ## Explanation
 
-Read this chart with your finger. Start at 1. Go across.
+### 1. Do it
+
+Put 10 bottle caps in one row. Put 10 more in a row under it.
+
+Touch each cap and count: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Go down to the next row: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+
+### 2. Draw it
+
+Draw a row of 10 boxes. Write 1 to 10 in them. Draw the next row and write 11 to 20.
+
+This chart has more rows. Read it with your finger. Start at 1. Go across.
 
 ```picture
 chart 1 50
@@ -32,7 +42,11 @@ Now keep going!
 chart 51 100
 ```
 
-Look at the last box in each row: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.
+### 3. Write it
+
+Write the last number in each row: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.
+
+The next number starts a new row. After 10 is 11. After 20 is 21.
 
 ## Worked examples
 
@@ -58,7 +72,7 @@ Say it: 61, **62**, 63. The number is **62**.
 
 **Count from 87 to 93.**
 
-87, 88, 89. That is the end of the nines. Next is 90!
+87, 88, 89. What comes after 89? It is 90!
 
 90, 91, 92, 93.
 
@@ -81,6 +95,7 @@ After 48 is 49. The missing number is **49**.
 3. What comes before 70?
 4. Count from 56 to 65. Say it out loud.
 5. Count down from 20 to 10.
+6. Count from 1 to 100. Use the charts to help you.
 
 ## Self-check
 
@@ -89,6 +104,10 @@ Write the missing number.
 1. 7, 8, ___, 10
 2. 48, 49, ___, 51
 3. 97, 98, 99, ___
+
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, find the numbers on the chart. Then count again.
 
 ## Answer key
 
@@ -99,6 +118,7 @@ Write the missing number.
 3. 69
 4. 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
 5. 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10
+6. Check with the charts. The last number is 100.
 
 **Can you do it?**
 
@@ -108,6 +128,8 @@ Write the missing number.
 
 ## Note for the parent or facilitator
 
-Do a little each day. Counting to 30 well is better than rushing to 100. The hard part is usually the change from one row to the next, such as 29 to 30 or 59 to 60, so practise those more.
+Do a little each day. Counting to 30 well is better than rushing to 100. The hard part is usually the number after a 9, such as 29 to 30 or 59 to 60, so practice those more.
 
 Count real things too: steps, spoons, or stones.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

@@ -35,7 +35,7 @@ const sum: Solver = (ask) => {
 };
 
 const sides: Record<string, number> = { triangle: 3, square: 4, rectangle: 4, circle: 0 };
-const kindOf = (shape: string) => shape.replace(/-(turned|tall)$/, '');
+const kindOf = (shape: string) => shape.replace(/-(turned|tall|small)$/, '');
 
 /** "5 rows with 4 tiles in each row" or "5 rows of 4 tiles". */
 const rowsOfTiles = (text: string) => [...text.matchAll(/(\d+) rows? (?:with|of) (\d+) tiles/g)].map((m) => Number(m[1]) * Number(m[2]));
@@ -195,6 +195,12 @@ const solvers: Record<string, Solver> = {
   'how-long-is-the-leaf': (ask, choices) => {
     const [kind, , ...lengths] = picture(ask);
     if (kind && lengths.length === 1) return Number(lengths[0]);
+    if (/How far/.test(ask)) return `${wholeNumbers(ask)[0]} bottle caps`;
+    const apart = /is (closer|farther)/.exec(ask)?.[1];
+    if (apart) {
+      const away = (apart === 'farther' ? Math.max : Math.min)(...wholeNumbers(ask));
+      return pick(choices, (c) => ask.includes(`${c} is ${away} bottle caps away`));
+    }
     const which = /Which(?: one)? is (longer|shorter)/.exec(ask)?.[1];
     if (!which) return undefined;
     const sizes = kind ? lengths.map(Number) : wholeNumbers(ask);
@@ -218,7 +224,7 @@ const solvers: Record<string, Solver> = {
     const weeks = [...ask.matchAll(/Week (\d)/g)].map((m) => Number(heights[Number(m[1]) - 1]));
     if (kind) return `${weeks.length === 1 ? weeks[0] : weeks[1] - weeks[0]} cm`;
     const [a, b] = wholeNumbers(ask);
-    return `${/cm more/.test(ask) ? a + b : Math.abs(a - b)} cm`;
+    return `${/cm more|cm farther away|in all/.test(ask) ? a + b : Math.abs(a - b)} cm`;
   },
   'draw-a-bar': (ask) => {
     const [a, b] = wholeNumbers(ask);
@@ -250,7 +256,10 @@ const solvers: Record<string, Solver> = {
       return a === b ? 'They are equal' : a > b ? 'Shape A' : 'Shape B';
     }
     if (/Which rectangle/.test(ask)) return pick(choices, (c) => rowsOfTiles(c)[0] === wholeNumbers(ask)[0]);
-    if (/equal rows/.test(ask)) return wholeNumbers(ask)[0] / wholeNumbers(ask)[1];
+    if (/best estimate/.test(ask)) {
+      const [first, second] = wholeNumbers(ask);
+      return `About ${first * second} square tiles`;
+    }
     return rowsOfTiles(ask).length ? `${rowsOfTiles(ask)[0]} square tiles` : undefined;
   },
   'kinds-of-angles': (ask, choices) => {

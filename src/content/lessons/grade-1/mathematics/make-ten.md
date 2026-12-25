@@ -18,27 +18,35 @@ You can count up to 10 things.
 
 ## Explanation
 
+### 1. Do it
+
 Get 5 stones. Put them in two groups. Each group is a **part**. This is how we **break** 5 into two parts.
 
-You can make **4 and 1**.
+Put 4 stones here and 1 there. Then push them together and count. There are still **5**.
+
+Try another way. Put 3 here and 2 there.
+
+### 2. Draw it
+
+Draw one box for each stone. Shade the first part.
 
 ```picture
-groups egg 4 1
+row 4 1
 ```
-
-You can make **3 and 2**.
 
 ```picture
-groups egg 3 2
+row 3 2
 ```
 
-Push the two parts back together. Count. There are still **5**.
+Both rows have 5 boxes. One number can have many pairs of parts.
 
-One number can have many pairs of parts.
+### 3. Write it
+
+**4 and 1** make 5. **3 and 2** make 5.
 
 Now get 10 stones. Start with all 10 in one group. The other group has no stones. That is 0.
 
-Move one stone at a time. Look at the ways to make **10**:
+Move one stone at a time. Write the ways to make **10**:
 
 | One part | Other part |
 | --- | --- |
@@ -126,6 +134,10 @@ Use your stones.
 2. You have 10 stones. 3 are in your hand. The others are in the cup. How many are in the cup?
 3. Write three ways to make 7.
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, break the number again with your stones. Then draw it.
+
 ## Answer key
 
 **Your turn!**
@@ -149,3 +161,5 @@ Let your child move real things before writing numbers. Stones, buttons, beans o
 Play the cup game. Count the stones together, hide some under the cup, and ask how many are hidden. Start with 5, then go up to 10. If your child counts all the stones again after you push the parts together, that is fine.
 
 Ana and Ben are made-up children.
+
+It is fine to use two days for this lesson.
