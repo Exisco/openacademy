@@ -11,9 +11,13 @@ const subjects: Names<{ name: string; about?: string }> = {
   fil: {
     mathematics: { name: 'Matematika' },
     science: { name: 'Agham' },
+    language: { name: 'Wika', about: 'Pakikipag-usap, pakikinig at pagbabahagi ng ideya sa wikang pinakakilala ng bata. Itinuturo ito sa Grade 1.' },
     'reading-and-literacy': { name: 'Pagbasa at Literasi' },
     english: { name: 'Ingles' },
     filipino: { name: 'Filipino' },
+    makabansa: { name: 'Makabansa', about: 'Ang sarili, ang pamilya, ang paaralan, ang komunidad at ang pagiging Pilipino.' },
+    epp: { name: 'EPP', about: 'Edukasyong Pantahanan at Pangkabuhayan: paghahalaman, pangangalaga sa sarili at tahanan, paggawa ng mga bagay at paggamit ng computer.' },
+    tle: { name: 'TLE', about: 'Technology and Livelihood Education: pag-aalaga ng isda, pangangasiwa ng tahanan, paggawa ng mga bagay at paggamit ng computer.' },
     'life-skills': {
       name: 'Kasanayan sa Buhay',
       about: 'Mabuting asal at pagpapahalaga, batay sa Good Manners and Right Conduct (GMRC) ng DepEd, at mga sarili naming paksa tungkol sa wastong paghawak ng pera.',
@@ -22,9 +26,13 @@ const subjects: Names<{ name: string; about?: string }> = {
   ceb: {
     mathematics: { name: 'Matematika' },
     science: { name: 'Siyensya' },
+    language: { name: 'Pinulongan', about: 'Pagpakigsulti, pagpaminaw ug pagpaambit og ideya sa pinulongan nga labing nailhan sa bata. Gitudlo kini sa Grade 1.' },
     'reading-and-literacy': { name: 'Pagbasa ug Literasi' },
     english: { name: 'Iningles' },
     filipino: { name: 'Filipino' },
+    makabansa: { name: 'Makabansa', about: 'Ang kaugalingon, ang pamilya, ang eskwelahan, ang komunidad ug ang pagka-Pilipino.' },
+    epp: { name: 'EPP', about: 'Edukasyong Pantahanan at Pangkabuhayan: pagpananom, pag-atiman sa kaugalingon ug sa balay, paghimo og mga butang ug paggamit og computer.' },
+    tle: { name: 'TLE', about: 'Technology and Livelihood Education: pagbuhi og isda, pagdumala sa balay, paghimo og mga butang ug paggamit og computer.' },
     'life-skills': {
       name: 'Kahanas sa Kinabuhi',
       about: 'Maayong pamatasan ug mga hiyas, gibase sa Good Manners and Right Conduct (GMRC) sa DepEd, ug kaugalingon namong mga hilisgutan bahin sa hustong pagdumala sa kwarta.',
@@ -75,21 +83,15 @@ function translated<T>(names: Names<T>, language: SiteLanguage, key: string, eng
 
 export const subjectIn = (language: SiteLanguage, id: string): Pick<Subject, 'name' | 'about'> => translated(subjects, language, id, getSubject(id));
 
-/** DepEd subjects that are in the competency list but have no lessons of their own here. */
-const listedOnly: Record<string, Record<SiteLanguage, string>> = {
-  language: { en: 'Language', fil: 'Wika', ceb: 'Pinulongan' },
-  ...Object.fromEntries(
-    Object.entries({
-      makabansa: 'Makabansa',
-      gmrc: 'Good Manners and Right Conduct (GMRC)',
-      epp: 'Edukasyong Pantahanan at Pangkabuhayan (EPP)',
-      tle: 'Technology and Livelihood Education (TLE)',
-    }).map(([id, name]) => [id, { en: name, fil: name, ceb: name }]),
-  ),
+/** Subjects that go by DepEd's full name in the competency list. It is the same in every language. */
+const fullNames: Record<string, string> = {
+  gmrc: getSubject('life-skills').officialName!,
+  epp: getSubject('epp').officialName!,
+  tle: getSubject('tle').officialName!,
 };
 
 /** A subject's name on the competency pages, which follow DepEd's subjects and not ours. */
-export const competencySubjectIn = (language: SiteLanguage, id: string): string => listedOnly[id]?.[language] ?? subjectIn(language, id).name;
+export const competencySubjectIn = (language: SiteLanguage, id: string): string => fullNames[id] ?? subjectIn(language, id).name;
 
 export const groupIn = (language: SiteLanguage, group: string) => translated(groups, language, group, group);
 
@@ -104,8 +106,8 @@ export const agesIn = (language: SiteLanguage, { ages }: Level) =>
 
 export const languageIn = (language: SiteLanguage, named: Language) => (named === 'en' ? words[language].english : languageNames[named]);
 
-/** DepEd's competencies are kept in the language we have them in: Filipino for that subject, English for the rest. */
-export const competencyLanguage = ({ subject }: PlannedLesson): Language => (subject === 'filipino' ? 'fil' : 'en');
+/** DepEd's competencies are kept in the language we have them in: Filipino for these subjects, English for the rest. */
+export const competencyLanguage = ({ subject }: PlannedLesson): Language => (['filipino', 'makabansa', 'epp'].includes(subject) ? 'fil' : 'en');
 
 const basis = {
   fil: {
