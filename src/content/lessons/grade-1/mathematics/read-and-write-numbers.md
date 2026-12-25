@@ -34,6 +34,20 @@ We write **34**. We read it as **thirty-four**.
 
 The number **100** has three digits. It is 10 tens. It comes after 99.
 
+These words name the ones:
+
+| Number | Word |
+| --- | --- |
+| 1 | one |
+| 2 | two |
+| 3 | three |
+| 4 | four |
+| 5 | five |
+| 6 | six |
+| 7 | seven |
+| 8 | eight |
+| 9 | nine |
+
 These words name the tens:
 
 | Number | Word |
@@ -51,7 +65,7 @@ These words name the tens:
 
 The numbers from 11 to 19 have their own names:
 
-| Number | We read |
+| Number | Word |
 | --- | --- |
 | 11 | eleven |
 | 12 | twelve |

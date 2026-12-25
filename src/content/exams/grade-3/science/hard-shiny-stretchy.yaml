@@ -168,7 +168,7 @@ concepts:
         answer: "a hair tie"
         why: "A hair tie gets longer to go around your hair, then pulls back and holds it."
       - ask: "Which material is best for the legs of a chair?"
-        level: hard
+        level: easy
         choices: ["tissue paper", "sponge", "wood", "cotton"]
         answer: "wood"
         why: "Wood is hard, so the legs keep their shape when someone sits."
@@ -177,3 +177,8 @@ concepts:
         choices: ["Cloth is soft", "Cloth is hard", "Cloth is shiny", "Cloth is heavy"]
         answer: "Cloth is soft"
         why: "A soft material is gentle on the baby's skin."
+      - ask: "A picture frame must gleam, and it must not go in when you press it. Which material is best?"
+        level: hard
+        choices: ["brown cardboard", "a cotton towel", "a soft sponge", "polished metal"]
+        answer: "polished metal"
+        why: "Polished metal is shiny and hard. The other materials do not gleam."

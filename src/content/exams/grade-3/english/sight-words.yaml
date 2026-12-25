@@ -14,7 +14,7 @@ concepts:
         answer: "said"
         why: "The words in quotation marks are what Tala said. **Said** tells that she spoke."
       - ask: "___ is singing outside? It is Aunt Nena."
-        level: hard
+        level: easy
         choices: ["Where", "Could", "Who"]
         answer: "Who"
         why: "The answer is a person. **Who** asks about a person."
@@ -34,7 +34,7 @@ concepts:
         answer: "because"
         why: "The cold is the reason. **Because** gives a reason."
       - ask: "We have ___ rice for everyone, so nobody will be hungry."
-        level: hard
+        level: easy
         choices: ["enough", "through", "laugh"]
         answer: "enough"
         why: "**Enough** means as much as we need."
@@ -63,6 +63,16 @@ concepts:
         choices: ["Where, enough", "Where, through", "Who, through"]
         answer: "Where, through"
         why: "**Where** asks about a place. **Through** means from one end to the other."
+      - ask: "Which two words fit? \"___ took my pencil? ___ is it now?\""
+        level: hard
+        choices: ["Were, Who", "Where, Who", "Who, Where"]
+        answer: "Who, Where"
+        why: "**Who** asks about a person. **Where** asks about a place."
+      - ask: "Which two words fit? \"Lola ___ we have ___ time to play.\""
+        level: hard
+        choices: ["said, enough", "friend, enough", "said, through"]
+        answer: "said, enough"
+        why: "**Said** tells that Lola spoke. **Enough** means as much as we need."
   - name: "Look at every letter"
     questions:
       - ask: "Which one is spelled correctly?"
@@ -71,17 +81,17 @@ concepts:
         answer: "friend"
         why: "The tricky part is **ie**: fr-ie-nd."
       - ask: "Which one is spelled correctly?"
-        level: hard
+        level: easy
         choices: ["because", "becuase", "becose"]
         answer: "because"
         why: "The tricky part is **au**: bec-au-se."
       - ask: "Which one is spelled correctly?"
-        level: hard
+        level: easy
         choices: ["pepole", "peaple", "people"]
         answer: "people"
         why: "The tricky part is **eo**: p-eo-ple."
       - ask: "Which one is spelled correctly?"
-        level: hard
+        level: easy
         choices: ["could", "coud", "cuold"]
         answer: "could"
         why: "The tricky part is **oul**. You can't hear the **l**."
@@ -91,7 +101,7 @@ concepts:
         answer: "laugh"
         why: "The tricky part is **augh**. The **gh** sounds like /f/."
       - ask: "Which one is spelled correctly?"
-        level: hard
+        level: easy
         choices: ["enuf", "enough", "enogh"]
         answer: "enough"
         why: "The tricky part is **ough**. The **gh** sounds like /f/."
@@ -111,10 +121,35 @@ concepts:
         answer: "where"
         why: "Look for **here** inside it: w-here."
       - ask: "Which one is spelled correctly?"
-        level: hard
+        level: easy
         choices: ["through", "thrugh", "throgh"]
         answer: "through"
         why: "The tricky part is **ough**. You don't hear the **gh**."
+      - ask: "Which word is **not** spelled correctly? \"My freind said the people were late.\""
+        level: hard
+        choices: ["people", "freind", "said"]
+        answer: "freind"
+        why: "In **friend**, the i comes before the e."
+      - ask: "Which word is **not** spelled correctly? \"We could laff because the joke was funny.\""
+        level: hard
+        choices: ["could", "laff", "because"]
+        answer: "laff"
+        why: "We write **laugh**. The letters gh sound like f."
+      - ask: "Carlo writes, \"The ball went thruogh the window.\" How should he write that word?"
+        level: hard
+        choices: ["through", "thorugh", "throuhg"]
+        answer: "through"
+        why: "After **thr**, write **ough**: through."
+      - ask: "Which word has a letter **l** that you do **not** hear?"
+        level: hard
+        choices: ["people", "could", "laugh"]
+        answer: "could"
+        why: "You hear the l in laugh and people. In **could**, the l is silent."
+      - ask: "Which word has the letters **gh** and ends with the sound of **f**?"
+        level: hard
+        choices: ["through", "laugh", "friend"]
+        answer: "laugh"
+        why: "**Laugh** ends like \"laf\". In **through**, you don't hear the gh."
   - name: "Find the sight word"
     questions:
       - ask: "Two of these words are easy to sound out. Which one is the tricky sight word?"

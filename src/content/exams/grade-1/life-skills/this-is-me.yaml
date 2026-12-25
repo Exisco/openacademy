@@ -17,7 +17,7 @@ concepts:
         level: hard
         choices: ["His age", "His name", "His family"]
         answer: "His age"
-        why: "He told his name and his family. He did not say how old he is."
+        why: "He told us his name and who he lives with. He did not say how old he is."
       - ask: "Which one tells a **name**?"
         level: easy
         choices: ["\"I am Nilo.\"", "\"I am six.\"", "\"I like fish.\""]
@@ -58,7 +58,7 @@ concepts:
         choices: ["His name and his age", "His name and his family", "His age and his address"]
         answer: "His name and his age"
         why: "Nilo is his name. Six years old is his age."
-      - ask: "Aya's teacher asks, \"How old are you?\" Aya says, \"My birthday is on June 3.\" What did Aya tell?"
+      - ask: "Aya's teacher asks, \"How old are you?\" Aya says, \"My birthday is on June 3.\" What did Aya tell her teacher?"
         level: hard
         choices: ["Where she lives", "The day she was born", "How old she is"]
         answer: "The day she was born"
@@ -96,7 +96,7 @@ concepts:
         answer: "Wait and listen"
         why: "Waiting and listening is kind. It helps him try again."
       - ask: "Nilo tells what he likes. Aya likes it too. What happens?"
-        level: hard
+        level: easy
         choices: ["They become friends", "They go to sleep", "They get lost"]
         answer: "They become friends"
         why: "Telling about yourself can help you find a friend."
@@ -120,6 +120,11 @@ concepts:
         choices: ["Take a big breath, then say hello", "Wait for the shy feeling to go away", "Hide behind your bag"]
         answer: "Take a big breath, then say hello"
         why: "You can feel shy and still try. A big breath helps."
+      - ask: "Ben's voice shakes, but he tells the class his name. Is Ben confident?"
+        level: hard
+        choices: ["No. His voice must be loud", "No. He must never feel shy", "Yes. He tried, even when he felt shy"]
+        answer: "Yes. He tried, even when he felt shy"
+        why: "Confidence means you trust yourself and try. You can do that with a small voice."
   - name: "Who can I tell?"
     questions:
       - ask: "Someone you don't know asks which house is yours. What do you do?"
@@ -134,8 +139,8 @@ concepts:
         why: "A police officer or a guard can help you find your family."
       - ask: "You are lost. What should you tell the police officer?"
         level: easy
-        choices: ["Your name and your parent's name", "A funny story", "Your favorite color"]
-        answer: "Your name and your parent's name"
+        choices: ["Your name and the name of the grown-up who takes care of you", "A funny story", "Your favorite color"]
+        answer: "Your name and the name of the grown-up who takes care of you"
         why: "Your names help the police officer find your family."
       - ask: "What can you tell a new classmate?"
         level: easy

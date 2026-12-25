@@ -70,6 +70,8 @@ const lastSound = (word: string) => `/${/(ng|.)$/.exec(word)![0]}/`;
 
 const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
 
+const upTo100 = Array.from({ length: 101 }, (_, n) => n);
+
 const solvers: Record<string, Solver> = {
   'shapes-around-us': (ask, choices) => {
     const drawn = picture(ask).slice(1).map(kindOf);
@@ -97,12 +99,20 @@ const solvers: Record<string, Solver> = {
     if (kind === 'chart') return Number(shown);
     const [a, b, c] = wholeNumbers(ask);
     if (/full boxes/.test(ask)) return a * b + c;
+    const [first, second] = boldWords(ask).map((word) => (/^\d+$/.test(word) ? Number(word) : upTo100.find((n) => inWords(n) === word)!));
+    const next = /comes just (after|before)/.exec(ask)?.[1];
+    if (next) return /read/.test(ask) ? inWords(first + (next === 'after' ? 1 : -1)) : first + (next === 'after' ? 1 : -1);
+    if (/Swap/.test(ask)) return inWords((a % 10) * 10 + Math.floor(a / 10));
+    if (/should he read/.test(ask)) return inWords(first);
+    if (/should s?he write/.test(ask)) return first;
+    if (/beads/.test(ask)) return first + second;
+    if (/read the number with/.test(ask)) return inWords(/ones? and/.test(ask) ? b * 10 + a : a * 10 + b);
     if (/ones and \d/.test(ask)) return b * 10 + a;
     if (/is \*\*\d+ tens/.test(ask)) return a * 10;
-    if (/How do we read/.test(ask)) return inWords(/tens and/.test(ask) ? a * 10 + b : a);
+    if (/How do we read/.test(ask)) return inWords(a);
     if (/tens? and \d/.test(ask)) return a * 10 + b;
     if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
-    return Array.from({ length: 101 }, (_, n) => n).find((n) => inWords(n) === boldWords(ask)[0]);
+    return first;
   },
   'which-has-more': (ask, choices) => {
     const [kind, , a, b] = picture(ask);
@@ -281,6 +291,8 @@ const solvers: Record<string, Solver> = {
       const word = boldWords(ask)[0];
       return pick(choices, (c) => (word ? heard(c) === heard(word) : new Set(c.split(' at ').map(heard)).size === 1));
     }
+    if (/simula at dulo/.test(ask)) return pick(choices, (c) => firstSound(c) === lastSound(c));
+    if (/nagtatapos sa unang tunog/.test(ask)) return pick(choices, (c) => lastSound(c) === firstSound(boldWords(ask)[0]));
     const not = /\*\*hindi\*\*/.test(ask);
     const sound = boldWords(ask).at(-1)!;
     if (/Ano ang unang/.test(ask)) return firstSound(sound);

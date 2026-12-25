@@ -19,7 +19,7 @@ concepts:
         answer: "nguya at ngayon"
         why: "Ang nguya at ngayon ay parehong nagsisimula sa /ng/."
       - ask: "Ano ang unang tunog ng **nguso**?"
-        level: hard
+        level: easy
         choices: ["/n/", "/g/", "/ng/"]
         answer: "/ng/"
         why: "Isang titik ang NG. Ang tunog nito ay /ng/."
@@ -58,6 +58,11 @@ concepts:
         choices: ["araw", "ngipin", "halaman"]
         answer: "halaman"
         why: "Ang hangin at halaman ay parehong nagsisimula sa /h/."
+      - ask: "Aling salita ang may magkaparehong tunog sa simula at dulo?"
+        level: hard
+        choices: ["tinapay", "salamin", "sapatos"]
+        answer: "sapatos"
+        why: "Ang sapatos ay nagsisimula sa /s/ at nagtatapos din sa /s/."
   - name: "Ang huling tunog"
     questions:
       - ask: "Ano ang huling tunog ng **walis**?"
@@ -66,7 +71,7 @@ concepts:
         answer: "/s/"
         why: "Sabihin nang mabagal: w-a-l-i-s. Ang huli ay /s/."
       - ask: "Ano ang huling tunog ng **ilong**?"
-        level: hard
+        level: easy
         choices: ["/ng/", "/n/", "/l/"]
         answer: "/ng/"
         why: "Isang titik ang NG. Ang huling tunog ng ilong ay /ng/."
@@ -110,6 +115,11 @@ concepts:
         choices: ["pinto", "itlog", "itim"]
         answer: "itim"
         why: "Itim: ang huling tunog ay /m/."
+      - ask: "Aling salita ang nagtatapos sa unang tunog ng **nanay**?"
+        level: hard
+        choices: ["sapatos", "sabon", "saging"]
+        answer: "sabon"
+        why: "Ang unang tunog ng nanay ay /n/. Ang sabon ay nagtatapos sa /n/. Ang saging ay nagtatapos sa /ng/."
   - name: "Titik at tunog"
     questions:
       - ask: "Ano ang tunog ng titik na **R**?"
@@ -143,7 +153,7 @@ concepts:
         answer: "NG"
         why: "Isinusulat ang NG gamit ang N at G, pero isang titik lang ito. Isa rin ang tunog nito."
       - ask: "Aling titik ang karaniwang ginagamit **lang** sa mga pangalan at hiram na salita?"
-        level: hard
+        level: easy
         choices: ["L", "B", "Z"]
         answer: "Z"
         why: "Karaniwang ginagamit lang ang Z sa mga pangalan at hiram na salita, gaya ng zoo."
@@ -182,3 +192,8 @@ concepts:
         choices: ["nipa", "mesa", "elepante"]
         answer: "mesa"
         why: "Ang \"em\" ay ang titik na M. Ang tunog nito ay /m/, gaya ng simula ng mesa."
+      - ask: "Aling dalawang pangalan ang may parehong tunog sa simula?"
+        level: hard
+        choices: ["Carlo at Celia", "Celia at Karen", "Carlo at Karen"]
+        answer: "Carlo at Karen"
+        why: "Ang C sa Carlo at ang K sa Karen ay parehong /k/. Ang C sa Celia ay /s/."
