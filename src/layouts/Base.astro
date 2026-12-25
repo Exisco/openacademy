@@ -53,7 +53,7 @@ const nav = [
           <span class="font-display text-wordmark font-bold">{site.name}</span>
         </a>
         <nav aria-label={words.menu} class="site-nav">
-          <ul class="flex flex-wrap items-center gap-x-4 text-ui whitespace-nowrap sm:gap-x-6 font-medium text-ink">
+          <ul class="flex flex-wrap items-center gap-x-3 text-ui whitespace-nowrap sm:gap-x-6 font-medium text-ink">
             {nav.map((item) => (
               <li><a class="inline-block py-2.5 hover:text-navy" href={to(item.href)} aria-current={(item.href !== '/#grades' && englishPath.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a></li>
             ))}
