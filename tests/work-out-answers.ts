@@ -82,6 +82,13 @@ const countWord: Solver = (ask) => {
 const upTo100 = Array.from({ length: 101 }, (_, n) => n);
 
 const solvers: Record<string, Solver> = {
+  'munting-aklat-miso': (ask) => {
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const [word] = boldWords(ask);
+    if (/Pagsamahin/.test(ask)) return sounds.join('');
+    if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
+    return /Palitan/.test(ask) ? word.replace(sounds[1], sounds[0]) : undefined;
+  },
   'shapes-around-us': (ask, choices) => {
     const drawn = picture(ask).slice(1).map(kindOf);
     if (drawn.length === 1) return /How many sides/.test(ask) ? sides[drawn[0]] : drawn[0];

@@ -17,6 +17,10 @@
  * (`scienceIdeas` below brings some into earlier lessons). Life Skills joins DepEd's
  * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
  * Filipino; ours is in English by choice, so its competencies are our translations.
+ *
+ * Reading and Literature is ours and adds to DepEd's subjects. Its stages follow the order of
+ * England's national curriculum: letter sounds, then smooth reading, then longer stories.
+ * All its lessons are our own topics, so none claims a DepEd competency.
  */
 import { getLevel, type Language } from './levels.ts';
 import { topics } from './topics.ts';
@@ -53,6 +57,11 @@ export const subjects: Subject[] = [
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
   { id: 'english', name: 'English' },
   { id: 'filipino', name: 'Filipino' },
+  {
+    id: 'reading-and-literature',
+    name: 'Reading and Literature',
+    about: 'Our own path to enjoying stories, added to the subjects that DepEd sets. It goes from letter sounds, to reading aloud smoothly, to longer stories.',
+  },
   { id: 'makabansa', name: 'Makabansa', about: 'Myself, my family, my school, my community and being Filipino.' },
   {
     id: 'epp',
@@ -94,9 +103,13 @@ const epp = lesson('epp', 'fil');
 const tle = lesson('tle', 'en');
 
 const values = lesson('life-skills', 'en');
-const money = (grade: number, id: string, title: string, aim: string): PlannedLesson => ({
-  ...lesson('life-skills', 'en')(grade, id, title, aim, {}), ownTopic: true,
+const own = (subject: string, language: Language) => (grade: number, id: string, title: string, aim: string): PlannedLesson => ({
+  ...lesson(subject, language)(grade, id, title, aim, {}), ownTopic: true,
 });
+const money = own('life-skills', 'en');
+/** Reading and Literature, by the language of the story. */
+const kuwento = own('reading-and-literature', 'fil');
+const story = own('reading-and-literature', 'en');
 
 const t1q1: Timing = { term: 1, guideQuarter: 1 };
 
@@ -170,6 +183,10 @@ export const plannedLessons: PlannedLesson[] = [
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
   tle(6, 'branches-of-fishery-arts', 'Fishery arts and its branches', 'Discuss fishery arts and its branches or fields.', { term: 1 }),
   tle(6, 'why-raise-fish', 'Why people raise fish', 'Discuss the importance and benefits in fish raising.', { term: 1 }),
+
+  kuwento(1, 'munting-aklat-miso', 'Ang munting aklat ni Miso', 'Read a tiny book that uses only the letter sounds m, s, a, i and o.'),
+  kuwento(2, 'si-pagong-at-si-matsing', 'Si Pagong at si Matsing', 'Read a folk tale aloud smoothly, stopping at punctuation marks and giving each character a voice.'),
+  story(4, 'the-young-moth', 'The young moth and the lamp', 'Explain why characters do what they do, using clues from the story.'),
 
   values(1, 'talas-snack', "Tala's snack", 'Show generosity by willingly sharing what one has.', { term: 2, guideQuarter: 3 }),
   values(1, 'this-is-me', 'This is me!', 'Show self-confidence by using basic information about oneself in the right situations.', { term: 1 }),
@@ -260,6 +277,9 @@ const lessonTopics: Record<string, string> = {
   'reversible-changes': 'g6-science-matter-changes',
   'summarize-a-story': 'g6-english-stories',
   'akda-at-tunay-na-buhay': 'g6-filipino-maikling-kuwento',
+  'munting-aklat-miso': 'g1-literature-munting-aklat',
+  'si-pagong-at-si-matsing': 'g2-literature-kuwentong-bayan',
+  'the-young-moth': 'g4-literature-rizal',
   'ang-karanasan-ko': 'g1-language-pakikipag-usap',
   'sumagot-at-magtanong': 'g1-language-pakikipag-usap',
   'magkakaiba-tayo': 'g1-makabansa-sarili',

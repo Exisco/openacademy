@@ -50,6 +50,11 @@ describe('AI check', () => {
     const prompt = firstTasks({ id: 'x', plans: [planOf('mga-pantig')], lessons: [read(path)] })[0].prompt;
     expect(prompt).toMatch(/words ball\n```\n\(The child sees a drawing here: .*bola/);
   });
+  it('describes the pages of a story book in words', () => {
+    const path = 'src/content/lessons/grade-1/reading-and-literature/munting-aklat-miso.md';
+    const prompt = firstTasks({ id: 'x', plans: [planOf('munting-aklat-miso')], lessons: [read(path)] })[0].prompt;
+    expect(prompt).toContain('Pahina 5 shows: Gabi: isang aso');
+  });
 
   it('agrees with a right key, and stops a wrong or doubtful one', () => {
     expect(findingsFrom(unit, 'answers', { answers: right })).toEqual([]);
