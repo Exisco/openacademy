@@ -1,5 +1,5 @@
-// Two umbrellas for two friends against one umbrella for two. Everyone has one in A, so it looks fair, but only B shares. The lesson and its exam have no umbrellas.
-const PINK = '#d6347b', YELLOW = '#ffb31a', SKIN = '#c98a5a';
+// Tala with both mangoes against one mango each. Both children smile in both cards, so only the mangoes tell who shares.
+const PINK = '#d6347b', SKIN = '#c98a5a';
 const line = (color, width, ...points) => { g.lineWidth = width; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = color; g.beginPath(); points.forEach(([x, y]) => g.lineTo(x, y)); g.stroke(); };
 /** A child whose head is at x and y, 112 tall. `hand` is where the raised arm ends. */
 function child(x, y, color, bunches, hand) {
@@ -11,25 +11,32 @@ function child(x, y, color, bunches, hand) {
   disc(x - 8, y + 3, 3, INK); disc(x + 8, y + 3, 3, INK);
   g.lineWidth = 3; g.strokeStyle = INK; g.beginPath(); g.arc(x, y + 8, 8, .3, Math.PI - .3); g.stroke();
 }
-/** An open umbrella. x and y are the middle of its edge. */
-function umbrella(x, y, wide, high, handle, color, p) {
-  line(INK, 6, [x, y - high - 8], [x, handle]);
-  g.beginPath(); g.ellipse(x, y, wide, high, 0, Math.PI, 0); g.closePath(); g.fillStyle = color; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
-  if (p > 0) text('1', x, y - high * .22, 56 * pop(p), INK);
+const BODY = new Path2D('M20 50C4 80 24 112 62 113c24 1 36-9 58-7 9 1 12-8 6-15C113 76 110 32 66 29 46 28 30 33 20 50z');
+const STEM = new Path2D('M50 31C50 20 54 14 60 10'), LEAF = new Path2D('M54 24C64 4 88 2 104 10 94 26 74 32 54 24z');
+/** A mango with its middle at x and y. It grows and settles while p goes to 1. */
+function mango(x, y, p) {
+  const k = .5 * (1 + .3 * Math.sin(Math.PI * p));
+  g.save(); g.translate(x - 70 * k, y - 70 * k); g.scale(k, k); g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = INK;
+  g.fillStyle = '#ffb31a'; g.fill(BODY); g.stroke(BODY); g.stroke(STEM); g.fillStyle = '#2fa866'; g.fill(LEAF); g.stroke(LEAF);
+  g.restore();
 }
+/** Draws a card's scene bigger, so that it fills the card. */
+const big = (draw) => (p) => { g.save(); g.translate(160, 64); g.scale(1.22, 1.22); g.translate(-190, -66); draw(p); g.restore(); };
+const tala = (left, right) => { child(275, 92, PINK, true, left); child(275, 92, PINK, true, right); };
 
 puzzle({
-  question: 'Who is sharing?',
-  hint: 'Look at the umbrellas. A, or B?',
-  a: (p) => {
-    umbrella(290, 116, 88, 66, 216, YELLOW, seg(p, .2, .5)); child(262, 162, PINK, true, [290, 204]);
-    umbrella(490, 116, 88, 66, 216, YELLOW, seg(p, .5, .8)); child(518, 162, BLUE, false, [490, 204]);
-  },
-  b: (p) => {
-    umbrella(390, 116, 160, 76, 216, YELLOW, seg(p, .2, .5)); child(330, 162, PINK, true, [390, 206]); child(450, 162, BLUE, false, [390, 206]);
-  },
-  why: ['In A, each friend has one.', 'In B, two friends use one.'],
+  question: 'Which Tala shares?',
+  hint: 'Look at Tala and Omar. A, or B?',
+  a: big((p) => {
+    tala([222, 150], [328, 150]); child(490, 92, BLUE, false, [468, 176]);
+    mango(208, 134, seg(p, .2, .5)); mango(342, 134, seg(p, .5, .8));
+  }),
+  b: big((p) => {
+    tala([222, 150], [312, 160]); child(490, 92, BLUE, false, [437, 150]);
+    mango(208, 134, seg(p, .2, .5)); mango(423, 134, seg(p, .5, .8));
+  }),
+  why: ['In A, Tala keeps them all.', 'In B, Omar has some too.'],
   thinking: 'Look closely!',
   answer: 'B', reply: "It's B!",
-  tip: 'We can share a thing by using it together!', remember: 'Use it together!',
+  tip: 'Sharing means a friend has some too!', remember: 'Omar has some!',
 });
