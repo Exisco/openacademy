@@ -36,3 +36,12 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?(lessons|exams)\/[^/]+\/index/.test(
     expect(notice).toMatch(/ready for a teacher|Handa na|Andam na|has checked|Nasuri na|Nasusi na/);
   }
 });
+
+it.each(pages.filter((p) => /^((fil|ceb)\/)?lessons\/[^/]+\/index/.test(p)))('%s shows a mathematics video after the real things and before the drawing', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const [doIt, video, drawIt] = ['>1. Do it</h3>', 'data-video=', '>2. Draw it</h3>'].map((mark) => html.indexOf(mark));
+  if (video < 0 || drawIt < 0) return;
+  expect(doIt).toBeGreaterThan(0);
+  expect(video).toBeGreaterThan(doIt);
+  expect(drawIt).toBeGreaterThan(video);
+});
