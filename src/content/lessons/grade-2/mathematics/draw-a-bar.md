@@ -191,8 +191,8 @@ If one is different, look at your bar first. Is the whole in the right place? Th
 
 The bar helps your child see what the story says before choosing to add or subtract. It doesn't need a ruler. A longer bar for the bigger number is enough.
 
-When a story has parts, ask: "What is the whole? Which part do we know? Where does the question mark go?" When it compares, ask: "Whose bar is longer? Where does the question mark go?" Let your child answer by pointing to the bar.
+Read each story aloud, two times if needed, and then let your child draw the bar. When a story has parts, ask: "What is the whole? Which part do we know? Where does the question mark go?" When it compares, ask: "Whose bar is longer? Where does the question mark go?" Let your child answer by pointing to the bar.
 
-If bars feel too hard today, go back to caps with a small story, such as 9 eggs with 4 cooked. It is fine to use two days for this lesson.
+If bars feel too hard today, go back to caps with a small story, such as 9 eggs with 4 cooked. It is fine to use two days for this lesson: stop after Example 2 on the first day.
 
 Keep bottle caps away from babies and toddlers.

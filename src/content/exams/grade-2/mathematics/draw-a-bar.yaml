@@ -73,7 +73,7 @@ concepts:
         choices: ["144", "36", "46"]
         answer: "36"
         why: "The whole is 90. The part that is left is 54. 90 − 54 = 36."
-      - ask: "A book has 62 pages. Gab has read 25 pages. How many pages are still to read?"
+      - ask: "A book has 62 pages. Gab has read 25 pages. How many pages does Gab still have to read?"
         level: hard
         choices: ["37", "43", "87"]
         answer: "37"
