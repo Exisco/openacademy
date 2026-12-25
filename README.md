@@ -65,6 +65,8 @@ The teacher area isn't open yet, and says so. Asking to join, approving, joining
 
 ## Write lessons
 
+New lessons and exams follow [five teaching principles](docs/TEACHING-PRINCIPLES.md): do less but properly, play and touch first, join subjects with one theme, check often and gently, and read for pleasure.
+
 ### Write the next lessons
 
 The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
