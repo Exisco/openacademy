@@ -30,7 +30,7 @@ jobs:
       !github.event.issue ||
       ((contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'mistake')) && !github.event.issue.pull_request &&
       (github.event_name == 'issues' || contains(github.event.comment.body, '/fix') ||
-      (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, '/approve'))))
+      (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, 'approve'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     concurrency:

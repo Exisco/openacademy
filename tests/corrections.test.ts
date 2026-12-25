@@ -44,6 +44,7 @@ describe('which issues the AI may act on', () => {
     const fix = { number: 40, at: '2027-01-02', open: true };
     expect(ask(issue(7, sent, 'review'), { fix })).toBe('already has a correction, #40');
     expect(ask(issue(7, sent, 'review'), { fix, comments: [say(7, '2027-01-03', '/approve')] })).toBe('already has a correction, #40');
+    expect(ask(issue(7, sent, 'review'), { fix, comments: [say(7, '2027-01-03', 'Approve')] })).toBe('already has a correction, #40');
     expect(ask(issue(7, sent, 'review'), { fix, comments: [say(7, '2027-01-03', 'Still wrong.')] })).toMatchObject({ pull: 40 });
   });
 });

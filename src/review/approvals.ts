@@ -61,10 +61,13 @@ export function readForm(body: string) {
 interface Post { body: string | null; created_at: string; user: { id: number; login: string } | null }
 export interface Approval { at: string; from: 'form' | 'comment'; parts: Part[] }
 
+/** "/approve" may have words after it. "Approve" without the slash must be the whole comment, so "Approve once the typo is fixed" doesn't count. */
+export const approvesInComment = (body: string) => /^\s*\/approve\b/i.test(body) || /^\s*approve[.!]?\s*$/i.test(body);
+
 /** The latest time the issue's own writer approved. In a comment, that covers everything they checked. */
 export function latestApproval(issue: Post, comments: Post[]): Approval | undefined {
   const { checked, approved } = readForm(issue.body ?? '');
-  const comment = comments.findLast((c) => c.user?.id === issue.user?.id && /^\s*\/approve\b/i.test(c.body ?? ''));
+  const comment = comments.findLast((c) => c.user?.id === issue.user?.id && approvesInComment(c.body ?? ''));
   if (comment && checked.length) return { at: comment.created_at, from: 'comment', parts: checked };
   return approved.length ? { at: issue.created_at, from: 'form', parts: approved } : undefined;
 }
