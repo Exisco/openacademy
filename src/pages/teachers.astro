@@ -13,5 +13,7 @@ const exams = (await getExams()).map((exam) => ({ id: exam.id, title: exam.title
   <p class="container-narrow border-t border-rule py-6 text-ui"><a class="link" href="/competencies/">See every competency for Grades 1 to 6</a></p>
 </Base>
 <script>
+  // For `npm run dev`: React's live reload must start first, or the page never opens. The built site leaves it out.
+  import '@vitejs/plugin-react/preamble';
   import '../teachers/main';
 </script>

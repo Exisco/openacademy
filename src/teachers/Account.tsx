@@ -60,7 +60,10 @@ function ProfileFields() {
       <p className="text-ui text-ink-3">We keep these details to run your account. <PrivacyLink />.</p>
       <label className="flex gap-3 border-t border-rule pt-5 text-ui text-ink-2">
         <input className="check" type="checkbox" name="terms" required />
-        <span>I'll share only my own work, with no copied textbook pages and no learner's name, photo or work. I understand this is unpaid and done outside class hours.</span>
+        <span className="space-y-3">
+          <span className="block">I'll share only my own work, with no copied textbook pages and no learner's name, photo or work. I understand this is unpaid and done outside class hours.</span>
+          <span className="block">My lessons will be free for anyone to use, share and change with credit to me, under <a className="link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 (opens a new tab)</a>. Nobody may sell them.</span>
+        </span>
       </label>
     </>
   );
