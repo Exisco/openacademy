@@ -203,7 +203,7 @@ Everyone on the list is shown on the lesson with the date. The writer can't be o
 
 ### The AI check
 
-When a pull request adds or changes a lesson or exam, four AI agents read it before you do:
+When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is the link to its video.
 
 1. One works out every exam question without seeing the key. The script compares its answers with the key.
 2. One checks accuracy and safety.
