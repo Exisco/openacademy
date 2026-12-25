@@ -9,87 +9,127 @@ concepts:
   - name: "Read the number"
     questions:
       - ask: "How do we read **36**?"
+        level: easy
         choices: ["sixty-three", "thirteen", "thirty-six"]
         answer: "thirty-six"
         why: "36 has 3 tens and 6 ones. 3 tens is thirty."
       - ask: "How do we read **58**?"
+        level: easy
         choices: ["fifty-eight", "fifteen", "eighty-five"]
         answer: "fifty-eight"
         why: "58 has 5 tens and 8 ones. 5 tens is fifty."
       - ask: "How do we read **12**?"
+        level: easy
         choices: ["twelve", "twenty", "twenty-one"]
         answer: "twelve"
         why: "12 has its own name: twelve."
-      - ask: "How do we read **70**?"
-        choices: ["seventy", "seven", "seventeen"]
-        answer: "seventy"
-        why: "70 is 7 tens. We read it as seventy."
       - ask: "How do we read **19**?"
+        level: easy
         choices: ["nineteen", "ninety", "ninety-one"]
         answer: "nineteen"
         why: "19 is 1 ten and 9 ones. Its name is nineteen."
-      - ask: "How do we read **66**?"
-        choices: ["sixty", "sixty-six", "sixteen"]
-        answer: "sixty-six"
-        why: "66 has 6 tens and 6 ones: sixty and six."
-      - ask: "How do we read **88**?"
-        choices: ["eighty-eight", "eighty", "eighteen"]
-        answer: "eighty-eight"
-        why: "88 has 8 tens and 8 ones: eighty and eight."
       - ask: "How do we read **29**?"
+        level: easy
         choices: ["twenty-nine", "nineteen", "ninety-two"]
         answer: "twenty-nine"
         why: "29 has 2 tens and 9 ones. 2 tens is twenty."
       - ask: "How do we read **73**?"
+        level: easy
         choices: ["thirty-seven", "seventeen", "seventy-three"]
         answer: "seventy-three"
         why: "73 has 7 tens and 3 ones. 7 tens is seventy."
       - ask: "How do we read **40**?"
+        level: easy
         choices: ["four", "forty", "fourteen"]
         answer: "forty"
         why: "40 is 4 tens. We read it as forty."
+      - ask: "How do we read the number with **7 tens and 1 one**?"
+        level: hard
+        choices: ["seven-one", "seventeen", "seventy-one"]
+        answer: "seventy-one"
+        why: "7 tens is seventy. 1 one is one. We read seventy-one."
+      - ask: "How do we read the number with **4 ones and 6 tens**?"
+        level: hard
+        choices: ["sixteen", "sixty-four", "forty-six"]
+        answer: "sixty-four"
+        why: "Read the tens first. 6 tens is sixty. 4 ones is four. We read sixty-four."
+      - ask: "How do we read the number that comes just after **79**?"
+        level: hard
+        choices: ["seventy-eight", "eighteen", "eighty"]
+        answer: "eighty"
+        why: "Count on from 79. The next number is 80. We read it as eighty."
+      - ask: "Ben reads **17** as \"seventy\". How should he read it?"
+        level: hard
+        choices: ["seventy-seven", "seventy-one", "seventeen"]
+        answer: "seventeen"
+        why: "17 has 1 ten and 7 ones. We read it as seventeen. Seventy is 70."
+      - ask: "Swap the two digits of **52**. How do we read the new number?"
+        level: hard
+        choices: ["twenty-five", "fifty-two", "fifteen"]
+        answer: "twenty-five"
+        why: "The new number is 25. 2 tens is twenty. 5 ones is five."
   - name: "Write the number"
     questions:
       - ask: "Which number is **forty-eight**?"
+        level: easy
         choices: ["84", "48", "14"]
         answer: "48"
         why: "Forty is 4 tens, so write 4 first. Then write 8."
       - ask: "Which number is **eighty-one**?"
+        level: easy
         choices: ["81", "18", "80"]
         answer: "81"
         why: "Eighty is 8 tens, so write 8 first. Then write 1."
       - ask: "Which number is **fourteen**?"
+        level: easy
         choices: ["40", "14", "41"]
         answer: "14"
         why: "Fourteen is 1 ten and 4 ones."
       - ask: "Which number is **sixty**?"
+        level: easy
         choices: ["6", "60", "16"]
         answer: "60"
         why: "Sixty is 6 tens and no ones left over. Write 0 for the ones."
       - ask: "Which number is **twenty-three**?"
+        level: easy
         choices: ["13", "32", "23"]
         answer: "23"
         why: "Twenty is 2 tens, so write 2 first. Then write 3."
       - ask: "Which number is **one hundred**?"
+        level: easy
         choices: ["100", "90", "10"]
         answer: "100"
         why: "One hundred comes after 99. It has three digits: 1, 0 and 0."
-      - ask: "Which number is **ninety-nine**?"
-        choices: ["19", "99", "90"]
-        answer: "99"
-        why: "Ninety is 9 tens. Nine is 9 ones."
-      - ask: "Which number is **thirty**?"
-        choices: ["13", "3", "30"]
-        answer: "30"
-        why: "Thirty is 3 tens and no ones left over."
       - ask: "Which number is **seventy-six**?"
+        level: easy
         choices: ["16", "67", "76"]
         answer: "76"
         why: "Seventy is 7 tens, so write 7 first. Then write 6."
-      - ask: "Which number is **eighteen**?"
-        choices: ["80", "81", "18"]
-        answer: "18"
-        why: "Eighteen is 1 ten and 8 ones."
+      - ask: "Which number comes just after **forty-nine**?"
+        level: hard
+        choices: ["50", "48", "15"]
+        answer: "50"
+        why: "Forty-nine is 49. The next number is 50."
+      - ask: "Which number comes just before **ninety**?"
+        level: hard
+        choices: ["89", "91", "19"]
+        answer: "89"
+        why: "Ninety is 90. The number just before it is 89."
+      - ask: "Aya writes **sixty-seven** as 607. What should she write?"
+        level: hard
+        choices: ["60", "76", "67"]
+        answer: "67"
+        why: "Sixty is 6 tens, so write 6. Seven is 7 ones, so write 7 next to it."
+      - ask: "Ben hears **thirteen** and writes 30. What should he write?"
+        level: hard
+        choices: ["31", "33", "13"]
+        answer: "13"
+        why: "Thirteen is 1 ten and 3 ones, so it is 13. The number 30 is thirty."
+      - ask: "There are **fifty** red beads and **four** blue beads. Which number tells how many beads there are?"
+        level: hard
+        choices: ["14", "54", "45"]
+        answer: "54"
+        why: "Fifty is 5 tens. Four is 4 ones. We write 54."
   - name: "Tens and ones"
     questions:
       - ask: |
@@ -98,6 +138,7 @@ concepts:
           ```picture
           chart 1 23
           ```
+        level: easy
         choices: ["32", "20", "23"]
         answer: "23"
         why: "There are 2 full rows of ten and 3 more."
@@ -107,6 +148,7 @@ concepts:
           ```picture
           chart 1 41
           ```
+        level: easy
         choices: ["41", "40", "14"]
         answer: "41"
         why: "There are 4 full rows of ten and 1 more."
@@ -116,34 +158,52 @@ concepts:
           ```picture
           chart 1 30
           ```
+        level: easy
         choices: ["13", "30", "3"]
         answer: "30"
         why: "There are 3 full rows of ten and none left over."
       - ask: "Which number has **5 tens and 2 ones**?"
+        level: easy
         choices: ["50", "25", "52"]
         answer: "52"
         why: "Write 5 for the tens. Then write 2 for the ones."
       - ask: "Which number has **4 tens and 0 ones**?"
+        level: easy
         choices: ["4", "14", "40"]
         answer: "40"
         why: "Write 4 for the tens. Write 0 for the ones."
-      - ask: "Which number has **1 ten and 5 ones**?"
+      - ask: "Which number has **5 ones and 1 ten**?"
+        level: hard
         choices: ["51", "50", "15"]
         answer: "15"
         why: "Write 1 for the ten. Then write 5 for the ones."
       - ask: "How many **tens** are in 64?"
+        level: easy
         choices: ["6", "4", "10"]
         answer: "6"
         why: "The first digit tells the tens. In 64, it is 6."
-      - ask: "How many **ones** are in 37?"
-        choices: ["3", "7", "10"]
-        answer: "7"
-        why: "The next digit tells the ones. In 37, it is 7."
-      - ask: "Which number has **9 tens and 3 ones**?"
-        choices: ["93", "39", "90"]
-        answer: "93"
-        why: "Write 9 for the tens. Then write 3 for the ones."
-      - ask: "How many **tens** are in 71?"
-        choices: ["8", "1", "7"]
-        answer: "7"
-        why: "The first digit tells the tens. In 71, it is 7."
+      - ask: "Which number has **3 ones and 8 tens**?"
+        level: hard
+        choices: ["38", "83", "80"]
+        answer: "83"
+        why: "When we write a two-digit number, we write the tens first. 8 tens and 3 ones is 83."
+      - ask: "Which number is **10 tens**?"
+        level: easy
+        choices: ["10", "1", "100"]
+        answer: "100"
+        why: "Count by tens ten times: 10, 20, 30, up to 100."
+      - ask: "One box holds 10 mangoes. There are 3 full boxes and 6 more mangoes. How many mangoes are there?"
+        level: hard
+        choices: ["63", "36", "19"]
+        answer: "36"
+        why: "3 full boxes is 3 tens. 6 more is 6 ones. That is 36."
+      - ask: "Which number has **0 ones and 7 tens**?"
+        level: hard
+        choices: ["70", "7", "17"]
+        answer: "70"
+        why: "The 7 tells the tens, so it comes first. Write 0 for the ones."
+      - ask: "Which number has the same number of **tens** as 64?"
+        level: hard
+        choices: ["54", "68", "46"]
+        answer: "68"
+        why: "64 has 6 tens. 68 has 6 tens too."
