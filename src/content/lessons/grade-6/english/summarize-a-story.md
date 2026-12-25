@@ -99,7 +99,9 @@ Mabini Street won second place. But the following week, children from the other 
 
 ### Example 4
 
-**Which is the better summary of Nita's story?**
+**Which is the better summary of Nita's story?** Read the story again.
+
+> Nita wanted to read to her little brother, but the lights went out. She looked for a candle and found none. Then she remembered the story by heart. She told it in the dark, and her brother fell asleep before it ended.
 
 - A: "Nita is a very kind sister, and I like this story. She looked for a candle."
 - B: "When the lights went out, Nita told her brother a story from memory, and he fell asleep."

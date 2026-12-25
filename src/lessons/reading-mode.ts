@@ -1,5 +1,6 @@
 /**
- * Lets a child read the whole page, or one part at a time over the whole window.
+ * Lets a child read the whole page, or one step at a time over the whole window.
+ * A step is one part of the lesson, or one worked example.
  * The page arrives as the full page and works without this script; both modes show
  * the same words.
  */
@@ -11,7 +12,11 @@ import { countLesson } from '../usage/count';
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const overlay = byId('steps');
-const steps = [...article.querySelectorAll<HTMLElement>('[data-step]:is(section)')];
+type Step = { section: HTMLElement; example?: HTMLElement[] };
+const steps: Step[] = [...article.querySelectorAll<HTMLElement>('[data-step]:is(section)')].flatMap((section): Step[] => {
+  const examples = section.hasAttribute('data-examples') ? examplesIn(section) : [];
+  return examples.length ? examples.map((example) => ({ section, example })) : [{ section }];
+});
 const modeButtons = [...article.querySelectorAll<HTMLButtonElement>('[data-set-mode]')];
 const count = byId('step-count');
 const bar = byId<HTMLProgressElement>('step-bar');
@@ -24,6 +29,20 @@ type Mode = 'full' | 'steps';
 let current = 0;
 /** How far this try has been counted. A try goes on when the steps are closed and opened again. */
 let counted: 'nothing' | 'started' | 'finished' = 'nothing';
+
+/** Each heading starts an example. Words before the first heading go with the first example. */
+function examplesIn(section: HTMLElement): HTMLElement[][] {
+  const examples: HTMLElement[][] = [];
+  let before: HTMLElement[] = [];
+  for (const block of section.querySelector('.lesson-text')!.children as HTMLCollectionOf<HTMLElement>) {
+    if (block.matches('h3')) {
+      block.tabIndex = -1;
+      examples.push([...before, block]);
+      before = [];
+    } else (examples.at(-1) ?? before).push(block);
+  }
+  return examples;
+}
 
 function countStep(last: boolean) {
   const lesson = article.dataset.lesson!;
@@ -45,7 +64,11 @@ function startAgain() {
 
 function showStep(index: number) {
   current = index;
-  steps.forEach((step, i) => step.toggleAttribute('data-current', i === index));
+  const { section, example } = steps[index];
+  for (const step of steps) {
+    step.section.toggleAttribute('data-current', step.section === section);
+    step.example?.forEach((block) => block.toggleAttribute('data-other-example', step.example !== example));
+  }
   const last = index === steps.length - 1;
   article.toggleAttribute('data-last-step', last);
   count.textContent = `${count.dataset.step} ${index + 1} ${count.dataset.of} ${steps.length}`;
@@ -55,8 +78,10 @@ function showStep(index: number) {
   next.hidden = last;
   again.hidden = done.hidden = !last;
   byId('step-scroll').scrollTop = 0;
-  steps[index].querySelector('h2')!.focus({ preventScroll: true });
-  openedStep(steps[index]);
+  // The part's heading stays the same from one example to the next, so a screen reader would say nothing new.
+  const heading = example?.find((block) => block.matches('h3')) ?? section.querySelector('h2')!;
+  heading.focus({ preventScroll: true });
+  openedStep(section);
   countStep(last);
 }
 

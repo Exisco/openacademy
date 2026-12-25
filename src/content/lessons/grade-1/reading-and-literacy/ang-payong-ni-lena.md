@@ -84,7 +84,9 @@ Ang sagot ay **si Muning**.
 
 ### Halimbawa 5
 
-Balikan ang kuwento ni Ana.
+Basahin muli ang kuwento ni Ana.
+
+> May pusa si Ana. Muning ang pangalan nito. Gutom si Muning. Binigyan siya ni Ana ng isda.
 
 ```picture
 words fish

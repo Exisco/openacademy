@@ -52,6 +52,10 @@ Look for the longest row. The umbrella row has 4. **Rainy** days came most often
 
 Look at the same graph.
 
+```picture
+pictograph sun 1 cloud 2 umbrella 4
+```
+
 **How many more rainy days than cloudy days?**
 
 4 rainy days. 2 cloudy days. 4 − 2 = 2. There were **2 more** rainy days.
@@ -59,6 +63,10 @@ Look at the same graph.
 ### Example 3
 
 Look at the same graph.
+
+```picture
+pictograph sun 1 cloud 2 umbrella 4
+```
 
 **How many days are there in all?**
 

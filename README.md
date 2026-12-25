@@ -107,7 +107,7 @@ The AI check can't watch videos, so a person must. The lesson has to work withou
 
 ### Write enough examples
 
-Every lesson has at least five worked examples, and `npm test` checks it. Give each one its own heading inside `## Worked examples`, numbered in order: `### Example 1`, or `### Halimbawa 1` in a Filipino lesson.
+Every lesson has at least five worked examples, and `npm test` checks it. Give each one its own heading inside `## Worked examples`, numbered in order: `### Example 1`, or `### Halimbawa 1` in a Filipino lesson. Step by step shows one example at a time, so each must make sense without seeing the one before it.
 
 - Go from simple to harder. End with a mistake to find, where it suits the lesson.
 - Use names, places and things that children in the Philippines know.

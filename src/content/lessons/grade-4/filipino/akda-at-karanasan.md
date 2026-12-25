@@ -94,7 +94,9 @@ Maliit siya, pero nagawa niya ang hindi kaya ni Palaka. Ang kaisipan: **May naga
 
 ### Halimbawa 5
 
-**Iugnay ang pabula nina Palaka at Langgam sa sariling karanasan.**
+**Iugnay ang pabula nina Palaka at Langgam sa sariling karanasan.** Basahin muli ang pabula.
+
+> Malakas tumalon si Palaka. "Ang liit mo naman," sabi niya kay Langgam. Isang araw, nahulog ang pagkain ni Palaka sa makitid na butas. Hindi siya magkasya roon. Pumasok si Langgam at inilabas ang pagkain.
 
 **Karla:** "Naalala ko noong nahulog ang susi namin sa ilalim ng kabinet. Ako ang pinakamaliit sa pamilya, kaya kamay ko lang ang nagkasya roon. Katulad ito ng kuwento dahil nakatulong ang pagiging maliit ko."
 

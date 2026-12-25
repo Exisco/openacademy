@@ -45,7 +45,13 @@ Carlo has 50 pesos. His pencil is almost used up, and he has a class tomorrow. H
 
 ### Example 2
 
-Look at Carlo's list again.
+Look at Carlo's list again. He has 50 pesos, and his pencil is almost used up.
+
+| Item | Price |
+| --- | --- |
+| Pencil | 12 pesos |
+| Toy ring | 45 pesos |
+| Biscuit | 10 pesos |
 
 **What does he need?** He needs the pencil for class.
 

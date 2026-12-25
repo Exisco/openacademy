@@ -63,7 +63,7 @@ Ben has 100 pesos for two school days. He needs 40 pesos for fare and 35 pesos f
 
 ### Example 3
 
-Ben's fare goes up from 40 to 50 pesos. **How does his plan change?**
+Ben has 100 pesos. He planned 40 pesos for fare, 35 pesos for lunch and 10 pesos for savings. Now his fare goes up from 40 to 50 pesos. **How does his plan change?**
 
 **New needs:** 50 + 35 = 85 pesos. **Left:** 100 − 85 = 15 pesos.
 
