@@ -1,11 +1,11 @@
 // Uploads a lesson's video to YouTube and names it in the lesson. README.md has the setup, under "Add a video to a lesson".
 // The sign-in is kept outside this repository, in a file that only you can read.
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, extname, join } from 'node:path';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, lessonFile, readClient, signInUrl, Stop, uploadVideo } from '../src/lessons/video-upload.ts';
@@ -13,6 +13,7 @@ import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVi
 const help = `npm run video -- <command>
 
   login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see README.md
+  watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
   upload <lesson> <video>    Upload a video as unlisted and made for kids, and add it to the lesson
   show <lesson>              Show the title and description that the video would get. Uploads nothing
 
@@ -70,6 +71,19 @@ const commands = {
     writeFileSync(saved, JSON.stringify({ client, token }), { mode: 0o600 });
     chmodSync(saved, 0o600);
     console.log(`Signed in to ${channel}. This is kept in ${saved}, which only you can read.${file ? ` You can delete ${file} now.` : ''}`);
+  },
+
+  watermark(file) {
+    if (!file) throw new Stop('Name the video file.');
+    if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
+    const copy = `${file.slice(0, file.length - extname(file).length)}-watermark.mp4`;
+    if (existsSync(copy)) throw new Stop(`${copy} is already there. Move it away first.`);
+    // Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar.
+    const place = '[1]format=rgba,colorchannelmixer=aa=0.7[mark];[0][mark]overlay=W-w-40:H-h-80,format=yuv420p';
+    const made = spawnSync('ffmpeg', ['-v', 'error', '-n', '-i', file, '-i', 'scripts/video-watermark.png', '-filter_complex', place, '-c:v', 'libx264', '-crf', '16', '-c:a', 'copy', '-movflags', '+faststart', copy], { encoding: 'utf8' });
+    if (made.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
+    if (made.status !== 0) throw new Stop(`ffmpeg couldn't add the watermark: ${made.stderr}`);
+    console.log(`Saved ${copy}`);
   },
 
   async upload(id, file) {

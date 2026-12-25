@@ -167,7 +167,8 @@ A lesson can have one video, shown at the top of its explanation. It lives on Yo
 
 ```sh
 npm run video -- show which-has-more                            # the title and description it would get
-npm run video -- upload which-has-more ~/Movies/which-has-more.mp4
+npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
+npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4
 ```
 
 This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
