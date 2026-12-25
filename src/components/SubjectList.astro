@@ -19,9 +19,13 @@ const words = say({
 const pictures: Record<string, string> = {
   mathematics: 'shapes triangle square circle',
   science: 'words sun tree fish',
+  language: 'words ear tongue hand',
   'reading-and-literacy': 'boxes ba-hay',
   english: 'boxes s-u-n',
   filipino: 'boxes a-raw',
+  makabansa: 'count house 3',
+  epp: 'words seed sprout tree',
+  tle: 'count fish 3',
   'life-skills': 'coins 1 5 10',
 };
 const lessons = await getLessons();
@@ -34,7 +38,7 @@ const cards = subjects.map((subject) => {
     name: subjectIn(language, subject.id).name,
     grades: first === last ? first.name : `${first.name} ${words.to} ${last.name}`,
     lessons: count === 0 ? words.none : words.count(count),
-    picture: renderPicture(pictures[subject.id], subject.id === 'filipino' || subject.id === 'reading-and-literacy' ? 'fil' : 'en'),
+    picture: renderPicture(pictures[subject.id], ['language', 'reading-and-literacy', 'filipino', 'makabansa', 'epp'].includes(subject.id) ? 'fil' : 'en'),
   };
 });
 ---
