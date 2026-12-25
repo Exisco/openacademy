@@ -220,6 +220,15 @@ const solvers: Record<string, Solver> = {
     const [a, b] = wholeNumbers(ask);
     return `${/cm more/.test(ask) ? a + b : Math.abs(a - b)} cm`;
   },
+  'draw-a-bar': (ask) => {
+    const [a, b] = wholeNumbers(ask);
+    const [more, less] = [Math.max(a, b), Math.min(a, b)];
+    const drawn = picture(ask).filter((word) => /^\d+$/.test(word)).map(Number);
+    if (drawn.length && Math.max(...drawn) - Math.min(...drawn) !== more - less) return 'The picture tells another story';
+    if (/What is the whole/.test(ask)) return more;
+    if (/Which number sentence/.test(ask)) return `${more} − ${less}`;
+    return more - less;
+  },
   'skip-counting': (ask, choices) => {
     const next = missing(ask);
     if (next !== undefined) return next;
