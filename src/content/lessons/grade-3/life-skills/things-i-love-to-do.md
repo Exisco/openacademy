@@ -78,7 +78,7 @@ He can do it well. This is an **ability**.
 
 **How can Nadia grow her interest?**
 
-> Nadia wants to draw animals. Her first dog looks like a table.
+> Nadia wants to draw animals. Her first drawing of a dog looks like a table.
 
 She can **practice** one animal each day, and she can **ask** someone who draws to show her how. She can keep her first drawing to see how much she learns.
 
@@ -124,7 +124,7 @@ Dana's ability does not take away Rico's. Rico takes good care of his family's h
 
 **Check yourself**
 
-1. Example: I like cooking and birds. I can whistle, and I can take care of my baby brother.
+1. Example: I like cooking and birds. I can whistle, and I can help Mama take care of my baby brother.
 2. Example: I will draw one bird each day.
 3. Example: I feel proud of myself because I tried again.
 

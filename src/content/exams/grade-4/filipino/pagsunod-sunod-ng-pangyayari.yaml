@@ -61,14 +61,11 @@ concepts:
         choices: ["Naghanap siya ng tsinelas.", "Umuwi siyang basa.", "Nadulas siya sa sapa."]
         answer: "Naghanap siya ng tsinelas."
         why: "Naghahanap na siya nang madulas. Pagkatapos nito, umuwi siyang basa."
-      - ask: |
-          > Kumain ang langgam matapos niyang ipunin ang mga butil. Nag-ipon siya nang tumigil ang ulan.
-
-          Alin ang tamang ayos?
+      - ask: "Halo-halo ang mga ito: (1) Nag-ipon ng butil ang langgam. (2) Umulan nang malakas habang papalabas siya. (3) Kumain siya ng inipon niya. (4) Tumigil ang ulan, kaya lumabas siya. (5) Sumilong siya sa ulan. (6) Iniuwi niya ang mga naipong butil. Alin ang tamang ayos?"
         level: hard
-        choices: ["nag-ipon, kumain, tumigil ang ulan", "kumain, nag-ipon, tumigil ang ulan", "tumigil ang ulan, nag-ipon, kumain"]
-        answer: "tumigil ang ulan, nag-ipon, kumain"
-        why: "Tumigil muna ang ulan, saka nag-ipon. Kumain siya matapos mag-ipon."
+        choices: ["2, 5, 4, 1, 6, 3", "1, 2, 3, 4, 5, 6", "2, 4, 5, 6, 1, 3"]
+        answer: "2, 5, 4, 1, 6, 3"
+        why: "Umulan, sumilong, tumigil ang ulan. Saka siya nag-ipon, umuwi at kumain."
       - ask: |
           > Nang dumating ang agila, nakatago na ang mga sisiw. Tinawag sila agad ng inahin nang makita nito ang anino.
 
@@ -77,14 +74,11 @@ concepts:
         choices: ["Umalis ang inahin.", "Dumating ang agila.", "Tinawag sila ng inahin."]
         answer: "Tinawag sila ng inahin."
         why: "Nakita ng inahin ang anino at tinawag ang mga sisiw. Nagtago sila bago dumating ang agila."
-      - ask: |
-          Alin ang tamang hudyat sa patlang?
-
-          > Pinakuluan ni Tatay ang tubig. ___ niya inilagay ang luya.
+      - ask: "Naglaba si Ate. ___ siya naglaba, inigib niya ang tubig. ___, isinampay niya ang mga damit. Aling dalawang salita ang bagay sa mga patlang?"
         level: hard
-        choices: ["Bago", "Noong una", "Saka"]
-        answer: "Saka"
-        why: "Sumunod ang paglalagay ng luya sa pagpapakulo, kaya **saka** ang gamit."
+        choices: ["Bago, Pagkatapos", "Pagkatapos, Bago", "Sa huli, Una"]
+        answer: "Bago, Pagkatapos"
+        why: "Kailangan muna ng tubig bago maglaba. Isinasampay ang damit kapag nalabhan na."
   - name: "Ayusin ang mga pangyayari"
     questions:
       - ask: "Alin ang tamang ayos?"
@@ -122,7 +116,7 @@ concepts:
         answer: "3, 2, 1"
         why: "Bumili muna ng tiket, nagsimula ang palabas, at saka sila tumawa."
       - ask: |
-          > Naubos ang tubig ni Uwak. Lumipad siya sa nayon. Nakakita siya ng banga. Malalim ang tubig nito, kaya naghulog siya ng maliliit na bato. Tumaas ang tubig. Uminom siya.
+          > Naubos ang tubig ni Uwak. Lumipad siya sa nayon. Nakakita siya ng banga. Kaunti ang tubig nito at hindi niya maabot, kaya naghulog siya ng maliliit na bato. Tumaas ang tubig. Uminom siya.
 
           Ano ang **ikaapat** na ginawa o nangyari?
         level: hard

@@ -39,7 +39,7 @@ Fish raising helps only when it is done well.
 - **Too much feed** rots and makes the water dirty.
 - **Cutting mangroves** to build ponds takes away the home of young fish and removes trees that protect the coast from waves.
 
-A good fish raiser keeps the right number of fish, gives the right amount of feed and keeps the water clean.
+A good fish raiser keeps the right number of fish, gives the right amount of feed and keeps the water clean. They also check the fish and the water every day, to find problems early.
 
 Before a family starts, it needs to plan for costs: the pond or tank, the young fish, the feed and the time. Fish raising can also lose money if fish get sick or a storm comes.
 
@@ -122,8 +122,8 @@ Fish raising *can* take pressure off wild fish. But mangroves are homes for youn
 
 ## Note for the parent or facilitator
 
-You don't need a pond for this lesson. Ask your child to compare the price of two kinds of fish at the market, or to talk with someone who sells or raises fish.
+You don't need a pond for this lesson. Go with your child to the market to compare the price of two kinds of fish, or to talk with someone who sells or raises fish.
 
-If your child wants to try raising fish, start by listing the costs, the daily work and what could go wrong. Children need an adult with them near ponds, tanks and other deep water.
+If your child wants to try raising fish, start by listing the costs, the daily work and what could go wrong. Children need an adult with them near ponds, tanks and any other water, even if it is shallow.
 
 The families and prices in this lesson are made up.

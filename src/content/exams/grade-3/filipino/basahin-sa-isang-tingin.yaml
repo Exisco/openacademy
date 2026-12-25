@@ -142,42 +142,42 @@ concepts:
         why: "Iyan ang bahay. Malapit iyan. Ibang salita ang iyon."
   - name: "Piliin ang sight word"
     questions:
-      - ask: "\"___ garapon ang asukal.\""
+      - ask: "Aling salita ang bagay sa patlang? \"___ garapon ang asukal.\""
         level: easy
         choices: ["Ako", "Dahil", "Nasa"]
         answer: "Nasa"
         why: "Sinasabi ng **nasa** kung saan makikita ang asukal."
-      - ask: "\"Hindi ako pumasok ___ may lagnat ako.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Hindi ako pumasok ___ may lagnat ako.\""
         level: easy
         choices: ["ikaw", "dahil", "nasa"]
         answer: "dahil"
         why: "Ibinibigay ng **dahil** ang dahilan."
-      - ask: "\"Ang regalong ito ay ___ sa iyo.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Ang regalong ito ay ___ sa iyo.\""
         level: easy
         choices: ["ba", "para", "kami"]
         answer: "para"
         why: "Sinasabi ng **para** kung sino ang bibigyan."
-      - ask: "\"___ nang tubig sa baso. Ubos na.\""
+      - ask: "Aling salita ang bagay sa patlang? \"___ nang tubig sa baso. Ubos na.\""
         level: easy
         choices: ["Wala", "Ikaw", "Sila"]
         answer: "Wala"
         why: "Ubos na ang tubig, kaya **wala** na."
-      - ask: "\"Magkakaibigan sina Ana, Leo at Tina. ___ ay laging magkakasama.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Magkakaibigan sina Ana, Leo at Tina. ___ ay laging magkakasama.\""
         level: easy
         choices: ["Sila", "Ako", "Ikaw"]
         answer: "Sila"
         why: "Tatlong tao ang pinag-uusapan, kaya **sila** ang gamit."
-      - ask: "\"Nagluto ako kasama si Kuya. ___ ang naghanda ng hapunan.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Nagluto ako kasama si Kuya. ___ ang naghanda ng hapunan.\""
         level: hard
         choices: ["Sila", "Ikaw", "Kami"]
         answer: "Kami"
         why: "Kasama ang nagsasalita, kaya **kami** ang gamit."
-      - ask: "\"Kumain ka na ___?\""
+      - ask: "Aling salita ang bagay sa patlang? \"Kumain ka na ___?\""
         level: easy
         choices: ["ba", "ang", "ay"]
         answer: "ba"
         why: "Ginagamit ang **ba** sa pagtatanong."
-      - ask: "\"Sasama ako sa palengke ___ papayagan ako ni Nanay.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Sasama ako sa palengke ___ papayagan ako ni Nanay.\""
         level: hard
         choices: ["iyan", "kung", "ay"]
         answer: "kung"
@@ -187,12 +187,12 @@ concepts:
         choices: ["Dahil ang kakanta, at nasa ang sasayaw.", "Ay ang kakanta, at ba ang sasayaw.", "Ikaw ang kakanta, at ako ang sasayaw."]
         answer: "Ikaw ang kakanta, at ako ang sasayaw."
         why: "Tao ang kumakanta at sumasayaw, kaya **ikaw** at **ako** ang gamit."
-      - ask: "\"Isang lapis ___ ang dala ko, kaya salitan tayo sa paggamit nito.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Isang lapis ___ ang dala ko, kaya salitan tayo sa paggamit nito.\""
         level: hard
         choices: ["lang", "dahil", "kung"]
         answer: "lang"
         why: "Isa at wala nang iba ang ibig sabihin ng isa **lang**."
-      - ask: "\"Tinawag ___ ni Nanay, kaya tumakbo ako pauwi sa kaniya.\""
+      - ask: "Aling salita ang bagay sa patlang? \"Tinawag ___ ni Nanay, kaya tumakbo ako pauwi sa kaniya.\""
         level: hard
         choices: ["dahil", "ikaw", "ako"]
         answer: "ako"

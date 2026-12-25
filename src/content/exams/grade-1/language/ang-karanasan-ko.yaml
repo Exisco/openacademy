@@ -172,12 +172,12 @@ concepts:
         level: easy
         choices: ["inaantok", "masaya", "naiinip"]
         answer: "masaya"
-        why: "Natutuwa ang marami kapag nanalo."
-      - ask: "Ikaw ang magkukuwento. Sino ang pipili kung ano ang ikukuwento mo?"
+        why: "Marami ang natutuwa kapag nananalo sila."
+      - ask: "Sabi ng kaibigan mo: \"Ikuwento mo sa klase ang lihim ko.\" Pero ang gusto mong ikuwento ay ang alaga mong manok. Ano ang puwede mong sabihin?"
         level: hard
-        choices: ["ang kaklase ko", "ako", "ang kapitbahay ko"]
-        answer: "ako"
-        why: "Kuwento mo ito, kaya ikaw ang pipili."
+        choices: ["\"Bawal magkuwento.\"", "\"Ang manok ko ang ikukuwento ko.\"", "\"Ikaw ang pumili para sa akin.\""]
+        answer: "\"Ang manok ko ang ikukuwento ko.\""
+        why: "Ikaw ang pipili ng ikukuwento mo."
       - ask: "Sabi ng kaklase mo: \"Nawala ang alaga kong pusa.\" Ano ang mabuting itanong?"
         level: hard
         choices: ["Kailan mo siya huling nakita?", "Bakit bilog ang bola?", "Ano ang ulam namin?"]

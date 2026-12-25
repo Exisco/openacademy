@@ -53,11 +53,11 @@ concepts:
         choices: ["fish capture and fish processing", "fish culture and fish capture", "fish culture only"]
         answer: "fish capture and fish processing"
         why: "People can catch fish in the bay, and the factory dries them."
-      - ask: "Which question belongs to fishery arts?"
+      - ask: "Which question would a fish **processor** ask?"
         level: hard
-        choices: ["When does a hen start to lay eggs?", "How much feed do 500 tilapia need each day?", "How deep should we plant corn?"]
-        answer: "How much feed do 500 tilapia need each day?"
-        why: "Feeding tilapia is part of raising fish."
+        choices: ["How much feed do 500 tilapia need each day?", "How much salt do we need to dry 10 kilos of fish?", "Where do wild tuna swim in this season?"]
+        answer: "How much salt do we need to dry 10 kilos of fish?"
+        why: "Drying fish with salt is fish processing. Feed is for fish culture, and wild tuna are for fish capture."
   - name: "Tell the branches apart"
     questions:
       - ask: "What is **fish culture**?"

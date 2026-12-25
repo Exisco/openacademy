@@ -92,9 +92,9 @@ concepts:
         why: "Puwedeng may pribadong impormasyon ang isang larawan kahit walang nakasulat."
       - ask: "Pumayag si Ella na kunan siya ng larawan. Kinabukasan, sinabi niyang ayaw niya itong i-post. Ano ang dapat gawin?"
         level: hard
-        choices: ["I-post, pero takpan ang pangalan.", "Huwag itong i-post.", "I-post, dahil pumayag siyang makunan."]
+        choices: ["I-post, pero takpan ang pangalan.", "Huwag itong i-post.", "I-post, dahil pumayag siyang kunan ng larawan."]
         answer: "Huwag itong i-post."
-        why: "Iba ang pagpayag na makunan sa pagpayag na i-post. Igalang ang pasiya niya."
+        why: "Iba ang pagpayag na kunan ng larawan sa pagpayag na i-post ito. Igalang ang pasiya niya."
       - ask: "\"Nanalo ka ng cellphone! Ilagay ang password mo para makuha ito.\" Ano ang pinakamabuting gawin?"
         level: hard
         choices: ["Ilagay ang password nang mabilis.", "Ipasa ito sa mga kaibigan.", "Huwag maglagay ng kahit ano at ipakita ito sa nakatatanda."]
@@ -146,7 +146,7 @@ concepts:
         level: hard
         choices: ["Itago ang lihim.", "Bigyan siya ng larawan.", "Sabihin agad kay Nanay."]
         answer: "Sabihin agad kay Nanay."
-        why: "Tanda ng panganib ang paghingi ng lihim mula sa magulang."
+        why: "Tanda ng panganib kapag pinaglilihim ka sa magulang mo."
       - ask: "Nagbahagi si Leo ng balitang mali pala. Ano ang pinakamabuting gawin niya?"
         level: hard
         choices: ["Hayaan na lang ito.", "Magbahagi pa ng iba para malimutan ito.", "Burahin ito at sabihin sa mga nakabasa ang tama."]
@@ -157,8 +157,8 @@ concepts:
         choices: ["huminto, itabi ang mensahe, sabihin sa nakatatanda", "sumagot nang galit, burahin, itago", "itabi ang mensahe, makipagkita, huminto"]
         answer: "huminto, itabi ang mensahe, sabihin sa nakatatanda"
         why: "Ligtas ang tatlong hakbang na ito, at may tutulong sa iyo."
-      - ask: "Humihingi ng larawan mo ang isang taong nakilala mo lang sa internet. Sabi niya, bata rin siya. Bakit dapat mag-ingat?"
+      - ask: "Sabi ng isang tao sa online game, \"Grade 5 rin ako. Magkita tayo sa plasa, tayong dalawa lang.\" Ano ang pinakaligtas na gawin?"
         level: hard
-        choices: ["Bawal magkaroon ng kaibigan.", "Hindi mo matitiyak kung sino talaga siya.", "Malabo ang lahat ng larawan."]
-        answer: "Hindi mo matitiyak kung sino talaga siya."
-        why: "Puwedeng magpanggap ang tao sa internet. Sabihin ito sa nakatatanda."
+        choices: ["Pumunta, dahil pareho kayong Grade 5.", "Huwag pumunta, at sabihin agad sa magulang.", "Humingi muna ng larawan niya, tapos pumunta."]
+        answer: "Huwag pumunta, at sabihin agad sa magulang."
+        why: "Puwedeng magpanggap ang tao, at puwedeng hindi kaniya ang larawan. Matutulungan ka ng magulang mo."

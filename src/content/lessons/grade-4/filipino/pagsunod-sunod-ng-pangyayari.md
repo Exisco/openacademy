@@ -28,7 +28,7 @@ Basahin ang pabula. Ang **pabula** ay kuwentong mga hayop ang tauhan.
 >
 > Dumating si Maya. "Tulungan mo ako," sabi ni Pagong. Tinuka ni Maya ang tangkay hanggang mahulog ang bayabas.
 >
-> Hinati ni Pagong ang bayabas at ibinigay kay Maya ang kalahati. Masaya silang kumain.
+> Pagkatapos, hinati ni Pagong ang bayabas at ibinigay kay Maya ang kalahati. Masaya silang kumain.
 >
 > Pagkaraan ng ilang araw, bumagyo. Nahulog ang pugad ni Maya. Dinala siya ni Pagong sa ilalim ng malapad na dahon, at doon sila nagpalipas ng ulan.
 
@@ -112,7 +112,7 @@ Basahin ang alamat. Ang **alamat** ay kuwentong nagsasabi kung saan nagmula ang 
 >
 > Isang maliit na kulisap ang umakyat sa pinakamataas na puno. Humingi siya sa Buwan ng kaunting liwanag. Binigyan siya ng Buwan ng isang munting ilaw.
 >
-> Bumaba ang kulisap at inilawan ang daan. Nakauwi ang lahat ng hayop. Mula noon, tinawag siyang alitaptap.
+> Saka bumaba ang kulisap at inilawan ang daan. Nakauwi ang lahat ng hayop. Mula noon, tinawag siyang alitaptap.
 
 1. Ano ang unang ginawa ng kulisap?
 2. Ano ang nangyari pagkatapos niyang humingi sa Buwan?

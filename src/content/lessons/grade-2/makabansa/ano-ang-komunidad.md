@@ -32,7 +32,7 @@ words house tree
 
 1. **Mga tao.** Pamilya, kapitbahay, guro, tindera at bumbero. Pinuno ng barangay ang kapitan.
 2. **Lugar.** May bahay, paaralan, palengke, health center at barangay hall. Nasa barangay hall ang opisina ng kapitan. Doon puwedeng humiling ang mga tao. May mga lugar din para sa pagsamba at paglalaro.
-3. **Pagsasama at pagtutulungan.** Sama-sama silang gumagawa at sumusunod sa mga tuntunin.
+3. **Pagsasama at pagtutulungan.** Sama-sama silang gumagawa at sumusunod sa mga tuntunin. May mga tuntunin para ligtas at maayos ang lahat.
 
 **Iba-iba ang komunidad.** May nasa tabi ng dagat. May nasa bundok, sa bukid o sa lungsod. Lahat sila ay komunidad.
 
@@ -68,7 +68,7 @@ Sa **palengke** nagtitinda ng gulay. Bahagi ito ng komunidad.
 
 **Paano sila nagtutulungan?**
 
-Bumagsak ang puno sa daan. Pinagtulungan ng matatandang kapitbahay na alisin ito. Lumayo muna ang mga bata para ligtas.
+Bumagsak ang puno sa daan. Pinagtulungan ng matatandang kapitbahay na alisin ito. Lumayo muna ang mga bata para ligtas sila.
 
 Nakadaan ulit ang lahat. **Nakatutulong ang bawat isa** sa komunidad.
 
@@ -105,7 +105,7 @@ Kung puro bahay at walang tao, walang nagtutulungan. Ang komunidad ay **mga tao*
 **Kaya mo na ba?**
 
 1. tao, lugar
-2. Tama ang larawan kung may bahay mo at dalawang lugar.
+2. Tama ang larawan kung makikita rito ang bahay mo at dalawang lugar.
 3. Halimbawa: Itatapon ko ang basura sa tamang lugar.
 
 ## Note for the parent or facilitator

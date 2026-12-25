@@ -114,7 +114,7 @@ concepts:
         why: "Sinabi ang aklat at ang dahilan."
       - ask: "Hindi alam ni Ben ang sagot. Alin ang mabuting sabihin niya?"
         level: hard
-        choices: ["\"Hindi po mahalaga iyan.\"", "Wala siyang sasabihin at tatakbo siya.", "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""]
+        choices: ["\"Hindi po mahalaga iyan.\"", "\"Ayaw ko pong sumagot.\"", "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""]
         answer: "\"Hindi ko pa po alam. Pakiulit po ang tanong.\""
         why: "Mabuting humingi ng tulong kapag hindi pa alam ang sagot."
   - name: "Magtanong at makinig"

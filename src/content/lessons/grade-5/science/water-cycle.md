@@ -25,7 +25,7 @@ The **water cycle** is the movement of water between the ground, bodies of water
 | Step | What happens |
 | --- | --- |
 | **Evaporation** | Heat from the sun turns liquid water into water vapor, a gas that you cannot see. |
-| **Condensation** | High in the air, water vapor cools and turns into tiny drops. The drops form clouds. |
+| **Condensation** | High in the air, water vapor cools and turns into tiny drops. The drops form clouds. Wind can carry the clouds from the sea to the land. |
 | **Precipitation** | The drops join and become heavy. Water falls as rain. In very cold places, it can fall as snow. |
 | **Collection** | Water flows into rivers, lakes and seas, or soaks into the ground. |
 
@@ -89,7 +89,7 @@ The water changed from a liquid to a gas. It is still in the air. Later it may f
 
 ## Practice
 
-**Try it.** Pour some water into the cup and add ice. Put the cup on the plate and wait 10 minutes. While you wait, answer the questions below. What do you see on the outside of the cup? If you have no ice, breathe on a cool mirror or window and look.
+**Try it.** Pour some water into the cup and add ice. Put the cup on the plate and wait 10 minutes. While you wait, answer questions 1 to 5. Then look at the outside of the cup. What do you see? If you have no ice, breathe on a cool mirror or window and look.
 
 1. Put these in order, starting with water in the sea: precipitation, evaporation, condensation.
 2. What gives the energy for evaporation?

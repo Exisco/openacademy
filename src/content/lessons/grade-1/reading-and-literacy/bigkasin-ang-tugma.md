@@ -30,6 +30,8 @@ Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 >
 > maglaro ka pa.
 
+Ang **pantig** ay bahagi ng salita. Ang *kuting* ay may dalawang pantig: ku-ting.
+
 **Paano bibigkasin?**
 
 1. **Makinig** sa buong tugma.

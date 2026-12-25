@@ -38,16 +38,16 @@ concepts:
         choices: ["ang mukha nila", "ang nunal", "ang edad nila"]
         answer: "ang nunal"
         why: "Pareho ang mukha at edad nila. Si Leo ang may nunal sa pisngi."
-      - ask: "Mas matangkad si Tina kaysa kay Mina. Mas matangkad si Rosa kaysa kay Tina. Sino ang pinakamatangkad?"
+      - ask: "Matangkad si Tina at tuwid ang buhok niya. Matangkad din si Rosa, pero kulot ang buhok niya. Ano ang **magkaiba** sa kanila?"
         level: hard
-        choices: ["Mina", "Tina", "Rosa"]
-        answer: "Rosa"
-        why: "Mas matangkad si Tina kay Mina, at si Rosa naman kay Tina."
+        choices: ["ang taas", "ang buhok", "ang taas at ang buhok"]
+        answer: "ang buhok"
+        why: "Pareho silang matangkad. Tuwid ang buhok ng isa at kulot ang sa isa."
       - ask: "May nagsabi kay Omar: \"Ang kulot ng buhok mo!\" Ano ang magandang isagot ni Omar?"
         level: hard
         choices: ["Hindi na ako papasok.", "Oo, kulot ang buhok ko. Natatangi ako!", "Pangit din ang buhok mo."]
         answer: "Oo, kulot ang buhok ko. Natatangi ako!"
-        why: "Bahagi ng pagiging natatangi ang kulot na buhok."
+        why: "Bahagi ng pagiging natatangi ang kulot na buhok. Kung may nanunukso sa iyo, hindi mo ito kasalanan. Magsabi sa nakatatandang pinagkakatiwalaan mo."
       - ask: "Aling pangungusap ang may **dalawang** katangiang pisikal?"
         level: hard
         choices: ["Kaya kong tumakbo at lumangoy.", "Maliit ako at gusto ko ang bola.", "Maliit ako at bilog ang mukha ko."]
@@ -90,7 +90,7 @@ concepts:
         choices: ["rampa", "bintana", "mataas na hagdan"]
         answer: "rampa"
         why: "Nakadaraan ang wheelchair sa rampa."
-      - ask: "Pareho ng kailangan sina Ben at Lola: pagkain at tubig. Pero hirap nang tumayo si Lola. Ano ang **dagdag** na kailangan niya?"
+      - ask: "Pareho ang kailangan nina Ben at Lola: pagkain at tubig. Pero hirap nang tumayo si Lola. Ano ang **dagdag** na kailangan niya?"
         level: hard
         choices: ["tulong sa pagtayo", "aralin sa Grade 1", "mas maraming laruan"]
         answer: "tulong sa pagtayo"
@@ -152,7 +152,7 @@ concepts:
         choices: ["pagbabasa", "pagtakbo", "paglangoy"]
         answer: "pagbabasa"
         why: "Paglangoy ang kaya niya. Pagbabasa ang gusto niya."
-      - ask: "Gusto ni Ana ang sayaw. Gusto ni Ben ang holen. May isang oras silang maglaro. Paano nila **igagalang** ang interes ng isa't isa?"
+      - ask: "Gusto ni Ana ang sayaw. Gusto ni Ben ang holen. May isang oras sila para maglaro. Paano nila **igagalang** ang interes ng isa't isa?"
         level: hard
         choices: ["Holen lang ang lalaruin nila.", "Sasayaw muna sila, tapos maghoholen.", "Hindi na sila maglalaro."]
         answer: "Sasayaw muna sila, tapos maghoholen."

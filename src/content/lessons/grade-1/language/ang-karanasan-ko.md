@@ -106,11 +106,13 @@ Pakinggan si Tala:
 3. Ano ang nakita niya?
 4. Ano ang naramdaman niya?
 5. Ikaw naman. Ano ang ginawa mo kanina? Simulan sa: "Kanina, ... ako."
+6. Saan mo ito ginawa?
+7. Ano ang naramdaman mo?
 
 ## Self-check
 
 1. Iguhit ang isang bagay na ginawa mo kahapon.
-2. Ikuwento ang iginuhit mo. Sabihin kung ano, saan, at sino ang kasama mo.
+2. Ikuwento ang iginuhit mo. Sabihin kung ano ang ginawa mo, saan mo ito ginawa, at sino ang kasama mo.
 3. Sabihin kung ano ang naramdaman mo.
 
 ## Answer key
@@ -121,7 +123,9 @@ Pakinggan si Tala:
 2. Si Nanay
 3. Malaking isda
 4. Nagulat siya.
-5. Halimbawa: Kanina, naglaro ako sa bakuran.
+5. Halimbawa: Kanina, naglaro ako.
+6. Halimbawa: Sa bakuran
+7. Halimbawa: Masaya ako.
 
 **Kaya mo na ba?**
 

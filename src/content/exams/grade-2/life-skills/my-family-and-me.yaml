@@ -94,7 +94,7 @@ concepts:
         choices: ["to plant beans", "to drive a bus", "to play the drum"]
         answer: "to plant beans"
         why: "Tatay showed him how to plant beans."
-      - ask: "Some families are big, and some are small. Which one is a real family?"
+      - ask: "Some families are big, and some are small. Some families are big, and some are small. Which are real families?"
         level: easy
         choices: ["only the big one", "both of them", "only the small one"]
         answer: "both of them"
@@ -129,7 +129,7 @@ concepts:
         answer: "where the family's food comes from"
         why: "The story tells about the town where the food comes from."
       - ask: |
-          > Pat's family has two people. Pat feels shy to tell the class.
+          > Pat's family has two people. Pat feels shy about telling the class.
 
           What is a kind thing to say to Pat?
         level: hard
@@ -144,7 +144,7 @@ concepts:
       - ask: |
           > Ken is good at telling jokes. His mother tells jokes at dinner. His sister is good at drawing.
 
-          From whom did Ken most likely learn to tell jokes?
+          Who do you think taught Ken to tell jokes?
         level: hard
         choices: ["his teacher", "his mother", "his sister"]
         answer: "his mother"

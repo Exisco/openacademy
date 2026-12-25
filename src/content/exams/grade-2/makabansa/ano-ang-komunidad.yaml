@@ -126,7 +126,7 @@ concepts:
         level: easy
         choices: ["batiin siya", "taguan siya", "sigawan siya"]
         answer: "batiin siya"
-        why: "Nagiging bahagi siya ng komunidad kapag tinanggap natin."
+        why: "Bahagi na siya ng komunidad dahil dito na siya nakatira. Kapag binati natin siya, mararamdaman niyang tanggap siya."
       - ask: "Sino ang tumutulong kapag may sunog?"
         level: easy
         choices: ["bumbero", "tindera", "mananahi"]
@@ -144,12 +144,12 @@ concepts:
         why: "Nagmamalasakit sa isa't isa ang mga tao sa komunidad."
       - ask: "Bumaha dahil barado ng basura ang kanal. Ano ang makatutulong para hindi na ito maulit?"
         level: hard
-        choices: ["lilinisin ng matatanda ang kanal, at itatapon ng lahat nang tama ang basura", "hintayin ang susunod na baha", "magtapon ng mas marami sa kanal"]
+        choices: ["lilinisin ng matatanda ang kanal, at itatapon ng lahat nang tama ang basura", "hihintayin ng lahat ang susunod na baha", "magtatapon ang lahat ng mas maraming basura sa kanal"]
         answer: "lilinisin ng matatanda ang kanal, at itatapon ng lahat nang tama ang basura"
         why: "Inaalis nito ang dahilan ng baha. Matatanda ang naglilinis ng kanal, dahil marumi at delikado ito para sa bata."
       - ask: "Nakapila ang mga kapitbahay para umigib ng tubig. Sumingit si Nilo sa pila. Ano ang epekto nito?"
         level: hard
-        choices: ["Maghihintay nang mas matagal ang iba.", "Mas maraming tubig ang lahat.", "Mas mabilis matatapos ang lahat."]
+        choices: ["Maghihintay nang mas matagal ang iba.", "Magkakaroon ng mas maraming tubig ang lahat.", "Mas mabilis matatapos ang lahat."]
         answer: "Maghihintay nang mas matagal ang iba."
         why: "Ginawa ang tuntunin para patas sa lahat."
       - ask: "Guro si Aling Rosa. Magsasaka si Mang Tino. Sino ang tumutulong sa komunidad?"

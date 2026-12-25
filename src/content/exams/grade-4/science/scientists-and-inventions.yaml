@@ -57,7 +57,7 @@ concepts:
         answer: "the World Wide Web"
         why: "1989 is later than 1800 and 1876."
       - ask: |
-          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan, and a mechanic named George Butters helped her build the machine. In 1886, she received a patent for it, a paper that protects an inventor's idea.
+          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan for a machine that washes dishes, and a mechanic named George Butters helped her build it. In 1886, she received a patent for the machine, a paper that protects an inventor's idea.
 
           Whose idea was the machine?
         level: hard
@@ -102,7 +102,7 @@ concepts:
       - ask: |
           > People who are blind could not read ordinary printed pages. Louis Braille made letters from raised dots that fingers can feel.
 
-          Whom did his invention help first?
+          Who did his invention help?
         level: easy
         choices: ["people who are blind", "people who drive cars", "people who sell books"]
         answer: "people who are blind"

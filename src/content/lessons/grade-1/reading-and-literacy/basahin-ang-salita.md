@@ -147,7 +147,7 @@ Basahin ang salita. Iguhit ito.
 
 ## Note for the parent or facilitator
 
-Sabihin ang tunog ng letra at hindi ang pangalan nito. Ang tunog ng m ay "mmm". Ituro ang bawat letra habang binabasa ng bata.
+Sabihin ang tunog ng letra at hindi ang pangalan nito. Kapag may guhit sa magkabilang gilid ang letra, tulad ng /m/, tunog ang sasabihin. Ang tunog ng m ay "mmm". Ituro ng daliri ang bawat letra habang binabasa ito ng bata.
 
 Kung hinulaan lang ng bata ang salita mula sa unang letra, sabihin: "Tingnan natin ang lahat ng letra." Bigyan siya ng oras. Purihin siya kapag inayos niya ang sariling basa.
 

@@ -149,8 +149,8 @@ concepts:
         why: "Bulaklak ang krisantemo, kaya florikultura ang gawain ng nagtatanim nito."
       - ask: "Dati, talong ang tanim ni Aling Susan. Ngayon, mga puno ng kalamansi at suha na ang itinatanim niya. Paano nagbago ang sangay niya?"
         level: hard
-        choices: ["mula florikultura, naging pomolohiya", "mula olerikultura, naging pomolohiya", "mula pomolohiya, naging olerikultura"]
-        answer: "mula olerikultura, naging pomolohiya"
+        choices: ["mula sa florikultura, naging pomolohiya", "mula sa olerikultura, naging pomolohiya", "mula sa pomolohiya, naging olerikultura"]
+        answer: "mula sa olerikultura, naging pomolohiya"
         why: "Gulay ang talong. Prutas ang kalamansi at suha."
       - ask: "May 3 paso ng rosas, 2 paso ng talong at 4 na paso ng orkidyas si Ben. Ilang paso ang para sa florikultura?"
         level: hard

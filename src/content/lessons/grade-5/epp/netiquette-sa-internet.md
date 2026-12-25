@@ -40,7 +40,7 @@ May totoong tao sa kabilang screen. Hindi mo man nakikita ang mukha niya, may da
 
 Hindi mo ito kasalanan.
 
-Puwedeng magpanggap ang tao sa internet, kaya hindi mo matitiyak kung sino siya. Kapag may humingi sa iyo ng larawan o ng lihim mula sa magulang mo, sabihin agad ito sa nakatatanda.
+Puwedeng magpanggap ang tao sa internet, kaya hindi mo matitiyak kung sino siya. Kapag may humingi sa iyo ng larawan, o nagsabing ilihim mo ang isang bagay sa magulang mo, sabihin agad ito sa nakatatandang pinagkakatiwalaan mo.
 
 May tamang edad ang maraming app at website. Gamitin lang ang mga ito nang may pahintulot at gabay ng nakatatanda.
 

@@ -18,7 +18,7 @@ You know that fish and other seafood are an important food in the Philippines. S
 
 ## Explanation
 
-**Fishery arts** is the study and practice of raising, catching and preparing fish and other water animals, such as shrimp, crabs and mussels. It gives people food and work.
+**Fishery arts** is the study and practice of raising, catching and preparing fish and other water animals, such as shrimp, crabs and mussels. It also includes seaweed. It gives people food and work.
 
 This lesson uses three main branches.
 

@@ -38,11 +38,11 @@ concepts:
         choices: ["It is a fact, because it has a number.", "It is an opinion, because it is wrong.", "It is a false statement, because we can check it and it is wrong."]
         answer: "It is a false statement, because we can check it and it is wrong."
         why: "Spiders have eight legs. We can check this, so it is a wrong statement and not an opinion."
-      - ask: "\"Lola believes that the river is higher this year.\" Which part could you check by measuring?"
+      - ask: "\"Lola says that the river is higher this year and that it looks scary.\" Which part could you check by measuring?"
         level: hard
-        choices: ["if rivers are beautiful", "if Lola is kind", "if the river is higher this year"]
-        answer: "if the river is higher this year"
-        why: "The height of a river can be measured and compared."
+        choices: ["that the river looks scary", "that the river is higher this year", "both parts"]
+        answer: "that the river is higher this year"
+        why: "The height of a river can be measured. \"Scary\" tells how someone feels about it."
       - ask: "Which sentence sounds like an opinion but can be **checked**?"
         level: hard
         choices: ["Dino's kite is the prettiest in our class.", "Dino's kite is the longest in our class.", "Dino's kite is more fun than mine."]
@@ -92,7 +92,7 @@ concepts:
         level: hard
         choices: ["We picked up 30 plastic bottles on it last week.", "Trash bins can be green or blue.", "Our street has a long name."]
         answer: "We picked up 30 plastic bottles on it last week."
-        why: "The bottles show that people have no good place for their trash."
+        why: "We can count the bottles. They show that there is litter on the street, so this fact supports the opinion."
       - ask: "\"This shop is the best, because its owner is the nicest person I know.\" Why is this **not** a fact-based opinion?"
         level: hard
         choices: ["It uses the word \"because.\"", "Its reason is another opinion.", "It has no reason."]

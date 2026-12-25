@@ -131,7 +131,7 @@ concepts:
         why: "You can feel nervous and still have confidence."
       - ask: "You feel nervous before you sing. What can help?"
         level: easy
-        choices: ["a longer nap in class", "a quarrel", "a deep breath"]
+        choices: ["a nap in class", "a quarrel", "a deep breath"]
         answer: "a deep breath"
         why: "A deep breath helps you feel calm."
       - ask: "Which sentence shows self-confidence?"

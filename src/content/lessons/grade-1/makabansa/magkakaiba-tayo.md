@@ -22,13 +22,13 @@ Tingnan ang mga tao sa paligid mo. May pareho sa inyo. May iba rin. **Natatangi*
 
 **1. Katangiang pisikal**
 
-Ito ang nakikita sa katawan. May matangkad at may maliit. May tuwid ang buhok at may kulot. May maputi at may kayumanggi ang balat.
+Ito ang nakikita sa katawan. May matangkad at may maliit. May tuwid ang buhok at may kulot. May maputi, may kayumanggi at may maitim ang balat.
 
 **2. Pangangailangan**
 
 Ito ang kailangan natin para mabuhay at lumusog. Kailangan ng **lahat** ang pagkain, tubig, damit, tirahan at pag-aaruga.
 
-May mga tao ring may sariling kailangan. Kailangan ni Mia ng salamin para makakita nang malinaw. Kailangan ni Lolo ng tungkod sa paglakad.
+May mga tao ring may sariling kailangan. Kailangan ni Mia ng salamin sa mata para makakita nang malinaw. Kailangan ni Lolo ng tungkod sa paglakad.
 
 **3. Interes**
 
@@ -36,7 +36,7 @@ Ito ang gusto mong gawin. Gusto ni Ben ang pagguhit. Gusto ni Lina ang pag-aalag
 
 **4. Kakayahan**
 
-Ito ang kaya mong gawin. Kaya ni Omar na kumanta. Kaya ni Tala na tumakbo nang mabilis.
+Ito ang kaya mong gawin. Nadaragdagan ito kapag nagsasanay ka. Kaya ni Omar na kumanta. Kaya ni Tala na tumakbo nang mabilis.
 
 Magkakaiba tayo, at mabuti ito. Igalang natin ang bawat isa.
 

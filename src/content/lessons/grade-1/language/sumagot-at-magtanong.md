@@ -95,7 +95,7 @@ Sabi ng guro: "Kunin ang papel, tapos isulat ang pangalan mo."
 
 Kinuha ni Nilo ang papel at gumuhit ng bahay.
 
-Tama ang una niyang ginawa. Pero **pangalan** ang dapat isulat, hindi bahay ang iguguhit. Makinig hanggang matapos ang panuto.
+Tama ang una niyang ginawa. Pero hindi niya isinulat ang **pangalan** niya. Gumuhit siya ng bahay. Makinig hanggang matapos ang panuto.
 
 ## Practice
 
@@ -123,7 +123,7 @@ Maglaro kasama ang isang matanda.
 
 **Kaya mo na ba?**
 
-1. Tama kung nagawa ang tatlo ayon sa ayos.
+1. Tama kung nagawa ang tatlo nang sunod-sunod: tumayo, umikot, umupo.
 2. Halimbawa: Ano po ang babasahin natin?
 3. Tumango.
 

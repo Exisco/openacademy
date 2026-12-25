@@ -106,14 +106,14 @@ Sa bilang 1 hanggang 3, isulat ang sangay: olerikultura, pomolohiya o florikultu
 1. Olerikultura
 2. Florikultura
 3. Pomolohiya
-4. Halimbawa: Pagtatanim at pag-aalaga ng hayop para sa pagkain at iba pang kailangan ng tao
+4. Halimbawa: Pagtatanim ng halaman at pag-aalaga ng hayop para sa pagkain at iba pang kailangan ng tao
 5. Alinman: nagbibigay ng pagkain, trabaho, kita o materyales
 
 **Subukin ang sarili**
 
 1. Oo. Pag-aalaga ito ng hayop para sa pagkain.
 2. Halimbawa: olerikultura, talong; pomolohiya, saging; florikultura, rosas
-3. Halimbawa: Kamote na dahon ang kinakain, olerikultura. Papaya na hinog, pomolohiya.
+3. Halimbawa: Talbos ng kamote, olerikultura. Hinog na papaya, pomolohiya.
 
 ## Note for the parent or facilitator
 
