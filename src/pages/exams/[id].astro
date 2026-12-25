@@ -136,7 +136,7 @@ const verdicts = [
       </div>
       <div class="lesson-scroll" id="step-scroll">
         {questions.map((q, i) => (
-          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-concept={q.concept}>
+          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-concept={q.concept} data-level={q.level}>
             <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
             <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
             <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>

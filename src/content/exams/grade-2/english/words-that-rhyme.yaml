@@ -11,54 +11,104 @@ concepts:
       - ask: |
           Say the words out loud. **pan**, **man**
           Do they rhyme?
+        level: easy
         choices: ["yes", "no"]
         answer: "yes"
         why: "Pan and man both end with -an. They rhyme!"
       - ask: |
           Say the words out loud. **dog**, **sun**
           Do they rhyme?
+        level: easy
         choices: ["yes", "no"]
         answer: "no"
         why: "Dog and sun have different ending sounds. They do not rhyme."
       - ask: |
           Say the words out loud. **bed**, **bag**
           Do they rhyme?
+        level: easy
         choices: ["yes", "no"]
         answer: "no"
         why: "Bed and bag start the same way, but they do not end the same way."
       - ask: |
           Say the words out loud. **ring**, **king**
           Do they rhyme?
+        level: easy
         choices: ["yes", "no"]
         answer: "yes"
         why: "Ring and king both end with -ing. They rhyme!"
       - ask: |
           Say the words out loud. **sun**, **star**
           Do they rhyme?
+        level: hard
         choices: ["yes", "no"]
         answer: "no"
         why: "Sun and star start the same way, but they do not end the same way."
       - ask: |
           Say the words out loud. **tree**, **me**
           Do they rhyme?
+        level: hard
         choices: ["yes", "no"]
         answer: "yes"
         why: "The spelling is different, but the ending sound is the same. They rhyme!"
+      - ask: |
+          Say the words out loud.
+
+          **hot**, **pot**
+
+          Do they rhyme?
+        level: easy
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "Both end with -ot."
+      - ask: |
+          Say the words out loud.
+
+          **blue**, **shoe**
+
+          Do they rhyme?
+        level: hard
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "The spelling is different, but the ending sound is the same."
+      - ask: |
+          Say the words out loud.
+
+          **book**, **boot**
+
+          Do they rhyme?
+        level: hard
+        choices: ["yes", "no"]
+        answer: "no"
+        why: "They start the same way, but the ending sounds are different."
+      - ask: |
+          Say the words out loud.
+
+          **chair**, **bear**
+
+          Do they rhyme?
+        level: hard
+        choices: ["yes", "no"]
+        answer: "yes"
+        why: "The spelling is different, but the ending sound is the same."
   - name: "Find the rhyme"
     questions:
       - ask: "Which word rhymes with **cat**?"
+        level: easy
         choices: ["cup", "hat", "can"]
         answer: "hat"
         why: "Cat and hat both end with -at."
       - ask: "Which word rhymes with **ball**?"
+        level: easy
         choices: ["tall", "bell", "book"]
         answer: "tall"
         why: "Ball and tall have the same ending sound."
       - ask: "Which word rhymes with **fish**?"
+        level: easy
         choices: ["fan", "fin", "dish"]
         answer: "dish"
         why: "Fish and dish both end with -ish."
       - ask: "Which word rhymes with **hen**?"
+        level: easy
         choices: ["hat", "pen", "hop"]
         answer: "pen"
         why: "Hen and pen both end with -en."
@@ -68,13 +118,35 @@ concepts:
           ```picture
           words sun
           ```
+        level: easy
         choices: ["run", "sand", "sit"]
         answer: "run"
         why: "Sun and run both end with -un."
       - ask: "Which word does **not** rhyme with the others?"
+        level: hard
         choices: ["hop", "top", "hat"]
         answer: "hat"
         why: "Hop and top end with -op. Hat ends with -at."
+      - ask: "Which word rhymes with **rain**?"
+        level: hard
+        choices: ["plane", "rail", "ring"]
+        answer: "plane"
+        why: "Rain and plane end with the same sound."
+      - ask: "Which word rhymes with **moon**?"
+        level: hard
+        choices: ["moo", "spoon", "man"]
+        answer: "spoon"
+        why: "Moon and spoon end with -oon."
+      - ask: "Which word rhymes with **bee**?"
+        level: hard
+        choices: ["bed", "boy", "sea"]
+        answer: "sea"
+        why: "The spelling is different, but bee and sea end with the same sound."
+      - ask: "Which word does **not** rhyme with the others?"
+        level: hard
+        choices: ["nest", "sing", "wing"]
+        answer: "nest"
+        why: "Sing and wing end with -ing. Nest does not."
   - name: "Rhymes in a poem"
     questions:
       - ask: |
@@ -82,6 +154,7 @@ concepts:
           > sat in a **boat**.
 
           Which word rhymes with **goat**?
+        level: easy
         choices: ["little", "boat", "sat"]
         answer: "boat"
         why: "Goat and boat have the same ending sound."
@@ -90,6 +163,7 @@ concepts:
           > It is up in the **light**.
 
           Which word rhymes with **kite**?
+        level: hard
         choices: ["light", "red", "see"]
         answer: "light"
         why: "Kite and light have the same ending sound. The spelling is different."
@@ -98,6 +172,7 @@ concepts:
           > It ran right **past**.
 
           Which word rhymes with **fast**?
+        level: easy
         choices: ["mouse", "right", "past"]
         answer: "past"
         why: "Fast and past both end with -ast."
@@ -106,6 +181,7 @@ concepts:
           > It fell and got ___.
 
           Which word makes the poem rhyme?
+        level: easy
         choices: ["big", "wet", "happy"]
         answer: "wet"
         why: "Pet and wet both end with -et."
@@ -114,6 +190,7 @@ concepts:
           > It sits on the ___.
 
           Which word makes the poem rhyme?
+        level: easy
         choices: ["rug", "bag", "leaf"]
         answer: "rug"
         why: "Bug and rug both end with -ug."
@@ -122,6 +199,43 @@ concepts:
           > The wind is ___.
 
           Which word makes the poem rhyme?
+        level: hard
         choices: ["cold", "soft", "still"]
         answer: "still"
         why: "Hill and still both end with -ill."
+      - ask: |
+          > I have a little **pig**.
+          > It is not very **big**.
+
+          Which word rhymes with **pig**?
+        level: easy
+        choices: ["little", "very", "big"]
+        answer: "big"
+        why: "Pig and big end with -ig."
+      - ask: |
+          > The boat is far **away**.
+          > We saw it leave ___.
+
+          Which word makes the poem rhyme?
+        level: hard
+        choices: ["today", "now", "soon"]
+        answer: "today"
+        why: "Away and today end with the same sound."
+      - ask: |
+          > The baby is **asleep**,
+          > so do not make a ___.
+
+          Which word makes the poem rhyme?
+        level: hard
+        choices: ["noise", "peep", "sound"]
+        answer: "peep"
+        why: "Asleep and peep end with -eep."
+      - ask: |
+          > My kite is up so **high**.
+          > It dances in the ___.
+
+          Which word makes the poem rhyme?
+        level: hard
+        choices: ["wind", "air", "sky"]
+        answer: "sky"
+        why: "High and sky end with the same sound."

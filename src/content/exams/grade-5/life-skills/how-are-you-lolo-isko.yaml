@@ -9,78 +9,156 @@ concepts:
   - name: "Understand the story"
     questions:
       - ask: "What change did Jessa notice?"
+        level: easy
         choices: ["Lolo Isko had a new broom", "No one was sweeping in front of Lolo Isko's house", "Lolo Isko's house was noisy", "Lolo Isko left on a bus"]
         answer: "No one was sweeping in front of Lolo Isko's house"
         why: "For a week, no one swept and the windows stayed closed."
       - ask: "What did Paolo think at first?"
+        level: hard
         choices: ["Lolo Isko was sick", "Lolo Isko was angry", "Lolo Isko was on vacation", "Lolo Isko had moved away"]
         answer: "Lolo Isko was on vacation"
         why: "\"Maybe he's on vacation,\" said Paolo."
       - ask: "Why had Lolo Isko stopped sweeping?"
+        level: easy
         choices: ["He had a fever", "He lost his broom", "He was tired of the leaves", "It rained every day"]
         answer: "He had a fever"
         why: "\"I've had a fever these past few days,\" he said."
       - ask: "Why had Lolo Isko not asked for help?"
+        level: hard
         choices: ["He had no neighbors", "He did not like Jessa", "He did not know that he was sick", "He did not want to bother anyone"]
         answer: "He did not want to bother anyone"
         why: "\"I didn't want to bother anyone,\" he said."
       - ask: "Who called the health center?"
+        level: easy
         choices: ["Paolo", "Jessa's mother", "The teacher", "Lolo Isko"]
         answer: "Jessa's mother"
         why: "Jessa's mother called the health center and brought soup."
       - ask: "What showed that Lolo Isko was feeling better?"
+        level: easy
         choices: ["His windows stayed closed", "Dry leaves piled up", "They heard his broom in the morning", "He sent a letter"]
         answer: "They heard his broom in the morning"
         why: "A few days later, they heard the familiar sound of his broom."
+      - ask: "Who went with Jessa to see Lolo Isko?"
+        level: easy
+        choices: ["her teacher", "her mother", "the mail carrier", "no one"]
+        answer: "her mother"
+        why: "Jessa told her mother first, and they went together."
+      - ask: "Which clue made Jessa think that something was wrong?"
+        level: hard
+        choices: ["Lolo Isko had a visitor", "The leaves were green", "Lolo Isko's daily habit had stopped", "Paolo told her a secret"]
+        answer: "Lolo Isko's daily habit had stopped"
+        why: "He always swept. When a habit suddenly stops, it can be a sign that a person needs help."
+      - ask: "What would most likely have happened if Jessa had only agreed with Paolo?"
+        level: hard
+        choices: ["Lolo Isko would have moved away", "The leaves would have swept themselves", "Her mother would have become sick", "Lolo Isko might have stayed sick without help"]
+        answer: "Lolo Isko might have stayed sick without help"
+        why: "Paolo thought that he was on vacation. No one would have checked on him."
+      - ask: "What can we learn from how Lolo Isko felt about asking for help?"
+        level: hard
+        choices: ["Some people need help but do not say so", "People who need help always ask", "Older people never get sick", "Asking for help is wrong"]
+        answer: "Some people need help but do not say so"
+        why: "He did not want to bother anyone. That is why it is good to notice and ask."
   - name: "Ways of caring"
     questions:
       - ask: "You sat with a sad friend until your friend felt better. Which way of caring is this?"
+        level: easy
         choices: ["Time", "Words", "Getting help"]
         answer: "Time"
         why: "You kept your friend company. You gave your time."
       - ask: "You carried the books of a classmate with an injured foot. Which way of caring is this?"
+        level: easy
         choices: ["Words", "Actions", "Getting help"]
         answer: "Actions"
         why: "You helped with a task."
       - ask: "You told your teacher that a classmate had not been eating for some time. Which way of caring is this?"
+        level: hard
         choices: ["Time", "Actions", "Getting help"]
         answer: "Getting help"
         why: "You told an adult who can help."
       - ask: "You wrote \"You can do it!\" to your brother before his test. Which way of caring is this?"
+        level: easy
         choices: ["Words", "Time", "Getting help"]
         answer: "Words"
         why: "You encouraged your brother with your words."
       - ask: "Jessa and Paolo swept up the leaves. Which way of caring is this?"
+        level: easy
         choices: ["Words", "Getting help", "Actions"]
         answer: "Actions"
         why: "They helped with a task."
       - ask: "Jessa told her mother that she was worried. Which way of caring is this?"
+        level: hard
         choices: ["Time", "Getting help", "Actions"]
         answer: "Getting help"
         why: "She told an adult because she could not do it alone."
+      - ask: "You said \"Thank you for cooking\" to your grandmother. Which way of caring is this?"
+        level: easy
+        choices: ["Words", "Actions", "Getting help"]
+        answer: "Words"
+        why: "You used kind words."
+      - ask: "Your friend's father is in the hospital. You can't do anything about the sickness. How can you still care?"
+        level: hard
+        choices: ["Give time, and listen when your friend wants to talk", "Say that it is not a big problem", "Stay away until it is over", "Promise that he will be well tomorrow"]
+        answer: "Give time, and listen when your friend wants to talk"
+        why: "Listening helps, even when you can't fix the problem. Don't promise what you can't know."
+      - ask: "You heard a loud fall next door, and your neighbor does not answer. Which way of caring fits best?"
+        level: hard
+        choices: ["Writing a card", "Waiting until the next day", "Getting help from an adult right away"]
+        answer: "Getting help from an adult right away"
+        why: "It may be an emergency, so an adult must know at once."
+      - ask: "Ben washed the dishes so that his tired mother could rest, and he told her, \"You did a lot today.\" Which two ways of caring did he use?"
+        level: hard
+        choices: ["Actions and words", "Time and getting help", "Only words"]
+        answer: "Actions and words"
+        why: "Washing the dishes is an action. His kind sentence used words."
   - name: "Care in a safe way"
     questions:
       - ask: "What does it mean to care for someone?"
+        level: hard
         choices: ["To give money to everyone", "To notice what they need and do something that helps", "To do everything alone", "To do what others do"]
         answer: "To notice what they need and do something that helps"
         why: "We notice what someone needs, and then we help."
       - ask: "Do you need money to care for someone?"
+        level: easy
         choices: ["Yes, because all help must be bought", "Yes, but only a little", "No, because you can give time, words or actions", "No, because no one needs help"]
         answer: "No, because you can give time, words or actions"
         why: "Listening, asking how someone is and helping with a task are free."
       - ask: "Why was it a good idea for Jessa to go with her mother?"
+        level: easy
         choices: ["It was safer, and an adult can do things a child can't do alone", "It was less boring", "Jessa did not know the way", "Her mother could carry her bag"]
         answer: "It was safer, and an adult can do things a child can't do alone"
         why: "A child should not go into someone's house alone."
       - ask: "A friend tells you that someone is hurting them. You promised to keep it a secret. What should you do?"
+        level: hard
         choices: ["Keep the secret", "Forget about it", "Tell the whole class", "Tell an adult you trust right away"]
         answer: "Tell an adult you trust right away"
         why: "Your friend's safety matters more than the secret. An adult can help."
       - ask: "Your friend has been quiet for days. Which one shows that you care?"
+        level: easy
         choices: ["Stay away until your friend talks", "Say that you are ready to listen", "Make your friend talk in front of others", "Tease your friend"]
         answer: "Say that you are ready to listen"
         why: "You can keep your friend company and listen without forcing them to talk."
       - ask: "What was the first thing Jessa did to care for Lolo Isko?"
+        level: easy
         choices: ["She cooked soup", "She called a hospital", "She noticed that something had changed", "She bought medicine"]
         answer: "She noticed that something had changed"
         why: "Caring started when she saw that no one was sweeping."
+      - ask: "Someone you know is sick. Who can you tell?"
+        level: easy
+        choices: ["no one", "an adult you trust", "a stranger online", "only a pet"]
+        answer: "an adult you trust"
+        why: "An adult can find the right kind of help."
+      - ask: "Lola next door says she does not need help, but she looks very weak. What is a safe thing to do?"
+        level: hard
+        choices: ["Go in and give her your own medicine", "Forget it, because she said no", "Tell an adult at home what you saw", "Lift her by yourself"]
+        answer: "Tell an adult at home what you saw"
+        why: "An adult can check on her. Medicine from someone else can be harmful."
+      - ask: "Your classmate wants to be alone for a while. How can you care?"
+        level: hard
+        choices: ["Follow them everywhere", "Tell everyone why they are sad", "Get angry at them", "Give them space, and tell them you are near if they need you"]
+        answer: "Give them space, and tell them you are near if they need you"
+        why: "Caring means noticing what the person needs, not what we want to do."
+      - ask: "A stranger online says that they are lonely and asks you to meet alone. What should you do?"
+        level: hard
+        choices: ["Do not go, and tell an adult you trust", "Go, because caring means saying yes", "Go, but keep it secret", "Send your address first"]
+        answer: "Do not go, and tell an adult you trust"
+        why: "You can care about people and still stay safe."

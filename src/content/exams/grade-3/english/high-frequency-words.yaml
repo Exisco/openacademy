@@ -9,61 +9,114 @@ concepts:
   - name: "Choose the word that fits"
     questions:
       - ask: "Which word fits? My friends are here. ___ want to play."
+        level: hard
         choices: ["They", "The", "Then"]
         answer: "They"
         why: "\"They\" stands for my friends."
       - ask: "Which word fits? \"I am hungry,\" ___ Carlo."
+        level: easy
         choices: ["sad", "said", "sand"]
         answer: "said"
         why: "\"Said\" tells us that Carlo spoke."
       - ask: "Which word fits? I drank a glass ___ water."
+        level: easy
         choices: ["off", "if", "of"]
         answer: "of"
         why: "We say \"a glass of water\". \"Of\" has one f."
       - ask: "Which word fits? We stayed inside ___ it was raining."
+        level: hard
         choices: ["because", "became", "begin"]
         answer: "because"
         why: "\"Because\" tells the reason."
       - ask: "Which word fits? Lola gave ___ a mango."
+        level: easy
         choices: ["my", "me", "I"]
         answer: "me"
         why: "Lola gave the mango to me."
       - ask: "Which word fits? \"___ is your name?\" asked the teacher."
+        level: easy
         choices: ["Went", "Want", "What"]
         answer: "What"
         why: "\"What\" starts the question."
+      - ask: "Which word fits? This gift is ___ you."
+        level: easy
+        choices: ["from", "for", "four"]
+        answer: "for"
+        why: "A gift goes to someone. It is for you."
+      - ask: "Which word fits? My brother and I ___ going to the market."
+        level: hard
+        choices: ["is", "am", "are"]
+        answer: "are"
+        why: "My brother and I are two people, so we use **are**."
+      - ask: "Which word fits? I can't reach the shelf. ___ you help me?"
+        level: hard
+        choices: ["Could", "Cold", "Cloud"]
+        answer: "Could"
+        why: "**Could** asks for help politely."
+      - ask: "Which word fits? ___ books on my table are mine."
+        level: hard
+        choices: ["This", "These", "That"]
+        answer: "These"
+        why: "There are many books, and they are near. We use **these**."
   - name: "Tell look-alike words apart"
     questions:
       - ask: "Which word fits? Ben ___ a bird in the tree."
+        level: easy
         choices: ["was", "saw", "as"]
         answer: "saw"
         why: "Ben used his eyes. He saw a bird."
       - ask: "Which word fits? Last night, it ___ very cold."
+        level: easy
         choices: ["was", "saw", "wash"]
         answer: "was"
         why: "\"It was cold\" makes sense. \"Saw\" has the same letters in a different order."
       - ask: "Which word fits? \"___ is my bag?\" asked Nina."
+        level: hard
         choices: ["Were", "Wear", "Where"]
         answer: "Where"
         why: "\"Where\" asks about a place. It has an h after the w."
       - ask: "Which word fits? The children ___ happy at the party."
+        level: hard
         choices: ["were", "where", "we"]
         answer: "were"
         why: "\"Were\" tells how the children felt. It has no h."
       - ask: "Which word fits? Turn ___ the light before you sleep."
+        level: easy
         choices: ["of", "off", "for"]
         answer: "off"
         why: "We turn off a light. \"Off\" has two f's."
       - ask: "Which word fits? First we eat. ___ we wash the plates."
+        level: hard
         choices: ["Than", "They", "Then"]
         answer: "Then"
         why: "\"Then\" tells what happens next."
+      - ask: "Which word fits? The book is over ___ on the shelf."
+        level: easy
+        choices: ["there", "then", "they"]
+        answer: "there"
+        why: "**There** tells about a place."
+      - ask: "Which word fits? I have ___ pencils, one red and one blue."
+        level: easy
+        choices: ["too", "two", "to"]
+        answer: "two"
+        why: "One and one is **two**. It names the number."
+      - ask: "Which word fits? \"I want to come ___,\" said Lito."
+        level: hard
+        choices: ["two", "to", "too"]
+        answer: "too"
+        why: "**Too** means \"also\"."
+      - ask: "Which word fits? The leaf fell ___ the tree."
+        level: hard
+        choices: ["from", "form", "farm"]
+        answer: "from"
+        why: "**From** tells where something started."
   - name: "Find and count the word"
     questions:
       - ask: |
           > The boy ran to the gate. They saw him there. The gate was open.
 
           How many times does the word **the** appear?
+        level: easy
         choices: ["2", "3", "4"]
         answer: "3"
         why: "\"The boy\", \"the gate\" and \"the gate\" again. \"They\" and \"there\" are different words."
@@ -71,6 +124,7 @@ concepts:
           > It was Monday. Ana saw a frog. It was small and green.
 
           How many times does the word **was** appear?
+        level: easy
         choices: ["2", "3", "4"]
         answer: "2"
         why: "\"It was Monday\" and \"It was small\". \"Saw\" is a different word."
@@ -78,6 +132,7 @@ concepts:
           > "Let's go," said Dan. "Wait," said Liza. Dan was sad. "Please hurry," said Dan. "I am ready!" said Liza.
 
           How many times does the word **said** appear?
+        level: hard
         choices: ["2", "3", "4"]
         answer: "4"
         why: "Dan said two things, and Liza said two things. \"Sad\" is a different word."
@@ -85,6 +140,7 @@ concepts:
           > Mother bought a bag of rice, a can of milk and a box of soap. She took off her hat.
 
           How many times does the word **of** appear?
+        level: hard
         choices: ["1", "2", "3"]
         answer: "3"
         why: "\"Bag of rice\", \"can of milk\" and \"box of soap\". \"Off\" is a different word."
@@ -92,6 +148,7 @@ concepts:
           > They have a garden. Then they water the plants. The plants grow well there.
 
           How many times does the word **they** appear?
+        level: hard
         choices: ["2", "3", "4"]
         answer: "2"
         why: "\"They have\" and \"they water\". \"Then\", \"the\" and \"there\" are different words."
@@ -99,6 +156,39 @@ concepts:
           > "Where are you?" asked Papa. "We were at the store," said Lea. "Were you alone?" asked Papa.
 
           How many times does the word **where** appear?
+        level: hard
         choices: ["1", "2", "3"]
         answer: "1"
         why: "Only \"Where are you?\" has it. \"Were\" has no h."
+      - ask: |
+          > The cat ran. The dog ran too.
+
+          How many times does the word **ran** appear?
+        level: easy
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "The cat ran. The dog ran."
+      - ask: |
+          > You are here. We are here. They are here.
+
+          How many times does the word **are** appear?
+        level: easy
+        choices: ["3", "2", "4"]
+        answer: "3"
+        why: "You are, we are, they are."
+      - ask: |
+          > I like rice and fish. Ben likes soup and bread.
+
+          How many times does the word **and** appear?
+        level: easy
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "Rice and fish. Soup and bread."
+      - ask: |
+          > This is his hat. Is this her hat? It is hers. This one is his.
+
+          How many times does the word **is** appear?
+        level: hard
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "This is, Is this, It is, one is. Don't count **his** and **this**."

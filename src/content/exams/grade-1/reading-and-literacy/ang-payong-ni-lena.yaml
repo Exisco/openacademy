@@ -9,78 +9,156 @@ concepts:
   - name: "Sino at ano?"
     questions:
       - ask: "Ano ang dinala ni Lena?"
+        level: easy
         choices: ["bola", "payong", "mangga"]
         answer: "payong"
         why: "Sabi sa kuwento: \"Dinala ni Lena ang payong.\""
       - ask: "Sino ang nagsabing dalhin ang payong?"
+        level: easy
         choices: ["si Nanay", "si Ben", "si Lena"]
         answer: "si Nanay"
         why: "\"Dalhin mo ang payong,\" sabi ni Nanay."
       - ask: "Sino ang walang payong?"
+        level: easy
         choices: ["si Nanay", "si Lena", "si Ben"]
         answer: "si Ben"
         why: "Nakita ni Lena si Ben. Wala siyang payong."
       - ask: "Sino ang papasok sa paaralan?"
+        level: easy
         choices: ["si Nanay", "si Lena", "si Tatay"]
         answer: "si Lena"
         why: "Sabi sa kuwento: \"Papasok si Lena sa paaralan.\""
       - ask: "Saan pupunta si Lena sa umaga?"
+        level: hard
         choices: ["sa paaralan", "sa palengke", "sa dagat"]
         answer: "sa paaralan"
         why: "Umaga na. Papasok si Lena sa paaralan."
       - ask: "Sino ang kasabay ni Lena na umuwi?"
+        level: hard
         choices: ["si Nanay", "ang guro", "si Ben"]
         answer: "si Ben"
         why: "Sabay na umuwi sina Lena at Ben."
+      - ask: "Ano ang pamagat ng kuwento?"
+        level: easy
+        choices: ["Ang Bola ni Ben", "Ang Payong ni Lena", "Ang Aso ni Nanay"]
+        answer: "Ang Payong ni Lena"
+        why: "Ang pamagat ay Ang Payong ni Lena."
+      - ask: "Sino ang nagsabi ng \"Halika, Ben!\"?"
+        level: hard
+        choices: ["si Nanay", "ang guro", "si Lena"]
+        answer: "si Lena"
+        why: "Tinawag ni Lena si Ben."
+      - ask: "Kanino ang payong na ginamit nina Lena at Ben?"
+        level: hard
+        choices: ["kay Lena", "kay Ben", "sa guro"]
+        answer: "kay Lena"
+        why: "Sabi ni Lena, \"Sumukob ka sa payong ko.\""
+      - ask: "Ilan ang batang magkasabay na umuwi?"
+        level: hard
+        choices: ["isa", "dalawa", "tatlo"]
+        answer: "dalawa"
+        why: "Sina Lena at Ben ang magkasabay. Dalawa sila."
   - name: "Ano ang nangyari?"
     questions:
       - ask: "Ano ang langit noong umaga?"
+        level: easy
         choices: ["maliwanag", "madilim", "maraming bituin"]
         answer: "madilim"
         why: "Sabi sa kuwento: \"Madilim ang langit.\""
       - ask: "Ano ang nangyari noong uwian?"
+        level: easy
         choices: ["Umulan nang malakas", "Lumabas ang araw", "Nawala ang payong"]
         answer: "Umulan nang malakas"
         why: "Uwian na. Malakas ang ulan!"
       - ask: "Alin ang nauna sa kuwento?"
+        level: hard
         choices: ["Umulan nang malakas", "Sabay na umuwi sina Lena at Ben", "Dinala ni Lena ang payong"]
         answer: "Dinala ni Lena ang payong"
         why: "Dinala muna ni Lena ang payong. Umulan noong uwian."
       - ask: "Alin ang huling nangyari sa kuwento?"
+        level: hard
         choices: ["Dinala ni Lena ang payong", "Sabay na umuwi sina Lena at Ben", "Nakita ni Lena si Ben"]
         answer: "Sabay na umuwi sina Lena at Ben"
         why: "Sa dulo ng kuwento, sabay silang umuwi."
       - ask: "Ano ang ginawa ni Lena para kay Ben?"
+        level: easy
         choices: ["Pinasukob niya si Ben sa payong", "Binigyan niya si Ben ng bola", "Iniwan niya si Ben"]
         answer: "Pinasukob niya si Ben sa payong"
         why: "\"Sumukob ka sa payong ko,\" sabi ni Lena."
       - ask: "Ano ang sumunod nang makita ni Lena si Ben?"
+        level: hard
         choices: ["Umuwi si Lena nang mag-isa", "Itinago ni Lena ang payong", "Tinawag ni Lena si Ben"]
         answer: "Tinawag ni Lena si Ben"
         why: "\"Halika, Ben!\" sabi ni Lena."
+      - ask: "Ano ang malakas noong uwian?"
+        level: easy
+        choices: ["ang ulan", "ang araw", "ang tugtog"]
+        answer: "ang ulan"
+        why: "Sabi sa kuwento, \"Malakas ang ulan!\""
+      - ask: "Ano ang dinala ni Lena sa paaralan?"
+        level: easy
+        choices: ["ang pusa", "ang payong", "ang isda"]
+        answer: "ang payong"
+        why: "Dinala ni Lena ang payong."
+      - ask: "Kailan bumuhos ang ulan?"
+        level: hard
+        choices: ["bago pumasok si Lena", "noong gabi", "noong uwian"]
+        answer: "noong uwian"
+        why: "Uwian na nang umulan nang malakas."
+      - ask: "Ano ang nangyari bago dinala ni Lena ang payong?"
+        level: hard
+        choices: ["Pinadala ito ni Nanay", "Nakita niya si Ben", "Umuwi siya"]
+        answer: "Pinadala ito ni Nanay"
+        why: "Sinabi muna ni Nanay, \"Dalhin mo ang payong.\""
   - name: "Bakit at paano?"
     questions:
       - ask: "Bakit sinabi ni Nanay na dalhin ang payong?"
+        level: easy
         choices: ["Mainit ang araw", "Madilim ang langit", "Luma ang payong"]
         answer: "Madilim ang langit"
         why: "Madilim ang langit, kaya baka umulan."
       - ask: "Bakit pinasukob ni Lena si Ben?"
+        level: easy
         choices: ["Walang payong si Ben at umuulan", "Gusto ni Ben ng laruan", "Nawala ang bag ni Ben"]
         answer: "Walang payong si Ben at umuulan"
         why: "Malakas ang ulan at walang payong si Ben."
       - ask: "Anong uri ng bata si Lena?"
+        level: easy
         choices: ["madamot", "antukin", "matulungin"]
         answer: "matulungin"
         why: "Tinulungan ni Lena si Ben. Matulungin siya."
       - ask: "Ano ang naramdaman nina Lena at Ben sa dulo?"
+        level: easy
         choices: ["malungkot", "masaya", "galit"]
         answer: "masaya"
         why: "Sabi sa kuwento: \"Masaya silang dalawa.\""
       - ask: "Ano ang maaaring mangyari kay Ben kung walang payong si Lena?"
+        level: hard
         choices: ["Mababasa siya ng ulan", "Makakakita siya ng araw", "Magkakaroon siya ng payong"]
         answer: "Mababasa siya ng ulan"
         why: "Malakas ang ulan. Kung walang payong, mababasa si Ben."
       - ask: "May kaklase kang walang payong. Umuulan. Ano ang gagawin mo para maging tulad ni Lena?"
+        level: hard
         choices: ["Tatawanan ko siya", "Iiwan ko siya", "Pasusukubin ko siya sa payong ko"]
         answer: "Pasusukubin ko siya sa payong ko"
         why: "Tinulungan ni Lena si Ben. Kaya mo ring tumulong!"
+      - ask: "Bakit kailangan ang payong kapag umuulan?"
+        level: easy
+        choices: ["Para mabilis tumakbo", "Para magutom", "Para hindi mabasa"]
+        answer: "Para hindi mabasa"
+        why: "Tinatakpan tayo ng payong sa ulan."
+      - ask: "Bakit masaya sina Lena at Ben sa dulo?"
+        level: hard
+        choices: ["Sabay silang umuwi at hindi nabasa", "Nawala ang payong", "Walang pasok"]
+        answer: "Sabay silang umuwi at hindi nabasa"
+        why: "Nagtulungan sila, kaya masaya sila."
+      - ask: "Ano ang maaaring sabihin ni Ben kay Lena?"
+        level: hard
+        choices: ["\"Umalis ka!\"", "\"Salamat, Lena!\"", "\"Akin ang payong!\""]
+        answer: "\"Salamat, Lena!\""
+        why: "Tinulungan siya ni Lena. Tama lang na magpasalamat."
+      - ask: "Paano nakatulong ang payo ni Nanay?"
+        level: hard
+        choices: ["Tumigil ang ulan", "Hindi pumasok si Lena", "May nagamit na payong sina Lena at Ben"]
+        answer: "May nagamit na payong sina Lena at Ben"
+        why: "Sumunod si Lena kay Nanay, kaya may payong siya nang umulan."

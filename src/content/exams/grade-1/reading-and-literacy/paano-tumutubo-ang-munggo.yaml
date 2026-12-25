@@ -9,78 +9,156 @@ concepts:
   - name: "Ano ang sabi ng binasa?"
     questions:
       - ask: "Saan itinatanim ang buto ng munggo?"
+        level: easy
         choices: ["sa tuyong bato", "sa basang lupa", "sa bulsa"]
         answer: "sa basang lupa"
         why: "Sabi sa binasa: \"Itanim ang buto sa basang lupa.\""
       - ask: "Ano ang itsura ng buto ng munggo?"
+        level: easy
         choices: ["maliit", "malaki", "mahaba"]
         answer: "maliit"
         why: "Sabi sa binasa: \"Maliit ang buto ng munggo.\""
       - ask: "Saan papunta ang ugat?"
+        level: easy
         choices: ["pataas", "paikot", "pababa"]
         answer: "pababa"
         why: "Pababa ang ugat."
       - ask: "Saan papunta ang tangkay?"
+        level: easy
         choices: ["pataas", "pababa", "paikot"]
         answer: "pataas"
         why: "Pataas ang tangkay."
       - ask: "Tungkol saan ang binasa?"
+        level: hard
         choices: ["sa pagluluto ng munggo", "sa isang batang naglalaro", "sa pagtubo ng munggo"]
         answer: "sa pagtubo ng munggo"
         why: "Ang pamagat ay \"Paano Tumutubo ang Munggo.\""
       - ask: "Anong bahagi ng halaman ang bumubuka?"
+        level: hard
         choices: ["ang ugat", "ang mga dahon", "ang lupa"]
         answer: "ang mga dahon"
         why: "Sabi sa binasa: \"Bumubuka ang mga dahon.\""
+      - ask: "Maliit ba o malaki ang buto ng munggo?"
+        level: easy
+        choices: ["malaki", "maliit", "kasinlaki ng bahay"]
+        answer: "maliit"
+        why: "Sabi sa binasa, \"Maliit ang buto ng munggo.\""
+      - ask: "Ano ang dapat sa lupa bago itanim ang buto?"
+        level: hard
+        choices: ["Tuyo ito", "Nasa bulsa ito", "Basa ito"]
+        answer: "Basa ito"
+        why: "Itanim ang buto sa basang lupa."
+      - ask: "Ang ugat ay pababa. Ano naman ang pataas?"
+        level: hard
+        choices: ["ang tangkay", "ang buto", "ang lupa"]
+        answer: "ang tangkay"
+        why: "Sabi sa binasa, \"Pataas ang tangkay.\""
+      - ask: "Totoo ba o kathang-isip ang sinasabi ng babasahing ito?"
+        level: hard
+        choices: ["Kathang-isip, tungkol sa higante", "Totoo, tungkol sa halaman", "Kathang-isip, tungkol sa prinsesa"]
+        answer: "Totoo, tungkol sa halaman"
+        why: "Nagbibigay ito ng impormasyon tungkol sa tunay na halaman."
   - name: "Alin ang nauna?"
     questions:
       - ask: "Ano ang unang lumalabas sa buto?"
+        level: easy
         choices: ["dahon", "ugat", "tangkay"]
         answer: "ugat"
         why: "Una, lumalabas ang ugat."
       - ask: "Ano ang sumunod sa ugat?"
+        level: easy
         choices: ["tangkay", "buto", "dahon"]
         answer: "tangkay"
         why: "Pagkatapos ng ugat, lumalabas ang tangkay."
       - ask: "Alin ang huling lumabas?"
+        level: easy
         choices: ["ugat", "tangkay", "dahon"]
         answer: "dahon"
         why: "Ugat muna, saka tangkay, saka dahon."
       - ask: "Ano ang ginagawa bago lumabas ang ugat?"
+        level: hard
         choices: ["Itinatanim ang buto", "Bumubuka ang dahon", "Tumataas ang tangkay"]
         answer: "Itinatanim ang buto"
         why: "Itinatanim muna ang buto sa basang lupa."
       - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
         choices: ["dahon, ugat, tangkay", "tangkay, dahon, ugat", "ugat, tangkay, dahon"]
         answer: "ugat, tangkay, dahon"
         why: "Una ang ugat, sumunod ang tangkay, huli ang mga dahon."
       - ask: "May ugat at tangkay na ang munggo ni Lito. Ano ang susunod na makikita niya?"
+        level: hard
         choices: ["isa pang buto", "mga dahon", "mga bato"]
         answer: "mga dahon"
         why: "Pagkatapos ng tangkay, bumubuka ang mga dahon."
+      - ask: "Ano ang lumalabas pagkatapos ng ugat?"
+        level: easy
+        choices: ["tangkay", "buto", "bato"]
+        answer: "tangkay"
+        why: "Una ang ugat. Sumunod ang tangkay."
+      - ask: "Alin ang mauuna?"
+        level: easy
+        choices: ["Bumuka ang dahon", "Itanim ang buto", "Lumabas ang tangkay"]
+        answer: "Itanim ang buto"
+        why: "Kailangan munang itanim ang buto."
+      - ask: "May tangkay na ang munggo. Ano ang lumabas na bago ang tangkay?"
+        level: hard
+        choices: ["dahon", "bulaklak", "ugat"]
+        answer: "ugat"
+        why: "Nauuna ang ugat bago ang tangkay."
+      - ask: "Aling salita ang nagsasabing ito ang nauna?"
+        level: hard
+        choices: ["Una", "Pagkatapos", "Sumunod"]
+        answer: "Una"
+        why: "Ang salitang \"Una\" ang gamit sa nauna."
   - name: "Ano ang kailangan ng halaman?"
     questions:
       - ask: "Alin ang kailangan ng halaman?"
+        level: easy
         choices: ["laruan", "tubig", "sapatos"]
         answer: "tubig"
         why: "Kailangan ng halaman ang tubig, hangin at sikat ng araw."
       - ask: "Ano ang nangyayari sa halamang kulang sa tubig?"
+        level: easy
         choices: ["Nalalanta ito", "Umaawit ito", "Tumatakbo ito"]
         answer: "Nalalanta ito"
         why: "Kapag kulang sa tubig, nalalanta ang halaman."
       - ask: "Nalalanta ang halaman. Tuyo ang lupa. Ano ang dapat gawin?"
+        level: easy
         choices: ["Itago ito sa kahon", "Putulin ang ugat", "Diligan ito"]
         answer: "Diligan ito"
         why: "Tuyo ang lupa, kaya kailangan ng halaman ng tubig."
       - ask: "Saan mas mabuting ilagay ang halaman ng munggo?"
+        level: easy
         choices: ["sa lugar na may sikat ng araw", "sa loob ng saradong kahon", "sa ilalim ng kama"]
         answer: "sa lugar na may sikat ng araw"
         why: "Kailangan ng halaman ang sikat ng araw."
       - ask: "Alin ang **hindi** kailangan ng halaman?"
+        level: hard
         choices: ["hangin", "tubig", "kendi"]
         answer: "kendi"
         why: "Tubig, hangin at sikat ng araw ang kailangan ng halaman. Hindi nito kailangan ang kendi."
       - ask: "Aling pangkat ang kailangan ng halaman?"
+        level: hard
         choices: ["tubig, kendi, laruan", "tubig, hangin, sikat ng araw", "bato, hangin, sapatos"]
         answer: "tubig, hangin, sikat ng araw"
         why: "Ito ang tatlong nabanggit sa binasa."
+      - ask: "Sino ang nangangailangan ng tubig para tumubo?"
+        level: easy
+        choices: ["ang bato", "ang kutsara", "ang munggo"]
+        answer: "ang munggo"
+        why: "Halaman ang munggo. Kailangan nito ng tubig."
+      - ask: "Dalawa ang halaman ni Ana. Dinidiligan niya ang isa lang. Ano ang mangyayari sa isa pa?"
+        level: hard
+        choices: ["Malalanta ito", "Lalaki ito agad", "Magiging bato ito"]
+        answer: "Malalanta ito"
+        why: "Kapag kulang sa tubig, nalalanta ang halaman."
+      - ask: "May tubig at hangin ang halaman sa loob ng madilim na kahon. Ano ang kulang?"
+        level: hard
+        choices: ["tubig", "sikat ng araw", "hangin"]
+        answer: "sikat ng araw"
+        why: "Madilim ang kahon, kaya walang sikat ng araw."
+      - ask: "Bakit natin dinidiligan ang halaman?"
+        level: hard
+        choices: ["Para matulog ito", "Para maging matigas ang lupa", "Para hindi ito malanta"]
+        answer: "Para hindi ito malanta"
+        why: "Kailangan ng halaman ang tubig."
