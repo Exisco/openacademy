@@ -1,0 +1,245 @@
+plan: parts-of-a-story
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Characters and setting"
+    questions:
+      - ask: |
+          > Tess and her uncle rowed to the middle of the lake. They dropped their net into the water.
+
+          Who are the characters?
+        level: easy
+        choices: ["Tess and her uncle", "the water and the boat", "the lake and the net"]
+        answer: "Tess and her uncle"
+        why: "Characters are who the story is about: Tess and her uncle."
+      - ask: |
+          > At noon, Jose sat under the big tree in the plaza and opened his lunch.
+
+          Where does this happen?
+        level: easy
+        choices: ["on a boat", "in a classroom", "in the plaza"]
+        answer: "in the plaza"
+        why: "The text says that he sat in the plaza."
+      - ask: |
+          > Late one night, Grandmother heard a knock at the door.
+
+          **When** does this happen?
+        level: easy
+        choices: ["at noon", "late at night", "early in the morning"]
+        answer: "late at night"
+        why: "The text says, \"Late one night.\""
+      - ask: "Which one is a setting?"
+        level: easy
+        choices: ["a boy who lost his shoes", "a brave carabao", "a rice field at sunrise"]
+        answer: "a rice field at sunrise"
+        why: "A setting is a place and time. The others are characters."
+      - ask: |
+          > Every day, the turtle walked past the hill. The rabbit laughed at him. The turtle kept walking.
+
+          Who is a character in this story?
+        level: easy
+        choices: ["the turtle", "the hill", "the day"]
+        answer: "the turtle"
+        why: "The turtle does things in the story, so he is a character."
+      - ask: |
+          > Benjie wiped the chalk from the board. The chairs were empty now. Through the window, he saw his classmates walking home.
+
+          What is the setting?
+        level: hard
+        choices: ["a store in the morning", "a classroom after class", "a house at dinner time"]
+        answer: "a classroom after class"
+        why: "The board and chairs show the place. The classmates walking home show the time."
+      - ask: |
+          > Salt was on Ina's lips. She shook the sand out of her slippers and watched the sun sink into the water.
+
+          What is the setting?
+        level: hard
+        choices: ["a river at noon", "a beach at sunset", "a kitchen at night"]
+        answer: "a beach at sunset"
+        why: "Salt, sand, water and the sinking sun are clues."
+      - ask: |
+          > Mr. Reyes, the librarian, opened the door. Pia ran in with a torn book. All week, Pia had worried about it. Today she would tell the truth.
+
+          Who is the **main** character?
+        level: hard
+        choices: ["Mr. Reyes", "Pia", "the person who wrote the book"]
+        answer: "Pia"
+        why: "The story is mostly about Pia, what she felt and what she will do."
+      - ask: |
+          > "Hold on to the rail!" said the driver. The jeepney turned, and Ella's bag slid across the floor. She caught it with her foot.
+
+          Which detail tells about the **setting**?
+        level: hard
+        choices: ["Ella owns a bag.", "They are inside a jeepney.", "Ella is quick."]
+        answer: "They are inside a jeepney."
+        why: "The setting is where the story happens."
+      - ask: |
+          > Once, the monkey and the crocodile were friends. They met at the river each morning. A heron often watched them from a branch but never spoke.
+
+          Which sentence is true?
+        level: hard
+        choices: ["The story has two characters and a forest setting.", "The river is the main character.", "The story has three characters and a river setting."]
+        answer: "The story has three characters and a river setting."
+        why: "The monkey, the crocodile and the heron are characters. They are at the river."
+  - name: "Problem and solution"
+    questions:
+      - ask: |
+          > Ruben wanted to fly his kite, but the string was too short.
+
+          What is the problem?
+        level: easy
+        choices: ["Ruben had a kite.", "The string was too short.", "The kite was red."]
+        answer: "The string was too short."
+        why: "He could not do what he wanted because of the short string."
+      - ask: |
+          > The gate was locked. Liza remembered the key under the pot and opened the gate.
+
+          What is the solution?
+        level: easy
+        choices: ["The gate was locked.", "Liza was outside.", "Liza used the key under the pot."]
+        answer: "Liza used the key under the pot."
+        why: "The key fixed the problem of the locked gate."
+      - ask: |
+          > The ants could not cross the stream. A dove dropped a leaf into the water, and the ants rode on it to the other side.
+
+          What is the problem?
+        level: easy
+        choices: ["The leaf floated.", "The dove dropped a leaf.", "The ants could not cross the stream."]
+        answer: "The ants could not cross the stream."
+        why: "The ants needed to get across, but they could not."
+      - ask: |
+          > It got dark, and Kim could not see the path. She turned on her flashlight and walked home.
+
+          What is the solution?
+        level: easy
+        choices: ["It got dark.", "She turned on her flashlight.", "She could not see the path."]
+        answer: "She turned on her flashlight."
+        why: "The light helped her see the path."
+      - ask: "Which question helps you find the **problem** in a story?"
+        level: easy
+        choices: ["What goes wrong?", "Who wrote the story?", "Where does it happen?"]
+        answer: "What goes wrong?"
+        why: "The problem is what goes wrong or what a character needs."
+      - ask: |
+          > Two goats met on a narrow bridge. Neither could pass. They pushed until both nearly fell. Then one goat lay down, and the other stepped gently over him.
+
+          What solved the problem?
+        level: hard
+        choices: ["One goat let the other step over him.", "The bridge became wider.", "The goats pushed each other."]
+        answer: "One goat let the other step over him."
+        why: "Pushing did not work. Lying down let both goats cross."
+      - ask: |
+          > The village well was dry. The people walked far for water. One day, Sela saw green grass on a dry hill. "There must be water below," she said. They dug there and found it.
+
+          Which pair gives the **problem** and the **solution**?
+        level: hard
+        choices: ["The hill was dry. They walked far for water.", "Sela saw grass. The well was dry.", "The well was dry. They dug where the grass was green."]
+        answer: "The well was dry. They dug where the grass was green."
+        why: "The dry well was the problem. Digging near the green grass gave them water."
+      - ask: |
+          > Marco's team had only four players, and the game needed five. His sister Ana was reading on a bench. "I can play," she said, and put her book down.
+
+          What is the problem?
+        level: hard
+        choices: ["Ana was reading a book.", "Marco did not know the rules.", "The team needed one more player."]
+        answer: "The team needed one more player."
+        why: "Four players are one less than five."
+      - ask: |
+          > Rain fell all week, so Lolo's rice could not dry in the sun. The rice began to smell. His neighbor had a covered court and a large fan.
+
+          Which is the best **solution** for this story?
+        level: hard
+        choices: ["They put the rice back in the rain.", "They dry the rice inside the covered court.", "Lolo plants a mango tree."]
+        answer: "They dry the rice inside the covered court."
+        why: "The rice must dry away from the rain, and the court has a roof."
+      - ask: |
+          > Fely practiced her song every day. On the day of the show, she lost her voice. Her friend sang while Fely played the guitar, and everyone clapped.
+
+          Which sentence is **not** the problem or the solution?
+        level: hard
+        choices: ["Fely practiced every day.", "Her friend sang, and Fely played the guitar.", "Fely lost her voice."]
+        answer: "Fely practiced every day."
+        why: "Losing her voice is the problem. The friend's singing is the solution."
+  - name: "Events in the story"
+    questions:
+      - ask: |
+          > Nena washed the rice. She put it in the pot. Then she lit the stove.
+
+          What did Nena do **first**?
+        level: easy
+        choices: ["She washed the rice.", "She put it in the pot.", "She lit the stove."]
+        answer: "She washed the rice."
+        why: "The first sentence tells the first event."
+      - ask: |
+          > The frog jumped on a rock. The rock moved. It was a turtle!
+
+          What happened right **after** the frog jumped?
+        level: easy
+        choices: ["The rock moved.", "The frog fell asleep.", "The turtle swam away."]
+        answer: "The rock moved."
+        why: "The second sentence says that the rock moved."
+      - ask: |
+          > Dado climbed the hill. He sat down to rest. At last, he saw his house below.
+
+          What happened **last**?
+        level: easy
+        choices: ["He sat down to rest.", "He climbed the hill.", "He saw his house."]
+        answer: "He saw his house."
+        why: "\"At last\" tells you that this is the last event."
+      - ask: "What are the **events** of a story?"
+        level: easy
+        choices: ["the things that happen", "the people in it", "the places in it"]
+        answer: "the things that happen"
+        why: "Events are what happens, one after another."
+      - ask: |
+          > Aling Rosa opened her shop. A cat ran in and jumped on the shelf. A jar fell.
+
+          Which one is an event?
+        level: easy
+        choices: ["the shop", "A jar fell.", "Aling Rosa"]
+        answer: "A jar fell."
+        why: "An event is something that happens. The others are a character and a place."
+      - ask: |
+          > Before he went to bed, Omar fed the dog. He had already done his homework after dinner.
+
+          Which order is right?
+        level: hard
+        choices: ["dinner, homework, feeding the dog, bed", "feeding the dog, dinner, homework, bed", "homework, dinner, bed, feeding the dog"]
+        answer: "dinner, homework, feeding the dog, bed"
+        why: "He did his homework after dinner. Then he fed the dog, and then he went to bed."
+      - ask: |
+          > The bridge was gone in the morning. During the night, the river had risen and carried it away.
+
+          Which event happened **first**?
+        level: hard
+        choices: ["The river rose.", "The bridge was carried away.", "Morning came."]
+        answer: "The river rose."
+        why: "The river had to rise before it could carry the bridge away."
+      - ask: |
+          > Jenny planted a seed. She watered it each day. ___ She picked the first tomato and gave it to her teacher.
+
+          Which event fits in the blank?
+        level: hard
+        choices: ["Jenny bought a packet of seeds.", "Small green tomatoes grew on the plant.", "Her teacher ate the tomato."]
+        answer: "Small green tomatoes grew on the plant."
+        why: "The tomatoes must grow after the watering and before the picking."
+      - ask: |
+          > Lando found a wallet on the jeepney. He saw a name inside. He gave it to the driver, who knew the owner. The next day, the owner thanked him.
+
+          Which event made it possible to return the wallet to the right person?
+        level: hard
+        choices: ["The jeepney stopped at the corner.", "The owner thanked him.", "Lando saw a name inside."]
+        answer: "Lando saw a name inside."
+        why: "The name told them who the owner was."
+      - ask: |
+          > The crow was thirsty. The water in the jar was too low to reach. She dropped stones into the jar, one by one. The water rose, and she drank.
+
+          Why is dropping the stones an important event?
+        level: hard
+        choices: ["It broke the jar.", "It made the crow thirsty.", "It made the water rise so that she could drink."]
+        answer: "It made the water rise so that she could drink."
+        why: "Take it out, and she could not reach the water."

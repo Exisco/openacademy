@@ -1,0 +1,214 @@
+plan: make-ten
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Put the parts together"
+    questions:
+      - ask: |
+          What number do the two parts make?
+
+          ```picture
+          groups mango 3 1
+          ```
+        level: easy
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "Count them all: 1, 2, 3, 4. 3 and 1 make 4."
+      - ask: |
+          What number do the two parts make?
+
+          ```picture
+          groups star 5 1
+          ```
+        level: easy
+        choices: ["5", "6", "7"]
+        answer: "6"
+        why: "Start at 5. Count on 1 more: 6. 5 and 1 make 6."
+      - ask: |
+          What number do the two parts make?
+
+          ```picture
+          groups fish 2 5
+          ```
+        level: easy
+        choices: ["7", "6", "8"]
+        answer: "7"
+        why: "Count them all. 2 and 5 make 7."
+      - ask: |
+          What number do the two parts make?
+
+          ```picture
+          groups ball 4 4
+          ```
+        level: easy
+        choices: ["9", "8", "7"]
+        answer: "8"
+        why: "Start at 4. Count on: 5, 6, 7, 8. 4 and 4 make 8."
+      - ask: |
+          What number do the two parts make?
+
+          ```picture
+          groups sun 6 3
+          ```
+        level: easy
+        choices: ["9", "8", "10"]
+        answer: "9"
+        why: "Start at 6. Count on: 7, 8, 9. 6 and 3 make 9."
+      - ask: "Lito puts three parts together: 2 stones, 3 stones and 4 stones. What number do they make?"
+        level: hard
+        choices: ["9", "7", "8"]
+        answer: "9"
+        why: "2 and 3 make 5. 5 and 4 make 9."
+      - ask: "Mia puts three parts together: 1 button, 4 buttons and 5 buttons. What number do they make?"
+        level: hard
+        choices: ["10", "9", "6"]
+        answer: "10"
+        why: "1 and 4 make 5. 5 and 5 make 10."
+      - ask: "Put together 3 shells, 3 shells and 1 shell. What number do they make?"
+        level: hard
+        choices: ["8", "6", "7"]
+        answer: "7"
+        why: "3 and 3 make 6. 6 and 1 make 7."
+      - ask: "Ben has 2 red caps and 2 blue caps. He gets 4 more caps. How many caps does he have now?"
+        level: hard
+        choices: ["4", "6", "8"]
+        answer: "8"
+        why: "2 and 2 make 4. 4 and 4 make 8."
+      - ask: "There are 4 ducks and 1 hen in the yard. 1 more hen comes. How many birds are there now?"
+        level: hard
+        choices: ["6", "7", "5"]
+        answer: "6"
+        why: "4 and 1 make 5. 1 more makes 6."
+  - name: "Find the other part"
+    questions:
+      - ask: |
+          Break 6 into two parts. One part is 5. What is the other part?
+
+          ```picture
+          count egg 6
+          ```
+        level: easy
+        choices: ["1", "2", "3"]
+        answer: "1"
+        why: "5 and 1 make 6."
+      - ask: |
+          Break 8 into two parts. One part is 4. What is the other part?
+
+          ```picture
+          count mango 8
+          ```
+        level: easy
+        choices: ["5", "4", "3"]
+        answer: "4"
+        why: "4 and 4 make 8."
+      - ask: |
+          Break 9 into two parts. One part is 3. What is the other part?
+
+          ```picture
+          count star 9
+          ```
+        level: easy
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "3 and 6 make 9."
+      - ask: |
+          Break 7 into two parts. One part is 5. What is the other part?
+
+          ```picture
+          count fish 7
+          ```
+        level: easy
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "5 and 2 make 7."
+      - ask: |
+          Break 10 into two parts. One part is 9. What is the other part?
+
+          ```picture
+          count ball 10
+          ```
+        level: easy
+        choices: ["2", "1", "0"]
+        answer: "1"
+        why: "9 and 1 make 10."
+      - ask: "Lito has 10 caps. 3 are red and 3 are blue. The rest are yellow. How many are yellow?"
+        level: hard
+        choices: ["3", "7", "4"]
+        answer: "4"
+        why: "3 and 3 make 6. 6 and 4 make 10."
+      - ask: "Mia breaks 9 stones into three parts. Two of the parts are 4 and 2. How many stones are in the rest?"
+        level: hard
+        choices: ["7", "5", "3"]
+        answer: "3"
+        why: "4 and 2 make 6. 6 and 3 make 9."
+      - ask: "You need 10 stones. You have 2. Then you find 5 more. How many stones do you still need?"
+        level: hard
+        choices: ["3", "5", "8"]
+        answer: "3"
+        why: "2 and 5 make 7. 7 and 3 make 10."
+      - ask: "Tala has 8 shells. She breaks them into two parts. One part has 2 more shells than the other. How many shells are in the big part?"
+        level: hard
+        choices: ["5", "6", "4"]
+        answer: "5"
+        why: "5 and 3 make 8, and 5 is 2 more than 3."
+      - ask: "There are 8 eggs. 1 egg is in a bowl and 2 eggs are in a cup. The rest are in a basket. How many eggs are in the basket?"
+        level: hard
+        choices: ["7", "5", "6"]
+        answer: "5"
+        why: "1 and 2 make 3. 3 and 5 make 8."
+  - name: "Many ways to make a number"
+    questions:
+      - ask: "Which two parts make 8?"
+        level: easy
+        choices: ["7 and 2", "6 and 1", "7 and 1"]
+        answer: "7 and 1"
+        why: "Start at 7. Count on 1 more: 8."
+      - ask: "Which two parts make 6?"
+        level: easy
+        choices: ["4 and 3", "3 and 2", "3 and 3"]
+        answer: "3 and 3"
+        why: "Start at 3. Count on: 4, 5, 6."
+      - ask: "Which two parts make 4?"
+        level: easy
+        choices: ["2 and 1", "2 and 2", "3 and 2"]
+        answer: "2 and 2"
+        why: "Start at 2. Count on: 3, 4."
+      - ask: "Which two parts make 9?"
+        level: easy
+        choices: ["7 and 1", "8 and 1", "8 and 2"]
+        answer: "8 and 1"
+        why: "Start at 8. Count on 1 more: 9."
+      - ask: "Which two parts make 3?"
+        level: easy
+        choices: ["1 and 1", "2 and 2", "2 and 1"]
+        answer: "2 and 1"
+        why: "Start at 2. Count on 1 more: 3."
+      - ask: "Two of these make 10. Which one does **not** make 10?"
+        level: hard
+        choices: ["9 and 1", "5 and 5", "6 and 3"]
+        answer: "6 and 3"
+        why: "6 and 3 make 9. The others make 10."
+      - ask: "Two of these make 7. Which one does **not** make 7?"
+        level: hard
+        choices: ["6 and 1", "4 and 4", "5 and 2"]
+        answer: "4 and 4"
+        why: "4 and 4 make 8. The others make 7."
+      - ask: "Which one makes the same number as 6 and 2?"
+        level: hard
+        choices: ["5 and 4", "4 and 4", "4 and 3"]
+        answer: "4 and 4"
+        why: "6 and 2 make 8. 4 and 4 make 8 too."
+      - ask: "Which one makes the same number as 2 and 3?"
+        level: hard
+        choices: ["4 and 1", "3 and 3", "4 and 2"]
+        answer: "4 and 1"
+        why: "2 and 3 make 5. 4 and 1 make 5 too."
+      - ask: "Ben breaks his stones into 3 and 6. Then he moves 1 stone from the big part to the small part. Which parts does he have now?"
+        level: hard
+        choices: ["4 and 5", "2 and 6", "4 and 6"]
+        answer: "4 and 5"
+        why: "The small part is now 4. The big part is now 5. 4 and 5 still make 9."

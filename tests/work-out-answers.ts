@@ -2,6 +2,8 @@
  * Works out the answers to exam questions from the question alone, never from the answer
  * key, so a wrong key fails the tests. Returns undefined for what a program can't judge.
  */
+import { renderPicture } from '../src/lessons/pictures';
+
 type Solver = (ask: string, choices: string[]) => string | number | undefined;
 
 const picture = (ask: string) => /```picture\n(.+)\n```/.exec(ask)?.[1].split(' ') ?? [];
@@ -70,6 +72,13 @@ const lastSound = (word: string) => `/${/(ng|.)$/.exec(word)![0]}/`;
 
 const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
 
+const wordsIn = (text: string) => [...text.toLowerCase().matchAll(/\p{L}+/gu)].map((m) => m[0]);
+/** How many times the word in bold is in the Filipino passage. */
+const countWord: Solver = (ask) => {
+  if (!/Ilang beses/.test(ask)) return undefined;
+  return wordsIn(ask.split('\n').filter((line) => line.startsWith('>')).join(' ')).filter((word) => word === boldWords(ask)[0]).length;
+};
+
 const upTo100 = Array.from({ length: 101 }, (_, n) => n);
 
 const solvers: Record<string, Solver> = {
@@ -114,6 +123,33 @@ const solvers: Record<string, Solver> = {
     if (/tens? and \d/.test(ask)) return a * 10 + b;
     if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
     return first;
+  },
+  'make-ten': (ask, choices) => {
+    const [kind, , a, b] = picture(ask);
+    if (kind === 'groups') return Number(a) + Number(b);
+    const total = (text: string) => wholeNumbers(text).reduce((sum, n) => sum + n, 0);
+    const numbers = wholeNumbers(ask);
+    if (/How many more/.test(ask)) return numbers[1] - numbers[0];
+    if (/Which parts does he have now/.test(ask)) {
+      const [small, big] = numbers;
+      return pick(choices, (c) => c === `${small + 1} and ${big - 1}`);
+    }
+    if (/\*\*not\*\*/.test(ask)) return pick(choices, (c) => total(c) !== numbers.at(-1));
+    if (/Which two parts make/.test(ask)) return pick(choices, (c) => total(c) === numbers[0]);
+    if (/same number as/.test(ask)) return pick(choices, (c) => total(c) === numbers[0] + numbers[1]);
+    if (/2 more shells than the other/.test(ask)) return (numbers[0] + 2) / 2;
+    if (/Break \d|The rest are|in the rest|still need/.test(ask)) return numbers[0] - numbers.slice(1).reduce((sum, n) => sum + n, 0);
+    return total(ask);
+  },
+  'count-by-2s-5s-10s': (ask, choices) => {
+    const next = missing(ask);
+    if (next !== undefined) return next;
+    const numbers = wholeNumbers(ask);
+    if (/How are we counting/.test(ask)) return `by ${numbers[1] - numbers[0]}s`;
+    if (/\*\*both\*\*/.test(ask)) return pick(choices, (c) => Number(c) % 10 === 0 && Number(c) % 5 === 0);
+    if (/will s?he/.test(ask)) return pick(choices, (c) => (Number(c) % numbers[0] === 0) !== /\*\*not\*\*/.test(ask));
+    if (/How many (cups|bundles)/.test(ask)) return numbers[0] / numbers[1];
+    return numbers[0] * (numbers[1] ?? 2);
   },
   'which-has-more': (ask, choices) => {
     const [kind, , a, b] = picture(ask);
@@ -275,10 +311,23 @@ const solvers: Record<string, Solver> = {
     }
     return pick(choices, (c) => syllables(c) === wholeNumbers(ask)[0]);
   },
-  'madalas-gamiting-salita': (ask) => {
-    if (!/Ilang beses/.test(ask)) return undefined;
-    const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
-    return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
+  'madalas-gamiting-salita': countWord,
+  'basahin-sa-isang-tingin': (ask, choices) => {
+    if (/kapareho ng salitang/.test(ask)) return pick(choices, (c) => c === boldWords(ask)[0]);
+    if (/may salitang/.test(ask)) return pick(choices, (c) => wordsIn(c).includes(boldWords(ask)[0]));
+    return countWord(ask, choices);
+  },
+  'basahin-ang-salita': (ask) => {
+    if (/Pagsamahin ang mga tunog/.test(ask)) return [...ask.matchAll(/\/(\w+)\//g)].map((m) => m[1]).join('');
+    return picture(ask).length ? /aria-label="1 (.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1] : undefined;
+  },
+  // One clap for each syllable, and every syllable has one vowel.
+  'bigkasin-ang-tugma': (ask, choices) => {
+    const claps = (text: string) => text.match(/[aeiou]/gi)!.length;
+    if (/Ilang palakpak/.test(ask)) return claps(boldWords(ask)[0]);
+    if (/pinakamaraming/.test(ask)) return pick(choices, (c) => claps(c) === Math.max(...choices.map(claps)));
+    if (/\*\*apat\*\* na palakpak/.test(ask)) return pick(choices, (c) => claps(c) === 4);
+    return undefined;
   },
   'mga-salitang-magkatugma': (ask, choices) => {
     if (/Aling dalawang/.test(ask)) return pick(choices, (c) => new Set(c.split(' at ').map(rhyme)).size === 1);
