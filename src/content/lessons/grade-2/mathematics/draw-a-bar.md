@@ -68,17 +68,17 @@ For the 12 eggs, we write 12 − 5 = 7. For the 52 eggs, we write:
 
 ### Example 1
 
-46 people are on a bus. 19 get off. **How many people are still on the bus?**
+46 people are on a bus. 15 get off. **How many people are still on the bus?**
 
-The whole is 46. One part is 19.
+The whole is 46. One part is 15.
 
 ```picture
-bar 19 ? = 46
+bar 15 ? = 46
 ```
 
-**46 − 19 = 27**
+**46 − 15 = 31**
 
-27 people are still on the bus.
+31 people are still on the bus.
 
 ### Example 2
 
@@ -169,7 +169,7 @@ Draw a bar for each story. Then solve.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 
-If one is different, look at your bar first. Is the whole in the right place? Then subtract again.
+If one is different, look at your bar first. Is each number in the right place? Then subtract again.
 
 ## Answer key
 
@@ -191,8 +191,8 @@ If one is different, look at your bar first. Is the whole in the right place? Th
 
 The bar helps your child see what the story says before choosing to add or subtract. It doesn't need a ruler. A longer bar for the bigger number is enough.
 
-When a story has parts, ask: "What is the whole? Which part do we know? Where does the question mark go?" When it compares, ask: "Whose bar is longer? Where does the question mark go?" Let your child answer by pointing to the bar.
+Read each story aloud, two times if needed, and then let your child draw the bar. When a story has parts, ask: "What is the whole? Which part do we know? Where does the question mark go?" When it compares, ask: "Whose bar is longer? Where does the question mark go?" Let your child answer by pointing to the bar.
 
-If bars feel too hard today, go back to caps with a small story, such as 9 eggs with 4 cooked. It is fine to use two days for this lesson.
+If bars feel too hard today, go back to caps with a small story, such as 9 eggs with 4 cooked. It is fine to use two days for this lesson: stop after Example 2 on the first day.
 
 Keep bottle caps away from babies and toddlers.

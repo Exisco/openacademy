@@ -8,79 +8,79 @@ review:
 concepts:
   - name: "What comes after?"
     questions:
-      - ask: "What comes after 15?"
+      - ask: "What comes just after 15?"
         level: easy
         choices: ["14", "16", "17"]
         answer: "16"
         why: "When we count, we say 14, 15, 16."
-      - ask: "What comes after 29?"
+      - ask: "What comes just after 29?"
         level: easy
         choices: ["30", "28", "39"]
         answer: "30"
         why: "When we count, we say 28, 29, 30."
-      - ask: "What comes after 48?"
+      - ask: "What comes just after 48?"
         level: easy
         choices: ["47", "58", "49"]
         answer: "49"
         why: "When we count, we say 47, 48, 49."
-      - ask: "What comes after 60?"
+      - ask: "What comes just after 60?"
         level: hard
         choices: ["59", "61", "70"]
         answer: "61"
         why: "When we count, we say 59, 60, 61."
-      - ask: "What comes after 79?"
+      - ask: "What comes just after 79?"
         level: hard
         choices: ["78", "70", "80"]
         answer: "80"
         why: "When we count, we say 78, 79, 80."
-      - ask: "What comes after 99?"
+      - ask: "What comes just after 99?"
         level: hard
         choices: ["100", "90", "98"]
         answer: "100"
         why: "When we count, we say 98, 99, 100."
-      - ask: "What comes after 7?"
+      - ask: "What comes just after 7?"
         level: easy
         choices: ["6", "8", "9"]
         answer: "8"
         why: "Say it. 7, 8."
-      - ask: "What comes after 32?"
+      - ask: "What comes just after 32?"
         level: easy
         choices: ["31", "42", "33"]
         answer: "33"
         why: "Say it. 32, 33."
-      - ask: "What comes after 89?"
+      - ask: "What comes just after 89?"
         level: hard
         choices: ["90", "80", "99"]
         answer: "90"
-        why: "The row of 80s ends at 89. Next is 90."
-      - ask: "What comes after 69?"
+        why: "When we count, we say 88, 89, 90."
+      - ask: "What comes just after 69?"
         level: hard
         choices: ["60", "70", "79"]
         answer: "70"
-        why: "The row of 60s ends at 69. Next is 70."
+        why: "When we count, we say 68, 69, 70."
   - name: "What comes before?"
     questions:
-      - ask: "What comes before 12?"
+      - ask: "What comes just before 12?"
         level: easy
         choices: ["13", "11", "10"]
         answer: "11"
         why: "When we count, we say 10, 11, 12. So 11 is before 12."
-      - ask: "What comes before 20?"
+      - ask: "What comes just before 20?"
         level: easy
         choices: ["19", "21", "10"]
         answer: "19"
         why: "When we count, we say 18, 19, 20. So 19 is before 20."
-      - ask: "What comes before 45?"
+      - ask: "What comes just before 45?"
         level: easy
         choices: ["46", "35", "44"]
         answer: "44"
         why: "When we count, we say 43, 44, 45. So 44 is before 45."
-      - ask: "What comes before 70?"
+      - ask: "What comes just before 70?"
         level: hard
         choices: ["71", "69", "60"]
         answer: "69"
         why: "When we count, we say 68, 69, 70. So 69 is before 70."
-      - ask: "What comes before 81?"
+      - ask: "What comes just before 81?"
         level: hard
         choices: ["80", "82", "71"]
         answer: "80"
@@ -90,22 +90,22 @@ concepts:
         choices: ["34", "29", "30"]
         answer: "30"
         why: "When we count down, we say 33, 32, 31, 30."
-      - ask: "What comes before 9?"
+      - ask: "What comes just before 9?"
         level: easy
         choices: ["8", "10", "7"]
         answer: "8"
         why: "Say it. 8, 9."
-      - ask: "What comes before 50?"
+      - ask: "What comes just before 50?"
         level: hard
         choices: ["51", "49", "40"]
         answer: "49"
         why: "Say it. 49, 50."
-      - ask: "What comes before 100?"
+      - ask: "What comes just before 100?"
         level: hard
         choices: ["90", "98", "99"]
         answer: "99"
         why: "Say it. 99, 100."
-      - ask: "What comes before 31?"
+      - ask: "What comes just before 31?"
         level: hard
         choices: ["30", "32", "21"]
         answer: "30"
@@ -148,7 +148,7 @@ concepts:
         answer: "89"
         why: "Count. 89, 90, 91, 92."
       - ask: |
-          Look at the end of each row. 10, 20, 30, ___, 50. Which number is missing?
+          This chart stops at 30. Think of the next rows. The rows end in 10, 20, 30, ___, 50. Which number is missing?
 
           ```picture
           chart 1 30

@@ -202,11 +202,11 @@ concepts:
         choices: ["3", "5", "4"]
         answer: "4"
         why: "3 + 1 = 4. Omar has 4 balloons."
-      - ask: "There are 2 hens and 3 chicks. How many birds in all?"
+      - ask: "There are 2 hens. 3 more hens come. How many hens in all?"
         level: easy
         choices: ["5", "4", "6"]
         answer: "5"
-        why: "2 + 3 = 5. There are 5 birds."
+        why: "2 + 3 = 5. There are 5 hens."
       - ask: "Ana reads 4 pages. Then she reads 2 pages. How many pages in all?"
         level: easy
         choices: ["5", "6", "7"]

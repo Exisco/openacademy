@@ -1,7 +1,7 @@
 ---
 plan: area-with-tiles
 minutes: 25
-materials: "Paper and pencil"
+materials: "Paper, scissors and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -18,23 +18,35 @@ You know what squares and rectangles look like. You can add equal groups and mul
 
 ## Explanation
 
-**Area** is how much space a flat shape covers.
+**Area** is how much space a flat shape covers. We can cover a shape with square tiles and count them.
 
-We can cover a shape with square tiles. All the tiles must be the same size, with no gaps and no tiles on top of each other. Then we count them.
+### 1. Do it
+
+Cut one small paper square. Trace it 11 times and cut out the squares. Now you have 12, all the same size. Put them in 3 rows, with 4 squares in each row. Leave no gaps, and put no squares on top of each other.
+
+You made a rectangle. Count by rows: 4, 8, 12.
+
+### 2. Draw it
+
+Draw your rectangle and its squares.
 
 ```picture
 tiles 3 4
 ```
 
-This rectangle has 3 rows. Each row has 4 tiles.
+It has 3 rows. Each row has 4 tiles.
 
-Count by rows: 4, 8, 12.
+### 3. Write it
 
-The area is **12 square tiles**.
+Add the rows: 4 + 4 + 4 = 12.
 
 You can also multiply the number of rows by the number of tiles in each row: 3 × 4 = 12.
 
-Before we count, we can **estimate**. An estimate is a careful guess. Think about how many tiles fit in one row and how many rows fit. Then count to see if you were close.
+The area is **12 square tiles**.
+
+**Estimate first.** An estimate is a careful guess. Before you count, think about how many tiles fit in one row and how many rows fit. Then count to see if you were close.
+
+Use tiles of one size. Smaller tiles cover less space, so you need more of them.
 
 ## Worked examples
 
@@ -135,12 +147,17 @@ Find the area of each shape in square tiles.
    tiles 4 5
    ```
 4. A mat has 5 rows with 6 tiles in each row. What is its area?
+5. About 5 paper squares fit along the top of a tray. About 4 rows fit down the side. A thin strip is left. About how many squares cover the tray?
 
 ## Self-check
 
 1. Two shapes are covered with the same kind of tile. Shape A has 3 rows of 6. Shape B has 4 rows of 4. Which one has the larger area?
 2. Draw a rectangle with an area of 8 square tiles.
 3. Cut some paper squares, all the same size. About how many would cover your notebook? Estimate first, then check.
+
+Compare your answers with the answer key. If they are all right, go on to the next lesson.
+
+If one is different, build the shape with paper squares or draw it. Then count the rows again.
 
 ## Answer key
 
@@ -150,6 +167,7 @@ Find the area of each shape in square tiles.
 2. 14 square tiles
 3. 20 square tiles
 4. 30 square tiles
+5. About 20 square tiles
 
 **Check yourself**
 
@@ -160,3 +178,5 @@ Find the area of each shape in square tiles.
 ## Note for the parent or facilitator
 
 Cut squares from old paper to cover a book or a tray. They must all be the same size. Round or long things, such as bottle caps or matchboxes, leave gaps or are not square. If your child counts the edges instead of the tiles inside, trace one row with a finger and ask, "How many tiles in this row? How many rows like it?"
+
+It is fine to use two days for this lesson. Stay close while your child uses scissors.
