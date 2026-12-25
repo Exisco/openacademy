@@ -6,6 +6,7 @@ import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
 import { findProblems } from '../src/lessons/checks';
 import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
+import { bookPages } from '../src/lessons/book';
 import { renderPicture } from '../src/lessons/pictures';
 import { renderLessonText } from '../src/lessons/render';
 import { chooseVoice, speechChunks } from '../src/lessons/speech';
@@ -133,6 +134,25 @@ describe('pictures', () => {
 it('a bar never gives away the number to find', () => {
   expect(renderPicture('bar 18 ? = 52', 'en')).not.toContain('34');
   expect(renderPicture('compare Ana 45 Ben 28 = ?', 'en')).not.toContain('>17<');
+});
+
+describe('story books', () => {
+  const folder = 'src/content/lessons';
+  const stories = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => /reading-and-literature\/.+\.md$/.test(f));
+  it.each(stories)('%s holds its whole story, because a child may have no other book', (file) => {
+    const { explanation } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+    expect(explanation).toMatch(/^\*\*.+\*\*\n\n```book\n/m);
+  });
+  it('gives each page a picture, its words and a number', () => {
+    const html = renderLessonText('```book\nnight: child 25\nSi **Omi**.\n---\nday: dog 50 10 big flip\nSi Miso!\n```', 'fil');
+    expect(html.match(/class="book-page"/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="Gabi: isang bata"');
+    expect(html).toContain('<p>Si <strong>Omi</strong>.</p>');
+    expect(html).toContain('Pahina 2');
+  });
+  it('never lets HTML through', () => expect(renderLessonText('```book\nday\n<img src=x>\n```', 'en')).not.toContain('<img'));
+  it.each(['day: child 25', 'moon: child 25\nHi', 'day: dragon 25\nHi', 'day: child\nHi', 'day: child 101\nHi', 'day: child 25 sideways\nHi', '"><b>\nHi'])('refuses "%s"', (page) =>
+    expect(() => bookPages(page, 'en')).toThrow('Page 1'));
 });
 
 describe('reading aloud', () => {

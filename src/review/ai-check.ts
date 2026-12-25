@@ -11,6 +11,7 @@
 import { getLevel, headingsFor, type Language } from '../curriculum/levels.ts';
 import { basisOf, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { parts } from '../lessons/format.ts';
+import { bookPages } from '../lessons/book.ts';
 import { renderPicture } from '../lessons/pictures.ts';
 import { areasEn } from './checklist.ts';
 
@@ -71,7 +72,8 @@ const describePictures = (text: string, language: Language) =>
   text.replace(/^([ \t]*)```picture\n([\s\S]*?)```/gm, (block, indent: string, source: string) => {
     const label = /aria-label="([^"]*)"/.exec(renderPicture(source.trim(), language))?.[1];
     return `${block}\n${indent}(The child sees a drawing here: ${label})`;
-  });
+  }).replace(/^```book\n([\s\S]*?)```/gm, (block, source: string) =>
+    `${block}\n(The child sees a story book here. The first line of each page is a drawing. ${bookPages(source, language).map((p) => `${p.name} shows: ${p.label}`).join('. ')})`);
 
 const about = ({ plans }: Unit) => {
   const level = getLevel(plans[0].level);

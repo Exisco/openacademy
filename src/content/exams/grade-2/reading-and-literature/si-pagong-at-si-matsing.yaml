@@ -1,0 +1,127 @@
+plan: si-pagong-at-si-matsing
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Paano ito babasahin?"
+    questions:
+      - ask: "Ano ang gagawin kapag may kuwit (,)?"
+        level: easy
+        choices: ["Sisigaw", "Hihinto nang sandali", "Uulitin ang salita"]
+        answer: "Hihinto nang sandali"
+        why: "Sandaling hinto ang sinasabi ng kuwit."
+      - ask: "Ano ang gagawin kapag may tuldok (.)?"
+        level: easy
+        choices: ["Hihinto at hihinga", "Magtatanong", "Bibilisan ang basa"]
+        answer: "Hihinto at hihinga"
+        why: "Tapos na ang pangungusap, kaya huminto at huminga."
+      - ask: "Aling bantas ang nagsasabing may nagtatanong?"
+        level: easy
+        choices: ["!", ",", "?"]
+        answer: "?"
+        why: "Tandang pananong ang ?."
+      - ask: "Ano ang sinasabi ng panipi (\" \")?"
+        level: easy
+        choices: ["Tapos na ang kuwento", "May mahabang hinto", "May nagsasalita"]
+        answer: "May nagsasalita"
+        why: "Nasa loob ng panipi ang mga salita ng nagsasalita."
+      - ask: "Aling bantas ang nagpapakita ng malakas na damdamin?"
+        level: easy
+        choices: [".", "!", ","]
+        answer: "!"
+        why: "Tandang padamdam ang !."
+      - ask: "Basahin: \"Ligo na tayo!\" sabi ni Ana. Tuwang-tuwa siya. Paano babasahin ang sinabi niya?"
+        level: hard
+        choices: ["Masaya at masigla", "Malungkot at mahina", "Galit at mabagal"]
+        answer: "Masaya at masigla"
+        why: "Tuwang-tuwa si Ana, at may ! sa sinabi niya."
+      - ask: "Basahin: Pagkatapos ng ulan, naglaro si Ben sa labas. Saan hihinto nang sandali?"
+        level: hard
+        choices: ["Pagkatapos ng \"naglaro\"", "Pagkatapos ng \"ulan\"", "Pagkatapos ng \"Ben\""]
+        answer: "Pagkatapos ng \"ulan\""
+        why: "Nasa pagitan ng \"ulan\" at \"naglaro\" ang kuwit."
+      - ask: "Kulang ng bantas ang dulo nito: \"Kuya, puwede ba akong sumama\" Hinihintay ng bata ang sagot ni Kuya. Anong bantas ang ilalagay?"
+        level: hard
+        choices: ["!", ",", "?"]
+        answer: "?"
+        why: "Nagtatanong ang bata, kaya ? ang ilalagay sa dulo."
+      - ask: "Basahin: \"Tahan na,\" bulong ni Lola. Paano babasahin ang sinabi ni Lola?"
+        level: hard
+        choices: ["Mahina at malambing", "Malakas at galit", "Mabilis at pasigaw"]
+        answer: "Mahina at malambing"
+        why: "Bumulong si Lola, kaya mahina ang boses niya."
+      - ask: "Alin ang mas malinaw na pagbasa? Huminto kapag nakita mo ang guhit na ito: /"
+        level: hard
+        choices: ["Umakyat si Matsing / sa puno.", "Umakyat si / Matsing sa / puno.", "Umakyat / si / Matsing / sa / puno."]
+        answer: "Umakyat si Matsing / sa puno."
+        why: "Magkasama ang \"Umakyat si Matsing\", at magkasama ang \"sa puno\"."
+      - ask: "Sinabi ni Matsing: \"Akin lahat ito!\" Anong boses ang bagay dito?"
+        level: easy
+        choices: ["malakas at matapang", "mahina at mahiyain", "inaantok"]
+        answer: "malakas at matapang"
+        why: "May ! ito, at ayaw magbigay ni Matsing."
+      - ask: "Basahin: \"Aray!\" sigaw ni Matsing. \"Sige,\" sabi ni Pagong. Paano magkaiba ang basa sa dalawa?"
+        level: hard
+        choices: ["Pareho silang pabulong", "Pasigaw si Matsing, at mahinahon si Pagong", "Mahinahon si Matsing, at pasigaw si Pagong"]
+        answer: "Pasigaw si Matsing, at mahinahon si Pagong"
+        why: "Sumigaw si Matsing dahil nasaktan siya. Walang ! sa sinabi ni Pagong, kaya mahinahon ito."
+  - name: "Sino at bakit?"
+    questions:
+      - ask: "Alin ang kinuhang hati ni Matsing?"
+        level: easy
+        choices: ["ang ibaba", "ang gitna", "ang itaas"]
+        answer: "ang itaas"
+        why: "Sabi ni Matsing: \"Akin ang itaas.\""
+      - ask: "Kaninong tanim ang tumubo?"
+        level: easy
+        choices: ["kay Matsing", "kay Pagong", "sa kanilang dalawa"]
+        answer: "kay Pagong"
+        why: "Tumubo ang tanim ni Pagong. Nalanta ang kay Matsing."
+      - ask: "Sino ang umakyat sa puno?"
+        level: easy
+        choices: ["si Matsing", "si Pagong", "silang dalawa"]
+        answer: "si Matsing"
+        why: "Hindi marunong umakyat si Pagong, kaya si Matsing ang umakyat."
+      - ask: "Saan nakatira si Pagong?"
+        level: easy
+        choices: ["sa kahon", "sa ilog", "sa puno"]
+        answer: "sa ilog"
+        why: "Sabi ni Pagong: \"Sa ilog ako nakatira!\""
+      - ask: "Sino ang nagsabi ng \"Akin lahat ito!\"?"
+        level: easy
+        choices: ["si Pagong", "ang saging", "si Matsing"]
+        answer: "si Matsing"
+        why: "Ayaw magbigay ni Matsing ng saging."
+      - ask: "Bakit tumubo ang tanim ni Pagong?"
+        level: easy
+        choices: ["May dahon ito", "Mas malaki ito", "May ugat ito"]
+        answer: "May ugat ito"
+        why: "Kinuha ni Pagong ang ibaba, na may ugat."
+      - ask: "Ano kaya ang mangyayari sa tanim ni Matsing kung ang ibaba ang kinuha niya?"
+        level: hard
+        choices: ["Tutubo ito", "Malalanta ito", "Lulutang ito"]
+        answer: "Tutubo ito"
+        why: "May ugat ang ibaba, kaya tutubo ito."
+      - ask: "Bakit sinabi ni Pagong na gusto niya sa kahon?"
+        level: hard
+        choices: ["Para matulog doon", "Para lokohin si Matsing", "Para itago ang saging"]
+        answer: "Para lokohin si Matsing"
+        why: "Gusto ni Pagong na itapon siya ni Matsing sa ilog."
+      - ask: "Aling salita ang bagay kay Matsing noong kinain niya ang lahat ng saging?"
+        level: hard
+        choices: ["sakim", "mapagbigay", "mahiyain"]
+        answer: "sakim"
+        why: "Hindi niya binigyan si Pagong, kaya sakim siya."
+      - ask: "Bakit tumawa si Pagong sa dulo?"
+        level: hard
+        choices: ["Nakakain siya ng saging", "Nadulas si Matsing", "Nakauwi siya sa ilog"]
+        answer: "Nakauwi siya sa ilog"
+        why: "Sa ilog siya nakatira, kaya doon niya gustong mapunta."
+      - ask: "Alin ang huling nangyari?"
+        level: hard
+        choices: ["Nakatulog si Matsing sa puno", "Itinapon ni Matsing si Pagong sa ilog", "Nalanta ang tanim ni Matsing"]
+        answer: "Itinapon ni Matsing si Pagong sa ilog"
+        why: "Nalanta muna ang tanim, saka nakatulog si Matsing. Sa ilog nagtapos ang kuwento."

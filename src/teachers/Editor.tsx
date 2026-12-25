@@ -4,6 +4,7 @@ import { getLevel, headingsFor, languageNames, type PartKey } from '../curriculu
 import { findProblems, type Problem } from '../lessons/checks';
 import { emptyParts, longestPart, parts, type AiUse } from '../lessons/format';
 import { renderLessonText } from '../lessons/render';
+import '../styles/book.css';
 import type { Backend, Draft } from './backend/types';
 import { Field, Icon, messageFor } from './ui';
 
