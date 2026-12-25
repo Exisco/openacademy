@@ -99,7 +99,11 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 1. Magkatugma ba ang **kulay** at **gulay**?
 2. Magkatugma ba ang **ulan** at **ilaw**?
 3. Alin ang katugma ng **ibon**: **sabon** o **isda**?
-4. Alin ang katugma ng **manok**: **mangga** o **palayok**?
+4. Aling salita ang bubuo sa tugma: **mangga** o **palayok**?
+
+   > Tumilaok ang **manok**,
+   >
+   > kumulo ang ___.
 5. Basahin ang tugma. Aling dalawang salita ang magkatugma?
 
    > Umihip ang hangin,
@@ -108,7 +112,12 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 
 ## Self-check
 
-1. Alin ang katugma ng **kamay**: **tulay** o **kama**?
+1. Basahin ang tugma. Aling dalawang salita ang magkatugma?
+
+   > Ubos na ang tinapay,
+   >
+   > malinis ang kamay.
+
 2. Alin ang hindi katugma ng dalawa: **lapis**, **ipis**, **papel**?
 3. Magsabi ng isang salitang katugma ng **araw**.
 
@@ -124,7 +133,7 @@ ba**ka**, ba**to**. Magkaiba ang dulo. Hindi sila magkatugma.
 
 **Kaya mo na ba?**
 
-1. tulay
+1. tinapay at kamay
 2. papel
 3. Halimbawa: ilaw, sabaw, kalabaw
 
