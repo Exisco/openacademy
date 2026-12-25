@@ -49,7 +49,7 @@ const sampleB = renderLessonText('```picture\ncount mango 3\n```', 'en');
         <p class="masthead-lede">{words.lede}</p>
         <div class="masthead-actions">
           <a class="btn" href="#grades">{words.grade}</a>
-          <a class="btn btn-ghost" href="/teachers/">{words.teacher}</a>
+          <a class="btn btn-ghost" href={to('/help-review/')}>{words.teacher}</a>
         </div>
       </div>
       <a href={to('/lessons/which-has-more/')} lang="en" class="lesson block bg-white p-6 text-ink" data-reading="early">

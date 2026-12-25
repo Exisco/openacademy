@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
-import { approverTask, findingsFrom, firstTasks, judge, onlyVideoChanged, planOf, report, unitIds, verdict } from '../src/review/ai-check.ts';
+import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict } from '../src/review/ai-check.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -116,9 +116,9 @@ function before(path) {
   }
 }
 const worthReading = positionals.length ? changed : changed.filter((path) => {
-  if (!/^src\/content\/lessons\/.+\.md$/.test(path) || !existsSync(path)) return true;
+  if (!/^src\/content\/(lessons|exams)\//.test(path) || !existsSync(path)) return true;
   const old = before(path);
-  return old === undefined || !onlyVideoChanged(old, readFileSync(path, 'utf8'));
+  return old === undefined || !saysTheSame(old, readFileSync(path, 'utf8'));
 });
 const ids = unitIds(worthReading).filter((id) => existsSync(`src/content/lessons/${id}.md`) || existsSync(`src/content/exams/${id}.yaml`));
 const save = (event, body) => {

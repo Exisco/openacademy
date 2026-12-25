@@ -1,7 +1,6 @@
 ---
 import '../../styles/book.css';
 import Base from '../../layouts/Base.astro';
-import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
@@ -44,6 +43,10 @@ const fullBook = fullBooks[plan.id];
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
+/** A mathematics lesson starts with real things, so its video, which starts at the drawing, waits until after "1. Do it". */
+const videoAt = Math.max(0, parts.explanation.search(/^### 2\. Draw it$/m));
+const beforeVideo = renderLessonText(parts.explanation.slice(0, videoAt), plan.language);
+const afterVideo = renderLessonText(parts.explanation.slice(videoAt), plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
   ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Kailangan ng device na ito ng boses na Filipino para mabasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Huminto ang pagbasa nang malakas. Subukan ulit.' }
@@ -76,7 +79,9 @@ const reviewed = facts.review.status === 'approved';
       </div>
       <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube
+          ? <div class="lesson-text"><Fragment set:html={beforeVideo} /><LessonVideo id={facts.youtube} title={plan.title} language={plan.language} /><Fragment set:html={afterVideo} /></div>
+          : <div class="lesson-text" set:html={html(key)} />}</section>
       ))}
       <section class="lesson-part" data-step>
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>
@@ -89,9 +94,9 @@ const reviewed = facts.review.status === 'approved';
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
       </div>
       <div class="lesson-move no-print">
-        <button type="button" id="step-back" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
+        <button type="button" id="step-back" aria-keyshortcuts="ArrowLeft" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
         <button type="button" id="step-again" class="btn btn-ghost" hidden>{ui.again}</button>
-        <button type="button" id="step-next" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
+        <button type="button" id="step-next" aria-keyshortcuts="ArrowRight" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
         <button type="button" id="step-done" class="btn" hidden>{ui.close}</button>
       </div>
     </div>
@@ -117,7 +122,6 @@ const reviewed = facts.review.status === 'approved';
       <a class="link" href={to(`/help-review/#${level.id}`)}>{page.review}</a>
       <span>{page.account}</span>
     </p>
-    <Contribute compact level={level} />
     </div>
   </article>
 </Base>
