@@ -9,7 +9,7 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, lessonFile, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
 const help = `npm run video -- <command>
@@ -17,11 +17,12 @@ const help = `npm run video -- <command>
   login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
   upload <lesson> <video>    Upload a video as unlisted and made for kids, and add it to the lesson
+  publish <lesson>           Make the lesson's video public
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
   show <lesson>              Show the title and description that the video would get. Uploads nothing
 
-For example: npm run video -- upload which-has-more ~/Movies/which-has-more.mp4`;
+For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4`;
 
 const liveSite = 'https://openacademy.ian-09e.workers.dev';
 // site.ts needs Vite, which plain Node doesn't have, so read the name as text.
@@ -145,6 +146,16 @@ const commands = {
     console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
     if (video.privacy !== 'unlisted' || video.madeForKids !== true)
       console.log(`Check the video in YouTube Studio: it should be unlisted and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+  },
+
+  async publish(id) {
+    if (!id) throw new Stop('Name the lesson.');
+    const video = videoOf(readLesson(id).text);
+    if (!video) throw new Stop('This lesson has no video yet. Upload it first.');
+    const access = await signedIn();
+    await checkChannel(access);
+    await publishVideo(video, access);
+    console.log(`Public now: https://youtu.be/${video}`);
   },
 
   show(id) {

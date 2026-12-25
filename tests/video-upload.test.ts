@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
 const client = { id: 'an-id', secret: 'a-secret' };
@@ -64,15 +64,14 @@ describe('uploading', () => {
 
 describe('signing in', () => {
   const reply = (body: object, status?: number) => (async () => json(body, status)) as unknown as typeof fetch;
-  const scope = scopes.join(' ');
-  it('asks to upload and to read, and lets you pick another account', () => {
+  it('asks to manage videos, and lets you pick another account', () => {
     const asked = new URL(signInUrl(client, 'http://127.0.0.1:1234', 'state', 'challenge')).searchParams;
     expect(Object.fromEntries(asked)).toMatchObject({ scope, state: 'state', code_challenge_method: 'S256', access_type: 'offline', prompt: 'select_account consent' });
     expect(asked.has('client_secret')).toBe(false);
   });
-  it('needs the box ticked, and says when to sign in again', async () => {
+  it('needs that permission, and says when to sign in again', async () => {
     expect(await finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope, refresh_token: 'lasting' }))).toBe('lasting');
-    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: scopes[0], refresh_token: 'lasting' }))).rejects.toThrow('Both boxes');
+    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: 'openid', refresh_token: 'lasting' }))).rejects.toThrow('no permission');
     await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow('npm run video -- login');
   });
   it('takes only the file of a desktop client', () => {
@@ -108,6 +107,28 @@ describe('the thumbnail', () => {
     expect(asked).toMatch(/thumbnails\/set\?videoId=AbCdEfGh123$/);
     await expect(setThumbnail('AbCdEfGh123', video, 'token', answer(403, { error: { message: 'Forbidden' } }))).rejects.toThrow('youtube.com/verify');
     await expect(setThumbnail('AbCdEfGh123', new Uint8Array(2_000_001), 'token', answer(200, {}))).rejects.toThrow('2 MB');
+  });
+});
+
+describe('making a video public', () => {
+  const had = { privacyStatus: 'unlisted', embeddable: true, license: 'youtube', publicStatsViewable: true, madeForKids: true, uploadStatus: 'processed' };
+  const publish = async (...answers: Response[]) => {
+    const asked: RequestInit[] = [];
+    await publishVideo('AbCdEfGh123', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
+    return asked;
+  };
+  it('changes who can see it and keeps the rest, since YouTube resets what is left out', async () => {
+    const asked = await publish(json({ items: [{ status: had }] }), json({ status: { privacyStatus: 'public', selfDeclaredMadeForKids: true } }));
+    expect(asked[1].method).toBe('PUT');
+    expect(JSON.parse(asked[1].body as string)).toEqual({
+      id: 'AbCdEfGh123',
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: true, embeddable: true, license: 'youtube', publicStatsViewable: true },
+    });
+  });
+  it('says so when it did not work', async () => {
+    await expect(publish(json({ items: [] }))).rejects.toThrow('no video');
+    await expect(publish(json({ items: [{ status: had }] }), json({ status: had }))).rejects.toThrow('YouTube Studio');
+    await expect(publish(json({ error: { errors: [{ reason: 'insufficientPermissions' }] } }, 403))).rejects.toThrow('npm run video -- login');
   });
 });
 

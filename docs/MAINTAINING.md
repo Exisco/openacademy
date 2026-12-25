@@ -139,9 +139,10 @@ A person must watch each video before it goes up: see [Add a video to a lesson](
 npm run video -- show which-has-more                            # the title and description it would get
 npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
 npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4
+npm run video -- publish which-has-more                        # once the lesson's pull request is merged
 ```
 
-This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
+`upload` sends the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. After a person has watched the video and merged it, `publish` makes it public. YouTube allows 100 uploads a day.
 
 **Give it a thumbnail**, or YouTube picks a frame of the video:
 
@@ -159,11 +160,11 @@ The first command adds the title, the grade and Mulat, in the look for that age:
 3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Give the app a name and your email, and choose **External**.
 4. Under **Audience**, choose **Publish app**. While the app is in testing, Google ends your sign-in after 7 days.
 5. Under **Clients**, create a client of the type **Desktop app** and download its JSON file.
-6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the account and then the OpenAcademy channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick both boxes: one to upload, one to see which channel you picked.
+6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the account and then the OpenAcademy channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Allow it to manage your YouTube videos.
 
 Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
 
-The sign-in is saved in `~/.config/openacademy/youtube.json`. It can upload videos and look at that YouTube account, but not change or delete anything. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
 
 ## Turn on the AI check
 
