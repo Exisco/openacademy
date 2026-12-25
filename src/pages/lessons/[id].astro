@@ -1,7 +1,6 @@
 ---
 import '../../styles/book.css';
 import Base from '../../layouts/Base.astro';
-import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
@@ -117,7 +116,6 @@ const reviewed = facts.review.status === 'approved';
       <a class="link" href={to(`/help-review/#${level.id}`)}>{page.review}</a>
       <span>{page.account}</span>
     </p>
-    <Contribute compact level={level} />
     </div>
   </article>
 </Base>
