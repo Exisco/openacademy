@@ -266,6 +266,19 @@ console.log(JSON.stringify(out));
     expect(labels()).toEqual(['mistake', 'fix it']);
   });
 
+  it('also thanks a teacher for a correction they asked for, once it is on the site', () => {
+    send(form(sendBack, onlyLesson));
+    say('/approve', 20);
+    const profile = () => git(0, 'show', 'credit/issue-1:src/content/contributors/ana.yaml');
+    setState((s) => { s.pulls.push({ number: 40, state: 'closed', merged_at: null, closed_at: at(1), head: { ref: 'claude/review-1' }, changed: [paths.lesson] }); });
+    run();
+    expect(profile()).toBe('name: Teacher Ana');
+    setState((s) => { s.pulls[0].merged_at = at(1); });
+    run();
+    expect(profile()).toBe(`name: Teacher Ana\nhelped:\n  - lesson: count-to-100\n    part: lesson\n    did: asked-for-changes\n    date: ${at(10).slice(0, 10)}\n    issue: 1`);
+    expect(credited('lesson')).toBe(true);
+  });
+
   it('ignores a pull request from a fork, and one that a person closed stays closed', () => {
     setState((s) => s.pulls.push({ number: 41, state: 'open', head: { ref: 'fix', sha: 'nothing', repo: { full_name: 'other/r' } }, changed: [paths.lesson] }));
     send(form());

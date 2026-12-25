@@ -3,6 +3,8 @@
  * them, and what a correction may change. Anyone can write an issue, so nothing here trusts its words.
  * scripts/reviews.mjs is for the daily run, and scripts/approvals.mjs checks and announces its work.
  */
+import { parse, parseDocument } from 'yaml';
+import type { Helped } from '../contributors/format.ts';
 import type { PlannedLesson } from '../curriculum/catalogue.ts';
 import { pathOf, readForm, type Reviewer } from './approvals.ts';
 import { textToRead } from './text.ts';
@@ -69,6 +71,19 @@ export function fixProblems({ plan, paths, before, after }: { plan: PlannedLesso
       ...(status(now) === 'pending' && !/^ {2}reviewers:/m.test(now) ? [] : [`${path}: its words changed, so set its review back to "status: pending", without reviewers.`]),
     ];
   });
+}
+
+type Thanks = Omit<Helped, 'date'> & { date: string };
+/** A contributor's file that also thanks them for this. Entries that it already has are left out, because it may list each only once. */
+export function thank(file: string, entries: Thanks[]): string {
+  const key = (e: Thanks) => [e.lesson, e.part, e.did, e.date].join(' ');
+  const had = new Set(((parse(file).helped ?? []) as Thanks[]).map(key));
+  const added = entries.filter((e) => !had.has(key(e)));
+  if (!added.length) return file;
+  const person = parseDocument(file);
+  if (!had.size) person.set('helped', person.createNode([]));
+  for (const entry of added) person.addIn(['helped'], person.createNode(entry));
+  return person.toString({ lineWidth: 0, flowCollectionPadding: false });
 }
 
 /** The address of Cloudflare's preview of this commit. */
