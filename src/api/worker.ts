@@ -10,7 +10,7 @@ export interface Env {
   /** The built site. */
   ASSETS: { fetch: typeof fetch };
   DB: D1Database;
-  /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see README.md. */
+  /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see docs/MAINTAINING.md. */
   BETTER_AUTH_SECRET?: string;
   /** Lets us send email. */
   RESEND_API_KEY?: string;
