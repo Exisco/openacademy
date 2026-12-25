@@ -8,8 +8,9 @@
  * 2. "facts" checks accuracy and safety. "teaching" checks the other four areas.
  * 3. "approver" looks again at each thing that must be fixed, and drops the ones that are mistaken.
  */
-import { getLevel, type Language } from '../curriculum/levels.ts';
+import { getLevel, headingsFor, type Language } from '../curriculum/levels.ts';
 import { basisOf, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
+import { parts } from '../lessons/format.ts';
 import { renderPicture } from '../lessons/pictures.ts';
 import { areasEn } from './checklist.ts';
 
@@ -69,11 +70,13 @@ const describePictures = (text: string, language: Language) =>
 const about = ({ plans }: Unit) => {
   const level = getLevel(plans[0].level);
   const subject = subjects.find((s) => s.id === plans[0].subject)!;
+  const shown = headingsFor(level.reading, plans[0].language);
   return [
     `Grade: ${level.name}, ${level.ages}`,
     `Subject: ${subject.name}`,
     `Taught in: ${languages[plans[0].language]}`,
     ...plans.map((p) => `Lesson "${p.title}". It must teach: ${p.competency.text} ${basisOf(p)}`),
+    `The page shows other headings than the lesson file: ${parts.map((p) => `"${p.heading}" as "${shown[p.key]}"`).join(', ')}. The text may use either name.`,
   ].join('\n');
 };
 
