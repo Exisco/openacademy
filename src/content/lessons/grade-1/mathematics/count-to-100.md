@@ -5,7 +5,10 @@ materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
-  status: pending
+  status: approved
+  reviewers:
+    - id: ian
+      date: 2026-12-25
 ---
 
 ## Objective

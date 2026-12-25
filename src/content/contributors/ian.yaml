@@ -1,1 +1,7 @@
 name: Ian
+helped:
+  - lesson: count-to-100
+    part: lesson
+    did: asked-for-changes
+    date: 2026-12-25
+    issue: 82
