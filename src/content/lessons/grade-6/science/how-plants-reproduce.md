@@ -1,6 +1,6 @@
 ---
 plan: how-plants-reproduce
-minutes: 25
+minutes: 30
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -43,6 +43,8 @@ A plant grown this way is almost the same as its parent. Plants grown from seeds
 
 ## Worked examples
 
+### Example 1
+
 **A farmer wants more malunggay trees quickly. What can the farmer do?**
 
 Step 1: Think about the choices. Malunggay can grow from seeds or from cuttings.
@@ -51,9 +53,37 @@ Step 2: Compare them. A cutting already has a stem, so it often becomes a larger
 
 Step 3: Choose. The farmer can cut a healthy branch and plant it in moist soil. This is **vegetative propagation**.
 
+### Example 2
+
 **What happens to a squash plant if no bees visit its flowers?**
 
 Bees carry squash pollen from flower to flower. Without them, few flowers are pollinated, so few fruits and seeds form, unless a person moves the pollen by hand.
+
+### Example 3
+
+**Put these in order: a mango seed sprouts, a fly brings pollen to a mango flower, a fruit grows around the seed.**
+
+Which must happen before a seed can form? **Pollination.** So the fly comes first.
+
+1. A fly brings pollen to the flower. This is **pollination**.
+2. A fruit grows around the seed. This is **seed production**.
+3. The seed sprouts. This is **growth**.
+
+### Example 4
+
+**The bananas we buy have no hard seeds. How do farmers grow more banana plants?**
+
+Look for another part that can grow. Young shoots, called suckers, come up beside the parent plant.
+
+The farmer digs up a sucker and plants it somewhere else. This is **vegetative propagation**.
+
+### Example 5
+
+**Lolo's santan has a color he loves. He wants a new plant with the same color. Should he use a seed or a stem cutting?**
+
+A plant grown from a seed can differ from its parent. A plant grown from a part of the parent is almost the same.
+
+Lolo should use a **stem cutting**.
 
 ## Practice
 

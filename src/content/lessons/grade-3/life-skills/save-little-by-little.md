@@ -1,6 +1,6 @@
 ---
 plan: save-little-by-little
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -32,13 +32,48 @@ Small amounts add up. Some weeks you may save less, or nothing at all. That is a
 
 ## Worked examples
 
-Mira wants a storybook that costs 40 pesos. She can save 5 pesos each week. How many weeks will it take?
+### Example 1
+
+Mira wants a storybook that costs 40 pesos. She can save 5 pesos each week. **How many weeks will it take?**
 
 Count by 5s until you reach 40: 5, 10, 15, 20, 25, 30, 35, 40.
 
 That is 8 jumps. Mira will save for **8 weeks**.
 
 In the third week, Mira had nothing to save. Then it took 9 weeks. She still got her book.
+
+### Example 2
+
+Nico saves 10 pesos each week. **How much does he have after 6 weeks?**
+
+Count by 10s, one jump for each week: 10, 20, 30, 40, 50, 60.
+
+Nico has **60 pesos**.
+
+### Example 3
+
+Lea wants a cap that costs 54 pesos. She already has 24 pesos. **How much more does she need?**
+
+Subtract what she has from the price: 54 − 24 = 30.
+
+Lea needs **30 pesos** more.
+
+### Example 4
+
+Lea can save 6 pesos each week. **How many weeks until she has the 30 pesos she needs?**
+
+Count by 6s until you reach 30: 6, 12, 18, 24, 30.
+
+That is 5 jumps. It will take **5 weeks**.
+
+### Example 5
+
+A gift for Lola costs 30 pesos. Ben can save 3 pesos or 5 pesos each day. **Which plan is faster?**
+
+- 3 pesos each day: 30 ÷ 3 = 10 days
+- 5 pesos each day: 30 ÷ 5 = 6 days
+
+Saving **5 pesos each day** is faster by 4 days. But if 5 pesos is too much for Ben, the slower plan still gets him there.
 
 ## Practice
 

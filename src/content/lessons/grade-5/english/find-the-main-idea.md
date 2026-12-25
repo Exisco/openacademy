@@ -1,6 +1,6 @@
 ---
 plan: find-the-main-idea
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -33,6 +33,8 @@ The main idea is often in the first sentence, but not always.
 
 ## Worked examples
 
+### Example 1
+
 Read the paragraph.
 
 > Coconut trees are useful in many ways. People drink the water and eat the white meat of the fruit. The leaves can be woven into baskets and roofs. Even the husk is made into rope and mats.
@@ -44,6 +46,47 @@ Read the paragraph.
 **Main idea:** Coconut trees are useful in many ways.
 
 **Supporting details:** People drink the water and eat the meat. The leaves become baskets and roofs. The husk becomes rope and mats.
+
+### Example 2
+
+**The main idea can come last.** Read the paragraph.
+
+> The driver waits while an old woman climbs in. A student gives her his seat. Other passengers pass her fare to the front, hand to hand. On a jeepney, strangers often help one another.
+
+**What do most of the sentences say?** Each one shows someone helping.
+
+**Main idea:** On a jeepney, strangers often help one another. It is in the **last** sentence.
+
+### Example 3
+
+**One detail does not belong.** Read the paragraph.
+
+> Mangrove trees protect the coast. Their roots hold the soil in place. They slow down big waves. My uncle has a blue boat. The trees also give young fish a place to hide.
+
+**Main idea:** Mangrove trees protect the coast.
+
+**Which sentence does not support it?** "My uncle has a blue boat." It says nothing about what mangroves do.
+
+### Example 4
+
+**Is it a topic or a main idea?**
+
+- "Typhoons" is a **topic**. It is only one word, and it does not say anything about typhoons yet.
+- "Families can prepare for a typhoon before it arrives" is a **main idea**. It is a complete thought.
+
+To turn a topic into a main idea, ask, "What does the writer say about it?"
+
+### Example 5
+
+**Sometimes no sentence states the main idea.** Read the paragraph.
+
+> Rico packed his bag the night before. He was awake before the rooster crowed. He ate his breakfast standing up, and he looked at the clock again and again.
+
+**What is it about?** Rico, on the morning of a trip.
+
+**What do all the details show?** He can't wait to go.
+
+**Main idea:** Rico is excited to leave. We put it in our own words, because the writer only shows it.
 
 ## Practice
 

@@ -30,14 +30,14 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` holds the rules that still have to move there |
+| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page and `npm run admin` have moved |
 | Design system and product documents | `docs/` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-The teacher area isn't open yet, and says so. Asking to join, approving, joining with a code, logging in with a link that we email, and logging out work on Cloudflare. Drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
+The teacher area isn't open yet, and says so. Asking to join, approving, joining with a code, logging in with a link that we email, logging out, and saving drafts and sending them for review work on Cloudflare. Reading the lessons that teachers send, and the numbers page, don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Put the site online
 
@@ -90,7 +90,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. Teachers can't save a lesson until story 6.3 in [the plan](docs/PLAN.md) is done. The [privacy notice](#privacy-notice) must be ready too.
+Don't do this yet. Nobody can read or return a lesson that a teacher sends until story 6.4 in [the plan](docs/PLAN.md) is done. The [privacy notice](#privacy-notice) must be ready too.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
@@ -130,9 +130,11 @@ Nobody can create an account until you approve them.
 
 The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
 
+Drafts save as the teacher types, and open on any device they log in on. A page left open on another device can't write over newer work: it asks the teacher to reload. Once sent for review, a lesson is locked until you return it.
+
 To log in, a teacher types their email at `/teachers/#login` and opens the link we send. It works once, for 15 minutes. If our emails don't reach someone, run `npm run accounts -- login-link <email>` and send them the link it prints. That one works for one hour.
 
-Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands:
+Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands. They don't read the new database yet: that's story 6.4 in [the plan](docs/PLAN.md).
 
 | To | Run |
 | --- | --- |
@@ -142,7 +144,7 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 
 `collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
 
-1. Read the lesson, and check it has a topic in `src/curriculum/catalogue.ts`.
+1. Read the lesson. Check that it has a topic in `src/curriculum/catalogue.ts`, and [enough examples](#write-enough-examples).
 2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
 3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
 
@@ -151,6 +153,14 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
+
+### Write enough examples
+
+Every lesson has at least five worked examples, and `npm test` checks it. Give each one its own heading inside `## Worked examples`, numbered in order: `### Example 1`, or `### Halimbawa 1` in a Filipino lesson.
+
+- Go from simple to harder. End with a mistake to find, where it suits the lesson.
+- Use names, places and things that children in the Philippines know.
+- Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
 
 ### Review a lesson and its exam
 

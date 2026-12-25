@@ -1,6 +1,6 @@
 ---
 plan: teksto-at-karanasan
-minutes: 25
+minutes: 30
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -53,6 +53,8 @@ Hindi ka pa nakakita ng diwata, pero maaaring naramdaman mo na ang naramdaman ni
 
 ## Worked examples
 
+### Halimbawa 1
+
 Ganito iniugnay ni Karla ang isang pangyayari sa kaniyang karanasan.
 
 | Tanong | Sagot ni Karla |
@@ -64,6 +66,45 @@ Ganito iniugnay ni Karla ang isang pangyayari sa kaniyang karanasan.
 | Ano ang pagkakaiba? | May naligaw na kailangan niyang tulungan. Ako naman, may tulang kailangang bigkasin. |
 
 **Buong sagot:** "Tulad ni Titap, kinabahan din ako noong una akong bumigkas ng tula sa klase. Nanginginig ang boses ko, pero itinuloy ko."
+
+### Halimbawa 2
+
+**Pangyayari:** Naligaw ang bata at umiyak sa dilim.
+
+**Karanasan ni Jun:** Naligaw siya sa bagong paaralan.
+
+**Pagkakatulad:** Pareho silang natakot at nangailangan ng tulong.
+
+**Buong sagot:** "Tulad ng bata, natakot ako noong naligaw ako sa bagong paaralan. Sinamahan ako ng isang ate papunta sa silid namin."
+
+### Halimbawa 3
+
+**Pangyayari:** Natahimik ang mga hayop nang magtanong ang Diwata.
+
+**Karanasan ni Mia:** Nagtanong ang guro kung sino ang gustong mamuno sa pangkat. Walang nagtaas ng kamay.
+
+**Buong sagot:** "Tulad ng mga hayop, natahimik kami noong nagtanong ang guro. Gusto naming tumulong, pero nahihiya kami."
+
+Hindi kailangang si Titap ang piliin. Maaaring iugnay ang **sinumang tauhan** sa kuwento.
+
+### Halimbawa 4
+
+**Alin ang mas malinaw na pag-uugnay?**
+
+- A: "Nakakita na ako ng alitaptap sa probinsiya."
+- B: "Muntik na rin akong sumuko noong nag-aaral akong magbisikleta. Ilang beses akong natumba, pero sumubok akong muli."
+
+Ang sagot ay **B**. Iniugnay nito ang **naramdaman at ginawa** ni Titap. Sa A, ang kulisap lang ang pareho.
+
+### Halimbawa 5
+
+Basahin ang isa pang maikling teksto.
+
+> Nagtanim si Ramon ng buto. Araw-araw niya itong tinitingnan. Isang linggo na, pero wala pa ring tumutubo. Gusto na niyang hukayin ang buto. Kinabukasan, may lumabas na munting usbong.
+
+**Ano ang naramdaman ni Ramon?** Nainip siya.
+
+**Kailan ito nangyari sa akin?** "Tulad ni Ramon, nainip ako noong hinihintay ko ang pag-uwi ni Tatay. Tanong ako nang tanong kung anong oras na. Sulit ang paghihintay nang dumating siya."
 
 ## Practice
 

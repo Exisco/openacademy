@@ -1,6 +1,6 @@
 ---
 plan: how-tall-is-my-plant
-minutes: 25
+minutes: 30
 materials: "Paper, pencil and a ruler"
 author: mulat
 aiUse: drafted
@@ -38,15 +38,49 @@ How much did it grow from Week 1 to Week 2? **Subtract** the smaller height from
 
 ## Worked examples
 
-How much did the plant grow from Week 2 to Week 3?
+### Example 1
+
+**How much did Lito's plant grow from Week 2 to Week 3?**
 
 Week 3 is 15 cm. Week 2 is 9 cm.
 
 15 − 9 = 6. It grew **6 cm**.
 
-A plant is 12 cm tall. It grows 7 cm more. How tall is it now?
+### Example 2
+
+A plant is 12 cm tall. It grows 7 cm more. **How tall is it now?**
 
 It gets taller, so we **add**. 12 + 7 = 19. It is **19 cm** tall.
+
+### Example 3
+
+Look at Mia's plant.
+
+```picture
+grow 5 7
+```
+
+**How much did it grow?**
+
+Week 2 is 7 cm. Week 1 is 5 cm.
+
+7 − 5 = 2. It grew **2 cm**.
+
+### Example 4
+
+Ben's plant is 17 cm tall. Tess's plant is 11 cm tall. **How much taller is Ben's plant?**
+
+We compare, so we **subtract**. 17 − 11 = 6.
+
+Ben's plant is **6 cm taller**.
+
+### Example 5
+
+A plant was 10 cm tall. Now it is 18 cm tall. Leo adds: 10 + 18 = 28. He says, "It grew 28 cm!" **Is he right?**
+
+No. The plant is only 18 cm tall, so it cannot grow 28 cm. To find how much it grew, we **subtract**.
+
+18 − 10 = 8. It grew **8 cm**.
 
 ## Practice
 

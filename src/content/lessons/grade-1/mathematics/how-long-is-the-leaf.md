@@ -1,6 +1,6 @@
 ---
 plan: how-long-is-the-leaf
-minutes: 20
+minutes: 25
 materials: "Paper, pencil and about 12 bottle caps of the same size"
 author: mulat
 aiUse: drafted
@@ -37,7 +37,9 @@ Use caps of the **same size**.
 
 ## Worked examples
 
-Which leaf is longer?
+### Example 1
+
+**Which leaf is longer?**
 
 ```picture
 measure leaf 7 4
@@ -46,6 +48,54 @@ measure leaf 7 4
 Leaf A is 7 bottle caps long. Leaf B is 4 bottle caps long.
 
 7 is more than 4. **Leaf A is longer.** Leaf B is shorter.
+
+### Example 2
+
+**How long is this twig?**
+
+```picture
+measure twig 9
+```
+
+Count the caps: 1, 2, 3, 4, 5, 6, 7, 8, 9.
+
+The twig is **9 bottle caps long**.
+
+### Example 3
+
+**Which string bean is shorter?**
+
+```picture
+measure bean 10 6
+```
+
+Bean A is 10 bottle caps long. Bean B is 6 bottle caps long.
+
+6 is less than 10. **Bean B is shorter.**
+
+### Example 4
+
+**Which twig is the longest?**
+
+```picture
+measure twig 5 8 3
+```
+
+A is 5. B is 8. C is 3.
+
+8 is the most. **Twig B is the longest.** Twig C is the shortest.
+
+### Example 5
+
+Ben leaves gaps between his caps. He counts 7 caps. **Is that right?**
+
+No. The caps must touch. Ben tries again.
+
+```picture
+measure leaf 9
+```
+
+Now he counts 9. The leaf is **9 bottle caps long**.
 
 ## Practice
 

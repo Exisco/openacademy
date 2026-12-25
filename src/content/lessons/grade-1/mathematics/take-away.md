@@ -1,6 +1,6 @@
 ---
 plan: take-away
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -36,7 +36,9 @@ We say, "5 minus 2 equals 3." The sign **−** means take away.
 
 ## Worked examples
 
-Nanay has 8 eggs. She cooks 3. How many eggs are left?
+### Example 1
+
+Nanay has 8 eggs. She cooks 3. **How many eggs are left?**
 
 ```picture
 takeaway egg 8 3
@@ -47,6 +49,62 @@ Start with 8. Cross out 3. Count what is left: 1, 2, 3, 4, 5.
 **8 − 3 = 5**
 
 5 eggs are left.
+
+### Example 2
+
+Ben has 3 balls. 1 ball rolls away. **How many balls are left?**
+
+```picture
+takeaway ball 3 1
+```
+
+Count what is left: 1, 2.
+
+**3 − 1 = 2**
+
+2 balls are left.
+
+### Example 3
+
+Tatay has 7 fish. He gives away 2. **How many fish are left?**
+
+```picture
+takeaway fish 7 2
+```
+
+Count what is left: 1, 2, 3, 4, 5.
+
+**7 − 2 = 5**
+
+5 fish are left.
+
+### Example 4
+
+Mia has 9 mangoes. She gives away 6. **How many mangoes are left?**
+
+```picture
+takeaway mango 9 6
+```
+
+Count what is left: 1, 2, 3.
+
+**9 − 6 = 3**
+
+3 mangoes are left.
+
+### Example 5
+
+Ana has 4 star stickers. She uses all 4. **How many are left?**
+
+```picture
+takeaway star 4 4
+```
+
+Every star has a line. None are left.
+
+**4 − 4 = 0**
+
+0 means none.
 
 ## Practice
 

@@ -1,6 +1,6 @@
 ---
 plan: roots-and-shoots
-minutes: 20
+minutes: 25
 materials: "Paper, pencil and a small weed"
 author: mulat
 aiUse: drafted
@@ -40,7 +40,9 @@ The two systems work together. The leaves cannot make food without water from th
 
 ## Worked examples
 
-Pull out a small weed gently and shake off the soil. What do you see?
+### Example 1
+
+Pull out a small weed gently and shake off the soil. **What do you see?**
 
 **Step 1:** Find the line where the plant came out of the soil.
 
@@ -48,7 +50,36 @@ Pull out a small weed gently and shake off the soil. What do you see?
 
 **Step 3:** Look above the line. The stem and leaves are part of the shoot system.
 
-Why was the weed hard to pull? The **roots** were holding it in the soil.
+### Example 2
+
+**Why was the weed hard to pull?**
+
+Think about the job of each part. Which part holds the plant in the soil?
+
+The **roots** were holding it.
+
+### Example 3
+
+**We eat kamote and kangkong. Which parts of the plants are they?**
+
+- The kamote we dig up is a thick **root**. It stores food for the plant, so it belongs to the root system.
+- The kangkong we cook has **stems** and **leaves**. They belong to the shoot system.
+
+### Example 4
+
+A goat ate all the leaves of a young plant. The roots and stem are still there. **What problem does the plant have?**
+
+Leaves make food. Without them, the plant cannot make much food.
+
+It must use the food it has stored until **new leaves** grow. If it has too little, it may die.
+
+### Example 5
+
+A cut flower has no roots. In a jar of water, it stays fresh for a few days. **How does the water reach the petals?**
+
+The **stem** carries water up, even after it is cut.
+
+The flower does not live long, because it has lost its roots and most of its leaves.
 
 ## Practice
 

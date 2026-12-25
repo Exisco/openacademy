@@ -1,6 +1,6 @@
 ---
 plan: solid-liquid-gas
-minutes: 20
+minutes: 25
 materials: "Paper, pencil, a glass and water"
 author: mulat
 aiUse: drafted
@@ -32,11 +32,37 @@ You often cannot see a gas, but you can notice it. Air fills a ball, moves the l
 
 ## Worked examples
 
+### Example 1
+
 **Is water a solid, a liquid or a gas?** Pour the same water from a glass into a bowl.
 
 Its shape changes to fit the bowl, so it is not a solid. The amount of water stays the same, so it is not a gas. Water in a glass is a **liquid**.
 
-**What is inside a balloon?** The balloon's skin is a solid. The air inside spreads out to fill the whole balloon, so the air is a **gas**.
+### Example 2
+
+**What is inside a balloon?** The balloon's skin is a solid.
+
+The air inside spreads out to fill the whole balloon, so the air is a **gas**.
+
+### Example 3
+
+**Is honey a solid or a liquid?** It is thick, and it pours slowly.
+
+Wait a little while. The honey spreads and takes the shape of its jar. The amount stays the same. Honey is a **liquid**, even though it is slow.
+
+### Example 4
+
+**Is a towel a solid?** It is soft, and you can fold it.
+
+Put it in a pail. It does not flow and fill the bottom the way water does. It changes shape only when you fold or press it. A towel is a **solid**. A solid does not have to be hard.
+
+### Example 5
+
+**Find all three in the kitchen.** Water is boiling in a covered pot.
+
+- The pot keeps its own shape. It is a **solid**.
+- The hot water takes the shape of the pot. It is a **liquid**.
+- Steam fills the space under the lid. It is a **gas**.
 
 ## Practice
 
