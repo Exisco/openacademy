@@ -6,11 +6,12 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
+youtube: "r4nb2yLy4h4"
 ---
 
 ## Objective
 
-We will look at two groups and tell which has more.
+We will compare two numbers up to 20. We will tell which is more, which is less, or if they are equal.
 
 ## Prior knowledge
 
@@ -84,7 +85,7 @@ A has 7. B has 2. 7 is more than 2.
 
 ### Example 3
 
-**Which number of mangoes is less?**
+**Which has fewer mangoes?**
 
 **A**
 
@@ -98,7 +99,9 @@ count mango 5
 count mango 4
 ```
 
-A has 5. B has 4. We say 4 before 5. **4 is less.**
+A has 5. B has 4. We say 4 before 5. So 4 is less.
+
+**B has fewer.**
 
 ### Example 4
 
@@ -127,6 +130,14 @@ There are 3 stars. There are 3 balls. The number is the same.
 Count: 9, 10, 11, 12. We say 12 after 9.
 
 **12 is more.**
+
+### Example 6
+
+**Which is less, 14 or 17?**
+
+Count: 14, 15, 16, 17. We say 14 before 17.
+
+**14 is less.**
 
 ## Practice
 

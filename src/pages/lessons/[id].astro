@@ -4,6 +4,7 @@ import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
+import LessonVideo from '../../components/LessonVideo.astro';
 import Listen from '../../components/Listen.astro';
 import { speak } from '../../config/language';
 import { plannedLessons } from '../../curriculum/catalogue';
@@ -71,7 +72,7 @@ const reviewed = facts.review.status === 'approved';
       </div>
       <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part" data-step><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div><div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
       ))}
       <section class="lesson-part" data-step>
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>

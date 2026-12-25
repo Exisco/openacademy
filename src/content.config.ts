@@ -13,6 +13,8 @@ const lessons = defineCollection({
       plan: z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts'),
       minutes: z.number().int().min(10).max(30),
       materials: z.string().min(1),
+      /** The id at the end of a YouTube address, such as the part after "v=". Put it in quotes. */
+      youtube: z.string().regex(/^[\w-]{11}$/, 'Give only the 11 characters that name the video, not its address').optional(),
       ...credits,
     })
     .strict(),

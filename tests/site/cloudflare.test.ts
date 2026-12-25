@@ -18,7 +18,7 @@ const pages = ['/', '/grade-1/', first('lessons'), first('exams'), '/teachers/']
 it.each([...pages, '/no-such-page/'])('%s has the security settings', async (address) => {
   const { headers } = await get(address);
   const policy = headers.get('content-security-policy');
-  for (const rule of ["default-src 'self'", "script-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"])
+  for (const rule of ["default-src 'self'", "script-src 'self'", "connect-src 'self'", 'frame-src https://www.youtube-nocookie.com', "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"])
     expect(policy?.split('; ')).toContain(rule);
   expect(headers.get('x-content-type-options')).toBe('nosniff');
   expect(headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');

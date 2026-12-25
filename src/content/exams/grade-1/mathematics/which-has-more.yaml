@@ -125,11 +125,11 @@ concepts:
         choices: ["11", "20"]
         answer: "20"
         why: "When we count, we say 20 after 11. So 20 is more."
-      - ask: "Which number is the most?"
+      - ask: "Which number is more?"
         level: hard
-        choices: ["8", "18", "10"]
-        answer: "18"
-        why: "18 comes last when we count. So 18 is the most."
+        choices: ["19", "18"]
+        answer: "19"
+        why: "When we count, we say 19 after 18. So 19 is more."
       - ask: "Ana has 11 shells. Ben has 14 shells. Who has more?"
         level: hard
         choices: ["Ana", "Ben"]
@@ -150,11 +150,11 @@ concepts:
         choices: ["10", "3"]
         answer: "10"
         why: "When we count, we say 10 after 3."
-      - ask: "Which number is the most?"
+      - ask: "Which number is more?"
         level: hard
-        choices: ["9", "16", "19"]
-        answer: "19"
-        why: "When we count, we say 19 last."
+        choices: ["16", "17"]
+        answer: "17"
+        why: "When we count, we say 17 after 16. So 17 is more."
       - ask: "Mia has 15 seeds. Leo has 12 seeds. Who has more?"
         level: hard
         choices: ["Mia", "Leo"]
@@ -177,11 +177,11 @@ concepts:
         choices: ["7", "17"]
         answer: "7"
         why: "When we count, we say 7 before 17. So 7 is less."
-      - ask: "Which number is the least?"
+      - ask: "Which number is less?"
         level: hard
-        choices: ["14", "9", "6"]
-        answer: "6"
-        why: "6 comes first when we count. So 6 is the least."
+        choices: ["14", "13"]
+        answer: "13"
+        why: "When we count, we say 13 before 14. So 13 is less."
       - ask: "Lena reads 8 pages. Carlo reads 13 pages. Who reads less?"
         level: hard
         choices: ["Lena", "Carlo"]
@@ -202,11 +202,11 @@ concepts:
         choices: ["6", "9"]
         answer: "6"
         why: "When we count, we say 6 before 9."
-      - ask: "Which number is the least?"
+      - ask: "Which number is less?"
         level: hard
-        choices: ["13", "11", "17"]
+        choices: ["11", "12"]
         answer: "11"
-        why: "When we count, we say 11 first."
+        why: "When we count, we say 11 before 12. So 11 is less."
       - ask: "Ana reads 16 pages. Ben reads 14 pages. Who reads less?"
         level: hard
         choices: ["Ben", "Ana"]

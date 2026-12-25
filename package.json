@@ -21,6 +21,7 @@
     "accounts": "node scripts/accounts.mjs",
     "deploy": "npm test && npm run test:site && wrangler d1 migrations apply openacademy --remote && wrangler deploy",
     "undo": "wrangler rollback",
+    "video": "node scripts/video.mjs",
     "numbers": "wrangler d1 execute openacademy --remote --command \"SELECT * FROM lesson_counts ORDER BY id; SELECT * FROM exam_counts ORDER BY id\"",
     "next-lessons": "node scripts/next-lessons.mjs",
     "results": "astro build --silent && node scripts/results.mjs",

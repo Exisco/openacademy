@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML with Tailwind CSS. Tailwind is compiled ahead of time into a local stylesheet served alongside the page; no Tailwind Play CDN script or other third-party runtime, because public pages must stay under the weight budget and remain zero-rateable by telcos.
+Static HTML with Tailwind CSS. Tailwind is compiled ahead of time into a local stylesheet served alongside the page; no Tailwind Play CDN script or other third-party runtime, because public pages must stay under the weight budget and remain zero-rateable by telcos. One exception, chosen by the owner on 25 Dec 2026: lesson videos play from YouTube, and only after a tap, so no page contacts YouTube by itself.
 
 Hosting: Cloudflare, chosen by Ian on 23 December 2026, before any teacher account exists. The steps are in [CLOUDFLARE-MIGRATION.md](CLOUDFLARE-MIGRATION.md). The code still targets Firebase until those steps are done.
 
@@ -42,7 +42,7 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 
 ## Capabilities and Constraints
 
-- No login to browse, read, download or print. No learner accounts, no learner data (only totals of how often each lesson and exam is used), no AI chat for learners, no payments, no public comments, no ads or third-party tracking on public pages.
+- No login to browse, read, download or print. No learner accounts, no learner data (only totals of how often each lesson and exam is used), no AI chat for learners, no payments, no public comments, no ads or third-party tracking on public pages, except what YouTube itself adds once someone taps a lesson video (accepted by the owner, 25 Dec 2026).
 - Public pages: usable within 5 s on 3G on a low-end Android phone; under 300 KB excluding optional images; WCAG 2.2 AA; no app install; interface in English and Filipino at launch.
 - Teacher sign-up uses a personal email or mobile number; a DepEd email is never required.
 - Undecided (do not assume): open licence (CC BY-NC-SA 4.0 vs CC BY 4.0), the three pilot regional languages, whether the platform code is open-sourced, legal form of the non-profit, the offline learning platform targeted for compatibility.
