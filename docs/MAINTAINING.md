@@ -79,7 +79,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. The [privacy notice](#privacy-notice) must be ready first.
+The teacher area is on hold, because teachers review lessons on GitHub. If you open it later, the [privacy notice](#privacy-notice) must be ready first. The menu, the home page and the "Help build these lessons" part of other pages lead to `/help-review/`, so add links to `/teachers/` again.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 

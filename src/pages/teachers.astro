@@ -5,12 +5,13 @@ import { getLessons } from '../lessons/library';
 const published = (await getLessons()).map((l) => l.plan.id);
 const exams = (await getExams()).map((exam) => ({ id: exam.id, title: exam.title, level: exam.level }));
 ---
-<Base title="For teachers" description="Teachers: join with your invitation code and write lessons." noindex>
+<Base title="For teachers" description="Teachers: help us check our free lessons on GitHub." noindex>
   <div class="container-narrow py-10 md:py-14" id="teacher-app" data-published={JSON.stringify(published)} data-exams={JSON.stringify(exams)}>
-    <p role="status">Opening the teacher area</p>
-    <noscript>The teacher area needs JavaScript. The lessons don't.</noscript>
+    <h1 class="masthead-title">Help review our lessons</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">Every lesson is better after a teacher has read it. You review on GitHub, with a free account. Our guide shows you each step.</p>
+    <p class="mt-6 flex flex-wrap gap-3"><a class="btn" href="/help-review/">Review a lesson</a><a class="btn btn-ghost" href="/review-checklist/">See the checklist</a></p>
   </div>
-  <p class="container-narrow border-t border-rule py-6 text-ui"><a class="link" href="/help-review/">Review a lesson on GitHub</a>. <a class="link" href="/competencies/">See every competency for Grades 1 to 6</a>.</p>
+  <p class="container-narrow border-t border-rule py-6 text-ui"><a class="link" href="/competencies/">See every competency for Grades 1 to 6</a>.</p>
 </Base>
 <script>
   // For `npm run dev`: React's live reload must start first, or the page never opens. The built site leaves it out.
