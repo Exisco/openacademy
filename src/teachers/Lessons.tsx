@@ -27,7 +27,7 @@ export function Lessons({ teacher, drafts, unsaved, published }: { teacher: Teac
                     <li key={plan.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
                       <div>
                         <h3 className="font-display text-sub font-semibold" lang={plan.language}>{plan.title}</h3>
-                        <p className="mt-1 text-ui text-ink-3">{languageNames[plan.language]}{draft && (draft.status === 'submitted' ? '. Sent for review' : '. Draft started')}</p>
+                        <p className="mt-1 text-ui text-ink-3">{languageNames[plan.language]}{draft && (draft.status === 'submitted' ? '. Sent for review' : draft.note ? '. Returned with a note' : '. Draft started')}</p>
                       </div>
                       <a className={draft?.status === 'draft' ? 'btn' : 'btn btn-ghost'} href={`#write-${plan.id}`} aria-label={`${draft ? (draft.status === 'submitted' ? 'Read' : 'Continue') : 'Start'}: ${plan.title}`}>
                         {draft ? (draft.status === 'submitted' ? 'Read' : 'Continue') : 'Start'}
