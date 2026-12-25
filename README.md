@@ -173,6 +173,15 @@ npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4
 
 This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
 
+**Give it a thumbnail**, or YouTube picks a frame of the video:
+
+```sh
+npm run video -- thumbnail which-has-more scripts/thumbnail/which-has-more.html   # saves which-has-more-thumbnail.png
+npm run video -- use-thumbnail which-has-more which-has-more-thumbnail.png
+```
+
+The first command adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
+
 **Set it up once**, on your own computer:
 
 1. In [Google Cloud](https://console.cloud.google.com/projectcreate), create a project, such as "OpenAcademy videos".
