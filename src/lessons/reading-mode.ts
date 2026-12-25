@@ -5,7 +5,8 @@
  */
 import { hideRestOfPage } from './cover-page';
 import { closedSteps, openedStep } from './listen';
-import { count as addToTotal } from '../usage/count';
+import { rememberLesson } from '../exams/device-memory';
+import { countLesson } from '../usage/count';
 
 const article = document.querySelector<HTMLElement>('.lesson')!;
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -28,11 +29,12 @@ function countStep(last: boolean) {
   const lesson = article.dataset.lesson!;
   if (counted === 'nothing') {
     counted = 'started';
-    addToTotal('lesson', lesson, 'started');
+    countLesson(lesson, 'started');
   }
   if (last && counted === 'started') {
     counted = 'finished';
-    addToTotal('lesson', lesson, 'finished');
+    countLesson(lesson, 'finished');
+    rememberLesson(lesson, 'finished');
   }
 }
 
@@ -91,6 +93,9 @@ function close() {
   choose('full');
   if (history.state?.steps) history.back();
 }
+
+// pageshow also runs when a phone's Back button returns to a page it kept.
+addEventListener('pageshow', () => rememberLesson(article.dataset.lesson!, 'opened'));
 
 byId('modes').hidden = false;
 let remembered: string | null = null;

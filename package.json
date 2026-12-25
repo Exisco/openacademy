@@ -20,6 +20,7 @@
     "deploy": "npm test && npm run test:site && wrangler d1 migrations apply openacademy --remote && wrangler deploy",
     "undo": "wrangler rollback",
     "numbers": "wrangler d1 execute openacademy --remote --command \"SELECT * FROM lesson_counts ORDER BY id; SELECT * FROM exam_counts ORDER BY id\"",
+    "results": "astro build --silent && node scripts/results.mjs",
     "build:preview": "node scripts/make-preview.mjs"
   },
   "dependencies": {

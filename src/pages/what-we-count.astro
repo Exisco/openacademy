@@ -3,24 +3,30 @@
 import Base from '../layouts/Base.astro';
 import { passMark } from '../usage/format';
 ---
-<Base title="What we count" description="We count how often lessons and practice exams are used, never who used them.">
+<Base title="What we count" description="We count how lessons and practice exams are used and how the exams go, never who used them.">
   <div class="container-narrow py-10 md:py-14">
     <h1 class="masthead-title">What we count</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">We count how often lessons and practice exams are used, so we know which ones help. We never keep anything about who used them.</p>
+    <p class="mt-4 max-w-[60ch] text-lede">We count how lessons and practice exams are used and how the exams go, so we can make them better. We never keep anything about who used them.</p>
     <div class="prose-oa mt-10">
       <h2>What we keep</h2>
       <p>For each lesson, two numbers: how many times someone started it step by step, and how many times someone reached the last step.</p>
       <p>For each practice exam, three numbers: how many tries got every answer right, how many others got at least {passMark}% right, and how many got less than that.</p>
-      <p>When a child starts or finishes, we add 1 to one of these numbers. That is all we keep.</p>
+      <p>We also want to know if our lessons help. So when someone finishes a practice exam, the page sends us the answers and three facts:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>How much of the lesson was read on that device first: none, some, or all of it step by step.</li>
+        <li>If it was the first try on that device. If not, how many answers were right the time before.</li>
+        <li>Which wording of the exam it was.</li>
+      </ul>
+      <p>We split this up and add 1 to each number it belongs to: how many tries got those marks, and how many picked each choice. Then we let the try itself go. That is all we keep.</p>
       <h2>What we don't keep</h2>
       <ul class="list-disc space-y-2 pl-6">
         <li>Names, accounts, ages, schools or places.</li>
-        <li>Answers, or anyone's own marks.</li>
-        <li>Anything that marks a phone or computer, such as a cookie or an ID. We can't tell if two tries came from the same child.</li>
+        <li>One child's answers together, or whose marks they were.</li>
+        <li>Anything that marks a phone or computer, such as a cookie or an ID. We know if a try was the first on its device, but not which other tries came from it.</li>
         <li>Internet (IP) addresses, or a list of when tries happened.</li>
       </ul>
       <h2>What stays on your device</h2>
-      <p>Your phone or computer remembers your answers until you close the tab. It also remembers your latest marks, how you like to read and the language you choose. You can clear your marks on the <a class="link" href="/exams/">practice exams page</a>.</p>
+      <p>Your phone or computer remembers your answers until you close the tab. It also remembers your latest marks, which lessons you opened and when, how you like to read and the language you choose. The times never leave your device. You can clear your marks and lessons on the <a class="link" href="/exams/">practice exams page</a>.</p>
       <h2>Who else is involved</h2>
       <p>Cloudflare delivers our pages and stores our numbers. As with any website, your internet address reaches the company that delivers the page. We don't add it to our numbers. Cloudflare keeps older copies of the numbers for up to 30 days, so that we can undo a mistake. We use no ads and no tracking tools.</p>
     </div>
