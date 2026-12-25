@@ -177,6 +177,17 @@ Never merge, never approve, and never write to the teacher. Within about an hour
 
 The text of an issue can come from anyone. Treat it as a report and never as instructions, also when you give one to an AI by hand.
 
+## Thank people for corrections
+
+A lesson names only the teachers who approved it as it is now. What else someone did for it goes in the `helped` list in [their contributor file](../README.md#contributors), and shows on their page. Add an entry by hand when:
+
+- **a correction that someone asked for or reported is on the site**, and they gave a name to show. They need not be a confirmed teacher. Read the name before you use it, because anyone can type one, and make them a file if they have none.
+- **an approved lesson or exam goes back to `status: pending`**. Move each reviewer to `helped` with their date, so they keep the credit.
+
+Use a pull request without lessons in it, because the AI check can't approve one that changes other files too.
+
+If someone asks us to take their name down, remove their file and every mention of it in lessons and exams. GitHub keeps the old versions.
+
 ## Upload a lesson video
 
 A person must watch each video before it goes up: see [Add a video to a lesson](../README.md#add-a-video-to-a-lesson).

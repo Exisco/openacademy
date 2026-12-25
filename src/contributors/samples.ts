@@ -3,17 +3,22 @@
  * Only the preview builds them, at /samples/. Never move them into src/content.
  */
 import type { Contributor, Work } from './credits';
+import type { Helped } from './format';
 
-const person = (id: string, name: string): Contributor => ({ id, name, team: false, ai: false, href: `/samples/contributors/${id}/` });
+const person = (id: string, name: string, helped: Helped[] = []): Contributor => ({ id, name, helped, team: false, ai: false, href: `/samples/contributors/${id}/` });
 
 export const samplePeople = [
   person('sample-teacher-one', 'Sample Teacher One'),
-  person('sample-teacher-two', 'Sample Teacher Two'),
+  person('sample-teacher-two', 'Sample Teacher Two', [
+    { lesson: 'rhymes', part: 'lesson', did: 'asked-for-changes', date: new Date('2027-01-19') },
+    { lesson: 'plants', part: 'lesson', did: 'approved-earlier', date: new Date('2027-01-12') },
+  ]),
   person('sample-pen-name', 'Sample Pen Name'),
+  person('sample-parent', 'Sample Parent', [{ lesson: 'fractions', part: 'lesson', did: 'reported-a-mistake', date: new Date('2027-01-21') }]),
 ];
 
 const lesson = (id: string, title: string, level: string, subject: string, author: string, reviewers: [id: string, date: string][]): Work & { id: string } => ({
-  id, kind: 'lesson', title: `Sample lesson: ${title}`, language: 'en', level, subject, href: `/samples/lessons/${id}/`,
+  id, kind: 'lesson', lesson: id, title: `Sample lesson: ${title}`, language: 'en', level, subject, href: `/samples/lessons/${id}/`,
   credits: {
     author, aiUse: 'assisted',
     review: reviewers.length

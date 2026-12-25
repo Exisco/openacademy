@@ -48,8 +48,8 @@ body:
   - type: input
     id: public-name
     attributes:
-      label: The name to show if you approve
-      description: "It can be a pen name. People can still see your GitHub username on this page. | Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
+      label: The name to show on the site
+      description: "Shown when you approve, or when we make a change you asked for. It can be a pen name. People can still see your GitHub username on this page. | Lalabas kapag inaprobahan mo ito, o kapag nagawa na ang hiniling mong pagbabago. Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
   - type: checkboxes
     id: confirm
     attributes:
