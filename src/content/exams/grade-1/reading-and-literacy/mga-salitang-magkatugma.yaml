@@ -1,0 +1,134 @@
+plan: mga-salitang-magkatugma
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Hanapin ang katugma"
+    questions:
+      - ask: "Alin ang katugma ng **araw**?"
+        choices: ["bahay", "ulan", "ilaw"]
+        answer: "ilaw"
+        why: "Pareho ang dulo ng araw at ilaw: aw."
+      - ask: "Alin ang katugma ng **palay**?"
+        choices: ["gulay", "ulap", "tubig"]
+        answer: "gulay"
+        why: "Pareho ang dulo ng palay at gulay: ay."
+      - ask: "Alin ang katugma ng **dahon**?"
+        choices: ["kahon", "puno", "dagat"]
+        answer: "kahon"
+        why: "Pareho ang dulo ng dahon at kahon: on."
+      - ask: "Alin ang katugma ng **aso**?"
+        choices: ["baso", "mesa", "ahas"]
+        answer: "baso"
+        why: "Pareho ang dulo ng aso at baso: so."
+      - ask: "Alin ang katugma ng **bola**?"
+        choices: ["lobo", "bibe", "kola"]
+        answer: "kola"
+        why: "Pareho ang dulo ng bola at kola: la."
+      - ask: "Alin ang katugma ng **bulaklak**?"
+        choices: ["pakpak", "bulate", "bahay"]
+        answer: "pakpak"
+        why: "Pareho ang dulo ng bulaklak at pakpak: ak."
+      - ask: "Alin ang katugma ng **gulong**?"
+        choices: ["buhok", "gulay", "talong"]
+        answer: "talong"
+        why: "Pareho ang dulo ng gulong at talong: ong."
+      - ask: "Alin ang katugma ng **baboy**?"
+        choices: ["baka", "damit", "kahoy"]
+        answer: "kahoy"
+        why: "Pareho ang dulo ng baboy at kahoy: oy."
+      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Masarap ang tinapay,\n>\n> hinog na ang palay."
+        choices: ["masarap at hinog", "hinog at palay", "tinapay at palay"]
+        answer: "tinapay at palay"
+        why: "Pareho ang dulo ng tinapay at palay: ay."
+      - ask: "Basahin ang tugma. Aling dalawang salita ang magkatugma?\n\n> Naligo sa ulan,\n>\n> nadulas sa daan."
+        choices: ["ulan at daan", "naligo at daan", "nadulas at ulan"]
+        answer: "ulan at daan"
+        why: "Pareho ang dulo ng ulan at daan: an."
+  - name: "Alin ang naiiba?"
+    questions:
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["mais", "kamatis", "papel"]
+        answer: "papel"
+        why: "Ang kamatis at mais ay nagtatapos sa is. Iba ang papel."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["balon", "damit", "talon"]
+        answer: "damit"
+        why: "Ang talon at balon ay nagtatapos sa on. Iba ang damit."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["pinto", "kamay", "kulay"]
+        answer: "pinto"
+        why: "Ang kulay at kamay ay nagtatapos sa ay. Iba ang pinto."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["sapatos", "kalabaw", "sabaw"]
+        answer: "sapatos"
+        why: "Ang sabaw at kalabaw ay nagtatapos sa aw. Iba ang sapatos."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["buwan", "ulan", "bulaklak"]
+        answer: "bulaklak"
+        why: "Ang ulan at buwan ay nagtatapos sa an. Iba ang bulaklak."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["buhok", "salamin", "ngipin"]
+        answer: "buhok"
+        why: "Ang salamin at ngipin ay nagtatapos sa in. Iba ang buhok."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["saging", "sabon", "singsing"]
+        answer: "sabon"
+        why: "Ang saging at singsing ay nagtatapos sa ing. Iba ang sabon."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["mesa", "kahoy", "apoy"]
+        answer: "mesa"
+        why: "Ang apoy at kahoy ay nagtatapos sa oy. Iba ang mesa."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["bubong", "ilong", "sanga"]
+        answer: "sanga"
+        why: "Ang bubong at ilong ay nagtatapos sa ong. Iba ang sanga."
+      - ask: "Alin ang **hindi** katugma ng dalawa?"
+        choices: ["isda", "bulaklak", "pakpak"]
+        answer: "isda"
+        why: "Ang pakpak at bulaklak ay nagtatapos sa ak. Iba ang isda."
+  - name: "Buuin ang tugma"
+    questions:
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Tumatakbo ang **aso**,\n>\n> natumba ang ___."
+        choices: ["baso", "tubig", "gatas"]
+        answer: "baso"
+        why: "Magkatugma ang aso at baso."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Nahulog ang **dahon**,\n>\n> pumasok sa ___."
+        choices: ["bahay", "kahon", "sapatos"]
+        answer: "kahon"
+        why: "Magkatugma ang dahon at kahon."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Mainit ang **sabaw**,\n>\n> maliwanag ang ___."
+        choices: ["buwan", "apoy", "ilaw"]
+        answer: "ilaw"
+        why: "Magkatugma ang sabaw at ilaw."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Umuwi na sa **bahay**,\n>\n> naghugas ng ___."
+        choices: ["baso", "plato", "kamay"]
+        answer: "kamay"
+        why: "Magkatugma ang bahay at kamay."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Maliwanag ang **buwan**,\n>\n> wala nang ___."
+        choices: ["ulap", "ulan", "hangin"]
+        answer: "ulan"
+        why: "Magkatugma ang buwan at ulan."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Ubos na ang **mais**,\n>\n> kunin ang ___."
+        choices: ["tubig", "plato", "walis"]
+        answer: "walis"
+        why: "Magkatugma ang mais at walis."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Umiikot ang **gulong**,\n>\n> nadaanan ang ___."
+        choices: ["talong", "plato", "bola"]
+        answer: "talong"
+        why: "Magkatugma ang gulong at talong."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Umakyat sa **bundok**,\n>\n> may dalang ___."
+        choices: ["palayok", "payong", "tubig"]
+        answer: "palayok"
+        why: "Magkatugma ang bundok at palayok."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Nagdala ng **kahoy**,\n>\n> si Nanay ang nagsindi ng ___."
+        choices: ["ilaw", "kandila", "apoy"]
+        answer: "apoy"
+        why: "Magkatugma ang kahoy at apoy."
+      - ask: "Aling salita ang bubuo sa tugma?\n\n> Nakasabit ang **payong**,\n>\n> tumutulo ang ___."
+        choices: ["bubong", "kisame", "gripo"]
+        answer: "bubong"
+        why: "Magkatugma ang payong at bubong."
