@@ -1,0 +1,134 @@
+plan: tunog-ng-alpabeto
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ang unang tunog"
+    questions:
+      - ask: "Ano ang unang tunog ng **mesa**?"
+        choices: ["/s/", "/m/", "/a/"]
+        answer: "/m/"
+        why: "Sabihin nang mabagal: m-e-s-a. Ang una ay /m/."
+      - ask: "Ano ang unang tunog ng **langka**?"
+        choices: ["/n/", "/k/", "/l/"]
+        answer: "/l/"
+        why: "Sabihin nang mabagal: l-ang-ka. Ang una ay /l/."
+      - ask: "Ano ang unang tunog ng **nguso**?"
+        choices: ["/ng/", "/n/", "/g/"]
+        answer: "/ng/"
+        why: "Isang titik ang NG. Ang tunog nito ay /ng/."
+      - ask: "Ano ang unang tunog ng **isda**?"
+        choices: ["/s/", "/d/", "/i/"]
+        answer: "/i/"
+        why: "Ang isda ay nagsisimula sa patinig na /i/."
+      - ask: "Aling salita ang nagsisimula sa **/t/**?"
+        choices: ["damit", "tulay", "puno"]
+        answer: "tulay"
+        why: "Tulay: ang unang tunog ay /t/."
+      - ask: "Aling salita ang nagsisimula sa **/k/**?"
+        choices: ["kuting", "gatas", "susi"]
+        answer: "kuting"
+        why: "Kuting: ang unang tunog ay /k/."
+      - ask: "Aling salita ang nagsisimula sa **/u/**?"
+        choices: ["araw", "unan", "itlog"]
+        answer: "unan"
+        why: "Unan: ang unang tunog ay /u/."
+      - ask: "Aling salita ang nagsisimula sa **/ng/**?"
+        choices: ["ngayon", "nanay", "gulay"]
+        answer: "ngayon"
+        why: "Ngayon: ang unang tunog ay /ng/."
+      - ask: "Ano ang unang tunog ng **puno**?"
+        choices: ["/b/", "/n/", "/p/"]
+        answer: "/p/"
+        why: "Sabihin nang mabagal: p-u-n-o. Ang una ay /p/."
+      - ask: "Aling salita ang nagsisimula sa **/h/**?"
+        choices: ["hangin", "ngipin", "araw"]
+        answer: "hangin"
+        why: "Hangin: ang unang tunog ay /h/."
+  - name: "Ang huling tunog"
+    questions:
+      - ask: "Ano ang huling tunog ng **walis**?"
+        choices: ["/l/", "/w/", "/s/"]
+        answer: "/s/"
+        why: "Sabihin nang mabagal: w-a-l-i-s. Ang huli ay /s/."
+      - ask: "Ano ang huling tunog ng **ilong**?"
+        choices: ["/n/", "/ng/", "/l/"]
+        answer: "/ng/"
+        why: "Isang titik ang NG. Ang huling tunog ng ilong ay /ng/."
+      - ask: "Ano ang huling tunog ng **itlog**?"
+        choices: ["/l/", "/g/", "/t/"]
+        answer: "/g/"
+        why: "Sabihin nang mabagal: it-log. Ang huli ay /g/."
+      - ask: "Ano ang huling tunog ng **buwan**?"
+        choices: ["/w/", "/b/", "/n/"]
+        answer: "/n/"
+        why: "Sabihin nang mabagal: bu-wan. Ang huli ay /n/."
+      - ask: "Aling salita ang nagtatapos sa **/k/**?"
+        choices: ["manok", "damit", "dagat"]
+        answer: "manok"
+        why: "Manok: ang huling tunog ay /k/."
+      - ask: "Aling salita ang nagtatapos sa **/t/**?"
+        choices: ["itlog", "papel", "damit"]
+        answer: "damit"
+        why: "Damit: ang huling tunog ay /t/."
+      - ask: "Aling salita ang nagtatapos sa **/ng/**?"
+        choices: ["ngipin", "talong", "dahon"]
+        answer: "talong"
+        why: "Talong: ang huling tunog ay /ng/."
+      - ask: "Aling salita ang nagtatapos sa **/l/**?"
+        choices: ["papel", "lapis", "sabon"]
+        answer: "papel"
+        why: "Papel: ang huling tunog ay /l/."
+      - ask: "Ano ang huling tunog ng **sarap**?"
+        choices: ["/s/", "/p/", "/r/"]
+        answer: "/p/"
+        why: "Magdidikit ang mga labi mo sa dulo ng sarap. Ang huli ay /p/."
+      - ask: "Aling salita ang nagtatapos sa **/m/**?"
+        choices: ["itim", "itlog", "pinto"]
+        answer: "itim"
+        why: "Itim: ang huling tunog ay /m/."
+  - name: "Titik at tunog"
+    questions:
+      - ask: "Ilan ang titik sa Alpabetong Filipino?"
+        choices: ["26", "20", "28"]
+        answer: "28"
+        why: "May 28 titik ang Alpabetong Filipino, kasama ang Ñ at NG."
+      - ask: "Ano ang tunog ng titik na **B**?"
+        choices: ["/b/", "/d/", "/p/"]
+        answer: "/b/"
+        why: "Ang titik na B ay may tunog na /b/, gaya ng simula ng bahay."
+      - ask: "Ano ang tunog ng titik na **S**?"
+        choices: ["/k/", "/t/", "/s/"]
+        answer: "/s/"
+        why: "Ang titik na S ay may tunog na /s/, gaya ng simula ng susi."
+      - ask: "Aling titik ang may tunog na **/m/**?"
+        choices: ["N", "M", "W"]
+        answer: "M"
+        why: "Ang M ay may tunog na /m/, gaya ng simula ng mangga."
+      - ask: "Aling titik ang may tunog na **/a/**?"
+        choices: ["E", "A", "O"]
+        answer: "A"
+        why: "Ang A ay may tunog na /a/, gaya ng simula ng araw."
+      - ask: "Alin ang isang titik kahit dalawa ang guhit nito?"
+        choices: ["TS", "PL", "NG"]
+        answer: "NG"
+        why: "Ang NG ay isang titik sa Alpabetong Filipino. Isa rin ang tunog nito."
+      - ask: "Aling titik ang madalas makita sa mga pangalan at hiram na salita?"
+        choices: ["Z", "B", "L"]
+        answer: "Z"
+        why: "Kasama ang Z sa mga titik na C, F, J, Ñ, Q, V, X at Z."
+      - ask: "Ang pangalan ng titik na ito ay \"em\". Ano ang **tunog** nito?"
+        choices: ["/n/", "/e/", "/m/"]
+        answer: "/m/"
+        why: "Ang \"em\" ay pangalan ng M. Ang tunog nito ay /m/."
+      - ask: "Ano ang tunog ng titik na **K**?"
+        choices: ["/g/", "/k/", "/t/"]
+        answer: "/k/"
+        why: "Ang titik na K ay may tunog na /k/, gaya ng simula ng kamay."
+      - ask: "Aling titik ang may tunog na **/l/**?"
+        choices: ["L", "R", "T"]
+        answer: "L"
+        why: "Ang L ay may tunog na /l/, gaya ng simula ng lapis."

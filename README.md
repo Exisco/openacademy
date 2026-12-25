@@ -146,6 +146,12 @@ Nothing a teacher writes appears on the site by itself. Lessons sent for review 
 2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
 3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
 
+### Write the next lessons
+
+The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
+
+A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
+
 ### Review a lesson and its exam
 
 Every reviewer uses the same one-page checklist, at `/review-checklist/` (`src/pages/review-checklist.astro`). Choose a teacher who knows the grade, subject and language, and who isn't the writer or from the writer's school.

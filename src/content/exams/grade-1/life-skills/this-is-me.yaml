@@ -1,0 +1,134 @@
+plan: this-is-me
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Things about me"
+    questions:
+      - ask: "Nilo is six years old. What does **six** tell us?"
+        choices: ["His name", "His age", "His birthday"]
+        answer: "His age"
+        why: "His age is how many years old he is."
+      - ask: "Aya says, \"I like to sing.\" What is she telling?"
+        choices: ["Where she lives", "How old she is", "What she likes"]
+        answer: "What she likes"
+        why: "She likes to sing. That is something she likes."
+      - ask: "Which one tells your **name**?"
+        choices: ["\"I am Nilo.\"", "\"I am six.\"", "\"I like fish.\""]
+        answer: "\"I am Nilo.\""
+        why: "\"I am Nilo\" tells his name."
+      - ask: "Which one tells your **age**?"
+        choices: ["\"I am Aya.\"", "\"I live with Lola.\"", "\"I am six years old.\""]
+        answer: "\"I am six years old.\""
+        why: "Your age is how many years old you are."
+      - ask: "Which one tells about your **family**?"
+        choices: ["\"I like to draw.\"", "\"I live with my mother and Lola.\"", "\"I am seven years old.\""]
+        answer: "\"I live with my mother and Lola.\""
+        why: "Mother and Lola are family."
+      - ask: "What day were you born? What do we call that day?"
+        choices: ["Your birthday", "Your address", "Your name"]
+        answer: "Your birthday"
+        why: "The day you were born is your birthday."
+      - ask: "What is an **address**?"
+        choices: ["What you like", "Where you live", "How old you are"]
+        answer: "Where you live"
+        why: "Your address tells where you live."
+      - ask: "In the story, who says, \"I like fish too!\""
+        choices: ["Aya", "Teacher Rosa", "Nilo"]
+        answer: "Aya"
+        why: "Aya says it. She likes fish, just like Nilo."
+      - ask: "Which one tells **what you like**?"
+        choices: ["\"I am Ben.\"", "\"I am six.\"", "\"I love mangoes.\""]
+        answer: "\"I love mangoes.\""
+        why: "You love mangoes, so that is something you like."
+      - ask: "Which one is about **you**?"
+        choices: ["Your name and your age", "The color of the sky", "The number of trees"]
+        answer: "Your name and your age"
+        why: "Your name and your age tell about you."
+  - name: "Being confident"
+    questions:
+      - ask: "What does **confidence** mean?"
+        choices: ["You never feel shy", "You are the loudest", "You trust yourself and try"]
+        answer: "You trust yourself and try"
+        why: "You can feel shy and still try. That is confidence."
+      - ask: "In the story, why does Nilo's tummy feel funny?"
+        choices: ["He ate too much", "He sees many new faces", "He is sleepy"]
+        answer: "He sees many new faces"
+        why: "It is the first day of school, and Nilo sees many new faces. Many children feel this way."
+      - ask: "You feel shy. What can help you?"
+        choices: ["Cover your ears", "Take a big breath", "Go home"]
+        answer: "Take a big breath"
+        why: "A big breath helps you feel calm. Then you can try."
+      - ask: "Ben says his name in a small voice. What is true?"
+        choices: ["He should not try again", "He did it wrong", "He tried, and that is good"]
+        answer: "He tried, and that is good"
+        why: "A small voice is all right. Ben tried!"
+      - ask: "What is a good way to meet a new classmate?"
+        choices: ["Say hello and tell your name", "Take her pencil", "Look away and say nothing"]
+        answer: "Say hello and tell your name"
+        why: "Saying hello and your name helps you make a friend."
+      - ask: "Aya's classmate forgets a word. What should Aya do?"
+        choices: ["Laugh at him", "Shout the word", "Wait and listen"]
+        answer: "Wait and listen"
+        why: "Waiting and listening is kind. It helps him try again."
+      - ask: "Nilo tells what he likes. Aya likes it too. What happens?"
+        choices: ["They get lost", "They become friends", "They go to sleep"]
+        answer: "They become friends"
+        why: "Telling about yourself can help you find a friend."
+      - ask: "It is your turn to tell about yourself. What do you do?"
+        choices: ["Stand up and try", "Hide under the table", "Leave the room"]
+        answer: "Stand up and try"
+        why: "You trust yourself and try, even when you feel shy."
+      - ask: "You say a wrong word. What can you do?"
+        choices: ["Stop talking all day", "Smile and try again", "Blame a friend"]
+        answer: "Smile and try again"
+        why: "Everyone says a wrong word sometimes. You can try again."
+      - ask: "What can you say to yourself when you feel shy?"
+        choices: ["\"I can try!\"", "\"I am bad.\"", "\"No one likes me.\""]
+        answer: "\"I can try!\""
+        why: "Kind words help you trust yourself."
+  - name: "Who can I tell?"
+    questions:
+      - ask: "Someone you don't know asks which house is yours. What do you do?"
+        choices: ["Point to your house", "Walk home with them", "Don't answer, and tell a grown-up you trust"]
+        answer: "Don't answer, and tell a grown-up you trust"
+        why: "Keep your address for people who help you stay safe."
+      - ask: "You can't find your mother at the fiesta. Who can help you?"
+        choices: ["A police officer", "No one", "A small baby"]
+        answer: "A police officer"
+        why: "A police officer or a guard can help you find your family."
+      - ask: "You are lost. What should you tell the police officer?"
+        choices: ["Your favorite color", "A funny story", "Your name and your parent's name"]
+        answer: "Your name and your parent's name"
+        why: "Your names help the police officer find your family."
+      - ask: "What can you tell a new classmate?"
+        choices: ["A secret about your friend", "Your name and what you like", "That you don't want friends"]
+        answer: "Your name and what you like"
+        why: "Your name and what you like help you make friends."
+      - ask: "Your teacher asks for your address, so she can help you get home. What do you do?"
+        choices: ["Run away", "Tell her", "Tell her a wrong one"]
+        answer: "Tell her"
+        why: "Your teacher is a grown-up who helps you stay safe."
+      - ask: "A stranger asks Ben too many questions. Is it Ben's fault?"
+        choices: ["Yes. Ben was bad", "Yes. Ben was too quiet", "No. Ben did nothing wrong"]
+        answer: "No. Ben did nothing wrong"
+        why: "It is not Ben's fault. He should tell a grown-up he trusts."
+      - ask: "A stranger says, \"Tell me your address. Don't tell your mother.\" What do you do?"
+        choices: ["Go and tell your mother", "Keep it a secret", "Tell him your address"]
+        answer: "Go and tell your mother"
+        why: "Always tell a grown-up you trust when someone asks you to keep a secret like that."
+      - ask: "Who should know where you live?"
+        choices: ["Everyone in the market", "A stranger on the road", "Your parents"]
+        answer: "Your parents"
+        why: "Your parents take care of you and keep you safe."
+      - ask: "A friend doesn't want to tell her age. What do you do?"
+        choices: ["Ask again and again", "Say that it is all right", "Laugh at her"]
+        answer: "Say that it is all right"
+        why: "Everyone can choose what to tell. Being kind helps her feel safe."
+      - ask: "Someone you don't know calls you by your name. He says, \"Come with me.\" What do you do?"
+        choices: ["Stay, and tell a grown-up you trust", "Go, because he knows your name", "Go, but walk slowly"]
+        answer: "Stay, and tell a grown-up you trust"
+        why: "Knowing your name does not make someone safe. Stay and tell a grown-up you trust."
