@@ -28,16 +28,16 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
-| Teacher area | `src/teachers/` |
+| Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `firestore.rules` |
+| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` holds the rules that still have to move there |
 | Design system and product documents | `docs/` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
 
-The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
+The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-Teacher accounts are not live yet. Their code still speaks to Firebase, which `public/_headers` blocks, and it moves to Cloudflare in the later phases of [the plan](docs/CLOUDFLARE-MIGRATION.md). Until then the teacher area says that it isn't open. A finished lesson is a file in this repository.
+The teacher area isn't open yet, and says so. Logging in with a link that we email, and logging out, work on Cloudflare. Joining, drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Put the site online
 
@@ -88,6 +88,35 @@ npx wrangler d1 time-travel restore openacademy --timestamp=2027-01-15T08:00:00+
 
 A restore also takes the tables back. Roll the site back first, to a version from before that moment.
 
+## Open the teacher area
+
+Don't do this yet. Teachers can't join or save a lesson until stories 5.3 and 6.3 in [the plan](docs/PLAN.md) are done, and until 5.4 a script can use up the day's emails. The [privacy notice](#privacy-notice) must be ready too.
+
+People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
+
+1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
+2. In `wrangler.jsonc`, change `EMAIL_FROM` to an address at that domain, and merge it. With Resend's test address, emails reach only the owner of the Resend account.
+3. In Resend, create an API key with **Sending access** to that domain only.
+4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
+5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
+6. Run `openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET`. The teacher area opens at once. Nobody needs to know this secret, so don't save it anywhere.
+7. Open the link from step 5 within an hour. Then log out, and ask for a link at `/teachers/#login` to check that emails arrive.
+
+Cloudflare's free plan allows 10 ms of computing time for each request. Check under the Worker's **Metrics** that logins stay below it, because nobody has measured them there yet.
+
+To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
+
+To try it on your computer, put `BETTER_AUTH_SECRET=` and any 32 characters in a file named `.dev.vars`, then:
+
+```sh
+npm run build
+npx wrangler d1 migrations apply openacademy --local
+npm run accounts -- approver you@example.com "Your Name" --local --site http://localhost:8787
+npx wrangler dev
+```
+
+Without a Resend key, nothing is emailed from your computer. Login links show in the window that runs `wrangler dev`.
+
 ## Run it day to day
 
 This works once teacher accounts are live. Until then, try it on sample data.
@@ -96,10 +125,12 @@ Nobody can create an account until you approve them.
 
 1. A teacher asks for an invitation on the site.
 2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**.
-3. **Email the code** opens a ready message in your own mail app. The site sends no email itself.
+3. **Email the code** opens a ready message in your own mail app. The site itself emails only login links.
 4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
 
 The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
+
+To log in, a teacher types their email at `/teachers/#login` and opens the link we send. It works once, for 15 minutes. If our emails don't reach someone, run `npm run accounts -- login-link <email>` and send them the link it prints. That one works for one hour.
 
 Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands:
 
@@ -214,7 +245,7 @@ The language a reader picks is kept on their device only.
 npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
-npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, and the totals
+npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
 npm run test:undo    # the last release still works if this one is undone
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```

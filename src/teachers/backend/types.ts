@@ -46,6 +46,15 @@ export type Session =
   | { state: 'approver'; email: string }
   | { state: 'signed-in'; teacher: Teacher };
 
+/** What the server says. 'closed' until the owner opens the teacher area. */
+export type SessionAnswer = Exclude<Session, { state: 'loading' }> | { state: 'closed' };
+
+export interface ApprovalLists {
+  requests: WaitingRequest[];
+  invites: Invite[];
+  teachers: Teacher[];
+}
+
 export interface Draft {
   planId: string;
   status: 'draft' | 'submitted';
@@ -59,11 +68,13 @@ export interface Draft {
 export interface Backend {
   requestInvite(request: InviteRequest): Promise<void>;
   watchSession(onChange: (session: Session) => void): () => void;
-  signUp(input: Profile & { code: string; email: string; password: string }): Promise<void>;
+  signUp(input: Profile & { code: string; email: string }): Promise<void>;
   useInvite(input: Profile & { code: string }): Promise<void>;
-  logIn(email: string, password: string): Promise<void>;
+  /** Emails a link that logs them in. Says nothing about whether the email has an account. */
+  askForLink(email: string): Promise<void>;
+  /** With the token from that link. */
+  logIn(token: string): Promise<void>;
   logOut(): Promise<void>;
-  resetPassword(email: string): Promise<void>;
   listDrafts(): Promise<Draft[]>;
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
@@ -71,9 +82,9 @@ export interface Backend {
   readCounts<K extends Kind>(kind: K, ids: string[]): Promise<Record<string, Counts<K>>>;
 }
 
-/** Only an approver can use these; firestore.rules refuses everyone else. */
+/** Only an approver can use these; the server refuses everyone else. */
 export interface Approvals {
-  list(): Promise<{ requests: WaitingRequest[]; invites: Invite[]; teachers: Teacher[] }>;
+  list(): Promise<ApprovalLists>;
   approve(request: WaitingRequest): Promise<void>;
   decline(requestId: string): Promise<void>;
   cancelInvite(code: string): Promise<void>;

@@ -85,7 +85,7 @@ These stories assume Cloudflare. The screens exist and work on sample data, so m
 | No. | Story | Done when | Status | Waits on |
 | --- | --- | --- | --- | --- |
 | 5.1 | As the owner, I see real totals of lessons and exams used. | The database exists, and a finished exam adds 1 to one total. No record of a visitor is kept. | Waiting | 1.4 |
-| 5.2 | As a teacher, I can log in, log out and reset my password. | All three work with real accounts, and a paused teacher can't change anything. | Waiting | 5.1 |
+| 5.2 | As a teacher, I can log in with an emailed link, and log out. | Both work with real accounts, and a paused teacher can't change anything. | Waiting | 5.1 |
 | 5.3 | As an approver, I decide who joins. | Request, approval, code and sign-up work with real accounts. Used, expired and someone else's codes are refused. Every join rule tested today has a passing test. | Waiting | 5.2 |
 | 5.4 | As the owner, I am protected from floods of fake requests and password guessing. | Repeated requests, codes and logins from one source are slowed, and the tests prove it. | Waiting | 5.2, 5.3 |
 | 5.5 | As Ian, I am the first approver. | Ian logs in on the live site and sees the approval list. The site itself can't create an approver. | Waiting | 1.4, 5.3 |

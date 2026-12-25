@@ -4,6 +4,7 @@ dist-preview/
 .astro/
 .env
 .env.*
+.dev.vars
 !.env.example
 *-debug.log
 .firebase/
