@@ -1,6 +1,6 @@
 /** Runs the teacher accounts with Cloudflare's own server and a new, empty database on this computer. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getMigrations } from 'better-auth/db/migration';
@@ -10,7 +10,8 @@ import { createAuth } from '../../src/api/auth';
 import { isTooMany, sourceOf } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
-import type { ApprovalLists } from '../../src/teachers/backend/types';
+import { emptyParts } from '../../src/lessons/format';
+import type { ApprovalLists, SavedDraft } from '../../src/teachers/backend/types';
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 const secret = 'only-for-tests-only-for-tests-only-for-tests';
@@ -413,6 +414,102 @@ describe('floods', () => {
   });
 });
 
+const full = Object.fromEntries(Object.keys(emptyParts()).map((key) => [key, 'Text']));
+const draft = { planId: 'make-ten', status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(), savedBy: 'phone' };
+const sent = { ...draft, status: 'submitted', materials: 'Paper', parts: full };
+const readAll = async (browser: Browser): Promise<SavedDraft[]> => (await browser.send('GET', 'drafts')).json();
+
+describe('drafts', () => {
+  const read = async (browser: Browser) => (await readAll(browser)).map(({ note, ...rest }) => (expect(note).toBeNull(), rest));
+
+  it('started on one device open on another', async () => {
+    const phone = await loggedIn('ana');
+    expect(await read(phone)).toEqual([]);
+    expect(await phone.post('drafts', draft)).toBe(204);
+    const changed = { ...draft, minutes: 20.5, aiUse: 'assisted', parts: { ...emptyParts(), explanation: "Ñ 🥭 <b>\n'; DROP TABLE drafts" } };
+    expect(await phone.post('drafts', changed)).toBe(204);
+    expect(await read(await loggedIn('ana'))).toEqual([changed]);
+  });
+
+  it('are locked once sent, for every page', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    expect(await ana.post('drafts', sent)).toBe(204);
+    for (const change of [sent, draft, { ...draft, savedBy: 'laptop', openedFrom: 'phone' }]) expect(await ana.post('drafts', change)).toBe(423);
+    expect(await read(ana)).toEqual([sent]);
+    expect(await ana.post('drafts', { ...draft, planId: 'count-to-100' })).toBe(204);
+  });
+
+  it('are never overwritten by a page that has not seen the newest version', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    const laptop = { ...draft, savedBy: 'laptop', openedFrom: 'phone' };
+    // The second save is the same page again. It may not know that its first one arrived.
+    for (const minutes of [20, 21]) expect(await ana.post('drafts', { ...laptop, minutes })).toBe(204);
+    for (const old of [draft, { ...draft, savedBy: 'tablet' }, { ...draft, savedBy: 'tablet', openedFrom: 'phone' }, { ...sent, savedBy: 'tablet' }]) expect(await ana.post('drafts', old)).toBe(409);
+    expect(await read(ana)).toMatchObject([{ minutes: 21, savedBy: 'laptop' }]);
+    expect(await ana.post('drafts', { ...draft, openedFrom: 'laptop' })).toBe(204);
+  });
+
+  it('are seen and changed only by their writer', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    await ana.post('drafts', draft);
+    await ana.post('drafts', { ...sent, planId: 'count-to-100' });
+    expect(await read(cora)).toEqual([]);
+    expect(await cora.post('drafts', { ...draft, minutes: 30, userId: 'ana', user_id: 'ana' })).toBe(204);
+    expect((await read(ana)).map(({ minutes }) => minutes)).toEqual([15, 15]);
+    expect(await sql("SELECT minutes FROM drafts WHERE user_id = 'cora'")).toEqual([{ minutes: 30 }]);
+  });
+
+  it('are closed to everyone without a teacher account, approvers too', async () => {
+    await (await loggedIn('ana')).post('drafts', sent);
+    for (const [browser, status] of [[visitor(), 401], [await loggedIn('dan'), 403], [await loggedIn('ian'), 403]] as const) {
+      const answer = await browser.send('GET', 'drafts');
+      expect([answer.status, await answer.text()]).toEqual([status, '']);
+      expect(await browser.post('drafts', draft)).toBe(status);
+    }
+    expect(await count('drafts')).toBe(1);
+  });
+
+  it('can be read but not changed by a paused teacher', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    await sql("UPDATE teachers SET status = 'suspended' WHERE user_id = 'ana'");
+    expect(await ana.post('drafts', { ...draft, minutes: 20 })).toBe(403);
+    expect(await read(ana)).toEqual([draft]);
+  });
+
+  it('must have the right shape', async () => {
+    const ana = await loggedIn('ana');
+    const { explanation: _, ...oneShort } = full;
+    const wrong = [
+      { planId: 'no-such-lesson' }, { planId: null }, { status: 'approved' }, { minutes: '15' }, { minutes: null }, { materials: 'x'.repeat(201) }, { materials: null }, { aiUse: 'some' },
+      { savedBy: '' }, { savedBy: undefined }, { savedBy: 'x'.repeat(201) }, { openedFrom: 1 },
+      { parts: null }, { parts: 'Text' }, { parts: oneShort }, { parts: { ...full, explanation: 1 } }, { parts: { ...full, explanation: 'x'.repeat(20_001) } },
+    ];
+    for (const change of wrong) expect(await ana.post('drafts', { ...draft, ...change }), JSON.stringify(change).slice(0, 80)).toBe(400);
+    // What the editor checks before sending is checked again here.
+    for (const change of [{ minutes: 90 }, { minutes: 15.5 }, { materials: ' ' }, { parts: emptyParts() }, { parts: { ...full, practice: 'See https://example.com' } }])
+      expect(await ana.post('drafts', { ...sent, ...change }), JSON.stringify(change).slice(0, 80)).toBe(400);
+    expect(await count('drafts')).toBe(0);
+    expect(await ana.post('drafts', { ...draft, extra: 1, parts: { ...full, extra: 'x' } })).toBe(204);
+    expect(await read(ana)).toEqual([{ ...draft, parts: full }]);
+  });
+
+  it('can be as long as the editor allows', async () => {
+    const ana = await loggedIn('ana');
+    const longest = Object.fromEntries(Object.keys(full).map((key) => [key, 'ñ'.repeat(20_000)]));
+    expect(await ana.post('drafts', { ...draft, parts: longest })).toBe(204);
+    expect((await read(ana))[0].parts).toEqual(longest);
+  });
+
+  it('go when the account does', async () => {
+    await (await loggedIn('ana')).post('drafts', draft);
+    await sql("DELETE FROM user WHERE id = 'ana'");
+    expect(await count('drafts')).toBe(0);
+  });
+});
+
 describe('pausing', () => {
   it('works at once, and only an approver can undo it', async () => {
     const [ana, ian] = [await loggedIn('ana'), await loggedIn('ian')];
@@ -495,6 +592,60 @@ describe('npm run accounts', () => {
     expect(await ana.session()).toMatchObject({ teacher: { uid: 'ana' } });
     expect(() => run('login-link', 'nobody@example.com')).toThrow(/No one has an account/);
   }, 30_000);
+});
+
+describe('npm run admin', () => {
+  // A folder of its own, because collecting a lesson writes files.
+  const folder = join(state, 'copy');
+  const run = (...args: string[]) => execFileSync('node', [join(process.cwd(), 'scripts/admin.mjs'), ...args, '--local', '--persist-to', state], { cwd: folder, encoding: 'utf8', stdio: 'pipe' });
+  beforeAll(() => {
+    mkdirSync(join(folder, 'src/content/contributors'), { recursive: true });
+    writeFileSync(join(folder, 'src/content/contributors/maria.yaml'), '');
+  });
+
+  it('returns a lesson with a note, which only its teacher sees', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    for (const teacher of [ana, cora]) await teacher.post('drafts', sent);
+    const note = "Don't say \"heavy\"; say 'mass'.\nThe answer to 2 is 7 -- not 8.";
+    expect(run('return', 'make-ten', ' Ana@example.com', note)).toContain('ana@example.com can change this lesson again');
+    expect(await readAll(ana)).toEqual([{ ...sent, status: 'draft', note }]);
+    expect(await readAll(cora)).toMatchObject([{ status: 'submitted', note: null }]);
+    // The teacher can't change the note, and it stays for the next reviewer.
+    expect(await ana.post('drafts', { ...sent, note: 'Perfect' })).toBe(204);
+    expect(await readAll(ana)).toMatchObject([{ status: 'submitted', note }]);
+    expect(run('drafts')).toMatch(/make-ten.*ana@example\.com.*yes[^]*make-ten.*cora@example\.com.*no|cora@example\.com.*no[^]*ana@example\.com.*yes/);
+  }, 30_000);
+
+  it('needs a note, and a lesson that is waiting', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', { ...sent, status: 'draft' });
+    expect(run('drafts')).toContain('No lesson is waiting');
+    for (const [args, message] of [
+      [['return', 'make-ten', 'ana@example.com', ' '], /Say what to fix/],
+      [['return', 'make-ten', 'ana@example.com', 'x'.repeat(2001)], /under 2000/],
+      [['return', 'make-ten', 'ana@example.com', 'Fix it'], /No lesson like that/],
+      [['return', 'no-such-lesson', 'ana@example.com', 'Fix it'], /is not a lesson/],
+      [['read', 'make-ten'], /No lesson like that/],
+    ] as const) expect(() => run(...args), args.join(' ').slice(0, 60)).toThrow(message);
+    expect(await readAll(ana)).toMatchObject([{ status: 'draft', note: null }]);
+  }, 60_000);
+
+  it('shows a lesson, and saves it as a file with an exam to fill in', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    await ana.post('drafts', { ...sent, parts: { ...full, explanation: "It's 10.\u001b[2J\n## Mine" } });
+    await cora.post('drafts', sent);
+    expect(() => run('read', 'make-ten')).toThrow(/More than one teacher/);
+    const shown = run('read', 'make-ten', 'ana@example.com');
+    expect(shown).toContain("It's 10.[2J\n### Mine");
+    expect(shown).not.toContain('\u001b');
+    expect(() => run('collect', 'make-ten', '../maria', 'ana@example.com')).toThrow(/Name the writer/);
+    run('collect', 'make-ten', 'maria', 'ana@example.com');
+    const place = 'grade-1/mathematics/make-ten';
+    const lesson = readFileSync(join(folder, `src/content/lessons/${place}.md`), 'utf8');
+    expect(lesson).toMatch(/^---\nplan: make-ten\nminutes: 15\nmaterials: "Paper"\nauthor: maria\naiUse: none\nreview:\n  status: pending\n---/);
+    expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
+    expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
+  }, 60_000);
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {

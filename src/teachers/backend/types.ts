@@ -66,8 +66,17 @@ export interface Draft {
   materials: string;
   aiUse: AiUse;
   parts: LessonParts;
-  updatedAt: number;
+  /** What to fix, from the person who returned it. The teacher can't change this. */
+  note?: string | null;
 }
+
+/** `savedBy` is a random code for the open page that saved it last. */
+export type SavedDraft = Draft & { savedBy: string };
+/**
+ * `savedBy` is the page that sends this, and `openedFrom` what `savedBy` was when that page opened the draft.
+ * They stop a page left open from writing over newer work from another device.
+ */
+export type DraftToSave = SavedDraft & { openedFrom?: string };
 
 export type SignUp = Profile & { code: string; email: string };
 
@@ -82,6 +91,7 @@ export interface Backend {
   logIn(token: string): Promise<void>;
   logOut(): Promise<void>;
   listDrafts(): Promise<Draft[]>;
+  /** Refuses if the draft was sent for review, or has changed on another device since listDrafts. */
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
   /** Totals by lesson or exam id, zero where nothing is counted yet. Approvers only. */

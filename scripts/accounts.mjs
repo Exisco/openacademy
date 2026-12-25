@@ -1,7 +1,7 @@
 // Does what the site itself never can: makes an approver, or a login link when email doesn't work.
 // It changes the live database through your Cloudflare login (npx wrangler login).
-import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
+import { databaseHelp, readEmail, run, start, Stop, take, text } from './database.mjs';
 
 const liveSite = 'https://openacademy.ian-09e.workers.dev';
 
@@ -12,35 +12,9 @@ const help = `npm run accounts -- <command>
 
 Options:
   --site <address>   The site's address, if it isn't ${liveSite}
-  --local            Use the test database on this computer (npx wrangler dev). Add --persist-to <folder> if yours is elsewhere`;
+${databaseHelp}`;
 
-const args = process.argv.slice(2);
-const take = (name, hasValue) => {
-  const at = args.indexOf(name);
-  return at < 0 ? undefined : args.splice(at, hasValue ? 2 : 1).at(-1);
-};
 const site = take('--site', true) ?? liveSite;
-const local = take('--local');
-const folder = take('--persist-to', true);
-const [command, typedEmail, name] = args;
-
-class Stop extends Error {}
-
-/** SQLite text: only a single quote needs care. */
-const text = (value) => {
-  if (/\p{Cc}/u.test(value)) throw new Stop('Names and emails must be plain text on one line.');
-  return `'${value.replaceAll("'", "''")}'`;
-};
-const run = (...statements) => {
-  const place = local ? ['--local', ...(folder ? ['--persist-to', folder] : [])] : ['--remote'];
-  const out = execFileSync('npx', ['wrangler', 'd1', 'execute', 'openacademy', ...place, '--json', '--command', statements.join('; ')], { encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] });
-  return JSON.parse(out).at(-1).results;
-};
-const readEmail = () => {
-  const email = (typedEmail ?? '').trim().toLowerCase();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Stop('Add the person\'s email address.');
-  return email;
-};
 
 /** The same record as Better Auth makes for a login link, which keeps only a hash of it. */
 function makeLink(email) {
@@ -58,9 +32,9 @@ function makeLink(email) {
 }
 
 const commands = {
-  approver() {
-    const email = readEmail();
-    if (!name?.trim()) throw new Stop('Add the person\'s full name in quotes, after their email.');
+  approver(typedEmail, name) {
+    const email = readEmail(typedEmail);
+    if (!name?.trim() || /\p{Cc}/u.test(name)) throw new Stop('Add the person\'s full name in quotes, after their email.');
     const now = text(new Date().toISOString());
     run(
       `INSERT INTO user (id, name, email, createdAt, updatedAt) VALUES (${text(randomUUID())}, ${text(name.trim())}, ${text(email)}, ${now}, ${now}) ON CONFLICT (email) DO NOTHING`,
@@ -69,17 +43,7 @@ const commands = {
     console.log(`${email} is an approver.`);
     makeLink(email);
   },
-  'login-link': () => makeLink(readEmail()),
+  'login-link': (typedEmail) => makeLink(readEmail(typedEmail)),
 };
 
-if (!Object.hasOwn(commands, command ?? '')) {
-  console.log(help);
-  process.exit(command ? 1 : 0);
-}
-try {
-  commands[command]();
-} catch (error) {
-  if (!(error instanceof Stop)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
-}
+start(commands, help);

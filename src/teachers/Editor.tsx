@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getSubject, type PlannedLesson } from '../curriculum/catalogue';
 import { getLevel, headingsFor, languageNames, type PartKey } from '../curriculum/levels';
 import { findProblems, type Problem } from '../lessons/checks';
-import { emptyParts, parts, type AiUse } from '../lessons/format';
+import { emptyParts, longestPart, parts, type AiUse } from '../lessons/format';
 import { renderLessonText } from '../lessons/render';
 import type { Backend, Draft } from './backend/types';
 import { Field, Icon, messageFor } from './ui';
@@ -19,7 +19,7 @@ const hints: Record<PartKey, string> = {
 };
 
 export const newDraft = (planId: string): Draft => ({
-  planId, status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(), updatedAt: Date.now(),
+  planId, status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(),
 });
 
 function Preview({ plan, draft }: { plan: PlannedLesson; draft: Draft }) {
@@ -39,14 +39,25 @@ function Preview({ plan, draft }: { plan: PlannedLesson; draft: Draft }) {
   );
 }
 
-export function Editor({ backend, plan, initial, onSaved }: { backend: Backend; plan: PlannedLesson; initial: Draft; onSaved: (draft: Draft) => void }) {
+interface Props {
+  backend: Backend;
+  plan: PlannedLesson;
+  initial: Draft;
+  /** `initial` has changes that couldn't be saved when the teacher left it. */
+  unsaved: boolean;
+  onSaved: (draft: Draft) => void;
+  /** The teacher left with changes that are still being saved. */
+  onLeave: (draft: Draft, saving: Promise<boolean>) => void;
+}
+
+export function Editor({ backend, plan, initial, unsaved: startsUnsaved, onSaved, onLeave }: Props) {
   const [draft, setDraft] = useState(initial);
-  const [save, setSave] = useState<'saved' | 'waiting' | 'saving' | 'failed'>('saved');
+  const [save, setSave] = useState<'saved' | 'waiting' | 'saving' | 'failed'>(startsUnsaved ? 'waiting' : 'saved');
   const [error, setError] = useState('');
   const [problems, setProblems] = useState<Problem[]>([]);
   const [preview, setPreview] = useState(false);
   const latest = useRef(draft);
-  const unsaved = useRef(false);
+  const unsaved = useRef(startsUnsaved);
   const queue = useRef(Promise.resolve(true));
   const problemsBox = useRef<HTMLDivElement>(null);
   const locked = draft.status === 'submitted';
@@ -56,10 +67,9 @@ export function Editor({ backend, plan, initial, onSaved }: { backend: Backend; 
     queue.current = queue.current.then(async () => {
       setSave('saving');
       try {
-        const stamped = { ...next, updatedAt: Date.now() };
-        await backend.saveDraft(stamped);
-        onSaved(stamped);
+        await backend.saveDraft(next);
         const newer = latest.current !== next;
+        if (!newer) onSaved(next);
         unsaved.current = newer;
         setSave(newer ? 'waiting' : 'saved');
         setError('');
@@ -88,14 +98,13 @@ export function Editor({ backend, plan, initial, onSaved }: { backend: Backend; 
 
   // Phones close pages without warning, so save as soon as the page is hidden or left.
   useEffect(() => {
-    const flush = () => {
-      if (unsaved.current) void store(latest.current);
+    const onHide = () => {
+      if (document.visibilityState === 'hidden' && unsaved.current) void store(latest.current);
     };
-    const onHide = () => document.visibilityState === 'hidden' && flush();
     document.addEventListener('visibilitychange', onHide);
     return () => {
       document.removeEventListener('visibilitychange', onHide);
-      flush();
+      if (unsaved.current) onLeave(latest.current, store(latest.current));
     };
   }, []);
 
@@ -121,6 +130,9 @@ export function Editor({ backend, plan, initial, onSaved }: { backend: Backend; 
       <p className="mt-3 text-ui text-ink-3">{getLevel(plan.level).name}, {getSubject(plan.subject).name}. Write in {languageNames[plan.language]}.</p>
       <p className="mt-3 max-w-[65ch] text-small"><strong className="font-semibold text-ink">The child should learn to:</strong> {plan.competency.text}</p>
 
+      {!locked && draft.note && (
+        <div className="notice notice-warning mt-6" role="note"><Icon name="info" /><div><strong>What to fix before you send it again:</strong><p className="mt-1 whitespace-pre-line">{draft.note}</p></div></div>
+      )}
       {locked ? (
         <div className="notice notice-info mt-6" role="status"><Icon name="check" /><p><strong>Sent for review.</strong> You can read it here, but you can't change it while it's being checked.</p></div>
       ) : (
@@ -156,7 +168,7 @@ export function Editor({ backend, plan, initial, onSaved }: { backend: Backend; 
           {parts.map(({ key, heading }) => (
             <Field key={key} label={heading} hint={hints[key]}>
               {(ids) => (
-                <textarea {...ids} className="textarea" lang={plan.language} maxLength={20000} rows={key === 'explanation' ? 10 : 4}
+                <textarea {...ids} className="textarea" lang={plan.language} maxLength={longestPart} rows={key === 'explanation' ? 10 : 4}
                   aria-invalid={problems.some((p) => p.field === key) || undefined}
                   value={draft.parts[key]} onChange={(e) => change({ ...draft, parts: { ...draft.parts, [key]: e.target.value } })} />
               )}

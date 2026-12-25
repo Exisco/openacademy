@@ -1,8 +1,8 @@
-/**
- * Logging in, and what approvers do with accounts. Each route checks who is asking, because the database has no rules of its own.
- * Drafts come later: see docs/CLOUDFLARE-MIGRATION.md.
- */
-import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Invite, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
+/** Logging in, teachers' drafts, and what approvers do with accounts. Each route checks who is asking, because the database has no rules of its own. */
+import { plannedLessons } from '../curriculum/catalogue';
+import { findProblems } from '../lessons/checks';
+import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format';
+import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
 import { isTooMany, sourceOf } from './limits';
@@ -206,6 +206,42 @@ async function setStatus({ env, body: { uid, status } }: Call, approver: Person)
   return meta.changes ? done() : refuse(404);
 }
 
+async function listDrafts({ env }: Call, { uid }: Person) {
+  const { results } = await env.DB.prepare(
+    'SELECT plan_id AS planId, status, minutes, materials, ai_use AS aiUse, parts, saved_by AS savedBy, note FROM drafts WHERE user_id = ?',
+  ).bind(uid).all<Omit<SavedDraft, 'parts'> & { parts: string }>();
+  return Response.json(results.map((draft) => ({ ...draft, parts: JSON.parse(draft.parts) as LessonParts })) satisfies SavedDraft[]);
+}
+
+/** Null unless each part is there and is text that fits. Anything else in it is dropped. */
+function readParts(value: unknown): LessonParts | null {
+  const given = Object(value) as Record<string, unknown>;
+  const read = parts.map(({ key }) => [key, given[key]] as const);
+  return read.every(([, text]) => typeof text === 'string' && text.length <= longestPart) ? (Object.fromEntries(read) as LessonParts) : null;
+}
+
+/** Saves and sends for review. The draft is always the teacher's own, because its owner comes from the login. */
+async function saveDraft({ env: { DB }, body }: Call, { uid, status: account }: Person) {
+  if (account !== 'active') return refuse(403);
+  const { planId, status, minutes, materials, aiUse, savedBy, openedFrom = null } = body;
+  const text = readParts(body.parts);
+  if (!text || !plannedLessons.some(({ id }) => id === planId) || !isOneOf(['draft', 'submitted'] satisfies Draft['status'][], status) || !isOneOf(aiUses, aiUse)) return refuse(400);
+  if (typeof minutes !== 'number' || typeof materials !== 'string' || materials.length > 200 || !isText(savedBy) || (openedFrom !== null && !isText(openedFrom))) return refuse(400);
+  if (status === 'submitted' && findProblems({ minutes, materials, parts: text }).length) return refuse(400);
+
+  // One statement, so a save that arrives while the lesson is being sent can't unlock it.
+  // A page may save again over its own work, even if it never heard that the last save arrived.
+  const saved = await DB.prepare(
+    `INSERT INTO drafts (user_id, plan_id, status, minutes, materials, ai_use, parts, saved_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+    ON CONFLICT DO UPDATE SET status = ?3, minutes = ?4, materials = ?5, ai_use = ?6, parts = ?7, saved_by = ?8, updated_at = ?9
+      WHERE status = 'draft' AND saved_by IN (?8, ?10)
+    RETURNING 1`,
+  ).bind(uid, planId, status, minutes, materials, aiUse, JSON.stringify(text), savedBy, Date.now(), openedFrom).first();
+  if (saved) return done();
+  const now = await DB.prepare('SELECT status FROM drafts WHERE user_id = ? AND plan_id = ?').bind(uid, planId).first<Pick<Draft, 'status'>>();
+  return refuse(now?.status === 'submitted' ? 423 : 409);
+}
+
 const forAnyone: Record<string, (call: Call) => Promise<Response>> = {
   'GET session': session,
   'POST login-links': askForLink,
@@ -214,7 +250,12 @@ const forAnyone: Record<string, (call: Call) => Promise<Response>> = {
   'POST requests': askToJoin,
   'POST join': join,
 };
-const forApprovers: Record<string, (call: Call, approver: Person) => Promise<Response>> = {
+type ForPeople = Record<string, (call: Call, person: Person) => Promise<Response>>;
+const forTeachers: ForPeople = {
+  'GET drafts': listDrafts,
+  'POST drafts': saveDraft,
+};
+const forApprovers: ForPeople = {
   'GET approvals': listApprovals,
   'POST approve': approve,
   'POST decline': decline,
@@ -238,8 +279,9 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   if (!env.BETTER_AUTH_SECRET || !env.DB || !canSendEmail(env, origin)) return route === 'GET session' ? Response.json({ state: 'closed' } satisfies SessionAnswer) : refuse(404);
 
   const open = Object.hasOwn(forAnyone, route) && forAnyone[route];
+  const teachersOnly = Object.hasOwn(forTeachers, route) && forTeachers[route];
   const approversOnly = Object.hasOwn(forApprovers, route) && forApprovers[route];
-  if (!open && !approversOnly) return refuse(404);
+  if (!open && !teachersOnly && !approversOnly) return refuse(404);
   if (request.method !== 'GET' && request.headers.get('Origin') !== origin) return refuse(403);
 
   if (route in triesAnHour && (await isTooMany(env, route, sourceOf(request), triesAnHour[route], 1))) return refuse(429);
@@ -248,6 +290,7 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   if (open) return open(call);
   const { person } = await whoIs(call);
   if (!person) return refuse(401);
-  if (!person.approver) return refuse(403);
-  return (approversOnly as (typeof forApprovers)[string])(call, person);
+  if (teachersOnly && person.region !== null) return teachersOnly(call, person);
+  if (approversOnly && person.approver) return approversOnly(call, person);
+  return refuse(403);
 }
