@@ -71,6 +71,12 @@ The goal is a lesson and an exam for every DepEd competency. `npm run next-lesso
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
 
+### Reading and Literature
+
+This subject is ours, not DepEd's. It adds story books and poems to the DepEd subjects, in the order that [England's national curriculum](https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study) uses: letter sounds, then reading aloud smoothly, then longer stories. Each lesson says that it is our own topic, so `npm run next-lessons` lists only the ones already in the plan.
+
+Use a new story, a retelling in new words, or a text whose copyright has ended in the Philippines, which is 50 years after the year its author died. An old folk tale is free to retell, but a modern book's wording of it isn't. In the note for adults, say where the story comes from.
+
 ### Add a video to a lesson
 
 A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository. Only maintainers can [upload to the OpenAcademy channel](docs/MAINTAINING.md#upload-a-lesson-video).

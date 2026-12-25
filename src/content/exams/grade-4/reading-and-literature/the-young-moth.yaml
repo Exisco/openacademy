@@ -1,0 +1,112 @@
+plan: the-young-moth
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the reason"
+    questions:
+      - ask: "What is a **motive**?"
+        level: easy
+        choices: ["The place where a story happens", "The reason why a character does something", "The last thing that happens in a story"]
+        answer: "The reason why a character does something"
+        why: "A motive answers the question \"Why did they do it?\""
+      - ask: "Why did the young moth fly closer to the lamp?"
+        level: easy
+        choices: ["It loved the light", "It was looking for food", "It was following the old moth"]
+        answer: "It loved the light"
+        why: "It said, \"How beautiful the light is!\""
+      - ask: "Why did José read badly at first?"
+        level: easy
+        choices: ["He had lost his book", "He wanted to play outside", "He knew only a little Spanish"]
+        answer: "He knew only a little Spanish"
+        why: "The book was in Spanish, which he was still learning."
+      - ask: "Why did José's mother read the story in Tagalog?"
+        level: easy
+        choices: ["So that the others would wake up", "So that the story would be shorter", "So that José would understand"]
+        answer: "So that José would understand"
+        why: "José knew only a little Spanish. She changed the language to help him."
+      - ask: "Why did the old moth warn the young moth?"
+        level: easy
+        choices: ["It wanted the light for itself", "It knew that the flame could burn", "It did not like the lamp"]
+        answer: "It knew that the flame could burn"
+        why: "It said, \"That flame can burn you.\""
+      - ask: "Read this.\n\n> Rosa hid the broken cup behind the rice sack. When Lola came in, Rosa looked at the floor.\n\nWhy did Rosa most likely hide the cup?"
+        level: hard
+        choices: ["She was afraid that Lola would find out", "She was saving it for a party", "She wanted to cook rice"]
+        answer: "She was afraid that Lola would find out"
+        why: "She hid it and could not look at Lola. These are clues that she was worried."
+      - ask: "Read this.\n\n> Carlo was hungry, but he gave half of his bread to the new boy, who sat alone with no food.\n\nWhy did Carlo most likely share his bread?"
+        level: hard
+        choices: ["He did not like the bread", "He cared about the new boy", "He was already full"]
+        answer: "He cared about the new boy"
+        why: "Carlo was hungry, so he was not full. He saw that the boy had no food."
+      - ask: "José's mother told him, \"Do not be like the young moth.\" What did she want him to do?"
+        level: hard
+        choices: ["Stop reading Spanish books", "Put out the lamp every night", "Listen when someone warns him"]
+        answer: "Listen when someone warns him"
+        why: "The young moth did not listen to the warning, and it was in danger."
+      - ask: "Why did José feel sorry for the moth but not blame it?"
+        level: hard
+        choices: ["He also found the light beautiful", "He had told it to fly there", "He did not see what happened"]
+        answer: "He also found the light beautiful"
+        why: "José thought that the light really was beautiful, so he understood the moth."
+      - ask: "Read this.\n\n> Mang Tino saw dark clouds. He ran to bring in the fish that were drying outside.\n\nWhy did Mang Tino run?"
+        level: hard
+        choices: ["He wanted to keep the fish dry", "He was racing with a friend", "He was afraid of the fish"]
+        answer: "He wanted to keep the fish dry"
+        why: "Dark clouds are a clue that rain is coming. Rain would wet the fish."
+  - name: "Use a clue"
+    questions:
+      - ask: "Which words show that the young moth liked the lamp?"
+        level: easy
+        choices: ["\"Stay away from it.\"", "\"That flame can burn you.\"", "\"How beautiful the light is!\""]
+        answer: "\"How beautiful the light is!\""
+        why: "The young moth says these words. The old moth says the other two."
+      - ask: "Which words show that José's mother wanted to keep him safe?"
+        level: easy
+        choices: ["\"I will read you a story.\"", "\"Listen to me, or you may get burned too.\"", "\"How beautiful the light is!\""]
+        answer: "\"Listen to me, or you may get burned too.\""
+        why: "She warns him about getting burned."
+      - ask: "Where can you look for clues about a motive?"
+        level: easy
+        choices: ["In what the character says, thinks and feels", "Only in the title of the story", "Only in the number of pages"]
+        answer: "In what the character says, thinks and feels"
+        why: "What a character says, thinks and feels helps you work out why."
+      - ask: "Which sentence shows that José kept thinking about the moth?"
+        level: easy
+        choices: ["The whole house was asleep.", "José lay awake for a long time.", "His mother took the book."]
+        answer: "José lay awake for a long time."
+        why: "He could not sleep, because he was still thinking about it."
+      - ask: "Which answer uses a clue from the story?"
+        level: easy
+        choices: ["The moth was a boy, because boys like lamps.", "The moth was hungry, because all moths are hungry.", "The moth loved the light, because it called it beautiful."]
+        answer: "The moth loved the light, because it called it beautiful."
+        why: "The moth says that the light is beautiful. The story says nothing about the other two."
+      - ask: "Read this.\n\n> Ana practiced the song every night. On the day of the show, her hands shook, but she walked onto the stage.\n\nWhich clue shows that Ana was nervous?"
+        level: hard
+        choices: ["She practiced every night", "She walked onto the stage", "Her hands shook"]
+        answer: "Her hands shook"
+        why: "Shaking hands are a sign of being nervous."
+      - ask: "Read this.\n\n> Ben said that he did not mind losing. Then he kicked a stone and walked home without his friends.\n\nWhat do the clues tell you?"
+        level: hard
+        choices: ["Ben did mind losing", "Ben was happy to lose", "Ben had won the game"]
+        answer: "Ben did mind losing"
+        why: "What he did does not match what he said. Kicking a stone and leaving alone show that he was upset."
+      - ask: "Lito says, \"The moth was foolish.\" Which clue supports him best?"
+        level: hard
+        choices: ["The lamp used coconut oil", "The old moth had warned it", "The story was read in Tagalog"]
+        answer: "The old moth had warned it"
+        why: "The young moth had been warned, but it still flew closer."
+      - ask: "Amina says, \"I understand the moth.\" Which clue supports her best?"
+        level: hard
+        choices: ["The light really was beautiful", "The house was asleep", "The book was old"]
+        answer: "The light really was beautiful"
+        why: "The beautiful light explains why the moth went near it."
+      - ask: "Paolo says, \"José's mother was angry about the lamp.\" What is wrong with his answer?"
+        level: hard
+        choices: ["It is too short", "It uses too many clues", "The story gives no clue for it"]
+        answer: "The story gives no clue for it"
+        why: "The story never says that she was angry about the lamp. Paolo is guessing."

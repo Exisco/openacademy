@@ -27,6 +27,11 @@ const values = (grade: number, titles: Record<string, string>) =>
   under('life-skills', grade, titles, { group: 'Good manners and values' });
 const money = (grade: number, titles: Record<string, string>) => under('life-skills', grade, titles, { group: 'Financial literacy' });
 
+/** Reading and Literature goes by stage, not by term. */
+const stages = { 1: 'Stage 1: Letter sounds', 2: 'Stage 2: Reading aloud smoothly', 3: 'Stage 3: Understanding longer stories' };
+const stage = (number: keyof typeof stages, grade: number, language: Language, titles: Record<string, string>) =>
+  under('reading-and-literature', grade, titles, { group: stages[number], language });
+
 export const topics: Topic[] = [
   ...under('mathematics', 1, {
     'g1-math-shapes': 'Shapes',
@@ -216,6 +221,9 @@ export const topics: Topic[] = [
     'g1-reading-pag-unawa': 'Pag-unawa sa binasa',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
   }),
+  ...stage(1, 1, 'fil', { 'g1-literature-munting-aklat': 'Mga munting aklat' }),
+  ...stage(2, 2, 'fil', { 'g2-literature-kuwentong-bayan': 'Mga kuwentong-bayan' }),
+  ...stage(3, 4, 'en', { 'g4-literature-rizal': 'Stories from Rizal' }),
   ...under('language', 1, {
     'g1-language-pakikipag-usap': 'Pakikipag-usap sa iba',
     'g1-language-ideya': 'Pagsasabi ng ideya',
