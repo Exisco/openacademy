@@ -1,0 +1,214 @@
+plan: draw-a-bar
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the missing part"
+    questions:
+      - ask: |
+          Nanay has 28 eggs. She cooks 6. How many eggs are left?
+
+          ```picture
+          bar 6 ? = 28
+          ```
+        level: easy
+        choices: ["34", "22", "24"]
+        answer: "22"
+        why: "The whole is 28 and one part is 6. 28 − 6 = 22."
+      - ask: |
+          47 children are in the yard. 15 go home. How many children are still in the yard?
+
+          ```picture
+          bar 15 ? = 47
+          ```
+        level: easy
+        choices: ["32", "62", "33"]
+        answer: "32"
+        why: "The whole is 47 and one part is 15. 47 − 15 = 32."
+      - ask: |
+          A basket has 39 fruits. 14 are guavas. The others are mangoes. How many are mangoes?
+
+          ```picture
+          bar 14 ? = 39
+          ```
+        level: easy
+        choices: ["53", "24", "25"]
+        answer: "25"
+        why: "The whole is 39 and one part is 14. 39 − 14 = 25."
+      - ask: |
+          Tatay has 68 nails. He uses 23. How many nails are left?
+
+          ```picture
+          bar 23 ? = 68
+          ```
+        level: easy
+        choices: ["91", "45", "44"]
+        answer: "45"
+        why: "The whole is 68 and one part is 23. 68 − 23 = 45."
+      - ask: |
+          Liza has 56 beads. 31 are white. The others are blue. How many are blue?
+
+          ```picture
+          bar 31 ? = 56
+          ```
+        level: easy
+        choices: ["25", "87", "26"]
+        answer: "25"
+        why: "The whole is 56 and one part is 31. 56 − 31 = 25."
+      - ask: "A store has 83 candles. It sells 47. How many candles are left?"
+        level: hard
+        choices: ["44", "130", "36"]
+        answer: "36"
+        why: "The whole is 83 and one part is 47. 83 − 47 = 36."
+      - ask: "There are 74 plants in a garden. 38 have flowers. How many plants have no flowers?"
+        level: hard
+        choices: ["36", "44", "112"]
+        answer: "36"
+        why: "The whole is 74 and one part is 38. 74 − 38 = 36."
+      - ask: "Aling Nena makes 90 rice cakes. 54 are left at noon. How many did she sell?"
+        level: hard
+        choices: ["144", "36", "46"]
+        answer: "36"
+        why: "The whole is 90. The part that is left is 54. 90 − 54 = 36."
+      - ask: "A book has 62 pages. Gab has read 25 pages. How many pages are still to read?"
+        level: hard
+        choices: ["37", "43", "87"]
+        answer: "37"
+        why: "The whole is 62 and one part is 25. 62 − 25 = 37."
+      - ask: "51 birds are in a field. Some fly away. Now 29 birds are left. How many birds flew away?"
+        level: hard
+        choices: ["80", "38", "22"]
+        answer: "22"
+        why: "The whole is 51. The part that is left is 29. 51 − 29 = 22."
+  - name: "Compare two amounts"
+    questions:
+      - ask: |
+          Tess has 37 stamps. Noel has 12. How many more stamps does Tess have?
+
+          ```picture
+          compare Tess 37 Noel 12 = ?
+          ```
+        level: easy
+        choices: ["25", "49", "24"]
+        answer: "25"
+        why: "The space after Noel's bar is the difference. 37 − 12 = 25."
+      - ask: |
+          Mario picks 48 guavas. Luz picks 26. How many more guavas does Mario pick?
+
+          ```picture
+          compare Mario 48 Luz 26 = ?
+          ```
+        level: easy
+        choices: ["74", "22", "21"]
+        answer: "22"
+        why: "The space after Luz's bar is the difference. 48 − 26 = 22."
+      - ask: |
+          Joy runs 59 steps. Ali runs 33 steps. How many more steps does Joy run?
+
+          ```picture
+          compare Joy 59 Ali 33 = ?
+          ```
+        level: easy
+        choices: ["92", "25", "26"]
+        answer: "26"
+        why: "The space after Ali's bar is the difference. 59 − 33 = 26."
+      - ask: |
+          Rico has 67 marbles. Pia has 24 fewer marbles than Rico. How many marbles does Pia have?
+
+          ```picture
+          compare Rico 67 Pia ? = 24
+          ```
+        level: easy
+        choices: ["43", "91", "42"]
+        answer: "43"
+        why: "Pia's bar is shorter by 24. 67 − 24 = 43."
+      - ask: |
+          Sam has 78 pesos. May has 35 fewer pesos than Sam. How many pesos does May have?
+
+          ```picture
+          compare Sam 78 May ? = 35
+          ```
+        level: easy
+        choices: ["44", "43", "113"]
+        answer: "43"
+        why: "May's bar is shorter by 35. 78 − 35 = 43."
+      - ask: "A mango tree has 82 leaves on one branch. Another branch has 56 leaves. How many more leaves does the first branch have?"
+        level: hard
+        choices: ["34", "138", "26"]
+        answer: "26"
+        why: "Draw two bars, 82 and 56. The difference is 82 − 56 = 26."
+      - ask: "Class A has 45 books. Class B has 71 books. How many more books does Class B have?"
+        level: hard
+        choices: ["26", "34", "116"]
+        answer: "26"
+        why: "Class B's bar is longer. 71 − 45 = 26."
+      - ask: "Ben counts 60 jeepneys. He counts 34 fewer buses than jeepneys. How many buses does he count?"
+        level: hard
+        choices: ["94", "26", "36"]
+        answer: "26"
+        why: "The bar for buses is shorter by 34. 60 − 34 = 26."
+      - ask: "Ate Fe is 17 years old. Lolo is 65 years old. How many years older is Lolo?"
+        level: hard
+        choices: ["82", "52", "48"]
+        answer: "48"
+        why: "Lolo's bar is longer. 65 − 17 = 48."
+      - ask: "Red team has 92 points. Blue team has 18 fewer points. How many points does Blue team have?"
+        level: hard
+        choices: ["74", "86", "110"]
+        answer: "74"
+        why: "Blue team's bar is shorter by 18. 92 − 18 = 74."
+  - name: "Plan with a bar"
+    questions:
+      - ask: "A box has 38 toys. Dan takes out 13 toys. What is the whole?"
+        level: easy
+        choices: ["25", "38", "13"]
+        answer: "38"
+        why: "All the toys at the start make the whole. That is 38."
+      - ask: "Mia uses 21 of her 54 sheets of paper. What is the whole?"
+        level: easy
+        choices: ["54", "33", "21"]
+        answer: "54"
+        why: "All her sheets of paper make the whole. That is 54."
+      - ask: "There are 49 seats. 27 seats are taken. What is the whole?"
+        level: easy
+        choices: ["27", "22", "49"]
+        answer: "49"
+        why: "All the seats make the whole. That is 49."
+      - ask: "There are 66 cookies. The children eat 32. Which number sentence tells how many are left?"
+        level: easy
+        choices: ["66 + 32", "66 − 32", "32 − 66"]
+        answer: "66 − 32"
+        why: "We know the whole, 66, and one part, 32. Subtract the part from the whole."
+      - ask: "Lea has 57 shells. Ron has 24 shells. Which number sentence tells how many more Lea has?"
+        level: easy
+        choices: ["57 − 24", "24 − 57", "57 + 24"]
+        answer: "57 − 24"
+        why: "To find the difference, subtract the smaller number from the bigger number."
+      - ask: "Leo gives away 18 of his cards. He had 43 cards at the start. What is the whole?"
+        level: hard
+        choices: ["18", "25", "43"]
+        answer: "43"
+        why: "The whole is all his cards at the start. That is 43, even if the story says it last."
+      - ask: "36 red kites and some blue kites are in the sky. There are 81 kites in all. What is the whole?"
+        level: hard
+        choices: ["81", "45", "36"]
+        answer: "81"
+        why: "\"In all\" tells the whole. That is 81."
+      - ask: "Kiko has 16 fewer stickers than Amy. Amy has 52 stickers. Which number sentence tells how many Kiko has?"
+        level: hard
+        choices: ["52 + 16", "16 − 52", "52 − 16"]
+        answer: "52 − 16"
+        why: "Kiko's bar is shorter than Amy's by 16. Subtract 16 from 52."
+      - ask: "Some ducks are in a pond. 28 swim away. There were 75 ducks at the start. Which number sentence tells how many are left?"
+        level: hard
+        choices: ["75 − 28", "75 + 28", "28 − 75"]
+        answer: "75 − 28"
+        why: "The whole is 75 and one part is 28. Subtract the part from the whole."
+      - ask: "Tito Jun has 39 chicks. His sister has 84 chicks. Which number sentence tells how many more his sister has?"
+        level: hard
+        choices: ["39 + 84", "84 − 39", "39 − 84"]
+        answer: "84 − 39"
+        why: "His sister's bar is longer. Subtract the smaller number from the bigger number."

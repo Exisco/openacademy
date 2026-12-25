@@ -47,6 +47,15 @@ describe('lesson files', () => {
     const word = plan.language === 'fil' ? 'Halimbawa' : 'Example';
     expect(headings).toEqual(Array.from({ length: Math.max(5, headings.length) }, (_, i) => `${word} ${i + 1}`));
   });
+  // Written before the three steps. Take a lesson off this list when you update it, and never add one.
+  const beforeTheSteps = ['24-hour-time', 'area-with-tiles', 'count-by-2s-5s-10s', 'count-to-100', 'equivalent-ratios', 'how-long-is-the-leaf', 'how-tall-is-my-plant', 'kinds-of-angles', 'make-ten', 'our-week-of-weather', 'read-and-write-numbers', 'shapes-around-us', 'skip-counting', 'take-away', 'which-has-more'];
+  const mathematics = files.filter((f) => f.includes('/mathematics/'));
+  it.each(mathematics)('%s goes from real things to a drawing to numbers', (file) => {
+    const { explanation } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+    const steps = [...explanation.matchAll(/^### (\d\. .+)$/gm)].map((m) => m[1]);
+    const old = beforeTheSteps.some((id) => file.endsWith(`/${id}.md`));
+    expect(steps).toEqual(old ? [] : ['1. Do it', '2. Draw it', '3. Write it']);
+  });
   it.each(files)('%s has a practice exam of its own', (file) => {
     const exam = `src/content/exams/${file.replace(/\.md$/, '.yaml')}`;
     const id = /([^/]+)\.md$/.exec(file)![1];
