@@ -11,7 +11,7 @@ execFileSync('npx', ['astro', 'build', '--outDir', out], {
 });
 
 const about =
-  '<meta name="claude:search" content="Preview of the Parol Academy website: a landing page, lessons by grade to read or print, practice exams with instant marks, and a teacher area with sign-up by approval, lesson drafting and totals of lesson and exam use that runs on sample data.">';
+  '<meta name="claude:search" content="Preview of the Open Aral website: a landing page, lessons by grade to read or print, practice exams with instant marks, and a teacher area with sign-up by approval, lesson drafting and totals of lesson and exam use that runs on sample data.">';
 
 // The preview host refuses names that start with "_". Cloudflare's settings file isn't needed there.
 rmSync(`${out}/_headers`);

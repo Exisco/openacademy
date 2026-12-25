@@ -30,7 +30,7 @@ The MVP proves one loop end to end: a verified teacher drafts a lesson with AI h
 
 ## Positioning
 
-Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Portal only accepts uploads from DepEd personnel with developer roles, requires registration to download, and has no AI-assisted authoring. Parol Academy turns that scattered teacher work into human-reviewed lessons that reach the learners least able to use AI themselves. It is a feeder and public front door to official channels, not a competitor to the LR Portal and not an AI tutor.
+Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Portal only accepts uploads from DepEd personnel with developer roles, requires registration to download, and has no AI-assisted authoring. Open Aral turns that scattered teacher work into human-reviewed lessons that reach the learners least able to use AI themselves. It is a feeder and public front door to official channels, not a competitor to the LR Portal and not an AI tutor.
 
 ## Operating Context
 
@@ -49,9 +49,9 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 
 ## Brand Commitments
 
-- Name: **Parol Academy** (chosen by the user on 25 Dec 2026; replaces "OpenAcademy" and the PRD's working name "Open Lesson Library PH"). A parol is the Filipino Christmas lantern. The About page tells the story. The repository, Worker, database and live address keep the name `openacademy`.
+- Name: **Open Aral** (chosen by the user on 25 Dec 2026; replaces "OpenAcademy" and the PRD's working name "Open Lesson Library PH"). "Aral" is Tagalog for study or lesson. Never present the site as part of DepEd's ARAL Program (RA 12028), which has a similar name. The About page tells the story. The repository, Worker, database and live address keep the name `openacademy`.
 - No sponsor branding or advertising inside lessons; supporters are acknowledged on an About page only.
-- Visual language follows the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles): the user chose this on 6 Dec 2026 so Parol Academy sits within the same Filipino civic-tech family. Parol Academy keeps its own name and wordmark and never presents itself as BetterGov or as a government site.
+- Visual language follows the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles): the user chose this on 6 Dec 2026 so Open Aral sits within the same Filipino civic-tech family. Open Aral keeps its own name and wordmark and never presents itself as BetterGov or as a government site.
 - No logo or voice guide exists yet beyond the plain-language rules in the design system.
 
 ## Evidence on Hand

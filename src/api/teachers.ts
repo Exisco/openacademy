@@ -71,8 +71,8 @@ async function sendLink(env: Env, origin: string, email: string) {
   await createAuth(env, origin, (made) => (token = made)).api.signInMagicLink({ body: { email }, headers: new Headers() });
   await sendEmail(env, {
     to: email,
-    subject: 'Log in to Parol Academy',
-    text: `Hello ${person.name},\n\nOpen this link to log in to Parol Academy:\n${origin}/teachers/#enter-${token}\n\nIt works once, for ${linkMinutes} minutes. Please don't share it. If you didn't ask for this, you can ignore it.`,
+    subject: 'Log in to Open Aral',
+    text: `Hello ${person.name},\n\nOpen this link to log in to Open Aral:\n${origin}/teachers/#enter-${token}\n\nIt works once, for ${linkMinutes} minutes. Please don't share it. If you didn't ask for this, you can ignore it.`,
   });
 }
 
