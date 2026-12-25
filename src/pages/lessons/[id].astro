@@ -119,7 +119,7 @@ const reviewed = facts.review.status === 'approved';
     {!isDemo && html('explanation').includes('class="book"') && <button class="no-print btn btn-ghost mt-3" type="button" id="print-story"><Icon name="book" />{page.story}</button>}
     <p class="no-print mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
       <a class="link" href={lessonFormUrl('mistake', plan)}>{page.mistake}</a>
-      <a class="link" href={to(`/help-review/#${level.id}`)}>{page.review}</a>
+      <a class="link" href={to(`/review-lessons/#${plan.id}`)}>{page.review}</a>
       <span>{page.account}</span>
     </p>
     </div>

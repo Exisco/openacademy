@@ -17,6 +17,16 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
     for (const address of addresses) expect(existsSync(join(home, address, 'index.html')), address).toBe(true);
   });
 
+  it('marks the lessons that the review inbox lists', () => {
+    const toReview = items.filter((i) => i.toReview);
+    expect(toReview.length).toBeGreaterThan(0);
+    for (const { path, exam } of toReview) {
+      const pages = [path, ...(exam ? [exam] : [])].map((address) => readFileSync(join(home, address, 'index.html'), 'utf8'));
+      // A page asks search engines to wait until a teacher has approved it.
+      expect(pages.some((html) => html.includes('content="noindex"')), path).toBe(true);
+    }
+  });
+
   it('says the grade and subject of every result, and the term of all but our own topics', () => {
     for (const item of items) {
       expect(item.gradeName).toBe(`Grade ${item.grade}`);

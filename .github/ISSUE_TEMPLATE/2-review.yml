@@ -1,4 +1,5 @@
-# The site links here with the lesson filled in, by the ids below: see src/review/issues.ts.
+# /review-lessons/ fills this in, by the ids below: see src/review/issues.ts. A link can fill in text
+# fields only, so the two results are text, not menus.
 name: Review a lesson
 description: For teachers. Send us your result for a lesson and its practice exam.
 title: "Review: "
@@ -7,6 +8,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        Coming from the [review page](https://openacademy.ian-09e.workers.dev/review-lessons/)? Your answers are already here: tick the box at the end and press Create. | Galing ka ba sa [pahina ng pagsusuri](https://openacademy.ian-09e.workers.dev/fil/review-lessons/)? Narito na ang mga sagot mo: lagyan ng tsek ang kahon sa dulo at pindutin ang Create.
+
         Check the lesson and its exam with the [checklist](https://openacademy.ian-09e.workers.dev/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://openacademy.ian-09e.workers.dev/fil/review-checklist/).
 
         **Everyone can read what you write here.** Please leave out phone numbers, emails, your school, and the names or photos of children.
@@ -17,27 +20,18 @@ body:
       description: "Its title and grade, or its address. | Pamagat at grade ng aralin, o ang address nito."
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: lesson-result
     attributes:
       label: Your result for the lesson
-      description: "Ang resulta mo para sa aralin"
-      options:
-        - "Approve: all six areas pass"
-        - "Send back: something needs changes"
-        - "Stop: something is untrue or unsafe"
+      description: 'Approve, Send back or Stop. | Ang resulta mo para sa aralin: Approve, Send back o Stop.'
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: exam-result
     attributes:
       label: Your result for the practice exam
-      description: "Ang resulta mo para sa pagsusulit"
-      options:
-        - "Approve: all six areas pass"
-        - "Send back: something needs changes"
-        - "Stop: something is untrue or unsafe"
-        - "I checked only the lesson"
+      description: 'Approve, Send back or Stop. If you didn''t check it, write "I checked only the lesson". | Ang resulta mo para sa pagsusulit: Approve, Send back o Stop. Kung hindi mo ito sinuri, isulat ang "I checked only the lesson".'
     validations:
       required: true
   - type: textarea
