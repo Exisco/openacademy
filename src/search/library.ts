@@ -25,7 +25,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
 
   const order = plannedLessons.map((p) => p.id);
   const lessons = (await getLessons()).sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
-  const found = lessons.map(({ plan, parts }): Item => {
+  const found = lessons.map(({ plan, facts, parts }): Item => {
     const exam = exams.find((e) => e.lesson?.id === plan.id);
     const topic = topics.find((t) => t.id === topicOf(plan.id));
     const groups = topic?.group ? siteLanguages.map((each) => groupIn(each, topic.group!)) : [];
@@ -37,6 +37,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
       about: parts.objective,
       ...place(plan.level, plan.subject, plan.term),
       ...(exam && { exam: fromHome(examUrl(exam.id)) }),
+      ...([facts, exam?.facts].some((f) => f?.review.status === 'pending') && { toReview: true }),
       words: [plan.title, [topic?.title, ...groups, ...ideas].filter(Boolean).join(' '), subjectWords(plan.subject), `${parts.objective} ${plan.competency.text} ${plan.competency.code ?? ''}`],
     };
   });

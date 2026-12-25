@@ -157,7 +157,7 @@ On pages for pupils and parents, say what is there or what comes next, not what 
 
 Every reviewer uses the same one-page checklist, at `/review-checklist/` (`src/pages/review-checklist.astro`). Choose a teacher who knows the grade, subject and language, and who isn't the writer or from the writer's school.
 
-Teachers find lessons to review at `/help-review/`, which also explains GitHub to people who are new to it. They send their results with [a form](.github/ISSUE_TEMPLATE/2-review.yml), which becomes an issue here. Anyone may send a review or report a mistake, but only an approval from [a teacher we have confirmed](docs/MAINTAINING.md#handle-reviews-and-reports) counts. One is enough for now.
+Teachers find lessons to review at `/review-lessons/`, an inbox that shows each lesson and its exam beside the checklist and the teacher's answers. `/help-review/` explains the steps to people who are new to GitHub. "Send my review" opens [a form](.github/ISSUE_TEMPLATE/2-review.yml) with the answers filled in, which becomes an issue here. Anyone may send a review or report a mistake, but only an approval from [a teacher we have confirmed](docs/MAINTAINING.md#handle-reviews-and-reports) counts. One is enough for now.
 
 The reviewer gives the lesson and the exam a result each:
 

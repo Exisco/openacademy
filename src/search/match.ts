@@ -20,6 +20,8 @@ export interface Item {
   exam?: string;
   /** Set when this is an exam that mixes several lessons. */
   isExam?: true;
+  /** Set when the lesson or its exam is ready for a teacher's review. /review-lessons/ lists these. */
+  toReview?: true;
   /** Where words are looked up, from what matters most to least. */
   words: string[];
 }

@@ -6,14 +6,9 @@
 import Base from '../layouts/Base.astro';
 import { speak } from '../config/language';
 import { repository, site } from '../config/site';
-import { plannedLessons } from '../curriculum/catalogue';
-import { levels } from '../curriculum/levels';
-import { subjectIn } from '../curriculum/names';
-import { examForLesson, examUrl } from '../exams/library';
-import { getLessons, lessonUrl } from '../lessons/library';
-import { formUrl, lessonFormUrl } from '../review/issues';
+import { formUrl } from '../review/issues';
 
-const { language, to, say } = speak(Astro.url);
+const { to, say } = speak(Astro.url);
 
 const words = say({
   en: {
@@ -28,11 +23,10 @@ const words = say({
     accountSteps: ['Open GitHub\'s sign-up page.', 'Fill in your email, a password and a username. Choose a username you are happy for people to see. It doesn\'t have to be your real name.', 'GitHub emails you to check that the address is yours. Do what the email says, and you\'re ready.'],
     signUp: 'Open the sign-up page', have: 'If you already have an account, use that one.',
     choose: 'Choose a lesson',
-    chooseText: 'Pick a grade, subject and language you know well. These lessons are ready for a teacher\'s review.',
-    ready: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, exam: 'Exam', send: 'Send my review', sendFor: 'Send my review of', examFor: 'Exam for',
-    none: 'A teacher has reviewed every lesson in this grade. You can still report a mistake in any of them.',
+    chooseText: 'Pick a grade, subject and language you know well. The review page lists every lesson that is ready for a teacher. Open one, and you can read it, its exam and our checklist in one place.',
+    inbox: 'Open the lessons to review',
     check: 'Check it, then send your review',
-    checkSteps: ['Do the lesson and its exam the way a child would.', 'Go through our checklist. It has six areas, and the lesson and the exam each get a result: approve, send back or stop.', 'Press "Send my review" beside the lesson above. A form opens on GitHub with the lesson filled in.', 'Answer the questions in English, Filipino or Cebuano. Then press the green "Create" button.'],
+    checkSteps: ['Do the lesson and its exam the way a child would.', 'Go through our checklist. It has six areas, and the lesson and the exam each get a result: approve, send back or stop.', 'Choose your results beside the lesson, and write what needs to change in English, Filipino or Cebuano. This device keeps your answers, so you can stop and come back.', 'Press "Send my review". A form opens on GitHub with your answers filled in. Tick the box at the end, then press the green "Create" button.'],
     checklist: 'Open the checklist',
     next: 'What happens next',
     nextText: [
@@ -63,11 +57,10 @@ const words = say({
     accountSteps: ['Buksan ang sign-up page ng GitHub.', 'Ilagay ang iyong email, password at username. Pumili ng username na ayos lang sa iyong makita ng iba. Hindi kailangang tunay mong pangalan.', 'Mag-e-email ang GitHub para matiyak na sa iyo ang address. Sundin ang nakasulat sa email, at handa ka na.'],
     signUp: 'Buksan ang sign-up page', have: 'Kung may account ka na, iyon na ang gamitin mo.',
     choose: 'Pumili ng aralin',
-    chooseText: 'Pumili ng grade, asignatura at wikang alam na alam mo. Handa na ang mga araling ito para sa pagsusuri ng guro.',
-    ready: (n: number) => `${n} aralin`, exam: 'Pagsusulit', send: 'Ipadala ang pagsusuri ko', sendFor: 'Ipadala ang pagsusuri ko ng', examFor: 'Pagsusulit para sa',
-    none: 'Nasuri na ng guro ang lahat ng aralin sa grade na ito. Puwede ka pa ring magsabi ng mali sa alinman sa mga ito.',
+    chooseText: 'Pumili ng grade, asignatura at wikang alam na alam mo. Nakalista sa pahina ng pagsusuri ang bawat araling handa na para sa guro. Magbukas ng isa, at mababasa mo ang aralin, ang pagsusulit at ang aming checklist sa iisang lugar.',
+    inbox: 'Buksan ang mga araling susuriin',
     check: 'Suriin ito, saka ipadala ang pagsusuri mo',
-    checkSteps: ['Gawin ang aralin at ang pagsusulit nito gaya ng gagawin ng bata.', 'Sundan ang aming checklist. May anim itong bahagi, at may sariling resulta ang aralin at ang pagsusulit: aprobado, ibalik o itigil.', 'Pindutin ang "Ipadala ang pagsusuri ko" sa tabi ng aralin sa itaas. Magbubukas ang form sa GitHub at nakalagay na roon ang aralin.', 'Sagutin ang mga tanong sa Ingles, Filipino o Cebuano. Saka pindutin ang berdeng "Create".'],
+    checkSteps: ['Gawin ang aralin at ang pagsusulit nito gaya ng gagawin ng bata.', 'Sundan ang aming checklist. May anim itong bahagi, at may sariling resulta ang aralin at ang pagsusulit: aprobado, ibalik o itigil.', 'Piliin ang mga resulta mo sa tabi ng aralin, at isulat sa Ingles, Filipino o Cebuano kung ano ang kailangang baguhin. Itinatabi ng device na ito ang mga sagot mo, kaya puwede kang huminto at bumalik.', 'Pindutin ang "Ipadala ang pagsusuri ko". Magbubukas ang form sa GitHub at nakalagay na roon ang mga sagot mo. Lagyan ng tsek ang kahon sa dulo, saka pindutin ang berdeng "Create".'],
     checklist: 'Buksan ang checklist',
     next: 'Ang susunod na mangyayari',
     nextText: [
@@ -98,11 +91,10 @@ const words = say({
     accountSteps: ['Ablihi ang sign-up page sa GitHub.', 'Ibutang ang imong email, password ug username. Pagpili og username nga okay ra nimo nga makita sa uban. Dili kinahanglan nga tinuod nimong ngalan.', 'Mag-email ang GitHub aron masiguro nga imoha ang address. Sunda ang giingon sa email, ug andam na ka.'],
     signUp: 'Ablihi ang sign-up page', have: 'Kon aduna na kay account, mao na lay gamita.',
     choose: 'Pagpili og leksyon',
-    chooseText: 'Pagpili og grade, asignatura ug pinulongan nga nahibaloan nimo pag-ayo. Andam na kining mga leksyona para sa pagsusi sa magtutudlo.',
-    ready: (n: number) => `${n} ka leksyon`, exam: 'Pasulit', send: 'Ipadala ang akong pagsusi', sendFor: 'Ipadala ang akong pagsusi sa', examFor: 'Pasulit para sa',
-    none: 'Nasusi na sa magtutudlo ang tanang leksyon niining grade. Mahimo gihapon nimong isulti ang sayop sa bisan asa niini.',
+    chooseText: 'Pagpili og grade, asignatura ug pinulongan nga nahibaloan nimo pag-ayo. Gilista sa panid sa pagsusi ang matag leksyon nga andam na para sa magtutudlo. Ablihi ang usa, ug mabasa nimo ang leksyon, ang pasulit ug ang among checklist sa usa ka dapit.',
+    inbox: 'Ablihi ang mga leksyon nga susihon',
     check: 'Susiha kini, dayon ipadala ang imong pagsusi',
-    checkSteps: ['Buhata ang leksyon ug ang pasulit niini sama sa buhaton sa bata.', 'Sunda ang among checklist. Unom ka bahin kini, ug adunay kaugalingong resulta ang leksyon ug ang pasulit: aprobado, ibalik o hunong.', 'Pislita ang "Ipadala ang akong pagsusi" tapad sa leksyon sa ibabaw. Moabli ang form sa GitHub ug nakabutang na didto ang leksyon.', 'Tubaga ang mga pangutana sa Iningles, Filipino o Cebuano. Dayon pislita ang berde nga "Create".'],
+    checkSteps: ['Buhata ang leksyon ug ang pasulit niini sama sa buhaton sa bata.', 'Sunda ang among checklist. Unom ka bahin kini, ug adunay kaugalingong resulta ang leksyon ug ang pasulit: aprobado, ibalik o hunong.', 'Pilia ang imong mga resulta tapad sa leksyon, ug isulat sa Iningles, Filipino o Cebuano kon unsa ang kinahanglang usbon. Gitipigan niining device ang imong mga tubag, busa makahunong ka ug makabalik.', 'Pislita ang "Ipadala ang akong pagsusi". Moabli ang form sa GitHub ug nakabutang na didto ang imong mga tubag. Butangi og tsek ang kahon sa katapusan, dayon pislita ang berde nga "Create".'],
     checklist: 'Ablihi ang checklist',
     next: 'Ang sunod nga mahitabo',
     nextText: [
@@ -123,14 +115,6 @@ const words = say({
   },
 });
 
-const order = plannedLessons.map((p) => p.id);
-const waiting = (await Promise.all((await getLessons()).map(async ({ plan, facts }) => ({ plan, facts, exam: await examForLesson(plan.id) }))))
-  .filter(({ facts, exam }) => facts.review.status === 'pending' || exam?.facts.review.status === 'pending')
-  .sort((a, b) => order.indexOf(a.plan.id) - order.indexOf(b.plan.id));
-const grades = levels.filter((l) => l.open).map((level) => {
-  const lessons = waiting.filter(({ plan }) => plan.level === level.id);
-  return { level, lessons, subjects: [...new Set(lessons.map(({ plan }) => plan.subject))] };
-});
 const parts = [words.what, words.account, words.choose, words.check, words.next, words.credit];
 const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
 ---
@@ -157,27 +141,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
     <section class="mt-10" id="choose">
       <h2 class="text-section font-semibold">3. {words.choose}</h2>
       <p class="mt-4 max-w-[65ch] text-body">{words.chooseText}</p>
-      <div class="mt-4 divide-y divide-rule border-y border-rule">
-        {grades.map(({ level, lessons, subjects }) => (
-          <details class="grade" id={level.id}>
-            <summary class="py-4 text-title font-semibold text-ink">{level.name} <span class="text-ui font-normal text-ink-3">{words.ready(lessons.length)}</span></summary>
-            {!lessons.length && <p class="max-w-[65ch] text-body">{words.none}</p>}
-            {subjects.map((subject) => (
-              <div class="mt-4">
-                <h3 class="text-body font-semibold text-ink">{subjectIn(language, subject).name}</h3>
-                <ul class="divide-y divide-rule">
-                  {lessons.filter(({ plan }) => plan.subject === subject).map(({ plan, exam }) => (
-                    <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-body">
-                      <span><a class="link" href={to(lessonUrl(plan.id))} lang={plan.language}>{plan.title}</a>{exam && <span class="text-ui">, <a class="link" href={to(examUrl(exam.id))} aria-label={`${words.examFor} ${plan.title}`}>{words.exam}</a></span>}</span>
-                      <a class="btn btn-ghost btn-sm" href={lessonFormUrl('review', plan)} aria-label={`${words.sendFor} ${plan.title}`}>{words.send}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </details>
-        ))}
-      </div>
+      <p class="mt-4"><a class="btn" href={to('/review-lessons/')}>{words.inbox}</a></p>
     </section>
 
     <section class="mt-10" id="check">
@@ -212,16 +176,3 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
     </section>
   </div>
 </Base>
-<script>
-  // A link such as /help-review/#grade-1 opens that grade.
-  const open = () => {
-    const grade = document.getElementById(location.hash.slice(1));
-    if (grade instanceof HTMLDetailsElement) grade.open = true;
-  };
-  open();
-  addEventListener('hashchange', open);
-</script>
-<style>
-  .grade > summary { cursor: pointer; }
-  .grade[open] { padding-bottom: 1.5rem; }
-</style>
