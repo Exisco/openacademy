@@ -63,6 +63,30 @@ After that, each merge to `main` updates the database's tables and puts the site
 
 To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
 
+## Undo a release
+
+If a merge to `main` breaks the live site, bring back the previous version first and look for the cause after.
+
+1. In the Cloudflare dashboard, open the `openacademy` Worker, then **Deployments**. Open the menu beside the previous version and choose **Rollback**. From a computer that has run `npx wrangler login`, `npm run undo` does the same.
+2. On GitHub, open the pull request that broke the site, choose **Revert**, and merge the new pull request. Until then `main` still holds the fault, and the next merge puts it back online.
+
+If the pull request added a file to `migrations/`, keep that file when you revert. It has already run on the live database, and the **Undo** check fails without it.
+
+- To go back further than one version, choose an older one in the dashboard. `npm run undo` always picks the version that was live before the current one, so running it twice brings the fault back.
+
+**The database is not undone.** The old version runs with the new tables, and every total stays, including those counted since the release. That works only if the old code can use the new tables, so on every pull request the **Undo** check runs the last release's own tests against them. It covers one step back.
+
+To remove or rename something in the database, take two releases: first stop using it, then remove it. A new column needs a default value or must allow `NULL`.
+
+Restoring an earlier copy of the database is a separate, last step, for when a release has damaged the totals themselves. It overwrites the live database, so everything counted since that moment is lost. Cloudflare keeps the last 7 days on the free plan:
+
+```sh
+npx wrangler d1 time-travel info openacademy      # note this bookmark first: it undoes the restore
+npx wrangler d1 time-travel restore openacademy --timestamp=2027-01-15T08:00:00+08:00
+```
+
+A restore also takes the tables back. Roll the site back first, to a version from before that moment.
+
 ## Open the teacher area
 
 Don't do this yet. Teachers can't join or save a lesson until stories 5.3 and 6.3 in [the plan](docs/PLAN.md) are done, and until 5.4 a script can use up the day's emails. The [privacy notice](#privacy-notice) must be ready too.
@@ -221,7 +245,8 @@ npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
+npm run test:undo    # the last release still works if this one is undone
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
-GitHub runs the first four on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
+GitHub runs the first five on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
