@@ -59,7 +59,11 @@ function handle(number) {
   if (issue.pull_request || issue.state !== 'open' || !issue.labels.some((l) => l.name === 'review')) return 'not an open review';
   const comments = all(`issues/${number}/comments`);
   const approval = latestApproval(issue, comments);
-  if (!approval) return 'no approval';
+  if (!approval) {
+    if (!readForm(issue.body ?? '').unclear) return 'no approval';
+    github('POST', `issues/${number}/labels`, { labels: ['needs a look'] });
+    return 'unclear result';
+  }
 
   const before = recall(comments);
   const saved = before?.at === approval.at ? before : undefined;

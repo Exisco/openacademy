@@ -29,11 +29,13 @@ export const pathOf = (part: Part, { level, subject, id }: PlannedLesson) =>
   part === 'lesson' ? `src/content/lessons/${level}/${subject}/${id}.md` : `src/content/exams/${level}/${subject}/${id}.yaml`;
 
 /** The questions of the review form that are read here. tests/approvals.test.ts checks that the form still asks them. */
-export const questions = { lesson: 'Which lesson?', lessonResult: 'Your result for the lesson', examResult: 'Your result for the practice exam' };
+export const questions = { lesson: 'Which lesson?', lessonResult: 'Your result for the lesson', examResult: 'Your result for the practice exam', changes: 'What needs to change?' };
 
 /** The result that approves. Only these words do, or "Approve" alone, so "Approve once the typo is fixed" doesn't. */
 export const approve = 'Approve: all six areas pass';
 const approves = (result: string) => result === approve || /^approve[.!]?$/i.test(result);
+const sendsBack = (result: string) => /^(send back|stop)\b/i.test(result);
+const skipped = (result: string) => /^i checked only\b/i.test(result);
 
 /** GitHub turns a form into headings, each with its answer below. */
 export function readForm(body: string) {
@@ -41,10 +43,16 @@ export function readForm(body: string) {
   const id = /\/lessons\/([a-z0-9-]+)/.exec(answer(questions.lesson))?.[1];
   const results = { lesson: answer(questions.lessonResult), exam: answer(questions.examResult) };
   const partsWhere = (test: (result: string) => boolean) => (['lesson', 'exam'] as const).filter((part) => test(results[part]));
+  const changes = answer(questions.changes);
+  const wantsChanges = changes !== '' && changes !== '_No response_';
+  // The results are free text. One we can't read, or an approval that asks for changes, is for a person to look at.
+  const unclear = !approves(results.lesson) && !sendsBack(results.lesson) || !approves(results.exam) && !sendsBack(results.exam) && !skipped(results.exam)
+    || (wantsChanges && !sendsBack(results.lesson) && !sendsBack(results.exam));
   return {
     plan: plannedLessons.find((p) => p.id === id),
-    checked: partsWhere((r) => approves(r) || /^(send back|stop)\b/i.test(r)),
-    approved: partsWhere(approves),
+    checked: partsWhere((r) => approves(r) || sendsBack(r)),
+    approved: unclear ? [] : partsWhere(approves),
+    unclear,
   };
 }
 

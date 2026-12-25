@@ -13,8 +13,8 @@ const field = (id: string) => template.body.find((f) => f.id === id)!.attributes
 const sendBack = 'Send back: something needs changes';
 const onlyLesson = 'I checked only the lesson';
 /** What GitHub makes of the form. */
-const form = (lesson = approve, exam = approve, which = 'Count to 100, Grade 1 (/lessons/count-to-100/)') =>
-  `### ${field('lesson').label}\n\n${which}\n\n### ${field('lesson-result').label}\n\n${lesson}\n\n### ${field('exam-result').label}\n\n${exam}\n\n### What needs to change?\n\n_No response_`;
+const form = (lesson = approve, exam = approve, which = 'Count to 100, Grade 1 (/lessons/count-to-100/)', changes = '_No response_') =>
+  `### ${field('lesson').label}\n\n${which}\n\n### ${field('lesson-result').label}\n\n${lesson}\n\n### ${field('exam-result').label}\n\n${exam}\n\n### ${field('changes').label}\n\n${changes}`;
 const plan = planOf('count-to-100');
 const paths = { lesson: pathOf('lesson', plan), exam: pathOf('exam', plan) };
 
@@ -31,13 +31,22 @@ describe('the list of confirmed teachers', () => {
 
 describe('the review form', () => {
   it('still asks what the script reads', () => {
-    expect([field('lesson').label, field('lesson-result').label, field('exam-result').label]).toEqual(Object.values(questions));
-    expect(readForm(form())).toEqual({ plan, checked: ['lesson', 'exam'], approved: ['lesson', 'exam'] });
-    expect(readForm(form(sendBack, onlyLesson))).toEqual({ plan, checked: ['lesson'], approved: [] });
+    expect([field('lesson').label, field('lesson-result').label, field('exam-result').label, field('changes').label]).toEqual(Object.values(questions));
+    expect(readForm(form())).toEqual({ plan, checked: ['lesson', 'exam'], approved: ['lesson', 'exam'], unclear: false });
+    expect(readForm(form(sendBack, onlyLesson))).toEqual({ plan, checked: ['lesson'], approved: [], unclear: false });
     expect(readForm(form(approve, approve, 'https://openacademy.ian-09e.workers.dev/fil/lessons/count-to-100/').replace(/\n/g, '\r\n')).plan).toBe(plan);
     for (const { options } of [field('lesson-result'), field('exam-result')]) if (options) expect(options).toEqual(expect.arrayContaining([approve, sendBack]));
-    expect(readForm(form('Approve once the typo is fixed', 'approve'))).toEqual({ plan, checked: ['exam'], approved: ['exam'] });
     expect(readForm(form(approve, approve, 'the one on counting')).plan).toBeUndefined();
+  });
+  it.each([
+    ['Approve once the typo is fixed', approve, undefined], ['approved?', approve, undefined], ['Not approve', approve, undefined], ['Aprubado', approve, undefined],
+    ['', '', undefined], [approve, 'maybe', undefined], [approve, approve, 'Fix the last example.'],
+  ])('takes no approval from an unclear answer: "%s", "%s", %s', (lesson, exam, changes) => {
+    expect(readForm(form(lesson, exam, undefined, changes))).toMatchObject({ approved: [], unclear: true });
+  });
+  it('takes "Approve" by itself, and an approval beside a part that is sent back', () => {
+    expect(readForm(form('approve', 'Approve.')).approved).toEqual(['lesson', 'exam']);
+    expect(readForm(form(approve, sendBack, undefined, 'Question 3 has two answers.'))).toMatchObject({ approved: ['lesson'], unclear: false });
   });
   it('counts /approve only from its own writer', () => {
     const issue = { body: form(sendBack, onlyLesson), created_at: '1', user: { id: 7, login: 'ana' } };
@@ -150,6 +159,12 @@ console.log(JSON.stringify(out));
     confirm([ana]);
     expect(run()).toBe('#1: credit');
     expect(labels()).toEqual(['review', 'approved']);
+  });
+
+  it('leaves an unclear result to a person', () => {
+    send(form('Approve once the typo is fixed'));
+    expect(run()).toBe('#1: unclear result');
+    expect([state().pulls, state().comments, labels()]).toEqual([[], [], ['review', 'needs a look']]);
   });
 
   it('knows a person by their number, not by a username that someone else can take', () => {

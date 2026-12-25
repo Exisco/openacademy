@@ -158,7 +158,7 @@ The workflow "Teacher approvals" runs `scripts/approvals.mjs` for this, with no 
 - they didn't write the lesson
 - the lesson still says what it said when they read it. A new video doesn't count as a change.
 
-If they approved a correction from its preview, their name waits until the correction is published. Otherwise the workflow tells them what to do, or adds `needs a look` for you. It never merges. To have it look at every open review again, start it by hand in the **Actions** tab.
+If they approved a correction from its preview, their name waits until the correction is published. Otherwise the workflow tells them what to do, or adds `needs a look` for you, as for a result it can't read. It never merges. To have it look at every open review again, start it by hand in the **Actions** tab.
 
 It needs the setting **Allow GitHub Actions to create and approve pull requests**, which [the AI check](#turn-on-the-ai-check) uses too. To add a name by hand, see [the README](../README.md#review-a-lesson-and-its-exam).
 
