@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-Bibigkasin natin ang tugma nang sabay at may kumpas.
+Bibigkasin natin ang tugma nang sabay-sabay habang pumapalakpak.
 
 ## Prior knowledge
 
@@ -37,7 +37,7 @@ Makinig muna sa matanda. Pagkatapos, bigkasin ninyo nang sabay.
 3. **Pumalakpak** nang isang beses sa bawat pantig: tu-log-na-ku-ting. Limang palakpak!
 4. **Bigkasin** ang buong tugma, mula una hanggang huli.
 
-Lakasan ang boses, pero huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
+Linawan ang boses para marinig ang bawat salita. Huwag sumigaw. Huminto sandali sa dulo ng bawat linya.
 
 Ibagay ang boses sa tugma. Tulog na ang kuting, kaya marahan ang boses natin.
 
@@ -69,11 +69,11 @@ Bigkasin ang tugma mula sa simula. Pagkatapos ng "Bukas paggising" ay **"maglaro
 
 **Anong boses ang bagay?**
 
-> Takbo, aso, takbo!
+> Takbo, Ana, takbo!
 >
 > Habulin mo ako!
 
-Tumatakbo ang aso. Bagay ang boses na **mabilis at masaya**.
+Tumatakbo si Ana. Bagay ang boses na **mabilis at masaya**.
 
 ### Halimbawa 5
 
@@ -87,7 +87,7 @@ May nilaktawan siya! Nawala ang "pikit ang mata" at "Bukas paggising". Bigkasin 
 
 Pakinggan at bigkasin ang tugma.
 
-> Hop, hop, palaka,
+> Talon, palaka,
 >
 > lundag sa sapa.
 >
@@ -96,7 +96,7 @@ Pakinggan at bigkasin ang tugma.
 > uwi ka muna!
 
 1. Bigkasin ito nang may palakpak.
-2. Ano ang kasunod ng "Hop, hop, palaka"?
+2. Ano ang kasunod ng "Talon, palaka"?
 3. Ilang palakpak sa "lundag sa sapa"?
 4. Bigkasin ito habang lumulundag na parang palaka.
 

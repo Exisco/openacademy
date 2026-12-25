@@ -192,8 +192,8 @@ concepts:
         choices: ["lang", "dahil", "kung"]
         answer: "lang"
         why: "Isa at wala nang iba ang ibig sabihin ng isa **lang**."
-      - ask: "\"Tinawag ___ ni Nanay. Tumakbo ako pauwi.\""
+      - ask: "\"Tinawag ___ ni Nanay, kaya tumakbo ako pauwi sa kaniya.\""
         level: hard
-        choices: ["sila", "ikaw", "ako"]
+        choices: ["dahil", "ikaw", "ako"]
         answer: "ako"
         why: "Ang nagsasalita ang tumakbo pauwi, kaya **ako** ang tinawag."

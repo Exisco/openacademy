@@ -149,7 +149,7 @@ concepts:
         answer: "The team needed one more player."
         why: "Four players are one less than five."
       - ask: |
-          > Rain fell all week, so Lolo's rice could not dry in the sun. The rice began to smell. His neighbor had a covered court and a large fan.
+          > Rain fell all week, so Lolo's rice could not dry in the sun. The rice began to smell. The barangay had a covered court, and his neighbor had a large fan.
 
           Which is the best **solution** for this story?
         level: hard

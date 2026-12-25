@@ -193,24 +193,21 @@ concepts:
         choices: ["70", "80", "18"]
         answer: "80"
         why: "Count by 10s, one number for each pack: 10, 20, 30, 40, 50, 60, 70, 80."
-      - ask: |
-          Count by 10s. What number is missing?
-
-          60, 70, ___, 90, 100
+      - ask: "Ana counts by 10s. She says 60, 70, 90, 100. Which number did she miss?"
         level: hard
-        choices: ["75", "71", "80"]
+        choices: ["85", "75", "80"]
         answer: "80"
-        why: "10 more than 70 is 80."
+        why: "10 more than 70 is 80. She went from 70 to 90."
       - ask: "Mia has 60 sticks. She ties 10 sticks in each bundle. How many bundles does she make?"
         level: hard
         choices: ["6", "10", "5"]
         answer: "6"
         why: "Count by 10s to 60: 10, 20, 30, 40, 50, 60. That is 6 bundles."
-      - ask: "Look at the numbers: 25, 30, 35, 40. How are we counting?"
+      - ask: "Look at the numbers: 40, 50, 60, 70. How are we counting?"
         level: hard
-        choices: ["by 2s", "by 5s", "by 10s"]
-        answer: "by 5s"
-        why: "Each number is 5 more. When we count by 10s, each number is 10 more."
+        choices: ["by 2s", "by 10s", "by 5s"]
+        answer: "by 10s"
+        why: "Each number is 10 more."
       - ask: "Ben counts to 20 by 10s. Rosa counts to 20 by 5s. They both start at 0. Which number do **both** of them say?"
         level: hard
         choices: ["5", "15", "10"]

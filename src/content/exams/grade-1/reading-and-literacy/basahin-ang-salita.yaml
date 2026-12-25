@@ -199,8 +199,8 @@ concepts:
         why: "Ang ibig sabihin ng basa rito ay hindi tuyo. Nabasa ng tubig ang pusa."
       - ask: "Basahin: **Nasa lata ang gatas.** Nasaan ang gatas?"
         level: hard
-        choices: ["sa mesa", "sa lata", "sa tasa"]
-        answer: "sa lata"
+        choices: ["nasa mesa", "nasa lata", "nasa tasa"]
+        answer: "nasa lata"
         why: "La-ta. Nasa lata ang gatas."
       - ask: "Basahin: **Mapula ang labi ni Lola.** Alin ang mapula?"
         level: hard

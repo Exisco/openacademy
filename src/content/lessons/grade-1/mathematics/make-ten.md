@@ -36,7 +36,9 @@ Push the two parts back together. Count. There are still **5**.
 
 One number can have many pairs of parts.
 
-Now get 10 stones. Move one stone at a time. Look at the ways to make **10**:
+Now get 10 stones. Start with all 10 in one group. The other group has no stones. That is 0.
+
+Move one stone at a time. Look at the ways to make **10**:
 
 | One part | Other part |
 | --- | --- |

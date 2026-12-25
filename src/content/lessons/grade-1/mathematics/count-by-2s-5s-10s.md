@@ -46,6 +46,10 @@ jumps 10 50
 
 We can go on up to 100.
 
+- By 2s: 90, 92, 94, 96, 98, 100
+- By 5s: 80, 85, 90, 95, 100
+- By 10s: 70, 80, 90, 100
+
 **Look for the pattern.** When you start at 0:
 
 - Count by 10s: every number ends in 0.

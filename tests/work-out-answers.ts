@@ -146,6 +146,7 @@ const solvers: Record<string, Solver> = {
     const numbers = wholeNumbers(ask);
     if (/How are we counting/.test(ask)) return `by ${numbers[1] - numbers[0]}s`;
     if (/\*\*both\*\*/.test(ask)) return pick(choices, (c) => Number(c) % 10 === 0 && Number(c) % 5 === 0);
+    if (/did she miss/.test(ask)) return numbers.slice(1).map((n) => n + numbers[0]).find((n) => !numbers.includes(n));
     if (/will s?he/.test(ask)) return pick(choices, (c) => (Number(c) % numbers[0] === 0) !== /\*\*not\*\*/.test(ask));
     if (/How many (cups|bundles)/.test(ask)) return numbers[0] / numbers[1];
     return numbers[0] * (numbers[1] ?? 2);

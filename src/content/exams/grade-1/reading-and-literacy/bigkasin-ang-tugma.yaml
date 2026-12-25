@@ -138,11 +138,11 @@ concepts:
         choices: ["3", "2", "1"]
         answer: "2"
         why: "bang-ka. Dalawang palakpak."
-      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **hop**?"
+      - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **pak**?"
         level: easy
         choices: ["3", "1", "2"]
         answer: "1"
-        why: "hop. Isang palakpak."
+        why: "pak. Isang palakpak."
       - ask: "Isang palakpak sa bawat pantig. Ilang palakpak sa **palaka**?"
         level: easy
         choices: ["3", "4", "2"]
@@ -199,7 +199,7 @@ concepts:
         level: easy
         choices: ["uupo sa sahig", "uulitin ang pangalan ko", "hihinto sandali"]
         answer: "hihinto sandali"
-        why: "Ang maikling hinto ay tumutulong sa kumpas."
+        why: "Ang maikling hinto ay tumutulong para sabay-sabay ang lahat."
       - ask: "Nakalimutan mo ang isang linya. Ano ang gagawin mo?"
         level: easy
         choices: ["Iiwan ko na ang tugma.", "Magagalit ako.", "Makikinig ulit at susubukan."]
