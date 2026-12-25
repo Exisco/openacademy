@@ -1,12 +1,15 @@
 /** Joins lessons and exams to the people who wrote and reviewed them. */
 import { levels, type Language, type SiteLanguage } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
+import type { Helped } from './format';
 
-export interface Contributor { id: string; name: string; team: boolean; ai: boolean; href: string }
+export interface Contributor { id: string; name: string; team: boolean; ai: boolean; href: string; helped?: Helped[] }
 
 /** A published lesson or exam, as far as credits are concerned. */
 export interface Work {
   kind: 'lesson' | 'exam';
+  /** The lesson's id in the catalogue. A mixed exam has none. */
+  lesson?: string;
   title: string;
   language: Language;
   level: string;
@@ -37,23 +40,31 @@ export interface Profile {
   person: Contributor;
   wrote: CreditedWork[];
   reviewed: { work: CreditedWork; date: Date }[];
+  helped: { work: CreditedWork; date: Date; did: Helped['did'] }[];
 }
 
-/** Everyone with published work, people before teams and the AI last, each with what they wrote and reviewed. */
+/** Everyone with published work, people before teams and the AI last, each with what they wrote, reviewed and helped improve. */
 export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
   const grade = (work: Work) => levels.findIndex((l) => l.id === work.level);
   const credited = works
     .map((work) => ({ ...work, ...nameCredits(work.credits, people) }))
     .sort((a, b) => grade(a) - grade(b) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
+  const newestFirst = (a: { date: Date }, b: { date: Date }) => b.date.getTime() - a.date.getTime();
+  const helpedBy = (person: Contributor) => (person.helped ?? []).map(({ lesson, part, did, date }) => {
+    const work = credited.find((w) => w.kind === part && w.lesson === lesson);
+    if (!work) throw new Error(`${person.id} helped with the ${part} "${lesson}", which isn't published.`);
+    return { work, did, date };
+  });
   return people
     .map((person) => ({
       person,
       wrote: credited.filter((w) => w.author.id === person.id),
       reviewed: credited
         .flatMap((work) => work.reviewers.filter((r) => r.person.id === person.id).map(({ date }) => ({ work, date })))
-        .sort((a, b) => b.date.getTime() - a.date.getTime()),
+        .sort(newestFirst),
+      helped: helpedBy(person).sort(newestFirst),
     }))
-    .filter((p) => p.wrote.length || p.reviewed.length)
+    .filter((p) => p.wrote.length || p.reviewed.length || p.helped.length)
     .sort((a, b) => Number(a.person.ai) - Number(b.person.ai) || Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
 }
 
@@ -63,9 +74,10 @@ const counted: Record<SiteLanguage, { lesson: (n: number) => string; exam: (n: n
   ceb: { lesson: (n) => `${n} ka leksyon`, exam: (n) => `${n} ka pasulit`, and: 'ug' },
 };
 
-/** "2 lessons and 1 exam" */
-export function countWorks(works: Pick<Work, 'kind'>[], language: SiteLanguage = 'en'): string {
+/** "2 lessons and 1 exam". One that is listed twice counts once. */
+export function countWorks(listed: Pick<Work, 'kind'>[], language: SiteLanguage = 'en'): string {
   const words = counted[language];
+  const works = [...new Set(listed)];
   return (['lesson', 'exam'] as const)
     .map((kind) => ({ kind, n: works.filter((w) => w.kind === kind).length }))
     .filter(({ n }) => n)
