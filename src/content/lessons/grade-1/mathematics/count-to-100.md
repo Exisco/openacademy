@@ -1,6 +1,6 @@
 ---
 plan: count-to-100
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -36,15 +36,43 @@ Look at the last box in each row: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.
 
 ## Worked examples
 
-What comes after 29?
+### Example 1
+
+**What comes after 29?**
 
 Look at the chart. After 29 is **30**.
 
-What comes before 45?
+### Example 2
+
+**What comes before 45?**
 
 Look at the chart. Before 45 is **44**.
 
-We can count down too: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.
+### Example 3
+
+**What comes between 61 and 63?**
+
+Say it: 61, **62**, 63. The number is **62**.
+
+### Example 4
+
+**Count from 87 to 93.**
+
+87, 88, 89. That is the end of the nines. Next is 90!
+
+90, 91, 92, 93.
+
+### Example 5
+
+**We can count down too.**
+
+10, 9, 8, 7, 6, 5, 4, 3, 2, 1.
+
+### Example 6
+
+**Which number is missing?** 47, 48, 50
+
+After 48 is 49. The missing number is **49**.
 
 ## Practice
 

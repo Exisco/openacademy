@@ -100,6 +100,23 @@ function group(name: ObjectName, n: number, crossed = 0) {
   return { body, w: 5 * step, h: Math.ceil(n / 5) * step };
 }
 
+/**
+ * For a page with many pictures: keeps each object once, in `sheet()`, and points to it wherever it is drawn.
+ * Put the sheet on the page once, after sharing every picture.
+ */
+export function artSheet() {
+  const ids = new Map<string, string>();
+  return {
+    share: (html: string) =>
+      html.replace(/<g transform="translate\(([\d.]+) ([\d.]+)\)" ([^>]+)>((?:(?!<\/?g\b).)+)<\/g>/g, (_, x, y, style, art) => {
+        const drawing = `${style}>${art}`;
+        if (!ids.has(drawing)) ids.set(drawing, `art-${ids.size + 1}`);
+        return `<use href="#${ids.get(drawing)}" x="${x}" y="${y}"/>`;
+      }),
+    sheet: () => [...ids].map(([drawing, id]) => `<g id="${id}" ${drawing}</g>`).join(''),
+  };
+}
+
 export function renderPicture(source: string, lang: Language): string {
   const [kind, ...args] = source.trim().split(/\s+/);
 
@@ -206,9 +223,9 @@ export function renderPicture(source: string, lang: Language): string {
       const across = amount(args[1], 1, 10);
       let body = '';
       for (let r = 0; r < rows; r++)
-        for (let c = 0; c < across; c++) body += `<rect x="${c * 34 + 1}" y="${r * 34 + 1}" width="34" height="34" fill="${TINT}" stroke="${INK}" stroke-width="1.5"/>`;
+        for (let c = 0; c < across; c++) body += `<path d="M${c * 34 + 1} ${r * 34 + 1}h34v34h-34z"/>`;
       const label = lang === 'fil' ? `${rows} hanay na may tig-${across} tisa` : `${rows} rows of ${across} square tiles`;
-      return svg(across * 34 + 2, rows * 34 + 2, label, body);
+      return svg(across * 34 + 2, rows * 34 + 2, label, `<g fill="${TINT}" stroke="${INK}" stroke-width="1.5">${body}</g>`);
     }
     case 'angles': {
       if (!args.length || args.length > 4) throw new PictureError('Give one to four angles in degrees, for example angles 90 45.');
@@ -260,7 +277,8 @@ export function renderPicture(source: string, lang: Language): string {
       const body = caps
         .map((n, r) => {
           const y = r * 96;
-          const row = Array.from({ length: n }, (_, i) => `<circle cx="${left + i * 32 + 16}" cy="${y + 64}" r="15" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${left + i * 32 + 16}" cy="${y + 64}" r="9" fill="none" stroke="${INK}"/>`).join('');
+          const rings = (radius: number) => Array.from({ length: n }, (_, i) => `<circle cx="${left + i * 32 + 16}" cy="${y + 64}" r="${radius}"/>`).join('');
+          const row = `<g fill="#fff" stroke="${INK}"><g stroke-width="2">${rings(15)}</g>${rings(9)}</g>`;
           return `${caps.length > 1 ? text(14, y + 44, String.fromCharCode(65 + r), 20) : ''}<g transform="translate(${left} ${y + 2})" ${attrs}>${thing.art(n * 32)}</g>${row}`;
         })
         .join('');
@@ -272,25 +290,26 @@ export function renderPicture(source: string, lang: Language): string {
       if (args.length < 2 || args.length > 4) throw new PictureError('Give 2 to 4 heights in centimeters, for example grow 4 9 15.');
       const heights = args.map((a) => amount(a, 2, 20));
       const cm = 14;
-      const top = Math.max(...heights) + 1;
+      // A whole number of fives, so that pictures on one page can share a scale.
+      const top = Math.ceil(Math.max(...heights) / 5) * 5;
       const ground = top * cm + 12;
       const width = heights.length * 92 + 58;
-      // Attributes are shared, because an exam page draws this many times.
       const marks = Array.from({ length: top + 1 }, (_, i) => ({ i, y: ground - i * cm }));
       const lines = (every: typeof marks, thick: number) => `<path d="${every.map(({ y }) => `M46 ${y}H${width}`).join('')}" stroke="${INK}" stroke-width="${thick}"/>`;
-      const scale = `${lines(marks.filter(({ i }) => i % 5), 0.4)}${lines(marks.filter(({ i }) => i % 5 === 0), 1.2)}<g text-anchor="end" font-family="Andika, sans-serif" font-size="13" fill="${INK}">${marks.map(({ i, y }) => `<text x="38" y="${y + 5}">${i}</text>`).join('')}</g>`;
+      const scale = `${lines(marks.filter(({ i }) => i % 5), 0.4)}${lines(marks.filter(({ i }) => i % 5 === 0), 1.2)}<g transform="translate(0 0)" text-anchor="end" font-family="Andika, sans-serif" font-size="13" fill="${INK}">${marks.map(({ i, y }) => `<text x="38" y="${y + 5}">${i}</text>`).join('')}</g>`;
       const week = lang === 'fil' ? 'Linggo' : 'Week';
       const plants = heights
         .map((h, i) => {
           const x = i * 92 + 92;
           const tip = ground - h * cm;
-          const leaves = (y: number) => `<path d="M${x} ${y}c-13-12-22-4-26 4 9 6 18 5 26-4zM${x} ${y}c13-12 22-4 26 4-9 6-18 5-26-4z"/>`;
+          const leaves = (y: number) => at(x, y, '<path d="M0 0c-13-12-22-4-26 4 9 6 18 5 26-4zM0 0c13-12 22-4 26 4-9 6-18 5-26-4z"/>');
           const pairs = Array.from({ length: Math.floor(h / 5) }, (_, p) => leaves(Math.round(tip + (p + 1) * 4.2 * cm))).join('');
-          return `<g ${attrs}><path d="M${x} ${ground}V${tip}" fill="none" stroke-width="4"/>${pairs}${leaves(tip + 9)}</g>${text(x, ground + 24, `${week} ${i + 1}`, 17)}`;
+          return `<path d="M${x} ${ground}V${tip}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>${pairs}${leaves(tip + 9)}`;
         })
         .join('');
+      const names = `<g transform="translate(0 ${ground + 24})" text-anchor="middle" font-family="Andika, sans-serif" font-size="17" fill="${INK}">${heights.map((_, i) => `<text x="${i * 92 + 92}">${week} ${i + 1}</text>`).join('')}</g>`;
       const label = `${lang === 'fil' ? 'Taas ng halaman' : 'Height of a plant'}: ${heights.map((h, i) => `${week} ${i + 1}, ${h} cm`).join('; ')}`;
-      return svg(width, ground + 32, label, `${scale}${text(20, ground + 24, 'cm', 15)}${plants}`);
+      return svg(width, ground + 32, label, `${scale}${text(20, ground + 24, 'cm', 15)}${plants}${names}`);
     }
     case 'clock': {
       const match = /^(1[0-2]|[1-9]):([0-5]\d)$/.exec(args[0] ?? '');

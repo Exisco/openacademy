@@ -1,6 +1,6 @@
 ---
 plan: everyone-can-join
-minutes: 20
+minutes: 25
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -48,14 +48,44 @@ It does not always mean giving everyone the same thing. Sometimes people need di
 
 ## Worked examples
 
-How did things change for Banna?
+### Example 1
+
+**How did things change for Banna?**
 
 | Before | After |
 | --- | --- |
 | Someone judged him because of his language. | Dino asked what he would like to do. |
 | He watched alone. | He did something important for the group. |
 
-**What did Dino do?** He invited Banna, listened to him and gave him a chance.
+### Example 2
+
+**What did Dino do?**
+
+He invited Banna, listened to him and gave him a chance.
+
+**Why did he do it?** He remembered his own first day, when he had not known anyone. Thinking about how someone feels helps us to be fair.
+
+### Example 3
+
+> Lea can't read the small letters on the board from her seat.
+
+**What keeps her from joining in?** She can't see the board.
+
+**What can help?** She can move to the front, and a classmate can read the words aloud. It is good to ask Lea what she prefers.
+
+### Example 4
+
+> "Only boys can play basketball here," says Rico. Ana wants to play.
+
+**Is this fair?** No. Ana does not get a chance to join.
+
+**What can Rico say?** "Do you want to play? You can take the next turn."
+
+### Example 5
+
+> Three children want to paint the top of a wall. Two are tall. Nilo is short and can't reach it. Their teacher gives Nilo a strong step to stand on.
+
+**The others did not get a step. Is it still fair?** Yes. The step lets Nilo do what the others can already do. They did not all get the same thing, but now they can **all join**.
 
 ## Practice
 

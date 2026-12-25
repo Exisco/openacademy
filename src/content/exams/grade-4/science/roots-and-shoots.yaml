@@ -14,6 +14,7 @@ concepts:
           ```picture
           plant letters
           ```
+        level: easy
         choices: ["A", "B", "D"]
         answer: "D"
         why: "The roots are the thin parts under the ground."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           plant letters
           ```
+        level: easy
         choices: ["B", "C", "D"]
         answer: "B"
         why: "B points to a leaf. C is the stem and D is the roots."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           plant letters
           ```
+        level: easy
         choices: ["A", "C", "D"]
         answer: "C"
         why: "The stem holds up the leaves and the flower."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           plant letters
           ```
+        level: easy
         choices: ["A", "B", "C"]
         answer: "A"
         why: "A points to the flower, at the top of the plant."
@@ -50,62 +54,141 @@ concepts:
           ```picture
           plant letters
           ```
+        level: hard
         choices: ["A", "C", "D"]
         answer: "D"
         why: "D is the roots. A, B and C are parts of the shoot system."
       - ask: "Which list has only parts of the shoot system?"
+        level: hard
         choices: ["roots, stem, leaves", "stem, leaves, flowers", "roots, flowers, leaves"]
         answer: "stem, leaves, flowers"
         why: "The stem, leaves and flowers are in the shoot system. The roots are in the root system."
+      - ask: "Which system is usually under the ground?"
+        level: easy
+        choices: ["the shoot system", "the root system", "both systems"]
+        answer: "the root system"
+        why: "Roots usually grow down into the soil."
+      - ask: |
+          Look at the picture. Which letters show parts above the ground?
+
+          ```picture
+          plant letters
+          ```
+        level: hard
+        choices: ["B, C and D", "only D", "A, B and C"]
+        answer: "A, B and C"
+        why: "The flower, leaf and stem are above the ground. D shows the roots."
+      - ask: "Kangkong stems and leaves are good to eat. Which system are they from?"
+        level: hard
+        choices: ["the shoot system", "the root system", "neither system"]
+        answer: "the shoot system"
+        why: "Stems and leaves are parts of the shoot system."
+      - ask: "Which list goes from the bottom of the plant to the top?"
+        level: hard
+        choices: ["flower, stem, roots", "roots, stem, flower", "stem, roots, flower"]
+        answer: "roots, stem, flower"
+        why: "Roots are lowest. The stem holds up the flower."
   - name: "What each part does"
     questions:
       - ask: "Which part takes in water and minerals from the soil?"
+        level: easy
         choices: ["the leaves", "the flowers", "the roots"]
         answer: "the roots"
         why: "The roots are in the soil. They take in water and minerals."
       - ask: "Which part makes food for the plant?"
+        level: easy
         choices: ["the leaves", "the roots", "the flowers"]
         answer: "the leaves"
         why: "The leaves make food using sunlight, water and air."
       - ask: "Which part carries water from the roots to the leaves?"
+        level: easy
         choices: ["the flowers", "the stem", "the soil"]
         answer: "the stem"
         why: "Water moves up through the stem to the leaves."
       - ask: "Which part makes seeds?"
+        level: easy
         choices: ["the leaves", "the roots", "the flowers"]
         answer: "the flowers"
         why: "The flowers make seeds, so new plants can grow."
       - ask: "Which part holds the plant in the soil?"
+        level: easy
         choices: ["the roots", "the leaves", "the flowers"]
         answer: "the roots"
         why: "The roots hold the plant so it does not fall over."
       - ask: "What does the stem do for the leaves?"
+        level: hard
         choices: ["It makes seeds for them", "It holds them up", "It hides them from the sun"]
         answer: "It holds them up"
         why: "The stem holds up the leaves and flowers."
+      - ask: "Which part does two jobs: it holds up the plant's leaves and carries water?"
+        level: hard
+        choices: ["the stem", "the flower", "the seed"]
+        answer: "the stem"
+        why: "The stem holds up the leaves and flowers and carries water up."
+      - ask: "Some plants store extra food in a part under the ground, such as the carrot. Which part is it?"
+        level: hard
+        choices: ["the leaf", "the root", "the flower"]
+        answer: "the root"
+        why: "A carrot is a thick root that stores food."
+      - ask: "Which part helps new plants to grow later?"
+        level: hard
+        choices: ["the stem, because it is tall", "the roots, because they are brown", "the flowers, because they make seeds"]
+        answer: "the flowers, because they make seeds"
+        why: "Seeds can grow into new plants."
+      - ask: "What do leaves use to make food?"
+        level: hard
+        choices: ["sunlight, water and air", "soil, stones and wind", "seeds, roots and rain"]
+        answer: "sunlight, water and air"
+        why: "The leaves make food with sunlight, water and air."
   - name: "Why the parts matter"
     questions:
       - ask: "A strong wind blows, but the mango tree does not fall. Which system helps it stay up the most?"
+        level: easy
         choices: ["the flowers", "the leaves", "the root system"]
         answer: "the root system"
         why: "The roots hold the tree in the soil."
       - ask: "A goat eats all the leaves of a small plant. Why is this a problem for the plant?"
+        level: easy
         choices: ["It cannot make food", "It cannot take in water from the soil", "It has no more roots"]
         answer: "It cannot make food"
         why: "The leaves make the plant's food. The plant may die unless new leaves grow."
       - ask: "We eat kamote, the thick part that grows under the ground. Which system is it from?"
+        level: easy
         choices: ["the shoot system", "the root system", "the flower"]
         answer: "the root system"
         why: "The kamote plant stores food in its roots."
       - ask: "Why do the leaves need the roots?"
+        level: hard
         choices: ["Roots give them sunlight", "Roots make seeds", "Roots take in the water that leaves use to make food"]
         answer: "Roots take in the water that leaves use to make food"
         why: "Leaves cannot make food without water from the roots."
       - ask: "Why do the roots need the leaves?"
+        level: hard
         choices: ["Leaves make the food that roots need", "Leaves hold the plant in the soil", "Leaves take in minerals from the soil"]
         answer: "Leaves make the food that roots need"
         why: "The roots cannot live without food from the leaves."
       - ask: "You pull a weed and it is hard to take out. Why?"
+        level: easy
         choices: ["Its flowers are heavy", "Its roots hold it in the soil", "Its leaves are full of water"]
         answer: "Its roots hold it in the soil"
         why: "The roots hold a plant in the soil."
+      - ask: "Heavy rain falls on a hill with many trees. What do the roots do for the soil?"
+        level: easy
+        choices: ["They turn it into water", "They paint it", "They hold it in place"]
+        answer: "They hold it in place"
+        why: "Roots hold on to the soil, so less of it washes away."
+      - ask: "Ben cuts off most of a plant's roots. Then he puts it back in the soil. What may happen first?"
+        level: hard
+        choices: ["Its leaves may droop because they get less water", "It grows two flowers", "Nothing can happen"]
+        answer: "Its leaves may droop because they get less water"
+        why: "Roots take in water. With fewer roots, the leaves get less."
+      - ask: "A plant has roots and a stem, but it is kept in the dark for weeks. What is the main problem?"
+        level: hard
+        choices: ["Its roots are too long", "Its leaves can't make enough food without sunlight", "Its flowers are too heavy"]
+        answer: "Its leaves can't make enough food without sunlight"
+        why: "Leaves need sunlight to make food."
+      - ask: "A plant never makes flowers. What can it **not** make?"
+        level: hard
+        choices: ["food", "roots", "seeds"]
+        answer: "seeds"
+        why: "Flowers make seeds. The leaves still make food."

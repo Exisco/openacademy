@@ -1,0 +1,22 @@
+/* One look for each reading style in src/curriculum/levels.ts: early is Grades 1 and 2, middle 3 and 4, upper 5 and 6.
+   --a and --b are two colors for a picture, and --line is for outlines, so a picture suits its look. */
+* { box-sizing: border-box; margin: 0; }
+body { width: 1280px; height: 720px; overflow: hidden; position: relative; padding: 40px 60px 34px; display: flex; flex-direction: column; font: 700 38px/1.2 Figtree; color: var(--text); background: var(--back); }
+.early { --back: #ffce3d; --text: #08286e; --a: #0b4fd9; --b: #c8102e; --line: #08286e; --mulat: 380px; }
+.middle { --back: #0c8577; --text: #fff; --a: #0b4fd9; --b: #c2185b; --line: #0c1b33; --mulat: 264px; }
+.upper { --back: #0c1b33; --text: #fff; --a: #5cc8ff; --b: #ffb900; --line: #fff; --mulat: 180px; }
+h1 { font-size: 142px; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.early h1 { font-family: Andika; letter-spacing: -0.01em; }
+main { flex: 1; min-height: 0; display: flex; align-items: center; }
+footer { white-space: nowrap; }
+.upper footer { color: #b9c8e6; }
+#mulat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#mulat { position: absolute; right: 36px; bottom: 32px; width: var(--mulat); height: var(--mulat); padding: 2%; border-radius: 50%; border: 10px solid #fff; background: #e8efff; }
+
+/* For pictures: white cards in a row or a column. */
+.cards { display: flex; gap: 22px; }
+.column { flex-direction: column; align-items: flex-start; }
+.card { background: #fff; color: var(--line); border-radius: 30px; padding: 18px 24px; display: flex; align-items: center; gap: 8px; }
+.upper .card { color: #0c1b33; }
+.card > b { font: 700 104px/1 Andika; width: 84px; }
+.card svg { display: block; }

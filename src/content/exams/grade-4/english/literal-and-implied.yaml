@@ -12,6 +12,7 @@ concepts:
           > The soup is still **warm**.
 
           How is the word in bold used?
+        level: easy
         choices: ["literal", "implied"]
         answer: "literal"
         why: "The soup is really a little hot. That is the exact meaning."
@@ -19,6 +20,7 @@ concepts:
           > The neighbors gave us a **warm** welcome.
 
           How is the word in bold used?
+        level: easy
         choices: ["literal", "implied"]
         answer: "implied"
         why: "\"Warm\" suggests that the neighbors were friendly."
@@ -26,6 +28,7 @@ concepts:
           > A **snake** crossed the path behind the house.
 
           How is the word in bold used?
+        level: easy
         choices: ["literal", "implied"]
         answer: "literal"
         why: "This is a real snake."
@@ -33,6 +36,7 @@ concepts:
           > Lolo helps everyone. He has a heart of **gold**.
 
           How is the word in bold used?
+        level: hard
         choices: ["literal", "implied"]
         answer: "implied"
         why: "His heart is not made of metal. \"Gold\" suggests that he is very kind."
@@ -40,6 +44,7 @@ concepts:
           > Miguel turned on the **light** so he could read.
 
           How is the word in bold used?
+        level: easy
         choices: ["literal", "implied"]
         answer: "literal"
         why: "This is a real light that helps him see."
@@ -47,16 +52,59 @@ concepts:
           > The exam was a **breeze**. I finished it early.
 
           How is the word in bold used?
+        level: hard
         choices: ["literal", "implied"]
         answer: "implied"
         why: "An exam is not wind. \"Breeze\" suggests that it was easy."
+      - ask: |
+          > There is **ice** in my glass.
+
+          How is the word in bold used?
+        level: easy
+        choices: ["literal", "implied"]
+        answer: "literal"
+        why: "This is real ice, made of frozen water."
+      - ask: |
+          > The baby is an **angel** when she sleeps.
+
+          How is the word in bold used?
+        level: easy
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "She is not a real angel. The word suggests that she is sweet and quiet."
+      - ask: |
+          > The news **broke** her heart.
+
+          How is the word in bold used?
+        level: hard
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "Nothing really cracked. The word suggests that she was very sad."
+      - ask: |
+          > The branch **broke** in the strong wind.
+
+          How is the word in bold used?
+        level: hard
+        choices: ["literal", "implied"]
+        answer: "literal"
+        why: "A real branch came apart."
+      - ask: |
+          > A **wall** of silence stood between the two friends.
+
+          How is the word in bold used?
+        level: hard
+        choices: ["literal", "implied"]
+        answer: "implied"
+        why: "There is no real wall. The word suggests that they would not talk to each other."
   - name: "What does the word suggest?"
     questions:
       - ask: "Mang Cruz spends his money wisely. Which word praises him?"
+        level: easy
         choices: ["stingy", "thrifty", "greedy"]
         answer: "thrifty"
         why: "\"Thrifty\" suggests being wise with money. The other words sound bad."
       - ask: "Rosa asks questions because she wants to learn. Which word describes her in a good way?"
+        level: easy
         choices: ["curious", "nosy", "noisy"]
         answer: "curious"
         why: "\"Curious\" suggests that she likes to learn. \"Nosy\" suggests that she looks into other people's business."
@@ -64,10 +112,12 @@ concepts:
           > After the long trip, we were glad to be **home**.
 
           What does the word in bold suggest?
+        level: easy
         choices: ["a building for sale", "a busy street", "comfort and family"]
         answer: "comfort and family"
         why: "\"Home\" often suggests a place where we feel safe and loved."
       - ask: "Which word suggests a **bad** smell?"
+        level: hard
         choices: ["scent", "stink", "aroma"]
         answer: "stink"
         why: "\"Stink\" suggests something unpleasant. \"Aroma\" suggests something pleasant."
@@ -75,6 +125,7 @@ concepts:
           > She gave me a **cold** look and turned away.
 
           What does the word in bold suggest?
+        level: easy
         choices: ["She was not friendly.", "She needed a jacket.", "She had a fever."]
         answer: "She was not friendly."
         why: "A \"cold\" look suggests that the person is not friendly."
@@ -82,32 +133,85 @@ concepts:
           > Tomas is the **star** of our basketball team.
 
           What does the word in bold suggest?
+        level: hard
         choices: ["He is far away.", "He plays at night.", "He plays very well."]
         answer: "He plays very well."
         why: "\"Star\" suggests someone who does very well."
+      - ask: |
+          > My sister is a **busy bee** on market day.
+
+          What do the words in bold suggest?
+        level: easy
+        choices: ["She works hard.", "She can fly.", "She likes honey."]
+        answer: "She works hard."
+        why: "Bees are known for working all day."
+      - ask: "Which word suggests a **good** feeling about a person who is careful with work?"
+        level: hard
+        choices: ["fussy", "thorough", "picky"]
+        answer: "thorough"
+        why: "**Thorough** praises careful work. The others sound like complaints."
+      - ask: |
+          > The room was a **zoo** after the party.
+
+          What do the words in bold suggest?
+        level: hard
+        choices: ["It had many animals.", "It sold tickets.", "It was noisy and messy."]
+        answer: "It was noisy and messy."
+        why: "A zoo is full of sounds and movement. The room was not a real zoo."
+      - ask: "Which word suggests a **bad** feeling about being thin?"
+        level: hard
+        choices: ["scrawny", "slim", "slender"]
+        answer: "scrawny"
+        why: "**Scrawny** suggests weak and unhealthy. The others sound kinder."
   - name: "Use the word"
     questions:
       - ask: "Which sentence uses **bright** with its literal meaning?"
+        level: hard
         choices: ["Carla is a bright student.", "Your future looks bright.", "The bright lamp hurt my eyes."]
         answer: "The bright lamp hurt my eyes."
         why: "The lamp really gives a lot of light."
       - ask: "Which sentence uses **heart** with an implied meaning?"
+        level: hard
         choices: ["The heart pumps blood.", "She sang with all her heart.", "The nurse listened to his heart."]
         answer: "She sang with all her heart."
         why: "\"With all her heart\" suggests strong feeling and effort."
       - ask: "You want to praise Ate because she keeps trying. Which word fits? Ate is ___."
+        level: easy
         choices: ["determined", "stubborn", "bossy"]
         answer: "determined"
         why: "\"Determined\" suggests that she does not give up. \"Stubborn\" suggests that she won't listen."
       - ask: "Which sentence uses **sweet** with an implied meaning?"
+        level: easy
         choices: ["The ripe mango is sweet.", "It was sweet of you to help me.", "I like sweet rice cakes."]
         answer: "It was sweet of you to help me."
         why: "Here, \"sweet\" means kind. The other sentences are about taste."
       - ask: "Which sentence uses **root** with its literal meaning?"
+        level: easy
         choices: ["Hard work is the root of her success.", "Let us find the root of the problem.", "The root of the plant takes in water."]
         answer: "The root of the plant takes in water."
         why: "This is a real part of a plant."
       - ask: "You want to speak about your lola's age with respect. Which word fits? My lola is ___."
+        level: hard
         choices: ["elderly", "ancient", "worn out"]
         answer: "elderly"
         why: "\"Elderly\" is a respectful word for an older person. The other words suggest something very old or used up."
+      - ask: "Which sentence uses **cold** with its literal meaning?"
+        level: easy
+        choices: ["He gave me a cold answer.", "She has a cold heart.", "The water in the jar is cold."]
+        answer: "The water in the jar is cold."
+        why: "You can feel cold water with your hand."
+      - ask: "Which sentence uses **star** with its literal meaning?"
+        level: easy
+        choices: ["We saw a star above the sea.", "Joy is the star of the play.", "You are a star in my eyes."]
+        answer: "We saw a star above the sea."
+        why: "This is a real star in the night sky."
+      - ask: "Which sentence uses **heavy** with an implied meaning?"
+        level: hard
+        choices: ["The rice sack is heavy.", "She left with a heavy heart.", "The heavy box fell."]
+        answer: "She left with a heavy heart."
+        why: "A heart full of sadness feels heavy, but no one weighed it."
+      - ask: "You want to say that Kuya is brave, in a way that praises him. Which word fits? Kuya is ___."
+        level: hard
+        choices: ["reckless", "careless", "bold"]
+        answer: "bold"
+        why: "**Reckless** and **careless** suggest that he does not think first."

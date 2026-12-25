@@ -14,6 +14,7 @@ concepts:
           ```picture
           groups egg 3 2
           ```
+        level: easy
         choices: ["4", "5", "6"]
         answer: "5"
         why: "Start at 3. Count on. 4, 5. There are 5 eggs."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           groups mango 4 3
           ```
+        level: easy
         choices: ["7", "6", "8"]
         answer: "7"
         why: "Start at 4. Count on. 5, 6, 7. There are 7 mangoes."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           groups fish 5 1
           ```
+        level: easy
         choices: ["5", "7", "6"]
         answer: "6"
         why: "Start at 5. Count on. 6. There are 6 fish."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           groups ball 5 4
           ```
+        level: hard
         choices: ["8", "9", "10"]
         answer: "9"
         why: "Start at 5. Count on. 6, 7, 8, 9. There are 9 balls."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           groups star 8 3
           ```
+        level: hard
         choices: ["11", "10", "12"]
         answer: "11"
         why: "Start at 8. Count on. 9, 10, 11. There are 11 stars."
@@ -59,50 +64,121 @@ concepts:
           ```picture
           groups sun 6 6
           ```
+        level: hard
         choices: ["10", "11", "12"]
         answer: "12"
         why: "Start at 6. Count on. 7, 8, 9, 10, 11, 12. There are 12 suns."
+      - ask: |
+          How many balls in all?
+
+          ```picture
+          groups ball 1 2
+          ```
+        level: easy
+        choices: ["2", "3", "4"]
+        answer: "3"
+        why: "Start at 2. Count on. 3. There are 3 balls."
+      - ask: |
+          How many stars in all?
+
+          ```picture
+          groups star 4 2
+          ```
+        level: easy
+        choices: ["5", "7", "6"]
+        answer: "6"
+        why: "Start at 4. Count on. 5, 6. There are 6 stars."
+      - ask: |
+          How many mangoes in all?
+
+          ```picture
+          groups mango 7 6
+          ```
+        level: hard
+        choices: ["13", "12", "14"]
+        answer: "13"
+        why: "Start at 7. Count on. 8, 9, 10, 11, 12, 13. There are 13 mangoes."
+      - ask: |
+          How many fish in all?
+
+          ```picture
+          groups fish 9 5
+          ```
+        level: hard
+        choices: ["13", "14", "15"]
+        answer: "14"
+        why: "Start at 9. Count on. 10, 11, 12, 13, 14. There are 14 fish."
   - name: "Add the numbers"
     questions:
       - ask: "3 + 3 = ___"
+        level: easy
         choices: ["5", "6", "7"]
         answer: "6"
         why: "Start at 3. Count on 3 more. 4, 5, 6."
       - ask: "6 + 2 = ___"
+        level: easy
         choices: ["8", "7", "9"]
         answer: "8"
         why: "Start at 6. Count on 2 more. 7, 8."
       - ask: "4 + 5 = ___"
+        level: hard
         choices: ["8", "10", "9"]
         answer: "9"
         why: "Start at 5. Count on 4 more. 6, 7, 8, 9."
       - ask: "9 + 1 = ___"
+        level: easy
         choices: ["9", "10", "11"]
         answer: "10"
         why: "Start at 9. Count on 1 more. 10."
       - ask: "7 + 4 = ___"
+        level: hard
         choices: ["11", "10", "12"]
         answer: "11"
         why: "Start at 7. Count on 4 more. 8, 9, 10, 11."
       - ask: "10 + 5 = ___"
+        level: hard
         choices: ["14", "16", "15"]
         answer: "15"
         why: "Start at 10. Count on 5 more. 11, 12, 13, 14, 15."
+      - ask: "2 + 1 = ___"
+        level: easy
+        choices: ["3", "2", "4"]
+        answer: "3"
+        why: "Start at 2. Count on 1 more. 3."
+      - ask: "5 + 2 = ___"
+        level: easy
+        choices: ["6", "7", "8"]
+        answer: "7"
+        why: "Start at 5. Count on 2 more. 6, 7."
+      - ask: "8 + 7 = ___"
+        level: hard
+        choices: ["14", "16", "15"]
+        answer: "15"
+        why: "Start at 8. Count on 7 more. 9, 10, 11, 12, 13, 14, 15."
+      - ask: "9 + 9 = ___"
+        level: hard
+        choices: ["18", "17", "19"]
+        answer: "18"
+        why: "Start at 9. Count on 9 more. You stop at 18."
   - name: "Adding stories"
     questions:
       - ask: "There are 5 birds in a tree. 5 more birds come. How many birds in all?"
+        level: hard
         choices: ["5", "9", "10"]
         answer: "10"
         why: "5 + 5 = 10. There are 10 birds."
       - ask: "Mia has 2 pencils. Nanay gives her 4 more. How many pencils does Mia have now?"
+        level: easy
         choices: ["6", "5", "7"]
         answer: "6"
         why: "2 + 4 = 6. Mia has 6 pencils."
       - ask: "Ben sees 7 dogs and 2 cats. How many animals does he see?"
+        level: hard
         choices: ["8", "9", "10"]
         answer: "9"
         why: "7 + 2 = 9. Ben sees 9 animals."
       - ask: "Lolo picks 8 mangoes. Then he picks 4 more. How many mangoes in all?"
+        level: hard
         choices: ["12", "11", "13"]
         answer: "12"
         why: "8 + 4 = 12. There are 12 mangoes."
@@ -112,10 +188,32 @@ concepts:
           ```picture
           groups ball 3 5
           ```
+        level: hard
         choices: ["5 + 5", "3 + 3", "3 + 5"]
         answer: "3 + 5"
         why: "There are 3 and 5. Put them together. 3 + 5 = 8."
       - ask: "Lena has 6 shells. She finds 1 more. How many shells does she have now?"
+        level: easy
         choices: ["6", "7", "8"]
         answer: "7"
         why: "6 + 1 = 7. Lena has 7 shells."
+      - ask: "Omar has 3 balloons. Tala gives him 1 more. How many balloons does Omar have now?"
+        level: easy
+        choices: ["3", "5", "4"]
+        answer: "4"
+        why: "3 + 1 = 4. Omar has 4 balloons."
+      - ask: "There are 2 hens and 3 chicks. How many birds in all?"
+        level: easy
+        choices: ["5", "4", "6"]
+        answer: "5"
+        why: "2 + 3 = 5. There are 5 birds."
+      - ask: "Ana reads 4 pages. Then she reads 2 pages. How many pages in all?"
+        level: easy
+        choices: ["5", "6", "7"]
+        answer: "6"
+        why: "4 + 2 = 6. Ana reads 6 pages."
+      - ask: "Tatay has 9 eggs. Lola gives him 6 more. How many eggs in all?"
+        level: hard
+        choices: ["14", "16", "15"]
+        answer: "15"
+        why: "9 + 6 = 15. There are 15 eggs."

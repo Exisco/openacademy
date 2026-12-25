@@ -16,7 +16,7 @@ export interface Topic {
   group?: string;
 }
 
-const inFilipino = ['filipino', 'reading-and-literacy'];
+const inFilipino = ['filipino', 'reading-and-literacy', 'language', 'makabansa', 'epp'];
 
 const under = (subject: string, grade: number, titles: Record<string, string>, more: Partial<Topic> = {}): Topic[] =>
   Object.entries(titles).map(([id, title]) => ({
@@ -215,6 +215,56 @@ export const topics: Topic[] = [
     'g1-reading-aklat': 'Kilalanin ang aklat',
     'g1-reading-pag-unawa': 'Pag-unawa sa binasa',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
+  }),
+  ...under('language', 1, {
+    'g1-language-pakikipag-usap': 'Pakikipag-usap sa iba',
+    'g1-language-ideya': 'Pagsasabi ng ideya',
+    'g1-language-mga-wika': 'Ang iba’t ibang wika',
+    'g1-language-teksto': 'Pakikinig at panonood',
+    'g1-language-paglikha': 'Pagkukuwento at pagguhit',
+  }),
+  ...under('makabansa', 1, {
+    'g1-makabansa-sarili': 'Ako ay natatangi',
+    'g1-makabansa-pamilya': 'Ang aking pamilya',
+    'g1-makabansa-paaralan': 'Ang aking paaralan',
+    'g1-makabansa-pamayanan': 'Ang aking pamayanan',
+  }),
+  ...under('makabansa', 2, {
+    'g2-makabansa-komunidad': 'Ang aking komunidad',
+    'g2-makabansa-kultura': 'Ang ating kultura',
+    'g2-makabansa-kabuhayan': 'Hanapbuhay at serbisyo',
+    'g2-makabansa-pakikipagkapwa': 'Pakikipagkapwa',
+  }),
+  ...under('makabansa', 3, {
+    'g3-makabansa-kasaysayan': 'Ang komunidad noon at ngayon',
+    'g3-makabansa-sining-kultura': 'Sining, kultura at mga sagisag',
+    'g3-makabansa-pilipino': 'Ako ay Pilipino',
+    'g3-makabansa-aktibo': 'Aktibong batang Pilipino',
+  }),
+  ...under('epp', 4, {
+    'g4-epp-paghahalaman': 'Pagtatanim at pag-aalaga ng halaman',
+    'g4-epp-pag-aani': 'Pag-aani at pagbebenta',
+    'g4-epp-sarili': 'Pangangalaga sa sarili',
+    'g4-epp-tahanan': 'Mga gawain sa tahanan',
+    'g4-epp-pagguhit': 'Pagsusukat at pagguhit',
+    'g4-epp-proyekto': 'Mga proyektong gawa sa recycled na gamit',
+    'g4-epp-computer': 'Ang computer at internet',
+    'g4-epp-dokumento': 'Paggawa ng dokumento at algorithm',
+  }),
+  ...under('epp', 5, {
+    'g5-epp-internet': 'Ligtas na paggamit ng internet',
+    'g5-epp-dokumento': 'Paggawa ng dokumento at spreadsheet',
+    'g5-epp-coding': 'Block coding',
+  }),
+  ...under('tle', 6, {
+    'g6-tle-fish': 'Raising fish',
+    'g6-tle-fish-selling': 'Harvesting and selling fish',
+    'g6-tle-family': 'Family resources and budget',
+    'g6-tle-kitchen': 'Cooking and keeping food',
+    'g6-tle-making': 'Wood, metal and electrical work',
+    'g6-tle-online': 'Working online safely',
+    'g6-tle-documents': 'Documents, slides and spreadsheets',
+    'g6-tle-coding': 'Coding stories and games',
   }),
   ...values(1, {
     'g1-gmrc-tiwala': 'I can do it!',

@@ -24,20 +24,22 @@ PUBLIC_DEMO=1 npm run dev   # http://localhost:4321, teacher area on sample data
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
-| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, which holds at least three tries' worth of questions per concept | `src/content/exams/`, rules in `src/exams/format.ts` |
+| Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Reading aloud | `src/lessons/listen.ts` |
+| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
+| What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` holds the rules that still have to move there |
+| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
 
-Public pages are plain HTML built by Astro. They load no framework and nothing from other sites.
+Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [lesson video](#add-a-video-to-a-lesson).
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
-The teacher area isn't open yet, and says so. Logging in with a link that we email, and logging out, work on Cloudflare. Joining, drafts and the numbers page don't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
+The teacher area isn't open yet, and says so. Asking to join, approving, joining with a code, logging in with a link that we email, logging out, saving drafts, sending them for review and returning them work on Cloudflare. The numbers page doesn't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). The area stays closed until the owner adds two secrets: see [Open the teacher area](#open-the-teacher-area). A finished lesson is a file in this repository.
 
 ## Put the site online
 
@@ -90,7 +92,7 @@ A restore also takes the tables back. Roll the site back first, to a version fro
 
 ## Open the teacher area
 
-Don't do this yet. Teachers can't join or save a lesson until stories 5.3 and 6.3 in [the plan](docs/PLAN.md) are done, and until 5.4 a script can use up the day's emails. The [privacy notice](#privacy-notice) must be ready too.
+Don't do this yet. The [privacy notice](#privacy-notice) must be ready first.
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
@@ -124,27 +126,99 @@ This works once teacher accounts are live. Until then, try it on sample data.
 Nobody can create an account until you approve them.
 
 1. A teacher asks for an invitation on the site.
-2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**.
+2. You log in at `/teachers/#login` as the approver. Check who they are, then choose **Approve** or **Decline**. Requests are deleted after 90 days.
 3. **Email the code** opens a ready message in your own mail app. The site itself emails only login links.
 4. The teacher creates an account with that code. It works once, for 30 days, and only with the email you approved.
 
 The same page pauses a teacher who shouldn't write any more. A paused teacher can't open or change drafts.
 
+Drafts save as the teacher types, and open on any device they log in on. A page left open on another device can't write over newer work: it asks the teacher to reload. Once sent for review, a lesson is locked until you return it.
+
 To log in, a teacher types their email at `/teachers/#login` and opens the link we send. It works once, for 15 minutes. If our emails don't reach someone, run `npm run accounts -- login-link <email>` and send them the link it prints. That one works for one hour.
 
-Nothing a teacher writes appears on the site by itself. Lessons sent for review are collected with these commands:
+If someone asks you to close their account or delete their request, check that the message really comes from them. Then run `npm run accounts -- close <email>`. It shows what we keep about them, and deletes it only when you add `--yes`. The privacy notice gives you 30 days to do it. An invitation you sent from your own mailbox stays there until you delete it.
+
+Nothing a teacher writes appears on the site by itself. These commands read lessons sent for review from the live database. Run `npx wrangler login` once first:
 
 | To | Run |
 | --- | --- |
 | See lessons sent for review | `npm run admin -- drafts` |
-| Send a lesson back for changes | `npm run admin -- return <lesson> <email>` |
+| Read one | `npm run admin -- read <lesson>` |
+| Send a lesson back for changes | `npm run admin -- return <lesson> <email> "<what to fix>"` |
 | Bring a lesson into the site | `npm run admin -- collect <lesson> <contributor>` |
+
+The teacher sees the note of a returned lesson in the editor, but the site doesn't email them, so let them know. Add the teacher's email to `read` and `collect` if two teachers sent the same lesson.
 
 `collect` saves the lesson and, beside it in `src/content/exams/`, a blank exam. Before you commit them:
 
-1. Read the lesson, and check it has a topic in `src/curriculum/catalogue.ts`.
+1. Read the lesson. Check that it has a topic in `src/curriculum/catalogue.ts`, and [enough examples](#write-enough-examples).
 2. Fill in every `""` in the exam. The notes at the top of the file say how. Name whoever writes the questions as its `author`.
 3. Run `npm test`. It lists what is still blank, and fails for any lesson without an exam. The site can't be built until the exam is complete.
+
+### Write the next lessons
+
+The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first, then the grade with the fewest lessons.
+
+A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
+
+### Add a video to a lesson
+
+A lesson can have one video, shown at the top of its explanation. It lives on YouTube, not in this repository.
+
+```sh
+npm run video -- show which-has-more                            # the title and description it would get
+npm run video -- watermark ~/Movies/which-has-more.mp4        # saves which-has-more-watermark.mp4 beside it
+npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4
+```
+
+This uploads the video as unlisted and made for kids, and adds its id to the lesson's file. Then open a pull request with that change. YouTube allows 100 uploads a day.
+
+**Give it a thumbnail**, or YouTube picks a frame of the video:
+
+```sh
+npm run video -- thumbnail which-has-more scripts/thumbnail/which-has-more.html   # saves which-has-more-thumbnail.png
+npm run video -- use-thumbnail which-has-more which-has-more-thumbnail.png
+```
+
+The first command adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
+
+**Set it up once**, on your own computer:
+
+1. In [Google Cloud](https://console.cloud.google.com/projectcreate), create a project, such as "OpenAcademy videos".
+2. Open the [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) and choose **Enable**.
+3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Give the app a name and your email, and choose **External**.
+4. Under **Audience**, choose **Publish app**. While the app is in testing, Google ends your sign-in after 7 days.
+5. Under **Clients**, create a client of the type **Desktop app** and download its JSON file.
+6. Run `npm run video -- login ~/Downloads/<that file>`. Pick the account and then the OpenAcademy channel. Google warns that it hasn't verified the app, which is your own: choose **Advanced** and go on. Tick both boxes: one to upload, one to see which channel you picked.
+
+Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
+
+The sign-in is saved in `~/.config/openacademy/youtube.json`. It can upload videos and look at that YouTube account, but not change or delete anything. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+**To upload by hand instead**, choose **Yes, it's made for kids** under **Audience**, and leave **Allow embedding** on. **Unlisted** plays on the site, but **Private** doesn't. Then add the 11 characters that name the video to the top of the lesson's file, in quotes: `https://youtu.be/AbCdEfGh123` becomes `youtube: "AbCdEfGh123"`.
+
+The AI check can't watch videos, so a person must. The lesson has to work without the video too, because some children have little data or a school that blocks YouTube.
+
+### Write enough examples
+
+Every lesson has at least five worked examples, and `npm test` checks it. Give each one its own heading inside `## Worked examples`, numbered in order: `### Example 1`, or `### Halimbawa 1` in a Filipino lesson.
+
+- Go from simple to harder. End with a mistake to find, where it suits the lesson.
+- Use names, places and things that children in the Philippines know.
+- Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
+
+### Write the question bank
+
+An exam tests one lesson, whose competency is in the catalogue. Each concept in it is one skill from that lesson. Every concept has at least five easy and five hard questions, marked with `level`, and `npm test` checks it. Each try draws one of each level from every concept at random, and prefers questions the child has seen least.
+
+- **Easy**: one step, straight from the lesson.
+- **Hard**: more steps, bigger numbers, a new situation, or two ideas that are easy to mix up. Stay inside the lesson's competency.
+- Follow the wording of the questions already there. For most mathematics and word exams, `tests/work-out-answers.ts` then works the answer out by itself and catches a wrong key.
+- To add questions, put them after the others in their concept. Don't reword one that children have answered unless it is wrong, because its totals start again.
+
+### Word things positively
+
+On pages for pupils and parents, say what is there or what comes next, not what is missing: "Ready for a teacher's review", not "No teacher has checked it yet". Never hide a fact to sound positive. A page must still say that AI drafted it and that a teacher's review is still to come. Safety warnings, privacy and legal facts keep their exact meaning.
 
 ### Review a lesson and its exam
 
@@ -158,7 +232,7 @@ The reviewer gives the lesson and the exam a result each:
 | Send back | Get the changes made. Ask the reviewer to look again if they want to |
 | Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
 
-A lesson or exam says "not yet reviewed" until its own file names at least one reviewer:
+A lesson or exam says "ready for a teacher's review" until its own file names at least one reviewer:
 
 ```yaml
 review:
@@ -169,6 +243,31 @@ review:
 ```
 
 Everyone on the list is shown on the lesson with the date. The writer can't be on it.
+
+### The AI check
+
+When a pull request adds or changes a lesson or exam, four AI agents read it before you do. Other pull requests are left alone, also when all they change in a lesson is the link to its video.
+
+1. One works out every exam question without seeing the key. The script compares its answers with the key.
+2. One checks accuracy and safety.
+3. One checks competency, age fit, language and cultural sensitivity.
+4. The approver looks again at everything the others say must be fixed, and drops what is mistaken.
+
+The first three can't see each other's answers, and none of them sees how the lesson was written. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
+
+The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. A new push is checked again, and only changed lessons are read again. A person still merges.
+
+It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "ready for a teacher's review", and no AI may be added to a lesson's `reviewers`.
+
+To turn it on, once:
+
+1. On a computer with Claude Code, run `claude setup-token` and copy the token. The check then uses that person's Claude plan and its limits, not a paid API key.
+2. On GitHub, open **Settings > Secrets and variables > Actions > New repository secret**. Name it `CLAUDE_CODE_OAUTH_TOKEN` and paste the token. Keep it out of this repository, chat and email.
+3. Open **Settings > Actions > General**, turn on **Allow GitHub Actions to create and approve pull requests**, and save. If it is greyed out, turn it on in the organization's settings first.
+
+Without the token, the check says so and stops. It can't check pull requests from other people's copies of the repository, because GitHub gives those no secrets.
+
+To check lessons on your computer before you open a pull request, run `npm run check:lessons`. Name a lesson to check it even if it hasn't changed: `npm run check:lessons -- grade-1/mathematics/count-to-100`. Where Claude Code isn't signed in, add `--by-hand`. It writes each prompt to a file, for you to give to an agent that hasn't seen the lesson. Run it again after each round, until it prints the result.
 
 ### Lesson and exam numbers
 

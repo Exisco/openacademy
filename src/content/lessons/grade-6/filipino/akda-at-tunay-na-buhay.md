@@ -1,6 +1,6 @@
 ---
 plan: akda-at-tunay-na-buhay
-minutes: 25
+minutes: 30
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -56,6 +56,8 @@ Kung galing sa balita o social media ang pangyayari, tiyakin munang totoo ito. A
 
 ## Worked examples
 
+### Halimbawa 1
+
 **Kaisipan ng akda:** Sa pagtulong, tiyaking walang nakakaligtaan.
 
 **Tunay na pangyayari:** Noong Abril 2021, sa panahon ng pandemya, naglagay ng isang kariton ng pagkain sa Maginhawa Street sa Quezon City. Maaaring magbigay ang may kaya, at maaaring kumuha ang nangangailangan. Tinawag itong community pantry. Sa loob ng ilang linggo, daan-daang ganito ang nabuksan sa buong bansa.
@@ -63,6 +65,44 @@ Kung galing sa balita o social media ang pangyayari, tiyakin munang totoo ito. A
 **Paliwanag:** "Sa akda, napansin ni Mika ang mga pamilyang wala sa listahan. Sa mga community pantry, bukas ang tulong sa sinumang nangangailangan. Parehong ipinakikita nito na dapat abutin ng tulong ang mga maaaring makaligtaan."
 
 **Bakit mahusay ang paliwanag?** May detalye ito mula sa akda at mula sa tunay na pangyayari, at malinaw kung ano ang nag-uugnay sa dalawa.
+
+### Halimbawa 2
+
+**Kaisipan ng akda:** Magsalita kapag may nakita kang kulang.
+
+**Pangyayari sa tahanan:** Namimili ng gamot ang pamilya ni Leo. Napansin niyang wala sa listahan ang gamot ni Lola, kaya sinabi niya agad ito kay Nanay.
+
+**Paliwanag:** "Tulad ni Mika, binasa ni Leo ang listahan at nakita niyang may kulang. Hindi siya nanahimik. Dahil dito, hindi naubusan ng gamot si Lola."
+
+Hindi kailangang malaki ang pangyayari. Maaari itong galing sa **sariling pamilya**.
+
+### Halimbawa 3
+
+**Kaisipan ng akda:** Sa pagtulong, tiyaking walang nakakaligtaan.
+
+**Pangyayari sa kasaysayan:** Noong Nobyembre 2013, nanalasa ang Bagyong Yolanda sa Visayas. Maraming daan ang nasira, kaya may mga lugar na mahirap marating ng tulong.
+
+**Paliwanag:** "Sa akda, naputol ng baha ang daan sa tabing-ilog, kaya walang nakapaglista roon. Pagkatapos ng Yolanda, naging mahirap ding marating ang ilang lugar dahil sa mga nasirang daan. Parehong ipinakikita nito na kailangang hanapin ang mga hindi agad naaabot."
+
+### Halimbawa 4
+
+**Ano ang kulang sa paliwanag na ito?**
+
+> "Katulad ito ng brigada sa aming paaralan, dahil tumulong din kami."
+
+Masyado itong malawak. Walang detalye mula sa akda, at hindi malinaw kung aling kaisipan ang tinutukoy.
+
+**Mas mahusay:** "Sa brigada sa aming paaralan, napansin ng isang magulang na walang naglilinis sa silid sa likod. Sinabi niya ito, tulad ng pagsasabi ni Mika kay Kagawad Ramos, kaya nalinis din ang silid."
+
+### Halimbawa 5
+
+**Puwede bang gamitin ang pangyayaring ito?**
+
+> May nag-post: "May barangay na tumangging tumulong sa mga nasunugan! I-share agad!" Walang pangalan ng lugar, petsa o nag-ulat.
+
+**Suriin muna.** Sino ang nag-ulat? Saan at kailan ito nangyari? May iba pa bang nag-ulat nito?
+
+Walang sagot sa mga tanong na ito, kaya **huwag muna itong gamitin**. Pumili ng pangyayaring matitiyak mong totoo.
 
 ## Practice
 

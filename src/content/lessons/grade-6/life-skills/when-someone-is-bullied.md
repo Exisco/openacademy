@@ -1,6 +1,6 @@
 ---
 plan: when-someone-is-bullied
-minutes: 25
+minutes: 30
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -61,6 +61,8 @@ Hitting back is not a solution. It can make things worse and hurt more people.
 
 ## Worked examples
 
+### Example 1
+
 Let's look at Rina's choices.
 
 | Choice | What might happen |
@@ -70,6 +72,38 @@ Let's look at Rina's choices.
 | Support Kenneth and tell the teacher | Kenneth has someone on his side, and an adult can help. |
 
 **Which is the right way?** The third one. No one gets hurt, and someone who can act knows about it.
+
+### Example 2
+
+> Every morning, an older boy at the gate pushes Carlo and takes his snack.
+
+**Is this bullying?** Yes. It happens again and again, and Carlo finds it hard to defend himself.
+
+**What can Carlo do?** He can move to a safe place and tell an adult he trusts. He can also ask a friend to walk in with him. It is not his fault, and he does not have to solve it alone.
+
+### Example 3
+
+> Some classmates call Liza a mean name every day. The others laugh. You are sitting nearby.
+
+**What should you not do?** Do not laugh or repeat the name.
+
+**What can you do?** Sit with Liza and ask if she is all right. Then tell a teacher what you saw. You can help even if you are not brave enough to speak up in front of everyone.
+
+### Example 4
+
+> Tess and Nena argue about the rules of a game. They both shout. After lunch, they say sorry and play again.
+
+**Is this bullying?** No. It happened once, and both of them could speak up. It is a **quarrel**.
+
+Shouting can still hurt, so it was good that they said sorry. If one of them kept doing it to the other, they would need an adult's help.
+
+### Example 5
+
+> Ben told an adult that he was being bullied. The adult said, "Just ignore it." The bullying did not stop.
+
+**Did Ben do something wrong?** No. Telling was the right thing to do.
+
+**What can he do now?** He can tell **another** adult he trusts, such as a parent, a teacher or the school's guidance counselor. He can keep telling until someone helps.
 
 ## Practice
 

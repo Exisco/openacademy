@@ -9,78 +9,156 @@ concepts:
   - name: "Understand the story"
     questions:
       - ask: "Why does Mang Nestor sleep in the afternoon?"
+        level: hard
         choices: ["He is sick", "He works at night", "It is hot outside"]
         answer: "He works at night"
         why: "Mang Nestor is a nurse, and he works at night."
       - ask: "What does Mang Nestor ask for?"
+        level: easy
         choices: ["He asks them to turn the music down", "He asks them to play it louder", "He asks them to dance with him"]
         answer: "He asks them to turn the music down"
         why: "\"Could you please turn the music down a little?\" he says."
       - ask: "What is Mang Nestor's job?"
+        level: easy
         choices: ["teacher", "driver", "nurse"]
         answer: "nurse"
         why: "\"I'm a nurse, and I work at night,\" he says."
       - ask: "What does Ella say to Mang Nestor?"
+        level: easy
         choices: ["\"This is our house.\"", "\"We're sorry. We didn't know.\"", "\"Please go away.\""]
         answer: "\"We're sorry. We didn't know.\""
         why: "Ella says sorry and turns the music down."
       - ask: "When do they dance at the end of the story?"
+        level: easy
         choices: ["in the morning", "in the afternoon", "at night"]
         answer: "in the morning"
         why: "Mang Nestor is awake in the morning, so they dance then."
       - ask: "What happens first?"
+        level: hard
         choices: ["They turn the music down", "Mang Nestor says thank you", "Mang Nestor knocks"]
         answer: "Mang Nestor knocks"
         why: "Mang Nestor knocks while the music is loud."
+      - ask: "What day is it in the story?"
+        level: easy
+        choices: ["Monday", "Saturday", "Friday"]
+        answer: "Saturday"
+        why: "The story begins, \"It is Saturday afternoon.\""
+      - ask: "What does Ella's brother say at first?"
+        level: hard
+        choices: ["\"Let's go to sleep.\"", "\"Welcome, neighbor!\"", "\"But this is our house.\""]
+        answer: "\"But this is our house.\""
+        why: "He frowns and whispers it."
+      - ask: "What does Ella think about before she answers?"
+        level: hard
+        choices: ["Mang Nestor needs to rest too", "Her brother should leave", "The music is too soft"]
+        answer: "Mang Nestor needs to rest too"
+        why: "She sees that he needs something too."
+      - ask: "What does Mang Nestor tell them about the morning?"
+        level: hard
+        choices: ["He works then", "He is awake then, so they can have fun", "They must be quiet then"]
+        answer: "He is awake then, so they can have fun"
+        why: "He says, \"I'm awake in the morning. Have fun then!\""
   - name: "Respectful or not?"
     questions:
       - ask: "Which one is respectful?"
+        level: easy
         choices: ["Cutting in line because you are in a hurry", "Waiting for a classmate to finish speaking", "Laughing at a wrong answer"]
         answer: "Waiting for a classmate to finish speaking"
         why: "We show respect when we listen while someone is speaking."
       - ask: "You want to go into your sister's room. What is the respectful thing to do?"
+        level: easy
         choices: ["Knock first", "Shout", "Open the door right away"]
         answer: "Knock first"
         why: "Knocking shows that you think about what your sister needs."
       - ask: "Which one is **not** respectful?"
+        level: easy
         choices: ["Saying thank you", "Saying sorry", "Shouting at someone"]
         answer: "Shouting at someone"
         why: "Shouting is not a calm way to speak to someone."
       - ask: "Your friend gives a wrong answer. What is the respectful thing to do?"
+        level: easy
         choices: ["Laugh", "Let your friend try again", "Say something mean"]
         answer: "Let your friend try again"
         why: "We help people who make a mistake. We do not laugh at them."
       - ask: "The line at the store is long, and you are in a hurry. What is the respectful thing to do?"
+        level: hard
         choices: ["Go to the end of the line and wait", "Cut in front", "Push the person ahead of you"]
         answer: "Go to the end of the line and wait"
         why: "The other people in the line are waiting too."
       - ask: "You bump into someone by accident. What is the respectful thing to say?"
+        level: easy
         choices: ["\"Move!\"", "\"Why are you here?\"", "\"I'm sorry.\""]
         answer: "\"I'm sorry.\""
         why: "We say sorry when we disturb someone."
+      - ask: "Your little brother is telling a long story. You want to play. What is the respectful thing to do?"
+        level: hard
+        choices: ["Listen until he finishes", "Walk away while he talks", "Tell him his story is boring"]
+        answer: "Listen until he finishes"
+        why: "We show respect when we listen while someone is speaking."
+      - ask: "You borrowed a book and tore a page by accident. What is the respectful thing to do?"
+        level: hard
+        choices: ["Return it and say nothing", "Say sorry and offer to fix it", "Keep the book"]
+        answer: "Say sorry and offer to fix it"
+        why: "Saying sorry and helping to fix it shows that you care about the owner."
+      - ask: "Someone near you is praying quietly. You want to sing. What is the respectful thing to do?"
+        level: hard
+        choices: ["Sing louder", "Ask why they pray", "Wait or sing somewhere else"]
+        answer: "Wait or sing somewhere else"
+        why: "Think about what other people need. They need quiet."
+      - ask: "Which one is **not** respectful, even with polite words?"
+        level: hard
+        choices: ["\"Please move, you are too slow.\"", "\"Excuse me, may I pass?\"", "\"Thank you for waiting.\""]
+        answer: "\"Please move, you are too slow.\""
+        why: "\"Please\" does not help when the rest of the sentence hurts."
   - name: "What respect means"
     questions:
       - ask: "What is respect?"
+        level: hard
         choices: ["Doing what people say, even when it is wrong", "Treating other people as important", "Only saying \"please\""]
         answer: "Treating other people as important"
         why: "Respect is more than polite words. It is treating other people as important."
       - ask: "You don't agree with a groupmate. Which is the respectful thing to say?"
+        level: easy
         choices: ["\"You're wrong again!\"", "\"Be quiet!\"", "\"I understand your idea. May I share mine?\""]
         answer: "\"I understand your idea. May I share mine?\""
         why: "We can disagree in a calm way."
       - ask: "How did Mang Nestor show respect?"
+        level: easy
         choices: ["He greeted them, asked nicely and said thank you", "He shouted at the children", "He turned off the music himself"]
         answer: "He greeted them, asked nicely and said thank you"
         why: "He said \"Good afternoon\", asked nicely and thanked them."
       - ask: "How did Ella show that she thought about what someone else needed?"
+        level: easy
         choices: ["She played the music louder", "She turned the music down so Mang Nestor could sleep", "She closed the door"]
         answer: "She turned the music down so Mang Nestor could sleep"
         why: "Mang Nestor needed to rest, so Ella turned the music down."
       - ask: "Someone asks you to do something that is not safe. What should you do?"
+        level: hard
         choices: ["Say no and ask an adult you trust for help", "Do it right away", "Keep it a secret"]
         answer: "Say no and ask an adult you trust for help"
         why: "Respect does not mean always obeying. You can say no when something is not safe."
       - ask: "Your teacher is speaking, and you want to say something. What is the respectful thing to do?"
+        level: hard
         choices: ["Speak at the same time", "Talk to your seatmate", "Listen first, then raise your hand"]
         answer: "Listen first, then raise your hand"
         why: "We listen while someone is speaking."
+      - ask: "Which one shows respect?"
+        level: easy
+        choices: ["Shouting at a neighbor", "Pushing in line", "Listening while someone is speaking"]
+        answer: "Listening while someone is speaking"
+        why: "Listening tells people that they are important."
+      - ask: "Who should we treat with respect?"
+        level: easy
+        choices: ["Everyone", "Only our friends", "Only older people"]
+        answer: "Everyone"
+        why: "Respect is treating other people as important. That means everyone."
+      - ask: "Jun says \"Sorry,\" but turns the music louder. Is he showing respect?"
+        level: hard
+        choices: ["Yes, because he said \"Sorry\"", "No, because his actions do not match his words", "Yes, because he likes music"]
+        answer: "No, because his actions do not match his words"
+        why: "Saying sorry is a start. Respect also means changing what we do."
+      - ask: "Mang Nestor could have shouted. Why was asking nicely better?"
+        level: hard
+        choices: ["The music got louder", "He forgot what he wanted", "Ella's family listened and wanted to help"]
+        answer: "Ella's family listened and wanted to help"
+        why: "A calm request helps people understand each other."

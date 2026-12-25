@@ -25,19 +25,19 @@ const aiLabels = {
     none: 'Written by a teacher',
     assisted: 'Teacher-written with AI assistance',
     drafted: 'AI-drafted, teacher-edited and reviewed',
-    unreviewed: 'AI-drafted, not yet reviewed',
+    unreviewed: "AI-drafted, ready for a teacher's review",
   },
   fil: {
     none: 'Isinulat ng guro',
     assisted: 'Isinulat ng guro sa tulong ng AI',
     drafted: 'AI ang gumawa ng draft, inayos at sinuri ng guro',
-    unreviewed: 'AI ang gumawa ng draft, hindi pa nasusuri',
+    unreviewed: 'AI ang gumawa ng draft, handa na para sa pagsusuri ng guro',
   },
   ceb: {
     none: 'Gisulat sa magtutudlo',
     assisted: 'Gisulat sa magtutudlo sa tabang sa AI',
     drafted: 'AI ang naghimo sa draft, giayo ug gisusi sa magtutudlo',
-    unreviewed: 'AI ang naghimo sa draft, wala pa masusi',
+    unreviewed: 'AI ang naghimo sa draft, andam na para sa pagsusi sa magtutudlo',
   },
 };
 

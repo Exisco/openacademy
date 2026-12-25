@@ -13,6 +13,8 @@
   },
   // Found by its name in the owner's account, so no ID is needed here. Tables are in migrations/.
   "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
+  // Once a day, just after 3 AM in the Philippines, src/api/cleanup.ts deletes old details.
+  "triggers": { "crons": ["7 19 * * *"] },
   // Who our emails come from. Resend's own test address reaches only the person who has the Resend account.
   // Change it to an address at our domain once Resend has checked that domain.
   "vars": { "EMAIL_FROM": "Open Aral <onboarding@resend.dev>" },

@@ -1,0 +1,199 @@
+plan: hard-shiny-stretchy
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the property"
+    questions:
+      - ask: "Rico presses a brick with his finger. It does not go in. What property does this show?"
+        level: easy
+        choices: ["hard", "soft", "stretchable", "shiny"]
+        answer: "hard"
+        why: "A hard material is not easy to press in."
+      - ask: "Lea pulls the elastic of a headband. It gets longer, then goes back when she lets go. What property is this?"
+        level: easy
+        choices: ["hard", "dull", "shiny", "stretchable"]
+        answer: "stretchable"
+        why: "A stretchable material gets longer when you pull it, then goes back."
+      - ask: "Light bounces off a new brass bell, and it gleams. What property is this?"
+        level: easy
+        choices: ["shiny", "soft", "dull", "stretchable"]
+        answer: "shiny"
+        why: "A shiny material gleams because light bounces off it."
+      - ask: "You press a cotton ball. Your finger sinks in easily. What property is this?"
+        level: easy
+        choices: ["soft", "shiny", "hard", "stretchable"]
+        answer: "soft"
+        why: "A soft material is easy to press in."
+      - ask: "A piece of cardboard does not gleam, even near a window. Which word describes how it looks?"
+        level: easy
+        choices: ["hard", "stretchable", "shiny", "dull"]
+        answer: "dull"
+        why: "Dull means that it does not gleam. The question asks how the cardboard looks."
+      - ask: "What does **stretchable** mean?"
+        level: easy
+        choices: ["It gets longer when pulled, then goes back", "It gleams in the light", "It is not easy to scratch", "It is very long"]
+        answer: "It gets longer when pulled, then goes back"
+        why: "To be stretchable, it must change when you pull it and go back when you let go."
+      - ask: "What does **hard** mean?"
+        level: easy
+        choices: ["It gleams in the light", "It is not easy to press in or scratch", "It gets longer when pulled", "It is heavy to lift"]
+        answer: "It is not easy to press in or scratch"
+        why: "Hard is about pressing and scratching, not about weight."
+      - ask: "Which two words describe a clean glass bottle?"
+        level: hard
+        choices: ["soft and dull", "soft and shiny", "stretchable and dull", "hard and shiny"]
+        answer: "hard and shiny"
+        why: "The bottle does not go in when you press it, so it is hard. It gleams, so it is shiny."
+      - ask: "Which word means the opposite of **shiny**?"
+        level: easy
+        choices: ["stretchable", "hard", "dull", "soft"]
+        answer: "dull"
+        why: "A dull material does not gleam. A shiny one does."
+      - ask: "A sock gets longer when you pull it, then goes back to its old shape. It goes in easily when you press it. Which two words describe it?"
+        level: hard
+        choices: ["hard and stretchable", "soft and stretchable", "hard and dull", "soft and shiny"]
+        answer: "soft and stretchable"
+        why: "Pulling shows that it is stretchable. Pressing shows that it is soft."
+      - ask: "Clay gets longer when you pull it. When you let go, it stays long. Why do we **not** call it stretchable?"
+        level: hard
+        choices: ["It is too soft", "It does not go back", "It is not shiny", "It gets longer"]
+        answer: "It does not go back"
+        why: "A stretchable material gets longer when pulled, then goes back when you let go."
+      - ask: "A dirty metal lid is hard but does not gleam. After Mia wipes it, it gleams. Which property changed?"
+        level: hard
+        choices: ["how soft it is", "how shiny it is", "how hard it is", "how stretchable it is"]
+        answer: "how shiny it is"
+        why: "The lid was dull and now it is shiny. It is still hard."
+      - ask: "A stone goes in a box marked **hard and dull**. Which of these goes in the same box?"
+        level: hard
+        choices: ["a brick", "a rubber band", "a cotton ball", "a clean metal spoon"]
+        answer: "a brick"
+        why: "A brick is hard and does not gleam. A clean metal spoon is hard too, but it is shiny."
+  - name: "Test the material"
+    questions:
+      - ask: "How do you find out if a material is stretchable?"
+        level: easy
+        choices: ["Smell it", "Look at it near a window", "Pull it gently, then let go", "Measure how long it is"]
+        answer: "Pull it gently, then let go"
+        why: "Pulling shows if it gets longer. Letting go shows if it goes back."
+      - ask: "How do you find out if a material is shiny?"
+        level: easy
+        choices: ["Shake it", "Press it", "Pull it", "Look at it near a light"]
+        answer: "Look at it near a light"
+        why: "A shiny material gleams in the light, so you need to look."
+      - ask: "How do you find out if a pillow is soft?"
+        level: easy
+        choices: ["Look at its color", "Press it gently", "Count its corners", "Measure how long it is"]
+        answer: "Press it gently"
+        why: "Pressing shows if it goes in easily."
+      - ask: "Ana gently pulls a paper strip. It does not get longer. What does this tell her?"
+        level: easy
+        choices: ["The paper is shiny", "The paper is not stretchable", "The paper is hard", "The paper is heavy"]
+        answer: "The paper is not stretchable"
+        why: "A stretchable material gets longer when you pull it. This paper did not."
+      - ask: "Rosa says a thick rope is stretchable because it is thick. What should she do to check?"
+        level: easy
+        choices: ["Cut it in two", "Use a thicker rope", "Pull it gently", "Paint it"]
+        answer: "Pull it gently"
+        why: "Thick is about size. Only pulling shows if it stretches."
+      - ask: "A big plate and a small plate are made of the same material. The big plate is hard. What is true of the small one?"
+        level: easy
+        choices: ["It is hard too", "It is hard only when wet", "It is stretchable", "It is soft because it is small"]
+        answer: "It is hard too"
+        why: "Size does not change what the material is like."
+      - ask: "You want to test things at home. Which one should you **not** test?"
+        level: easy
+        choices: ["A cotton ball", "A piece of broken glass", "A piece of cloth", "A rubber band"]
+        answer: "A piece of broken glass"
+        why: "Broken glass is sharp and can cut you. Tell an adult if you find some."
+      - ask: "Lito looks at two spoons near a window. Only one gleams. Which property is he comparing?"
+        level: hard
+        choices: ["How shiny they are", "How heavy they are", "How hard they are", "How stretchable they are"]
+        answer: "How shiny they are"
+        why: "He is looking for light that bounces off, so he is comparing how shiny they are."
+      - ask: "Which test uses only your **eyes**?"
+        level: hard
+        choices: ["Pulling a hair tie", "Pressing a sponge", "Scratching a piece of wood", "Checking if a cup gleams"]
+        answer: "Checking if a cup gleams"
+        why: "You look to see if something gleams. You use your hands for the other tests."
+      - ask: "You are done stretching a rubber band. What is the safe way to finish?"
+        level: easy
+        choices: ["Let it snap at a friend", "Pull it until it breaks", "Hold it near your eyes", "Let it go back slowly, away from faces"]
+        answer: "Let it go back slowly, away from faces"
+        why: "A rubber band that snaps can hurt someone. Keep it away from faces."
+      - ask: "Rosa wants to know which of two balls is softer. What is a fair way to test them?"
+        level: hard
+        choices: ["Look at both near a window", "Press both gently in the same way", "Press only the bigger ball", "Press one and pull the other"]
+        answer: "Press both gently in the same way"
+        why: "Pressing tells if something is soft. To compare two things, test both in the same way."
+      - ask: "Nena wants to find out if a cloth is soft **and** if it is shiny. What should she do?"
+        level: hard
+        choices: ["Press it, then look at it near a light", "Look at it near a light, then smell it", "Pull it, then press it", "Pull it, then look at it near a light"]
+        answer: "Press it, then look at it near a light"
+        why: "Pressing tells if it is soft. Looking near a light tells if it is shiny."
+      - ask: "Mia looks at a metal lid in a dark room. It does not gleam, so she says it is dull. What should she do first?"
+        level: hard
+        choices: ["Look at it near a light", "Look at a bigger lid", "Pull it gently", "Press it harder"]
+        answer: "Look at it near a light"
+        why: "A shiny thing needs light to gleam. Mia can only tell if she looks at the lid near a light."
+  - name: "Choose the right material"
+    questions:
+      - ask: "The waist of a skirt must fit before and after a big meal. Which property helps most?"
+        level: hard
+        choices: ["stretchable", "shiny", "hard", "dull"]
+        answer: "stretchable"
+        why: "A stretchable waist gets longer when your tummy is full, then goes back."
+      - ask: "Which material is best for the inside of a pillow?"
+        level: easy
+        choices: ["wood", "metal", "stone", "cotton"]
+        answer: "cotton"
+        why: "Cotton is soft, so it is good to rest your head on."
+      - ask: "Why is metal a better material than cloth for a hammer's head?"
+        level: hard
+        choices: ["Metal is hard", "Metal is soft", "Metal is shiny", "Metal is stretchable"]
+        answer: "Metal is hard"
+        why: "A hammer must hit nails, so its head must be hard."
+      - ask: "Why do many socks have elastic at the top?"
+        level: hard
+        choices: ["It makes the socks heavy", "It gleams in the light", "It stretches to fit, then goes back", "It is hard like stone"]
+        answer: "It stretches to fit, then goes back"
+        why: "Elastic is stretchable. It gets longer when you put the socks on, then goes back to hold them up."
+      - ask: "Mia wants a decoration that gleams under the lights. Which material should she choose?"
+        level: easy
+        choices: ["shiny foil", "cotton", "a dry leaf", "brown cardboard"]
+        answer: "shiny foil"
+        why: "Foil is shiny, so it gleams in the light."
+      - ask: "Which group has only things that are usually **hard**?"
+        level: hard
+        choices: ["stone, pillow, cotton ball", "metal spoon, towel, rubber band", "cotton ball, towel, pillow", "stone, metal spoon, wooden chair"]
+        answer: "stone, metal spoon, wooden chair"
+        why: "A stone, a metal spoon and a wooden chair don't go in when you press them."
+      - ask: "Which thing is usually **soft**?"
+        level: easy
+        choices: ["a coin", "a folded towel", "a wooden table", "a glass jar"]
+        answer: "a folded towel"
+        why: "A folded towel goes in easily when you press it."
+      - ask: "Which thing is made to be **stretchable**?"
+        level: easy
+        choices: ["a coin", "a plate", "a brick", "a hair tie"]
+        answer: "a hair tie"
+        why: "A hair tie gets longer to go around your hair, then pulls back and holds it."
+      - ask: "Which material is best for the legs of a chair?"
+        level: easy
+        choices: ["tissue paper", "sponge", "wood", "cotton"]
+        answer: "wood"
+        why: "Wood is hard, so the legs keep their shape when someone sits."
+      - ask: "Why is cloth better than a wooden board for wrapping a baby?"
+        level: easy
+        choices: ["Cloth is soft", "Cloth is hard", "Cloth is shiny", "Cloth is heavy"]
+        answer: "Cloth is soft"
+        why: "A soft material is gentle on the baby's skin."
+      - ask: "A picture frame must gleam, and it must not go in when you press it. Which material is best?"
+        level: hard
+        choices: ["brown cardboard", "a cotton towel", "a soft sponge", "polished metal"]
+        answer: "polished metal"
+        why: "Polished metal is shiny and hard. The other materials do not gleam."

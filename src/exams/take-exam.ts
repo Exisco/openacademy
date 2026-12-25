@@ -19,6 +19,7 @@ const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...exam.
 const overlay = byId('steps');
 const pool = all('.exam-question');
 const key = pool.map((q) => Number(q.dataset.answer));
+const hard = pool.map((q) => q.dataset.level === 'hard');
 const keyItems = all('.exam-key .answers > ol > li');
 const topics = all('[data-topic]');
 /** The pool's places, grouped by concept. */
@@ -34,10 +35,14 @@ const fill = (template: string, n: number, total: number) => template.replace('{
 const choicesOf = (question: HTMLElement) => [...question.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 const conceptName = (concept: number) => topics[concept].querySelector('span')!.textContent!;
 
+/** The questions for one try at the whole exam. */
+function drawWhole(): number[] {
+  const { each } = exam.dataset;
+  return each ? drawExam(concepts, Number(each), loadTimesSeen(id), hard) : pool.map((_, i) => i);
+}
+
 function newTry(concept: number | null): Progress {
-  const seen = loadTimesSeen(id);
-  const { each, more } = exam.dataset;
-  const asked = concept !== null ? draw(concepts[concept], Number(more), seen) : each ? drawExam(concepts, Number(each), seen) : pool.map((_, i) => i);
+  const asked = concept === null ? drawWhole() : draw(concepts[concept], Number(exam.dataset.more), loadTimesSeen(id), hard);
   countAsSeen(id, asked);
   return { asked, answers: asked.map(() => null), concept, finished: false };
 }
@@ -102,8 +107,8 @@ function render() {
   byId('restart').hidden = !started;
   byId('start').querySelector<HTMLElement>('[data-fresh]')!.hidden = started;
   byId('start').querySelector<HTMLElement>('[data-resume]')!.hidden = !started;
-  // Before the exam the page prints as a worksheet of the whole pool, numbered like the answer key.
-  arrange(finished ? progress!.asked : pool.map((_, i) => i));
+  // The page prints the questions of this try. Before the first one, that is a worksheet with a new mix each time the page opens.
+  arrange(progress?.asked ?? drawWhole());
   const results = finished ? markAnswers(progress!.answers, progress!.asked.map((q) => key[q])) : [];
   pool.forEach((question, place) => {
     const i = progress?.asked.indexOf(place) ?? -1;

@@ -9,29 +9,55 @@ concepts:
   - name: "Choose the sense word"
     questions:
       - ask: "I ___ the birds singing."
+        level: easy
         choices: ["taste", "hear", "smell"]
         answer: "hear"
         why: "We hear singing with our ears."
       - ask: "I ___ the stars at night."
+        level: easy
         choices: ["see", "touch", "hear"]
         answer: "see"
         why: "We see the stars with our eyes."
       - ask: "I ___ the sour calamansi with my tongue."
+        level: easy
         choices: ["see", "hear", "taste"]
         answer: "taste"
         why: "We taste with our tongue."
       - ask: "I ___ the smoke with my nose."
+        level: easy
         choices: ["smell", "hear", "taste"]
         answer: "smell"
         why: "We smell with our nose."
       - ask: "I ___ the soft pillow with my hand."
+        level: hard
         choices: ["hear", "taste", "touch"]
         answer: "touch"
         why: "We touch with our skin. We often use our hands."
       - ask: "I ___ the thunder."
+        level: hard
         choices: ["smell", "hear", "taste"]
         answer: "hear"
         why: "Thunder is a sound. We hear it with our ears."
+      - ask: "I ___ the red flag with my eyes."
+        level: easy
+        choices: ["hear", "see", "taste"]
+        answer: "see"
+        why: "We use our eyes to see."
+      - ask: "I ___ the fresh bread baking in the kitchen. I can't see it yet."
+        level: hard
+        choices: ["touch", "taste", "smell"]
+        answer: "smell"
+        why: "The bread is in another room. Its smell comes to the nose."
+      - ask: "I put my hand in the water to ___ if it is cold."
+        level: hard
+        choices: ["feel", "hear", "see"]
+        answer: "feel"
+        why: "We touch with our skin to feel hot and cold."
+      - ask: "I ___ the soup to find out if it is too salty."
+        level: hard
+        choices: ["hear", "taste", "touch"]
+        answer: "taste"
+        why: "Salty is a taste. We use our tongue."
   - name: "Match the body part"
     questions:
       - ask: |
@@ -40,6 +66,7 @@ concepts:
           ```picture
           words eye ear nose
           ```
+        level: easy
         choices: ["eye", "ear", "nose"]
         answer: "ear"
         why: "We hear with our ears."
@@ -49,6 +76,7 @@ concepts:
           ```picture
           words hand tongue eye
           ```
+        level: easy
         choices: ["eye", "hand", "tongue"]
         answer: "eye"
         why: "We see with our eyes."
@@ -58,6 +86,7 @@ concepts:
           ```picture
           words nose hand ear
           ```
+        level: easy
         choices: ["hand", "ear", "nose"]
         answer: "nose"
         why: "We smell with our nose."
@@ -67,6 +96,7 @@ concepts:
           ```picture
           words ear tongue eye
           ```
+        level: easy
         choices: ["tongue", "ear", "eye"]
         answer: "tongue"
         why: "We taste with our tongue."
@@ -76,36 +106,84 @@ concepts:
           ```picture
           words nose hand eye
           ```
+        level: easy
         choices: ["nose", "eye", "hand"]
         answer: "hand"
         why: "We touch with our skin. We often use our hands."
       - ask: "You want to know if a bell is loud. Which part do you use?"
+        level: hard
         choices: ["tongue", "ear", "nose"]
         answer: "ear"
         why: "**Loud** tells about sound. We hear sound with our ears."
+      - ask: "You want to know if a towel is dry. Which part helps you most?"
+        level: hard
+        choices: ["hand", "ear", "tongue"]
+        answer: "hand"
+        why: "You touch the towel with your hand."
+      - ask: "You want to know if milk has gone bad, without drinking it. Which part helps you?"
+        level: hard
+        choices: ["ear", "nose", "hand"]
+        answer: "nose"
+        why: "Bad milk has a sour smell. Your nose can tell."
+      - ask: "Your eyes are closed. Someone calls your name. Which part tells you?"
+        level: hard
+        choices: ["eye", "nose", "ear"]
+        answer: "ear"
+        why: "You hear your name with your ears."
+      - ask: "Which two parts help you know that a flower is pink and sweet-smelling?"
+        level: hard
+        choices: ["eyes and nose", "ears and hands", "tongue and ears"]
+        answer: "eyes and nose"
+        why: "You see pink with your eyes. You smell with your nose."
   - name: "Observe and tell"
     questions:
       - ask: "What does **observe** mean?"
+        level: hard
         choices: ["To guess without looking", "To look carefully and use our senses", "To run fast"]
         answer: "To look carefully and use our senses"
         why: "When we observe, we look carefully and use our other senses too."
       - ask: "Which word tells how something **sounds**?"
+        level: easy
         choices: ["loud", "green", "salty"]
         answer: "loud"
         why: "We hear if something is loud."
       - ask: "Which word tells how something **feels** when we touch it?"
+        level: easy
         choices: ["loud", "green", "rough"]
         answer: "rough"
         why: "We feel if something is rough or smooth."
       - ask: "Which word tells how something **tastes**?"
+        level: easy
         choices: ["salty", "round", "loud"]
         answer: "salty"
         why: "We taste if something is salty."
       - ask: "You find a berry you do not know. What should you do?"
+        level: easy
         choices: ["Taste it", "Give it to a friend to eat", "Ask a grown-up first"]
         answer: "Ask a grown-up first"
         why: "Never taste something you do not know. It may not be safe."
       - ask: "Which sentence tells what Mia **sees**?"
+        level: hard
         choices: ["The drum is loud.", "The leaf is green.", "The soup is salty."]
         answer: "The leaf is green."
         why: "Green is a color. We see colors with our eyes."
+      - ask: "Which word tells how something **looks**?"
+        level: easy
+        choices: ["loud", "sour", "shiny"]
+        answer: "shiny"
+        why: "We see that something is shiny."
+      - ask: "Which word does **not** tell how something feels?"
+        level: hard
+        choices: ["loud", "smooth", "cold"]
+        answer: "loud"
+        why: "Loud tells how something sounds."
+      - ask: "Which sentence tells what Ben **hears**?"
+        level: hard
+        choices: ["The mango is yellow.", "The rooster is loud.", "The stone is smooth."]
+        answer: "The rooster is loud."
+        why: "Loud is a word for sounds."
+      - ask: "Ana wants to observe a leaf. What should she do first?"
+        level: hard
+        choices: ["Eat it", "Throw it away", "Look at it carefully"]
+        answer: "Look at it carefully"
+        why: "To observe is to look carefully and use our senses safely."

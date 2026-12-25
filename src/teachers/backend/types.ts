@@ -2,7 +2,8 @@ import type { AiUse, LessonParts } from '../../lessons/format';
 import type { Counts, Kind } from '../../usage/format';
 
 export type TeacherStatus = 'active' | 'suspended';
-export type TeachingStatus = 'public' | 'private' | 'retired';
+export const teachingStatuses = ['public', 'private', 'retired'] as const;
+export type TeachingStatus = (typeof teachingStatuses)[number];
 
 export interface Profile {
   name: string;
@@ -16,11 +17,14 @@ export interface Teacher extends Profile {
   status: TeacherStatus;
 }
 
+export const roles = ['teacher', 'retired-teacher', 'reviewer', 'specialist', 'other'] as const;
+export type Role = (typeof roles)[number];
+
 /** Someone without a code asking for one. A person reads each request. */
 export interface InviteRequest {
   name: string;
   email: string;
-  role: 'teacher' | 'retired-teacher' | 'reviewer' | 'specialist' | 'other';
+  role: Role;
   interests: string;
 }
 
@@ -40,7 +44,7 @@ export interface Invite {
 export type Session =
   | { state: 'loading' }
   | { state: 'signed-out' }
-  /** Has a login but never used an invitation code, so has no access. */
+  /** Has a login but is neither a teacher nor an approver, such as someone who used to approve. Joins with a code like anyone else. */
   | { state: 'needs-invite'; email: string }
   /** Someone who approves requests. Made by hand, never through the site: see README.md. */
   | { state: 'approver'; email: string }
@@ -62,20 +66,32 @@ export interface Draft {
   materials: string;
   aiUse: AiUse;
   parts: LessonParts;
-  updatedAt: number;
+  /** What to fix, from the person who returned it. The teacher can't change this. */
+  note?: string | null;
 }
+
+/** `savedBy` is a random code for the open page that saved it last. */
+export type SavedDraft = Draft & { savedBy: string };
+/**
+ * `savedBy` is the page that sends this, and `openedFrom` what `savedBy` was when that page opened the draft.
+ * They stop a page left open from writing over newer work from another device.
+ */
+export type DraftToSave = SavedDraft & { openedFrom?: string };
+
+export type SignUp = Profile & { code: string; email: string };
 
 export interface Backend {
   requestInvite(request: InviteRequest): Promise<void>;
   watchSession(onChange: (session: Session) => void): () => void;
-  signUp(input: Profile & { code: string; email: string }): Promise<void>;
-  useInvite(input: Profile & { code: string }): Promise<void>;
+  /** Makes the account and logs in. The code went only to the approved email, so it proves whose address it is. */
+  signUp(input: SignUp): Promise<void>;
   /** Emails a link that logs them in. Says nothing about whether the email has an account. */
   askForLink(email: string): Promise<void>;
   /** With the token from that link. */
   logIn(token: string): Promise<void>;
   logOut(): Promise<void>;
   listDrafts(): Promise<Draft[]>;
+  /** Refuses if the draft was sent for review, or has changed on another device since listDrafts. */
   saveDraft(draft: Draft): Promise<void>;
   approvals: Approvals;
   /** Totals by lesson or exam id, zero where nothing is counted yet. Approvers only. */
@@ -85,13 +101,16 @@ export interface Backend {
 /** Only an approver can use these; the server refuses everyone else. */
 export interface Approvals {
   list(): Promise<ApprovalLists>;
-  approve(request: WaitingRequest): Promise<void>;
+  /** Swaps the request for a code. */
+  approve(requestId: string): Promise<void>;
   decline(requestId: string): Promise<void>;
   cancelInvite(code: string): Promise<void>;
   setStatus(uid: string, status: TeacherStatus): Promise<void>;
 }
 
 export const inviteDays = 30;
+/** An unanswered request is deleted by then. */
+export const requestDays = 90;
 
 // No 0/O, 1/I/L or U, so a code survives being read aloud or copied by hand.
 const letters = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';

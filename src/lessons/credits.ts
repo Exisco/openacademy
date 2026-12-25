@@ -1,6 +1,7 @@
 /** Who made a lesson or an exam, how AI was used, and whether a teacher has checked it. */
 import { z } from 'astro/zod';
 import { contributorId } from '../contributors/format';
+import { aiUses } from './format';
 
 const reviewer = z.object({ id: contributorId, date: z.coerce.date() }).strict();
 const reviewers = z
@@ -11,7 +12,7 @@ const reviewers = z
 export const credits = {
   /** People are named by their file in src/content/contributors. */
   author: contributorId,
-  aiUse: z.enum(['none', 'assisted', 'drafted']),
+  aiUse: z.enum(aiUses),
   review: z.discriminatedUnion('status', [
     z.object({ status: z.literal('pending') }),
     z.object({ status: z.literal('approved'), reviewers }),

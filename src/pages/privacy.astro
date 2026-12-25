@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { dataContact, site } from '../config/site';
-import { inviteDays, type InviteRequest, type Profile } from '../teachers/backend/types';
+import { inviteDays, requestDays, type InviteRequest, type Profile } from '../teachers/backend/types';
 
 // A new field on either form fails `npm run check` until it's named here.
 const asked: Record<keyof InviteRequest, string> = {
@@ -26,14 +26,14 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
     title: 'When you ask for an invitation',
     kept: [...Object.values(asked), 'When you asked'],
     why: 'To check who you are, decide if you can join, and answer you.',
-    howLong: 'Until we approve or decline your request, and never more than 90 days.',
+    howLong: `Until we approve or decline your request, and never more than ${requestDays} days.`,
     who: 'Our approvers.',
   },
   {
     title: 'When we approve you',
     kept: ['Your name and email address', 'Your invitation code, when it stops working, and when you used it'],
     why: 'So the code works once, and only for you.',
-    howLong: `The code works for ${inviteDays} days. We delete this record within 30 days after you use the code or it stops working.`,
+    howLong: `The code works for ${inviteDays} days. We delete this record within ${inviteDays} days after you use the code or it stops working.`,
     who: 'Our approvers. They send the code from their own email, so a copy of that message stays in their mailbox and with their email provider.',
   },
   {
@@ -52,7 +52,7 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
   },
   {
     title: 'When you write a lesson',
-    kept: ['The lesson you are writing, and how you used AI', 'If you sent it for review, and when you last changed it'],
+    kept: ['The lesson you are writing, and how you used AI', 'If you sent it for review, and when you last changed it', 'What we asked you to fix, if we returned it', 'A random code that stops two open pages from writing over each other. It says nothing about you or your device'],
     why: 'To save your work, and to check it before it\'s published.',
     howLong: 'Until you ask us to delete it, or we close your account.',
     who: 'Only you see it on the site until you send it for review. Then our reviewing team sees it too.',
@@ -80,7 +80,7 @@ const rights = [
     <p class="mt-4 max-w-[60ch] text-lede">What {site.name} keeps about teachers who join us, why, for how long, and who can see it. We keep nothing that says who the children who learn here are.</p>
     <div class="notice notice-warning mt-8 max-w-(--container-prose)" role="note">
       <Icon name="alert" />
-      <p><strong>This is a draft, written on 23 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
+      <p><strong>This is a draft, written on 23 December 2026 and changed on 25 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
     </div>
 
     <div class="prose-oa mt-10">
@@ -88,6 +88,7 @@ const rights = [
       <p>You don't need an account. We don't ask for your name, age, school or anything else about you.</p>
       <p><strong>For children:</strong> you can read and practise here without telling us who you are. When you finish an exam, your answers are added to our totals without anything that says they are yours. Your phone or computer also remembers your marks and the lessons you opened. If you share it, the next person may see your marks. You can clear them on the <a class="link" href="/exams/">practice exams page</a>.</p>
       <p>We add up how lessons and exams are used and how the exams go, so we can make them better. <a class="link" href="/what-we-count/">See what we count</a>.</p>
+      <p>Some lessons have a video, which plays from YouTube, a Google company. Nothing goes to YouTube until you tap the video. Then it sees your internet (IP) address and which site you are on. It may keep information on your device, and it may show an ad. <a class="link" href="https://policies.google.com/privacy">Read Google's privacy policy</a>. You can do the whole lesson without the video.</p>
     </div>
 
     <h2 class="mt-12 text-section font-semibold">If you ask to join us as a teacher or reviewer</h2>
@@ -122,8 +123,9 @@ const rights = [
 
       <h2>How we protect them</h2>
       <p>Details travel to us in scrambled form, so others on the network can't read them. On the site, only approvers can open the list of teachers, and no one can make themselves an approver. The few people who run our database could open what's in it, but they do so only to collect lessons, answer your requests or fix a problem. If a leak could seriously harm you, we'll tell you and the National Privacy Commission within 72 hours of learning about it.</p>
+      <p>To stop floods of fake requests, we count how often one internet connection sends a form in the teacher area. For that we keep a scrambled form of its address for up to two days. It isn't kept with your name or your account.</p>
       <p>Deleted details can stay in Cloudflare's recovery copies for up to 30 more days. We use those copies only to repair the database.</p>
-      <p>The teacher area uses one cookie, to keep you logged in. The rest of the site uses none.</p>
+      <p>The teacher area uses one cookie, to keep you logged in. The rest of the site uses none of its own. YouTube may keep some once you tap a video.</p>
 
       <h2>Your rights</h2>
       <p>Under the Data Privacy Act of 2012, you can ask us to:</p>

@@ -3,10 +3,14 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import type { Env } from '../../src/api/worker';
+import { drawExam } from '../../src/exams/drawing';
 import type { ExamKey } from '../../src/exams/key';
+
+// A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
+vi.setConfig({ testTimeout: 60_000 });
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 let server: Awaited<ReturnType<typeof unstable_startWorker>>;
@@ -79,7 +83,7 @@ it('refuses other sites, other methods and text that is not JSON', async () => {
   const body = JSON.stringify({ kind: 'lesson', id: lesson, total: 'started' });
   for (const headers of [{ Origin: 'https://example.com' }, { Origin: 'null' }, undefined]) expect((await send(body, { headers })).status).toBe(403);
   expect((await send('started')).status).toBe(400);
-  // Opened as a link, which must reach our code and not the "can't find that page" page.
+  // Opened as a link, which must reach our code and not the "page not found" page.
   const opened = await fetch(new URL('/api/count', site), { headers: { 'Sec-Fetch-Mode': 'navigate' } });
   expect([opened.status, await opened.text()]).toEqual([405, '']);
   expect((await fetch(new URL('/api/drafts', site))).status).toBe(404);
@@ -109,6 +113,17 @@ describe('a finished exam', () => {
     const kept = await rows('answer_results');
     expect(kept).toHaveLength(total);
     for (const [place, choice] of sent.answers) expect(kept).toContainEqual({ exam, question: questions[place].id, lesson: 'finished', first: 1, choice, times: 2 });
+  });
+
+  it('is accepted whichever questions were drawn, for every lesson', async () => {
+    for (const id of exams.filter((e) => keyOf(e).each)) {
+      const { each, questions } = keyOf(id);
+      const hard = [...readFileSync(`dist/exams/${id}/index.html`, 'utf8').matchAll(/data-level="(easy|hard)"/g)].map((m) => m[1] === 'hard');
+      expect(hard).toHaveLength(questions.length);
+      const concepts = [...new Set(questions.map((q) => q.concept))].map((c) => questions.flatMap((q, place) => (q.concept === c ? [place] : [])));
+      const answers = drawExam(concepts, each!, [], hard).map((place) => [place, questions[place].right]);
+      expect([id, (await finish(tryOf(id, { answers }))).status]).toEqual([id, 204]);
+    }
   });
 
   it('keeps a later try, a wrong answer and a missing answer apart', async () => {

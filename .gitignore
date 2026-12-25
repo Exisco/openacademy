@@ -11,3 +11,5 @@ dist-preview/
 service-account*.json
 .DS_Store
 .wrangler/
+.lesson-check/
+/*-thumbnail.png

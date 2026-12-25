@@ -1,6 +1,6 @@
 ---
 plan: madalas-gamiting-salita
-minutes: 20
+minutes: 25
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -44,17 +44,55 @@ Mag-ingat sa dalawang ito:
 
 ## Worked examples
 
+### Halimbawa 1
+
 Aling salita ang kulang? Pumili: **sa**, **at**, **si**.
 
 **Pupunta kami ___ palengke.**
 
 Lugar ang palengke. Ang sagot ay **sa**.
 
+### Halimbawa 2
+
+Pumili: **sa**, **at**, **si**.
+
 **Bumili si Nanay ng isda ___ gulay.**
 
 Dalawang bagay ang pinagsama. Ang sagot ay **at**.
 
 Basahin muli ang buong pangungusap para malaman kung tama ang dating nito.
+
+### Halimbawa 3
+
+Pumili: **sa**, **at**, **si**.
+
+**Nagbabasa ___ Ben.**
+
+Pangalan ng isang tao ang Ben. Ang sagot ay **si**.
+
+### Halimbawa 4
+
+Pumili: **mga**, **may**.
+
+**Lumilipad ang ___ ibon.**
+
+Marami ang ibon. Ang sagot ay **mga**.
+
+### Halimbawa 5
+
+Pumili: **siya**, **ito**.
+
+**Kaibigan ko si Rosa. Mabait ___.**
+
+Tao si Rosa, at nabanggit na ang pangalan niya. Ang sagot ay **siya**.
+
+### Halimbawa 6
+
+Hanapin ang mali.
+
+**Kumakain si Ana nang mangga.**
+
+"Nang" ang bigkas, pero **ng** ang sulat dito. Ito ang tama: "Kumakain si Ana **ng** mangga."
 
 ## Practice
 

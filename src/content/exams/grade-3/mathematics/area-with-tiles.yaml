@@ -14,6 +14,7 @@ concepts:
           ```picture
           tiles 3 5
           ```
+        level: easy
         choices: ["8 square tiles", "15 square tiles", "12 square tiles"]
         answer: "15 square tiles"
         why: "There are 3 rows with 5 tiles in each row. 5, 10, 15. The area is 15 square tiles."
@@ -23,6 +24,7 @@ concepts:
           ```picture
           tiles 2 6
           ```
+        level: easy
         choices: ["12 square tiles", "8 square tiles", "14 square tiles"]
         answer: "12 square tiles"
         why: "There are 2 rows with 6 tiles in each row. 6, 12. The area is 12 square tiles."
@@ -32,6 +34,7 @@ concepts:
           ```picture
           tiles 4 4
           ```
+        level: easy
         choices: ["8 square tiles", "12 square tiles", "16 square tiles"]
         answer: "16 square tiles"
         why: "There are 4 rows with 4 tiles in each row. 4, 8, 12, 16. The area is 16 square tiles."
@@ -41,6 +44,7 @@ concepts:
           ```picture
           tiles 5 3
           ```
+        level: easy
         choices: ["8 square tiles", "15 square tiles", "18 square tiles"]
         answer: "15 square tiles"
         why: "There are 5 rows with 3 tiles in each row. 3, 6, 9, 12, 15. The area is 15 square tiles."
@@ -50,6 +54,7 @@ concepts:
           ```picture
           tiles 1 9
           ```
+        level: easy
         choices: ["9 square tiles", "10 square tiles", "18 square tiles"]
         answer: "9 square tiles"
         why: "There is 1 row with 9 tiles. The area is 9 square tiles."
@@ -59,24 +64,69 @@ concepts:
           ```picture
           tiles 4 7
           ```
+        level: hard
         choices: ["11 square tiles", "24 square tiles", "28 square tiles"]
         answer: "28 square tiles"
         why: "There are 4 rows with 7 tiles in each row. 7, 14, 21, 28. The area is 28 square tiles."
+      - ask: |
+          What is the area of this shape?
+
+          ```picture
+          tiles 6 7
+          ```
+        level: hard
+        choices: ["13 square tiles", "42 square tiles", "36 square tiles"]
+        answer: "42 square tiles"
+        why: "There are 6 rows of 7. 6 × 7 = 42."
+      - ask: |
+          What is the area of this shape?
+
+          ```picture
+          tiles 9 4
+          ```
+        level: hard
+        choices: ["13 square tiles", "32 square tiles", "36 square tiles"]
+        answer: "36 square tiles"
+        why: "There are 9 rows of 4. 9 × 4 = 36."
+      - ask: |
+          What is the area of this square?
+
+          ```picture
+          tiles 8 8
+          ```
+        level: hard
+        choices: ["64 square tiles", "16 square tiles", "56 square tiles"]
+        answer: "64 square tiles"
+        why: "There are 8 rows of 8. 8 × 8 = 64."
+      - ask: |
+          What is the area of this shape?
+
+          ```picture
+          tiles 7 9
+          ```
+        level: hard
+        choices: ["16 square tiles", "63 square tiles", "54 square tiles"]
+        answer: "63 square tiles"
+        why: "There are 7 rows of 9. 7 × 9 = 63."
   - name: "Multiply rows and tiles"
     questions:
       - ask: "A mat has 5 rows with 4 tiles in each row. What is its area?"
+        level: easy
         choices: ["9 square tiles", "20 square tiles", "16 square tiles"]
         answer: "20 square tiles"
         why: "Multiply the rows by the tiles in each row. 5 × 4 = 20."
       - ask: "A tray has 3 rows with 8 tiles in each row. What is its area?"
+        level: easy
         choices: ["24 square tiles", "11 square tiles", "21 square tiles"]
         answer: "24 square tiles"
         why: "Multiply the rows by the tiles in each row. 3 × 8 = 24."
       - ask: "A floor has 6 rows with 6 tiles in each row. What is its area?"
+        level: easy
         choices: ["12 square tiles", "30 square tiles", "36 square tiles"]
         answer: "36 square tiles"
         why: "Multiply the rows by the tiles in each row. 6 × 6 = 36."
       - ask: "A window has 2 rows with 9 tiles in each row. What is its area?"
+        level: easy
         choices: ["11 square tiles", "18 square tiles", "20 square tiles"]
         answer: "18 square tiles"
         why: "Multiply the rows by the tiles in each row. 2 × 9 = 18."
@@ -86,36 +136,89 @@ concepts:
           ```picture
           tiles 3 6
           ```
+        level: hard
         choices: ["3 × 6", "3 + 6", "6 + 6"]
         answer: "3 × 6"
         why: "There are 3 rows with 6 tiles in each row. 3 × 6 = 18."
       - ask: "Lito uses 20 square tiles to make 4 equal rows. How many tiles are in each row?"
+        level: hard
         choices: ["4", "16", "5"]
         answer: "5"
         why: "4 rows of 5 tiles make 20 tiles, because 4 × 5 = 20."
+      - ask: "A shelf has 2 rows with 4 tiles in each row. What is its area?"
+        level: easy
+        choices: ["8 square tiles", "6 square tiles", "10 square tiles"]
+        answer: "8 square tiles"
+        why: "2 × 4 = 8."
+      - ask: "A yard has 9 rows with 7 tiles in each row. What is its area?"
+        level: hard
+        choices: ["16 square tiles", "63 square tiles", "56 square tiles"]
+        answer: "63 square tiles"
+        why: "9 × 7 = 63."
+      - ask: "Ana uses 42 square tiles to make 6 equal rows. How many tiles are in each row?"
+        level: hard
+        choices: ["36", "8", "7"]
+        answer: "7"
+        why: "42 ÷ 6 = 7."
+      - ask: "Ben uses 27 square tiles to make 3 equal rows. How many tiles are in each row?"
+        level: hard
+        choices: ["9", "24", "8"]
+        answer: "9"
+        why: "27 ÷ 3 = 9."
   - name: "Think about area"
     questions:
       - ask: "What does area mean?"
+        level: easy
         choices: ["How heavy a shape is", "How much space a flat shape covers", "How many corners a shape has"]
         answer: "How much space a flat shape covers"
         why: "Area is how much space a flat shape covers."
       - ask: "Ana covers a book with tiles to find its area. What must she do?"
+        level: easy
         choices: ["Use tiles of the same size, with no gaps", "Leave a gap after each tile", "Put some tiles on top of others"]
         answer: "Use tiles of the same size, with no gaps"
         why: "The tiles must be the same size. There should be no gaps and no tiles on top of each other."
       - ask: "Shape A has 2 rows of 8 tiles. Shape B has 3 rows of 5 tiles. The tiles are the same size. Which shape has the larger area?"
+        level: hard
         choices: ["They are equal", "Shape B", "Shape A"]
         answer: "Shape A"
         why: "Shape A has 2 × 8 = 16 tiles. Shape B has 3 × 5 = 15 tiles. 16 is more than 15."
       - ask: "Shape A has 4 rows of 5 tiles. Shape B has 3 rows of 7 tiles. The tiles are the same size. Which shape has the larger area?"
+        level: hard
         choices: ["Shape A", "Shape B", "They are equal"]
         answer: "Shape B"
         why: "Shape A has 4 × 5 = 20 tiles. Shape B has 3 × 7 = 21 tiles. 21 is more than 20."
       - ask: "Shape A has 2 rows of 6 tiles. Shape B has 3 rows of 4 tiles. The tiles are the same size. Which shape has the larger area?"
+        level: hard
         choices: ["They are equal", "Shape A", "Shape B"]
         answer: "They are equal"
         why: "Shape A has 2 × 6 = 12 tiles. Shape B has 3 × 4 = 12 tiles. The areas are equal."
       - ask: "Which rectangle has an area of 10 square tiles?"
+        level: easy
         choices: ["5 rows of 5 tiles", "3 rows of 4 tiles", "2 rows of 5 tiles"]
         answer: "2 rows of 5 tiles"
         why: "2 × 5 = 10. The other rectangles have 25 and 12 square tiles."
+      - ask: "We count square tiles to find something about a shape. What is it?"
+        level: easy
+        choices: ["its color", "its weight", "its area"]
+        answer: "its area"
+        why: "Area tells how much space the shape covers."
+      - ask: "Shape A has 2 rows of 3 tiles. Shape B has 4 rows of 3 tiles. The tiles are the same size. Which shape has the larger area?"
+        level: easy
+        choices: ["Shape B", "Shape A", "They are equal"]
+        answer: "Shape B"
+        why: "A is 2 × 3 = 6. B is 4 × 3 = 12. 12 is more than 6."
+      - ask: "Which rectangle has an area of 24 square tiles?"
+        level: hard
+        choices: ["5 rows of 5 tiles", "4 rows of 6 tiles", "3 rows of 7 tiles"]
+        answer: "4 rows of 6 tiles"
+        why: "4 × 6 = 24."
+      - ask: "Tiles cover a mat with no gaps. Lito covers the same mat again with smaller tiles. What happens to the number of tiles?"
+        level: hard
+        choices: ["He needs fewer tiles", "The number stays the same", "He needs more tiles"]
+        answer: "He needs more tiles"
+        why: "Each smaller tile covers less space, so more tiles fit."
+      - ask: "Mia covers a tray with square tiles. About 5 fit along one side, and about 6 rows fit. A thin strip is left. Which is the best estimate of the area?"
+        level: hard
+        choices: ["About 11 square tiles", "About 30 square tiles", "About 60 square tiles"]
+        answer: "About 30 square tiles"
+        why: "6 rows of 5 make 6 × 5 = 30. The strip is thin, so the area is about 30 square tiles."

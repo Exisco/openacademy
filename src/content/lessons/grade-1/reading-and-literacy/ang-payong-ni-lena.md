@@ -1,6 +1,6 @@
 ---
 plan: ang-payong-ni-lena
-minutes: 20
+minutes: 25
 materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
@@ -44,13 +44,57 @@ Sabay silang umuwi. Masaya silang dalawa.
 
 ## Worked examples
 
-Sagutin natin ang unang tanong.
+### Halimbawa 1
+
+Sagutin natin ang isang tanong sa kuwento.
 
 **Ano ang dinala ni Lena?**
 
 Balikan ang kuwento. Hanapin: "Dinala ni Lena ang payong."
 
 Ang sagot ay **payong**.
+
+### Halimbawa 2
+
+**Sino ang tinawag ni Lena?**
+
+Balikan ang kuwento. Hanapin: "Halika, Ben!"
+
+Ang sagot ay **si Ben**.
+
+### Halimbawa 3
+
+**Mahina ba o malakas ang ulan?**
+
+Balikan ang kuwento. Hanapin: "Malakas ang ulan!"
+
+Ang sagot ay **malakas**.
+
+### Halimbawa 4
+
+Basahin natin ang isa pang kuwento.
+
+> May pusa si Ana. Muning ang pangalan nito. Gutom si Muning. Binigyan siya ni Ana ng isda.
+
+**Sino ang gutom?**
+
+Hanapin: "Gutom si Muning."
+
+Ang sagot ay **si Muning**.
+
+### Halimbawa 5
+
+Balikan ang kuwento ni Ana.
+
+```picture
+words fish
+```
+
+**Ano ang ibinigay ni Ana kay Muning?**
+
+Hanapin: "Binigyan siya ni Ana ng isda."
+
+Ang sagot ay **isda**.
 
 ## Practice
 

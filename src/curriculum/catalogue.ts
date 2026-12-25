@@ -11,7 +11,9 @@
  *   pages say "based on" and never quote them as DepEd's words. That document prints no codes.
  *
  * Grade 1 has no English or Filipino subject: it has Reading and Literacy, taught in
- * the child's first language. English and Filipino start in Grade 2, Science in Grade 3
+ * the child's first language, and Language, which ours teach in Filipino too. English and
+ * Filipino start in Grade 2, Makabansa runs from Grade 1 to 3, and EPP (Grades 4 and 5)
+ * becomes TLE in Grade 6. Science starts in Grade 3
  * (`scienceIdeas` below brings some into earlier lessons). Life Skills joins DepEd's
  * Good Manners and Right Conduct with topics of our own. DepEd teaches that subject in
  * Filipino; ours is in English by choice, so its competencies are our translations.
@@ -47,9 +49,23 @@ export interface PlannedLesson {
 export const subjects: Subject[] = [
   { id: 'mathematics', name: 'Mathematics' },
   { id: 'science', name: 'Science' },
+  { id: 'language', name: 'Language', about: 'Talking, listening, and sharing ideas in the language children know best. Schools teach it in Grade 1.' },
   { id: 'reading-and-literacy', name: 'Reading and Literacy' },
   { id: 'english', name: 'English' },
   { id: 'filipino', name: 'Filipino' },
+  { id: 'makabansa', name: 'Makabansa', about: 'Myself, my family, my school, my community and being Filipino.' },
+  {
+    id: 'epp',
+    name: 'EPP',
+    about: 'Edukasyong Pantahanan at Pangkabuhayan: gardening, caring for myself and my home, making things and using computers.',
+    officialName: 'Edukasyong Pantahanan at Pangkabuhayan (EPP)',
+  },
+  {
+    id: 'tle',
+    name: 'TLE',
+    about: 'Technology and Livelihood Education: raising fish, running a home, making things and using computers.',
+    officialName: 'Technology and Livelihood Education (TLE)',
+  },
   {
     id: 'life-skills',
     name: 'Life Skills',
@@ -107,12 +123,14 @@ export const plannedLessons: PlannedLesson[] = [
   english(2, 'from-egg-to-butterfly', 'From egg to butterfly', 'Note significant details in grade-level informational texts.', { term: 1 }),
   english(2, 'words-for-finding-out', 'Words for finding out', 'Use content-specific words: Science (basic terminologies).', { term: 3 }),
   filipino(2, 'pantig-sa-salita', 'Ilang pantig?', 'Natutukoy ang mga pantig sa salita (isa hanggang dalawang pantig).', t1q1),
+  filipino(2, 'tunog-ng-alpabeto', 'Ang tunog ng mga titik', 'Natutukoy ang tunog ng Alpabetong Filipino.', { term: 1 }),
 
   math(3, 'area-with-tiles', 'Find the area with tiles', 'Illustrate and estimate the area of a square or rectangle using square tile units.', { term: 1 }),
   math(3, 'numbers-to-10000', 'Numbers up to 10 000', 'Read and write numbers up to 10 000 in numerals and in words.', { term: 1 }),
   science(3, 'what-living-things-need', 'What living things need', 'Identify the basic needs of all living things, such as air, food, water, and shelter.', { term: 2 }),
   science(3, 'hard-shiny-stretchy', 'Hard, shiny or stretchy?', 'Describe the physical properties of solid materials, such as hard, shiny, or stretchable.', { term: 1 }),
   english(3, 'high-frequency-words', 'Words you see often', 'Identify high-frequency words accurately.', t1q1, 'EN3VWK-I-1'),
+  english(3, 'sight-words', 'Read it in one look', 'Identify sight words.', { term: 1 }),
   filipino(3, 'madalas-gamiting-salita', 'Mga salitang madalas gamitin', 'Natutukoy nang wasto ang mga salitang madalas gamitin.', t1q1),
 
   math(4, 'kinds-of-angles', 'Right, acute and obtuse angles', 'Illustrate different angles (right, acute, and obtuse) using models.', t1q1),
@@ -137,6 +155,7 @@ export const plannedLessons: PlannedLesson[] = [
   filipino(6, 'akda-at-tunay-na-buhay', 'Ang akda at ang tunay na buhay', 'Naiuugnay ang kaisipan ng akda sa tunay na pangyayari sa buhay.', { term: 1 }),
 
   values(1, 'talas-snack', "Tala's snack", 'Show generosity by willingly sharing what one has.', { term: 2, guideQuarter: 3 }),
+  values(1, 'this-is-me', 'This is me!', 'Show self-confidence by using basic information about oneself in the right situations.', { term: 1 }),
   values(2, 'the-broken-pot', 'The broken pot', 'Show honesty by telling the truth in different situations.', { term: 2, guideQuarter: 2 }),
   values(3, 'the-new-neighbor', 'The new neighbor', 'Practice respect by treating others properly in different situations.', { term: 1 }),
   values(4, 'everyone-can-join', 'Everyone can join', 'Think of ways to promote the equality of each person despite differences.', { term: 2 }),
@@ -193,11 +212,13 @@ const lessonTopics: Record<string, string> = {
   'ordinal-numbers': 'g2-math-numbers-1000',
   'words-that-rhyme': 'g2-english-rhymes-sounds',
   'pantig-sa-salita': 'g2-filipino-tunog',
+  'tunog-ng-alpabeto': 'g2-filipino-tunog',
   'area-with-tiles': 'g3-math-area',
   'numbers-to-10000': 'g3-math-numbers-10000',
   'what-living-things-need': 'g3-science-basic-needs',
   'hard-shiny-stretchy': 'g3-science-materials',
   'high-frequency-words': 'g3-english-words',
+  'sight-words': 'g3-english-phonics',
   'madalas-gamiting-salita': 'g3-filipino-talasalitaan',
   'kinds-of-angles': 'g4-math-angles',
   'quadrilaterals': 'g4-math-triangles-quadrilaterals',
@@ -218,6 +239,7 @@ const lessonTopics: Record<string, string> = {
   'summarize-a-story': 'g6-english-stories',
   'akda-at-tunay-na-buhay': 'g6-filipino-maikling-kuwento',
   'talas-snack': 'g1-gmrc-pagbabahagi',
+  'this-is-me': 'g1-gmrc-tiwala',
   'the-broken-pot': 'g2-gmrc-katapatan',
   'the-new-neighbor': 'g3-gmrc-paggalang',
   'everyone-can-join': 'g4-gmrc-paggalang',

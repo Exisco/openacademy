@@ -1,6 +1,6 @@
 ---
 plan: words-that-rhyme
-minutes: 15
+minutes: 20
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -30,6 +30,8 @@ Listen to the end of the word.
 
 ## Worked examples
 
+### Example 1
+
 Read this little poem out loud.
 
 > I see a **cat**
@@ -37,11 +39,54 @@ Read this little poem out loud.
 > It looks at the **tree**
 > and waves at **me**.
 
-Which words rhyme?
+**Which word rhymes with cat?**
 
 **cat** and **hat** rhyme. They end with the same sound.
 
-**tree** and **me** rhyme too. The spelling is different, but the ending sound is the same.
+### Example 2
+
+Look at the poem again.
+
+**Which word rhymes with tree?**
+
+**tree** and **me** rhyme. The spelling is different, but the ending sound is the same.
+
+### Example 3
+
+**Do pen and ten rhyme?**
+
+Listen to the end: p-**en**, t-**en**.
+
+Yes! They both end with **-en**.
+
+### Example 4
+
+**Do cup and cap rhyme?**
+
+Listen to the end: c-**up**, c-**ap**.
+
+No. They start the same way, but the ending sounds are different.
+
+### Example 5
+
+**Which word rhymes with king: kite, ring or kind?**
+
+Say each one with **king**. Listen to the end.
+
+king, **kite**: no. king, **ring**: yes! king, **kind**: no.
+
+The answer is **ring**.
+
+### Example 6
+
+**Let's make a rhyme.** What word can end this poem?
+
+> I took a little **book**
+> and gave it to the ___.
+
+It must sound like **book**. Try **cook**.
+
+b-**ook**, c-**ook**. They rhyme!
 
 ## Practice
 

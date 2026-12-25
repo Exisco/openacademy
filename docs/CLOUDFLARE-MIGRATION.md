@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link and logout are written (story 5.2) and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -79,7 +79,8 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
-| `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `updated_at` | One per teacher and plan |
+| `tries` | `key`, `n`, `ends_at` | Counts for the limits. `key` is a hash with the session secret, so no internet address is stored. Deleted within a day after the hour or day ends |
+| `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `saved_by`, `updated_at`, `note` | One per teacher and plan. `saved_by` is a random code for the open page that saved last. `note` says what to fix in a returned lesson |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
 
@@ -92,12 +93,13 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 | `GET /api/teachers/session` | Anyone | `watchSession` (done) |
 | `POST /api/teachers/login`, `logout` | Anyone | `logIn`, `logOut` (done) |
 | `POST /api/teachers/login-links` | Anyone | `askForLink` (done) |
-| `GET /api/teachers/approvals` | Approver | `approvals.list` (done for teachers) |
+| `GET /api/teachers/approvals` | Approver | `approvals.list` (done) |
 | `POST /api/teachers/status` | Approver | `approvals.setStatus` (done) |
-| `POST /api/teachers/requests` | Anyone | `requestInvite` |
-| `POST /api/teachers/join` | Anyone with a valid code | `signUp`, `useInvite` |
-| `GET /api/teachers/drafts` | Teacher | `listDrafts` |
-| `PUT /api/teachers/drafts/:planId` | Active teacher | `saveDraft` |
+| `POST /api/teachers/approve`, `decline`, `cancel-code` | Approver | `approvals.approve`, `decline`, `cancelInvite` (done) |
+| `POST /api/teachers/requests` | Anyone | `requestInvite` (done) |
+| `POST /api/teachers/join` | Anyone with a valid code | `signUp` (done) |
+| `GET /api/teachers/drafts` | Teacher | `listDrafts` (done) |
+| `POST /api/teachers/drafts` | Active teacher | `saveDraft` (done) |
 | `GET /api/teachers/counts/:kind` | Approver | `readCounts` |
 | `POST /api/count` | Anyone | `count` |
 
@@ -110,11 +112,13 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - Take the user ID from the session. Never accept it from the request body.
 - Teachers read and change only their own drafts.
 - A submitted draft is locked until an admin returns it.
+- A page can save over a draft only if it has seen its newest version, or saved it last itself. Otherwise a page left open on one device would erase work done on another.
 - A paused teacher can read drafts but cannot write.
 - An approver can change only a teacher's status, and not their own.
 - No route can create an approver.
 - An invitation works once, before it expires, and for one email address. Mark it used and create the teacher in one D1 `batch()`, which is a transaction.
-- Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account. If the invitation step fails, delete the new account.
+- Turn off open sign-up in Better Auth. Only `/api/teachers/join` creates an account.
+- Joining also logs the person in, because the code went only to their email. It never opens an account that a teacher or an approver already uses, since approvers can see the codes.
 - A failed code returns the same message for every cause.
 - Asking for a login link returns the same message for known and unknown email addresses.
 - A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute.
@@ -126,7 +130,7 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Add a rate limit to `requests`, `join`, `login-links` and `login`. Resend's daily limit covers everyone, so a script could use it up.
+- Limit `requests`, `join`, `login-links` and `login` for each internet connection, login links for each account, and requests from everyone together. (Done, in `src/api/limits.ts`.) We count in D1 and not with Cloudflare's rate limiting binding: that one counts for a minute at most, separately in each location, and its page does not say if the free plan includes it.
 - Store the session secret and the Resend key as Worker secrets.
 
 ## Privacy
@@ -144,12 +148,14 @@ Also add these controls:
 
 `src/pages/privacy.astro` is a draft notice for teachers. Phase 3 must make these true before teacher accounts open:
 
-- Delete a request after 90 days without an answer. Approving or declining deletes it, as today.
-- Delete an invitation 30 days after it is used or expires. Today it stays in the database.
-- Give the admin script a command that closes an account. It deletes the login, profile, sessions and drafts.
-- Delete ended sessions and old login links. (Done at each login and each new link.)
+- Delete a request after 90 days without an answer. Approving or declining deletes it, as today. (Done.)
+- Delete an invitation 30 days after it is used or expires. (Done.)
+- Give the owner a command that closes an account. It deletes the login, profile, sessions, drafts, requests and codes. (Done: `npm run accounts -- close`.)
+- Delete ended sessions and old login links. (Done.)
 - Store no IP address or browser name with a session. Better Auth has a column for each and fills them in by default.
 - Keep names and email addresses out of the logs, as above.
+
+The deletions run once a day, in `src/api/cleanup.ts`.
 
 D1 keeps recovery copies for 30 days on the paid plan, and the notice says so.
 
@@ -193,7 +199,7 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
 4. Keep the forms in `Account.tsx`, without the passwords. (Done.)
 5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
-6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
+6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. (Done. `return` now needs a note, and `read` is new.) The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
 
@@ -214,7 +220,7 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 ### Phase 5: remove Firebase
 
 1. Delete `firebase.json` and `firestore.rules`.
-2. Remove `firebase`, `firebase-admin`, `firebase-tools` and `@firebase/rules-unit-testing`.
+2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`.
 3. Update `README.md`, `.env.example` and the privacy page.
 4. Delete the service account key, then the Firebase project.
 

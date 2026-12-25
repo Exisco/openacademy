@@ -1,6 +1,6 @@
 ---
 plan: summarize-a-story
-minutes: 25
+minutes: 30
 materials: "Paper and pencil"
 author: mulat
 aiUse: drafted
@@ -43,6 +43,8 @@ Answer each question briefly. Then join your answers into two to four sentences.
 
 ## Worked examples
 
+### Example 1
+
 Read the story.
 
 **The Lantern on Mabini Street**
@@ -73,7 +75,47 @@ Mabini Street won second place. But the following week, children from the other 
 
 > Dalia wanted Mabini Street to win the lantern contest, but rain ruined the paper lantern and there was no money for more. She and her friends used old plastic wrappers instead. They won second place, and children from other streets asked her to teach them.
 
-**What did we leave out?** The bicycle, the color of the paper and the leaking garage roof. The story still makes sense without them.
+### Example 2
+
+**Which events are important?** Take one out and see if the story about Dalia still makes sense.
+
+- **The bicycle in the garage.** Without it, nothing changes. Leave it out.
+- **The color of the paper.** Without it, nothing changes. Leave it out.
+- **The rain that ruined the lantern.** Without it, we can't tell why they used plastic wrappers. Keep it.
+
+### Example 3
+
+**Summarize a very short story.**
+
+> Nita wanted to read to her little brother, but the lights went out. She looked for a candle and found none. Then she remembered the story by heart. She told it in the dark, and her brother fell asleep before it ended.
+
+- **Who?** Nita
+- **Wanted what?** To read to her brother
+- **But what happened?** The lights went out.
+- **So what did she do?** She told the story from memory.
+- **How did it end?** Her brother fell asleep.
+
+> Nita wanted to read to her little brother, but the power went out. She told him the story from memory until he fell asleep.
+
+### Example 4
+
+**Which is the better summary of Nita's story?**
+
+- A: "Nita is a very kind sister, and I like this story. She looked for a candle."
+- B: "When the lights went out, Nita told her brother a story from memory, and he fell asleep."
+
+**B** is better. It has the problem, the action and the ending. A gives an opinion and a small detail, and it leaves out how the story ended.
+
+### Example 5
+
+**Use your own words.** The story says:
+
+> The children cut and taped until their fingers hurt.
+
+- **Copied:** The children cut and taped until their fingers hurt.
+- **Own words:** The group worked hard to rebuild the lantern.
+
+The second one keeps the **meaning** but not the writer's sentence. To do this, read the part, look away, and say it as you would tell a friend.
 
 ## Practice
 

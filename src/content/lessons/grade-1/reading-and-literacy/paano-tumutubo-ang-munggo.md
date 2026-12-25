@@ -1,6 +1,6 @@
 ---
 plan: paano-tumutubo-ang-munggo
-minutes: 20
+minutes: 25
 materials: "Papel at lapis. Kung mayroon: ilang buto ng munggo, bulak, baso at tubig"
 author: mulat
 aiUse: drafted
@@ -44,6 +44,8 @@ Kapag kulang sa tubig, nalalanta ang halaman. Diligan ito!
 
 ## Worked examples
 
+### Halimbawa 1
+
 Hanapin natin ang detalye.
 
 **Ano ang unang lumalabas sa buto?**
@@ -52,9 +54,47 @@ Balikan ang binasa. Hanapin ang salitang "Una": "Una, lumalabas ang ugat."
 
 Ang sagot ay **ugat**.
 
+### Halimbawa 2
+
 **Ano ang problema ng halamang kulang sa tubig?**
 
-Nalalanta ito. Ano ang dapat gawin? **Diligan ito.**
+Hanapin: "Kapag kulang sa tubig, nalalanta ang halaman."
+
+**Nalalanta** ito. Ano ang dapat gawin? **Diligan ito.**
+
+### Halimbawa 3
+
+**Tama ba ito? "Pataas ang ugat."**
+
+Hanapin ang salitang "ugat": "Pababa ang ugat."
+
+Hindi tama. **Pababa** ang ugat. Ang tangkay ang pataas.
+
+### Halimbawa 4
+
+Basahin natin ang isa pang babasahin.
+
+```picture
+words fish
+```
+
+> Nakatira ang isda sa tubig. May palikpik ito. Ginagamit nito ang palikpik sa paglangoy.
+
+**Saan nakatira ang isda?**
+
+Hanapin: "Nakatira ang isda sa tubig."
+
+Ang sagot ay **sa tubig**.
+
+### Halimbawa 5
+
+Balikan ang babasahin tungkol sa isda.
+
+**Ano ang ginagamit ng isda sa paglangoy?**
+
+Hanapin ang salitang "paglangoy": "Ginagamit nito ang palikpik sa paglangoy."
+
+Ang sagot ay **palikpik**.
 
 ## Practice
 

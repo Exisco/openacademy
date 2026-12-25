@@ -9,78 +9,156 @@ concepts:
   - name: "Sort by state of matter"
     questions:
       - ask: "Which of these is a liquid?"
+        level: easy
         choices: ["A wooden chair", "Vinegar in a bottle", "Air in a ball", "A stone"]
         answer: "Vinegar in a bottle"
         why: "Vinegar takes the shape of its bottle and keeps the same amount of space."
       - ask: "Which of these is a gas?"
+        level: easy
         choices: ["Cooking oil", "An ice cube", "A pencil", "The air inside a bicycle tire"]
         answer: "The air inside a bicycle tire"
         why: "Air spreads out to fill the whole tire, so it is a gas."
       - ask: "Which of these is a solid?"
+        level: easy
         choices: ["A metal spoon", "Soy sauce", "Water in a glass", "The air in a balloon"]
         answer: "A metal spoon"
         why: "A spoon keeps its own shape and takes up the same amount of space."
       - ask: "What state of matter is an ice cube in the freezer?"
+        level: easy
         choices: ["Liquid", "Gas", "Solid"]
         answer: "Solid"
         why: "The ice cube keeps its own shape while it is frozen, so it is a solid."
       - ask: "What state of matter is rubbing alcohol in a bottle?"
+        level: easy
         choices: ["Solid", "Liquid", "Gas"]
         answer: "Liquid"
         why: "It takes the shape of its bottle, and the amount stays the same."
       - ask: "Which list has one solid, one liquid and one gas, in that order?"
+        level: hard
         choices: ["Water, stone, air", "Stone, air, water", "Stone, water, air", "Air, water, stone"]
         answer: "Stone, water, air"
         why: "A stone is a solid, water is a liquid and air is a gas."
+      - ask: "Which list has only liquids?"
+        level: hard
+        choices: ["Milk, ice, juice", "Vinegar, milk, rain", "Steam, water, oil", "Oil, sand, syrup"]
+        answer: "Vinegar, milk, rain"
+        why: "Ice and sand are solids, and steam is a gas. Vinegar, milk and rain are all liquids."
+      - ask: "Which list has one gas, one solid and one liquid, in that order?"
+        level: hard
+        choices: ["Brick, air, juice", "Juice, brick, air", "Air, brick, juice", "Air, juice, brick"]
+        answer: "Air, brick, juice"
+        why: "Air is a gas, a brick is a solid and juice is a liquid."
+      - ask: "Which thing in a kitchen is a gas?"
+        level: hard
+        choices: ["The water in the pot", "The sugar in the jar", "The oil in the pan", "The cooking gas that comes out of the stove"]
+        answer: "The cooking gas that comes out of the stove"
+        why: "The cooking gas spreads out in the air. The others stay in their containers."
+      - ask: "A glass of iced tea holds tea, ice cubes and small bubbles of air. Which states of matter are in the glass?"
+        level: hard
+        choices: ["Solid, liquid and gas", "Only liquid", "Solid and liquid only", "Liquid and gas only"]
+        answer: "Solid, liquid and gas"
+        why: "The ice is solid, the tea is liquid and the air in the bubbles is gas."
   - name: "Use shape and space as clues"
     questions:
       - ask: "What does a liquid do when you pour it into another container?"
+        level: hard
         choices: ["It keeps its old shape", "It takes the shape of the new container", "It spreads out to fill any container", "It becomes a gas"]
         answer: "It takes the shape of the new container"
         why: "A liquid takes the shape of its container, but the amount of space it takes up stays the same."
       - ask: "Which clue tells you that something is a gas?"
+        level: easy
         choices: ["It keeps its own shape", "It is always cold", "It stays at the bottom of its container", "It spreads out to fill its whole container"]
         answer: "It spreads out to fill its whole container"
         why: "A gas has no shape of its own. It spreads out to fill its container."
       - ask: "Which clue tells you that something is a solid?"
+        level: easy
         choices: ["It keeps its own shape", "It takes the shape of its container", "It fills its whole container", "It can always be poured"]
         answer: "It keeps its own shape"
         why: "A solid keeps its own shape wherever you put it."
       - ask: "You pour all the water from a tall glass into a wide bowl. What stays the same?"
+        level: hard
         choices: ["The shape of the water", "The amount of space the water takes up", "The height of the water", "Nothing stays the same"]
         answer: "The amount of space the water takes up"
         why: "Water is a liquid. Its shape changes, but the space it takes up does not."
       - ask: "Something changes shape when you move it to a new cup, but it takes up the same amount of space. What is it?"
+        level: hard
         choices: ["A solid", "A gas", "A liquid"]
         answer: "A liquid"
         why: "Only a liquid takes the shape of its container and keeps the same amount of space."
       - ask: "You move a coin from a cup to a plate. What happens to its shape?"
+        level: easy
         choices: ["It spreads out over the plate", "It stays the same", "It fills the plate", "It becomes round like the plate"]
         answer: "It stays the same"
         why: "A coin is a solid, so it keeps its own shape."
+      - ask: "Which one can you pour, and it makes a puddle?"
+        level: easy
+        choices: ["A coin", "A stone", "A pencil", "Milk"]
+        answer: "Milk"
+        why: "A liquid flows and spreads on a flat place."
+      - ask: "You put a stone in a box, then in a bag. What happens to its shape?"
+        level: easy
+        choices: ["It stays the same", "It becomes the shape of the bag", "It fills the bag", "It becomes a liquid"]
+        answer: "It stays the same"
+        why: "A solid keeps its own shape."
+      - ask: "Someone opens a bottle of perfume in a corner. Soon you smell it across the room. Which clue does this show?"
+        level: hard
+        choices: ["A solid keeps its shape", "A gas spreads out to fill its space", "A liquid keeps its amount of space", "A gas stays where it is"]
+        answer: "A gas spreads out to fill its space"
+        why: "Some of the perfume becomes a gas, which spreads all over the room."
+      - ask: "You push the end of a closed syringe. With air inside, it moves in. With water inside, it hardly moves. Why?"
+        level: hard
+        choices: ["Water is colder than air", "Air is a solid", "Air can be squeezed into a smaller space, but water hardly can", "Water is a gas"]
+        answer: "Air can be squeezed into a smaller space, but water hardly can"
+        why: "A gas can be squeezed. A liquid takes up almost the same amount of space."
   - name: "Tricky cases"
     questions:
       - ask: "Ben says salt is a liquid because he can pour it. Is he right?"
+        level: hard
         choices: ["Yes, because anything you can pour is a liquid", "Yes, because salt fills its container", "No, because salt is a gas", "No, because each grain keeps its own shape"]
         answer: "No, because each grain keeps its own shape"
         why: "You can pour salt, but each grain keeps its own shape. Salt is a solid."
       - ask: "A bottle looks empty and has its cap on. What is inside?"
+        level: easy
         choices: ["Nothing at all", "Air, which is a gas", "Air, which is a liquid", "Water, which is a liquid"]
         answer: "Air, which is a gas"
         why: "You cannot see air, but it fills the bottle. Air is a gas."
       - ask: "What state of matter is dry sand?"
+        level: easy
         choices: ["Solid", "Liquid", "Gas"]
         answer: "Solid"
         why: "Each grain of sand keeps its own shape, so sand is a solid."
       - ask: "What is a blown-up balloon made of?"
+        level: easy
         choices: ["A gas skin with a solid inside", "A liquid skin with a gas inside", "A solid skin with a gas inside", "Only a gas"]
         answer: "A solid skin with a gas inside"
         why: "The skin of the balloon is a solid. The air inside is a gas."
       - ask: "How can you notice air even if you cannot see it?"
+        level: hard
         choices: ["It moves the leaves and pushes a kite", "It makes a puddle on the floor", "It keeps its own shape on a table", "It can be stacked in a pile"]
         answer: "It moves the leaves and pushes a kite"
         why: "Moving air is wind. It can move leaves and push a kite."
       - ask: "Uncooked rice takes the shape of the cup you pour it into. Why is it still a solid?"
+        level: hard
         choices: ["Because it is white", "Because it can be cooked", "Because each grain keeps its own shape", "Because it fills the whole cup like air"]
         answer: "Because each grain keeps its own shape"
         why: "Look at one grain. It keeps its own shape, so rice is a solid."
+      - ask: "What state of matter is the air that you breathe out?"
+        level: easy
+        choices: ["Solid", "Liquid", "Gas"]
+        answer: "Gas"
+        why: "Your breath spreads out into the air around you."
+      - ask: "What state of matter is cooking oil in a bottle?"
+        level: easy
+        choices: ["Liquid", "Solid", "Gas"]
+        answer: "Liquid"
+        why: "It flows and takes the shape of the bottle."
+      - ask: "A sponge can be squeezed. Why is it still a solid?"
+        level: hard
+        choices: ["It becomes a gas in your hand", "It takes the shape of any cup", "It can be poured", "It goes back to its own shape, and air leaves its holes"]
+        answer: "It goes back to its own shape, and air leaves its holes"
+        why: "Squeezing pushes out the air in the holes. The sponge keeps its own shape."
+      - ask: "Honey pours very slowly. What state of matter is it?"
+        level: hard
+        choices: ["Liquid, because it takes the shape of its jar", "Solid, because it is slow", "Gas, because it is sweet", "Solid, because it is thick"]
+        answer: "Liquid, because it takes the shape of its jar"
+        why: "Slow or fast, a liquid flows and takes the shape of its container."

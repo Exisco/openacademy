@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArtSheet from '../../components/ArtSheet.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
 import Listen from '../../components/Listen.astro';
@@ -14,6 +15,7 @@ import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { wordsFor } from '../../exams/words';
 import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
+import { artSheet } from '../../lessons/pictures';
 import { renderLessonText } from '../../lessons/render';
 
 export async function getStaticPaths() {
@@ -32,7 +34,13 @@ export async function getStaticPaths() {
 }
 const { exam, edition, readable, lessonExams } = Astro.props as { exam: Exam; edition: string; readable: string[]; lessonExams: Record<string, string> };
 const { facts, language, concepts, lesson, title } = exam;
-const questions = concepts.flatMap((c, concept) => c.questions.map((q) => ({ ...q, concept })));
+/** A bank of 40 questions repeats its pictures, so the page keeps each drawing once. */
+const { share, sheet } = artSheet();
+const html = (text: string) => share(renderLessonText(text, language));
+const questions = concepts.flatMap((c, concept) =>
+  c.questions.map((q) => ({
+    ...q, concept, right: q.choices.indexOf(q.answer), html: { ask: html(q.ask), choices: q.choices.map(html), answer: html(q.answer), why: html(q.why) },
+  })));
 /** Practising one concept asks up to this many at a time. */
 const more = 5;
 const longestTry = Math.max(exam.length, lesson ? more : 0);
@@ -44,39 +52,34 @@ const page = say({
   en: {
     title: `${title}, ${level.name} practice exam`, description: `A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`,
     all: `${level.name} practice exams`, length: `${exam.length} questions${lesson ? ' each time' : ''}`, minutes: `About ${facts.minutes} minutes, no timer`,
-    pending: facts.aiUse === 'drafted' ? 'AI wrote these questions and answers, and no teacher has checked them yet.' : 'No teacher has checked these questions yet.',
+    pending: facts.aiUse === 'drafted' ? "AI drafted these questions and answers. They are ready for a teacher's review." : "These questions are ready for a teacher's review.",
     privacy: "No name and no account. You can take the exam as many times as you like. This device remembers your marks. When you finish, we add your answers to our totals, so we can make our lessons better. We don't know they are yours.",
     count: 'What we count', about: 'About this exam', ai: 'AI use', curriculum: 'Curriculum', unofficial: 'This is not an official DepEd exam.', print: 'Print this exam',
   },
   fil: {
     title: `${title}, pagsusulit sa ${level.name}`, description: `Libreng pagsusulit sa ${subject.name} para sa ${level.name}. Makikita agad ang marka. Hindi kailangan ng account.`,
     all: `Mga pagsusulit sa ${level.name}`, length: `${exam.length} tanong${lesson ? ' bawat pagsubok' : ''}`, minutes: `Mga ${facts.minutes} minuto, walang orasan`,
-    pending: facts.aiUse === 'drafted' ? 'AI ang sumulat ng mga tanong at sagot na ito, at wala pang gurong sumuri ng mga ito.' : 'Wala pang gurong sumuri ng mga tanong na ito.',
+    pending: facts.aiUse === 'drafted' ? 'AI ang gumawa ng draft ng mga tanong at sagot na ito. Handa na ang mga ito para sa pagsusuri ng guro.' : 'Handa na ang mga tanong na ito para sa pagsusuri ng guro.',
     privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Natatandaan ng device na ito ang mga marka mo. Kapag natapos ka, idinaragdag namin ang mga sagot mo sa aming mga bilang para mapaganda ang mga aralin. Hindi namin alam na sa iyo ang mga iyon.',
     count: 'Ang binibilang namin', about: 'Tungkol sa pagsusulit na ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', unofficial: 'Hindi ito opisyal na pagsusulit ng DepEd.', print: 'I-print ang pagsusulit na ito',
   },
   ceb: {
     title: `${title}, pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
     all: `Mga pasulit sa ${level.name}`, length: `${exam.length} ka pangutana${lesson ? ' matag sulay' : ''}`, minutes: `Mga ${facts.minutes} ka minuto, walay orasan`,
-    pending: facts.aiUse === 'drafted' ? 'AI ang nagsulat niining mga pangutana ug tubag, ug wala pay magtutudlo nga nagsusi niini.' : 'Wala pay magtutudlo nga nagsusi niining mga pangutana.',
+    pending: facts.aiUse === 'drafted' ? 'AI ang naghimo sa draft niining mga pangutana ug tubag. Andam na kini para sa pagsusi sa magtutudlo.' : 'Andam na kining mga pangutana para sa pagsusi sa magtutudlo.',
     privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Mahinumdoman niining device ang imong mga iskor. Inig human nimo, among idugang ang imong mga tubag sa among mga ihap aron mapaayo ang mga leksyon. Wala mi masayod nga imoha kadto.',
     count: 'Ang among giihap', about: 'Mahitungod niining pasulita', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', unofficial: 'Dili kini opisyal nga pasulit sa DepEd.', print: 'I-print kining pasulita',
   },
 });
 const words = wordsFor(level.reading, language);
-const html = (text: string) => renderLessonText(text, language);
 const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace('{total}', String(questions.length));
 const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
 const adultTitle = headingsFor(level.reading, language).adultNote;
 const named = nameCredits(facts, await getContributors());
 const early = level.reading === 'early';
-const verdicts = [
-  { result: 'right', icon: 'check', text: words.right },
-  { result: 'wrong', icon: 'x', text: words.wrong },
-  { result: 'unanswered', icon: 'x', text: words.unanswered },
-] as const;
 ---
 <Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'}>
+  <ArtSheet icons={['speaker', 'stop', 'check', 'x']} pictures={sheet()} />
   <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-edition={edition} data-lessons={exam.plans.map((p) => p.id).join(' ')} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
     <p class="no-print text-ui"><a class="link" href={to(`/exams/#${level.id}`)}>{page.all}</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
@@ -136,26 +139,27 @@ const verdicts = [
       </div>
       <div class="lesson-scroll" id="step-scroll">
         {questions.map((q, i) => (
-          <section class="lesson-part exam-question" data-step data-answer={q.choices.indexOf(q.answer)} data-concept={q.concept}>
-            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen language={language} /></div>
-            <div class="lesson-text" id={`ask-${i + 1}`} set:html={html(q.ask)} />
+          <section class="lesson-part exam-question" data-step data-answer={q.right} data-concept={q.concept} data-level={q.level}>
+            <div class="lesson-head"><h2 tabindex="-1">{fill(words.question, i + 1)}</h2><Listen {language} shared /></div>
+            <div class="lesson-text" id={`ask-${i + 1}`} set:html={q.html.ask} />
             <div class="exam-choices" role="radiogroup" aria-labelledby={`ask-${i + 1}`}>
-              {q.choices.map((choice, c) => (
-                <label data-right={choice === q.answer ? '' : undefined}>
+              {q.html.choices.map((choice, c) => (
+                <label data-right={c === q.right ? '' : undefined}>
                   <input class="check" type="radio" name={`question-${i + 1}`} value={c} />
-                  <span set:html={html(choice)} />
-                  {choice === q.answer && <Icon name="check" class="exam-tick" />}
+                  <span set:html={choice} />
+                  {c === q.right && <Icon name="check" class="exam-tick" shared />}
                 </label>
               ))}
             </div>
             <div class="exam-why">
-              {verdicts.map((v) => <p class="exam-verdict" data-for={v.result}><Icon name={v.icon} />{v.text}{v.result !== 'right' && <span>{words.answer} {q.answer.replace(/\.$/, '')}.</span>}</p>)}
-              <div class="lesson-text" set:html={html(q.why)} />
+              <p class="exam-verdict" data-for="right"><Icon name="check" shared />{words.right}</p>
+              <p class="exam-verdict" data-for="other"><Icon name="x" shared /><span data-for="wrong">{words.wrong}</span><span data-for="unanswered">{words.unanswered}</span><span>{words.answer} {q.answer.replace(/\.$/, '')}.</span></p>
+              <div class="lesson-text" set:html={q.html.why} />
             </div>
           </section>
         ))}
         <section class="lesson-part exam-check no-print" data-step>
-          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2><Listen language={language} /></div>
+          <div class="lesson-head"><h2 tabindex="-1">{words.check}</h2><Listen {language} shared /></div>
           <p class="lesson-text" id="all-answered">{words.allAnswered}</p>
           <div id="skipped">
             <p class="lesson-text">{words.skipped}</p>
@@ -171,12 +175,12 @@ const verdicts = [
 
     <section class="lesson-part exam-key" lang={language}>
       <div class="lesson-head"><h2>{words.key}</h2></div>
-      <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={html(q.answer)} /><Fragment set:html={html(q.why)} /></li>)}</ol></details>
+      <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={q.html.answer} /><Fragment set:html={q.html.why} /></li>)}</ol></details>
     </section>
 
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
-      <CreditRows {...named} what="exam" />
+      <CreditRows {...named} />
       <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(exam, siteLanguage)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd>
         <ul>{exam.plans.map((p) => <li><span lang={competencyLanguage(p)}>{p.competency.text}</span> <span class="text-ink-3">{basisIn(siteLanguage, p)}</span></li>)}</ul>

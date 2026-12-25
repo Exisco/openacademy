@@ -1,14 +1,20 @@
 /** Runs the teacher accounts with Cloudflare's own server and a new, empty database on this computer. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
+import { isTooMany, sourceOf } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
-import type { Env } from '../../src/api/worker';
+import worker, { type Env } from '../../src/api/worker';
+import { emptyParts } from '../../src/lessons/format';
+import type { ApprovalLists, SavedDraft } from '../../src/teachers/backend/types';
+
+// A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
+vi.setConfig({ testTimeout: 60_000 });
 
 const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
 const secret = 'only-for-tests-only-for-tests-only-for-tests';
@@ -31,7 +37,7 @@ afterAll(async () => {
 const sql = async (query: string, ...values: unknown[]) => (await database.env.DB.prepare(query).bind(...values).all()).results;
 const count = async (table: string) => (await sql(`SELECT count(*) AS n FROM ${table}`))[0].n;
 
-/** Until people can join on the site (story 5.3), tests put them straight into the database. */
+/** Straight into the database. The tests under "joining" go through the site instead. */
 async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   const now = new Date().toISOString();
   await sql('INSERT INTO user (id, name, email, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?)', uid, uid, `${uid}@example.com`, now, now);
@@ -39,7 +45,7 @@ async function addPerson(uid: string, as: 'teacher' | 'approver' | 'nothing') {
   if (as === 'teacher') await sql("INSERT INTO teachers VALUES (?, 'NCR – National Capital Region', 'public', 'active', ?, 0)", uid, uid);
 }
 beforeEach(async () => {
-  for (const table of ['verification', 'user']) await sql(`DELETE FROM ${table}`);
+  for (const table of ['tries', 'requests', 'invites', 'verification', 'user']) await sql(`DELETE FROM ${table}`);
   await addPerson('ana', 'teacher');
   await addPerson('cora', 'teacher');
   await addPerson('ian', 'approver');
@@ -177,8 +183,7 @@ describe('logging in', () => {
     expect(await answer.text()).toBe('');
   });
 
-  it('stores no address or browser name, and clears out logins that have ended', async () => {
-    await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES ('old', 'cora', 'old', '2026-01-01T00:00:00.000Z', '', '')");
+  it('stores no address or browser name', async () => {
     const { tokens: [token] } = await ask('ana@example.com');
     await visitor().send('POST', 'login', { token }, { Origin: site.origin, 'User-Agent': 'Test phone', 'CF-Connecting-IP': '203.0.113.7', 'X-Forwarded-For': '203.0.113.7' });
     const rows = await sql('SELECT * FROM session');
@@ -202,6 +207,312 @@ it('logging out ends the login itself, not only the cookie', async () => {
   expect(await browser.session()).toEqual({ state: 'signed-out' });
 });
 
+const flor = { name: 'Flor Cruz', email: 'flor@example.com', role: 'reviewer', interests: 'Grade 4\nScience' };
+const details = { name: 'Flor Cruz', email: 'flor@example.com', region: 'CAR', teachingStatus: 'private' };
+const inDays = (days: number) => Date.now() + days * 86_400_000;
+const invite = (code: string, email: string, expiresAt = inDays(7)) => sql('INSERT INTO invites (code, name, email, expires_at) VALUES (?, ?, ?, ?)', code, 'Someone', email, expiresAt);
+type Browser = ReturnType<typeof visitor>;
+const lists = async (approver: Browser): Promise<ApprovalLists> => (await approver.send('GET', 'approvals')).json();
+
+describe('asking to join', () => {
+  it('needs no account, and shows the request to approvers', async () => {
+    expect(await visitor().post('requests', { ...flor, name: ' Flor Cruz ', email: ' Flor@Example.com' })).toBe(204);
+    const { requests } = await lists(await loggedIn('ian'));
+    expect(requests).toEqual([{ ...flor, id: expect.any(String), askedAt: expect.any(Number) }]);
+    expect(Math.abs(requests[0].askedAt - Date.now())).toBeLessThan(60_000);
+  });
+
+  it('must have the right shape', async () => {
+    for (const wrong of [{ email: 'nope' }, { email: `${'x'.repeat(200)}@example.com` }, { role: 'admin' }, { role: null }, { interests: 'x'.repeat(501) }, { interests: ' ' }, { name: '' }, { name: 'x'.repeat(101) }, { name: 'Flor\nCruz' }, { name: { a: 1 } }])
+      expect(await visitor().post('requests', { ...flor, ...wrong }), JSON.stringify(wrong)).toBe(400);
+    expect(await count('requests')).toBe(0);
+  });
+});
+
+describe('approving', () => {
+  it('swaps the request for a code that works for 30 days', async () => {
+    const ian = await loggedIn('ian');
+    // Asked twice: one code is enough, and no second request stays behind.
+    for (let i = 0; i < 2; i++) await visitor().post('requests', flor);
+    const [{ id }] = (await lists(ian)).requests;
+    expect(await ian.post('approve', { id })).toBe(204);
+    const { requests, invites } = await lists(ian);
+    expect(requests).toEqual([]);
+    expect(invites).toEqual([{ code: expect.stringMatching(/^[A-Z2-9]{10}$/), name: flor.name, email: flor.email, expiresAt: expect.any(Number) }]);
+    expect(Math.abs(invites[0].expiresAt - inDays(30))).toBeLessThan(60_000);
+    // Another approver was faster.
+    expect(await ian.post('approve', { id })).toBe(404);
+    expect(await count('invites')).toBe(1);
+  });
+
+  it('again gives a new code in place of the old one', async () => {
+    const ian = await loggedIn('ian');
+    await invite('OLDERCODE2', flor.email);
+    await invite('CORASCODE2', 'someone-else@example.com');
+    await visitor().post('requests', flor);
+    await ian.post('approve', { id: (await lists(ian)).requests[0].id });
+    const codes = (await lists(ian)).invites.map(({ code }) => code);
+    expect(codes).toHaveLength(2);
+    expect(codes).toContain('CORASCODE2');
+    expect(codes).not.toContain('OLDERCODE2');
+  });
+
+  it('can be declined, and a code can be cancelled', async () => {
+    const ian = await loggedIn('ian');
+    await visitor().post('requests', flor);
+    expect(await ian.post('decline', { id: (await lists(ian)).requests[0].id })).toBe(204);
+    await invite('GOODCODE22', flor.email);
+    expect(await ian.post('cancel-code', { code: 'GOODCODE22' })).toBe(204);
+    expect(await lists(ian)).toMatchObject({ requests: [], invites: [] });
+    expect(await visitor().post('join', { ...details, code: 'GOODCODE22' })).toBe(410);
+  });
+});
+
+describe('joining', () => {
+  beforeEach(() => invite('GOODCODE22', flor.email));
+  const join = (more = {}, browser = visitor()) => browser.post('join', { ...details, code: 'GOODCODE22', ...more });
+
+  it('makes the account and logs in, whatever the capital letters in the email', async () => {
+    const browser = visitor();
+    expect(await join({ email: 'Flor@Example.com' }, browser)).toBe(204);
+    expect(await browser.session()).toEqual({ state: 'signed-in', teacher: { ...details, uid: expect.any(String), status: 'active' } });
+    const [{ accepted_terms_at: accepted }] = await sql("SELECT accepted_terms_at FROM teachers WHERE invite_code = 'GOODCODE22'");
+    expect(Math.abs(Number(accepted) - Date.now())).toBeLessThan(60_000);
+    const later = await loggedIn('flor');
+    expect(await later.session()).toMatchObject({ teacher: { name: flor.name } });
+    const { invites, teachers } = await lists(await loggedIn('ian'));
+    expect(invites).toEqual([]);
+    expect(teachers.map(({ email }) => email)).toContain(flor.email);
+  });
+
+  it('works once, even when the code is sent twice at the same moment', async () => {
+    expect((await Promise.all([join(), join(), join()])).sort()).toEqual([204, 410, 410]);
+    expect(await join()).toBe(410);
+    expect(await sql('SELECT count(*) AS n FROM user WHERE email = ?', flor.email)).toEqual([{ n: 1 }]);
+  });
+
+  it('gives one answer for a code that is used, old, made up or someone else\'s, and makes no account', async () => {
+    await invite('OLDCODE222', flor.email, inDays(-1));
+    await invite('USEDCODE22', flor.email);
+    await sql("UPDATE invites SET used_by = 'cora', used_at = 0 WHERE code = 'USEDCODE22'");
+    const before = await count('user');
+    for (const code of ['OLDCODE222', 'USEDCODE22', 'NOSUCHCODE', "' OR 1=1 --"]) expect(await join({ code }), code).toBe(410);
+    expect(await join({ email: 'eva@example.com' })).toBe(410);
+    expect(await count('user')).toBe(before);
+    expect(await sql("SELECT used_by FROM invites WHERE code = 'GOODCODE22'")).toEqual([{ used_by: null }]);
+  });
+
+  it('refuses false details, and can\'t set anything else', async () => {
+    for (const wrong of [{ name: '' }, { name: 'x'.repeat(101) }, { region: '' }, { teachingStatus: 'owner' }, { code: null }, { email: null }]) expect(await join(wrong), JSON.stringify(wrong)).toBe(400);
+    const browser = visitor();
+    expect(await join({ uid: 'ian', status: 'suspended', approver: 1 }, browser)).toBe(204);
+    expect(await browser.session()).toMatchObject({ state: 'signed-in', teacher: { status: 'active', uid: expect.not.stringMatching(/^ian$/) } });
+  });
+
+  it('never opens an account that is already in use', async () => {
+    for (const [uid, code] of [['ian', 'IANSCODE22'], ['ana', 'ANASCODE22']]) {
+      await invite(code, `${uid}@example.com`);
+      const browser = visitor();
+      expect(await join({ email: `${uid}@example.com`, code }, browser)).toBe(409);
+      expect(await browser.session()).toEqual({ state: 'signed-out' });
+      expect(await sql('SELECT name FROM user WHERE id = ?', uid)).toEqual([{ name: uid }]);
+    }
+  });
+
+  it('gives a login without a role its account', async () => {
+    await invite('DANSCODE22', 'dan@example.com');
+    const dan = await loggedIn('dan');
+    expect(await join({ name: 'Dan', email: 'dan@example.com', code: 'DANSCODE22' }, dan)).toBe(204);
+    expect(await dan.session()).toMatchObject({ state: 'signed-in', teacher: { uid: 'dan', name: 'Dan' } });
+  });
+});
+
+it('old details are deleted each day, as the privacy notice promises', async () => {
+  const ask = (id: string, askedAt: number) => sql("INSERT INTO requests VALUES (?, 'Flor', 'flor@example.com', 'other', 'Any', ?)", id, askedAt);
+  await ask('old', inDays(-89.5));
+  await ask('new', inDays(-88));
+  await invite('EXPIRED222', flor.email, inDays(-29.5));
+  await invite('JUSTEXPIRE', flor.email, inDays(-28));
+  for (const [code, used] of [['USEDLONG22', -29.5], ['USEDNOW222', -28]] as const) {
+    await invite(code, flor.email);
+    await sql("UPDATE invites SET used_by = 'ana', used_at = ? WHERE code = ?", inDays(used), code);
+  }
+  await loggedIn('ana');
+  await sql("INSERT INTO tries VALUES ('past', 1, ?), ('now', 1, ?)", inDays(-0.01), inDays(0.01));
+  for (const [id, expires] of [['ended', -1], ['running', 1]] as const) {
+    const time = new Date(inDays(expires)).toISOString();
+    await sql("INSERT INTO session (id, userId, token, expiresAt, createdAt, updatedAt) VALUES (?1, 'cora', ?1, ?2, '', '')", id, time);
+    await sql("INSERT INTO verification VALUES (?1, ?1, '{}', ?2, '', '')", id, time);
+  }
+  await worker.scheduled(null, database.env as Env);
+  const left = async (column: string, table: string) => (await sql(`SELECT ${column} AS it FROM ${table} ORDER BY it`)).map(({ it }) => it);
+  expect(await left('id', 'requests')).toEqual(['new']);
+  expect(await left('code', 'invites')).toEqual(['JUSTEXPIRE', 'USEDNOW222']);
+  expect(await left('key', "tries WHERE key IN ('past', 'now')")).toEqual(['now']);
+  expect(await left('id', "session WHERE userId = 'cora'")).toEqual(['running']);
+  expect(await left('id', "verification WHERE id IN ('ended', 'running')")).toEqual(['running']);
+  expect(await count('teachers')).toBe(2);
+});
+
+describe('floods', () => {
+  const env = () => ({ ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: '' }) as Env;
+  const from = async (address: string, path: string, body: unknown = {}) => {
+    const request = new Request(`https://example.org/api/teachers/${path}`, { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify(body) });
+    return (await teacherArea(request, env(), () => {})).status;
+  };
+
+  it.each([['requests', 30], ['join', 60], ['login-links', 60], ['login', 60]])('of %s from one connection stop at %i an hour, while others go on', async (path, most) => {
+    const answers = [];
+    for (let i = 0; i < most + 2; i++) answers.push(await from('203.0.113.7', path));
+    expect(answers).toEqual([...Array(most).fill(400), 429, 429]);
+    expect(await from('203.0.113.8', path)).toBe(400);
+    // Someone who tried too many codes can still log in.
+    expect(await from('203.0.113.7', path === 'login' ? 'join' : 'login')).toBe(400);
+  });
+
+  it('are counted exactly, even at the same moment, and start again after the hour', async () => {
+    const hour = 1_800_000_000_000;
+    const tries = await Promise.all(Array.from({ length: 8 }, () => isTooMany(env(), 'test', 'ana', 5, 1, hour)));
+    expect(tries.filter((refused) => !refused)).toHaveLength(5);
+    expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_599_999)).toBe(true);
+    expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_600_000)).toBe(false);
+  });
+
+  it('of links to one person stop at 10 a day, and look the same from outside', async () => {
+    const answers = [];
+    let sent = 0;
+    for (let i = 0; i < 12; i++) {
+      await sql('DELETE FROM verification');
+      const asked = await ask('ana@example.com');
+      answers.push(...asked.answers);
+      sent += asked.sent.length;
+    }
+    expect(sent).toBe(10);
+    expect(answers).toEqual(Array(12).fill([204, '']));
+    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+  });
+
+  it('of requests from many connections stop at 200 a day', async () => {
+    for (let i = 0; i < 199; i++) await isTooMany(env(), 'requests', 'everyone', 200, 24);
+    expect(await from('203.0.113.1', 'requests', flor)).toBe(204);
+    expect(await from('203.0.113.2', 'requests', flor)).toBe(503);
+    expect(await count('requests')).toBe(1);
+  });
+
+  it('are counted without keeping an address or an email', async () => {
+    await from('203.0.113.7', 'login');
+    await ask('ana@example.com');
+    const rows = await sql('SELECT * FROM tries');
+    expect(rows.length).toBeGreaterThan(1);
+    for (const { key } of rows) expect(key).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('see one home as one connection', () => {
+    const source = (address: string) => sourceOf(new Request('https://example.org', { headers: { 'CF-Connecting-IP': address } }));
+    expect(source('203.0.113.7')).toBe('203.0.113.7');
+    for (const same of ['2001:db8:0:12::1', '2001:DB8::12:a:b:c:d', '2001:0db8:0000:0012:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
+    expect(source('2001:db8:0:13::1')).toBe('2001:db8:0:13');
+    expect(source('2001:db8::1')).toBe('2001:db8:0:0');
+    expect(source('::1')).toBe('0:0:0:0');
+  });
+});
+
+const full = Object.fromEntries(Object.keys(emptyParts()).map((key) => [key, 'Text']));
+const draft = { planId: 'make-ten', status: 'draft', minutes: 15, materials: '', aiUse: 'none', parts: emptyParts(), savedBy: 'phone' };
+const sent = { ...draft, status: 'submitted', materials: 'Paper', parts: full };
+const readAll = async (browser: Browser): Promise<SavedDraft[]> => (await browser.send('GET', 'drafts')).json();
+
+describe('drafts', () => {
+  const read = async (browser: Browser) => (await readAll(browser)).map(({ note, ...rest }) => (expect(note).toBeNull(), rest));
+
+  it('started on one device open on another', async () => {
+    const phone = await loggedIn('ana');
+    expect(await read(phone)).toEqual([]);
+    expect(await phone.post('drafts', draft)).toBe(204);
+    const changed = { ...draft, minutes: 20.5, aiUse: 'assisted', parts: { ...emptyParts(), explanation: "Ñ 🥭 <b>\n'; DROP TABLE drafts" } };
+    expect(await phone.post('drafts', changed)).toBe(204);
+    expect(await read(await loggedIn('ana'))).toEqual([changed]);
+  });
+
+  it('are locked once sent, for every page', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    expect(await ana.post('drafts', sent)).toBe(204);
+    for (const change of [sent, draft, { ...draft, savedBy: 'laptop', openedFrom: 'phone' }]) expect(await ana.post('drafts', change)).toBe(423);
+    expect(await read(ana)).toEqual([sent]);
+    expect(await ana.post('drafts', { ...draft, planId: 'count-to-100' })).toBe(204);
+  });
+
+  it('are never overwritten by a page that has not seen the newest version', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    const laptop = { ...draft, savedBy: 'laptop', openedFrom: 'phone' };
+    // The second save is the same page again. It may not know that its first one arrived.
+    for (const minutes of [20, 21]) expect(await ana.post('drafts', { ...laptop, minutes })).toBe(204);
+    for (const old of [draft, { ...draft, savedBy: 'tablet' }, { ...draft, savedBy: 'tablet', openedFrom: 'phone' }, { ...sent, savedBy: 'tablet' }]) expect(await ana.post('drafts', old)).toBe(409);
+    expect(await read(ana)).toMatchObject([{ minutes: 21, savedBy: 'laptop' }]);
+    expect(await ana.post('drafts', { ...draft, openedFrom: 'laptop' })).toBe(204);
+  });
+
+  it('are seen and changed only by their writer', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    await ana.post('drafts', draft);
+    await ana.post('drafts', { ...sent, planId: 'count-to-100' });
+    expect(await read(cora)).toEqual([]);
+    expect(await cora.post('drafts', { ...draft, minutes: 30, userId: 'ana', user_id: 'ana' })).toBe(204);
+    expect((await read(ana)).map(({ minutes }) => minutes)).toEqual([15, 15]);
+    expect(await sql("SELECT minutes FROM drafts WHERE user_id = 'cora'")).toEqual([{ minutes: 30 }]);
+  });
+
+  it('are closed to everyone without a teacher account, approvers too', async () => {
+    await (await loggedIn('ana')).post('drafts', sent);
+    for (const [browser, status] of [[visitor(), 401], [await loggedIn('dan'), 403], [await loggedIn('ian'), 403]] as const) {
+      const answer = await browser.send('GET', 'drafts');
+      expect([answer.status, await answer.text()]).toEqual([status, '']);
+      expect(await browser.post('drafts', draft)).toBe(status);
+    }
+    expect(await count('drafts')).toBe(1);
+  });
+
+  it('can be read but not changed by a paused teacher', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', draft);
+    await sql("UPDATE teachers SET status = 'suspended' WHERE user_id = 'ana'");
+    expect(await ana.post('drafts', { ...draft, minutes: 20 })).toBe(403);
+    expect(await read(ana)).toEqual([draft]);
+  });
+
+  it('must have the right shape', async () => {
+    const ana = await loggedIn('ana');
+    const { explanation: _, ...oneShort } = full;
+    const wrong = [
+      { planId: 'no-such-lesson' }, { planId: null }, { status: 'approved' }, { minutes: '15' }, { minutes: null }, { materials: 'x'.repeat(201) }, { materials: null }, { aiUse: 'some' },
+      { savedBy: '' }, { savedBy: undefined }, { savedBy: 'x'.repeat(201) }, { openedFrom: 1 },
+      { parts: null }, { parts: 'Text' }, { parts: oneShort }, { parts: { ...full, explanation: 1 } }, { parts: { ...full, explanation: 'x'.repeat(20_001) } },
+    ];
+    for (const change of wrong) expect(await ana.post('drafts', { ...draft, ...change }), JSON.stringify(change).slice(0, 80)).toBe(400);
+    // What the editor checks before sending is checked again here.
+    for (const change of [{ minutes: 90 }, { minutes: 15.5 }, { materials: ' ' }, { parts: emptyParts() }, { parts: { ...full, practice: 'See https://example.com' } }])
+      expect(await ana.post('drafts', { ...sent, ...change }), JSON.stringify(change).slice(0, 80)).toBe(400);
+    expect(await count('drafts')).toBe(0);
+    expect(await ana.post('drafts', { ...draft, extra: 1, parts: { ...full, extra: 'x' } })).toBe(204);
+    expect(await read(ana)).toEqual([{ ...draft, parts: full }]);
+  });
+
+  it('can be as long as the editor allows', async () => {
+    const ana = await loggedIn('ana');
+    const longest = Object.fromEntries(Object.keys(full).map((key) => [key, 'ñ'.repeat(20_000)]));
+    expect(await ana.post('drafts', { ...draft, parts: longest })).toBe(204);
+    expect((await read(ana))[0].parts).toEqual(longest);
+  });
+
+  it('go when the account does', async () => {
+    await (await loggedIn('ana')).post('drafts', draft);
+    await sql("DELETE FROM user WHERE id = 'ana'");
+    expect(await count('drafts')).toBe(0);
+  });
+});
+
 describe('pausing', () => {
   it('works at once, and only an approver can undo it', async () => {
     const [ana, ian] = [await loggedIn('ana'), await loggedIn('ian')];
@@ -223,7 +534,7 @@ describe('pausing', () => {
 });
 
 describe('what is closed', () => {
-  const routes = [['GET', 'approvals'], ['POST', 'status']] as const;
+  const routes = [['GET', 'approvals'], ['POST', 'approve'], ['POST', 'decline'], ['POST', 'cancel-code'], ['POST', 'status']] as const;
   it('approver pages, to everyone else', async () => {
     for (const [method, path] of routes) {
       expect((await visitor().send(method, path, method === 'POST' ? {} : undefined)).status).toBe(401);
@@ -274,7 +585,7 @@ describe('npm run accounts', () => {
     expect(await flor.post('login', { token })).toBe(204);
     expect(await flor.session()).toEqual({ state: 'approver', email: 'flor@example.com' });
     expect(await sql("SELECT name FROM user WHERE email = 'flor@example.com'")).toEqual([{ name: "Flor D'Souza" }]);
-  }, 30_000);
+  });
 
   it('makes a link for someone whom our emails do not reach, and only for them', async () => {
     const printed = run('login-link', 'ana@example.com', '--site', 'https://example.org');
@@ -283,7 +594,96 @@ describe('npm run accounts', () => {
     expect(await ana.post('login', { token: tokenIn(printed) })).toBe(204);
     expect(await ana.session()).toMatchObject({ teacher: { uid: 'ana' } });
     expect(() => run('login-link', 'nobody@example.com')).toThrow(/No one has an account/);
-  }, 30_000);
+  });
+});
+
+it('closing an account deletes everything about that person, and nothing else', async () => {
+  const run = (...args: string[]) => execFileSync('node', ['scripts/accounts.mjs', 'close', ...args, '--local', '--persist-to', state], { encoding: 'utf8', stdio: 'pipe' });
+  const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+  await ana.post('drafts', sent);
+  await ana.post('drafts', { ...draft, planId: 'count-to-100' });
+  await cora.post('drafts', draft);
+  for (const uid of ['ana', 'cora']) {
+    await sql("INSERT INTO requests VALUES (?1, ?1, ?2, 'other', 'Any', 0)", uid, `${uid}@example.com`);
+    await invite(`${uid}UNUSED`, `${uid}@example.com`);
+    await invite(`${uid}USED`, `${uid}@example.com`);
+    await sql('UPDATE invites SET used_by = ?, used_at = 0 WHERE code = ?', uid, `${uid}USED`);
+    await sql("DELETE FROM verification WHERE json_extract(value, '$.email') = ?", `${uid}@example.com`);
+    await ask(`${uid}@example.com`);
+  }
+  // Every table, so one that is added later can't be forgotten.
+  const tables = (await sql("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE '%cf_%' AND name NOT LIKE 'sqlite_%' AND name <> 'd1_migrations'")).map(({ name }) => String(name));
+  const mentions = async (uid: string) => {
+    const found = [];
+    for (const table of tables) if (new RegExp(`"${uid}"|${uid}@`).test(JSON.stringify(await sql(`SELECT * FROM ${table}`)))) found.push(table);
+    return found.sort();
+  };
+  const everywhere = ['drafts', 'invites', 'requests', 'session', 'teachers', 'user', 'verification'];
+  expect(await mentions('ana')).toEqual(everywhere);
+
+  const shown = run('Ana@example.com');
+  for (const line of ['an account named ana', '2 unfinished or sent lessons, 1 of them waiting', '1 requests', '2 invitation codes', 'Nothing is deleted yet']) expect(shown).toContain(line);
+  expect(await mentions('ana')).toEqual(everywhere);
+
+  expect(run('ana@example.com', '--yes')).toContain('Deleted.');
+  expect(await mentions('ana')).toEqual([]);
+  expect(await ana.session()).toEqual({ state: 'signed-out' });
+  expect(await mentions('cora')).toEqual(everywhere);
+  expect(() => run('ana@example.com', '--yes')).toThrow(/We keep nothing/);
+});
+
+describe('npm run admin', () => {
+  // A folder of its own, because collecting a lesson writes files.
+  const folder = join(state, 'copy');
+  const run = (...args: string[]) => execFileSync('node', [join(process.cwd(), 'scripts/admin.mjs'), ...args, '--local', '--persist-to', state], { cwd: folder, encoding: 'utf8', stdio: 'pipe' });
+  beforeAll(() => {
+    mkdirSync(join(folder, 'src/content/contributors'), { recursive: true });
+    writeFileSync(join(folder, 'src/content/contributors/maria.yaml'), '');
+  });
+
+  it('returns a lesson with a note, which only its teacher sees', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    for (const teacher of [ana, cora]) await teacher.post('drafts', sent);
+    const note = "Don't say \"heavy\"; say 'mass'.\nThe answer to 2 is 7 -- not 8.";
+    expect(run('return', 'make-ten', ' Ana@example.com', note)).toContain('ana@example.com can change this lesson again');
+    expect(await readAll(ana)).toEqual([{ ...sent, status: 'draft', note }]);
+    expect(await readAll(cora)).toMatchObject([{ status: 'submitted', note: null }]);
+    // The teacher can't change the note, and it stays for the next reviewer.
+    expect(await ana.post('drafts', { ...sent, note: 'Perfect' })).toBe(204);
+    expect(await readAll(ana)).toMatchObject([{ status: 'submitted', note }]);
+    expect(run('drafts')).toMatch(/make-ten.*ana@example\.com.*yes[^]*make-ten.*cora@example\.com.*no|cora@example\.com.*no[^]*ana@example\.com.*yes/);
+  });
+
+  it('needs a note, and a lesson that is waiting', async () => {
+    const ana = await loggedIn('ana');
+    await ana.post('drafts', { ...sent, status: 'draft' });
+    expect(run('drafts')).toContain('No lesson is waiting');
+    for (const [args, message] of [
+      [['return', 'make-ten', 'ana@example.com', ' '], /Say what to fix/],
+      [['return', 'make-ten', 'ana@example.com', 'x'.repeat(2001)], /under 2000/],
+      [['return', 'make-ten', 'ana@example.com', 'Fix it'], /No lesson like that/],
+      [['return', 'no-such-lesson', 'ana@example.com', 'Fix it'], /is not a lesson/],
+      [['read', 'make-ten'], /No lesson like that/],
+    ] as const) expect(() => run(...args), args.join(' ').slice(0, 60)).toThrow(message);
+    expect(await readAll(ana)).toMatchObject([{ status: 'draft', note: null }]);
+  });
+
+  it('shows a lesson, and saves it as a file with an exam to fill in', async () => {
+    const [ana, cora] = [await loggedIn('ana'), await loggedIn('cora')];
+    await ana.post('drafts', { ...sent, parts: { ...full, explanation: "It's 10.\u001b[2J\n## Mine" } });
+    await cora.post('drafts', sent);
+    expect(() => run('read', 'make-ten')).toThrow(/More than one teacher/);
+    const shown = run('read', 'make-ten', 'ana@example.com');
+    expect(shown).toContain("It's 10.[2J\n### Mine");
+    expect(shown).not.toContain('\u001b');
+    expect(() => run('collect', 'make-ten', '../maria', 'ana@example.com')).toThrow(/Name the writer/);
+    run('collect', 'make-ten', 'maria', 'ana@example.com');
+    const place = 'grade-1/mathematics/make-ten';
+    const lesson = readFileSync(join(folder, `src/content/lessons/${place}.md`), 'utf8');
+    expect(lesson).toMatch(/^---\nplan: make-ten\nminutes: 15\nmaterials: "Paper"\nauthor: maria\naiUse: none\nreview:\n  status: pending\n---/);
+    expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
+    expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
+  });
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {

@@ -45,8 +45,8 @@ describe.each(english)('%s', (page) => {
     const title = (html: string) => html.match(/<title>([^<]*)</)![1];
     const translated = translations.map((language) => read(`${language}/${page}`));
     expect(new Set([en, ...translated].map(description)).size).toBe(siteLanguages.length);
-    // Filipino and Cebuano share some titles, such as "Matematika".
-    if (!/^(contributors\/.+\/|subjects\/filipino\/)/.test(page)) for (const html of translated) expect(title(html)).not.toBe(title(en));
+    // Filipino and Cebuano share some titles, such as "Matematika". Some subjects have one name in every language.
+    if (!/^(contributors\/.+\/|subjects\/(filipino|makabansa|epp|tle)\/)/.test(page)) for (const html of translated) expect(title(html)).not.toBe(title(en));
   });
 });
 

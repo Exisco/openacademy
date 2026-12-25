@@ -57,7 +57,20 @@ const sameRatio = ([a, b]: number[], [c, d]: number[]) => a * d === b * c;
 const isSimplest = ([a, b]: number[]) => !Array.from({ length: Math.min(a, b) - 1 }, (_, i) => i + 2).some((n) => a % n === 0 && b % n === 0);
 const fractionIn = (text: string) => (/(\d+)\/(\d+)/.exec(text) ?? []).slice(1).map(Number);
 
+const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+/** 34 as "thirty-four", up to 100. */
+const inWords = (n: number) => (n === 100 ? 'one hundred' : ones[n] ?? [tens[Math.floor(n / 10)], n % 10 && ones[n % 10]].filter(Boolean).join('-'));
+
+/** The end that rhyming Filipino words share: "aw" in araw, "so" in aso. */
+const rhyme = (word: string) => /[aeiou][^aeiou]+$/.exec(word)?.[0] ?? word.slice(-2);
+/** The first or last sound of a Filipino word. "ng" is one letter and one sound. */
+const firstSound = (word: string) => `/${/^(ng|.)/.exec(word)![0]}/`;
+const lastSound = (word: string) => `/${/(ng|.)$/.exec(word)![0]}/`;
+
 const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
+
+const upTo100 = Array.from({ length: 101 }, (_, n) => n);
 
 const solvers: Record<string, Solver> = {
   'shapes-around-us': (ask, choices) => {
@@ -80,6 +93,27 @@ const solvers: Record<string, Solver> = {
     if (/before \d/.test(ask)) return wholeNumbers(ask)[0] - 1;
     if (/count down/.test(ask)) return wholeNumbers(ask).at(-1)! - 1;
     return missing(ask);
+  },
+  'read-and-write-numbers': (ask, choices) => {
+    const [kind, , shown] = picture(ask);
+    if (kind === 'chart') return Number(shown);
+    const [a, b, c] = wholeNumbers(ask);
+    if (/same number of/.test(ask)) return pick(choices, (c) => c[0] === String(a)[0]);
+    if (/full boxes/.test(ask)) return a * b + c;
+    const [first, second] = boldWords(ask).map((word) => (/^\d+$/.test(word) ? Number(word) : upTo100.find((n) => inWords(n) === word)!));
+    const next = /comes just (after|before)/.exec(ask)?.[1];
+    if (next) return /read/.test(ask) ? inWords(first + (next === 'after' ? 1 : -1)) : first + (next === 'after' ? 1 : -1);
+    if (/Swap/.test(ask)) return inWords((a % 10) * 10 + Math.floor(a / 10));
+    if (/should he read/.test(ask)) return inWords(first);
+    if (/should s?he write/.test(ask)) return first;
+    if (/beads/.test(ask)) return first + second;
+    if (/read the number with/.test(ask)) return inWords(/ones? and/.test(ask) ? b * 10 + a : a * 10 + b);
+    if (/ones and \d/.test(ask)) return b * 10 + a;
+    if (/is \*\*\d+ tens/.test(ask)) return a * 10;
+    if (/How do we read/.test(ask)) return inWords(a);
+    if (/tens? and \d/.test(ask)) return a * 10 + b;
+    if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
+    return first;
   },
   'which-has-more': (ask, choices) => {
     const [kind, , a, b] = picture(ask);
@@ -210,7 +244,7 @@ const solvers: Record<string, Solver> = {
   'save-little-by-little': (ask, choices) => {
     const [a, b, c] = wholeNumbers(ask);
     const answer =
-      /How much does/.test(ask) ? a * b
+      /How much does/.test(ask) ? a * b - (/spends/.test(ask) ? c : 0)
       : /How many more weeks/.test(ask) ? (a - b) / c
       : /How much more/.test(ask) ? b - a
       : /How many (weeks|days) will it take\?/.test(ask) ? a / b
@@ -245,6 +279,33 @@ const solvers: Record<string, Solver> = {
     if (!/Ilang beses/.test(ask)) return undefined;
     const passage = ask.split('\n').filter((line) => line.startsWith('>')).join(' ').toLowerCase();
     return passage.match(/\p{L}+/gu)!.filter((word) => word === boldWords(ask)[0]).length;
+  },
+  'mga-salitang-magkatugma': (ask, choices) => {
+    if (/Aling dalawang/.test(ask)) return pick(choices, (c) => new Set(c.split(' at ').map(rhyme)).size === 1);
+    if (/hindi/.test(ask)) return pick(choices, (c) => choices.filter((other) => rhyme(other) === rhyme(c)).length === 1);
+    return pick(choices, (c) => rhyme(c) === rhyme(boldWords(ask)[0]));
+  },
+  'tunog-ng-alpabeto': (ask, choices) => {
+    const pair = /parehong (unang|huling)|(unang|huling) tunog na kapareho/.exec(ask)?.slice(1).find(Boolean);
+    if (pair) {
+      const heard = pair === 'unang' ? firstSound : lastSound;
+      const word = boldWords(ask)[0];
+      return pick(choices, (c) => (word ? heard(c) === heard(word) : new Set(c.split(' at ').map(heard)).size === 1));
+    }
+    const odd = /naiibang (unang|huling)/.exec(ask)?.[1];
+    if (odd) {
+      const heard = odd === 'unang' ? firstSound : lastSound;
+      return pick(choices, (c) => choices.filter((other) => heard(other) === heard(c)).length === 1);
+    }
+    if (/simula at dulo/.test(ask)) return pick(choices, (c) => firstSound(c) === lastSound(c));
+    if (/nagtatapos sa unang tunog/.test(ask)) return pick(choices, (c) => lastSound(c) === firstSound(boldWords(ask)[0]));
+    const not = /\*\*hindi\*\*/.test(ask);
+    const sound = boldWords(ask).at(-1)!;
+    if (/Ano ang unang/.test(ask)) return firstSound(sound);
+    if (/Ano ang huling/.test(ask)) return lastSound(sound);
+    if (/nagsisimula/.test(ask)) return pick(choices, (c) => (firstSound(c) === sound) !== not);
+    if (/nagtatapos/.test(ask)) return pick(choices, (c) => (lastSound(c) === sound) !== not);
+    return undefined;
   },
   'unang-tunog': (ask, choices) => {
     const words = boldWords(ask);
