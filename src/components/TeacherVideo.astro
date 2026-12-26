@@ -1,29 +1,46 @@
 ---
 /**
- * The video that invites teachers, on /help-review/. Like a lesson's video, it asks nothing of YouTube until someone taps it,
- * and it starts hidden because it needs a script. The video is in English, so its captions are too.
+ * A video for teachers, on /help-review/, once it has an id. Like a lesson's video, it asks nothing of YouTube until
+ * someone taps it, and it starts hidden because it needs a script. The videos are in English, so their captions are too.
  */
 import Icon from './Icon.astro';
 import { speak } from '../config/language';
+import { teacherVideos } from '../config/site';
 interface Props {
-  /** The id at the end of the video's YouTube address. */
-  id: string;
+  video: keyof typeof teacherVideos;
 }
-const { id } = Astro.props;
+const { video } = Astro.props;
+const id = teacherVideos[video];
 const { language, say } = speak(Astro.url);
 const words = say({
-  en: { title: 'Video: how teachers can help', play: 'Watch how you can help', from: 'About two and a half minutes, with captions. The video comes from YouTube and uses the internet. When you tap it, YouTube sees your internet address.' },
-  fil: { title: 'Video: kung paano makakatulong ang mga guro', play: 'Panoorin kung paano ka makakatulong', from: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption. Mula sa YouTube ang video at gumagamit ito ng internet. Kapag pinindot mo ito, makikita ng YouTube ang internet address mo.' },
-  ceb: { title: 'Video: giunsa pagtabang sa mga magtutudlo', play: 'Tan-awa giunsa ka makatabang', from: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption. Gikan sa YouTube ang video ug naggamit kini og internet. Kon pinduton nimo kini, makita sa YouTube ang imong internet address.' },
+  en: {
+    invitation: { title: 'Video: how teachers can help', play: 'Watch how you can help', length: 'About two and a half minutes, with captions.' },
+    howTo: { title: 'Video: how to review a lesson on GitHub', play: 'Watch a review from start to end', length: 'About a minute and a half, with captions.' },
+    from: 'The video comes from YouTube and uses the internet. When you tap it, YouTube sees your internet address.',
+  },
+  fil: {
+    invitation: { title: 'Video: kung paano makakatulong ang mga guro', play: 'Panoorin kung paano ka makakatulong', length: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption.' },
+    howTo: { title: 'Video: kung paano magsuri ng aralin sa GitHub', play: 'Panoorin ang pagsusuri mula simula hanggang dulo', length: 'Mga isa\'t kalahating minuto, sa Ingles at may caption.' },
+    from: 'Mula sa YouTube ang video at gumagamit ito ng internet. Kapag pinindot mo ito, makikita ng YouTube ang internet address mo.',
+  },
+  ceb: {
+    invitation: { title: 'Video: giunsa pagtabang sa mga magtutudlo', play: 'Tan-awa giunsa ka makatabang', length: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption.' },
+    howTo: { title: 'Video: giunsa pagsusi og leksyon sa GitHub', play: 'Tan-awa ang pagsusi gikan sa sinugdan hangtod sa katapusan', length: 'Mga usa ug tunga ka minuto, sa Iningles ug adunay caption.' },
+    from: 'Gikan sa YouTube ang video ug naggamit kini og internet. Kon pinduton nimo kini, makita sa YouTube ang imong internet address.',
+  },
 });
+const { title, play, length } = words[video];
 ---
-<div class="lesson-video no-print mt-6" data-video={id} data-title={words.title} data-language={language} data-captions="en" hidden>
-  <div class="lesson-screen">
-    <button type="button"><Icon name="play" />{words.play}</button>
+{id && (
+  <div class="lesson-video no-print mt-6" data-video={id} data-title={title} data-language={language} data-captions="en" hidden>
+    <div class="lesson-screen">
+      <button type="button"><Icon name="play" />{play}</button>
+    </div>
+    <p class="mt-1 text-xs text-ink-3">{length} {words.from}</p>
   </div>
-  <p class="mt-1 text-xs text-ink-3">{words.from}</p>
-</div>
+)}
 <script>
   import { playOnTap } from '../lessons/player';
-  playOnTap(document.querySelector<HTMLElement>('[data-video]')!);
+  // Starting one video takes the other's player away, so that two never talk at once.
+  const close = [...document.querySelectorAll<HTMLElement>('[data-video]')].map((video) => playOnTap(video, () => close.forEach((stop) => stop())));
 </script>

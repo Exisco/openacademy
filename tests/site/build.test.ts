@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { teacherVideo } from '../../src/config/site';
+import { teacherVideos } from '../../src/config/site';
 
 const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html') && !f.startsWith('teachers'));
 const size = (address: string) => statSync(join('dist', address)).size;
@@ -47,11 +47,11 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?lessons\/[^/]+\/index/.test(p)))('%s
   expect(drawIt).toBeGreaterThan(video);
 });
 
-it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows the video for teachers before the steps, once there is one', (page) => {
+it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows each video for teachers in its place, once it has an id', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  const video = html.indexOf('data-video=');
-  if (!teacherVideo) return expect(video).toBe(-1);
-  expect(teacherVideo).toMatch(/^[\w-]{11}$/);
-  expect(video).toBeGreaterThan(0);
-  expect(video).toBeLessThan(html.indexOf('id="github"'));
+  const { invitation, howTo } = teacherVideos;
+  expect([...html.matchAll(/data-video="([^"]*)"/g)].map(([, id]) => id)).toEqual([invitation, howTo].filter(Boolean));
+  for (const id of [invitation, howTo]) expect(id).toMatch(/^([\w-]{11})?$/);
+  if (invitation) expect(html.indexOf(`data-video="${invitation}"`)).toBeLessThan(html.indexOf('id="github"'));
+  if (howTo) expect(html.slice(html.indexOf('id="check"'), html.indexOf('id="next"'))).toContain(`data-video="${howTo}"`);
 });

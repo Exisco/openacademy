@@ -6,7 +6,7 @@
 import TeacherVideo from '../components/TeacherVideo.astro';
 import Base from '../layouts/Base.astro';
 import { speak } from '../config/language';
-import { repository, site, teacherVideo } from '../config/site';
+import { repository, site, teacherVideos } from '../config/site';
 import { formUrl } from '../review/issues';
 
 const { to, say } = speak(Astro.url);
@@ -126,7 +126,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
   <div class="container-narrow py-10 md:py-14">
     <h1 class="masthead-title">{words.title}</h1>
     <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
-    {teacherVideo && <TeacherVideo id={teacherVideo} />}
+    <TeacherVideo video="invitation" />
     <ol class="mt-6 max-w-[60ch] list-decimal space-y-2 pl-6 text-body">
       {parts.map((part, i) => <li><a class="link" href={`#${ids[i]}`}>{part}</a></li>)}
     </ol>
@@ -151,6 +151,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
 
     <section class="mt-10" id="check">
       <h2 class="text-section font-semibold">4. {words.check}</h2>
+      <TeacherVideo video="howTo" />
       <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.checkSteps.map((step) => <li>{step}</li>)}</ol>
       <p class="mt-4"><a class="btn" href={to('/review-checklist/')}>{words.checklist}</a></p>
     </section>

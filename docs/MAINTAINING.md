@@ -24,7 +24,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `mark` in `src/components/icons.ts`, and `favicon.svg`, `mulat.svg` and `mulat-face.svg` in `public/` |
 | The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
-| The video that invites teachers | `teacherVideo` in `src/config/site.ts` |
+| The videos for teachers | `teacherVideos` in `src/config/site.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
 | The GitHub account that writes to new reviewers | `iyanski` in `src/pages/help-review.astro` and `.github/ISSUE_TEMPLATE/3-reviewer.yml` |
@@ -236,13 +236,13 @@ Videos go only to the channel whose id is `channelId` in `src/lessons/video-uplo
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
 
-## The video for teachers
+## The videos for teachers
 
-The video that invites teachers plays on `/help-review/`. `npm run video` is for lessons only, because it marks every video as made for kids, so upload this one by hand in [YouTube Studio](https://studio.youtube.com):
+Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):
 
 1. Under **Audience**, choose **No, it's not made for kids**. Leave **Allow embedding** on, and choose **Unlisted** or **Public**.
 2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.
-3. Put the 11 characters at the end of the video's address in `teacherVideo` in `src/config/site.ts`, and open a pull request. While it is empty, the page shows no video.
+3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page doesn't show that video. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
 
 ## Turn on the AI check
 

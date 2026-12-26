@@ -1,6 +1,6 @@
 /**
  * Puts YouTube's player in the place of a video's button, once someone taps it. Nothing is asked of YouTube before that.
- * `beforePlaying` runs on the tap. The function that comes back takes the player away again.
+ * `beforePlaying` runs on the tap. The function that comes back takes the player away again, if it is there.
  */
 export function playOnTap(video: HTMLElement, beforePlaying?: () => void): () => void {
   const screen = video.querySelector<HTMLElement>('.lesson-screen')!;
