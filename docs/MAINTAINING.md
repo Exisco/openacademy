@@ -265,7 +265,7 @@ The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script
 
 ## The videos for teachers
 
-Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):
+Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. A third, on `/submit-lesson/`, shows how to send a lesson. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):
 
 1. Under **Audience**, choose **No, it's not made for kids**. Leave **Allow embedding** on, and choose **Unlisted** or **Public**.
 2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.

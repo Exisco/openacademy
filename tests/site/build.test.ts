@@ -57,3 +57,9 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s sh
   expect(html.slice(html.indexOf('id="check"'), html.indexOf('id="next"'))).toContain(mark('how-to'));
   expect(html.match(/class="lesson-video/g)).toHaveLength(2);
 });
+
+it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s shows the video about submitting a lesson above its steps', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const id = teacherVideos['submit-lesson'];
+  expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
+});
