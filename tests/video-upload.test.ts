@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, readClient, scopes, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { problemsOf, videoQueue } from '../src/lessons/video-full';
+import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
 const client = { id: 'an-id', secret: 'a-secret' };
@@ -31,9 +33,18 @@ describe('what YouTube is told', () => {
     expect(details.snippet.description).toMatch(/^We tell which has more\.\n\n.*https:\/\/example\.org\/lessons\/which-has-more\/\n\n.*Mulat/);
   });
   it.each(plannedLessons.map((p) => p.id))('has a title that fits for %s', (id) => {
-    const { snippet } = describeVideo(id, 'x < y', 'https://example.org', 'OpenAcademy');
-    expect(snippet.title.length).toBeLessThanOrEqual(100);
-    expect(snippet.title + snippet.description).not.toMatch(/[<>]/);
+    for (const kind of ['youtube', 'short'] as const) {
+      const { snippet } = describeVideo(id, 'x < y', 'https://example.org', 'OpenAcademy', kind);
+      expect(snippet.title.length).toBeLessThanOrEqual(100);
+      expect(snippet.title + snippet.description).not.toMatch(/[<>]/);
+    }
+  });
+  it('is a Short when it is upright, and says so in the title', () => {
+    expect([kindOf(1920, 1080, 57), kindOf(1080, 1920, 57), kindOf(1080, 1080, 180)]).toEqual(['youtube', 'short', 'short']);
+    expect(() => kindOf(1080, 1920, 181)).toThrow('three minutes');
+    const short = describeVideo('which-has-more', 'Text', 'https://example.org', 'OpenAcademy', 'short');
+    expect(short.snippet.title).toBe('Which has more? | Grade 1 Mathematics #Shorts');
+    expect(short.status).toEqual(details.status);
   });
 });
 
@@ -64,15 +75,14 @@ describe('uploading', () => {
 
 describe('signing in', () => {
   const reply = (body: object, status?: number) => (async () => json(body, status)) as unknown as typeof fetch;
-  const scope = scopes.join(' ');
-  it('asks to upload and to read, and lets you pick another account', () => {
+  it('asks to manage videos, and lets you pick another account', () => {
     const asked = new URL(signInUrl(client, 'http://127.0.0.1:1234', 'state', 'challenge')).searchParams;
     expect(Object.fromEntries(asked)).toMatchObject({ scope, state: 'state', code_challenge_method: 'S256', access_type: 'offline', prompt: 'select_account consent' });
     expect(asked.has('client_secret')).toBe(false);
   });
-  it('needs the box ticked, and says when to sign in again', async () => {
+  it('needs that permission, and says when to sign in again', async () => {
     expect(await finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope, refresh_token: 'lasting' }))).toBe('lasting');
-    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: scopes[0], refresh_token: 'lasting' }))).rejects.toThrow('Both boxes');
+    await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: 'openid', refresh_token: 'lasting' }))).rejects.toThrow('no permission');
     await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow('npm run video -- login');
   });
   it('takes only the file of a desktop client', () => {
@@ -111,11 +121,74 @@ describe('the thumbnail', () => {
   });
 });
 
+describe('the Short', () => {
+  const file = (path: string) => readFileSync(path, 'utf8');
+  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'OpenAcademy' };
+  const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
+  it('has the lesson\'s name, and the colors of its thumbnail', () => {
+    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'OpenAcademy', siteSpoken: 'Open Academy' });
+    expect(look('kinds-of-angles').back).toBe('#0c8577');
+    expect(Buffer.from(look('which-has-more').mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
+  });
+  it('refuses a lesson that the voice can\'t speak', () => {
+    const filipino = plannedLessons.find((p) => p.language === 'fil')!;
+    expect(() => shortScene(filipino.id, parts)).toThrow('only English');
+  });
+  it('ticks through the pause and chimes on the answer', () => {
+    const printed = [0.3, 1.65, 4.17, 7.39, 9.19, 10.87, 12.39, 14.91].map((at, i) => `beat ${i + 1}  ${at}s  +1.00s  Words`).join('\n');
+    expect(soundTimes(`voice Phonon Juniper\n${printed}\nok`)).toEqual({ ticks: [4.17, 5.17, 6.17], chime: 10.87 });
+    expect(() => soundTimes('beat 1  0.30s')).toThrow('8 beats');
+  });
+});
+
+describe('the full video', () => {
+  const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
+  const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
+  it('passes when the size, length, voice and warnings are fine', () => {
+    expect(problemsOf('youtube', printed, good)).toEqual([]);
+    expect(problemsOf('short', printed, { width: 1080, height: 1920, seconds: 18, volume: -22 })).toEqual([]);
+  });
+  it('says what is wrong, also when the voice is missing', () => {
+    expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 90, volume: NaN }))
+      .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('90 seconds'), expect.stringContaining('silent')]);
+  });
+  it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
+    const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');
+    expect(queue.every((plan) => plan.language === 'en')).toBe(true);
+    expect(queue.slice(0, 3).map((plan) => plan.subject)).not.toContain('mathematics');
+    expect(videoQueue((plan) => plan.id === 'which-has-more', () => false).map((plan) => plan.id)).toEqual(['which-has-more']);
+  });
+});
+
+describe('making a video public', () => {
+  const had = { privacyStatus: 'unlisted', embeddable: true, license: 'youtube', publicStatsViewable: true, madeForKids: true, uploadStatus: 'processed' };
+  const publish = async (...answers: Response[]) => {
+    const asked: RequestInit[] = [];
+    await publishVideo('AbCdEfGh123', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
+    return asked;
+  };
+  it('changes who can see it and keeps the rest, since YouTube resets what is left out', async () => {
+    const asked = await publish(json({ items: [{ status: had }] }), json({ status: { privacyStatus: 'public', selfDeclaredMadeForKids: true } }));
+    expect(asked[1].method).toBe('PUT');
+    expect(JSON.parse(asked[1].body as string)).toEqual({
+      id: 'AbCdEfGh123',
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: true, embeddable: true, license: 'youtube', publicStatsViewable: true },
+    });
+  });
+  it('says so when it did not work', async () => {
+    await expect(publish(json({ items: [] }))).rejects.toThrow('no video');
+    await expect(publish(json({ items: [{ status: had }] }), json({ status: had }))).rejects.toThrow('YouTube Studio');
+    await expect(publish(json({ error: { errors: [{ reason: 'insufficientPermissions' }] } }, 403))).rejects.toThrow('npm run video -- login');
+  });
+});
+
 it('names the video in the lesson and changes nothing else', () => {
   const lesson = readFileSync('src/content/lessons/grade-1/mathematics/count-to-100.md', 'utf8');
   const added = addVideo(lesson, '-bCdEfGh_23');
   expect([hasVideo(lesson), hasVideo(added)]).toEqual([false, true]);
   expect([videoOf(lesson), videoOf(added)]).toEqual([undefined, '-bCdEfGh_23']);
   expect(added.replace('youtube: "-bCdEfGh_23"\n', '')).toBe(lesson);
+  const both = addVideo(added, 'ShortShort1', 'short');
+  expect([videoOf(both), videoOf(both, 'short'), hasVideo(added, 'short')]).toEqual(['-bCdEfGh_23', 'ShortShort1', false]);
   expect(() => addVideo(lesson, 'short')).toThrow('short');
 });

@@ -1,0 +1,52 @@
+/** A lesson's full video, for `npm run video -- make` and `next` (scripts/video.mjs). The drawing is in scripts/full/. */
+import { getPlannedLesson, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
+import { levels } from '../curriculum/levels.ts';
+import { Stop, type Kind } from './video-upload.ts';
+
+/** Stops for a lesson that the free voice can't speak. */
+export function checkVoice(planId: string): void {
+  if (getPlannedLesson(planId).language !== 'en') throw new Stop('The voice speaks only English, and this lesson is in another language.');
+}
+
+/** What a finished video or Short must be. `seconds` allows a little around what we ask for: 30 to 60, and about 20. */
+const wanted: Record<Kind, { width: number; height: number; seconds: [number, number] }> = {
+  youtube: { width: 1920, height: 1080, seconds: [30, 75] },
+  short: { width: 1080, height: 1920, seconds: [12, 35] },
+};
+
+export interface Made { width: number; height: number; seconds: number; /** The average volume in dB, as ffmpeg's volumedetect prints it. */ volume: number }
+
+/** What is wrong with a finished video, in plain words. `printed` is what Khan Explainer said while it made it. */
+export function problemsOf(kind: Kind, printed: string, { width, height, seconds, volume }: Made): string[] {
+  const { seconds: [least, most], ...size } = wanted[kind];
+  const found = [...printed.matchAll(/^WARN (.*)$/gm)].map(([, warning]) => warning);
+  // Without the narrator, Khan Explainer quietly speaks with the computer's own voice.
+  const voice = printed.match(/^voice (.*)$/m)?.[1];
+  if (voice !== 'Phonon Juniper') found.push(`the voice is "${voice}", not Juniper`);
+  if (width !== size.width || height !== size.height) found.push(`it is ${width} by ${height}, not ${size.width} by ${size.height}`);
+  if (seconds < least || seconds > most) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
+  if (!(volume > -40)) found.push(`it is almost silent (${volume} dB)`);
+  return found;
+}
+
+/**
+ * Lessons that could have a video and don't, best first. The subject with the fewest videos comes first,
+ * then its grade with the fewest, so that no subject or grade waits for another to be finished.
+ */
+export function videoQueue(written: (plan: PlannedLesson) => boolean, filmed: (plan: PlannedLesson) => boolean): PlannedLesson[] {
+  const able = plannedLessons.filter((plan) => plan.language === 'en' && written(plan));
+  const done = able.filter(filmed), left = able.filter((plan) => !done.includes(plan)), queue: PlannedLesson[] = [];
+  const place = (plan: PlannedLesson) => [
+    done.filter((other) => other.subject === plan.subject).length,
+    done.filter((other) => other.subject === plan.subject && other.level === plan.level).length,
+    levels.findIndex((level) => level.id === plan.level),
+    subjects.findIndex((subject) => subject.id === plan.subject),
+  ];
+  while (left.length) {
+    const [next] = left.map((plan) => ({ plan, at: place(plan) })).sort((a, b) => a.at.map((value, i) => value - b.at[i]).find(Boolean) ?? 0);
+    left.splice(left.indexOf(next.plan), 1);
+    done.push(next.plan);
+    queue.push(next.plan);
+  }
+  return queue;
+}

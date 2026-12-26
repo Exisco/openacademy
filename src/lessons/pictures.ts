@@ -6,7 +6,7 @@
  *   count mango 5
  *   ```
  */
-import type { Language } from '../curriculum/levels';
+import type { Language } from '../curriculum/levels.ts';
 
 const INK = '#0c1b33';
 const TINT = 'var(--picture-fill, #ffd15c)';
@@ -19,6 +19,7 @@ const objects = {
   fish: { en: ['fish', 'fish'], fil: 'isda', art: '<path d="M4 24c6-11 20-14 30-3l9-8v22l-9-8C24 38 10 35 4 24z"/><circle cx="13" cy="22" r="1.5" fill="#0c1b33"/><path d="M20 17c3 4 3 10 0 14" fill="none"/>' },
   star: { en: ['star', 'stars'], fil: 'bituin', art: '<path d="m24 5 6 12 13 2-9.500 9.500 2 13.500-11.500-6-11.500 6 2-13.500L5 19l13-2z"/>' },
   ball: { en: ['ball', 'balls'], fil: 'bola', art: '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6v36M11 11c7 7 7 19 0 26M37 11c-7 7-7 19 0 26" fill="none"/>' },
+  cap: { en: ['bottle cap', 'bottle caps'], fil: 'tansan', art: '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="12" fill="#fff"/>' },
   house: { en: ['house', 'houses'], fil: 'bahay', art: '<path d="M9 22v20h30V22"/><path d="M4 24 24 6l20 18z"/><path d="M20 42V30h8v12"/>' },
   tree: { en: ['tree', 'trees'], fil: 'puno', art: '<path d="M21 28h6l2 16H19z"/><path d="M24 4c7 0 10 4 10 8 5 1 7 5 6 9-1 5-5 8-10 8H18c-5 0-9-3-10-8-1-4 1-8 6-9 0-4 3-8 10-8z"/>' },
   sun: { en: ['sun', 'suns'], fil: 'araw', art: '<circle cx="24" cy="24" r="10"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3 3M35 35l3 3M10 38l3-3M35 13l3-3"/>' },
@@ -37,11 +38,15 @@ const objects = {
 } as const;
 
 type ObjectName = keyof typeof objects;
+/** The names of the objects, with what is drawn where the name alone could mean something else: a "cap" is a bottle cap. */
+export const objectsDrawn = Object.entries(objects).map(([name, { en }]) => (name === en[0] ? name : `${name} (a ${en[0]})`));
 
 const shapes = {
   triangle: '<path d="M24 6 44 42H4z"/>',
   'triangle-turned': '<path d="M6 8 42 20 14 42z"/>',
+  'triangle-small': '<path d="M24 18 34 38H14z"/>',
   square: '<path d="M8 8h32v32H8z"/>',
+  'square-small': '<path d="M15 19h18v18H15z"/>',
   'square-turned': '<path d="M24 3 45 24 24 45 3 24z"/>',
   rectangle: '<path d="M2 13h44v22H2z"/>',
   'rectangle-tall': '<path d="M14 2h20v44H14z"/>',
@@ -49,6 +54,7 @@ const shapes = {
 } as const;
 
 type ShapeName = keyof typeof shapes;
+export const shapeNames = Object.keys(shapes);
 
 /** Things to measure, drawn as long as `w`. */
 const longThings = {
@@ -100,6 +106,21 @@ function group(name: ObjectName, n: number, crossed = 0) {
   return { body, w: 5 * step, h: Math.ceil(n / 5) * step };
 }
 
+const cellBox = (x: number, y: number, w: number, h: number, shaded: boolean) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${shaded ? TINT : '#fff'}" stroke="${INK}" stroke-width="2"/>`;
+
+/** A bracket from `x` to `x + w` with a label under it. */
+const bracket = (x: number, y: number, w: number, label: string) =>
+  `<path d="M${x + 2} ${y}v9H${x + w - 2}v-9M${x + w / 2} ${y + 9}v7" fill="none" stroke="${INK}" stroke-width="2"/>${text(x + w / 2, y + 38, label)}`;
+
+/** Reads the numbers of a bar model, where "?" stands for the one that the child must find. */
+function barNumbers(words: string[], find: (known: number[], at: number) => number) {
+  const at = words.indexOf('?');
+  if (words.indexOf('?', at + 1) > at && at >= 0) throw new PictureError('Use one "?" at most in a bar.');
+  const known = words.map((w) => (w === '?' ? 0 : amount(w, 1, 1_000_000)));
+  return known.map((n, i) => (i === at ? find(known, at) : n));
+}
+
 /**
  * For a page with many pictures: keeps each object once, in `sheet()`, and points to it wherever it is drawn.
  * Put the sheet on the page once, after sharing every picture.
@@ -148,6 +169,53 @@ export function renderPicture(source: string, lang: Language): string {
         `<rect x="${x + 1}" y="1" width="${w - 2}" height="${h + 10}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="5 4"/><g transform="translate(${x + 6} 6)">${inner}</g>`;
       const and = lang === 'fil' ? 'at' : 'and';
       return svg(lw + rw + 24, h + 12, `${named(name, a, lang)} ${and} ${named(name, b, lang)}`, box(0, lw, left.body) + box(lw + 24, rw, right.body));
+    }
+    case 'row': {
+      // Two parts as one row of joined boxes, the step before a bar: row 5 3
+      const [a, b] = [amount(args[0]), amount(args[1])];
+      if (a + b > 20) throw new PictureError('A row holds up to 20 boxes in all.');
+      const cell = a + b > 10 ? 27 : 40;
+      const body = Array.from({ length: a + b }, (_, i) => cellBox(i * cell + 1, 1, cell, 40, i < a)).join('');
+      const label = lang === 'fil' ? `Hanay ng mga kahon: ${a} at ${b}` : `A row of boxes: ${a} and ${b}`;
+      return svg((a + b) * cell + 2, 86, label, body + bracket(1, 46, a * cell, String(a)) + bracket(a * cell + 1, 46, b * cell, String(b)));
+    }
+    case 'bar': {
+      // One bar cut into its parts, with the whole underneath: bar 18 ? = 52, or bar 18 34 = ?
+      const equals = args.indexOf('=');
+      const parts = args.slice(0, equals);
+      if (equals < 2 || equals > 6 || args.length !== equals + 2) throw new PictureError('Give 2 to 6 parts, then = and the whole, for example bar 18 ? = 52.');
+      const words = [...parts, args[equals + 1]];
+      const sum = (ns: number[]) => ns.reduce((t, n) => t + n, 0);
+      const sizes = barNumbers(words, (known, at) => (at === parts.length ? sum(known) : known[parts.length] - sum(known.slice(0, -1))));
+      const whole = sizes.pop()!;
+      if (sizes.some((n) => n < 1) || sum(sizes) !== whole) throw new PictureError('The parts must add up to the whole.');
+      const [width, least] = [440, 48];
+      // Every part keeps room for its number, so a very small one is drawn a little too wide.
+      const widths = sizes.map((n) => least + (n / whole) * (width - least * sizes.length));
+      let x = 1;
+      const body = widths
+        .map((w, i) => {
+          const part = cellBox(+x.toFixed(1), 1, +w.toFixed(1), 52, i % 2 === 0) + text(+(x + w / 2).toFixed(1), 35, parts[i], 24);
+          x += w;
+          return part;
+        })
+        .join('');
+      const label = lang === 'fil' ? `Isang bar. Ang mga bahagi ay ${parts.join(', ')}. Ang kabuuan ay ${words.at(-1)}.` : `A bar. The parts are ${parts.join(', ')}. The whole is ${words.at(-1)}.`;
+      return svg(width + 2, 100, label.replaceAll('?', lang === 'fil' ? 'hindi pa alam' : 'unknown'), body + bracket(1, 58, width, words.at(-1)!));
+    }
+    case 'compare': {
+      // Two bars from the same starting line, and the difference: compare Ana 45 Ben 28 = ?
+      const [more, big, less, small, equals, gap, extra] = args;
+      if (equals !== '=' || !gap || extra) throw new PictureError('Give two names with their numbers, then = and the difference, for example compare Ana 45 Ben 28 = ?');
+      const words = [big, small, gap];
+      const [a, b, d] = barNumbers(words, ([a, b, d], at) => (at === 0 ? b + d : at === 1 ? a - d : a - b));
+      if (b < 1 || d < 1 || a - b !== d) throw new PictureError('Put the bigger number first. The difference must be right.');
+      const [left, width] = [84, 356];
+      const cut = Math.min(width - 48, Math.max(48, Math.round((b / a) * width)));
+      const name = (y: number, s: string) => `<text x="0" y="${y}" font-family="Andika, sans-serif" font-size="20" fill="${INK}">${escape(s)}</text>`;
+      const body = `${name(33, more)}${cellBox(left, 1, width, 48, true)}${text(left + width / 2, 33, big, 24)}${name(91, less)}${cellBox(left, 59, cut, 48, false)}${text(left + cut / 2, 91, small, 24)}<path d="M${left + cut} 59H${left + width}V107H${left + cut}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>${text(left + (cut + width) / 2, 91, gap, 24)}`;
+      const label = lang === 'fil' ? `Dalawang bar. ${more}: ${big}. ${less}: ${small}. Ang lamang: ${gap}.` : `Two bars. ${more}: ${big}. ${less}: ${small}. The difference: ${gap}.`;
+      return svg(left + width + 2, 109, label.replaceAll('?', lang === 'fil' ? 'hindi pa alam' : 'unknown'), body);
     }
     case 'shapes': {
       if (!args.length) throw new PictureError('Name at least one shape.');
@@ -261,10 +329,12 @@ export function renderPicture(source: string, lang: Language): string {
       if (rows.length < 2 || rows.length > 5) throw new PictureError('Give 2 to 5 rows, for example pictograph sun 3 cloud 2.');
       const word = (name: ObjectName) => (lang === 'fil' ? objects[name].fil : objects[name].en[0]);
       const width = 118 + Math.max(...rows.map((r) => r.n)) * 50;
-      const body = rows
-        .map(({ name, n }, r) => `<rect x="1" y="${r * 54 + 1}" width="${width - 2}" height="54" fill="none" stroke="${INK}"/>${text(56, r * 54 + 35, word(name), 18)}${Array.from({ length: n }, (_, i) => at(i * 50 + 115, r * 54 + 4, objects[name].art)).join('')}`)
-        .join('');
-      return svg(width, rows.length * 54 + 2, `${lang === 'fil' ? 'Piktograp' : 'Picture graph'}: ${rows.map((r) => `${word(r.name)}, ${r.n}`).join('; ')}`, `${body}<path d="M112 1v${rows.length * 54}" stroke="${INK}"/>`);
+      // Lines and words share one style each: an exam can hold 30 of these graphs, and its page must stay light.
+      const lines = rows.map((_, r) => `M1 ${r * 54 + 1}h${width - 2}v54H1z`).join('');
+      const words = rows.map(({ name }, r) => `<text x="56" y="${r * 54 + 35}">${word(name)}</text>`).join('');
+      const art = rows.map(({ name, n }, r) => Array.from({ length: n }, (_, i) => at(i * 50 + 115, r * 54 + 4, objects[name].art)).join('')).join('');
+      const label = `${lang === 'fil' ? 'Piktograp' : 'Picture graph'}: ${rows.map((r) => `${word(r.name)}, ${r.n}`).join('; ')}`;
+      return svg(width, rows.length * 54 + 2, label, `<path d="${lines}M112 1v${rows.length * 54}" fill="none" stroke="${INK}"/><g text-anchor="middle" font-family="Andika, sans-serif" font-size="18" fill="${INK}">${words}</g>${art}`);
     }
     case 'measure': {
       // Things above a row of bottle caps: measure leaf 6, or measure leaf 6 4 to compare two.
@@ -327,6 +397,6 @@ export function renderPicture(source: string, lang: Language): string {
       return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
     }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, shapes, words, boxes, chart, jumps, tiles, angles, plant, pictograph, measure, grow or clock.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, row, bar, compare, shapes, words, boxes, chart, jumps, tiles, angles, plant, pictograph, measure, grow or clock.`);
   }
 }

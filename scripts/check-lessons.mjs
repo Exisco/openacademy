@@ -14,14 +14,15 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
-import { approverTask, findingsFrom, firstTasks, judge, onlyVideoChanged, planOf, report, unitIds, verdict } from '../src/review/ai-check.ts';
+import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict } from '../src/review/ai-check.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { base: { type: 'string', default: 'origin/main' }, 'by-hand': { type: 'boolean', default: false } },
 });
 const folder = '.lesson-check';
-const model = process.env.LESSON_CHECK_MODEL || 'opus';
+/** The answers are compared with the key by code, so a lighter model does, and it sees with other eyes than the writer's. */
+const modelFor = (checker) => process.env.LESSON_CHECK_MODEL || (checker === 'answers' ? 'sonnet' : 'opus');
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
 /** Deleted files are changes too, but there is nothing left to check in them. */
@@ -44,8 +45,8 @@ function load(id) {
 }
 
 /** One question to Claude Code. It gets no tools, no project settings and an empty folder, so it sees only the prompt. */
-function askClaude({ prompt, schema }) {
-  const args = ['-p', '--model', model, '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
+function askClaude({ checker, prompt, schema }) {
+  const args = ['-p', '--model', modelFor(checker), '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
     '--system-prompt', 'You are a careful reviewer of school lessons. Answer only in the format asked for.'];
   return new Promise((resolve, reject) => {
     const claude = spawn('claude', args, { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'inherit'], timeout: 10 * 60_000 });
@@ -68,7 +69,7 @@ function askClaude({ prompt, schema }) {
 const waiting = [];
 /** Asks once, and once more if the answer is unusable. `use` throws for an incomplete answer. */
 async function ask(unit, task, use) {
-  const name = `${folder}/${createHash('sha256').update(JSON.stringify([task, values['by-hand'] ? '' : model])).digest('hex').slice(0, 20)}`;
+  const name = `${folder}/${createHash('sha256').update(JSON.stringify([task, values['by-hand'] ? '' : modelFor(task.checker)])).digest('hex').slice(0, 20)}`;
   const file = `${name}.json`;
   if (existsSync(file)) {
     try {
@@ -115,9 +116,9 @@ function before(path) {
   }
 }
 const worthReading = positionals.length ? changed : changed.filter((path) => {
-  if (!/^src\/content\/lessons\/.+\.md$/.test(path) || !existsSync(path)) return true;
+  if (!/^src\/content\/(lessons|exams)\//.test(path) || !existsSync(path)) return true;
   const old = before(path);
-  return old === undefined || !onlyVideoChanged(old, readFileSync(path, 'utf8'));
+  return old === undefined || !saysTheSame(old, readFileSync(path, 'utf8'));
 });
 const ids = unitIds(worthReading).filter((id) => existsSync(`src/content/lessons/${id}.md`) || existsSync(`src/content/exams/${id}.yaml`));
 const save = (event, body) => {

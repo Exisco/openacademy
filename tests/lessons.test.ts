@@ -2,10 +2,12 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { basisOf, plannedLessons, scienceIdeas, subjects, topicOf } from '../src/curriculum/catalogue';
+import { fullBooks } from '../src/curriculum/full-books';
 import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
-import { findProblems } from '../src/lessons/checks';
+import { findHeadingProblems, findProblems } from '../src/lessons/checks';
 import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
+import { bookPages } from '../src/lessons/book';
 import { renderPicture } from '../src/lessons/pictures';
 import { renderLessonText } from '../src/lessons/render';
 import { chooseVoice, speechChunks } from '../src/lessons/speech';
@@ -40,12 +42,9 @@ describe('lesson files', () => {
     expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
     for (const { key } of parts) expect(() => renderLessonText(lesson[key], plan.language)).not.toThrow();
   });
-  it.each(files)('%s has at least five worked examples, numbered in order', (file) => {
-    const { workedExamples } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+  it.each(files)('%s has at least five worked examples, and a mathematics lesson goes from real things to a drawing to numbers', (file) => {
     const plan = plannedLessons.find((p) => file.endsWith(`/${p.id}.md`))!;
-    const headings = [...workedExamples.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
-    const word = plan.language === 'fil' ? 'Halimbawa' : 'Example';
-    expect(headings).toEqual(Array.from({ length: Math.max(5, headings.length) }, (_, i) => `${word} ${i + 1}`));
+    expect(findHeadingProblems(plan, parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8'))))).toEqual([]);
   });
   it.each(files)('%s has a practice exam of its own', (file) => {
     const exam = `src/content/exams/${file.replace(/\.md$/, '.yaml')}`;
@@ -76,6 +75,13 @@ it('topics have unique ids, and lessons sit under topics of their own grade and 
     const id = topicOf(plan.id);
     if (id) expect(topics.find((t) => t.id === id)).toMatchObject({ level: plan.level, subject: plan.subject });
   }
+});
+
+it('Reading and Literature has 10 lessons in each grade, all with a topic, and links to full books that are in the plan', () => {
+  const plans = plannedLessons.filter((p) => p.subject === 'reading-and-literature');
+  for (const grade of [1, 2, 3, 4, 5, 6]) expect(plans.filter((p) => p.level === `grade-${grade}`)).toHaveLength(10);
+  for (const { id } of plans) expect(topicOf(id), id).toBeDefined();
+  for (const id of Object.keys(fullBooks)) expect(plans.map((p) => p.id)).toContain(id);
 });
 
 it('our own topics never claim to follow DepEd', () => {
@@ -115,10 +121,34 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15', 'groups cap 5 3', 'row 5 3', 'bar 18 ? = 52', 'bar 18 34 = ?', 'bar 5 5 5 = ?', 'compare Ana 45 Ben 28 = ?', 'compare Ana 45 Ben ? = 17'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
+});
+
+it('a bar never gives away the number to find', () => {
+  expect(renderPicture('bar 18 ? = 52', 'en')).not.toContain('34');
+  expect(renderPicture('compare Ana 45 Ben 28 = ?', 'en')).not.toContain('>17<');
+});
+
+describe('story books', () => {
+  const folder = 'src/content/lessons';
+  const stories = readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((f) => /reading-and-literature\/.+\.md$/.test(f));
+  it.each(stories)('%s holds its whole story, because a child may have no other book', (file) => {
+    const { explanation } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+    expect(explanation).toMatch(/^\*\*.+\*\*\n\n```book\n/m);
+  });
+  it('gives each page a picture, its words and a number', () => {
+    const html = renderLessonText('```book\nnight: child 25\nSi **Omi**.\n---\nday: dog 50 10 big flip\nSi Miso!\n```', 'fil');
+    expect(html.match(/class="book-page"/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="Gabi: isang bata"');
+    expect(html).toContain('<p>Si <strong>Omi</strong>.</p>');
+    expect(html).toContain('Pahina 2');
+  });
+  it('never lets HTML through', () => expect(renderLessonText('```book\nday\n<img src=x>\n```', 'en')).not.toContain('<img'));
+  it.each(['day: child 25', 'moon: child 25\nHi', 'day: dragon 25\nHi', 'day: child\nHi', 'day: child 101\nHi', 'day: child 25 sideways\nHi', '"><b>\nHi'])('refuses "%s"', (page) =>
+    expect(() => bookPages(page, 'en')).toThrow('Page 1'));
 });
 
 describe('reading aloud', () => {

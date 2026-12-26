@@ -173,7 +173,7 @@ D1 keeps recovery copies for 30 days on the paid plan, and the notice says so.
 3. Move the headers from `firebase.json` to `public/_headers`. Remove the three Google addresses from `connect-src`.
 4. Name Cloudflare as the host on the "What we count" page.
 5. Test the built site on Cloudflare's local server, in `tests/site/cloudflare.test.ts`.
-6. Connect the GitHub repository to Workers Builds and deploy to a `workers.dev` address. The steps are in `README.md`.
+6. Connect the GitHub repository to Workers Builds and deploy to a `workers.dev` address. The steps are in `docs/MAINTAINING.md`.
 
 From this phase the site can't reach Firebase, so teacher accounts and counts stay off until Phases 2 and 3.
 

@@ -1,0 +1,235 @@
+plan: scientists-and-inventions
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the scientist and the invention"
+    questions:
+      - ask: |
+          > Alexander Graham Bell was born in Scotland. In 1876, he received a patent for the telephone. A patent is a government paper that protects an inventor's idea.
+
+          Who is the inventor?
+        level: easy
+        choices: ["Alexander Graham Bell", "Gregorio Zara", "Fe del Mundo"]
+        answer: "Alexander Graham Bell"
+        why: "The card names Alexander Graham Bell."
+      - ask: |
+          > Alessandro Volta was a scientist from Italy. In 1800, he told other scientists about his new battery.
+
+          What did Volta invent?
+        level: easy
+        choices: ["a clock", "a telephone", "a battery"]
+        answer: "a battery"
+        why: "The card says that he told others about his new battery."
+      - ask: |
+          > Tim Berners-Lee is a computer scientist from England. In 1989, he thought of the World Wide Web, a way to share pages between computers.
+
+          What did he invent?
+        level: easy
+        choices: ["the telephone", "the first computer", "the World Wide Web"]
+        answer: "the World Wide Web"
+        why: "The card says that he thought of the World Wide Web."
+      - ask: |
+          > Mary Anderson was an inventor from the United States. In 1903, she received a patent for a tool that wipes the front window of a car. A patent is a government paper that protects an inventor's idea.
+
+          Who is the inventor?
+        level: easy
+        choices: ["Stephanie Kwolek", "Mary Anderson", "Maria Orosa"]
+        answer: "Mary Anderson"
+        why: "The card names Mary Anderson."
+      - ask: |
+          > Louis Braille was from France. As a teenager, he made a way of writing with raised dots.
+
+          What did he make?
+        level: easy
+        choices: ["a new kind of pencil", "writing with raised dots", "a machine that prints books"]
+        answer: "writing with raised dots"
+        why: "The card says that he made a way of writing with raised dots."
+      - ask: |
+          > Volta made a battery in 1800. In 1876, Bell received a patent for his telephone. A patent is a government paper that protects an inventor's idea. Berners-Lee thought of the World Wide Web in 1989.
+
+          Which of the three inventions came last?
+        level: hard
+        choices: ["the World Wide Web", "the battery", "the telephone"]
+        answer: "the World Wide Web"
+        why: "1989 is later than 1800 and 1876."
+      - ask: |
+          > Josephine Cochrane wanted her dishes to stay whole when they were washed. She drew a plan for a machine that washes dishes, and a mechanic named George Butters helped her build it. In 1886, she received a patent for the machine. A patent is a government paper that protects an inventor's idea.
+
+          Whose idea was the machine?
+        level: hard
+        choices: ["a dish seller's", "Josephine Cochrane's", "George Butters's"]
+        answer: "Josephine Cochrane's"
+        why: "She drew the plan. George Butters helped her build it."
+      - ask: |
+          > Thomas Edison showed a new machine in 1877. He spoke into it, and it played his words back.
+
+          Which of these works most like his machine?
+        level: hard
+        choices: ["a camera", "a voice recorder", "a reading lamp"]
+        answer: "a voice recorder"
+        why: "His machine kept a sound and played it again, as a voice recorder does."
+      - ask: |
+          > Many doctors work with X-rays today. During World War I, Marie Curie put X-ray machines in cars. The cars went to hospitals near the fighting.
+
+          What was new about her idea?
+        level: hard
+        choices: ["cars that could go faster", "a hospital with many doctors", "X-ray machines that could travel"]
+        answer: "X-ray machines that could travel"
+        why: "X-ray machines were already there. She put them in cars so that they could go where they were needed."
+      - ask: |
+          > Card 1: Benjamin Franklin made a metal rod that protects a building from lightning.
+          > Card 2: Mary Anderson made a tool that wipes a car's front window.
+
+          Which sentence matches **both** cards?
+        level: hard
+        choices: ["Each person made something that helps in bad weather.", "Each person made a part of a car.", "Each person studied lightning."]
+        answer: "Each person made something that helps in bad weather."
+        why: "The rod helps in a lightning storm. The wiper helps the driver see in the rain."
+  - name: "What problem did it solve?"
+    questions:
+      - ask: |
+          > In the past, drivers had to stop to clean rain off the front window. Mary Anderson's wiper let them clean it from inside.
+
+          What was the problem?
+        level: easy
+        choices: ["The road was too long.", "The car had no wheels.", "Rain covered the front window."]
+        answer: "Rain covered the front window."
+        why: "Drivers had to stop to clean off the rain."
+      - ask: |
+          > People who are blind could not read ordinary printed pages. Louis Braille made letters from raised dots that fingers can feel.
+
+          Who did his invention help?
+        level: easy
+        choices: ["people who are blind", "people who drive cars", "people who sell books"]
+        answer: "people who are blind"
+        why: "The dots let people who are blind read with their fingers."
+      - ask: |
+          > Lightning can start a fire when it hits a building. Benjamin Franklin made a metal rod that leads the lightning safely to the ground.
+
+          What problem does the rod help with?
+        level: easy
+        choices: ["strong wind at sea", "water that enters houses", "lightning that hits buildings"]
+        answer: "lightning that hits buildings"
+        why: "The rod leads lightning to the ground, away from the building."
+      - ask: |
+          > Scientists around the world had a hard time sharing pages between their computers. Tim Berners-Lee thought of the World Wide Web.
+
+          What did the World Wide Web make easier?
+        level: easy
+        choices: ["sharing information", "fixing broken computers", "making electricity"]
+        answer: "sharing information"
+        why: "The card says that sharing pages had been hard."
+      - ask: |
+          > Hurt soldiers were often too far from an X-ray machine. Marie Curie put X-ray machines in cars.
+
+          How did the cars help?
+        level: easy
+        choices: ["They took the soldiers home.", "They brought food to the doctors.", "They brought the machines closer to the soldiers."]
+        answer: "They brought the machines closer to the soldiers."
+        why: "The machines were far away, so the cars brought them near."
+      - ask: |
+          > Before the telephone, people sent short messages by wire in a code. A trained worker had to write the code and read it.
+
+          Why was the telephone easier for a family to use?
+        level: hard
+        choices: ["They could send more letters by mail.", "They could just speak and listen.", "They could see each other's faces."]
+        answer: "They could just speak and listen."
+        why: "With a telephone, nobody had to learn the code."
+      - ask: |
+          > Some coral reefs were badly damaged, and fish lost their homes. Filipino scientist Angel Alcala helped build artificial reefs, places made by people where fish can live.
+
+          Why could his work help people who fish?
+        level: hard
+        choices: ["Fish may no longer need water.", "More fish may live near the coast.", "Boats may become faster."]
+        answer: "More fish may live near the coast."
+        why: "Fish that have a home can grow and have young, so there may be more fish."
+      - ask: "Maria Orosa's palayok oven is a clay pot that can bake food over a fire. Which family would her invention help most?"
+        level: hard
+        choices: ["a family that buys all its bread", "a family that wants to bake but has no electricity", "a family that needs a new telephone"]
+        answer: "a family that wants to bake but has no electricity"
+        why: "The palayok oven bakes over a fire, so it needs no electricity."
+      - ask: |
+          > Early light bulbs burned out quickly. Thomas Edison and his team tested many materials until they made a bulb that glowed much longer.
+
+          What did the team improve?
+        level: hard
+        choices: ["how heavy the bulb was", "how long the bulb lasted", "how loud the bulb was"]
+        answer: "how long the bulb lasted"
+        why: "There were bulbs before. The team's bulb glowed much longer."
+      - ask: |
+          > Josephine Cochrane's helpers often broke her plates while washing them. Her machine sprayed water on dishes held in a rack.
+
+          How did the rack help?
+        level: hard
+        choices: ["It made the plates bigger.", "It cooked the food again.", "It kept the dishes still, so fewer broke."]
+        answer: "It kept the dishes still, so fewer broke."
+        why: "Broken plates were the problem. A rack holds each dish in place."
+  - name: "Choose and check a source"
+    questions:
+      - ask: "Which one is a secondary source about an inventor?"
+        level: easy
+        choices: ["a machine that the inventor built", "the inventor's own diary", "an encyclopedia page about the inventor"]
+        answer: "an encyclopedia page about the inventor"
+        why: "The writer of an encyclopedia page studied what others wrote and did."
+      - ask: "You want to know who invented the telephone. Which book should you open first?"
+        level: easy
+        choices: ["a book of cake recipes", "a book of bedtime stories", "a book about famous inventors"]
+        answer: "a book about famous inventors"
+        why: "Choose a source that is about your topic."
+      - ask: "What makes you trust a science book more?"
+        level: easy
+        choices: ["It tells who wrote it and where the facts came from.", "It has the brightest cover.", "It is the thinnest book."]
+        answer: "It tells who wrote it and where the facts came from."
+        why: "You can check a book when you know who wrote it and where the facts came from."
+      - ask: "Your friend guesses who invented the battery. What should you do before you write it down?"
+        level: easy
+        choices: ["Write it down at once.", "Check it in a good source.", "Ask your friend to guess again."]
+        answer: "Check it in a good source."
+        why: "A guess may be wrong, so check it first."
+      - ask: "Which note tells where the fact came from?"
+        level: easy
+        choices: ["\"Volta made a battery. I like it.\"", "\"Volta made a battery. Everyone knows that.\"", "\"Volta made a battery. I read it in our Science textbook.\""]
+        answer: "\"Volta made a battery. I read it in our Science textbook.\""
+        why: "This note names the source: the Science textbook."
+      - ask: |
+          > Book A says that Bell received the patent for the telephone in 1876. Book B says 1786.
+
+          What is the best thing to do?
+        level: hard
+        choices: ["Look in a third good source.", "Write a year between the two.", "Choose the book with more pictures."]
+        answer: "Look in a third good source."
+        why: "When two sources differ, one more good source can show which has the mistake."
+      - ask: |
+          > Liza's report says, "Marie Curie put X-ray machines in **ships**." Her book says, "Marie Curie put X-ray machines in **cars**."
+
+          What should Liza do?
+        level: hard
+        choices: ["Change \"ships\" to \"cars\" in her report.", "Take Marie Curie's name out of her report.", "Change \"cars\" to \"ships\" in the book."]
+        answer: "Change \"ships\" to \"cars\" in her report."
+        why: "She copied one word wrongly. The report must agree with the source."
+      - ask: |
+          > An ad says, "Our battery is the best! The great Volta would love it!"
+
+          Why is this ad a weak source about Volta?
+        level: hard
+        choices: ["It is about a battery.", "It wants to sell something.", "It has his name in it."]
+        answer: "It wants to sell something."
+        why: "An ad tries to make you buy. It does not teach about Volta's life or work."
+      - ask: "Which question can a book about the life of Louis Braille answer best?"
+        level: hard
+        choices: ["How old was he when he made his writing with dots?", "How many books are in our school?", "What will people invent next year?"]
+        answer: "How old was he when he made his writing with dots?"
+        why: "A book about his life tells what he did and when."
+      - ask: |
+          > "I saw the first test myself. My hands were shaking," the inventor wrote that night.
+          > Many years later, Mr. Cruz read those words and wrote a book about the inventor.
+
+          Which one is the secondary source?
+        level: hard
+        choices: ["Mr. Cruz's book", "the inventor's shaking hands", "the inventor's words that night"]
+        answer: "Mr. Cruz's book"
+        why: "Mr. Cruz was not there. He studied what the inventor wrote."

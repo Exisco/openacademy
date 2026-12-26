@@ -60,7 +60,7 @@ concepts:
         why: "Sina Lena at Ben ang magkasabay. Dalawa sila."
   - name: "Ano ang nangyari?"
     questions:
-      - ask: "Ano ang langit noong umaga?"
+      - ask: "Ano ang hitsura ng langit noong umaga?"
         level: easy
         choices: ["maliwanag", "madilim", "maraming bituin"]
         answer: "madilim"
@@ -105,7 +105,7 @@ concepts:
         choices: ["bago pumasok si Lena", "noong gabi", "noong uwian"]
         answer: "noong uwian"
         why: "Uwian na nang umulan nang malakas."
-      - ask: "Ano ang nangyari bago dinala ni Lena ang payong?"
+      - ask: "Ano ang nangyari bago dalhin ni Lena ang payong?"
         level: hard
         choices: ["Pinadala ito ni Nanay", "Nakita niya si Ben", "Umuwi siya"]
         answer: "Pinadala ito ni Nanay"
@@ -151,7 +151,7 @@ concepts:
         level: hard
         choices: ["Sabay silang umuwi at hindi nabasa", "Nawala ang payong", "Walang pasok"]
         answer: "Sabay silang umuwi at hindi nabasa"
-        why: "Nagtulungan sila, kaya masaya sila."
+        why: "Pinasukob ni Lena si Ben sa payong. Sabay silang umuwi at hindi nabasa, kaya masaya sila."
       - ask: "Ano ang maaaring sabihin ni Ben kay Lena?"
         level: hard
         choices: ["\"Umalis ka!\"", "\"Salamat, Lena!\"", "\"Akin ang payong!\""]

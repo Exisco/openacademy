@@ -11,8 +11,10 @@
 import { getLevel, headingsFor, type Language } from '../curriculum/levels.ts';
 import { basisOf, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { parts } from '../lessons/format.ts';
+import { bookPages } from '../lessons/book.ts';
 import { renderPicture } from '../lessons/pictures.ts';
 import { areasEn } from './checklist.ts';
+import { textToRead } from './text.ts';
 
 export interface Question { ask: string; choices: string[]; answer: string; why: string; level?: 'easy' | 'hard' }
 export interface ExamFile { plan?: string; concepts: { name?: string; plan?: string; questions: Question[] }[] }
@@ -52,11 +54,8 @@ export const lessonWork = /^(src\/content\/(lessons|exams)\/.+\.(md|yaml)|src\/c
 export const unitIds = (paths: string[]) =>
   [...new Set(paths.flatMap((p) => /^src\/content\/(?:lessons|exams)\/(.+)\.(?:md|yaml)$/.exec(p)?.[1] ?? []))].sort();
 
-/** Whether a lesson says the same as before, apart from the link to its video, which the AI can't watch. */
-export const onlyVideoChanged = (before: string, after: string) => {
-  const withoutVideo = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, (details) => details.replace(/^youtube:.*\n/m, ''));
-  return withoutVideo(before) === withoutVideo(after);
-};
+/** Whether a lesson or exam says the same as before, apart from its reviewers and the links to its videos, which the AI can't watch. */
+export const saysTheSame = (before: string, after: string) => textToRead(before) === textToRead(after);
 
 export const planOf = (id: string) => {
   const plan = plannedLessons.find((p) => p.id === id);
@@ -71,7 +70,8 @@ const describePictures = (text: string, language: Language) =>
   text.replace(/^([ \t]*)```picture\n([\s\S]*?)```/gm, (block, indent: string, source: string) => {
     const label = /aria-label="([^"]*)"/.exec(renderPicture(source.trim(), language))?.[1];
     return `${block}\n${indent}(The child sees a drawing here: ${label})`;
-  });
+  }).replace(/^```book\n([\s\S]*?)```/gm, (block, source: string) =>
+    `${block}\n(The child sees a story book here. The first line of each page is a drawing. ${bookPages(source, language).map((p) => `${p.name} shows: ${p.label}`).join('. ')})`);
 
 const about = ({ plans }: Unit) => {
   const level = getLevel(plans[0].level);
@@ -127,7 +127,8 @@ function checklistTask(checker: 'facts' | 'teaching', unit: Unit): Task {
   const extra = checker === 'facts'
     ? 'Work out every practice and self-check question before you read the answer key, then compare. Check the explanations of wrong and right answers in the exam too. A simplification that suits the grade is fine if it isn\'t false. A picture counts as the drawing described under it.'
     : 'Another checker looks for wrong facts, wrong answers and danger, so leave those out. Judge the language as a teacher who grew up speaking it. For Filipino, look hard for wrong spelling, wrong affixes, wrong syllables and sentences that sound translated from English.'
-      + (unit.exam && questionsOf(unit.exam.data).some((q) => q.level) ? ' Exam questions are marked easy (one step, straight from the lesson) or hard (more steps, bigger numbers or a new situation). If a question has the wrong mark for this grade, report it as a note under Age fit.' : '');
+      + (unit.exam && questionsOf(unit.exam.data).some((q) => q.level) ? ' Exam questions are marked easy (one step, straight from the lesson) or hard (more steps, bigger numbers or a new situation). If a question has the wrong mark for this grade, report it as a note under Age fit.' : '')
+      + (unit.lessons.length && unit.plans[0].subject === 'mathematics' ? ' A mathematics lesson goes from real things ("Do it") to a drawing ("Draw it") to numbers ("Write it"), with one story through all three. If a step is missing, doesn\'t match the others or needs something that many homes don\'t have, report it as a note under Competency.' : '');
   return {
     checker,
     prompt: [

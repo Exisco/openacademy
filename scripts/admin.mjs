@@ -1,5 +1,5 @@
 // Reads, returns and collects the lessons that teachers sent for review. People are approved on the site.
-// Run `npm run admin` for the list of commands. Setup is in README.md.
+// Run `npm run admin` for the list of commands. Setup is in docs/MAINTAINING.md.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { plannedLessons } from '../src/curriculum/catalogue.ts';

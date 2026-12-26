@@ -27,6 +27,11 @@ const values = (grade: number, titles: Record<string, string>) =>
   under('life-skills', grade, titles, { group: 'Good manners and values' });
 const money = (grade: number, titles: Record<string, string>) => under('life-skills', grade, titles, { group: 'Financial literacy' });
 
+/** Reading and Literature goes by stage, not by term. */
+const stages = { 1: 'Stage 1: Letter sounds', 2: 'Stage 2: Reading aloud smoothly', 3: 'Stage 3: Understanding longer stories' };
+const stage = (number: keyof typeof stages, grade: number, language: Language, titles: Record<string, string>) =>
+  under('reading-and-literature', grade, titles, { group: stages[number], language });
+
 export const topics: Topic[] = [
   ...under('mathematics', 1, {
     'g1-math-shapes': 'Shapes',
@@ -216,6 +221,18 @@ export const topics: Topic[] = [
     'g1-reading-pag-unawa': 'Pag-unawa sa binasa',
     'g1-reading-pagkukuwento': 'Pagkukuwento',
   }),
+  ...stage(1, 1, 'fil', { 'g1-literature-munting-aklat': 'Mga munting aklat', 'g1-literature-tugma': 'Mga tugma' }),
+  ...stage(1, 1, 'en', { 'g1-literature-listen': 'Stories and rhymes to listen to' }),
+  ...stage(1, 2, 'en', { 'g2-literature-tiny-books': 'Tiny English books' }),
+  ...stage(2, 2, 'fil', { 'g2-literature-kuwentong-bayan': 'Mga kuwentong-bayan at pabula' }),
+  ...stage(2, 3, 'fil', { 'g3-literature-alamat-pabula': 'Mga alamat, pabula at kuwentong-bayan', 'g3-literature-tula': 'Mga tula' }),
+  ...stage(2, 3, 'en', { 'g3-literature-english-stories': 'Short stories and poems', 'g3-literature-classics': 'English classics' }),
+  ...stage(3, 4, 'fil', { 'g4-literature-mito-alamat': 'Mga mito at alamat' }),
+  ...stage(3, 4, 'en', { 'g4-literature-rizal': 'Stories from Rizal', 'g4-literature-classics': 'English classics' }),
+  ...stage(3, 5, 'fil', { 'g5-literature-epiko': 'Mga epiko at mahahabang tula', 'g5-literature-kuwento-tula': 'Mga kuwento at tula' }),
+  ...stage(3, 5, 'en', { 'g5-literature-english': 'Stories in English' }),
+  ...stage(3, 6, 'fil', { 'g6-literature-noli-fili': 'Noli Me Tangere at El Filibusterismo', 'g6-literature-florante': 'Florante at Laura' }),
+  ...stage(3, 6, 'en', { 'g6-literature-english': 'Rizal and Shakespeare in English' }),
   ...under('language', 1, {
     'g1-language-pakikipag-usap': 'Pakikipag-usap sa iba',
     'g1-language-ideya': 'Pagsasabi ng ideya',

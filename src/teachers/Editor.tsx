@@ -4,6 +4,7 @@ import { getLevel, headingsFor, languageNames, type PartKey } from '../curriculu
 import { findProblems, type Problem } from '../lessons/checks';
 import { emptyParts, longestPart, parts, type AiUse } from '../lessons/format';
 import { renderLessonText } from '../lessons/render';
+import '../styles/book.css';
 import type { Backend, Draft } from './backend/types';
 import { Field, Icon, messageFor } from './ui';
 
@@ -161,7 +162,7 @@ export function Editor({ backend, plan, initial, unsaved: startsUnsaved, onSaved
             <div className="pb-4 text-small">
               <p>Type these lines in any part. We draw the picture for you, so you never upload images.</p>
               <pre className="code-block">{'```picture\ncount mango 5\n```'}</pre>
-              <p className="mt-3">You can also write <code className="code-inline">groups egg 3 2</code>, <code className="code-inline">takeaway fish 6 2</code>, <code className="code-inline">shapes triangle square</code>, <code className="code-inline">words house sun</code>, <code className="code-inline">boxes ba-hay</code>, <code className="code-inline">coins 10 5 1</code>, <code className="code-inline">chart 1 50</code>, <code className="code-inline">jumps 5 30</code>, <code className="code-inline">tiles 3 4</code>, <code className="code-inline">angles 90 45</code>, <code className="code-inline">plant</code> or <code className="code-inline">clock 3:30</code>.</p>
+              <p className="mt-3">You can also write <code className="code-inline">groups egg 3 2</code>, <code className="code-inline">takeaway fish 6 2</code>, <code className="code-inline">row 5 3</code>, <code className="code-inline">bar 18 ? = 52</code>, <code className="code-inline">compare Ana 45 Ben 28 = ?</code>, <code className="code-inline">shapes triangle square</code>, <code className="code-inline">words house sun</code>, <code className="code-inline">boxes ba-hay</code>, <code className="code-inline">coins 10 5 1</code>, <code className="code-inline">chart 1 50</code>, <code className="code-inline">jumps 5 30</code>, <code className="code-inline">tiles 3 4</code>, <code className="code-inline">angles 90 45</code>, <code className="code-inline">plant</code> or <code className="code-inline">clock 3:30</code>.</p>
             </div>
           </details>
 

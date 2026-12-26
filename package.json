@@ -1,6 +1,7 @@
 {
   "name": "openacademy",
   "private": true,
+  "license": "SEE LICENSE IN README.md",
   "version": "0.1.0",
   "type": "module",
   "description": "Open Aral: free lessons for every Filipino learner.",
@@ -16,6 +17,8 @@
     "test:rules": "firebase emulators:exec --only firestore --project demo-openacademy 'vitest run tests/rules'",
     "test:site": "astro build && vitest run tests/site",
     "test:undo": "node scripts/test-undo.mjs",
+    "reviews": "node scripts/reviews.mjs",
+    "submissions": "node scripts/submissions.mjs",
     "check:lessons": "node scripts/check-lessons.mjs",
     "admin": "node scripts/admin.mjs",
     "accounts": "node scripts/accounts.mjs",

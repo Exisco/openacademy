@@ -14,19 +14,19 @@ import { renderLessonText } from '../lessons/render';
 const { to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'Free lessons for every Filipino child', lede: 'Short lessons to read on a phone or print at home. No account and no cost.',
+    title: 'Free lessons for every Filipino child', lede: 'Short lessons to read on a phone or print at home. No account needed, and every lesson will always be free.',
     grade: 'Choose a grade', teacher: "I'm a teacher", count: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, later: 'Coming later',
     subject: 'Or choose a subject', first: 'Lessons to start with', exam: 'Try a practice exam', exams: 'All practice exams',
     marks: 'See your marks right away, and try again as often as you like.',
   },
   fil: {
-    title: 'Libreng aralin para sa bawat batang Pilipino', lede: 'Maiikling aralin na mababasa sa telepono o mai-print sa bahay. Walang account at walang bayad.',
+    title: 'Libreng aralin para sa bawat batang Pilipino', lede: 'Maiikling aralin na mababasa sa telepono o mai-print sa bahay. Hindi kailangan ng account, at mananatiling libre ang bawat aralin.',
     grade: 'Pumili ng grade', teacher: 'Guro ako', count: (n: number) => `${n} aralin`, later: 'Sa susunod pa',
     subject: 'O pumili ng asignatura', first: 'Mga araling pang-umpisa', exam: 'Subukan ang isang pagsusulit', exams: 'Lahat ng pagsusulit',
     marks: 'Tingnan agad ang marka mo, at umulit kahit ilang beses.',
   },
   ceb: {
-    title: 'Libreng mga leksyon para sa matag batang Pilipino', lede: 'Mugbong mga leksyon nga mabasa sa telepono o ma-print sa balay. Walay account ug walay bayad.',
+    title: 'Libreng mga leksyon para sa matag batang Pilipino', lede: 'Mugbong mga leksyon nga mabasa sa telepono o ma-print sa balay. Dili kinahanglan og account, ug magpabiling libre ang matag leksyon.',
     grade: 'Pagpili og grade', teacher: 'Magtutudlo ko', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa',
     subject: 'O pagpili og asignatura', first: 'Mga leksyon nga pangsugod', exam: 'Sulayi ang usa ka pasulit', exams: 'Tanang pasulit',
     marks: 'Tan-awa dayon ang imong iskor, ug usba kapila nimo gusto.',
@@ -49,7 +49,7 @@ const sampleB = renderLessonText('```picture\ncount mango 3\n```', 'en');
         <p class="masthead-lede">{words.lede}</p>
         <div class="masthead-actions">
           <a class="btn" href="#grades">{words.grade}</a>
-          <a class="btn btn-ghost" href="/teachers/">{words.teacher}</a>
+          <a class="btn btn-ghost" href={to('/help-review/')}>{words.teacher}</a>
         </div>
       </div>
       <a href={to('/lessons/which-has-more/')} lang="en" class="lesson block bg-white p-6 text-ink" data-reading="early">

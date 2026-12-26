@@ -16,15 +16,15 @@ const addresses = isTranslated(englishPath)
   ? (Object.fromEntries(siteLanguages.map((each) => [each, pathIn(each, englishPath)])) as Record<SiteLanguage, string>)
   : undefined;
 const words = say({
-  en: { skip: 'Skip to content', home: `${site.name} home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About' },
-  fil: { skip: 'Lumaktaw sa nilalaman', home: `Unang pahina ng ${site.name}`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin' },
-  ceb: { skip: 'Laktaw ngadto sa sulod', home: `Unang panid sa ${site.name}`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo' },
+  en: { skip: 'Skip to content', home: `${site.name} home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
+  fil: { skip: 'Lumaktaw sa nilalaman', home: `Unang pahina ng ${site.name}`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
+  ceb: { skip: 'Laktaw ngadto sa sulod', home: `Unang panid sa ${site.name}`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo', search: 'Pangita' },
 });
 const nav = [
   { href: '/#grades', label: words.grades },
   { href: '/subjects/', label: words.subjects },
   { href: '/exams/', label: words.exams },
-  { href: '/teachers/', label: words.teachers },
+  { href: '/help-review/', label: words.teachers },
   { href: '/about/', label: words.about },
 ];
 ---
@@ -48,17 +48,18 @@ const nav = [
     <a class="skip-link" href="#main">{words.skip}</a>
     <header class="no-print border-b border-rule bg-white">
       <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-        <a href={to('/')} class="flex items-center gap-3 text-ink" aria-label={words.home}>
+        <a id="home" href={to('/')} class="flex items-center gap-3 text-ink" aria-label={words.home}>
           <span class="grid size-9 place-items-center max-[24rem]:hidden bg-navy text-white"><Icon name="mark" class="size-6" /></span>
           <span class="font-display text-wordmark font-bold">{site.name}</span>
         </a>
         <nav aria-label={words.menu} class="site-nav">
-          <ul class="flex flex-wrap items-center gap-x-4 text-ui whitespace-nowrap sm:gap-x-6 font-medium text-ink">
+          <ul class="flex flex-wrap items-center gap-x-3 text-ui whitespace-nowrap sm:gap-x-6 font-medium text-ink">
             {nav.map((item) => (
               <li><a class="inline-block py-2.5 hover:text-navy" href={to(item.href)} aria-current={(item.href !== '/#grades' && englishPath.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a></li>
             ))}
           </ul>
         </nav>
+        <button type="button" class="search-button" id="search"><Icon name="search" />{words.search}</button>
         {addresses && <LanguageSwitch current={language} addresses={addresses} />}
       </div>
     </header>
@@ -67,23 +68,26 @@ const nav = [
       <div class="container-page grid gap-8 py-10 text-small md:grid-cols-[1.4fr_1fr]">
         {language === 'en' && (
           <>
-            <p class="max-w-[52ch]"><strong class="font-semibold text-ink">{site.name}</strong> is an independent, volunteer-built, non-profit project. It is not a government website. <a class="link" href="/contributors/">See who writes and reviews the lessons</a>, <a class="link" href="/review-checklist/">how they are checked</a>, <a class="link" href="/what-we-count/">what we count</a>, and our <a class="link" rel="privacy-policy" href="/privacy/">privacy notice</a>.</p>
+            <p class="max-w-[52ch]"><strong class="font-semibold text-ink">{site.name}</strong> is an independent, volunteer-built, non-profit project. It is not a government website. <a class="link" href="/contributors/">See who writes and reviews the lessons</a>, <a class="link" href="/review-checklist/">how they are checked</a>, <a class="link" href="/help-review/">how to help</a>, <a class="link" href="/what-we-count/">what we count</a>, and our <a class="link" rel="privacy-policy" href="/privacy/">privacy notice</a>.</p>
             <p class="text-ui text-ink-3">Visual language adapted from the <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Icons follow Lucide (ISC licence).</p>
           </>
         )}
         {language === 'fil' && (
           <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno. <a class="link" href={to('/contributors/')}>Tingnan kung sino ang sumusulat at sumusuri ng mga aralin</a>, <a class="link" href={to('/review-checklist/')}>kung paano sinusuri ang mga ito</a>, <a class="link" href={to('/what-we-count/')}>kung ano ang binibilang namin</a>, at ang aming <a class="link" rel="privacy-policy" href={to('/privacy/')}>abiso sa privacy (sa Ingles)</a>.</p>
+            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno. <a class="link" href={to('/contributors/')}>Tingnan kung sino ang sumusulat at sumusuri ng mga aralin</a>, <a class="link" href={to('/review-checklist/')}>kung paano sinusuri ang mga ito</a>, <a class="link" href={to('/help-review/')}>kung paano tumulong</a>, <a class="link" href={to('/what-we-count/')}>kung ano ang binibilang namin</a>, at ang aming <a class="link" rel="privacy-policy" href={to('/privacy/')}>abiso sa privacy (sa Ingles)</a>.</p>
             <p class="text-ui text-ink-3">Hango ang disenyo sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Batay sa Lucide (lisensiyang ISC) ang mga icon.</p>
           </>
         )}
         {language === 'ceb' && (
           <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno. <a class="link" href={to('/contributors/')}>Tan-awa kinsa ang nagsulat ug nagsusi sa mga leksyon</a>, <a class="link" href={to('/review-checklist/')}>giunsa kini pagsusi</a>, <a class="link" href={to('/what-we-count/')}>unsa ang among giihap</a>, ug ang among <a class="link" rel="privacy-policy" href={to('/privacy/')}>pahibalo sa privacy (sa Iningles)</a>.</p>
+            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno. <a class="link" href={to('/contributors/')}>Tan-awa kinsa ang nagsulat ug nagsusi sa mga leksyon</a>, <a class="link" href={to('/review-checklist/')}>giunsa kini pagsusi</a>, <a class="link" href={to('/help-review/')}>giunsa pagtabang</a>, <a class="link" href={to('/what-we-count/')}>unsa ang among giihap</a>, ug ang among <a class="link" rel="privacy-policy" href={to('/privacy/')}>pahibalo sa privacy (sa Iningles)</a>.</p>
             <p class="text-ui text-ink-3">Gikuha ang disenyo gikan sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Gibase sa Lucide (lisensya nga ISC) ang mga icon.</p>
           </>
         )}
       </div>
     </footer>
+    <script>
+      import '../search/open';
+    </script>
   </body>
 </html>

@@ -13,13 +13,17 @@ export class Stop extends Error {}
 /** Our channel, where every lesson video goes. YouTube Studio shows this id under Settings > Channel > Advanced settings. */
 export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
 
-/** The first lets us add videos. The second only reads, to tell which channel was picked. Neither can change or delete a video. */
-export const scopes = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.readonly'];
+/**
+ * Lets us add videos, see which channel was picked, and make a video public. YouTube has no smaller permission
+ * for that last one. It would also let us delete videos, which nothing here does.
+ */
+export const scope = 'https://www.googleapis.com/auth/youtube.force-ssl';
 const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
 const tokenAddress = 'https://oauth2.googleapis.com/token';
 const thumbnailAddress = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set';
 const channelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
 const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
+const videosAddress = 'https://www.googleapis.com/youtube/v3/videos';
 
 export interface Client { id: string; secret: string }
 
@@ -40,7 +44,7 @@ export const signInUrl = (client: Client, redirect: string, state: string, chall
     client_id: client.id,
     redirect_uri: redirect,
     response_type: 'code',
-    scope: scopes.join(' '),
+    scope,
     state,
     code_challenge: challenge,
     code_challenge_method: 'S256',
@@ -60,8 +64,7 @@ async function askForToken(client: Client, more: Record<string, string>, get: Fe
 /** The lasting token. Keep it as private as a password. */
 export async function finishSignIn(client: Client, code: string, verifier: string, redirect: string, get: Fetch = fetch): Promise<string> {
   const reply = await askForToken(client, { grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirect }, get);
-  const allowed = reply.scope?.split(' ') ?? [];
-  if (!scopes.every((scope) => allowed.includes(scope))) throw new Stop('Both boxes need a tick: one to upload, one to see which channel it is. Sign in again and tick them.');
+  if (!reply.scope?.split(' ').includes(scope)) throw new Stop('Google gave no permission to manage the channel\'s videos. Sign in again, and tick the box if there is one.');
   if (!reply.refresh_token) throw new Stop('Google gave no lasting sign-in. Try again.');
   return reply.refresh_token;
 }
@@ -82,16 +85,28 @@ export async function checkChannel(access: string, get: Fetch = fetch): Promise<
 /** Where a planned lesson's file is. */
 export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/content/lessons/${level}/${subject}/${id}.md`;
 
+const settings = { selfDeclaredMadeForKids: true, embeddable: true };
+
 const words: Record<Language, { read: string; ai: string }> = {
   en: { read: 'Read the full lesson and try the practice exam', ai: 'Made with Mulat, our AI helper.' },
   fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', ai: 'Ginawa sa tulong ni Mulat, ang aming AI helper.' },
 };
 
+/** The lesson's video, or its Short: a puzzle about the same idea, upright for phones. Each is named on a line of the lesson's file. */
+export type Kind = 'youtube' | 'short';
+
+/** YouTube makes an upright or square video a Short if it lasts up to three minutes: https://support.google.com/youtube/answer/15424877 */
+export function kindOf(width: number, height: number, seconds: number): Kind {
+  if (width > height) return 'youtube';
+  if (seconds > 180) throw new Stop('A Short can last three minutes at most, and this one is longer.');
+  return 'short';
+}
+
 /** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
-export function describeVideo(planId: string, objective: string, site: string, siteName: string) {
+export function describeVideo(planId: string, objective: string, site: string, siteName: string, kind: Kind = 'youtube') {
   const plan = getPlannedLesson(planId);
   const { read, ai } = words[plan.language];
-  const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} | ${siteName}`;
+  const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} ${kind === 'short' ? '#Shorts' : `| ${siteName}`}`;
   // YouTube refuses these two signs in both, and longer titles.
   const plain = (text: string) => text.replace(/[<>]/g, '');
   if (title.length > 100) throw new Stop(`YouTube allows 100 characters in a title, and this one has ${title.length}: ${title}`);
@@ -104,8 +119,8 @@ export function describeVideo(planId: string, objective: string, site: string, s
       defaultLanguage: plan.language,
       defaultAudioLanguage: plan.language,
     },
-    // Without a privacy setting, YouTube would make the video public.
-    status: { privacyStatus: 'unlisted', selfDeclaredMadeForKids: true, embeddable: true },
+    // Unlisted until a person has watched it: see publishVideo. Without a privacy setting, YouTube would make it public.
+    status: { ...settings, privacyStatus: 'unlisted' },
   };
 }
 export type VideoDetails = ReturnType<typeof describeVideo>;
@@ -116,7 +131,7 @@ async function refusal(answer: Response): Promise<Stop> {
   const { error } = await answer.json().catch(() => ({}));
   const reason = error?.errors?.[0]?.reason;
   if (reason === 'youtubeSignupRequired') return new Stop(noChannel);
-  if (reason === 'insufficientPermissions') return new Stop('The saved sign-in is too old to show its channel. Run: npm run video -- login');
+  if (reason === 'insufficientPermissions') return new Stop('The saved sign-in is too old for this. Run: npm run video -- login');
   if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
   return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
 }
@@ -171,14 +186,31 @@ export async function setThumbnail(id: string, picture: Uint8Array<ArrayBuffer>,
   if (!answer.ok) throw await refusal(answer);
 }
 
-/** The lesson's file with the video named in its front matter. */
-export function addVideo(lesson: string, id: string): string {
+/** Lets everyone find a video. Changes nothing else about it. */
+export async function publishVideo(id: string, token: string, get: Fetch = fetch): Promise<void> {
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' };
+  // YouTube resets some settings that a change leaves out, so send back the ones it has.
+  const found = await get(`${videosAddress}?part=status&id=${id}`, { headers });
+  if (!found.ok) throw await refusal(found);
+  const status = (await found.json()).items?.[0]?.status;
+  if (!status) throw new Stop(`YouTube has no video ${id}.`);
+  const { embeddable, license, publicStatsViewable } = status;
+  const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, privacyStatus: 'public' };
+  const answer = await get(`${videosAddress}?part=status`, { method: 'PUT', headers, body: JSON.stringify({ id, status: wanted }) });
+  if (!answer.ok) throw await refusal(answer);
+  const now = (await answer.json()).status;
+  if (now?.privacyStatus !== 'public' || now.selfDeclaredMadeForKids !== true)
+    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be public and made for kids, but YouTube says "${now?.privacyStatus}" and made for kids "${now?.selfDeclaredMadeForKids}".`);
+}
+
+/** The lesson's file with the video or Short named in its front matter. */
+export function addVideo(lesson: string, id: string, kind: Kind = 'youtube'): string {
   if (!/^[\w-]{11}$/.test(id)) throw new Stop(`"${id}" doesn't look like the id of a YouTube video.`);
   const end = lesson.indexOf('\n---', 3);
   if (!lesson.startsWith('---\n') || end < 0) throw new Stop('The lesson has no facts at the top of its file.');
-  return `${lesson.slice(0, end)}\nyoutube: "${id}"${lesson.slice(end)}`;
+  return `${lesson.slice(0, end)}\n${kind}: "${id}"${lesson.slice(end)}`;
 }
 
 const facts = (lesson: string) => lesson.slice(0, lesson.indexOf('\n---', 3));
-export const hasVideo = (lesson: string) => /^youtube:/m.test(facts(lesson));
-export const videoOf = (lesson: string) => facts(lesson).match(/^youtube: "([\w-]{11})"/m)?.[1];
+export const hasVideo = (lesson: string, kind: Kind = 'youtube') => new RegExp(`^${kind}:`, 'm').test(facts(lesson));
+export const videoOf = (lesson: string, kind: Kind = 'youtube') => facts(lesson).match(new RegExp(`^${kind}: "([\\w-]{11})"`, 'm'))?.[1];

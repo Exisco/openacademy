@@ -1,0 +1,53 @@
+# /review-lessons/ fills this in, by the ids below: see src/review/issues.ts. A link can fill in text
+# fields only, so the two results are text, not menus.
+name: Review a lesson
+description: For teachers. Send us your result for a lesson and its practice exam.
+title: "Review: "
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Coming from the [review page](https://openacademy.ian-09e.workers.dev/review-lessons/)? Your answers are already here: tick the box at the end and press Create. | Galing ka ba sa [pahina ng pagsusuri](https://openacademy.ian-09e.workers.dev/fil/review-lessons/)? Narito na ang mga sagot mo: lagyan ng tsek ang kahon sa dulo at pindutin ang Create.
+
+        Check the lesson and its exam with the [checklist](https://openacademy.ian-09e.workers.dev/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://openacademy.ian-09e.workers.dev/fil/review-checklist/).
+
+        **Everyone can read what you write here.** Please leave out phone numbers, emails, licence numbers, your school, and the names or photos of children.
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson?
+      description: "Its title and grade, or its address. | Pamagat at grade ng aralin, o ang address nito."
+    validations:
+      required: true
+  - type: input
+    id: lesson-result
+    attributes:
+      label: Your result for the lesson
+      description: 'Approve, Send back or Stop. | Ang resulta mo para sa aralin: Approve, Send back o Stop.'
+    validations:
+      required: true
+  - type: input
+    id: exam-result
+    attributes:
+      label: Your result for the practice exam
+      description: 'Approve, Send back or Stop. If you didn''t check it, write "I checked only the lesson". | Ang resulta mo para sa pagsusulit: Approve, Send back o Stop. Kung hindi mo ito sinuri, isulat ang "I checked only the lesson".'
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What needs to change?
+      description: "For each change, say where it is, what is wrong and what it should say. | Sa bawat pagbabago: nasaan ito, ano ang mali, at ano ang dapat na nakasulat."
+  - type: input
+    id: public-name
+    attributes:
+      label: The name to show on the site
+      description: "Shown when you approve, or when we make a change you asked for. It can be a pen name. People can still see your GitHub username on this page. | Lalabas kapag inaprobahan mo ito, o kapag nagawa na ang hiniling mong pagbabago. Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I know this grade, subject and language well, and I didn't write this lesson. | Alam na alam ko ang grade, asignatura at wikang ito, at hindi ako ang sumulat ng aralin.
+          required: true

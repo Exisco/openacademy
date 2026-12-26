@@ -2,7 +2,8 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { approverTask, findingsFrom, firstTasks, judge, onlyVideoChanged, planOf, report, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
+import { addReviewer } from '../src/review/approvals';
+import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
 
 const id = 'grade-3/science/what-living-things-need';
 const read = (path: string) => ({ path, text: readFileSync(path, 'utf8') });
@@ -17,14 +18,17 @@ describe('AI check', () => {
   it('finds lessons and exams among changed files, once each', () => {
     expect(unitIds([...files, 'src/content/contributors/mulat.yaml', 'README.md'])).toEqual([id]);
   });
-  it('leaves a lesson alone when only its video link changed', () => {
+  it('leaves a lesson alone when only its video link or its reviewers changed', () => {
     const text = unit.lessons[0].text;
     const withVideo = text.replace('\n---\n', '\nyoutube: "r4nb2yLy4h4"\n---\n');
     expect(withVideo).not.toBe(text);
-    expect(onlyVideoChanged(text, withVideo)).toBe(true);
-    expect(onlyVideoChanged(withVideo, withVideo.replace('r4nb2yLy4h4', 'o7z1dYWA9gw'))).toBe(true);
-    expect(onlyVideoChanged(text, withVideo.replace('## Objective', '## Objective\n\nNew words.'))).toBe(false);
-    expect(onlyVideoChanged(text, `${text}\nyoutube: words in the lesson\n`)).toBe(false);
+    expect(saysTheSame(text, withVideo)).toBe(true);
+    expect(saysTheSame(withVideo, withVideo.replace('r4nb2yLy4h4', 'o7z1dYWA9gw'))).toBe(true);
+    expect(saysTheSame(text, withVideo.replace('\n---\n', '\nshort: "o7z1dYWA9gw"\n---\n'))).toBe(true);
+    expect(saysTheSame(text, withVideo.replace('## Objective', '## Objective\n\nNew words.'))).toBe(false);
+    expect(saysTheSame(text, `${text}\nyoutube: words in the lesson\n`)).toBe(false);
+    for (const file of [text, exam.text]) expect(saysTheSame(file, addReviewer(file, 'ana', '2027-01-15'))).toBe(true);
+    expect(saysTheSame(exam.text, exam.text.replace('ask: "', 'ask: "New '))).toBe(false);
   });
   it('never shows the key to the checker that works out the answers', () => {
     const [answers, facts] = firstTasks(unit);
@@ -34,6 +38,11 @@ describe('AI check', () => {
       expect(facts.prompt).toContain(secret);
     }
     expect(answers.prompt).toContain('## Note for the parent or facilitator');
+  });
+  it('looks for the three steps only in mathematics', () => {
+    const steps = /"Do it"/;
+    expect(firstTasks(unit)[2].prompt).not.toMatch(steps);
+    expect(firstTasks({ ...unit, plans: [planOf('put-together')] })[2].prompt).toMatch(steps);
   });
   it('judges easy and hard marks only where an exam has them', () => {
     const marked = (level?: 'easy') => ({ ...unit, exam: { ...unit.exam!, data: { concepts: [{ questions: [{ ...questions[0], level }] }] } } });
@@ -48,6 +57,11 @@ describe('AI check', () => {
     const path = 'src/content/lessons/grade-1/reading-and-literacy/mga-pantig.md';
     const prompt = firstTasks({ id: 'x', plans: [planOf('mga-pantig')], lessons: [read(path)] })[0].prompt;
     expect(prompt).toMatch(/words ball\n```\n\(The child sees a drawing here: .*bola/);
+  });
+  it('describes the pages of a story book in words', () => {
+    const path = 'src/content/lessons/grade-1/reading-and-literature/munting-aklat-miso.md';
+    const prompt = firstTasks({ id: 'x', plans: [planOf('munting-aklat-miso')], lessons: [read(path)] })[0].prompt;
+    expect(prompt).toContain('Pahina 5 shows: Gabi: isang aso');
   });
 
   it('agrees with a right key, and stops a wrong or doubtful one', () => {

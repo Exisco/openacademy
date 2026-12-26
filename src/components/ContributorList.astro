@@ -7,22 +7,22 @@ const { profiles } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'Contributors',
+    title: 'Contributors', helped: 'Helped improve',
     about: 'The people who write and review our lessons and practice exams, and the AI helper that drafts some of them. Open a name to see their work.',
     none: 'The first teacher to publish or review a lesson will be listed on this page.',
-    ask: 'Ask for an invitation', helper: ', our AI helper', drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed',
+    ask: 'Review a lesson', helper: ', our AI helper', drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed',
   },
   fil: {
-    title: 'Mga kontribyutor',
+    title: 'Mga kontribyutor', helped: 'Tumulong magpahusay ng',
     about: 'Ang mga sumusulat at sumusuri ng aming mga aralin at pagsusulit, at ang AI helper na gumagawa ng draft ng ilan sa mga ito. Pumili ng pangalan para makita ang gawa nila.',
     none: 'Ililista sa pahinang ito ang unang gurong maglalathala o susuri ng aralin.',
-    ask: 'Humingi ng imbitasyon', helper: ', ang aming AI helper', drafted: 'Gumawa ng draft ng', wrote: 'Sumulat ng', reviewed: 'Sumuri ng',
+    ask: 'Magsuri ng aralin', helper: ', ang aming AI helper', drafted: 'Gumawa ng draft ng', wrote: 'Sumulat ng', reviewed: 'Sumuri ng',
   },
   ceb: {
-    title: 'Mga kontribyutor',
+    title: 'Mga kontribyutor', helped: 'Mitabang pagpaayo sa',
     about: 'Ang mga nagsulat ug nagsusi sa among mga leksyon ug pasulit, ug ang AI helper nga naghimo sa draft sa pipila niini. Pagpili og ngalan aron makita ang ilang mga buhat.',
     none: 'Ilista niining panida ang unang magtutudlo nga magmantala o magsusi og leksyon.',
-    ask: 'Pangayo og imbitasyon', helper: ', ang among AI helper', drafted: 'Naghimo og draft sa', wrote: 'Nagsulat og', reviewed: 'Nagsusi og',
+    ask: 'Pagsusi og leksyon', helper: ', ang among AI helper', drafted: 'Naghimo og draft sa', wrote: 'Nagsulat og', reviewed: 'Nagsusi og',
   },
 });
 ---
@@ -34,15 +34,16 @@ const words = say({
 </div>
 <div class="container-page py-10 md:py-12">
   {profiles.every((p) => p.person.team || p.person.ai) && (
-    <p class="mb-8 max-w-[60ch] text-body">{words.none} <a class="link" href="/teachers/#request">{words.ask}</a>.</p>
+    <p class="mb-8 max-w-[60ch] text-body">{words.none} <a class="link" href={to('/help-review/')}>{words.ask}</a>.</p>
   )}
   <ul class="divide-y divide-rule border-y border-rule">
-    {profiles.map(({ person, wrote, reviewed }) => (
+    {profiles.map(({ person, wrote, reviewed, helped }) => (
       <li class="grid gap-1 py-4 md:grid-cols-[1fr_1.5fr] md:items-baseline md:gap-6">
         <h2 class:list={["text-title font-semibold", { byline: person.ai }]}>{person.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link inline-block py-1" href={to(person.href)}>{person.name}</a>{person.ai && words.helper}</span></h2>
         <p class="flex flex-wrap gap-x-6 text-small">
           {wrote.length > 0 && <span>{person.ai ? words.drafted : words.wrote} {countWorks(wrote, language)}</span>}
           {reviewed.length > 0 && <span>{words.reviewed} {countWorks(reviewed.map((r) => r.work), language)}</span>}
+          {helped.length > 0 && <span>{words.helped} {countWorks(helped.map((h) => h.work), language)}</span>}
         </p>
       </li>
     ))}

@@ -1,51 +1,69 @@
 ---
-/** One contributor's page: what they wrote, then what they reviewed. */
-import { countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
+/** One contributor's page: what they wrote, what they reviewed, and what they helped improve. */
+import { byOneTeacher, countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
 import { speak } from '../config/language';
 import { getLevel } from '../curriculum/levels';
 import { subjectIn } from '../curriculum/names';
 interface Props { profile: Profile; all: string }
-const { profile: { person, wrote, reviewed }, all } = Astro.props;
+const { profile: { person, wrote, reviewed, helped }, all } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
     exam: ', practice exam', assisted: 'Written with AI assistance. ', draftedByAi: 'Drafted by AI. ',
-    drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed', noneWritten: 'Their first lesson will be listed here.', noneReviewed: 'The first lesson they review will be listed here.',
+    drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed', helped: 'Helped improve',
     all: 'All contributors',
     picture: 'Mulat, a blue tarsier with big yellow eyes, an antenna, a screen on its chest and a pencil',
     mulat: 'Mulat is our AI helper, a computer program. When you see Mulat on a page, AI wrote the draft. Reviewing is a job for teachers, and each page says whether a teacher has checked it. The name is Tagalog for eyes open.',
-    reviewedOn: 'Reviewed on', draftedBy: 'Drafted by', writtenBy: 'Written by', notReviewed: "Ready for a teacher's review.", reviewedBy: 'Reviewed by',
+    reviewedOn: 'Reviewed on', draftedBy: 'Drafted by', writtenBy: 'Written by', notReviewed: "Ready for a teacher's review.", another: "Ready for another teacher's review.", reviewedBy: 'Reviewed by',
+    did: {
+      'asked-for-changes': (date: string) => `Asked for changes on ${date}. They are now made.`,
+      'reported-a-mistake': (date: string) => `Reported a mistake on ${date}. It is now corrected.`,
+      'approved-earlier': (date: string) => `Approved an earlier version on ${date}.`,
+    },
   },
   fil: {
     exam: ', pagsusulit', assisted: 'Isinulat sa tulong ng AI. ', draftedByAi: 'AI ang gumawa ng draft. ',
-    drafted: 'Mga ginawang draft', wrote: 'Mga isinulat', reviewed: 'Mga sinuri', noneWritten: 'Ililista rito ang una niyang aralin.', noneReviewed: 'Ililista rito ang unang aralin na susuriin niya.',
+    drafted: 'Mga ginawang draft', wrote: 'Mga isinulat', reviewed: 'Mga sinuri', helped: 'Mga tinulungang mapahusay',
     all: 'Lahat ng kontribyutor',
     picture: 'Si Mulat, isang asul na tarsier na may malalaking dilaw na mata, antena, screen sa dibdib at lapis',
     mulat: 'Si Mulat ang aming AI helper, isang computer program. Kapag nakita mo si Mulat sa isang pahina, AI ang sumulat ng draft nito. Guro ang sumusuri nito, at sinasabi sa bawat pahina kung nasuri na. Ang ibig sabihin ng pangalan niya ay nakadilat ang mga mata.',
-    reviewedOn: 'Sinuri noong', draftedBy: 'Gumawa ng draft:', writtenBy: 'Sumulat:', notReviewed: 'Handa na para sa pagsusuri ng guro.', reviewedBy: 'Sumuri:',
+    reviewedOn: 'Sinuri noong', draftedBy: 'Gumawa ng draft:', writtenBy: 'Sumulat:', notReviewed: 'Handa na para sa pagsusuri ng guro.', another: 'Handa na para sa pagsusuri ng ibang guro.', reviewedBy: 'Sumuri:',
+    did: {
+      'asked-for-changes': (date: string) => `Humiling ng pagbabago noong ${date}. Nagawa na ito.`,
+      'reported-a-mistake': (date: string) => `Nagsabi ng mali noong ${date}. Naitama na ito.`,
+      'approved-earlier': (date: string) => `Inaprobahan ang naunang bersiyon noong ${date}.`,
+    },
   },
   ceb: {
     exam: ', pasulit', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
-    drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', noneWritten: 'Ilista dinhi ang iyang unang leksyon.', noneReviewed: 'Ilista dinhi ang unang leksyon nga iyang susihon.',
+    drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', helped: 'Mga gitabangan nga mapaayo',
     all: 'Tanang kontribyutor',
     picture: 'Si Mulat, usa ka asul nga tarsier nga adunay dagkong dalag nga mga mata, antena, screen sa dughan ug lapis',
     mulat: 'Si Mulat ang among AI helper, usa ka computer program. Kon makita nimo si Mulat sa usa ka panid, AI ang nagsulat sa draft niini. Magtutudlo ang mosusi niini, ug isulti sa matag panid kon nasusi na ba. Tagalog ang iyang ngalan, ug ang buot ipasabot niini mao ang bukas nga mga mata.',
-    reviewedOn: 'Gisusi niadtong', draftedBy: 'Naghimo sa draft:', writtenBy: 'Nagsulat:', notReviewed: 'Andam na para sa pagsusi sa magtutudlo.', reviewedBy: 'Nagsusi:',
+    reviewedOn: 'Gisusi niadtong', draftedBy: 'Naghimo sa draft:', writtenBy: 'Nagsulat:', notReviewed: 'Andam na para sa pagsusi sa magtutudlo.', another: 'Andam na para sa pagsusi sa laing magtutudlo.', reviewedBy: 'Nagsusi:',
+    did: {
+      'asked-for-changes': (date: string) => `Mihangyo og kausaban niadtong ${date}. Nahimo na kini.`,
+      'reported-a-mistake': (date: string) => `Misulti og sayop niadtong ${date}. Natarong na kini.`,
+      'approved-earlier': (date: string) => `Giaprobahan ang miaging bersiyon niadtong ${date}.`,
+    },
   },
 });
 const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${subjectIn(language, work.subject).name}${work.kind === 'exam' ? words.exam : ''}`;
 const aiUse = { none: '', assisted: words.assisted, drafted: words.draftedByAi };
 const sections = [
   {
-    id: 'wrote', title: person.ai ? words.drafted : words.wrote, none: words.noneWritten, count: countWorks(wrote, language),
-    rows: wrote.map((work) => ({ work, date: undefined })),
+    id: 'wrote', title: person.ai ? words.drafted : words.wrote, count: countWorks(wrote, language),
+    rows: wrote.map((work) => ({ work, date: undefined, did: undefined })),
   },
   {
-    id: 'reviewed', title: words.reviewed, none: words.noneReviewed, count: countWorks(reviewed.map((r) => r.work), language),
-    rows: reviewed,
+    id: 'reviewed', title: words.reviewed, count: countWorks(reviewed.map((r) => r.work), language),
+    rows: reviewed.map((r) => ({ ...r, did: undefined })),
   },
-  // A team or the AI only writes, so it gets no empty list of reviews.
-].filter((s) => s.rows.length || !(person.team || person.ai));
+  {
+    id: 'helped', title: words.helped, count: countWorks(helped.map((h) => h.work), language),
+    rows: helped,
+  },
+].filter((s) => s.rows.length);
 ---
 <div class="masthead py-10!">
   <div class="container-page">
@@ -57,34 +75,37 @@ const sections = [
         <p class="masthead-lede mt-0!">{words.mulat}</p>
       </div>
     )}
+    {!person.ai && sections.length > 1 && (
+      <ul class="mt-4 flex flex-wrap gap-x-6 text-body">
+        {sections.map(({ id, title, count }) => <li><a class="link inline-block py-1" href={`#${id}-title`}>{title}</a>: {count}</li>)}
+      </ul>
+    )}
   </div>
 </div>
-{sections.map(({ id, title, none, count, rows }) => (
+{sections.map(({ id, title, count, rows }) => (
   <section aria-labelledby={`${id}-title`} class="border-t border-rule py-10 md:py-12">
     <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
       <div>
         <h2 id={`${id}-title`} class="text-section font-semibold">{title}</h2>
-        {count && <p class="mt-1 text-small text-ink-3">{count}</p>}
+        <p class="mt-1 text-small text-ink-3">{count}</p>
       </div>
-      {rows.length === 0 ? <p class="text-body">{none}</p> : (
-        <ul class="divide-y divide-rule border-y border-rule">
-          {rows.map(({ work, date }) => (
-            <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
-              <div>
-                <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={to(work.href)}>{work.title}</a></h3>
-                <p class="text-ui text-ink-3">{place(work)}</p>
-              </div>
-              <p class="text-small md:pt-1.5">
-                {date ? (
-                  <>{words.reviewedOn} <time datetime={isoDate(date)}>{longDate(date, language)}</time>. {work.author.ai ? words.draftedBy : words.writtenBy} <a class="link" href={to(work.author.href)}>{work.author.name}</a>.</>
-                ) : (
-                  <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? words.notReviewed : <>{words.reviewedBy} {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={to(r.person.href)}>{r.person.name}</a></>)}.</>}</>
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul class="divide-y divide-rule border-y border-rule">
+        {rows.map(({ work, date, did }) => (
+          <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
+            <div>
+              <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={to(work.href)}>{work.title}</a></h3>
+              <p class="text-ui text-ink-3">{place(work)}</p>
+            </div>
+            <p class="text-small md:pt-1.5">
+              {did ? words.did[did](longDate(date, language)) : date ? (
+                <>{words.reviewedOn} <time datetime={isoDate(date)}>{longDate(date, language)}</time>. {work.author.ai ? words.draftedBy : words.writtenBy} <a class="link" href={to(work.author.href)}>{work.author.name}</a>.</>
+              ) : (
+                <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? (byOneTeacher(work.author) ? words.another : words.notReviewed) : <>{words.reviewedBy} {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={to(r.person.href)}>{r.person.name}</a></>)}.</>}</>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 ))}

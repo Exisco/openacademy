@@ -1,4 +1,4 @@
-// Uploads a lesson's video to YouTube and names it in the lesson. README.md has the setup, under "Add a video to a lesson".
+// Uploads a lesson's video to YouTube and names it in the lesson. docs/MAINTAINING.md has the setup, under "Upload a lesson video".
 // The sign-in is kept outside this repository, in a file that only you can read.
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
@@ -9,19 +9,26 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, lessonFile, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
+import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
 const help = `npm run video -- <command>
 
-  login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see README.md
+  login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
+  next [<how many>]          List the lessons that should get a video next
+  make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
+                             Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
-  upload <lesson> <video>    Upload a video as unlisted and made for kids, and add it to the lesson
+  short <lesson> <js>        Make the lesson's Short from a puzzle: see scripts/short. Needs ffmpeg, and Khan Explainer in KHAN_EXPLAINER
+  upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
+  publish <lesson>           Make the lesson's video and Short public
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
-  show <lesson>              Show the title and description that the video would get. Uploads nothing
+  show <lesson>              Show the titles and descriptions that the video and Short would get. Uploads nothing
 
-For example: npm run video -- upload which-has-more ~/Movies/which-has-more.mp4`;
+For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4`;
 
 const liveSite = 'https://openacademy.ian-09e.workers.dev';
 // site.ts needs Vite, which plain Node doesn't have, so read the name as text.
@@ -39,7 +46,54 @@ function readLesson(id) {
   if (!existsSync(path)) throw new Stop(`The lesson "${id}" isn't written yet.`);
   const text = readFileSync(path, 'utf8');
   const body = text.slice(text.indexOf('\n---', 3) + 4);
-  return { path, text, details: describeVideo(id, parseParts(body).objective, liveSite, siteName) };
+  return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, liveSite, siteName, kind) };
+}
+
+const names = { youtube: 'video', short: 'Short' };
+
+/** Whether a file is a lesson's video or its Short, from its shape. */
+function kindOfFile(file) {
+  if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
+  const asked = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', file], { encoding: 'utf8' });
+  if (asked.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
+  const { streams: [picture] = [], format } = JSON.parse(asked.stdout || '{}');
+  if (!picture) throw new Stop(`${file} isn't a video.`);
+  return kindOf(picture.width, picture.height, Number(format.duration));
+}
+
+const read = (path) => readFileSync(path, 'utf8');
+
+function ffmpeg(problem, ...options) {
+  const made = spawnSync('ffmpeg', ['-v', 'error', ...options], { encoding: 'utf8' });
+  if (made.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
+  if (made.status !== 0) throw new Stop(`ffmpeg ${problem}: ${made.stderr}`);
+}
+
+/** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
+function render(id, name, scene) {
+  const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
+  if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
+  // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
+  const work = join(tmpdir(), 'openacademy-videos', id);
+  mkdirSync(work, { recursive: true });
+  writeFileSync(join(work, `${name}.js`), scene);
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
+  if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
+  console.log(made.stdout);
+  return { video: join(work, `${name}.mp4`), printed: made.stdout };
+}
+
+/** Puts Mulat in the corner. Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar. */
+function addWatermark(file, copy) {
+  const place = '[1]format=rgba,colorchannelmixer=aa=0.7[mark];[0][mark]overlay=W-w-40:H-h-80,format=yuv420p';
+  ffmpeg("couldn't add the watermark", '-y', '-i', file, '-i', 'scripts/video-watermark.png', '-filter_complex', place, '-c:v', 'libx264', '-crf', '16', '-c:a', 'copy', '-movflags', '+faststart', copy);
+}
+
+/** The size, length and average volume of a video. */
+function measure(file) {
+  const { streams: [{ width, height }], format } = JSON.parse(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', file], { encoding: 'utf8' }).stdout);
+  const heard = spawnSync('ffmpeg', ['-i', file, '-vn', '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  return { width, height, seconds: Number(format.duration), volume: Number(heard.match(/mean_volume: (-?[\d.]+)/)?.[1]) };
 }
 
 async function signedIn() {
@@ -88,15 +142,71 @@ const commands = {
 
   watermark(file) {
     if (!file) throw new Stop('Name the video file.');
-    if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
+    if (kindOfFile(file) === 'short') throw new Stop('A Short needs no watermark, because Mulat is already in it.');
     const copy = `${file.slice(0, file.length - extname(file).length)}-watermark.mp4`;
     if (existsSync(copy)) throw new Stop(`${copy} is already there. Move it away first.`);
-    // Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar.
-    const place = '[1]format=rgba,colorchannelmixer=aa=0.7[mark];[0][mark]overlay=W-w-40:H-h-80,format=yuv420p';
-    const made = spawnSync('ffmpeg', ['-v', 'error', '-n', '-i', file, '-i', 'scripts/video-watermark.png', '-filter_complex', place, '-c:v', 'libx264', '-crf', '16', '-c:a', 'copy', '-movflags', '+faststart', copy], { encoding: 'utf8' });
-    if (made.error?.code === 'ENOENT') throw new Stop('This needs ffmpeg. On a Mac: brew install ffmpeg');
-    if (made.status !== 0) throw new Stop(`ffmpeg couldn't add the watermark: ${made.stderr}`);
+    addWatermark(file, copy);
     console.log(`Saved ${copy}`);
+  },
+
+  short(id, file) {
+    if (!id || !file) throw new Stop('Name the lesson and the file with the puzzle. scripts/short has examples.');
+    readLesson(id);
+    if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
+    const short = resolve(`${id}-short.mp4`);
+    const { video, printed } = render(id, 'short', shortScene(id, {
+      kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
+      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName,
+    }));
+    const { ticks, chime } = soundTimes(printed);
+    const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
+    const sounds = [
+      'aevalsrc=0.22*sin(2*PI*880*t)*exp(-28*t):d=0.3:s=48000,asplit=3[x][y][z]',
+      ...ticks.map((time, i) => `[${'xyz'[i]}]${at(time)}[tick${i}]`),
+      `aevalsrc=0.14*(sin(2*PI*1047*t)+sin(2*PI*1568*t))*exp(-5*t):d=0.9:s=48000,${at(chime)}[chime]`,
+      '[0:a]aformat=sample_rates=48000:channel_layouts=mono[voice]',
+      '[voice][tick0][tick1][tick2][chime]amix=inputs=5:normalize=0:duration=first,alimiter=limit=0.95[sound]',
+    ].join(';');
+    ffmpeg("couldn't add the sounds", '-y', '-i', video, '-filter_complex', sounds, '-map', '0:v', '-map', '[sound]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', short);
+    console.log(`Saved ${short}`);
+    return printed;
+  },
+
+  next(many = '3') {
+    const lesson = (plan) => existsSync(lessonFile(plan)) && readFileSync(lessonFile(plan), 'utf8');
+    const queue = videoQueue(lesson, (plan) => hasVideo(lesson(plan)));
+    console.log(`${queue.length} lessons in English have no video yet. Next:`);
+    for (const plan of queue.slice(0, Number(many))) console.log(`- ${plan.id}, "${plan.title}": ${lessonFile(plan)}`);
+  },
+
+  make(id) {
+    if (!id) throw new Stop('Name the lesson.');
+    readLesson(id);
+    checkVoice(id);
+    const files = { full: `scripts/full/${id}.js`, short: `scripts/short/${id}.js`, thumbnail: `scripts/thumbnail/${id}.html` };
+    const missing = Object.values(files).filter((file) => !existsSync(file));
+    if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
+    const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
+
+    const full = render(id, 'full', `${read('scripts/full/kit.js')}\n${read(files.full)}`);
+    addWatermark(full.video, video);
+    console.log(`Saved ${video}`);
+    const shortPrinted = commands.short(id, files.short);
+    commands.thumbnail(id, files.thumbnail);
+
+    // Khan Explainer keeps a picture of the board after each line, beside its sheet.
+    const boards = (printed) => join(dirname(printed.match(/^sheet (.*)$/m)[1]), 'b%03d.jpg');
+    const lines = full.printed.match(/^beat /gm).length;
+    ffmpeg("couldn't make the picture to check", '-y', '-i', boards(full.printed), '-vf', `scale=480:-1,tile=4x${Math.ceil(lines / 4)}:padding=6:color=white`, '-frames:v', '1', resolve(`${id}-check-video.jpg`));
+    ffmpeg("couldn't make the picture to check", '-y', '-i', boards(shortPrinted), '-i', resolve(`${id}-thumbnail.png`), '-filter_complex',
+      '[0]scale=240:-1,tile=8x1[short];[1]split[a][b];[a]scale=1152:-1[big];[b]scale=168:-1,pad=768:648:300:276[small];[big][small]hstack[thumb];[short][thumb]vstack', '-frames:v', '1', resolve(`${id}-check-short.jpg`));
+
+    const problems = [
+      ...problemsOf('youtube', full.printed, measure(video)).map((problem) => `Video: ${problem}`),
+      ...problemsOf('short', shortPrinted, measure(short)).map((problem) => `Short: ${problem}`),
+    ];
+    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
+    console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
   },
 
   thumbnail(id, file) {
@@ -130,25 +240,44 @@ const commands = {
     console.log(`Done: https://youtu.be/${video} has the new thumbnail. YouTube may show the old one for a while.`);
   },
 
-  async upload(id, file) {
-    if (!id || !file) throw new Stop('Name the lesson and the video file.');
+  async upload(id, ...files) {
+    if (!id || files.length < 1 || files.length > 2) throw new Stop('Name the lesson, and the video, its Short or both.');
     const lesson = readLesson(id);
-    if (hasVideo(lesson.text)) throw new Stop(`${lesson.path} already names a video. Remove its "youtube" line first if you want to replace it.`);
-    if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
-    show(lesson.details);
+    const videos = files.map((file) => ({ file, kind: kindOfFile(file) }));
+    // Everything is checked before the first upload, because nothing here can delete a video.
+    if (videos.length === 2 && videos[0].kind === videos[1].kind) throw new Stop(`Both files are a ${names[videos[0].kind]}. A Short is upright, and the other video is wide.`);
+    for (const { kind } of videos) if (hasVideo(lesson.text, kind)) throw new Stop(`${lesson.path} already names a ${names[kind]}. Remove its "${kind}" line first if you want to replace it.`);
+    for (const { kind } of videos) show(lesson.details(kind));
     const access = await signedIn();
     console.log(`Uploading to ${await checkChannel(access)}...`);
-    const video = await uploadVideo(new Uint8Array(readFileSync(file)), lesson.details, access);
-    // Said first, so the address isn't lost if the lesson can't be changed.
-    console.log(`Uploaded: https://youtu.be/${video.id}`);
-    writeFileSync(lesson.path, addVideo(lesson.text, video.id));
-    console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
-    if (video.privacy !== 'unlisted' || video.madeForKids !== true)
-      console.log(`Check the video in YouTube Studio: it should be unlisted and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+    for (const { file, kind } of videos) {
+      const video = await uploadVideo(new Uint8Array(readFileSync(file)), lesson.details(kind), access);
+      // Said first, so the address isn't lost if the lesson can't be changed.
+      console.log(`Uploaded the ${names[kind]}: https://youtu.be/${video.id}`);
+      lesson.text = addVideo(lesson.text, video.id, kind);
+      writeFileSync(lesson.path, lesson.text);
+      console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
+      if (video.privacy !== 'unlisted' || video.madeForKids !== true)
+        console.log(`Check it in YouTube Studio: it should be unlisted and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+    }
+  },
+
+  async publish(id) {
+    if (!id) throw new Stop('Name the lesson.');
+    const { path, text } = readLesson(id);
+    const videos = Object.keys(names).flatMap((kind) => videoOf(text, kind) ?? []);
+    if (videos.length === 0) throw new Stop(`${path} names no video or Short.`);
+    const access = await signedIn();
+    await checkChannel(access);
+    for (const video of videos) {
+      await publishVideo(video, access);
+      console.log(`Public now: https://youtu.be/${video}`);
+    }
   },
 
   show(id) {
-    show(readLesson(id).details);
+    const { details } = readLesson(id);
+    for (const kind of Object.keys(names)) show(details(kind));
   },
 };
 

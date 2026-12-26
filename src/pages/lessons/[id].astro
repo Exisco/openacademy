@@ -1,6 +1,6 @@
 ---
+import '../../styles/book.css';
 import Base from '../../layouts/Base.astro';
-import Contribute from '../../components/Contribute.astro';
 import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
@@ -8,6 +8,7 @@ import LessonVideo from '../../components/LessonVideo.astro';
 import Listen from '../../components/Listen.astro';
 import { speak } from '../../config/language';
 import { plannedLessons } from '../../curriculum/catalogue';
+import { fullBooks } from '../../curriculum/full-books';
 import { basisIn, competencyLanguage, languageIn, scienceIdeaIn, subjectIn } from '../../curriculum/names';
 import { getLevel, headingsFor, type PartKey } from '../../curriculum/levels';
 import { isDemo, site } from '../../config/site';
@@ -16,6 +17,7 @@ import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
+import { lessonFormUrl } from '../../review/issues';
 
 export async function getStaticPaths() {
   const lessons = await getLessons();
@@ -33,13 +35,18 @@ const level = getLevel(plan.level);
 const { language, to, say } = speak(Astro.url);
 const subject = subjectIn(language, plan.subject);
 const page = say({
-  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', print: 'Print this lesson' },
-  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', print: 'I-print ang araling ito' },
-  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', print: 'I-print kining leksyona' },
+  en: { minutes: 'minutes', about: 'About this lesson', ai: 'AI use', curriculum: 'Curriculum', science: 'Science idea', book: 'Full book, for parents and teachers', needs: 'Free on Project Gutenberg. It needs internet.', ours: 'We added this. DepEd starts Science as a subject in Grade 3.', story: 'Print only the story', print: 'Print this lesson', mistake: 'Report a mistake', review: 'Review this lesson as a teacher', account: 'Both use GitHub, with a free account.' },
+  fil: { minutes: 'minuto', about: 'Tungkol sa araling ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', science: 'Ideya sa agham', book: 'Buong aklat, para sa magulang at guro', needs: 'Libre sa Project Gutenberg. Kailangan ng internet.', ours: 'Kami ang nagdagdag nito. Sa Grade 3 nagsisimula ang Agham bilang asignatura sa DepEd.', story: 'I-print ang kuwento lang', print: 'I-print ang araling ito', mistake: 'Magsabi ng mali', review: 'Suriin ang araling ito bilang guro', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.' },
+  ceb: { minutes: 'ka minuto', about: 'Mahitungod niining leksyona', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', science: 'Ideya sa siyensya', book: 'Tibuok libro, para sa ginikanan ug magtutudlo', needs: 'Libre sa Project Gutenberg. Nagkinahanglan og internet.', ours: 'Kami ang nagdugang niini. Sa Grade 3 magsugod ang Siyensya isip asignatura sa DepEd.', story: 'I-print ang istorya lang', print: 'I-print kining leksyona', mistake: 'Isulti ang sayop', review: 'Susiha kining leksyona isip magtutudlo', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
 });
+const fullBook = fullBooks[plan.id];
 const scienceIdea = scienceIdeaIn(language, plan.id);
 const headings = headingsFor(level.reading, plan.language);
 const html = (key: PartKey) => renderLessonText(parts[key], plan.language);
+/** A mathematics lesson starts with real things, so its video, which starts at the drawing, waits until after "1. Do it". */
+const videoAt = Math.max(0, parts.explanation.search(/^### 2\. Draw it$/m));
+const beforeVideo = renderLessonText(parts.explanation.slice(0, videoAt), plan.language);
+const afterVideo = renderLessonText(parts.explanation.slice(videoAt), plan.language);
 const body: PartKey[] = ['objective', 'priorKnowledge', 'explanation', 'workedExamples', 'practice', 'selfCheck'];
 const ui = plan.language === 'fil'
   ? { show: 'Ipakita ang mga sagot', next: 'Susunod na aralin', full: 'Buong pahina', steps: 'Isa-isang hakbang', choose: 'Paano mo gustong magbasa?', forward: 'Susunod', back: 'Bumalik', step: 'Hakbang', of: 'sa', done: 'Tapos na! Ang galing mo!', close: 'Isara', again: 'Ulitin', closeTo: 'bumalik sa buong pahina', noVoice: 'Kailangan ng device na ito ng boses na Filipino para mabasa nang malakas ang aralin.', install: 'Kung Ingles ang boses na naririnig mo, kailangang i-install ang boses na Filipino sa settings ng telepono.', failed: 'Huminto ang pagbasa nang malakas. Subukan ulit.' }
@@ -72,7 +79,9 @@ const reviewed = facts.review.status === 'approved';
       </div>
       <div class="lesson-scroll" id="step-scroll">
       {body.map((key) => (
-        <section class="lesson-part" data-step><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube && <LessonVideo id={facts.youtube} title={plan.title} language={plan.language} />}<div class="lesson-text" set:html={html(key)} /></section>
+        <section class="lesson-part" data-step data-examples={key === 'workedExamples' ? '' : undefined}><div class="lesson-head"><h2 tabindex="-1">{headings[key]}</h2><Listen language={plan.language} /></div>{key === 'explanation' && facts.youtube
+          ? <div class="lesson-text"><Fragment set:html={beforeVideo} /><LessonVideo id={facts.youtube} title={plan.title} language={plan.language} /><Fragment set:html={afterVideo} /></div>
+          : <div class="lesson-text" set:html={html(key)} />}</section>
       ))}
       <section class="lesson-part" data-step>
         <div class="lesson-head"><h2 tabindex="-1">{headings.answerKey}</h2><Listen language={plan.language} /></div>
@@ -85,9 +94,9 @@ const reviewed = facts.review.status === 'approved';
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
       </div>
       <div class="lesson-move no-print">
-        <button type="button" id="step-back" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
+        <button type="button" id="step-back" aria-keyshortcuts="ArrowLeft" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>
         <button type="button" id="step-again" class="btn btn-ghost" hidden>{ui.again}</button>
-        <button type="button" id="step-next" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
+        <button type="button" id="step-next" aria-keyshortcuts="ArrowRight" class="btn">{ui.forward}<Icon name="arrow-right" /></button>
         <button type="button" id="step-done" class="btn" hidden>{ui.close}</button>
       </div>
     </div>
@@ -101,12 +110,18 @@ const reviewed = facts.review.status === 'approved';
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
       <CreditRows {...named} />
-      <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, language)}</dd></div>
+      <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, named.author, language)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd><span lang={competencyLanguage(plan)}>{plan.competency.text}</span> <span class="text-ink-3">{basisIn(language, plan)}</span></dd></div>
       {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}
+      {fullBook && <div class="record-row"><dt class="label">{page.book}</dt><dd><span lang="en"><a class="link" href={fullBook.url} rel="noopener">{fullBook.title}</a>, {fullBook.note}.</span> <span class="text-ink-3">{page.needs}</span></dd></div>}
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
-    <Contribute compact level={level} />
+    {!isDemo && html('explanation').includes('class="book"') && <button class="no-print btn btn-ghost mt-3" type="button" id="print-story"><Icon name="book" />{page.story}</button>}
+    <p class="no-print mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
+      <a class="link" href={lessonFormUrl('mistake', plan)}>{page.mistake}</a>
+      <a class="link" href={to(`/review-lessons/#${plan.id}`)}>{page.review}</a>
+      <span>{page.account}</span>
+    </p>
     </div>
   </article>
 </Base>

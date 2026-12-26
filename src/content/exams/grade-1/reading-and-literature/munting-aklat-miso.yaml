@@ -1,0 +1,117 @@
+plan: munting-aklat-miso
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsamahin ang mga tunog"
+    questions:
+      - ask: "Pagsamahin ang mga tunog: /o/ /s/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["aso", "oso", "isa"]
+        answer: "oso"
+        why: "o-so ... oso."
+      - ask: "Pagsamahin ang mga tunog: /a/ /s/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["aso", "oso", "amo"]
+        answer: "aso"
+        why: "a-so ... aso."
+      - ask: "Pagsamahin ang mga tunog: /i/ /s/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["misa", "aso", "isa"]
+        answer: "isa"
+        why: "i-sa ... isa."
+      - ask: "Pagsamahin ang mga tunog: /a/ /m/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["amo", "sama", "ama"]
+        answer: "ama"
+        why: "a-ma ... ama."
+      - ask: "Pagsamahin ang mga tunog: /s/ /a/ /m/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["masa", "sama", "ama"]
+        answer: "sama"
+        why: "sa-ma ... sama."
+      - ask: "Pagsamahin ang mga tunog: /m/ /a/ /a/ /m/ /o/. Ano ang salita?"
+        level: hard
+        choices: ["maamo", "amo", "maasim"]
+        answer: "maamo"
+        why: "ma-a-mo ... maamo."
+      - ask: "Pagsamahin ang mga tunog: /m/ /a/ /i/ /s/. Ano ang salita?"
+        level: hard
+        choices: ["misa", "mais", "masa"]
+        answer: "mais"
+        why: "ma-is ... mais."
+      - ask: "Pagsamahin ang mga tunog: /s/ /a/ /s/ /a/ /m/ /a/. Ano ang salita?"
+        level: hard
+        choices: ["sama", "masama", "sasama"]
+        answer: "sasama"
+        why: "sa-sa-ma ... sasama."
+      - ask: "Ang salita ay **oso**. Palitan ng /a/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["aso", "isa", "amo"]
+        answer: "aso"
+        why: "Nawala ang /o/ sa una. /a/ /s/ /o/ ... aso."
+      - ask: "Ang salita ay **misa**. Palitan ng /a/ ang tunog na /i/. Ano ang bagong salita?"
+        level: hard
+        choices: ["masa", "mais", "sama"]
+        answer: "masa"
+        why: "/m/ /a/ /s/ /a/ ... masa."
+  - name: "Ang munting aklat"
+    questions:
+      - ask: "Sino ang sumigaw ng \"Oso! Oso!\"?"
+        level: easy
+        choices: ["si Sami", "si Ama", "si Omi"]
+        answer: "si Omi"
+        why: "Si Omi ang nakakita ng malaking anino, kaya siya ang sumigaw."
+      - ask: "Ano ang isinigaw ni Omi?"
+        level: easy
+        choices: ["\"Isa! Isa!\"", "\"Oso! Oso!\"", "\"Mais! Mais!\""]
+        answer: "\"Oso! Oso!\""
+        why: "Sabi sa aklat: \"Oso! Oso!\""
+      - ask: "Ano si Miso?"
+        level: easy
+        choices: ["aso", "oso", "pusa"]
+        answer: "aso"
+        why: "Sabi sa aklat: \"Aso si Miso.\""
+      - ask: "Ano ang sabi ni Omi kay Miso?"
+        level: easy
+        choices: ["\"Isa, Miso!\"", "\"Sama, Miso!\"", "\"Oo, Miso!\""]
+        answer: "\"Sama, Miso!\""
+        why: "Sabi sa aklat: \"Sama, Miso!\""
+      - ask: "Aling salita ang tungkol kay Miso?"
+        level: easy
+        choices: ["maasim", "masama", "maamo"]
+        answer: "maamo"
+        why: "Sabi sa aklat: \"Maamo si Miso.\""
+      - ask: "Ano ang akala ni Omi na nakita niya?"
+        level: hard
+        choices: ["aso", "mais", "oso"]
+        answer: "oso"
+        why: "Sumigaw siya ng \"Oso! Oso!\" Si Miso pala iyon."
+      - ask: "Alin ang nauna sa aklat?"
+        level: hard
+        choices: ["\"Oso! Oso!\"", "\"Sama, Miso!\"", "\"Sasama si Miso.\""]
+        answer: "\"Oso! Oso!\""
+        why: "Sumigaw muna si Omi ng \"Oso! Oso!\" Nasa huli ang dalawa."
+      - ask: "Ano ang sabi sa dulo ng aklat?"
+        level: easy
+        choices: ["Aalis ang oso", "Sasama si Miso", "Matutulog si Omi"]
+        answer: "Sasama si Miso"
+        why: "Sabi sa huling pahina: \"Sasama si Miso.\""
+      - ask: "Akala ni Omi, may oso. Paano niya nalamang hindi pala ito oso?"
+        level: hard
+        choices: ["Nakita niyang si Miso ito", "Umalis na ang oso", "May dala siyang mais"]
+        answer: "Nakita niyang si Miso ito"
+        why: "Hindi pala ito oso. Si Miso ito, at maamo siya."
+      - ask: "Bakit sinabi ni Omi ang \"Sama, Miso!\"?"
+        level: hard
+        choices: ["Takot siya kay Miso", "Gusto niyang matulog", "Gusto niyang kasama si Miso"]
+        answer: "Gusto niyang kasama si Miso"
+        why: "Alaga ni Omi si Miso, at maamo ito. Gusto niya itong isama."
+      - ask: "Alin ang tamang ayos ng kuwento?"
+        level: hard
+        choices: ["Sumama si Miso, saka sumigaw si Omi", "Nakilala ni Omi si Miso, saka sumigaw si Omi", "Sumigaw si Omi, saka niya nakilala si Miso"]
+        answer: "Sumigaw si Omi, saka niya nakilala si Miso"
+        why: "Akala muna ni Omi ay may oso. Pagkatapos, nakita niyang si Miso ito."

@@ -1,0 +1,153 @@
+---
+/**
+ * Where teachers review lessons, laid out like an inbox: the list, the lesson, and their answers. The script
+ * (src/review/inbox.ts) fills it. The guide to it, for people new to GitHub, is /help-review/.
+ */
+import '../styles/book.css';
+import '../styles/inbox.css';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { speak } from '../config/language';
+import { checklist } from '../review/checklist';
+import { longestChanges } from '../review/issues';
+
+const { language, to, say } = speak(Astro.url);
+const { areas, results } = checklist[language];
+const [approve, back, stop] = results;
+const words = say({
+  en: {
+    title: 'Lessons to review', description: 'Choose a lesson, read it with its exam, and send us your review.',
+    new: 'New here?', guide: 'See how reviewing works', find: 'Find a lesson', grade: 'Grade', allGrades: 'All grades', subject: 'Subject', allSubjects: 'All subjects', more: 'Show more',
+    script: 'This page needs JavaScript. You can still open any lesson from our subjects page.', subjects: 'See all subjects',
+    empty: 'Choose a lesson from the list to read it here.', all: 'All lessons', show: 'What to show', lesson: 'Lesson', exam: 'Exam', review: 'My review', full: 'Open the page children use',
+    before: 'Checklist', beforeText: 'Check the lesson and the exam against these six areas.', mustPass: 'Must pass',
+    lessonResult: 'Your result for the lesson', examResult: 'Your result for the exam', skip: 'I checked only the lesson',
+    changes: 'What needs to change?', optional: '(optional)', changesHint: `Say where it is, what is wrong and what it should say. Up to ${longestChanges.toLocaleString('en')} characters.`,
+    name: 'The name to show if you approve', nameHint: 'It can be a pen name.',
+    public: 'Reviews are public. Leave out your school, phone number and email, and never name a child.',
+    send: 'Send my review', sendHint: 'GitHub opens with your answers filled in. You need a free account.', clear: 'Clear my answers',
+    sent: 'One more step on GitHub', sentText: 'Your answers are in the new tab. Tick the box at the end, then press the green "Create" button.', again: 'Open it again', next: 'Review the next lesson',
+  },
+  fil: {
+    title: 'Mga araling susuriin', description: 'Pumili ng aralin, basahin ito kasama ang pagsusulit, at ipadala sa amin ang pagsusuri mo.',
+    new: 'Bago ka ba rito?', guide: 'Tingnan kung paano magsuri', find: 'Maghanap ng aralin', grade: 'Grade', allGrades: 'Mga grade', subject: 'Asignatura', allSubjects: 'Asignatura', more: 'Magpakita pa',
+    script: 'Kailangan ng JavaScript ng pahinang ito. Mabubuksan mo pa rin ang bawat aralin mula sa pahina ng mga asignatura.', subjects: 'Tingnan ang lahat ng asignatura',
+    empty: 'Pumili ng aralin sa listahan para mabasa ito rito.', all: 'Lahat ng aralin', show: 'Ang ipapakita', lesson: 'Aralin', exam: 'Pagsusulit', review: 'Pagsusuri ko', full: 'Buksan ang pahinang ginagamit ng mga bata',
+    before: 'Checklist', beforeText: 'Suriin ang aralin at ang pagsusulit gamit ang anim na bahaging ito.', mustPass: 'Dapat pasado',
+    lessonResult: 'Ang resulta mo para sa aralin', examResult: 'Ang resulta mo para sa pagsusulit', skip: 'Aralin lang ang sinuri ko',
+    changes: 'Ano ang kailangang baguhin?', optional: '(opsyonal)', changesHint: `Sabihin kung nasaan ito, ano ang mali at ano ang dapat na nakasulat. Hanggang ${longestChanges.toLocaleString('en')} karakter.`,
+    name: 'Ang pangalang ipapakita kung aaprobahan mo', nameHint: 'Puwedeng sagisag-panulat.',
+    public: 'Bukas sa lahat ang mga pagsusuri. Huwag ilagay ang iyong paaralan, numero ng telepono at email, at huwag kailanman banggitin ang pangalan ng bata.',
+    send: 'Ipadala ang pagsusuri ko', sendHint: 'Magbubukas ang GitHub at nakalagay na roon ang mga sagot mo. Kailangan mo ng libreng account.', clear: 'Burahin ang mga sagot ko',
+    sent: 'Isang hakbang na lang sa GitHub', sentText: 'Nasa bagong tab ang mga sagot mo. Lagyan ng tsek ang kahon sa dulo, saka pindutin ang berdeng "Create".', again: 'Buksan ulit', next: 'Suriin ang susunod na aralin',
+  },
+  ceb: {
+    title: 'Mga leksyon nga susihon', description: 'Pagpili og leksyon, basaha kini uban sa pasulit, ug ipadala kanamo ang imong pagsusi.',
+    new: 'Bag-o ka ba dinhi?', guide: 'Tan-awa giunsa pagsusi', find: 'Pangita og leksyon', grade: 'Grade', allGrades: 'Mga grade', subject: 'Asignatura', allSubjects: 'Asignatura', more: 'Pagpakita pa',
+    script: 'Kinahanglan og JavaScript kining panid. Maablihan gihapon nimo ang matag leksyon gikan sa panid sa mga asignatura.', subjects: 'Tan-awa ang tanang asignatura',
+    empty: 'Pagpili og leksyon sa lista aron mabasa kini dinhi.', all: 'Tanang leksyon', show: 'Unsay ipakita', lesson: 'Leksyon', exam: 'Pasulit', review: 'Akong pagsusi', full: 'Ablihi ang panid nga gigamit sa mga bata',
+    before: 'Checklist', beforeText: 'Susiha ang leksyon ug ang pasulit gamit kining unom ka bahin.', mustPass: 'Kinahanglang pasado',
+    lessonResult: 'Ang imong resulta para sa leksyon', examResult: 'Ang imong resulta para sa pasulit', skip: 'Leksyon ra ang akong gisusi',
+    changes: 'Unsa ang kinahanglang usbon?', optional: '(opsyonal)', changesHint: `Isulti kon asa kini, unsa ang sayop ug unsa ang angay nga nakasulat. Hangtod sa ${longestChanges.toLocaleString('en')} ka karakter.`,
+    name: 'Ang ngalan nga ipakita kon imong aprobahan', nameHint: 'Mahimong alyas.',
+    public: 'Abli sa tanan ang mga pagsusi. Ayaw ibutang ang imong eskwelahan, numero sa telepono ug email, ug ayaw gayod hinganli ang bata.',
+    send: 'Ipadala ang akong pagsusi', sendHint: 'Moabli ang GitHub ug nakabutang na didto ang imong mga tubag. Kinahanglan nimo og libre nga account.', clear: 'Papasa ang akong mga tubag',
+    sent: 'Usa na lang ka lakang sa GitHub', sentText: 'Naa sa bag-ong tab ang imong mga tubag. Butangi og tsek ang kahon sa katapusan, dayon pislita ang berde nga "Create".', again: 'Ablihi pag-usab', next: 'Susiha ang sunod nga leksyon',
+  },
+});
+const choices = [['approve', ...approve], ['back', ...back], ['stop', ...stop]];
+---
+<Base title={words.title} description={words.description}>
+  <div class="container-page py-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h1 class="text-section font-semibold">{words.title}</h1>
+      <p class="text-ui">{words.new} <a class="link" href={to('/help-review/')}>{words.guide}</a></p>
+    </div>
+    <noscript><p class="mt-4 text-body">{words.script} <a class="link" href={to('/subjects/')}>{words.subjects}</a></p></noscript>
+
+    <div class="inbox" id="inbox" data-view="list" data-show="preview">
+      <section class="inbox-side" aria-label={words.title}>
+        <div class="inbox-filters">
+          <input class="input" type="search" id="inbox-search" aria-label={words.find} placeholder={words.find} autocomplete="off" maxlength="80" />
+          <select class="select" id="inbox-grade" aria-label={words.grade}><option value="">{words.allGrades}</option></select>
+          <select class="select" id="inbox-subject" aria-label={words.subject}><option value="">{words.allSubjects}</option></select>
+          <p class="text-ui text-ink-3" id="inbox-status" role="status"></p>
+        </div>
+        <div class="inbox-scroll">
+          <ul id="inbox-list"></ul>
+          <button type="button" class="btn btn-ghost m-4" id="inbox-more" hidden>{words.more}</button>
+        </div>
+      </section>
+
+      <section class="inbox-reader" aria-labelledby="inbox-title">
+        <p class="inbox-empty" id="inbox-empty"><Icon name="book" class="size-8" />{words.empty}</p>
+        <div class="contents" id="inbox-open" hidden>
+          <div class="inbox-head">
+            <a class="inbox-back" href="#"><Icon name="arrow-left" />{words.all}</a>
+            <h2 id="inbox-title" tabindex="-1"></h2>
+            <p class="text-ui text-ink-3" id="inbox-place"></p>
+          </div>
+          <div class="inbox-tabs" role="group" aria-label={words.show}>
+            <button type="button" data-tab="lesson" aria-pressed="true">{words.lesson}</button>
+            <button type="button" data-tab="exam" aria-pressed="false">{words.exam}</button>
+            <button type="button" data-tab="review" aria-pressed="false">{words.review}</button>
+          </div>
+          <div class="inbox-tools">
+            <button type="button" class="btn btn-ghost btn-sm" id="inbox-answers" aria-pressed="false" hidden></button>
+            <a class="link text-ui" id="inbox-full" target="_blank">{words.full}</a>
+          </div>
+          <p class="inbox-note" id="inbox-note" role="status"></p>
+          <div class="inbox-preview" id="inbox-preview" tabindex="0" role="region" aria-labelledby="inbox-title"></div>
+        </div>
+      </section>
+
+      <form class="inbox-review" id="inbox-review" aria-label={words.review} hidden>
+        <h2 class="text-title font-semibold">{words.review}</h2>
+        <details class="inbox-checklist">
+          <summary>{words.before}</summary>
+          <p class="mt-1">{words.beforeText}</p>
+          {areas.map(({ name, mustPass, points }) => (
+            <div class="mt-4">
+              <h3>{name} {mustPass && <span class="flag">{words.mustPass}</span>}</h3>
+              <ul>{points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          ))}
+        </details>
+        <fieldset>
+          <legend class="field-label">{words.lessonResult}</legend>
+          {choices.map(([value, name, when]) => <label><input class="check" type="radio" name="lesson" value={value} required /><span><strong>{name}</strong> {when}</span></label>)}
+        </fieldset>
+        <fieldset id="inbox-exam-result">
+          <legend class="field-label">{words.examResult}</legend>
+          {choices.map(([value, name]) => <label><input class="check" type="radio" name="exam" value={value} required /><strong>{name}</strong></label>)}
+          <label><input class="check" type="radio" name="exam" value="skip" required /><strong>{words.skip}</strong></label>
+        </fieldset>
+        <div>
+          <label class="field-label" for="inbox-changes">{words.changes} <span class="font-normal text-ink-3" id="inbox-changes-optional">{words.optional}</span></label>
+          <p class="field-hint" id="inbox-changes-hint">{words.changesHint}</p>
+          <textarea class="textarea mt-2" id="inbox-changes" aria-describedby="inbox-changes-hint" maxlength={longestChanges}></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="inbox-name">{words.name} <span class="font-normal text-ink-3">{words.optional}</span></label>
+          <p class="field-hint" id="inbox-name-hint">{words.nameHint}</p>
+          <input class="input mt-2" id="inbox-name" aria-describedby="inbox-name-hint" maxlength="80" />
+        </div>
+        <p class="field-hint">{words.public}</p>
+        <div>
+          <p class="flex flex-wrap gap-2"><button class="btn" type="submit">{words.send}</button><button class="btn btn-ghost" type="button" id="inbox-clear">{words.clear}</button></p>
+          <p class="field-hint mt-2">{words.sendHint}</p>
+        </div>
+        <div class="notice notice-info" id="inbox-sent" tabindex="-1" hidden>
+          <div>
+            <p><strong>{words.sent}</strong></p>
+            <p>{words.sentText} <a class="link" id="inbox-sent-link" target="_blank" rel="noopener">{words.again}</a></p>
+            <p class="mt-2"><a class="link" id="inbox-next" hidden>{words.next}</a></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</Base>
+<script>
+  import '../review/inbox';
+</script>

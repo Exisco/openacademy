@@ -1,137 +1,16 @@
 ---
 /**
  * The one checklist for reviewing a lesson and its practice exam. It must print on one sheet, A4 or short bond.
- * The English areas are in src/review/checklist.ts, because the AI check uses them too.
+ * Its areas and results are in src/review/checklist.ts, because the review inbox and the AI check use them too.
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { speak } from '../config/language';
 import { isDemo, site } from '../config/site';
-import { areasEn, type Area } from '../review/checklist';
+import { checklist } from '../review/checklist';
 
-const resultsEn = [
-  ['Approve', 'All six areas pass.'],
-  ['Send back', 'Competency, age fit, language or cultural sensitivity needs changes. List them, and say if you want to see the lesson or exam again.'],
-  ['Stop', 'Accuracy or safety fails, even in one place. It can\'t be approved until the problem is fixed and you have checked it again.'],
-];
-
-const areasFil: Area[] = [
-  {
-    name: 'Kawastuhan',
-    mustPass: true,
-    points: [
-      'Tama ang bawat impormasyon, halimbawa at larawan. Kung hindi ka tiyak, tingnan sa mapagkakatiwalaang sanggunian.',
-      'Ikaw mismo ang sumagot sa bawat tanong, at tugma ito sa mga sagot na nakalagay.',
-      'Isa lang ang tamang pagpipilian sa bawat tanong sa pagsusulit, at tama ang paliwanag nito.',
-    ],
-  },
-  {
-    name: 'Kaligtasan',
-    mustPass: true,
-    points: [
-      'Walang anumang maaaring ikapahamak ng bata. Kung kailangan ng nakatatanda sa isang hakbang, sinasabi ito ng aralin.',
-      'Hindi sinisisi ang bata sa mabibigat na paksa, gaya ng bullying o scam, at sinasabing magsumbong sa nakatatandang pinagkakatiwalaan niya.',
-      'Walang pangalan, larawan o gawa ng totoong mag-aaral, at walang detalye para makontak sila.',
-    ],
-  },
-  {
-    name: 'Kasanayan',
-    points: [
-      'Itinuturo ng aralin ang mismong kasanayang nasa "Tungkol sa araling ito", hindi lang ang kaparehong paksa. Kung sinasabi ng pahina na sarili naming paksa ito, gamitin ang layuning nakasulat doon.',
-      'Ang kasanayan ding iyon ang ginagamit sa mga halimbawa, pagsasanay at tanong sa pagsusulit.',
-    ],
-  },
-  {
-    name: 'Angkop sa edad',
-    points: [
-      'Bagay sa grade na ito ang mga salita, pangungusap at bilang.',
-      'Matatapos ito ng bata sa nakasulat na oras, gamit lang ang mga nakalistang kailangan at walang internet.',
-      'Masusundan ng magulang na hindi nakatapos ng pag-aaral ang paalala para sa nakatatanda.',
-    ],
-  },
-  {
-    name: 'Wika',
-    points: [
-      'Tama ang baybay at gramatika, at iisang wika ang gamit sa aralin.',
-      'Natural ang dating at hindi parang isinalin, at malinaw agad ang bawat panuto.',
-      'Sa abot ng kaalaman mo, walang kinopya sa aklat o website.',
-    ],
-  },
-  {
-    name: 'Paggalang sa kultura',
-    points: [
-      'Kilala ng mga batang Pilipino ang mga pangalan, lugar, pagkain at pera.',
-      'Walang kinukutya o ikinakahon dahil sa rehiyon, pangkat-etniko, relihiyon, kasarian, kapansanan o kita.',
-      'Hindi nito ipinapalagay na pare-pareho ang lahat ng pamilya o kaya nilang bilhin ang parehong mga bagay.',
-    ],
-  },
-];
-
-const resultsFil = [
-  ['Aprobado', 'Pasado ang lahat ng anim na bahagi.'],
-  ['Ibalik', 'May kailangang baguhin sa kasanayan, pagiging angkop sa edad, wika o paggalang sa kultura. Ilista ang mga ito, at sabihin kung gusto mong makitang muli ang aralin o pagsusulit.'],
-  ['Itigil', 'Hindi pasado sa kawastuhan o kaligtasan, kahit sa isang bahagi lang. Hindi ito maaaring aprobahan hangga\'t hindi naaayos ang problema at hindi mo ito nasusuring muli.'],
-];
-
-const areasCeb: Area[] = [
-  {
-    name: 'Kahusto',
-    mustPass: true,
-    points: [
-      'Husto ang matag impormasyon, pananglitan ug hulagway. Kon dili ka sigurado, tan-awa sa kasaligan nga tinubdan.',
-      'Ikaw mismo ang mitubag sa matag pangutana, ug pareho kini sa gihatag nga mga tubag.',
-      'Usa ra ang hustong kapilian sa matag pangutana sa pasulit, ug husto ang pagpasabot niini.',
-    ],
-  },
-  {
-    name: 'Kaluwasan',
-    mustPass: true,
-    points: [
-      'Walay bisan unsa nga mahimong makadaot sa bata. Kon kinahanglan og hamtong sa usa ka lakang, gisulti kini sa leksyon.',
-      'Dili basolon ang bata sa bug-at nga mga hilisgutan, sama sa bullying o scam, ug gisultihan siya nga mosumbong sa hamtong nga iyang gisaligan.',
-      'Walay ngalan, litrato o buhat sa tinuod nga estudyante, ug walay detalye aron makontak sila.',
-    ],
-  },
-  {
-    name: 'Kahanas',
-    points: [
-      'Gitudlo sa leksyon ang mismong kahanas nga naa sa "Mahitungod niining leksyona", dili lang ang samang hilisgutan. Kon giingon sa panid nga kaugalingon namong hilisgutan kini, gamita ang tumong nga gisulat didto.',
-      'Mao sab nga kahanas ang gigamit sa mga pananglitan, pagbansay ug pangutana sa pasulit.',
-    ],
-  },
-  {
-    name: 'Angay sa edad',
-    points: [
-      'Angay niining grade ang mga pulong, mga tudling-pulong ug mga numero.',
-      'Mahuman kini sa bata sulod sa gisulat nga oras, gamit lang ang mga nalista nga galamiton ug walay internet.',
-      'Masundan sa ginikanan nga wala makahuman og eskwela ang pahinumdom para sa hamtong.',
-    ],
-  },
-  {
-    name: 'Pinulongan',
-    points: [
-      'Husto ang espeling ug gramatika, ug usa ra ka pinulongan ang gigamit sa leksyon.',
-      'Natural paminawon ug dili morag gihubad, ug klaro dayon ang matag instruksyon.',
-      'Sa imong nahibaloan, walay gikopya gikan sa libro o website.',
-    ],
-  },
-  {
-    name: 'Pagtahod sa kultura',
-    points: [
-      'Pamilyar sa mga batang Pilipino ang mga ngalan, lugar, pagkaon ug kwarta.',
-      'Walay gibiaybiay o gihusgahan tungod sa rehiyon, grupong etniko, relihiyon, kasarian, kakulangan sa lawas o kita.',
-      'Wala kini maghunahuna nga managsama ang tanang pamilya o makapalit silang tanan sa samang mga butang.',
-    ],
-  },
-];
-
-const resultsCeb = [
-  ['Aprobado', 'Pasado ang tanang unom ka bahin.'],
-  ['Ibalik', 'Adunay kinahanglang usbon sa kahanas, kaangay sa edad, pinulongan o pagtahod sa kultura. Ilista kini, ug isulti kon gusto nimong makita pag-usab ang leksyon o pasulit.'],
-  ['Hunong', 'Dili pasado sa kahusto o kaluwasan, bisan sa usa lang ka bahin. Dili kini maaprobahan hangtod maayo ang problema ug masusi nimo kini pag-usab.'],
-];
-
-const { say } = speak(Astro.url);
+const { language, to, say } = speak(Astro.url);
+const { areas, results } = checklist[language];
 const words = say({
   en: {
     title: 'Reviewer checklist', description: 'How teachers check every lesson and practice exam before we mark it as reviewed.',
@@ -143,10 +22,11 @@ const words = say({
       'Do the lesson the way a child would, and answer the questions before you open the answer key.',
       'Print the exam page before you start the exam. The printout has every question and answer. One try on the screen shows only some of them.',
     ],
-    check: 'What to check', areas: areasEn, mustPass: 'Must pass', pass: 'Pass', fix: 'Fix',
-    choose: 'Choose a result', results: resultsEn,
+    check: 'What to check', mustPass: 'Must pass', pass: 'Pass', fix: 'Fix',
+    choose: 'Choose a result',
     send: 'What to send back',
     sendText: 'Send your two results and the date to the person who asked you for the review. For each change, say where it is, what is wrong and what it should say. When you approve, also give the name you want shown. It appears on the lesson or exam with the date, and it can be a pen name.',
+    github: 'Send your results on GitHub, step by step',
     notes: 'Changes needed (use the back too)',
   },
   fil: {
@@ -159,10 +39,11 @@ const words = say({
       'Gawin ang aralin gaya ng gagawin ng bata, at sagutin ang mga tanong bago mo buksan ang mga sagot.',
       'I-print ang pahina ng pagsusulit bago mo simulan ang pagsusulit. Nasa print ang lahat ng tanong at sagot. Ilan lang sa mga ito ang lumalabas sa isang pagsubok sa screen.',
     ],
-    check: 'Ang susuriin', areas: areasFil, mustPass: 'Dapat pasado', pass: 'Pasado', fix: 'Ayusin',
-    choose: 'Pumili ng resulta', results: resultsFil,
+    check: 'Ang susuriin', mustPass: 'Dapat pasado', pass: 'Pasado', fix: 'Ayusin',
+    choose: 'Pumili ng resulta',
     send: 'Ang ipapadala mo',
     sendText: 'Ipadala ang dalawang resulta at ang petsa sa taong humiling ng pagsusuri. Sa bawat pagbabago, sabihin kung nasaan ito, ano ang mali at ano ang dapat na nakasulat. Kapag inaprobahan mo, ibigay rin ang pangalang gusto mong ipakita. Lalabas ito sa aralin o pagsusulit kasama ng petsa, at puwedeng sagisag-panulat.',
+    github: 'Ipadala ang mga resulta sa GitHub, isa-isang hakbang',
     notes: 'Mga kailangang baguhin (gamitin din ang likod)',
   },
   ceb: {
@@ -175,10 +56,11 @@ const words = say({
       'Buhata ang leksyon sama sa buhaton sa bata, ug tubaga ang mga pangutana sa dili pa nimo ablihan ang mga tubag.',
       'I-print ang panid sa pasulit sa dili pa nimo sugdan ang pasulit. Naa sa giprint ang tanang pangutana ug tubag. Pipila lang niini ang mogawas sa usa ka pagsulay sa screen.',
     ],
-    check: 'Ang susihon', areas: areasCeb, mustPass: 'Kinahanglang pasado', pass: 'Pasado', fix: 'Ayohon',
-    choose: 'Pagpili og resulta', results: resultsCeb,
+    check: 'Ang susihon', mustPass: 'Kinahanglang pasado', pass: 'Pasado', fix: 'Ayohon',
+    choose: 'Pagpili og resulta',
     send: 'Ang imong ipadala',
     sendText: 'Ipadala ang duha ka resulta ug ang petsa sa tawo nga naghangyo sa pagsusi. Sa matag kausaban, isulti kon asa kini, unsa ang sayop ug unsa ang angay nga nakasulat. Kon imong aprobahan, ihatag sab ang ngalan nga gusto nimong ipakita. Mogawas kini sa leksyon o pasulit uban sa petsa, ug mahimong alyas.',
+    github: 'Ipadala ang mga resulta sa GitHub, matag lakang',
     notes: 'Mga kinahanglang usbon (gamita sab ang likod)',
   },
 });
@@ -199,7 +81,7 @@ const words = say({
     <h2 class="mt-10 text-section font-semibold">{words.check}</h2>
     <div class="review-key" aria-hidden="true"><span>{words.lesson}</span><span>{words.exam}</span></div>
     <dl class="mt-4 divide-y divide-rule border-y border-rule">
-      {words.areas.map(({ name, mustPass, points }) => (
+      {areas.map(({ name, mustPass, points }) => (
         <div class="review-area grid gap-3 py-5 md:grid-cols-[14rem_1fr] md:gap-6">
           <dt class="text-title font-semibold text-ink">{name}{mustPass && <span class="mt-2 block"><span class="flag">{words.mustPass}</span></span>}</dt>
           <dd><ul class="max-w-[65ch] list-disc space-y-2 pl-6 text-body">{points.map((point) => <li>{point}</li>)}</ul></dd>
@@ -210,7 +92,7 @@ const words = say({
 
     <h2 class="mt-10 text-section font-semibold">{words.choose}</h2>
     <dl class="review-results mt-4 divide-y divide-rule border-y border-rule">
-      {words.results.map(([name, text]) => (
+      {results.map(([name, text]) => (
         <div class="grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
           <dt class="text-body font-semibold text-ink">{name}</dt>
           <dd class="max-w-[65ch] text-body">{text}</dd>
@@ -220,6 +102,7 @@ const words = say({
 
     <h2 class="mt-10 text-section font-semibold">{words.send}</h2>
     <p class="mt-4 max-w-[65ch] text-body">{words.sendText}</p>
+    <p class="no-print mt-4 text-body"><a class="link" href={to('/help-review/')}>{words.github}</a></p>
     <p class="review-notes" aria-hidden="true">{words.notes}</p>
     <p class="mt-6 hidden text-ui print:block">{site.name}</p>
   </div>

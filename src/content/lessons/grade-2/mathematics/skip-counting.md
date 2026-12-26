@@ -1,7 +1,7 @@
 ---
 plan: skip-counting
 minutes: 25
-materials: "Paper and pencil"
+materials: "30 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-We will count by 2s, 5s, 10s and 100s. This is called skip counting.
+We will count by 2s, 5s, 10s, 20s, 50s and 100s. This is called skip counting.
 
 ## Prior knowledge
 
@@ -20,13 +20,25 @@ You can count by 1s up to 100. You can also read numbers up to 1000.
 
 When we skip count, we jump over some numbers. Every jump is the same size.
 
-**Count by 5s.** Each jump is 5.
+### 1. Do it
+
+Put 30 bottle caps in groups of 5. Touch each group and say one number: 5, 10, 15, 20, 25, 30.
+
+### 2. Draw it
+
+Draw one jump for each group. Each jump is 5.
 
 ```picture
 jumps 5 30
 ```
 
-We say 5, 10, 15, 20, 25, 30. We skipped 1, 2, 3 and 4!
+We skipped 1, 2, 3 and 4!
+
+**Count by 2s.** Each jump is 2.
+
+```picture
+jumps 2 12
+```
 
 **Count by 10s.** Each jump is 10.
 
@@ -34,11 +46,34 @@ We say 5, 10, 15, 20, 25, 30. We skipped 1, 2, 3 and 4!
 jumps 10 60
 ```
 
+**Count by 20s.** Each jump is 20.
+
+```picture
+jumps 20 100
+```
+
+**Count by 50s.** Each jump is 50.
+
+```picture
+jumps 50 300
+```
+
 **Count by 100s.** Each jump is 100.
 
 ```picture
 jumps 100 600
 ```
+
+### 3. Write it
+
+Write the numbers where you land.
+
+- By 2s: 2, 4, 6, 8, 10, 12
+- By 5s: 5, 10, 15, 20, 25, 30
+- By 10s: 10, 20, 30, 40, 50, 60
+- By 20s: 20, 40, 60, 80, 100
+- By 50s: 50, 100, 150, 200, 250, 300
+- By 100s: 100, 200, 300, 400, 500, 600
 
 Skip counting is faster than counting one by one.
 
@@ -86,9 +121,11 @@ First, find the jump. From 45 to 50 is 5. We are counting by 5s.
 
 ### Example 5
 
-**Count by 100s from 500 to 900.**
+There are 4 bills. Each bill is 50 pesos. **How much money is there?**
 
-Only the hundreds change: 500, 600, 700, 800, 900.
+Count by 50s, one jump for each bill: 50, 100, 150, 200.
+
+There are **200** pesos.
 
 ### Example 6
 
@@ -114,6 +151,10 @@ Write the missing numbers.
 2. Leo has 6 ten-peso coins. Count by 10s. How much money does he have?
 3. Mina wrote 5, 10, 15, 25, 30. Which number did she miss?
 
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, draw the jumps. Is every jump the same size?
+
 ## Answer key
 
 **Your turn!**
@@ -133,3 +174,5 @@ Write the missing numbers.
 ## Note for the parent or facilitator
 
 Count things that come in equal groups: pairs of slippers by 2s, fingers by 5s, ten-peso coins by 10s. If your child gets stuck, let them count quietly by 1s and say only the last number of each group out loud.
+
+It is fine to use two days for this lesson. Keep small things away from babies and toddlers.

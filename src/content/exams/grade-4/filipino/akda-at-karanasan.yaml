@@ -37,7 +37,7 @@ concepts:
         level: easy
         choices: ["Bumagsak si Maya sa putik", "Biglang lumakas ang hangin", "Humingi ng tawad si Maya"]
         answer: "Humingi ng tawad si Maya"
-        why: "Nang ligtas na sila sa ilalim ng puno, sinabi ni Maya, \"Patawad, Kalabaw.\""
+        why: "Nang ligtas na sila sa loob ng kamalig, sinabi ni Maya, \"Patawad, Kalabaw.\""
       - ask: "Ano ang hindi napansin ni Maya kay Kalabaw noong una?"
         level: hard
         choices: ["Mahilig siyang umawit", "Matatag siyang maglakad kahit sa putik", "Mabilis siyang lumipad"]
@@ -67,7 +67,7 @@ concepts:
         why: "Ang kaisipan ang mahalagang ideya. Totoo rin ito sa ating buhay."
       - ask: "Ano ang kaisipan ng pabula nina Maya at Kalabaw?"
         level: easy
-        choices: ["Huwag maliitin ang iba, dahil may kakayahan ang bawat isa", "Mas mabuti ang mabilis kaysa mabagal", "Huwag lumabas kapag umuulan"]
+        choices: ["Huwag maliitin ang iba, dahil may kakayahan ang bawat isa", "Mas mabuti ang mabilis kaysa sa mabagal", "Huwag lumabas kapag umuulan"]
         answer: "Huwag maliitin ang iba, dahil may kakayahan ang bawat isa"
         why: "Nakita ni Maya na may kayang gawin si Kalabaw na hindi niya kaya."
       - ask: |

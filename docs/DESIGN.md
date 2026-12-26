@@ -208,7 +208,7 @@ Open Aral follows BetterGov but deviates deliberately in five places, recorded h
 A deliberately quiet civic palette: ink and paper do the work, one blue acts, red warns, and everything else is rare.
 
 ### Primary
-- **Working Blue** (navy): links, primary buttons, focus outlines, checked controls, the selected language, process-step rails. 6.7:1 on paper.
+- **Working Blue** (navy): links, primary buttons, focus outlines, checked controls, the selected language. 6.7:1 on paper.
 - **Pressed Blue** (navy-2): button hover and the single flat fill for hero mastheads.
 - **Deep Navy Ink** (navy-ink): pressed buttons, link hover, text on navy-tint, the pre-launch strip band.
 - **Blue Wash** (navy-tint): ghost-button hover, info notices, text selection, the outer focus halo on inputs.
@@ -280,11 +280,11 @@ Headings balance (`text-wrap: balance`); paragraphs and list items wrap pretty. 
 
 ## Layout
 
-Pages are stacks of full-width bands, each holding one centred container. Two containers: **page** (1504 px max) for directories, lesson grids and this guide; **narrow** (1040 px max) for lessons and anything read top to bottom. Prose inside either caps at 70ch. Gutters step 18 px on phones, 24 px from 768 px, 32 px from 1280 px.
+Pages are stacks of full-width bands, each holding one centred container. Two containers: **page** (1504 px max) for directories, lesson grids and this guide; **narrow** (1040 px max) for lessons and anything read top to bottom. Prose inside either caps at 70ch. Gutters are 28 px on phones (24 px below 384 px wide, 18 px below 360 px), 24 px from 768 px, 32 px from 1280 px. A lesson video runs edge to edge up to 480 px.
 
 Spacing is a 4 px grid, used in steps 4, 8, 12, 16, 24, 32, 48, 64 px. Band rhythm: masthead 40 px on phones, 64 px from 768 px (the landing hero masthead uses 40 px top padding at every width, with the meta line under its actions 24 px below them); content sections 48 px (32 px on phones); card padding 24 px. Leave more space above a heading than below it. The smallest supported layout is 320 px wide.
 
-Breakpoints are Tailwind's: 640 px (record rows go two-column, oversized search grows), 768 px (two-column grids, horizontal process steps), 1024 px (guide sidebar appears, sticky, 15rem wide), 1280 px (three-column lesson grid, widest gutters). The landing hero breaks the band stack once, deliberately: the navy-2 hero masthead carries extra bottom padding (160 to 192 px) and the next section pulls up with a negative top margin (-128 to -176 px), so the sample lesson's phone and print views rise out of the band's lower edge into the first viewport. Use this overlap only to show a real artifact, not as decoration. On phones the guide's contents tree folds into a "Contents" disclosure. Lesson grids use subgrid so title, label, description and meta line up across a row.
+Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops filling the screen), 768 px (two-column grids), 1024 px (guide sidebar appears, sticky, 15rem wide), 1280 px (three-column lesson grid, widest gutters). The landing hero breaks the band stack once, deliberately: the navy-2 hero masthead carries extra bottom padding (160 to 192 px) and the next section pulls up with a negative top margin (-128 to -176 px), so the sample lesson's phone and print views rise out of the band's lower edge into the first viewport. Use this overlap only to show a real artifact, not as decoration. On phones the guide's contents tree folds into a "Contents" disclosure. Lesson grids use subgrid so title, label, description and meta line up across a row.
 
 ## Elevation & Depth
 
@@ -306,7 +306,7 @@ Square. The radius scale is removed (`--radius-*: initial`), so every button, in
 
 ### Buttons
 Plain, solid, aligned to inputs.
-- **Shape:** square (0 px), fixed height 44 px so buttons line up with inputs; 36 px small; 48 px large (72 px from 640 px, paired with the oversized search).
+- **Shape:** square (0 px), fixed height 44 px so buttons line up with inputs; 36 px small; 48 px large.
 - **Primary:** navy fill and border, white UI-weight text (Inter 500, 14 px), 20 px side padding, optional 18 px leading or trailing icon with 8 px gap.
 - **Hover / Active:** navy-2, then navy-ink, 150 ms `cubic-bezier(0.16, 1, 0.3, 1)` colour transition. Focus is the global 2 px navy outline, 2 px offset.
 - **Ghost:** transparent with navy border and text; hover fills navy-tint and darkens text to navy-ink.
@@ -358,7 +358,7 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On navy bands the title goes white and the meta navy-soft.
 
 ### Lesson Search
-An oversized field: Figtree text at 22 px (26 px from 640 px) in a 64 px tall input (72 px from 640 px), a 24 px ink-3 search icon inset 20 px from the left, and a large primary button matched to the input height (48 px, then 72 px).
+A bordered button in the header (44 px, search icon and "Search" in navy; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, over an ink backdrop at 60%. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
 
 ### Lesson Grid
 One column, two from 768 px, three from 1280 px, 16 px gaps. Cards span five subgrid rows so titles, labels, descriptions, meta rows and flags align across a row.
@@ -374,9 +374,6 @@ Paper-2 band (or navy-2 for the hero) holding a Display title capped at 18ch, a 
 
 ### Review Record
 The trust signature. A definition list between two rules: each row is a mono label key and an Inter 15 px value, rules between rows, two columns (11rem key) from 640 px. Carries writer, reviewer with a Peer reviewed flag, review date, AI-use flag with explanation, competency and licence.
-
-### Process Steps
-A 2 px navy rail with small navy square markers: vertical on phones (rail on the left), horizontal from 768 px (rail on top, `--steps` columns). Each step: mono navy number, Figtree 600 17 px title, 14 px ink-2 text.
 
 ### Specimen Frame (guide only)
 Rule-strong bordered white frame with a paper-2 caption bar in 10 px mono caps (what it shows, left; variant notes, right), body padded 24 px (32 px from 768 px). It frames examples in the design guide; it is not a product component. Two more guide-only parts share its look: the usage pair (a "Use it for" / "Not for" two-column list with check and cross icons, ruled rows, 15 px text) and the code block (paper-2, 1 px rule, 13 px mono, horizontal scroll).

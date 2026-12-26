@@ -37,6 +37,7 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 - Run by an independent Philippine non-profit; no government money. Funded by grants, philanthropy, private-sector CSR, in-kind support and volunteers. DepEd and other agencies are partners for curriculum alignment and recognition, not funders.
 - Contributors work outside instructional hours unless a division authorises otherwise; recognition is non-monetary (certificates, portfolio records).
 - Lessons follow a fixed structure: competency, objective, prior knowledge, explanation, worked examples, practice, self-check with answer key, note for the parent or facilitator. Each maps to one official DepEd competency code.
+- Every lesson will always be free (Ian, 25 Dec 2026). Lessons and exams are shared under CC BY-NC-SA 4.0, so nobody may sell them. The code is under MIT. What neither covers is in [README.md](../README.md#share-and-reuse).
 - Every published lesson carries a visible AI-disclosure label ("Written by a teacher", "Teacher-written with AI assistance", or "AI-drafted, teacher-edited and reviewed") plus contributor, reviewer, review date and licence.
 - Distribution reaches beyond the web: barangay hubs, ALS facilitators, parent groups on Facebook and Messenger, telco zero-rating, printouts.
 
@@ -45,7 +46,7 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 - No login to browse, read, download or print. No learner accounts, no learner data (only totals of how often each lesson and exam is used), no AI chat for learners, no payments, no public comments, no ads or third-party tracking on public pages, except what YouTube itself adds once someone taps a lesson video (accepted by the owner, 25 Dec 2026).
 - Public pages: usable within 5 s on 3G on a low-end Android phone; under 300 KB excluding optional images; WCAG 2.2 AA; no app install; interface in English and Filipino at launch.
 - Teacher sign-up uses a personal email or mobile number; a DepEd email is never required.
-- Undecided (do not assume): open licence (CC BY-NC-SA 4.0 vs CC BY 4.0), the three pilot regional languages, whether the platform code is open-sourced, legal form of the non-profit, the offline learning platform targeted for compatibility.
+- Undecided (do not assume): the three pilot regional languages, legal form of the non-profit, the offline learning platform targeted for compatibility.
 
 ## Brand Commitments
 

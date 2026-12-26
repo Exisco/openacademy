@@ -1,0 +1,164 @@
+plan: why-raise-fish
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Food and income"
+    questions:
+      - ask: "Which nutrient in fish helps the body grow and repair itself?"
+        level: easy
+        choices: ["salt", "protein", "sugar"]
+        answer: "protein"
+        why: "Fish is a good source of protein."
+      - ask: "A family eats fish from its own pond. Which benefit is this?"
+        level: easy
+        choices: ["food", "a steady supply for the market", "less traffic"]
+        answer: "food"
+        why: "The fish gives the family something healthy to eat."
+      - ask: "A fish raiser sells extra tilapia at the market. Which benefit is this?"
+        level: easy
+        choices: ["income", "rain", "clean air"]
+        answer: "income"
+        why: "The family earns money from what it does not eat."
+      - ask: "How can a fish farm give **work** to other people?"
+        level: easy
+        choices: ["It can close the market.", "It can pay them to feed, harvest and sell fish.", "It can give them a holiday."]
+        answer: "It can pay them to feed, harvest and sell fish."
+        why: "A farm needs people for many tasks."
+      - ask: "Which two fish do many Filipinos raise?"
+        level: easy
+        choices: ["goldfish and dolphin", "bangus and tilapia", "whale shark and tuna"]
+        answer: "bangus and tilapia"
+        why: "Bangus and tilapia are often raised in ponds and cages."
+      - ask: "A family spends ₱3,000 on young fish and ₱2,000 on feed. It sells the harvest for ₱8,300. How much does it earn?"
+        level: hard
+        choices: ["₱3,300", "₱13,300", "₱8,300"]
+        answer: "₱3,300"
+        why: "3,000 + 2,000 = 5,000 spent. 8,300 − 5,000 = 3,300."
+      - ask: "Mang Rudy harvests 40 kilos of tilapia. His family keeps 8 kilos and sells the rest at ₱100 a kilo. How much money comes in?"
+        level: hard
+        choices: ["₱800", "₱4,000", "₱3,200"]
+        answer: "₱3,200"
+        why: "40 − 8 = 32 kilos to sell. 32 × 100 = 3,200."
+      - ask: "Tita Gina spends ₱2,000 on young fish and ₱3,500 on feed. A disease kills many fish, and she sells the rest for ₱4,000. What is the result?"
+        level: hard
+        choices: ["She earns ₱4,000.", "She loses ₱1,500.", "She earns ₱1,500."]
+        answer: "She loses ₱1,500."
+        why: "2,000 + 3,500 = 5,500 spent. 5,500 − 4,000 = 1,500 lost."
+      - ask: "Farm A earns ₱6,000 and hires no one. Farm B earns ₱5,000 and pays three neighbors. Which statement is correct?"
+        level: hard
+        choices: ["Farm A is better in every way.", "Farm B earns more and gives more work.", "Farm A earns more, but Farm B gives more work to the community."]
+        answer: "Farm A earns more, but Farm B gives more work to the community."
+        why: "The two farms help in different ways: income and work."
+      - ask: "A family wants fish to eat **and** to sell. Which plan fits?"
+        level: hard
+        choices: ["Harvest some fish each week for meals and sell a larger harvest later.", "Sell every fish on the first day.", "Keep every fish and never harvest."]
+        answer: "Harvest some fish each week for meals and sell a larger harvest later."
+        why: "The plan gives both food and income."
+  - name: "Community and environment"
+    questions:
+      - ask: "How can raising fish help wild fish?"
+        level: easy
+        choices: ["Wild fish will stop eating.", "People may catch fewer wild fish.", "Wild fish will move into ponds."]
+        answer: "People may catch fewer wild fish."
+        why: "Raised fish can meet part of the need, so there is less pressure on wild fish."
+      - ask: "Storms keep boats at home. Where can the market still get fresh fish?"
+        level: easy
+        choices: ["from a net in the storm", "from a fishpond on land", "from a boat far out at sea"]
+        answer: "from a fishpond on land"
+        why: "A pond that is safe from the storm can still be harvested."
+      - ask: "Why are mangroves important to fish?"
+        level: easy
+        choices: ["Young fish live and hide there.", "Mangroves are nets.", "Mangroves make the sea sweet."]
+        answer: "Young fish live and hide there."
+        why: "The roots of mangroves give young fish shelter and food."
+      - ask: "Which of these is a good use of space for raising fish?"
+        level: easy
+        choices: ["a pond in place of a mangrove forest", "a tank on land that is too rocky for crops", "a cage in the middle of a road"]
+        answer: "a tank on land that is too rocky for crops"
+        why: "The tank uses land that crops can't."
+      - ask: "Who can benefit from a fishpond?"
+        level: easy
+        choices: ["only the fish", "only the owner", "the owner, the workers and the buyers"]
+        answer: "the owner, the workers and the buyers"
+        why: "The owner earns, the workers have jobs, and the buyers get food."
+      - ask: "A town plans to clear mangroves for 20 new ponds. Which reply is best supported by facts?"
+        level: hard
+        choices: ["Stop eating fish, because all fish raising is harmful.", "Clear them all, because ponds never harm nature.", "Build tanks on open land instead, because mangroves shelter young fish and protect the coast."]
+        answer: "Build tanks on open land instead, because mangroves shelter young fish and protect the coast."
+        why: "The town can gain from fish raising and still keep the mangroves."
+      - ask: "Tilapia from a farm cost less this month, so more people buy them. Fishers also set fewer nets near the reef. Which two benefits do you see?"
+        level: hard
+        choices: ["food that people can afford and less pressure on wild fish", "higher prices and fewer jobs", "more storms and more nets"]
+        answer: "food that people can afford and less pressure on wild fish"
+        why: "Lower prices help buyers, and fewer nets help wild fish."
+      - ask: "A school raises catfish in a tank. Pupils learn to care for them, and the canteen cooks the harvest. Which benefits are these?"
+        level: hard
+        choices: ["learning and food", "roads and electricity", "storm safety and tourism"]
+        answer: "learning and food"
+        why: "The pupils gain a skill, and the canteen gets fish."
+      - ask: "\"Fish raising is good for our town.\" Which fact supports this sentence best?"
+        level: hard
+        choices: ["The ponds are shaped like squares.", "The ponds gave steady jobs to 25 people last year.", "Fish are nice to look at."]
+        answer: "The ponds gave steady jobs to 25 people last year."
+        why: "The number of jobs can be checked, and it shows a real benefit."
+      - ask: "Which question matters most when you ask whether a new fish farm will be good for the **environment**?"
+        level: hard
+        choices: ["What color will the sign be?", "Who will cut the ribbon?", "Where will its waste water go?"]
+        answer: "Where will its waste water go?"
+        why: "Dirty water from the farm can harm rivers and the sea."
+  - name: "Raising fish with care"
+    questions:
+      - ask: "What can happen when there are too many fish in one pond?"
+        level: easy
+        choices: ["The water will turn into salt.", "The fish will always grow faster.", "The oxygen in the water can run low."]
+        answer: "The oxygen in the water can run low."
+        why: "Fish need oxygen, and too many of them can use it up."
+      - ask: "What happens to extra feed that the fish don't eat?"
+        level: easy
+        choices: ["It cleans the pond.", "It turns into young fish.", "It rots and makes the water dirty."]
+        answer: "It rots and makes the water dirty."
+        why: "Rotting feed spoils the water."
+      - ask: "Which one is a **cost** of fish raising?"
+        level: easy
+        choices: ["buying feed", "eating fish at home", "selling fish"]
+        answer: "buying feed"
+        why: "A cost is something that you pay for."
+      - ask: "What does a good fish raiser do each day?"
+        level: easy
+        choices: ["drains the pond", "checks the fish and the water", "adds new fish"]
+        answer: "checks the fish and the water"
+        why: "Daily checks help find problems early."
+      - ask: "What should a family do before it starts to raise fish?"
+        level: easy
+        choices: ["build a pond in the mangroves", "buy as many fish as it can", "plan the costs and the daily work"]
+        answer: "plan the costs and the daily work"
+        why: "A plan shows if the family has enough money, time and space."
+      - ask: "Fish in a crowded tank come to the top and gulp air. What is the most likely problem, and what can help?"
+        level: hard
+        choices: ["The fish are hungry. Double the feed.", "The tank is too clean. Stop changing the water.", "There is too little oxygen. Move some fish and add air."]
+        answer: "There is too little oxygen. Move some fish and add air."
+        why: "Gulping at the top is a sign of low oxygen. Fewer fish and more air help, but more feed would make it worse."
+      - ask: "Ben gives his fish twice as much feed so that they will grow twice as fast. What will most likely happen?"
+        level: hard
+        choices: ["Some feed will rot, and the water will get dirty.", "The fish will be ready in half the time.", "The fish will need no more oxygen."]
+        answer: "Some feed will rot, and the water will get dirty."
+        why: "Fish can eat only so much. The rest spoils the water and wastes money."
+      - ask: "A tank can safely hold 60 tilapia. The owner puts in 120 to earn more. Why may the owner earn **less** instead?"
+        level: hard
+        choices: ["Fish cost nothing to raise.", "The oxygen may run low, and many fish may die before harvest.", "Buyers do not like tilapia from tanks."]
+        answer: "The oxygen may run low, and many fish may die before harvest."
+        why: "Too many fish can use up the oxygen in the water. Dead fish can't be sold."
+      - ask: "Two families start with the same number of fish. Family A checks the water every day. Family B checks only at harvest. Why may Family A earn more?"
+        level: hard
+        choices: ["Its fish need no feed.", "It can fix problems before many fish die.", "Checking the water makes the fish heavier at once."]
+        answer: "It can fix problems before many fish die."
+        why: "When problems are found early, more fish live until harvest."
+      - ask: "A storm may flood the pond next week, and most of the fish are big enough to sell. What is a wise choice?"
+        level: hard
+        choices: ["Add more young fish now.", "Wait and give extra feed.", "Harvest the big fish early."]
+        answer: "Harvest the big fish early."
+        why: "The flood could carry the fish away. An early harvest saves the income."

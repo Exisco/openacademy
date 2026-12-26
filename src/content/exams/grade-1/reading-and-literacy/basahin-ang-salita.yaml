@@ -1,0 +1,214 @@
+plan: basahin-ang-salita
+minutes: 5
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsamahin ang mga tunog"
+    questions:
+      - ask: "Pagsamahin ang mga tunog: /p/ /u/ /s/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["puti", "puso", "pusa"]
+        answer: "pusa"
+        why: "/p/ /u/ ay pu. /s/ /a/ ay sa. Pu-sa, pusa."
+      - ask: "Pagsamahin ang mga tunog: /b/ /a/ /t/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["bata", "bato", "baka"]
+        answer: "bata"
+        why: "/b/ /a/ ay ba. /t/ /a/ ay ta. Ba-ta, bata."
+      - ask: "Pagsamahin ang mga tunog: /u/ /l/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["ilog", "ulo", "ube"]
+        answer: "ulo"
+        why: "/u/ ay u. /l/ /o/ ay lo. U-lo, ulo."
+      - ask: "Pagsamahin ang mga tunog: /t/ /a/ /s/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["tasa", "tama", "lasa"]
+        answer: "tasa"
+        why: "/t/ /a/ ay ta. /s/ /a/ ay sa. Ta-sa, tasa."
+      - ask: "Pagsamahin ang mga tunog: /k/ /u/ /k/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["kuko", "kusa", "kubo"]
+        answer: "kuko"
+        why: "/k/ /u/ ay ku. /k/ /o/ ay ko. Ku-ko, kuko."
+      - ask: "Pagsamahin ang mga tunog: /l/ /a/ /p/ /i/ /s/. Ano ang salita?"
+        level: hard
+        choices: ["ipis", "lapis", "lapit"]
+        answer: "lapis"
+        why: "/l/ /a/ ay la. /p/ /i/ /s/ ay pis. La-pis, lapis."
+      - ask: "Pagsamahin ang mga tunog: /m/ /a/ /n/ /o/ /k/. Ano ang salita?"
+        level: hard
+        choices: ["manika", "mano", "manok"]
+        answer: "manok"
+        why: "/m/ /a/ ay ma. /n/ /o/ /k/ ay nok. Ma-nok, manok."
+      - ask: "Pagsamahin ang mga tunog: /s/ /i/ /ng/ /s/ /i/ /ng/. Ano ang salita?"
+        level: hard
+        choices: ["sining", "singsing", "sinigang"]
+        answer: "singsing"
+        why: "/s/ /i/ /ng/ ay sing. Dalawang beses ito: sing-sing."
+      - ask: "Pagsamahin ang mga tunog: /b/ /u/ /n/ /d/ /o/ /k/. Ano ang salita?"
+        level: hard
+        choices: ["bundok", "bunot", "bunso"]
+        answer: "bundok"
+        why: "/b/ /u/ /n/ ay bun. /d/ /o/ /k/ ay dok. Bun-dok, bundok."
+      - ask: "Pagsamahin ang mga tunog: /d/ /a/ /g/ /a/ /t/. Ano ang salita?"
+        level: hard
+        choices: ["dagta", "daga", "dagat"]
+        answer: "dagat"
+        why: "/d/ /a/ ay da. /g/ /a/ /t/ ay gat. Da-gat, dagat."
+  - name: "Basahin at itugma sa larawan"
+    questions:
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count house 1
+          ```
+        level: easy
+        choices: ["buhay", "bahag", "bahay"]
+        answer: "bahay"
+        why: "Ba-hay. Bahay ang nasa larawan."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count mango 1
+          ```
+        level: easy
+        choices: ["mani", "manika", "mangga"]
+        answer: "mangga"
+        why: "Mang-ga. Mangga ang nasa larawan."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count cloud 1
+          ```
+        level: easy
+        choices: ["ulan", "ulap", "ulam"]
+        answer: "ulap"
+        why: "U-lap. Ang huling tunog ay /p/."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count hand 1
+          ```
+        level: easy
+        choices: ["kama", "kamatis", "kamay"]
+        answer: "kamay"
+        why: "Ka-may. Kamay ang nasa larawan."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count tongue 1
+          ```
+        level: easy
+        choices: ["dalo", "dila", "dala"]
+        answer: "dila"
+        why: "Di-la. Dila ang nasa larawan."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count butterfly 1
+          ```
+        level: hard
+        choices: ["paruparo", "parola", "paaralan"]
+        answer: "paruparo"
+        why: "Pa-ru-pa-ro. Apat na pantig ang binasa natin."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count star 1
+          ```
+        level: hard
+        choices: ["bituin", "bituka", "bitin"]
+        answer: "bituin"
+        why: "Bi-tu-in. Bituin ang nasa larawan."
+      - ask: |
+          Aling salita ang nasa larawan?
+
+          ```picture
+          count ear 1
+          ```
+        level: hard
+        choices: ["taga", "tinga", "tainga"]
+        answer: "tainga"
+        why: "Ta-i-nga. Basahin ang lahat ng letra."
+      - ask: |
+          Aling pangungusap ang tama sa larawan?
+
+          ```picture
+          count fish 2
+          ```
+        level: hard
+        choices: ["May dalawang itlog.", "May dalawang isda.", "May isang isda."]
+        answer: "May dalawang isda."
+        why: "Basahin ang bawat salita. Dalawa ang isda sa larawan."
+      - ask: |
+          Aling pangungusap ang tama sa larawan?
+
+          ```picture
+          count egg 3
+          ```
+        level: hard
+        choices: ["Tatlo ang ilog.", "Tatlo ang itlog.", "Tatlo ang ibon."]
+        answer: "Tatlo ang itlog."
+        why: "It-log. Basahin ang lahat ng letra."
+  - name: "Basahin at unawain ang salita"
+    questions:
+      - ask: "Basahin: **baka**. Ano ito?"
+        level: easy
+        choices: ["damit", "hayop", "prutas"]
+        answer: "hayop"
+        why: "Ba-ka. Hayop ang baka."
+      - ask: "Basahin: **saging**. Ano ito?"
+        level: easy
+        choices: ["laruan", "hayop", "prutas"]
+        answer: "prutas"
+        why: "Sa-ging. Prutas ang saging."
+      - ask: "Basahin: **paa**. Ano ito?"
+        level: easy
+        choices: ["gamit sa bahay", "pagkain", "bahagi ng katawan"]
+        answer: "bahagi ng katawan"
+        why: "Pa-a. Bahagi ng katawan ang paa."
+      - ask: "Basahin: **kama**. Saan ito ginagamit?"
+        level: easy
+        choices: ["sa pagkain", "sa pagtulog", "sa pagsulat"]
+        answer: "sa pagtulog"
+        why: "Ka-ma. Dito tayo natutulog."
+      - ask: "Basahin: **sopas**. Ano ang ginagawa rito?"
+        level: easy
+        choices: ["kinakain", "isinusuot", "binabasa"]
+        answer: "kinakain"
+        why: "So-pas. Pagkain ang sopas."
+      - ask: "Basahin: **May pato sa sapa.** Ano ang nasa sapa?"
+        level: hard
+        choices: ["hayop", "pagkain", "sapatos"]
+        answer: "hayop"
+        why: "Pa-to. Hayop ang pato."
+      - ask: "Basahin: **Basa ang pusa.** Ano ang nangyari sa pusa?"
+        level: hard
+        choices: ["Nabasa ito ng tubig.", "Natulog ito sa bahay.", "Nagbasa ito ng aklat."]
+        answer: "Nabasa ito ng tubig."
+        why: "Ang ibig sabihin ng basa rito ay hindi tuyo. Nabasa ng tubig ang pusa."
+      - ask: "Basahin: **Nasa lata ang gatas.** Nasaan ang gatas?"
+        level: hard
+        choices: ["nasa mesa", "nasa lata", "nasa tasa"]
+        answer: "nasa lata"
+        why: "La-ta. Nasa lata ang gatas."
+      - ask: "Basahin: **Mapula ang labi ni Lola.** Alin ang mapula?"
+        level: hard
+        choices: ["ang labi", "ang laso", "ang lapis"]
+        answer: "ang labi"
+        why: "La-bi. Labi ang binasa natin."
+      - ask: "Basahin: **Tumalon ang palaka.** Ano ang tumalon?"
+        level: hard
+        choices: ["isang bata", "isang bola", "isang hayop"]
+        answer: "isang hayop"
+        why: "Pa-la-ka. Hayop ang palaka."

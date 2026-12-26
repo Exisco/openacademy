@@ -1,7 +1,7 @@
 ---
 plan: put-together
-minutes: 25
-materials: "Paper and pencil"
+minutes: 30
+materials: "20 bottle caps, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -18,139 +18,158 @@ You can count up to 20.
 
 ## Explanation
 
-Here are 3 eggs and 2 eggs.
+Mia has 5 mangoes. Lolo gives her 3 more. **How many mangoes in all?**
+
+### 1. Do it
+
+Use one bottle cap for each mango. Put 5 caps here. Put 3 caps there.
 
 ```picture
-groups egg 3 2
+groups cap 5 3
 ```
 
-Put them together. Count them all: 1, 2, 3, 4, 5.
+Push them together. Touch and count them all: 1, 2, 3, 4, 5, 6, 7, 8.
 
-There are **5** eggs in all.
+### 2. Draw it
 
-We write it like this:
+Now draw one box for each cap. Put the boxes in one long row.
 
-**3 + 2 = 5**
+```picture
+row 5 3
+```
 
-We say, "3 plus 2 equals 5." The sign **+** means put together.
+The 5 and the 3 make one row. The row has 8 boxes.
+
+### 3. Write it
+
+**5 + 3 = 8**
+
+We say, "5 plus 3 equals 8." The sign **+** means put together.
+
+Mia has **8** mangoes in all.
 
 ## Worked examples
 
 ### Example 1
 
-Mia has 4 mangoes. Lolo gives her 3 more. **How many mangoes in all?**
+Nanay has 6 eggs. She buys 3 more. **How many eggs in all?**
+
+**Do it.** Put out 6 caps. Put out 3 more. Push them together.
 
 ```picture
-groups mango 4 3
+groups cap 6 3
 ```
 
-Start at 4. Count on: 5, 6, 7.
+**Draw it.**
 
-**4 + 3 = 7**
+```picture
+row 6 3
+```
 
-Mia has 7 mangoes.
+**Write it.** 6 + 3 = 9
+
+Nanay has 9 eggs.
 
 ### Example 2
 
-Ben sees 1 star. Then he sees 4 more. **How many stars in all?**
+There are 7 birds in a tree. 3 more birds come. **How many birds in all?**
+
+**Draw it.** We know there are 7 birds, so we don't count them again. Start at 7. Touch each new box and count on: 8, 9, 10.
 
 ```picture
-groups star 1 4
+row 7 3
 ```
 
-Count them all: 1, 2, 3, 4, 5.
+**Write it.** 7 + 3 = 10
 
-**1 + 4 = 5**
-
-Ben sees 5 stars.
+There are 10 birds.
 
 ### Example 3
 
-Tatay has 7 fish. He gets 2 more. **How many fish in all?**
+Tatay has 9 fish. He gets 6 more. **How many fish in all?**
+
+**Draw it.** Start at 9. Count on: 10, 11, 12, 13, 14, 15.
 
 ```picture
-groups fish 7 2
+row 9 6
 ```
 
-Start at 7. Count on: 8, 9.
+**Write it.** 9 + 6 = 15
 
-**7 + 2 = 9**
-
-Tatay has 9 fish.
+Tatay has 15 fish.
 
 ### Example 4
 
-There are 9 balls in a box and 4 balls on the floor. **How many balls in all?**
+6 cats sit on a mat. No other cat comes. **How many cats in all?**
 
-```picture
-groups ball 9 4
-```
+**Draw it.** Draw 6 boxes. No other cat comes, so draw no more boxes. That is 0.
 
-Start at 9. Count on: 10, 11, 12, 13.
+**Write it.** 6 + 0 = 6
 
-**9 + 4 = 13**
-
-There are 13 balls.
+There are still 6 cats.
 
 ### Example 5
 
-4 cats sit on a mat. No other cat comes. **How many cats in all?**
+Ben adds 4 + 4. He says, "4, 5, 6, 7. The answer is 7." **Is he right?**
 
-No other cat means 0.
+Look at the row. Start at 4. Count on 4 boxes: 5, 6, 7, 8.
 
-**4 + 0 = 4**
+```picture
+row 4 4
+```
 
-There are still 4 cats.
+Ben said 4 again. The first new box is 5.
+
+**4 + 4 = 8**
 
 ## Practice
 
-Count them all. Write the number.
+**Do it.** Use your caps. Then write the number.
 
 1. 2 + 2 = ___
-   ```picture
-   groups star 2 2
-   ```
-2. 5 + 1 = ___
-   ```picture
-   groups fish 5 1
-   ```
-3. 5 + 4 = ___
-   ```picture
-   groups ball 5 4
-   ```
-4. 8 + 3 = ___
-   ```picture
-   groups egg 8 3
-   ```
-5. 9 + 7 = ___
-   ```picture
-   groups star 9 7
-   ```
+2. 1 + 8 = ___
+
+**Draw it.** Draw a row of boxes. Then write the number.
+
+3. 8 + 2 = ___
+4. 6 + 5 = ___
+
+**Write it.** Count on in your head. Then write the number.
+
+5. 10 + 3 = ___
+6. 7 + 7 = ___
 
 ## Self-check
 
-1. 3 + 3 = ___
-2. 10 + 8 = ___
-3. There are 5 birds in a tree. 5 more birds come. How many birds in all?
+1. 4 + 6 = ___
+2. 8 + 8 = ___
+3. There are 7 ducks in the water. 5 more ducks come. How many ducks in all?
 
-You can draw circles to help you.
+Look at the answers. Are all 3 right? You are ready for the next lesson!
+
+If one is different, do it again with your caps. Then draw it.
 
 ## Answer key
 
 **Your turn!**
 
 1. 4
-2. 6
-3. 9
+2. 9
+3. 10
 4. 11
-5. 16
+5. 13
+6. 14
 
 **Can you do it?**
 
-1. 6
-2. 18
-3. 10 birds
+1. 10
+2. 16
+3. 12 ducks
 
 ## Note for the parent or facilitator
 
-Let your child move real things together, such as spoons or stones, before writing numbers. Counting everything from 1 is fine at first. Later, show how to start from the first number and count on.
+Go in this order: caps, then a drawing, then numbers. Stay with the caps for as long as your child needs them. It is fine to use two days for this lesson.
+
+Ask, "Show me the 5. Show me the 3. Where is the 8?" When your child can point to each one in the drawing, go on to the numbers.
+
+You can use small stones, seeds or sticks in place of caps. Keep small things away from babies and toddlers.

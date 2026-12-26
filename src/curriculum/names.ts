@@ -15,6 +15,10 @@ const subjects: Names<{ name: string; about?: string }> = {
     'reading-and-literacy': { name: 'Pagbasa at Literasi' },
     english: { name: 'Ingles' },
     filipino: { name: 'Filipino' },
+    'reading-and-literature': {
+      name: 'Pagbasa at Panitikan',
+      about: 'Sarili naming landas tungo sa pagkahilig sa mga kuwento, dagdag sa mga asignatura ng DepEd. Mula sa tunog ng mga letra, patungo sa maayos na pagbasa nang malakas, hanggang sa mas mahahabang kuwento.',
+    },
     makabansa: { name: 'Makabansa', about: 'Ang sarili, ang pamilya, ang paaralan, ang komunidad at ang pagiging Pilipino.' },
     epp: { name: 'EPP', about: 'Edukasyong Pantahanan at Pangkabuhayan: paghahalaman, pangangalaga sa sarili at tahanan, paggawa ng mga bagay at paggamit ng computer.' },
     tle: { name: 'TLE', about: 'Technology and Livelihood Education: pag-aalaga ng isda, pangangasiwa ng tahanan, paggawa ng mga bagay at paggamit ng computer.' },
@@ -30,6 +34,10 @@ const subjects: Names<{ name: string; about?: string }> = {
     'reading-and-literacy': { name: 'Pagbasa ug Literasi' },
     english: { name: 'Iningles' },
     filipino: { name: 'Filipino' },
+    'reading-and-literature': {
+      name: 'Pagbasa ug Literatura',
+      about: 'Kaugalingon namong dalan aron malingaw sa mga istorya, dugang sa mga asignatura sa DepEd. Gikan sa tingog sa mga letra, ngadto sa hapsay nga pagbasa og kusog, hangtod sa mas tag-as nga mga istorya.',
+    },
     makabansa: { name: 'Makabansa', about: 'Ang kaugalingon, ang pamilya, ang eskwelahan, ang komunidad ug ang pagka-Pilipino.' },
     epp: { name: 'EPP', about: 'Edukasyong Pantahanan at Pangkabuhayan: pagpananom, pag-atiman sa kaugalingon ug sa balay, paghimo og mga butang ug paggamit og computer.' },
     tle: { name: 'TLE', about: 'Technology and Livelihood Education: pagbuhi og isda, pagdumala sa balay, paghimo og mga butang ug paggamit og computer.' },
@@ -43,10 +51,16 @@ const groups: Names<string> = {
   fil: {
     'Good manners and values': 'Mabuting asal at pagpapahalaga',
     'Financial literacy': 'Wastong paghawak ng pera',
+    'Stage 1: Letter sounds': 'Yugto 1: Tunog ng mga letra',
+    'Stage 2: Reading aloud smoothly': 'Yugto 2: Maayos na pagbasa nang malakas',
+    'Stage 3: Understanding longer stories': 'Yugto 3: Pag-unawa sa mas mahahabang kuwento',
   },
   ceb: {
     'Good manners and values': 'Maayong pamatasan ug mga hiyas',
     'Financial literacy': 'Hustong pagdumala sa kwarta',
+    'Stage 1: Letter sounds': 'Ang-ang 1: Tingog sa mga letra',
+    'Stage 2: Reading aloud smoothly': 'Ang-ang 2: Hapsay nga pagbasa og kusog',
+    'Stage 3: Understanding longer stories': 'Ang-ang 3: Pagsabot sa mas tag-as nga mga istorya',
   },
 };
 const ideas: Names<string> = {

@@ -30,7 +30,7 @@ function check() {
     run('npm', ['ci', '--no-audit', '--no-fund'], { cwd: old });
     run('npm', ['run', 'test:site'], { cwd: old });
   } catch {
-    return `The last release failed its tests with ${added.join(', ')}, so this release could not be undone. See "Undo a release" in README.md.`;
+    return `The last release failed its tests with ${added.join(', ')}, so this release could not be undone. See "Undo a release" in docs/MAINTAINING.md.`;
   }
   console.log('The last release works with the new database, so this release can be undone.');
 }
