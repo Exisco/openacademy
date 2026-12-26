@@ -303,6 +303,8 @@ npm run facebook -- status                     # what Facebook has now
 
 The time is Philippine time. Facebook posts the Reel then by itself, so the computer can be off. It takes times from 15 minutes to 29 days ahead. Without `--at`, the Reel is public at once. To move or cancel one, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). The command posts each lesson once, and keeps the list in `~/.config/openacademy/facebook-reels.json`.
 
+The words under a Reel hold no link, because a Page without a paid plan [may get only 8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792). If a lesson's title or objective changes, `npm run facebook -- reword <lesson>` updates its Reel.
+
 Reels carry Facebook's "AI info" label, because Meta asks for it when a computer's voice sounds real.
 
 **Set it up once**, on your own computer, with the Facebook account that has full control of the Page:
