@@ -269,7 +269,7 @@ Two videos play on `/help-review/`: one invites teachers, and one shows how to s
 
 1. Under **Audience**, choose **No, it's not made for kids**. Leave **Allow embedding** on, and choose **Unlisted** or **Public**.
 2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.
-3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page plays our own copy in `public/videos/`. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
+3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page plays our own copy, so it needs an `.mp4`, a `.vtt` and a `.webp` in `public/videos/`. Once the video plays from YouTube, delete them. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
 
 ## Turn on the AI check
 
