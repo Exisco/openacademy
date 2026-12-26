@@ -8,7 +8,7 @@ review:
 concepts:
   - name: "Ang nangyari sa hapunan"
     questions:
-      - ask: "Kaninong bahay ginanap ang handaan?"
+      - ask: "Sa kaninong bahay ginanap ang handaan?"
         level: easy
         choices: ["kay Kapitan Tiago", "kay Padre Damaso", "kay Ibarra"]
         answer: "kay Kapitan Tiago"
@@ -137,11 +137,11 @@ concepts:
         choices: ["sa lamig ng panahon", "sa dami ng handaan", "sa kalayaan ng mga tao"]
         answer: "sa kalayaan ng mga tao"
         why: "Ito ang napansin niya sa mga bansang napuntahan niya."
-      - ask: "Bakit malamang na walang nagtanggol kay Ibarra sa mesa?"
+      - ask: "Kung may bisitang kumontra kay Padre Damaso sa mesa, ano ang maaaring ikatakot niya noong panahong iyon?"
         level: hard
-        choices: ["Hindi nila narinig ang pari", "Takot ang mga tao sa makapangyarihang prayle noon", "Hindi sila marunong magsalita"]
-        answer: "Takot ang mga tao sa makapangyarihang prayle noon"
-        why: "Mapanganib noon ang kumontra sa makapangyarihan."
+        choices: ["Mauubusan siya ng tinola", "Pag-iinitan siya ng makapangyarihang prayle", "Kailangan niyang umalis papuntang Europa kinabukasan"]
+        answer: "Pag-iinitan siya ng makapangyarihang prayle"
+        why: "Malaki ang kapangyarihan ng mga prayle noon, kaya mapanganib ang kumontra."
       - ask: "Bakit maaaring hindi nagustuhan ng makapangyarihan ang sinabi ni Ibarra tungkol sa **kalayaan**?"
         level: hard
         choices: ["Hindi malaya ang Pilipinas noon, at puwedeng humingi ng pagbabago ang mga tao", "Ayaw nila sa mga taong naglalakbay", "Mali ang mga bansang binanggit niya"]

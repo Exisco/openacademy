@@ -113,10 +113,8 @@ The right way is **step**.
 
 ## Practice
 
-Read each word aloud two times. Read it faster the second time.
-
-1. flag, drum, swim
-2. lamp, milk, tent
+1. Read each word aloud two times. Read faster the second time: **flag, drum, swim**
+2. Do the same with these words: **lamp, milk, tent**
 3. Write CCVC or CVCC for each word: **grab**, **desk**, **plan**, **gift**.
 4. Add **s** to the front of **top**. What word do you make?
 5. Read the sentence: *The frog sat on a soft plant.* Which words have a blend?
@@ -147,7 +145,7 @@ If one is hard, cover the word with your finger. Show one sound at a time, then 
 
 ## Note for the parent or facilitator
 
-Most of the old words in Filipino have one consonant sound at a time, so many children add a sound: "istop" for *stop*. This is normal. Say, "Start with a long sss," and let your child try again. Smile and take turns. An accent is fine, as long as each sound can be heard.
+Many Filipino words do not begin with two consonant sounds together, so many children add a sound: "istop" for *stop*. This is normal. Say, "Start with a long sss," and let your child try again. Smile and take turns. An accent is fine, as long as each sound can be heard.
 
 Read the word lists for one or two minutes a day. Reading them again and again is what makes the words quick.
 

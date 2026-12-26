@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-Sasabihin natin ang mga karapatan at tungkulin ng bawat bata.
+Ipaliliwanag natin ang mga karapatan at tungkulin ng bawat bata.
 
 ## Prior knowledge
 
@@ -27,7 +27,7 @@ May karapatan kang:
 - kumain ng **masustansiyang pagkain**
 - tumira sa **ligtas** na lugar
 - **magpagamot** kapag may sakit
-- **mag-aral**
+- **makapag-aral**
 - **maglaro** at magpahinga
 - **protektahan** laban sa nananakit
 
@@ -42,7 +42,7 @@ May karapatan kang:
 
 | Ang karapatan ko | Ang tungkulin ko |
 | --- | --- |
-| Mag-aral | Makinig sa guro |
+| Makapag-aral | Makinig sa guro |
 | Kumain | Huwag magsayang ng pagkain |
 | Maglaro | Iligpit ang laruan |
 
@@ -54,11 +54,13 @@ Kapag nakalimutan mo ang tungkulin mo, **hindi nawawala ang karapatan mo**. Subu
 
 ### Halimbawa 1
 
-**Pumapasok si Mila sa paaralan. Karapatan ba ito o tungkulin?**
+**Tinanggap si Mila sa paaralan, kaya makapag-aaral siya. Karapatan ba ito o tungkulin?**
 
 Dapat makapag-aral ang bawat bata.
 
-**Karapatan** ni Mila ang mag-aral.
+**Karapatan** ito ni Mila.
+
+Tandaan: karapatan mong makapag-aral. Tungkulin mong mag-aral **nang mabuti**.
 
 ### Halimbawa 2
 
@@ -103,9 +105,9 @@ Sabihin kung **karapatan** o **tungkulin**.
 2. Makinig sa guro
 3. Tumira sa ligtas na bahay
 4. Ingatan ang mga aklat
-5. Mahalin at alagaan
+5. Mahalin at alagaan ka ng pamilya o ng nag-aalaga sa iyo
 
-Iguhit ang isang karapatan mo at ang isang tungkulin mo.
+Iguhit ang isang karapatan mo at ang isang tungkulin mo. Ipaliwanag ang guhit mo sa kasama mo.
 
 ## Self-check
 
@@ -127,7 +129,7 @@ Tama ang guhit kung kaya mong ipaliwanag ito.
 
 **Kaya mo na ba?**
 
-1. Halimbawa: mag-aral at maglaro
+1. Halimbawa: makapag-aral at maglaro
 2. Halimbawa: magligpit ng laruan
 3. Halimbawa: kay Nanay, Tatay, Lola o sa guro, o sa ibang matandang pinagkakatiwalaan mo
 

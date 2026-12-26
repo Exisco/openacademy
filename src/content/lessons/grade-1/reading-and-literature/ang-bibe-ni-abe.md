@@ -58,7 +58,7 @@ Basa si Bibo!
 day: child-sad 40, bush 80
 "Bibo? Bibo?"
 ---
-day: child-scared 24, bush 84, duck 62 flip
+day: child-waving 24, bush 84, duck 62 flip
 "Aba! Si Bibo!"
 ---
 day: duck 34, duckling 56, duckling 70, duckling 84
@@ -70,7 +70,7 @@ day: house 14, child-waving 34, duck 54 flip, duckling 70 flip, duckling 82 flip
 
 **Tapos na ang aklat. Nabasa mo ito!**
 
-Ang **bibe** ay ibong mahilig lumangoy. Ang **basa** dito ay may tubig, dahil umuulan. Sinasabi natin ang **aba!** kapag nagulat tayo. Tumingin lang sa bibe mula sa malayo kapag may mga inakay siya.
+Ang **bibe** ay ibong mahilig lumangoy. Ang **basa** dito ay may tubig, dahil umuulan. Sinasabi natin ang **aba!** kapag nagulat tayo. Ang **inakay** ay maliit na anak ng ibon, tulad ng anak ng bibe. Tumingin lang sa bibe mula sa malayo kapag may mga inakay siya.
 
 ## Worked examples
 

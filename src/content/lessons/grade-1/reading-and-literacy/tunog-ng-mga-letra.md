@@ -22,6 +22,8 @@ May tunog ang bawat letra. Kapag alam natin ang tunog, makababasa tayo.
 
 Tingnan ang letra. Sabihin ang tunog. Ulitin nang tatlong beses.
 
+Pakinggan din ang **unang tunog** ng salita. Ang unang tunog ng araw ay /a/.
+
 **A a** ... /a/, gaya ng **araw**
 
 ```picture
@@ -121,6 +123,8 @@ Ituro ang letra. Sabihin ang tunog nang malakas.
 
 Laro naman! Isulat ang anim na letra sa maliliit na papel. Itaob at paghaluin ang mga papel. Buksan ang isa at sabihin ang tunog.
 
+Pakinggan naman: **bola**. Ano ang unang tunog?
+
 ## Self-check
 
 1. Ituro at sabihin ang tunog: **m**, **a**, **s**.
@@ -138,17 +142,19 @@ Laro naman! Isulat ang anim na letra sa maliliit na papel. Itaob at paghaluin an
 5. /m/
 6. /p/
 
+Ang unang tunog ng bola ay /b/.
+
 **Kaya mo na ba?**
 
 1. /m/, /a/, /s/
 2. /s/
-3. Pakinggan ang bata. Tunog ang sasabihin, hindi ang pangalan ng letra.
+3. Pakinggan ang bata. Tunog ang sasabihin, hindi ang pangalan ng letra. Kung wala sa anim na letra ang unang letra ng pangalan, sabihin muna ang tunog nito at ipaulit sa bata.
 
 ## Note for the parent or facilitator
 
 Tunog ang sasabihin at hindi ang pangalan ng letra. Ang pangalan ng m ay "em", pero ang tunog nito ay "mmm". Kapag may guhit sa magkabilang gilid, gaya ng /m/, tunog ito.
 
-Basahin nang malakas ang mga panuto, tanong at pagpipilian. Hindi pa kailangang bumasa nang mag-isa ang bata.
+Basahin nang malakas ang mga panuto, tanong at pagpipilian. Hindi pa kailangang bumasa nang mag-isa ang bata. Ipaliwanag na ang **sibol** ay halamang bagong tubo.
 
 Anim na letra muna ang nasa araling ito. Kapag madali na, isunod ang o, e, u, t, k, l at n sa parehong paraan. Magsanay nang limang minuto bawat araw.
 

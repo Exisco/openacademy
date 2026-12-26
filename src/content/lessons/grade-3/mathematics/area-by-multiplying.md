@@ -22,11 +22,12 @@ Kuya Ben makes mats from square pieces of cloth. He is tired of counting every p
 
 ### 1. Do it
 
-Cut 24 small paper squares, all the same size. An easy way: fold and cut a sheet of paper into equal squares. These are your tiles.
+Cut 24 small paper squares, all the same size. An easy way: cut one small square, trace around it 24 times, then cut along the lines. These are your tiles.
 
 1. Make 2 rows, with 3 tiles in each row. Count all the tiles.
 2. Make 3 rows, with 5 tiles in each row. Count all the tiles.
 3. Make 4 rows, with 6 tiles in each row. Count all the tiles.
+4. Make 4 rows, with 4 tiles in each row. Count all the tiles. What do you notice about the sides?
 
 Leave no gaps.
 
@@ -49,6 +50,7 @@ Write what you counted.
 | 2 | 3 | 6 |
 | 3 | 5 | 15 |
 | 4 | 6 | 24 |
+| 4 | 4 | 16 |
 
 Look across each row of the table. What can you do with the first two numbers to get the third?
 
@@ -58,11 +60,13 @@ Look across each row of the table. What can you do with the first two numbers to
 
 4 × 6 = 24
 
+4 × 4 = 16
+
 It works every time! You found the rule:
 
 **Area of a rectangle = length × width**
 
-In a **square**, all the sides are equal. The length and the width are the same number, so:
+Your last mat was a **square**. All its sides are 4 tiles long, so its length and its width are the same number. For a square, we can say:
 
 **Area of a square = side × side**
 
@@ -191,7 +195,7 @@ If one is different, build the shape with paper squares or draw it. Count the ro
 
 ## Note for the parent or facilitator
 
-Don't give the rule at the start. Let your child build three mats, write the numbers in a table, and look for the pattern. Ask, "What can you do with these two numbers to get this one?" A rule that children find by themselves is easier to remember.
+Don't give the rule at the start. Cut the squares before the lesson if you can. Let your child build four mats, write the numbers in a table, and look for the pattern. Ask, "What can you do with these two numbers to get this one?" A rule that children find by themselves is easier to remember.
 
 Some books call the longer side the length. Here, the length is the number of tiles in one row. The area is the same either way.
 

@@ -65,17 +65,17 @@ concepts:
         choices: ["Si Abe.", "\"Bibo? Bibo?\"", "Bibe si Bibo."]
         answer: "Bibe si Bibo."
         why: "Hanapin ang bi-be."
-      - ask: "Alin ang nagsasabing may tubig si Abe sa katawan?"
+      - ask: "Aling pangungusap ang nagsasabing naulanan si Abe?"
         level: easy
         choices: ["Basa si Abe.", "Sama si Abe.", "Si Abe."]
         answer: "Basa si Abe."
-        why: "Kapag basa, may tubig."
+        why: "Kapag naulanan, basa."
       - ask: "Aling pangalan ang **Abe**?"
         level: easy
         choices: ["Abe", "Aba", "Ama"]
         answer: "Abe"
         why: "A-be ... Abe. Tingnan ang lahat ng letra."
-      - ask: "Aling salita ang bubuo? \"Mama si ___!\" Siya ang bibe."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Mama si ___!\" Siya ang bibe."
         level: easy
         choices: ["Bibo", "Abe", "Sami"]
         answer: "Bibo"
@@ -85,11 +85,11 @@ concepts:
         choices: ["4", "2", "3"]
         answer: "3"
         why: "Bibe ... si ... Bibo. Tatlong salita."
-      - ask: "Alin ang tanong?"
+      - ask: "Basahin: \"Aba! Basa ang mesa!\" Ano ang basa?"
         level: hard
-        choices: ["\"Bibo!\"", "\"Sama!\"", "\"Bibo?\""]
-        answer: "\"Bibo?\""
-        why: "Tingnan ang dulo. Tandang pananong ang ?."
+        choices: ["ang baso", "ang bibe", "ang mesa"]
+        answer: "ang mesa"
+        why: "Me-sa ... mesa. Ito ang basa."
       - ask: "Basahin: \"Basa sa mesa si Bibo.\" Nasaan si Bibo?"
         level: hard
         choices: ["sa bao", "sa mesa", "sa baso"]
@@ -100,12 +100,12 @@ concepts:
         choices: ["Magkapareho sila.", "Magkaiba sila.", "Basa sila."]
         answer: "Magkaiba sila."
         why: "Ang iba ay hindi pareho."
-      - ask: "Basahin: \"Sasama si Abe sa mama.\" Sino ang sasama?"
+      - ask: "Basahin: \"Sasama si Bibo. Basa si Abe.\" Sino ang sasama?"
         level: hard
-        choices: ["si Abe", "ang mama", "si Bibo"]
-        answer: "si Abe"
-        why: "Sabi sa pangungusap: sasama si Abe."
-      - ask: "Aling salita ang bubuo? \"May tubig sa ___.\""
+        choices: ["si Bibo", "si Abe", "si Sami"]
+        answer: "si Bibo"
+        why: "Sabi sa pangungusap: sasama si Bibo."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"May tubig sa ___.\""
         level: hard
         choices: ["basa", "baso", "Abe"]
         answer: "baso"

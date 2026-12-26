@@ -33,9 +33,9 @@ Sabihin ang **po** kapag matanda ang kausap. Sa kaibigan, puwedeng "Magandang um
 
 | Sino? | Ang tawag |
 | --- | --- |
-| Nakatatandang kapatid | Ate, Kuya |
-| Magulang ng magulang mo | Lolo, Lola |
-| Kapatid ng magulang mo | Tito, Tita |
+| Nakatatandang kapatid | Ate (babae), Kuya (lalaki) |
+| Magulang ng magulang mo | Lola (babae), Lolo (lalaki) |
+| Kapatid ng magulang mo | Tita (babae), Tito (lalaki) |
 | Nagtuturo sa iyo | Titser |
 
 Baka iba ang tawag sa pamilya ninyo. Tama rin iyon!

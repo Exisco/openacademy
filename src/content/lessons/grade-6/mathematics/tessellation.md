@@ -115,7 +115,7 @@ A fourth corner needs 108°, but only 36° is left. It would overlap.
 
 Jomar cuts out a long, slanted triangle. He says, "Only triangles with equal sides tessellate. Mine doesn't."
 
-He looked at the picture in his mind, but he didn't try it. Put two copies together along one side, with one of them turned upside down. They make a shape with four sides, and copies of that shape line up in rows.
+He only guessed. He didn't try it with cutouts. Put two copies together along one matching side. Give one of them a half turn, but keep it face up. Don't flip it over. They make a shape with four sides, and copies of that shape line up in rows.
 
 **Every** triangle tessellates, so Jomar's triangle does too.
 

@@ -33,7 +33,7 @@ concepts:
         choices: ["Try it once", "Keep it for later", "Say no and walk away"]
         answer: "Say no and walk away"
         why: "Cigarettes harm your body."
-      - ask: "Nena drinks water, reads, and tells her aunt about a worry. Which three did she take care of, in order?"
+      - ask: "Nena drinks water, reads, and tells her aunt about a worry. Which three parts of her life did she take care of, in order?"
         level: hard
         choices: ["body, mind, feelings", "feelings, body, mind", "mind, body, safety"]
         answer: "body, mind, feelings"
@@ -105,7 +105,7 @@ concepts:
         choices: ["Your life matters, and getting hurt hurts you and the people who love you", "You are right, nobody cares", "Only do dangerous things at home"]
         answer: "Your life matters, and getting hurt hurts you and the people who love you"
         why: "Respect for life includes respect for your own life."
-      - ask: "Two children made the same mistake. One says, \"I'm bad.\" The other says, \"I'll learn from this.\" Which one shows respect for his own life?"
+      - ask: "Two boys made the same mistake. One says, \"I'm bad.\" The other says, \"I'll learn from this.\" Which one shows respect for his own life?"
         level: hard
         choices: ["the first, because he is hard on himself", "neither, because they made a mistake", "the second, because he sees that he can grow"]
         answer: "the second, because he sees that he can grow"
@@ -157,7 +157,7 @@ concepts:
         choices: ["Keep the secret", "Tell an adult you trust right away", "Laugh, because it may be a joke"]
         answer: "Tell an adult you trust right away"
         why: "Some secrets are not safe to keep. Telling an adult can save a life."
-      - ask: "You have one free hour, and you sat all day. You are not tired. Which choice takes care of your body **and** your feelings?"
+      - ask: "You have one free hour. You have been sitting all day, and you are not tired. Which choice takes care of your body **and** your feelings?"
         level: hard
         choices: ["playing outside with friends in a safe place", "scrolling on a phone alone", "sitting and worrying"]
         answer: "playing outside with friends in a safe place"

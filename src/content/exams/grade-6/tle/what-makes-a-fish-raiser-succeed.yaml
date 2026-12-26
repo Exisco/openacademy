@@ -85,11 +85,11 @@ concepts:
         choices: ["Wait until the wind is strong", "Prepare early and stay safe", "Stay in the fish cages"]
         answer: "Prepare early and stay safe"
         why: "People's safety comes first."
-      - ask: "Ruben spent ₱8,000 on feed and young fish. He sold fish for ₱11,000. How much more did he get than he spent?"
+      - ask: "Ruben's records show that he spent ₱8,000 and earned ₱11,000 last year. This year he spent ₱12,000 and earned ₱11,000. What should an organized fish raiser do next?"
         level: hard
-        choices: ["₱3,000", "₱19,000", "₱2,000"]
-        answer: "₱3,000"
-        why: "11,000 − 8,000 = 3,000. Records make this easy to see."
+        choices: ["Check the records to find which cost went up", "Stop writing records, because they show a loss", "Spend more next year without a plan"]
+        answer: "Check the records to find which cost went up"
+        why: "He lost ₱1,000 this year because costs rose. The records can show which cost to lower."
       - ask: "Tess's record book shows that fish grew well in the pond with 200 fish, but poorly in the same-size pond with 500. What is the best plan?"
         level: hard
         choices: ["Put 500 fish in both ponds", "Throw away the record book", "Put fewer fish in the second pond"]

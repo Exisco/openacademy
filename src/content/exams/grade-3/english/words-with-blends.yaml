@@ -90,11 +90,11 @@ concepts:
         choices: ["lip", "cup", "clap"]
         answer: "lip"
         why: "c ... lip. Without the c, we read lip."
-      - ask: "Add **t** to the end of **ten**. What word do you make?"
+      - ask: "Add **t** to the end of **ten**. Then change the first sound to /w/. What word do you make?"
         level: hard
-        choices: ["net", "test", "tent"]
-        answer: "tent"
-        why: "ten ... t ... tent."
+        choices: ["west", "tent", "went"]
+        answer: "went"
+        why: "ten ... tent ... went."
       - ask: "Change the first sound of **hand** to /s/. What is the new word?"
         level: hard
         choices: ["hard", "sand", "band"]
@@ -105,11 +105,11 @@ concepts:
         choices: ["lip", "flop", "flap"]
         answer: "flop"
         why: "fl ... o ... p. Only the vowel changes."
-      - ask: "Rico reads the word **spin** as \"ispin\". What should he do?"
+      - ask: "Rico reads **spin** as \"ispin\" and **hand** as \"han\". What is true?"
         level: hard
-        choices: ["Start with s and add no sound before it", "Say each letter's name", "Read only pin"]
-        answer: "Start with s and add no sound before it"
-        why: "The word starts with a blend: sp."
+        choices: ["He adds a sound to spin and drops a sound from hand", "He adds a sound to both words", "He drops a sound from both words"]
+        answer: "He adds a sound to spin and drops a sound from hand"
+        why: "There is an extra i before spin, and the d is missing from hand."
   - name: "Read it in a sentence"
     questions:
       - ask: "Which word fits? \"I drink ___ in the morning.\""
@@ -137,11 +137,11 @@ concepts:
         choices: ["lap", "lamp", "clamp"]
         answer: "lamp"
         why: "A lamp gives light. The blend mp is at the end."
-      - ask: "Which word fits? \"Lola put the money in a small ___ with a lock.\""
+      - ask: "Which word fits? \"Be careful. Don't ___ the egg.\""
         level: hard
-        choices: ["test", "chest", "chess"]
-        answer: "chest"
-        why: "A chest is a strong box. The word ends with the blend st."
+        choices: ["drip", "drop", "crop"]
+        answer: "drop"
+        why: "An egg breaks when we drop it. The word starts with the blend dr, and its vowel is o."
       - ask: "Which word fits? \"Take one ___ to the left, then stop.\""
         level: hard
         choices: ["step", "stop", "stem"]

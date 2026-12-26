@@ -20,11 +20,11 @@ You have seen rain, shadows and wet clothes drying. Have you ever asked, "Why do
 
 **Science** is a way of finding out how things work. We look closely, ask questions, try things, and use what we find to explain.
 
-Science isn't only in a laboratory. It is in your kitchen, in the yard and in the sky. You can find it in three places.
+Science isn't only in a laboratory. It is in your kitchen, in the yard and in the sky. Science can explain three kinds of things.
 
-| Where to look | Examples | What science can explain |
+| Kind | Examples | What science can explain |
 | --- | --- | --- |
-| **Objects**: things we can see or touch | an umbrella, a mirror, a walis tingting | what they are made of, and why they work |
+| **Objects**: things we can touch and use | an umbrella, a mirror, a walis tingting | what they are made of, and why they work |
 | **Activities**: things people do | cooking rice, drying clothes, flying a kite | what happens, and why |
 | **Natural events**: things that happen in nature by themselves | rain, wind, a rainbow, sunset | how they happen |
 
@@ -32,7 +32,7 @@ Science isn't only in a laboratory. It is in your kitchen, in the yard and in th
 
 1. Dip a small cloth in water. Ask a grown-up to help you squeeze it.
 2. Hang it in a windy or sunny place.
-3. Touch it now. Touch it again after one hour. What changed?
+3. Touch it now. Go on with the lesson, then touch it again after one hour. What changed?
 
 The water didn't just disappear. Tiny bits of it went into the air, too small to see. This is called **evaporation**. Sun and wind make it faster.
 

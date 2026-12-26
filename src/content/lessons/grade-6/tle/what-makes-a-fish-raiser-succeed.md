@@ -95,19 +95,19 @@ Rico writes, "Aling Belen is successful because she is lucky."
 
 The story doesn't talk about luck. It tells what she did: she trained, raised fewer fish, checked the water and kept records.
 
-A better sentence: "Aling Belen is successful because she is **willing to learn, hardworking and organized**."
+A better sentence: "Aling Belen is successful because she is **willing to learn** and **organized**. She went to a training, and she wrote down her costs and sales."
 
 ## Practice
 
 Name the characteristic. Give the proof.
 
 1. Mang Tonyo feeds his fish at six in the morning every day, even on Sundays.
-2. Aling Mila gives the pond dirty water a safe place to settle first, so it doesn't go straight into the river.
+2. Aling Mila lets the dirty water from her pond settle in a safe place first, so it doesn't go straight into the river.
 3. After a flood broke his pond, Jojo fixed the dike and started again.
 4. Before buying young fish, Ana made a plan with the cost, the harvest month and the buyers.
 5. Write three questions that you would ask a fish raiser in your community.
 
-If you know a fish raiser, ask your questions with a grown-up beside you. If not, ask a grown-up who raises animals or plants. The characteristics are almost the same.
+If you know a fish raiser, ask your questions with a grown-up beside you. Stay on firm ground, away from the edge of the water. If you don't know one, ask a grown-up who raises animals or plants. The characteristics are almost the same.
 
 ## Self-check
 

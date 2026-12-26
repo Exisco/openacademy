@@ -147,7 +147,7 @@ concepts:
         choices: ["Masakit po ang tiyan ko.", "Paalam po!", "Magandang umaga rin po!"]
         answer: "Masakit po ang tiyan ko."
         why: "Sabihin ang totoo para matulungan ka."
-      - ask: "Kararating ni Mila sa bahay ng lola niya. Tapos, uuwi na siya. Ano ang ayos ng sasabihin niya?"
+      - ask: "Dumating si Mila sa bahay ng lola niya. Pagkatapos ng ilang oras, uuwi na siya. Ano ang una at huli niyang sasabihin?"
         level: hard
         choices: ["Magandang hapon po! ... Paalam po!", "Paalam po! ... Paalam po!", "Paalam po! ... Magandang hapon po!"]
         answer: "Magandang hapon po! ... Paalam po!"

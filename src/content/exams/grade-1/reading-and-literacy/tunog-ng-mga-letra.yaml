@@ -161,7 +161,7 @@ concepts:
           ```picture
           words house
           ```
-           Aling letra ang may unang tunog ng larawan?
+           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
         level: hard
         choices: ["i", "p", "b"]
         answer: "b"
@@ -170,7 +170,7 @@ concepts:
           ```picture
           words fish
           ```
-           Aling letra ang may unang tunog ng larawan?
+           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
         level: hard
         choices: ["s", "i", "a"]
         answer: "i"
@@ -179,7 +179,7 @@ concepts:
           ```picture
           words tree
           ```
-           Aling letra ang may unang tunog ng larawan?
+           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
         level: hard
         choices: ["p", "b", "s"]
         answer: "p"

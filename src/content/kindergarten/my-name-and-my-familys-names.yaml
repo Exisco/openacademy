@@ -81,8 +81,8 @@ screens:
       - Pagulungin ang bola papunta sa kasama mo.
       - Sabihin ang *pangalan* niya.
     tip:
-      en: "Put the screen down and sit on the floor. Start by rolling the ball to your child and saying your child’s name. If only two of you are home, let toys have names and join in. Play until everyone has had five turns."
-      fil: "Ibaba ang screen at umupo sa sahig. Ikaw ang mauna: pagulungin ang bola sa bata at sabihin ang pangalan niya. Kung dalawa lang kayo, bigyan ng pangalan ang mga laruan at isali sila. Maglaro hanggang makalimang beses ang bawat isa."
+      en: "Put the screen down and sit on the floor. Start by rolling the ball to your child and saying your child’s name. If only two of you are home, let toys have names and join in. For someone older, your child can say the title with the name, like Lola Ana or Kuya Ben. Play until everyone has had five turns."
+      fil: "Ibaba ang screen at umupo sa sahig. Ikaw ang mauna: pagulungin ang bola sa bata at sabihin ang pangalan niya. Kung dalawa lang kayo, bigyan ng pangalan ang mga laruan at isali sila. Kung nakatatanda ang kalaro, sabihin ang tawag kasama ang pangalan, tulad ng Lola Ana o Kuya Ben. Maglaro hanggang makalimang beses ang bawat isa."
   - kind: look
     scene: "home: table 32, chair-back 78, chair 78"
     en:
@@ -167,7 +167,7 @@ screens:
       - Today, greet someone by name.
     fil:
       - Ang dami mo nang alam na pangalan!
-      - Ngayong araw, batiin ang isang tao sa pangalan niya.
+      - Ngayong araw, bumati ka sa isang tao. Sabihin mo rin ang pangalan niya.
 signs:
   en:
     - Says their own name

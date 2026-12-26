@@ -15,7 +15,7 @@ concepts:
         why: "Dapat makapag-aral ang bawat bata."
       - ask: "May sakit ang bata. Ano ang karapatan niya?"
         level: easy
-        choices: ["magbuhat ng mabigat", "lumiban sa pagkain", "magpagamot"]
+        choices: ["magbuhat ng mabigat", "huwag kumain", "magpagamot"]
         answer: "magpagamot"
         why: "Dapat gamutin ang batang may sakit."
       - ask: "Sino ang may karapatan?"
@@ -43,17 +43,17 @@ concepts:
         choices: ["Wala, dahil bago siya", "Oo, dahil para sa lahat ng bata ito", "Wala, dahil iba ang wika niya"]
         answer: "Oo, dahil para sa lahat ng bata ito"
         why: "Pareho ang karapatan ng lahat ng bata."
-      - ask: "Pagod na si Nena at gusto niyang matulog. Anong karapatan ang tutulong sa kaniya?"
+      - ask: "Buong araw pinagtrabaho ang batang si Nilo, kaya hindi siya nakapaglaro at hindi nakapasok sa klase. Aling mga karapatan niya ang hindi natupad?"
         level: hard
-        choices: ["magpahinga", "mag-aral", "magpagamot"]
-        answer: "magpahinga"
-        why: "Kasama ng paglalaro ang karapatang magpahinga."
+        choices: ["maglaro at mag-aral", "magkaroon ng pangalan at magpagamot", "mag-aral lang"]
+        answer: "maglaro at mag-aral"
+        why: "Dalawa ang nawala sa kaniya: ang paglalaro at ang pag-aaral."
       - ask: "May gumagamit ng saklay sa klase. Ayaw siyang isali ng iba sa laro. Ano ang tama?"
         level: hard
         choices: ["Isali siya, dahil may karapatan din siyang maglaro", "Umuwi na lang siya", "Manood lang siya lagi"]
         answer: "Isali siya, dahil may karapatan din siyang maglaro"
         why: "May karapatang maglaro ang bawat bata."
-      - ask: "Sabi ng isang bata, \"Premyo ang pag-aaral. Para lang ito sa mababait.\" Ano ang mali?"
+      - ask: "Sabi ng isang bata, \"Premyo ang pag-aaral. Para lang ito sa mababait.\" Ano ang tamang isagot sa kaniya?"
         level: hard
         choices: ["Tama siya, dahil premyo ito", "Karapatan ito, kaya para sa lahat ng bata", "Para lang ito sa matatanda"]
         answer: "Karapatan ito, kaya para sa lahat ng bata"
@@ -85,7 +85,7 @@ concepts:
         choices: ["paglaruan ito", "huwag itong sayangin", "itapon ito"]
         answer: "huwag itong sayangin"
         why: "Kumuha lang ng kayang ubusin."
-      - ask: "Kailangan ng tulong ni Tatay. Alin ang bagay sa batang anim na taon?"
+      - ask: "Kailangan ng tulong ni Tatay. Alin ang kayang gawin ng batang anim na taong gulang?"
         level: hard
         choices: ["magbuhat ng mabigat na sako", "magluto nang mag-isa", "ilagay ang mga kutsara sa mesa"]
         answer: "ilagay ang mga kutsara sa mesa"
@@ -95,7 +95,7 @@ concepts:
         choices: ["Sabihin ang totoo at tumulong na ayusin ito", "Itago ang aklat", "Sabihing iba ang nakapunit"]
         answer: "Sabihin ang totoo at tumulong na ayusin ito"
         why: "Tungkulin nating mag-ingat at magsabi ng totoo."
-      - ask: "Sabay na nagsasalita ang mga bata, kaya walang nagkakarinigan. Ano ang magandang gawin mo?"
+      - ask: "Sabay-sabay na nagsasalita ang mga bata, kaya hindi sila magkarinigan. Ano ang magandang gawin mo?"
         level: hard
         choices: ["sumigaw nang mas malakas", "makinig muna at maghintay", "magtakip ng tainga"]
         answer: "makinig muna at maghintay"

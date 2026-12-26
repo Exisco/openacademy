@@ -37,7 +37,7 @@ Magkakaiba ang hitsura nila, pero halos pareho ang mga bahagi.
 | Bahagi | Hitsura | Gamit |
 | --- | --- | --- |
 | **Address bar** | mahabang kahon sa itaas o ibaba | Dito nakasulat ang address ng website. Dito rin ito tina-type. |
-| **Tab** | parang tatak ng folder na may pamagat | Isang tab ang bawat bukas na pahina. |
+| **Tab** | parang nakausling bahagi ng folder, na may pamagat | Isang tab ang bawat bukas na pahina. Pindutin ang x para isara ito. |
 | **New tab** | **+** | Nagbubukas ng bagong tab. |
 | **Back** | **←** | Bumabalik sa nakaraang pahina. |
 | **Forward** | **→** | Pumupunta ulit sa pahinang iniwan mo gamit ang Back. |
@@ -80,7 +80,7 @@ Pipindutin niya ang **Back**.
 
 ### Halimbawa 4
 
-**Nagbabasa si Lea tungkol sa bulkan. Gusto rin niyang magbukas ng mapa nang hindi isinasara ang binabasa niya.**
+**Nagbabasa si Lea tungkol sa bulkan. Gusto rin niyang magbukas ng mapa nang hindi isinasara ang binabasa niya. Ano ang gagawin niya?**
 
 Magbubukas siya ng **bagong tab** gamit ang **+**. Dalawa na ang tab niya: isa para sa bulkan at isa para sa mapa.
 
@@ -97,7 +97,7 @@ Sabi ni Allan, "Browser ang Google Search."
 1. Magbigay ng tatlong web browser.
 2. Anong bahagi ang gagamitin para itabi ang address ng paborito mong website?
 3. Hindi lumabas ang mga larawan sa pahina. Anong bahagi ang susubukan mo?
-4. Iguhit sa papel ang isang web browser. Ilagay at lagyan ng pangalan ang address bar, dalawang tab, Back, Forward, Reload at Bookmark.
+4. Iguhit sa papel ang isang web browser. Ilagay at lagyan ng pangalan ang address bar, dalawang tab, New tab (+), Back, Forward, Reload, Bookmark at Menu.
 5. Gamitin ang iginuhit mo. Ituro kung ano ang pipindutin para magbukas ng bagong tab, at kung ano ang pipindutin para bumalik.
 
 ## Self-check

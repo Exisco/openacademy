@@ -80,7 +80,7 @@ Nangyari ito **sa paaralan, sa simula ng klase**.
 
 **Ano ang pakiramdam ng lugar?**
 
-> Kumukutikutitap ang mga parol sa bawat bintana. Amoy bibingka ang buong kalye, at may umaawit sa tabi ng simbahan.
+> Kumukuti-kutitap ang mga parol sa bawat bintana. Amoy bibingka ang buong kalye, at may umaawit sa tabi ng simbahan.
 
 Maliwanag ang mga ilaw, mabango at may awitan. **Masaya** ang pakiramdam. Ang mga parol ay pahiwatig na **malapit na ang Pasko**.
 
@@ -118,7 +118,7 @@ Basahin at sagutin. Ibigay ang patunay.
 
 1. Anong mga tanong ang sinasagot ng tagpuan?
 2. "Lumulubog na ang araw nang isampay ni Nanay ang basang kapote." Anong oras ito, at ano ang naging lagay ng panahon?
-3. Isipin ang silid mo sa gabi. Ilarawan ito nang **nakakatakot**, saka ilarawan ito nang **payapa**. Tig-isang pangungusap.
+3. Isipin ang lugar na tinutulugan mo sa gabi. Ilarawan ito nang **nakakatakot**, saka ilarawan ito nang **payapa**. Tig-isang pangungusap.
 
 ## Answer key
 

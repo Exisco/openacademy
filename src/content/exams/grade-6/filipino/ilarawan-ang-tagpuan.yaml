@@ -38,9 +38,9 @@ concepts:
         choices: ["sa plasa, isang hapon ng Agosto", "sina Rico at Bea", "sa plasa"]
         answer: "sa plasa, isang hapon ng Agosto"
         why: "Kasama sa tagpuan ang lugar at ang panahon."
-      - ask: "Alin ang **hindi** bahagi ng tagpuan? \"Sa lumang tulay, nang magtatakipsilim, naghihintay ang matapang na si Delia.\""
+      - ask: "Alin ang **hindi** bahagi ng tagpuan? \"Sa lumang tulay, isang takipsilim, naghihintay ang matapang na si Delia.\""
         level: hard
-        choices: ["sa lumang tulay", "nang magtatakipsilim", "matapang na si Delia"]
+        choices: ["sa lumang tulay", "isang takipsilim", "matapang na si Delia"]
         answer: "matapang na si Delia"
         why: "Paglalarawan ito ng tauhan."
       - ask: "Nagsimula ang kuwento sa bahay, umaga. Natapos ito sa ospital, gabi. Ano ang tama?"
@@ -90,11 +90,11 @@ concepts:
         choices: ["noong unang panahon", "sa kasalukuyan", "sa hinaharap"]
         answer: "noong unang panahon"
         why: "Mga lumang gamit ang gasera at ang plumang isinasawsaw."
-      - ask: "\"Umilaw ang karatula: *Lipad 214, sumakay na.* Hinila ni Paz ang maleta niya.\" Saan ito?"
+      - ask: "\"Umilaw ang karatula: *Flight 214 papuntang Cebu.* Hinila ni Paz ang maleta niya.\" Saan ito?"
         level: hard
         choices: ["sa istasyon ng bus", "sa paliparan", "sa pantalan"]
         answer: "sa paliparan"
-        why: "Eroplano ang may lipad."
+        why: "Flight ang tawag sa biyahe ng eroplano."
       - ask: "\"Naghubad ng tsinelas si Carlo sa may pinto. Amoy gamot ang silid, at nakahiga ang mga tao sa magkakatabing kama.\" Saan ito malamang?"
         level: hard
         choices: ["sa tindahan ng kama", "sa paaralan", "sa ospital"]
@@ -137,10 +137,10 @@ concepts:
         choices: ["masigla", "nakakatawa", "malungkot"]
         answer: "malungkot"
         why: "Walang tao at lanta ang mga bulaklak."
-      - ask: "Alin ang magpapabago sa \"Tahimik ang bahay\" para maging **nakakatakot**?"
+      - ask: "Dinagdagan ng detalye ang \"Tahimik ang bahay.\" Aling pangungusap ang naging **nakakatakot**?"
         level: hard
-        choices: ["Tahimik ang bahay, at mabango ang niluluto ni Tiya.", "Tahimik ang bahay, pero may yabag sa hagdan na walang umaakyat.", "Tahimik ang bahay habang natutulog ang sanggol."]
-        answer: "Tahimik ang bahay, pero may yabag sa hagdan na walang umaakyat."
+        choices: ["Tahimik ang bahay, at mabango ang niluluto ni Tiya.", "Tahimik ang bahay, pero may yabag sa hagdan kahit walang umaakyat.", "Tahimik ang bahay habang natutulog ang sanggol."]
+        answer: "Tahimik ang bahay, pero may yabag sa hagdan kahit walang umaakyat."
         why: "Hindi maipaliwanag ang yabag, kaya nakakatakot."
       - ask: "Bakit pinili ng manunulat ang gabing walang buwan sa kuwento ni Isko?"
         level: hard

@@ -51,11 +51,11 @@ concepts:
         choices: ["No, because a tile may never be cut", "No, because the tray is too small", "Yes, because we look at the middle, and it has no gaps or overlaps"]
         answer: "Yes, because we look at the middle, and it has no gaps or overlaps"
         why: "Cutting tiles at the edge is fine. The middle shows if the shape tessellates."
-      - ask: "Mia pushes circles closer together until no gap is left. What must happen?"
+      - ask: "Mia covers a tray with circles. She fills every gap with a small cut piece of paper. Do the circles tessellate?"
         level: hard
-        choices: ["The circles tessellate", "The circles become squares", "The circles overlap"]
-        answer: "The circles overlap"
-        why: "Circles leave gaps when they only touch. Closing the gaps makes them overlap."
+        choices: ["Yes, because the tray is covered", "No, because circles must be cut in half", "No, because the gaps need another shape"]
+        answer: "No, because the gaps need another shape"
+        why: "Copies of the circle alone leave gaps. The small pieces are another shape."
       - ask: "Which surface shows a tessellation made with **one** shape?"
         level: hard
         choices: ["a table covered with coins", "a wall of same-size rectangular tiles with no spaces", "a basket of round fruit"]
@@ -98,11 +98,11 @@ concepts:
         choices: ["36°", "108°", "252°"]
         answer: "36°"
         why: "3 × 108 = 324, and 360 − 324 = 36."
-      - ask: "Two corners of 135° meet at a point. How many degrees are left open?"
+      - ask: "Two corners of a regular octagon meet at a point. Each corner is 135°. Which corner fits exactly in the space left?"
         level: hard
-        choices: ["45°", "225°", "90°"]
-        answer: "90°"
-        why: "2 × 135 = 270, and 360 − 270 = 90."
+        choices: ["a corner of a regular triangle", "a corner of a regular hexagon", "a corner of a square"]
+        answer: "a corner of a square"
+        why: "2 × 135 = 270, and 360 − 270 = 90. A square corner is 90°."
       - ask: "Two corners of 150° meet at a point. How many degrees are left open?"
         level: hard
         choices: ["210°", "60°", "30°"]
@@ -113,11 +113,11 @@ concepts:
         choices: ["40°", "80°", "220°"]
         answer: "80°"
         why: "2 × 140 = 280, and 360 − 280 = 80."
-      - ask: "Two corners of 144° meet at a point. How many degrees are left open?"
+      - ask: "Each angle of a regular 10-sided shape is 144°. Two corners meet at a point. Does a third corner fit, and does the shape tessellate?"
         level: hard
-        choices: ["72°", "216°", "36°"]
-        answer: "72°"
-        why: "2 × 144 = 288, and 360 − 288 = 72."
+        choices: ["No, only 72° is left, so it does not tessellate", "Yes, 144° is left, so it tessellates", "No, only 36° is left, so it does not tessellate"]
+        answer: "No, only 72° is left, so it does not tessellate"
+        why: "2 × 144 = 288, and 360 − 288 = 72. A third corner needs 144°."
   - name: "Does it tessellate?"
     questions:
       - ask: |

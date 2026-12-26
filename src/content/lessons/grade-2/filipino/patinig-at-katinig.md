@@ -51,7 +51,7 @@ Ilagay ang kamay sa lalamunan. Sabihin ang **zzz** ng bubuyog. May nanginginig!
 - Sa /b/, /d/ at /g/, may tinig at panginginig.
 - Sa /p/, /t/ at /k/, hangin lang.
 
-Magkaiba ang **p**ato at **b**ato. Isang tunog lang ang nagbago, pero iba na ang kahulugan.
+Magkaiba ang **p**ala at **b**ala. Isang tunog lang ang nagbago, pero iba na ang kahulugan.
 
 ## Worked examples
 
@@ -117,7 +117,7 @@ Bigkasin nang malakas ang tunog. Pakiramdaman ang bibig mo.
 
 1. Bigkasin ang limang patinig.
 2. Bigkasin ang mga tunog sa **ubo**. Alin ang katinig?
-3. Bigkasin ang **pala** at **bala** sa isang kasama mo. Narinig ba niya kung magkaiba?
+3. Bigkasin ang **pala** at **bala** sa isang kasama mo. Narinig ba niya ang pagkakaiba ng dalawang salita?
 
 ## Answer key
 

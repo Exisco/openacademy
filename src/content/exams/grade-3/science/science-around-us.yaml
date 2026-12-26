@@ -157,8 +157,8 @@ concepts:
         choices: ["Hang one wet cloth in the sun and the same kind in the shade, then compare", "Hang one wet cloth in the sun only", "Ask which cloth is prettier"]
         answer: "Hang one wet cloth in the sun and the same kind in the shade, then compare"
         why: "She needs two cloths to compare. Only the place should be different."
-      - ask: "Why can we say that Lola's drying of fish in the sun is something science can explain?"
+      - ask: "Lola dries fish in the sun. What can science explain about this?"
         level: hard
-        choices: ["Fish is delicious", "The sun and air take water out of the fish", "Lola is a scientist"]
-        answer: "The sun and air take water out of the fish"
-        why: "Water leaves the fish by evaporation. Dry fish keeps longer."
+        choices: ["Which fish is the most delicious", "How the sun and air take water out of the fish", "Which fish Lola likes best"]
+        answer: "How the sun and air take water out of the fish"
+        why: "Water leaves the fish by evaporation. Dried fish stays good to eat longer than fresh fish."

@@ -14,7 +14,7 @@ Titingnan natin ang isang eksena sa hapunan mula sa higit sa isang panig, at iuu
 
 ## Prior knowledge
 
-Kilala mo si José Rizal. Naranasan mo na bang mapahiya o makakita ng taong ipinahiya sa harap ng iba? Ano ang ginawa niya?
+Kilala mo si José Rizal. Naranasan mo na bang mapahiya o makakita ng taong ipinahiya sa harap ng iba? Ano ang ginawa niya? Kung nangyari ito sa iyo, hindi mo ito kasalanan. Magsabi ka sa isang nakatatandang pinagkakatiwalaan mo.
 
 ## Explanation
 
@@ -28,7 +28,7 @@ Narito ang isang eksena mula sa unang mga kabanata, sa sarili naming salita.
 night: house 50 big
 Isang gabi, maliwanag ang bahay ni Kapitan Tiago sa Binondo. May handaan siya. Bukas ang pinto para sa lahat, at puno ng bisita ang sala.
 ---
-room: friar 28, gentleman 62
+room: gentleman 62
 Dumating si Kapitan Tiago kasama ang isang binatang nakaitim. "Siya si Crisostomo Ibarra," sabi niya. "Anak siya ng yumao kong kaibigan. Kagagaling lang niya sa Europa."
 
 Pitong taon siyang nawala.
@@ -159,7 +159,7 @@ Mas tama ito: "**May pagpipigil si Ibarra, dahil hindi siya sumigaw kahit ipinah
 1. Pitong taon. Galing siya sa Europa.
 2. Isa siya sa pinakamararangal na tao sa Pilipinas. Napaluha si Ibarra.
 3. Nakasalalay sa kalayaan ng mga tao ang pag-unlad o paghihirap nila.
-4. Halimbawa: Napatigil ako sa pagkain nang sumigaw ang pari. Naawa ako sa binata, pero natakot akong magsalita. Hinangaan ko siya nang sumagot siya nang mahinahon.
+4. Halimbawa: Napatigil ako sa pagkain nang ipahiya ng pari ang binata. Naawa ako sa kaniya, pero natakot akong magsalita. Hinangaan ko siya nang sumagot siya nang mahinahon.
 5. Halimbawa: Malaki ang kapangyarihan nila, kaya walang nangahas na kumontra sa pari.
 6. Iba-iba ang sagot. Tama kung may malinaw na dahilan.
 

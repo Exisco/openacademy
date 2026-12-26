@@ -480,7 +480,7 @@ const solvers: Record<string, Solver> = {
     if (/only words with the pattern|\*\*only\*\* words/.test(ask)) return pick(choices, (c) => c.split(', ').every((word) => pattern(word) === /CV?C+V?C*/.exec(ask.replace(/.*pattern /, ''))![0]));
     if (/Put the sounds together/.test(ask)) return sounds.join('');
     if (/Take away the first/.test(ask)) return words[0].slice(1);
-    if (/to the end of/.test(ask)) return words[1] + words[0];
+    if (/to the end of/.test(ask)) return /Then change the first sound/.test(ask) ? sounds[0] + words[1].slice(1) + words[0] : words[1] + words[0];
     if (/Change the first sound/.test(ask)) return sounds[0] + words[0].slice(1);
     if (/Change the vowel/.test(ask)) return words[0].replace(/[aeiou]/, sounds[0]);
     if (/blend at the/.test(ask)) return pick(choices, (c) => wordsIn(c).filter((word) => (/start/.test(ask) ? /^(?!th)[^aeiou]{2}/ : /[^aeiou]{2}$/).test(word)).length === 2);

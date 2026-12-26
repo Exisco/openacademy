@@ -18,11 +18,11 @@ concepts:
         choices: ["/a/", "/s/", "/u/"]
         answer: "/s/"
         why: "Hinaharang ng dila at ngipin ang hangin: sss."
-      - ask: "Ilan ang patinig na nasa aralin: a, e, i, o, u?"
+      - ask: "Bigkasin ang tatlong tunog. Alin ang hindi patinig?"
         level: easy
-        choices: ["5", "6", "3"]
-        answer: "5"
-        why: "a, e, i, o, u: lima ang mga ito."
+        choices: ["/b/", "/i/", "/o/"]
+        answer: "/b/"
+        why: "Nagdidikit ang mga labi sa /b/, kaya katinig ito."
       - ask: "Alin ang patinig?"
         level: easy
         choices: ["/n/", "/k/", "/e/"]
@@ -85,16 +85,16 @@ concepts:
         choices: ["nakasara", "pabilog at maliit ang buka", "nakangiti"]
         answer: "pabilog at maliit ang buka"
         why: "Subukan sa salamin: uuu."
-      - ask: "Aling pangkat ng tunog ang binibigkas nang **nakadikit ang mga labi**?"
+      - ask: "Sa aling salita nagdidikit ang mga labi sa **unang** tunog?"
         level: hard
-        choices: ["/b/ /d/ /g/", "/p/ /t/ /k/", "/p/ /b/ /m/"]
-        answer: "/p/ /b/ /m/"
-        why: "Subukan: nagdidikit ang mga labi sa tatlong ito."
-      - ask: "Aling pangkat ng tunog ang ginagamitan ng **likod ng dila**?"
+        choices: ["dahon", "kahon", "puno"]
+        answer: "puno"
+        why: "/p/ ang unang tunog ng puno. Nagdidikit ang mga labi sa /p/."
+      - ask: "Sa aling salita ginagamit ang likod ng dila sa **huling** tunog?"
         level: hard
-        choices: ["/t/ /d/ /n/", "/p/ /b/ /m/", "/k/ /g/ /ng/"]
-        answer: "/k/ /g/ /ng/"
-        why: "Sa /k/, /g/ at /ng/, umaangat ang likod ng dila."
+        choices: ["ulap", "lapis", "sahig"]
+        answer: "sahig"
+        why: "/g/ ang huling tunog ng sahig. Umaangat ang likod ng dila sa /g/."
       - ask: "Ang salita ay **ama**. Kailan magdidikit ang mga labi mo?"
         level: hard
         choices: ["sa /m/", "sa huling /a/", "sa unang /a/"]
@@ -105,11 +105,11 @@ concepts:
         choices: ["mata", "mapa", "sala"]
         answer: "mapa"
         why: "Nagdidikit ang labi sa /m/ at sa /p/."
-      - ask: "Hawakan ang lalamunan mo. Sa aling tunog may panginginig?"
+      - ask: "Hawakan ang lalamunan mo. Sa aling salita may panginginig ang **unang** tunog?"
         level: hard
-        choices: ["/p/", "/b/", "/t/"]
-        answer: "/b/"
-        why: "May tinig ang /b/. Hangin lang sa /p/ at /t/."
+        choices: ["tasa", "daga", "kahon"]
+        answer: "daga"
+        why: "/d/ ang unang tunog ng daga, at may tinig ito. Hangin lang sa /t/ at /k/."
   - name: "Bigkasin ang salita"
     questions:
       - ask: "Ano ang mga tunog sa **bola**, mula sa una?"
@@ -142,16 +142,16 @@ concepts:
         choices: ["/s/ /i/ /n/ /s/ /i/ /n/", "/s/ /i/ /g/ /s/ /i/ /g/", "/s/ /i/ /ng/ /s/ /i/ /ng/"]
         answer: "/s/ /i/ /ng/ /s/ /i/ /ng/"
         why: "Dalawang beses bibigkasin ang /ng/."
-      - ask: "Ang salita ay **pato**. Palitan ng /b/ ang unang tunog. Ano ang bagong salita?"
+      - ask: "Ang salita ay **lata**. Palitan ng /b/ ang unang tunog. Ano ang bagong salita?"
         level: hard
-        choices: ["baso", "pata", "bato"]
-        answer: "bato"
-        why: "/b/ /a/ /t/ /o/ ... bato."
-      - ask: "Ang salita ay **kulay**. Palitan ng /g/ ang unang tunog. Ano ang bagong salita?"
+        choices: ["baso", "pata", "bata"]
+        answer: "bata"
+        why: "/b/ /a/ /t/ /a/ ... bata."
+      - ask: "Ang salita ay **tama**. Palitan ng /k/ ang unang tunog. Ano ang bagong salita?"
         level: hard
-        choices: ["gulat", "gulay", "tulay"]
-        answer: "gulay"
-        why: "/g/ /u/ /l/ /a/ /y/ ... gulay."
+        choices: ["mama", "kama", "tasa"]
+        answer: "kama"
+        why: "/k/ /a/ /m/ /a/ ... kama."
       - ask: "Aling tunog ang magkaiba sa **pusa** at **puso**?"
         level: hard
         choices: ["ang huling patinig", "ang ikalawang katinig", "ang unang katinig"]
