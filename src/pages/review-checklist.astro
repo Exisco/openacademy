@@ -107,7 +107,7 @@ const words = say({
     <p class="mt-4 max-w-[65ch] text-body">{words.sendText}</p>
     <p class="no-print mt-4 text-body"><a class="link" href={to('/help-review/')}>{words.github}</a></p>
     <p class="review-notes" aria-hidden="true">{words.notes}</p>
-    <p class="mt-6 hidden text-ui print:block">{site.name}</p>
+    <p class="mt-6 hidden text-ui print:block">{site.name} {site.by}</p>
   </div>
   </div>
 </Base>
