@@ -249,6 +249,7 @@ export const plannedLessons: PlannedLesson[] = [
 
   values(1, 'talas-snack', "Tala's snack", 'Show generosity by willingly sharing what one has.', { term: 2, guideQuarter: 3 }),
   values(1, 'this-is-me', 'This is me!', 'Show self-confidence by using basic information about oneself in the right situations.', { term: 1 }),
+  values(1, 'different-games-good-friends', 'Different Games, Good Friends', 'Show honesty by building good relationships with others.', { term: 1 }),
   values(2, 'my-family-and-me', 'My family and me', 'Show that one values oneself by using basic information about one’s family in the right situations.', { term: 1 }),
   values(2, 'the-broken-pot', 'The broken pot', 'Show honesty by telling the truth in different situations.', { term: 2, guideQuarter: 2 }),
   values(3, 'things-i-love-to-do', 'Things I love to do', 'Show self-confidence by being eager to develop one’s interests and abilities.', { term: 1 }),
@@ -411,6 +412,7 @@ const lessonTopics: Record<string, string> = {
   'things-i-love-to-do': 'g3-gmrc-tiwala',
   'talas-snack': 'g1-gmrc-pagbabahagi',
   'this-is-me': 'g1-gmrc-tiwala',
+  'different-games-good-friends': 'g1-gmrc-paggalang',
   'the-broken-pot': 'g2-gmrc-katapatan',
   'the-new-neighbor': 'g3-gmrc-paggalang',
   'everyone-can-join': 'g4-gmrc-paggalang',
