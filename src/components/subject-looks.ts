@@ -1,3 +1,5 @@
+import type { objectAlone } from '../lessons/pictures';
+
 /** The colour each subject has all over the school. White text on every one of them passes 4.5:1. */
 export const subjectColours: Record<string, string> = {
   mathematics: '#d8352a',
@@ -32,4 +34,15 @@ export const roomColours: Record<string, string> = {
   'grade-4': '--wall: #b4e2ee; --panel: #6fb58c; --floor: #7a4a1e; --skirting: #5c3614',
   'grade-5': '--wall: #c3d5ee; --panel: #7d9cc9; --floor: #6e3a30; --skirting: #54291f',
   'grade-6': '--wall: #d3cfe9; --panel: #8f88bd; --floor: #4b3a5e; --skirting: #382a49',
+};
+
+/** The thing in the window of each grade's door, with a colour of its own. */
+export const gradeDoors: Record<string, [thing: Parameters<typeof objectAlone>[0], fill: string]> = {
+  kinder: ['star', '#ffffff'],
+  'grade-1': ['mango', '#ffd15c'],
+  'grade-2': ['fish', '#8ed6f0'],
+  'grade-3': ['sprout', '#9bdb6b'],
+  'grade-4': ['butterfly', '#ffb347'],
+  'grade-5': ['sun', '#ffd15c'],
+  'grade-6': ['cloud', '#cfe6ff'],
 };

@@ -6,7 +6,7 @@ import { speak } from '../config/language';
 import { levels } from '../curriculum/levels';
 import { getLessons } from '../lessons/library';
 import { objectAlone } from '../lessons/pictures';
-import { gradeColours } from './subject-looks';
+import { gradeColours, gradeDoors } from './subject-looks';
 
 const { to, say } = speak(Astro.url);
 const words = say({
@@ -23,19 +23,9 @@ const words = say({
     grades: 'Pagpili og grade', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa', exam: 'Sulayi ang usa ka pasulit', teacher: 'Magtutudlo ko',
   },
 });
-/** The thing in each door's window, with a colour of its own. */
-const doors: Record<string, [thing: Parameters<typeof objectAlone>[0], fill: string]> = {
-  kinder: ['star', '#ffffff'],
-  'grade-1': ['mango', '#ffd15c'],
-  'grade-2': ['fish', '#8ed6f0'],
-  'grade-3': ['sprout', '#9bdb6b'],
-  'grade-4': ['butterfly', '#ffb347'],
-  'grade-5': ['sun', '#ffd15c'],
-  'grade-6': ['cloud', '#cfe6ff'],
-};
 const lessons = await getLessons();
 const all = levels.map((level, step) => {
-  const [thing, fill] = doors[level.id];
+  const [thing, fill] = gradeDoors[level.id];
   const [, word, number] = level.name.match(/^(.*?)(?: (\d+))?$/)!;
   return {
     ...level, step, word, number, picture: objectAlone(thing),

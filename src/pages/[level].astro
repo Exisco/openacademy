@@ -9,7 +9,9 @@ import StudyRoom from '../components/StudyRoom.astro';
 import { speak } from '../config/language';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
 import { levels, type Level } from '../curriculum/levels';
-import { groupIn, subjectIn, termIn } from '../curriculum/names';
+import { gradeTitle, groupIn, subjectIn, termIn } from '../curriculum/names';
+import { site } from '../config/site';
+import { pathFacts } from '../sharing/facts';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
@@ -17,13 +19,17 @@ export function getStaticPaths() {
   return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
 }
 const { level } = Astro.props as { level: Level };
-const { language, say } = speak(Astro.url);
-const words = say({
-  en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, exams: 'Practice exams', waiting: 'Still to be written' },
-  fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, exams: 'Mga pagsusulit', waiting: 'Isusulat pa' },
-  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, exams: 'Mga pasulit', waiting: 'Isulat pa' },
-});
+const { language, to, say } = speak(Astro.url);
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
+const title = gradeTitle(language, level.id);
+/** The subjects that have lessons, for people who search for one. */
+const taught = new Intl.ListFormat(language === 'en' ? 'en-GB' : language, { type: 'conjunction' }).format(
+  subjectsFor(level.id).filter(({ id }) => lessons.some((l) => l.plan.subject === id)).map(({ id }) => subjectIn(language, id).name));
+const words = say({
+  en: { description: `Free ${level.name} lessons and practice exams in ${taught}. Read them on a phone or print them. No account needed.`, exams: 'Practice exams', waiting: 'Still to be written' },
+  fil: { description: `Mga libreng aralin at pagsusulit sa ${level.name}: ${taught}. Basahin sa telepono o i-print. Hindi kailangan ng account.`, exams: 'Mga pagsusulit', waiting: 'Isusulat pa' },
+  ceb: { description: `Libreng mga leksyon ug pasulit sa ${level.name}: ${taught}. Basaha sa telepono o i-print. Dili kinahanglan og account.`, exams: 'Mga pasulit', waiting: 'Isulat pa' },
+});
 const exams = (await getExams()).filter((e) => e.level === level.id);
 const lessonExams = exams.filter((e) => e.lesson);
 const mixedExams = exams.filter((e) => !e.lesson);
@@ -68,7 +74,7 @@ const room = {
   hasExams: exams.length > 0,
 };
 ---
-<Base title={words.title} description={words.description} look={level.reading}>
+<Base title={title} description={words.description} card={`${level.id}-${language}`} facts={[pathFacts([[site.name, to('/')], [title, to(`/${level.id}/`)]])]} look={level.reading}>
   {boardLesson ? <GradeRoom {...room} board={boardLesson} pictures={board.pictures} /> : <StudyRoom {...room} board={firstLessons} />}
   {groups.map(({ subject, parts }) => (
     <section id={subject.id} aria-labelledby={`${subject.id}-title`} class="border-t border-rule py-10 md:py-12">

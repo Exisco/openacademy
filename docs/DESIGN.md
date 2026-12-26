@@ -363,6 +363,9 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 ### Section Header
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On green bands the title goes white and the meta chalk-dust.
 
+### Share Picture
+What Facebook, Messenger and other apps show beside a link: 1200 by 630 px, drawn by `src/sharing/card.ts`. The title is in white Grandstander on a wood-framed blackboard, as large as fits, with the subject above it in chalk yellow. The grade's own door stands at the right, on that grade's wall and floor. Pages without a grade show Mulat there. The logo, "Mulat by BetterGov" and the address are on the floor.
+
 ### Lesson Search
 A dark-green button in the header (44 px, search icon and "Search"; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, in a wooden frame over a green backdrop. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
 

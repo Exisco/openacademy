@@ -8,9 +8,9 @@ const size = (address: string) => statSync(join('dist', address)).size;
 
 it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  // The addresses of the page in the other languages are links, not something the browser loads.
+  // The addresses of the page in each language are links, not something the browser loads. A phone gets the big icon only to put the site on its home screen.
   // A video loads only its picture until someone plays it.
-  const loaded = [...html.matchAll(/<(?:script|link(?! rel="(?:alternate|canonical)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  const loaded = [...html.matchAll(/<(?:script|link(?! rel="(?:alternate|canonical|apple-touch-icon)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
   for (const [video] of html.matchAll(/<video[^>]*>/g)) expect(video).toContain('preload="none"');
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 
@@ -22,7 +22,8 @@ it.each(pages)('%s is light and loads nothing from other sites', (page) => {
 });
 
 it.each(pages)('%s has no script written into the page, which the security policy blocks', (page) => {
-  expect(readFileSync(join('dist', page), 'utf8')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
+  // Facts for search engines are data, which the browser never runs.
+  expect(readFileSync(join('dist', page), 'utf8').replaceAll('<script type="application/ld+json">', '')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
 
 it('has no sample people, who belong only in the preview', () => {

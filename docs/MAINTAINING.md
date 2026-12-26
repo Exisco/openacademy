@@ -21,8 +21,9 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | What | Where |
 | --- | --- |
 | The site's name | `src/config/site.ts` |
-| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
+| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` and `mulat.png` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
 | The site's address | `siteAddress` in `src/config/address.ts` |
+| Who runs the site and its YouTube channel, for search engines | `siteFacts` in `src/sharing/facts.ts` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
@@ -53,6 +54,25 @@ Do this once. The public pages and the totals fit Cloudflare's free plan.
 After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
 
 To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
+
+## Search engines, AI tools and link previews
+
+The build does this by itself for each new page:
+
+- `src/layouts/Base.astro` writes what search engines and apps such as Facebook read: the title, the description, the address in each language and the share picture.
+- `src/sharing/card.ts` draws the share pictures, one for each lesson, exam and grade.
+- `src/sharing/facts.ts` states the grade, the subject, the competency, the licence and whether a teacher has reviewed the lesson, for search engines and AI tools.
+- `astro.config.mjs` writes `/sitemap.xml`, and `src/pages/robots.txt.ts` lets everyone read the site.
+
+Search engines may list lessons and exams that still wait for a teacher's review. The owner chose this on 26 December 2026. Each page says that the review is still to come.
+
+Once, after the site has its domain:
+
+1. Open [Google Search Console](https://search.google.com/search-console), choose **Add property > Domain** and enter the domain. Add the record it shows to the domain's DNS in Cloudflare. Then, under **Sitemaps**, enter `sitemap.xml`.
+2. In [Bing Webmaster Tools](https://www.bing.com/webmasters), choose **Import** to copy the site from Search Console.
+3. In Cloudflare, open the domain and look for the settings on AI crawlers. Don't block those that search or answer questions, or their tools can't name our lessons.
+
+Facebook keeps the preview of a link that someone has shared. After you change a picture or a title, enter the address in the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and choose **Scrape Again**.
 
 ## Undo a release
 

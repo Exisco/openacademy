@@ -5,19 +5,19 @@ export const site = {
   by: 'by BetterGov',
   tagline: 'Free lessons for every Filipino child',
   description:
-    'Free lessons for Filipino children, by grade. No account needed. Read them on a phone or print them.',
+    'Free lessons and practice exams for Filipino children in Grades 1 to 6. No account needed. Read them on a phone or print them.',
 } as const;
 
 export const siteFil = {
   tagline: 'Libreng aralin para sa bawat batang Pilipino',
   description:
-    'Mga libreng aralin para sa mga batang Pilipino, ayon sa grade. Hindi kailangan ng account. Basahin sa telepono o i-print.',
+    'Mga libreng aralin at pagsusulit para sa mga batang Pilipino sa Grade 1 hanggang 6. Hindi kailangan ng account. Basahin sa telepono o i-print.',
 } as const;
 
 export const siteCeb = {
   tagline: 'Libreng mga leksyon para sa matag batang Pilipino',
   description:
-    'Libreng mga leksyon para sa mga batang Pilipino, sumala sa grade. Dili kinahanglan og account. Basaha sa telepono o i-print.',
+    'Libreng mga leksyon ug pasulit para sa mga batang Pilipino sa Grade 1 hangtod 6. Dili kinahanglan og account. Basaha sa telepono o i-print.',
 } as const;
 
 /** Where people send reviews and report mistakes. The forms are in .github/ISSUE_TEMPLATE. */
