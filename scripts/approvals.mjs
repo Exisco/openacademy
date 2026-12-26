@@ -8,7 +8,7 @@
 //   node scripts/approvals.mjs        every open one, for what was waiting for something
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { addReviewer, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
+import { addReviewer, approvesInComment, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
 import { planOf } from '../src/review/ai-check.ts';
 import { announced, announcement, branchFor, coversPlan, fixProblems, previewIn, thank } from '../src/review/corrections.ts';
 import { all, fileAt, git, github, owner, repository } from './github.mjs';
@@ -43,8 +43,15 @@ function unlabel(issue, ...names) {
 function handle(number) {
   const issue = github('GET', `issues/${number}`);
   const has = (name) => issue.labels.some((l) => l.name === name);
-  if (issue.pull_request || issue.state !== 'open' || !(has('review') || has('mistake'))) return 'not an open review or report';
+  if (issue.pull_request || !(has('review') || has('mistake'))) return 'not a review or report';
   const comments = all(`issues/${number}/comments`);
+  if (issue.state !== 'open') {
+    // "Close with comment" is right beside "Comment", so a teacher can close their review with the approval itself.
+    const last = comments.at(-1);
+    const slipped = only && has('review') && issue.closed_by?.id === issue.user.id && last?.user?.id === issue.user.id && approvesInComment(last.body ?? '');
+    if (!slipped) return 'closed';
+    github('PATCH', `issues/${number}`, { state: 'open' });
+  }
   const { plan, wantsChanges } = readForm(issue.body ?? '');
   const fix = github('GET', `pulls?state=open&head=${owner}:${branchFor(number)}`)[0];
   const done = [];
