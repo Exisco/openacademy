@@ -18,6 +18,9 @@ export interface Work {
   credits: Credits;
 }
 
+/** A lesson that a teacher wrote needs the eyes of another one. */
+export const byOneTeacher = ({ ai, team }: Contributor) => !ai && !team;
+
 export interface Named { author: Contributor; reviewers: { person: Contributor; date: Date }[] }
 export type CreditedWork = Work & Named;
 

@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 import { addReviewer, approve, pathOf, type Reviewer } from '../src/review/approvals';
 import { contributorSchema } from '../src/contributors/format';
 import { planOf } from '../src/review/ai-check';
-import { fixProblems, previewIn, thank, visible, workFor, type Issue } from '../src/review/corrections';
+import { askWriter, fixProblems, previewIn, thank, visible, workFor, type Issue } from '../src/review/corrections';
 
 const plan = planOf('count-to-100');
 const path = pathOf('lesson', plan);
@@ -31,7 +31,31 @@ describe('which issues the AI may act on', () => {
     const comments = [say(9, '2027-01-02', 'before'), say(8, '2027-01-02', 'a stranger'), say(7, '2027-01-03', 'a teacher'), say(9, '2027-01-05', 'after'),
       { ...say(9, '2027-01-02', 'edited after'), updated_at: '2027-01-05' }];
     const work = ask(issue(9, sent, 'review', 'fix it'), { clearedAt: '2027-01-04', comments });
-    expect(typeof work === 'object' && work.words.slice(1)).toEqual(['before', 'a teacher']);
+    expect(typeof work === 'object' && work.words.slice(1)).toEqual([{ by: 'report', text: 'before' }, { by: 'report', text: 'a teacher' }]);
+  });
+  describe('on a lesson that a teacher sent us', () => {
+    const writer = { id: 5, askedAt: '2027-01-02T08:00:00Z' };
+    const on = (now: string, more = {}) => ask(issue(7, sent, 'review'), { writer, now: new Date(now), ...more });
+    it('gives the writer a week, and then goes on', () => {
+      expect(on('2027-01-09T07:59:00Z')).toBe("waits for the lesson's writer until 2027-01-09");
+      expect(on('2027-01-09T08:00:00Z')).toMatchObject({ number: 1 });
+      expect(on('2027-01-08T00:00:00Z', { writer: { id: 5 } }), 'also when we never reached them').toMatchObject({ number: 1 });
+    });
+    it('goes on as soon as they answer, and says which words are theirs', () => {
+      expect(on('2027-01-03', { comments: [say(5, '2027-01-03', 'It should say 12.')] })).toMatchObject({ words: [{ by: 'report' }, { by: 'writer', text: 'It should say 12.' }] });
+      expect(on('2027-01-03', { comments: [say(8, '2027-01-03', 'a stranger')] })).toContain('waits');
+    });
+    it('never waits when it is about safety, or when they reported it themselves', () => {
+      expect(ask(issue(7, review('Stop', 'Unsafe.'), 'review'), { writer, now: new Date('2027-01-02') })).toMatchObject({ stop: true });
+      expect(on('2027-01-02', { writer: { ...writer, id: 7 } })).toMatchObject({ words: [{ by: 'report' }] });
+    });
+    it('does not take their answer as a go-ahead for a stranger\'s report', () => {
+      expect(ask(issue(9, sent, 'review'), { writer, comments: [say(5, '2027-01-03', '/fix')] })).toBe('waits for a go-ahead');
+    });
+    it('tells them how long we wait', () => {
+      expect(askWriter({ login: 'ben', plan, stop: false })).toContain('We wait 7 days');
+      expect(askWriter({ login: 'ben', plan, stop: true })).not.toContain('7 days');
+    });
   });
   it('leaves alone what asks for nothing, is done, or is not about a lesson\'s text', () => {
     expect(ask(issue(7, review(approve, '_No response_'), 'review'))).toBe('asks for no change');

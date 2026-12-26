@@ -206,7 +206,7 @@ The reviewer gives the lesson and the exam a result each:
 | Send back | Get the changes made. Ask the reviewer to look again if they want to |
 | Stop: accuracy or safety fails | Never approve it until it's fixed and the reviewer has checked it again. If it was already approved, set it back to `status: pending` |
 
-A lesson or exam says "ready for a teacher's review" until its own file names at least one reviewer:
+A lesson or exam says "ready for a teacher's review" until its own file names at least one reviewer. If a teacher wrote it, it says "another teacher's review", because the writer's own approval doesn't count:
 
 ```yaml
 review:
