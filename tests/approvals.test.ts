@@ -104,6 +104,7 @@ const route = method + ' ' + path.replace('repos/o/r/', '');
 let out;
 if (route === 'GET issues/1') out = s.issue;
 else if (route.startsWith('GET issues/1/comments')) out = s.comments;
+else if (route === 'PATCH issues/1') out = Object.assign(s.issue, body);
 else if (route === 'POST issues/1/comments') s.comments.push(out = { ...body, user: bot, created_at: 'later' });
 else if (route === 'POST issues/1/labels') out = s.issue.labels = [...new Set([...s.issue.labels.map((l) => l.name), ...body.labels])].map((name) => ({ name }));
 else if (route.startsWith('DELETE issues/1/labels/')) out = s.issue.labels = s.issue.labels.filter((l) => l.name !== decodeURIComponent(route.split('/').pop()));
@@ -279,6 +280,21 @@ console.log(JSON.stringify(out));
     run();
     expect(profile()).toBe(`name: Teacher Ana\nhelped:\n  - lesson: count-to-100\n    part: lesson\n    did: asked-for-changes\n    date: ${at(10).slice(0, 10)}\n    issue: 1`);
     expect(credited('lesson')).toBe(true);
+  });
+
+  it('counts an approval that closed the issue, but leaves an issue alone that we closed', () => {
+    send(form(sendBack, onlyLesson));
+    say('/approve', 20);
+    setState((s) => { Object.assign(s.issue, { state: 'closed', closed_by: { id: 1 } }); });
+    expect(run()).toBe('#1: closed');
+    expect([state().issue.state, state().pulls]).toEqual(['closed', []]);
+    setState((s) => { s.issue.closed_by.id = 7; });
+    expect(run()).toBe('#1: credit');
+    expect([state().issue.state, credited('lesson')]).toEqual(['open', true]);
+
+    setState((s) => { s.issue.state = 'closed'; });
+    say('Thank you!', 30);
+    expect(run()).toBe('#1: closed');
   });
 
   it('ignores a pull request from a fork, and one that a person closed stays closed', () => {
