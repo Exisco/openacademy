@@ -52,7 +52,7 @@ Sa cellphone, maaaring nakatago sa menu ang ilang bahagi.
 - **Browser** ang programang nagbubukas ng mga website. Halimbawa: Chrome.
 - **Search engine** ang website na naghahanap ng impormasyon. Halimbawa: Google Search at Bing. Binubuksan mo ito **sa loob** ng browser.
 
-**Ligtas na paggamit:** Gumamit ng internet nang may pahintulot at gabay ng nakatatanda. Basahin muna ang address bago mag-type ng kahit ano. Kung may lumabas na nakakatakot o kakaiba, isara ang tab at sabihin agad sa nakatatandang pinagkakatiwalaan mo. Hindi mo ito kasalanan.
+**Ligtas na paggamit:** Gumamit ng internet nang may pahintulot at gabay ng nakatatanda. Basahin muna ang address bago mag-type ng kahit ano. Huwag i-type ang password, tirahan o numero ng telepono nang hindi nagtatanong muna sa nakatatandang pinagkakatiwalaan mo. Kung may lumabas na nakakatakot o kakaiba, isara ang tab at sabihin agad sa nakatatandang pinagkakatiwalaan mo. Hindi mo ito kasalanan.
 
 ## Worked examples
 
@@ -90,14 +90,14 @@ Magbubukas siya ng **bagong tab** gamit ang **+**. Dalawa na ang tab niya: isa p
 
 Sabi ni Allan, "Browser ang Google Search."
 
-**Search engine** ang Google Search. Website ito na naghahanap ng impormasyon. Ang **Google Chrome** ang browser. Magkapareho ang gumawa, pero magkaiba ang gamit.
+**Search engine** ang Google Search. Website ito na naghahanap ng impormasyon. Ang **Google Chrome** ang browser. Iisa ang gumawa sa dalawa, pero magkaiba ang gamit ng mga ito.
 
 ## Practice
 
 1. Magbigay ng tatlong web browser.
 2. Anong bahagi ang gagamitin para itabi ang address ng paborito mong website?
 3. Hindi lumabas ang mga larawan sa pahina. Anong bahagi ang susubukan mo?
-4. Iguhit sa papel ang isang web browser. Ilagay at lagyan ng pangalan ang address bar, dalawang tab, New tab (+), Back, Forward, Reload, Bookmark at Menu.
+4. Iguhit sa papel ang isang web browser. Ilagay at lagyan ng pangalan ang address bar, dalawang tab, New tab (+), Back, Forward, Reload, Bookmark at Menu. Ilagay ang mga tab at ang + sa pinakaitaas, at ang iba sa ilalim nito.
 5. Gamitin ang iginuhit mo. Ituro kung ano ang pipindutin para magbukas ng bagong tab, at kung ano ang pipindutin para bumalik.
 
 ## Self-check

@@ -70,7 +70,7 @@ day: house 14, child-waving 34, duck 54 flip, duckling 70 flip, duckling 82 flip
 
 **Tapos na ang aklat. Nabasa mo ito!**
 
-Ang **bibe** ay ibong mahilig lumangoy. Ang **basa** dito ay may tubig, dahil umuulan. Sinasabi natin ang **aba!** kapag nagulat tayo. Ang **inakay** ay maliit na anak ng ibon, tulad ng anak ng bibe. Tumingin lang sa bibe mula sa malayo kapag may mga inakay siya.
+Ang **bibe** ay ibong mahilig lumangoy. Ang ibig sabihin ng **basa** dito ay nabasa ng tubig, dahil umuulan. Sinasabi natin ang **aba!** kapag nagulat tayo. Ang **inakay** ay maliit na anak ng ibon, tulad ng anak ng bibe. Tumingin lang sa bibe mula sa malayo kapag may mga inakay siya.
 
 ## Worked examples
 
@@ -134,7 +134,7 @@ Palitan ng /b/ ang tunog na /s/.
 
 Hanapin ang mali.
 
-Nakita ni Sami ang salitang **baso**. Ang basa niya ay "maso".
+Nakita ni Sami ang salitang **baso**. Binigkas niya ito na "maso".
 
 Tingnan ang unang letra. Ito ay **b**. Ang tunog ay /b/.
 
@@ -178,7 +178,7 @@ Gumawa ng sarili mong munting aklat.
 
 ## Note for the parent or facilitator
 
-Bago magbasa, ikuwento ito: "May alagang bibe si Abe. Isang araw, nawala ito. Nasaan kaya?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng mga panuto, mga tanong at mga pagpipilian.
+Bago magbasa, ikuwento ito: "May alagang bibe si Abe. Isang araw, nawala ito. Nasaan kaya?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng mga panuto at mga tanong. Hayaang ang bata ang bumasa ng mga salitang may m, s, a, i, o, b at e lang. Basahin mo ang ibang pagpipilian.
 
 Mga letrang m, s, a, i, o, b at e lang ang nasa munting aklat. Nasa araling ito ang buong kuwento, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento.
 

@@ -20,7 +20,7 @@ You know some good habits, such as washing your hands and sleeping early. Why do
 
 Your life is important. It isn't important because of your grades, your looks or your money. You have **dignity**: the worth that every person has, just by being a person.
 
-When you take care of yourself, you are saying, "**My life matters.**" You also become ready to help others.
+When you take care of yourself, you show **respect for life**. You are saying, "**My life matters.**" You also become ready to help others.
 
 **Four ways to take care of my life**
 
@@ -127,6 +127,6 @@ Do the three-day plan together. Choose a small act of your own, so that your chi
 
 Some families can't always buy healthy food or have a quiet place to sleep. Talk about what is possible in your home, without blame.
 
-If your child says that they feel hopeless or want to hurt themselves, stay calm, listen, stay with them and get help the same day. Go to a health center, hospital, school guidance office or the barangay. The National Center for Mental Health also has a crisis hotline, 1553, open day and night.
+If your child says that they feel hopeless or want to hurt themselves, stay calm, listen, stay with them and get help the same day. Go to a health center, hospital, school guidance office or the barangay. The National Center for Mental Health also has a free crisis hotline, open day and night: call 1553 from a landline, or look for its mobile numbers on its official page. If your child is in danger right now, call 911 or go to the nearest hospital.
 
 Everyone in the examples is made up.

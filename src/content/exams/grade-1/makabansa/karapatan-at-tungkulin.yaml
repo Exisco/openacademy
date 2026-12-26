@@ -10,8 +10,8 @@ concepts:
     questions:
       - ask: "Alin ang karapatan ng bawat bata?"
         level: easy
-        choices: ["manakit ng iba", "mag-aral", "magsayang ng pagkain"]
-        answer: "mag-aral"
+        choices: ["manakit ng iba", "makapag-aral", "magsayang ng pagkain"]
+        answer: "makapag-aral"
         why: "Dapat makapag-aral ang bawat bata."
       - ask: "May sakit ang bata. Ano ang karapatan niya?"
         level: easy
@@ -23,7 +23,7 @@ concepts:
         choices: ["ang matatalino lang", "ang bawat bata", "ang malalaki lang"]
         answer: "ang bawat bata"
         why: "Para sa lahat ng bata ang karapatan."
-      - ask: "Gutom ang bata. Anong karapatan ang kailangan niya?"
+      - ask: "Gutom ang bata. Anong karapatan niya ang dapat matupad?"
         level: easy
         choices: ["kumain ng masustansiyang pagkain", "maglaro", "magkaroon ng pangalan"]
         answer: "kumain ng masustansiyang pagkain"
@@ -35,19 +35,19 @@ concepts:
         why: "May karapatan ang bata sa sariling pangalan."
       - ask: "Buong araw na nagtatrabaho ang bata at hindi nakakapasok. Anong karapatan ang hindi natutupad?"
         level: hard
-        choices: ["magkaroon ng pangalan", "magkaroon ng laruan", "mag-aral"]
-        answer: "mag-aral"
+        choices: ["magkaroon ng pangalan", "magkaroon ng laruan", "makapag-aral"]
+        answer: "makapag-aral"
         why: "Dapat nasa paaralan ang bata."
       - ask: "Bagong lipat si Omar. Iba ang wika at relihiyon niya. May karapatan ba siyang mag-aral at maglaro?"
         level: hard
         choices: ["Wala, dahil bago siya", "Oo, dahil para sa lahat ng bata ito", "Wala, dahil iba ang wika niya"]
         answer: "Oo, dahil para sa lahat ng bata ito"
         why: "Pareho ang karapatan ng lahat ng bata."
-      - ask: "Buong araw pinagtrabaho ang batang si Nilo, kaya hindi siya nakapaglaro at hindi nakapasok sa klase. Aling mga karapatan niya ang hindi natupad?"
+      - ask: "Walang ligtas na tirahan si Nilo, at may sakit siya. Aling mga karapatan niya ang dapat matupad?"
         level: hard
-        choices: ["maglaro at mag-aral", "magkaroon ng pangalan at magpagamot", "mag-aral lang"]
-        answer: "maglaro at mag-aral"
-        why: "Dalawa ang nawala sa kaniya: ang paglalaro at ang pag-aaral."
+        choices: ["tumira sa ligtas na lugar at magpagamot", "maglaro at makapag-aral", "magpagamot lang"]
+        answer: "tumira sa ligtas na lugar at magpagamot"
+        why: "Dalawa ang kulang sa kaniya: ligtas na tirahan at gamot."
       - ask: "May gumagamit ng saklay sa klase. Ayaw siyang isali ng iba sa laro. Ano ang tama?"
         level: hard
         choices: ["Isali siya, dahil may karapatan din siyang maglaro", "Umuwi na lang siya", "Manood lang siya lagi"]
@@ -85,7 +85,7 @@ concepts:
         choices: ["paglaruan ito", "huwag itong sayangin", "itapon ito"]
         answer: "huwag itong sayangin"
         why: "Kumuha lang ng kayang ubusin."
-      - ask: "Kailangan ng tulong ni Tatay. Alin ang kayang gawin ng batang anim na taong gulang?"
+      - ask: "Kailangan ni Tatay ng tulong. Alin ang kayang gawin ng batang anim na taong gulang?"
         level: hard
         choices: ["magbuhat ng mabigat na sako", "magluto nang mag-isa", "ilagay ang mga kutsara sa mesa"]
         answer: "ilagay ang mga kutsara sa mesa"
@@ -105,10 +105,10 @@ concepts:
         choices: ["Itatapon ito sa basurahan at maghuhugas ng kamay", "Hihintayin na may ibang pumulot", "Sisipain ito sa ilalim ng mesa"]
         answer: "Itatapon ito sa basurahan at maghuhugas ng kamay"
         why: "Tumutulong siya na maging malinis ang silid."
-      - ask: "Dalawa ang ginawa ni Lito: nag-aral siya, at nanukso siya ng kaklase. Alin ang tungkulin niya?"
+      - ask: "Dalawa ang ginawa ni Lito: nag-aral siya nang mabuti, at nanukso siya ng kaklase. Alin ang tungkulin niya?"
         level: hard
-        choices: ["ang dalawa", "ang mag-aral", "ang manukso"]
-        answer: "ang mag-aral"
+        choices: ["ang dalawa", "ang mag-aral nang mabuti", "ang manukso"]
+        answer: "ang mag-aral nang mabuti"
         why: "Hindi tungkulin ang manukso. Nakasasakit ito."
   - name: "Magkasama ang dalawa"
     questions:

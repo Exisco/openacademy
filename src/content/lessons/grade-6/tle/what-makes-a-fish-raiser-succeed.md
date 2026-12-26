@@ -26,9 +26,9 @@ Read about two fish raisers. They are made up, but real fish raisers do the same
 >
 > In her first year, many of Aling Belen's fish died. She didn't give up. She went to a free training, and learned that she had put too many fish in the pond. The next year, she raised fewer fish. She fed them at the same hours each day, and checked the water every morning. She wrote down the cost of the feed and the number of fish she sold. Her harvest grew, and she now teaches two neighbors.
 
-> **Mang Ador's milkfish cages**
+> **Mang Ador's bangus (milkfish) cages**
 >
-> Mang Ador raises bangus in the bay with a group. When feed became expensive, he asked other raisers and an expert what to do. He measured the feed so that none was wasted. When a typhoon was coming, the group moved early. They harvested the big fish and tied the cages well, then went home before the wind became strong.
+> Mang Ador raises bangus in the bay with a group. When feed became expensive, he asked other raisers and an expert what to do. He measured the feed so that none was wasted. When a typhoon was coming, the group prepared early. They harvested the big fish and tied the cages well, then went home before the wind became strong.
 
 **Characteristics of successful fish raisers**
 

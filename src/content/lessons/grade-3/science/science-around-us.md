@@ -32,7 +32,7 @@ Science isn't only in a laboratory. It is in your kitchen, in the yard and in th
 
 1. Dip a small cloth in water. Ask a grown-up to help you squeeze it.
 2. Hang it in a windy or sunny place.
-3. Touch it now. Go on with the lesson, then touch it again after one hour. What changed?
+3. Touch it now. Go on with the lesson, then touch it again at the end. What changed? If it is still wet, check it later in the day.
 
 The water didn't just disappear. Tiny bits of it went into the air, too small to see. This is called **evaporation**. Sun and wind make it faster.
 

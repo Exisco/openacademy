@@ -43,12 +43,12 @@ concepts:
         choices: ["Mahinahong sumagot si Ibarra at nagpaalam", "Iniabot ni Ibarra ang kamay niya", "Lumapit ang tenyente sa sala"]
         answer: "Mahinahong sumagot si Ibarra at nagpaalam"
         why: "Pinigil niya ang galit, sumagot, saka umalis."
-      - ask: "Bakit napaluha si Ibarra sa sinabi ng tenyente?"
+      - ask: "Bakit nagpasalamat si Ibarra sa tenyente?"
         level: hard
-        choices: ["Nagutom na siya", "Natakot siya sa tenyente", "Naantig siya sa papuri sa yumao niyang ama"]
-        answer: "Naantig siya sa papuri sa yumao niyang ama"
-        why: "Matagal siyang nawala, at wala na ang ama niya."
-      - ask: "Bakit nanginig ang pari nang banggitin ni Ibarra ang hapag ng ama nito?"
+        choices: ["Binigyan siya nito ng pagkain", "Ipinagtanggol siya nito sa mesa", "Pinuri nito ang yumao niyang ama"]
+        answer: "Pinuri nito ang yumao niyang ama"
+        why: "Sinabi ng tenyente na marangal ang ama ni Ibarra."
+      - ask: "Sinabi ni Ibarra na madalas noong kumain ang pari sa hapag ng ama ni Ibarra. Bakit nanginig ang pari?"
         level: hard
         choices: ["Naalala niya ang malamig na panahon", "Ipinakita nitong malapit siya noon sa pamilya, taliwas sa sinabi niya", "Gusto pa niya ng tinola"]
         answer: "Ipinakita nitong malapit siya noon sa pamilya, taliwas sa sinabi niya"

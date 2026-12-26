@@ -105,8 +105,8 @@ Magsanay kayo ng kasama mong matanda. Sabihin nang malakas.
 
 1. Umaga. Nakita mo si Tatay. Batiin mo siya.
 2. Hapon. Dumating ang tito mo. Batiin mo siya.
-3. May nagsabi, "Magandang gabi!" Sumagot ka.
-4. May nagtanong, "Kumusta ka?" Sumagot ka.
+3. Sabi ni Lolo, "Magandang gabi!" Sumagot ka.
+4. Tanong ni Tita, "Kumusta ka?" Sumagot ka.
 5. Aalis na kayo sa bahay ni Lola. Magpaalam ka.
 
 ## Self-check

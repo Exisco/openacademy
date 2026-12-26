@@ -132,11 +132,11 @@ concepts:
         choices: ["It is always red", "Water rolls off its cloth", "It makes the rain stop"]
         answer: "Water rolls off its cloth"
         why: "Its cloth doesn't let water soak through easily."
-      - ask: "What do we call it when water goes into the air?"
+      - ask: "Nanay hangs wet clothes in the sun. What can science explain about this?"
         level: easy
-        choices: ["thunder", "shadow", "evaporation"]
-        answer: "evaporation"
-        why: "The water in the wet cloth goes into the air by evaporation."
+        choices: ["Which shirt is the prettiest", "Which color is the best", "Why the clothes dry"]
+        answer: "Why the clothes dry"
+        why: "The water goes into the air by evaporation. We can watch and test this."
       - ask: "Two wet towels are the same. One is folded inside a closed box. One hangs in the wind. Which one dries first, and why?"
         level: hard
         choices: ["both, because they are the same", "the one in the box, because it is dark", "the one in the wind, because moving air helps the water leave"]

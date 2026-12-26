@@ -161,7 +161,7 @@ concepts:
           ```picture
           words house
           ```
-           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
         level: hard
         choices: ["i", "p", "b"]
         answer: "b"
@@ -170,7 +170,7 @@ concepts:
           ```picture
           words fish
           ```
-           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
         level: hard
         choices: ["s", "i", "a"]
         answer: "i"
@@ -179,7 +179,7 @@ concepts:
           ```picture
           words tree
           ```
-           Sabihin ang pangalan ng nasa larawan. Aling letra ang may unang tunog nito?
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
         level: hard
         choices: ["p", "b", "s"]
         answer: "p"

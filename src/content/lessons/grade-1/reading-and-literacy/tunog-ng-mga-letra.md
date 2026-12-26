@@ -121,7 +121,7 @@ Ituro ang letra. Sabihin ang tunog nang malakas.
 5. **m**
 6. **P**
 
-Laro naman! Isulat ang anim na letra sa maliliit na papel. Itaob at paghaluin ang mga papel. Buksan ang isa at sabihin ang tunog.
+Laro naman! Isulat ang anim na letra sa maliliit na papel. Itaob at paghaluin ang mga papel. Kumuha ng isa, baligtarin ito, at sabihin ang tunog.
 
 Pakinggan naman: **bola**. Ano ang unang tunog?
 
@@ -158,4 +158,4 @@ Basahin nang malakas ang mga panuto, tanong at pagpipilian. Hindi pa kailangang 
 
 Anim na letra muna ang nasa araling ito. Kapag madali na, isunod ang o, e, u, t, k, l at n sa parehong paraan. Magsanay nang limang minuto bawat araw.
 
-Kung iba ang unang wika ng bata, gumamit ng mga salitang alam niya sa wikang iyon. Gupitin lang ang papel kung may kasama siyang matanda. Kathang-isip si Tomas.
+Kung iba ang unang wika ng bata, gumamit ng mga salitang alam niya sa wikang iyon. Puwedeng pilasin ang papel. Kung gagamit ng gunting, dapat may kasamang matanda ang bata. Kathang-isip si Tomas.

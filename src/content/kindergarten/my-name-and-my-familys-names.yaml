@@ -32,7 +32,7 @@ screens:
       - Sabihin mo kay Nina!
     then:
       en: Hello! I am happy to meet you!
-      fil: Kumusta! Masaya akong makilala ka!
+      fil: Kumusta! Natutuwa akong makilala ka!
     tip:
       en: Wait, and count to five in your head. A nickname is fine. If your child is shy, say it together.
       fil: Maghintay, at magbilang hanggang lima sa isip. Puwede ang palayaw. Kung nahihiya ang bata, sabay ninyong sabihin.
@@ -159,7 +159,7 @@ screens:
       fil: Ang *lola* niya. Ana ang pangalan niya.
     tip:
       en: “Lola” or “Ana” are both good answers. If your child points, say the sentence and try it together.
-      fil: Parehong mabuting sagot ang “Lola” at “Ana.” Kung itinuro lang ng bata, sabihin ang pangungusap at sabay ninyong ulitin.
+      fil: Parehong tama ang sagot na “Lola” at “Ana.” Kung itinuro lang ng bata, sabihin ang pangungusap at sabay ninyong ulitin.
   - kind: done
     scene: "home: man 14, child-waving 36, old-woman 58, dog 82 flip"
     en:

@@ -85,12 +85,12 @@ concepts:
         choices: ["4", "2", "3"]
         answer: "3"
         why: "Bibe ... si ... Bibo. Tatlong salita."
-      - ask: "Basahin: \"Aba! Basa ang mesa!\" Ano ang basa?"
+      - ask: "Basahin: \"Aba! Basa si Ama!\" Sino ang basa?"
         level: hard
-        choices: ["ang baso", "ang bibe", "ang mesa"]
-        answer: "ang mesa"
-        why: "Me-sa ... mesa. Ito ang basa."
-      - ask: "Basahin: \"Basa sa mesa si Bibo.\" Nasaan si Bibo?"
+        choices: ["si Abe", "si Bibo", "si Ama"]
+        answer: "si Ama"
+        why: "Sabi sa pangungusap: basa si Ama."
+      - ask: "Basahin: \"Sa mesa si Bibo.\" Nasaan si Bibo?"
         level: hard
         choices: ["sa bao", "sa mesa", "sa baso"]
         answer: "sa mesa"

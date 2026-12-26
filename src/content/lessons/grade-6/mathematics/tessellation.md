@@ -28,7 +28,7 @@ Let paper shapes be the tiles.
 
 1. Draw a square, a triangle and a circle on cardboard, each about as wide as three fingers. Cut them out.
 2. Trace the square again and again on a sheet of paper. Make each new square touch the last one. Do they leave gaps?
-3. Do the same with the triangle. Turn it upside down when you need to.
+3. Do the same with the triangle. Give it a half turn when you need to, but keep the same side facing up.
 4. Do the same with the circle.
 
 The squares and the triangles cover the paper. The circles always leave gaps.
@@ -51,7 +51,7 @@ All the way around a point is **360°**. Each corner of a square is 90°.
 
 90° + 90° + 90° + 90° = 360°, or 360 ÷ 90 = 4
 
-Exactly 4 corners fit, so squares tessellate.
+Exactly 4 corners fit, so squares tessellate. Aling Rosa can use square tiles.
 
 A **regular** shape has equal sides and equal angles. To test a regular shape, divide 360 by one of its angles. If the answer is a whole number, the shape tessellates.
 
@@ -159,7 +159,7 @@ If one is different, cut out the shape or its corner. Trace it around a dot and 
 
 Trying comes before the rule. Let your child trace and turn the cutouts first, and let them find a gap by themselves. Then ask, "How many corners meet here? What do they add up to?"
 
-If cutting is hard, use things of the same size, such as playing cards or old notebook covers. Keep scissors and small pieces away from babies and toddlers.
+If cutting is hard, use things of the same size, with square corners, such as small boxes. Keep scissors and small pieces away from babies and toddlers.
 
 The test with 360 is for regular shapes. For other shapes, trying with a cutout is the best way in this grade.
 

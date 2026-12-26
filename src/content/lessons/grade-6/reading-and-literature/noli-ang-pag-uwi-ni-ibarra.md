@@ -46,7 +46,7 @@ Dahan-dahang ibinaba ni Ibarra ang kamay. Natahimik ang mga nakarinig.
 room: officer 34, gentleman 64 flip
 Lumapit ang isang matandang tenyente. "Salamat at nakauwi ka nang ligtas," sabi niya. "Nakilala ko ang iyong ama. Isa siya sa pinakamararangal na tao sa Pilipinas."
 
-Napaluha si Ibarra.
+"Salamat po sa papuri ninyo sa aking ama," sagot ni Ibarra. Napaluha ang matanda at mabilis na lumayo.
 ---
 room: dinner-table 50, friar 16, gentleman 84 flip
 Tinawag ang lahat sa hapunan. Inihain ang tinola. Napunta kay Padre Damaso ang leeg at matigas na pakpak ng manok, habang masasarap na bahagi ang nasa mangkok ni Ibarra.
@@ -140,7 +140,7 @@ Mas tama ito: "**May pagpipigil si Ibarra, dahil hindi siya sumigaw kahit ipinah
 ## Practice
 
 1. Gaano katagal nawala si Ibarra, at saan siya nanggaling?
-2. Ano ang sinabi ng tenyente tungkol sa ama ni Ibarra? Ano ang naramdaman ni Ibarra?
+2. Ano ang sinabi ng tenyente tungkol sa ama ni Ibarra? Ano ang isinagot ni Ibarra?
 3. Ano ang napansin ni Ibarra sa mga bansang napuntahan niya?
 4. Ikuwento ang hapunan sa dalawa o tatlong pangungusap **mula sa panig ng isang bisitang nanonood**.
 5. Ano ang ipinakikita ng eksena tungkol sa mga prayle noong panahong iyon?
@@ -150,14 +150,14 @@ Mas tama ito: "**May pagpipigil si Ibarra, dahil hindi siya sumigaw kahit ipinah
 
 1. Bakit magkaiba ang tingin ni Ibarra at ni Padre Damaso sa iisang hapunan?
 2. Kailan inilathala ang Noli Me Tangere, at sino ang may sakop sa Pilipinas noon?
-3. Magbigay ng isang bagay na iba na ngayon at isang bagay na nangyayari pa rin.
+3. Ihambing ang panahon ng eksena sa panahon natin. Magbigay ng isang bagay na iba na ngayon at isang bagay na nangyayari pa rin.
 
 ## Answer key
 
 **Pagsasanay**
 
 1. Pitong taon. Galing siya sa Europa.
-2. Isa siya sa pinakamararangal na tao sa Pilipinas. Napaluha si Ibarra.
+2. Isa siya sa pinakamararangal na tao sa Pilipinas. Nagpasalamat si Ibarra.
 3. Nakasalalay sa kalayaan ng mga tao ang pag-unlad o paghihirap nila.
 4. Halimbawa: Napatigil ako sa pagkain nang ipahiya ng pari ang binata. Naawa ako sa kaniya, pero natakot akong magsalita. Hinangaan ko siya nang sumagot siya nang mahinahon.
 5. Halimbawa: Malaki ang kapangyarihan nila, kaya walang nangahas na kumontra sa pari.

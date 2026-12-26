@@ -38,7 +38,7 @@ concepts:
         choices: ["body, mind, feelings", "feelings, body, mind", "mind, body, safety"]
         answer: "body, mind, feelings"
         why: "Water is for the body, reading is for the mind, and talking is for feelings."
-      - ask: "Which act **improves** your life, and doesn't only keep it the same?"
+      - ask: "Which act **improves** your life by helping you grow?"
         level: hard
         choices: ["sitting in the same chair all day", "learning to swim with a teacher", "doing only what you already know"]
         answer: "learning to swim with a teacher"
@@ -102,8 +102,8 @@ concepts:
         why: "Rested and healthy people can care for others better."
       - ask: "A child says, \"It's only my body, so I can do dangerous things.\" What is the best answer?"
         level: hard
-        choices: ["Your life matters, and getting hurt hurts you and the people who love you", "You are right, nobody cares", "Only do dangerous things at home"]
-        answer: "Your life matters, and getting hurt hurts you and the people who love you"
+        choices: ["Your life matters, and the people who love you are hurt too when you get hurt", "You are right, nobody cares", "Only do dangerous things at home"]
+        answer: "Your life matters, and the people who love you are hurt too when you get hurt"
         why: "Respect for life includes respect for your own life."
       - ask: "Two boys made the same mistake. One says, \"I'm bad.\" The other says, \"I'll learn from this.\" Which one shows respect for his own life?"
         level: hard

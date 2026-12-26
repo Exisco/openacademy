@@ -42,11 +42,11 @@ May humaharang sa hangin: ang labi, ang dila o ang ngipin. Subukan ang mga ito.
 | Itaas ang dulo ng dila | /t/ /d/ /n/ /l/ | tubo, dila, nota, lapis |
 | Itaas ang likod ng dila | /k/ /g/ /ng/ | kama, gabi, ngiti |
 
-Ang iba pang katinig: /s/ sa **sabon**, /r/ sa **relo**, /h/ sa **halo**, /w/ sa **walis** at /y/ sa **yelo**.
+Ang iba pang katinig: /s/ sa **sabon**, /r/ sa **relo**, /h/ sa **halo** (sa lalamunan ito nabubuo), /w/ sa **walis** at /y/ sa **yelo**.
 
 **Mag-ingat sa magkahawig na tunog**
 
-Ilagay ang kamay sa lalamunan. Sabihin ang **zzz** ng bubuyog. May nanginginig!
+Ilagay ang kamay sa lalamunan. Sabihin ang **mmm**. May nanginginig!
 
 - Sa /b/, /d/ at /g/, may tinig at panginginig.
 - Sa /p/, /t/ at /k/, hangin lang.

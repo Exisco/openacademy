@@ -62,7 +62,7 @@ Look across each row of the table. What can you do with the first two numbers to
 
 4 × 4 = 16
 
-It works every time! You found the rule:
+It works every time! We can also multiply the length first: 3 × 5 and 5 × 3 are both 15. You found the rule:
 
 **Area of a rectangle = length × width**
 
@@ -122,7 +122,7 @@ The area is **36 square tiles**.
 
 ### Example 4
 
-**A wall is 9 tiles long and 5 tiles wide. What is its area?**
+**A floor is 9 tiles long and 5 tiles wide. What is its area?**
 
 There is no picture, so we can't count. We can use the rule.
 

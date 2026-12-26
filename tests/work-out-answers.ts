@@ -456,6 +456,7 @@ const solvers: Record<string, Solver> = {
     }
     const n = wholeNumbers(ask);
     if (/Which number sentence/.test(ask)) return `${n[0]} × ${n[1]} = ${n[0] * n[1]}`;
+    if (/Which side gives/.test(ask)) return Math.sqrt(n.at(-1)!);
     if (/makes a table/.test(ask)) return n.at(-2)! * n.at(-1)!;
     if (/not\*\* follow/.test(ask)) return pick(choices, (c) => { const [w, l, area] = wholeNumbers(c); return w * l !== area; });
     if (/more\*\* tiles/.test(ask)) return n[0] * (n[2] - n[1]);

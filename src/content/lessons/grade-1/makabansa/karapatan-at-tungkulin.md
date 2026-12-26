@@ -48,7 +48,7 @@ May karapatan kang:
 
 Kapag nakalimutan mo ang tungkulin mo, **hindi nawawala ang karapatan mo**. Subukan lang ulit.
 
-**Mahalaga ito:** Kapag may nanakit o nananakot sa iyo, **hindi mo kasalanan**. Magsabi agad sa matandang pinagkakatiwalaan mo.
+**Mahalaga ito:** Kapag may nananakit o nananakot sa iyo, **hindi mo kasalanan**. Magsabi agad sa matandang pinagkakatiwalaan mo.
 
 ## Worked examples
 

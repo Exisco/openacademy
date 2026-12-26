@@ -22,7 +22,7 @@ Read this short word: **pot**. Now put **s** in front: **spot**.
 
 The **s** and the **p** are side by side. Say both sounds, one right after the other, with nothing between them. This is called a **blend**.
 
-We can write a word as a pattern. **C** means a consonant sound. **V** means a vowel sound.
+We can write a word as a pattern. **C** means a consonant sound. **V** means a vowel sound. The word **pot** is **CVC**. It has no blend. We can also write a sound between two lines: /p/ /o/ /t/.
 
 **Pattern 1: CCVC.** The blend is at the **start**.
 

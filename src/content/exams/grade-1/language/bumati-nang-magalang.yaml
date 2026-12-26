@@ -53,11 +53,11 @@ concepts:
         choices: ["ang tawag na Titser", "ang salitang po", "ang oras sa bati"]
         answer: "ang oras sa bati"
         why: "Umaga na, kaya magandang umaga po."
-      - ask: "Umaga na. Sabi ni Lina kay Lolo, \"Magandang umaga, Lolo!\" Ano ang puwedeng idagdag para mas magalang?"
+      - ask: "Gabi na. Sabi ni Lina kay Lolo, \"Magandang umaga, Lolo!\" Ano ang dapat niyang sabihin?"
         level: hard
-        choices: ["paalam", "hoy", "po"]
-        answer: "po"
-        why: "Magandang umaga po, Lolo!"
+        choices: ["Magandang gabi, hoy!", "Magandang umaga po, Lolo!", "Magandang gabi po, Lolo!"]
+        answer: "Magandang gabi po, Lolo!"
+        why: "Gabi na, at matanda ang kausap niya."
   - name: "Tawagin nang tama"
     questions:
       - ask: "Ano ang tawag sa nakatatandang kapatid na babae?"

@@ -75,7 +75,7 @@ concepts:
         choices: ["They show what was spent and earned", "They make the pond deeper", "They stop storms"]
         answer: "They show what was spent and earned"
         why: "Records help in making the next plan."
-      - ask: "Aling Belen's fish died because the pond was too full. What did she do the next year?"
+      - ask: "Many of Aling Belen's fish died because there were too many fish in the pond. What did she do the next year?"
         level: easy
         choices: ["She stopped feeding them", "She raised more fish", "She raised fewer fish"]
         answer: "She raised fewer fish"
@@ -107,7 +107,7 @@ concepts:
         why: "A successful fish raiser thinks about others who use the water."
       - ask: "A new fish raiser wants to learn from Aling Belen. Which question will help him the most?"
         level: hard
-        choices: ["How old is your house?", "What is your favorite color?", "What did you change after your fish died?"]
+        choices: ["How many years have you had your pond?", "Which fish do you like to eat most?", "What did you change after your fish died?"]
         answer: "What did you change after your fish died?"
         why: "The answer tells him which practices worked."
   - name: "Give a reason with proof"

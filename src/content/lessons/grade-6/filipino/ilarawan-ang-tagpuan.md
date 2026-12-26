@@ -52,7 +52,7 @@ Hindi laging sinasabi nang diretso ang tagpuan. Hanapin ang mga **pahiwatig**: a
 
 *Nangyari ang kuwento sa isang lumang kamalig sa bukid, isang gabing walang buwan sa panahon ng anihan. Madilim at tahimik ang paligid, kaya nakakatakot ang bawat kaluskos.*
 
-**Bakit mahalaga ang tagpuan?** Kung maliwanag at maraming tao sa kamalig, hindi gaanong matatakot si Isko. Tumutulong ang tagpuan sa damdamin ng kuwento.
+**Bakit mahalaga ang tagpuan?** Kung maliwanag at maraming tao sa kamalig, hindi gaanong matatakot si Isko. Nakatutulong ang tagpuan sa pagbuo ng damdamin ng kuwento.
 
 ## Worked examples
 
@@ -90,7 +90,7 @@ Maliwanag ang mga ilaw, mabango at may awitan. **Masaya** ang pakiramdam. Ang mg
 
 > Sinindihan ni Lola Sela ang gasera. Sa labas, dumaan ang kalesa ng doktor.
 
-Gasera ang ilaw at kalesa ang sinasakyan ng doktor. Mga pahiwatig ito na **noong unang panahon** nangyari ang kuwento.
+Kalesa ang sinasakyan ng doktor, at gasera ang ilaw. May gumagamit pa rin ng gasera ngayon, pero kapag pinagsama ang dalawang pahiwatig, malamang na **noong unang panahon** nangyari ang kuwento.
 
 ### Halimbawa 5
 

@@ -156,7 +156,7 @@ concepts:
         level: hard
         choices: ["I-type ang password para makuha ang premyo", "I-bookmark ang pahina at bumalik bukas", "Isara ang tab at sabihin agad sa nakatatandang pinagkakatiwalaan mo"]
         answer: "Isara ang tab at sabihin agad sa nakatatandang pinagkakatiwalaan mo"
-        why: "Kakaiba ang pahinang humihingi ng password para sa premyo. Hindi ito kasalanan ng bata."
+        why: "Kakaiba ang pahinang humihingi ng password para sa premyo. Hindi mo ito kasalanan."
       - ask: "May bukas na tab si Allan para sa takdang-aralin. Gusto niyang maghanap ng larawan nang hindi nawawala ito. Ano ang tamang pagkakasunod-sunod ng gagawin niya?"
         level: hard
         choices: ["Pindutin ang Back, saka maghanap", "Magbukas ng bagong tab, saka maghanap doon", "Isara ang tab, saka maghanap"]
