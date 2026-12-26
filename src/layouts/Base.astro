@@ -29,7 +29,7 @@ const englishPath = language === 'en' ? path : path.slice(`/${language}`.length)
 const addresses = isTranslated(englishPath)
   ? (Object.fromEntries(siteLanguages.map((each) => [each, pathIn(each, englishPath)])) as Record<SiteLanguage, string>)
   : undefined;
-const heading = title ?? `${site.name} ${site.by} · ${about.tagline}`;
+const heading = title ?? `${site.name} · ${about.tagline}`;
 const picture = `${siteAddress}/share/${card}.png`;
 /** Search engines ask for full addresses, and for the page itself among them. In the preview, public/language.js needs addresses there. */
 const alternates = addresses && Object.entries({
@@ -60,7 +60,7 @@ const nav = [
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={siteAddress + path} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={`${site.name} ${site.by}`} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={heading} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={siteAddress + path} />

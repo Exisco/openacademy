@@ -19,11 +19,10 @@ const whoWeAre = { '@type': 'Organization', '@id': `${siteAddress}/#organization
 /** For the home page, which says the most about us. */
 export const siteFacts = (language: SiteLanguage, description: string): Facts[] => [
   {
-    ...whoWeAre, alternateName: `${site.name} ${site.by}`, logo: `${siteAddress}/mulat.png`, description,
-    parentOrganization: { '@type': 'Organization', name: 'BetterGov.ph', url: 'https://bettergov.ph/' },
+    ...whoWeAre, logo: `${siteAddress}/mulat.png`, description,
     sameAs: ['https://www.youtube.com/channel/UCxHLyXVF7cPj0gWIJAeFqkg', repository],
   },
-  { '@type': 'WebSite', '@id': `${siteAddress}/#website`, name: site.name, alternateName: `${site.name} ${site.by}`, url: `${siteAddress}/`, inLanguage: language, publisher: whoWeAre },
+  { '@type': 'WebSite', '@id': `${siteAddress}/#website`, name: site.name, url: `${siteAddress}/`, inLanguage: language, publisher: whoWeAre },
 ];
 
 /** The way from the home page to this one. Give each step's name and address. */
