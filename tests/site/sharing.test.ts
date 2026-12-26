@@ -13,8 +13,9 @@ it.each(pages)('%s has a picture, a title and a description for other apps to sh
   const html = read(page);
   for (const name of ['og:title', 'og:description', 'og:image:alt']) expect(tag(html, name), name).toBeTruthy();
   expect(tag(html, 'og:url')).toBe(`${siteAddress}/${page.replace(/index\.html$/, '').replace(/^404\.html$/, '404/')}`);
-  // The owner wants only the site's own name there. The header and footer credit BetterGov.
-  expect(html.slice(0, html.indexOf('</head>'))).not.toMatch(/bettergov/i);
+  // The owner wants only the site's own name there, and beside the logo. The footer credits BetterGov.
+  expect(html.slice(0, html.indexOf('</header>'))).not.toMatch(/bettergov/i);
+  expect(html.slice(html.indexOf('<footer'))).toMatch(/<a href="https:\/\/bettergov\.ph">BetterGov<\/a>[^<]* Exisco\./);
   const picture = tag(html, 'og:image')!;
   expect(picture.startsWith(`${siteAddress}/share/`)).toBe(true);
   expect(existsSync(join('dist', picture.slice(siteAddress.length))), picture).toBe(true);

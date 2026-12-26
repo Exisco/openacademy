@@ -39,9 +39,9 @@ const alternates = addresses && Object.entries({
   'x-default': addresses.en,
 }).map(([code, address]) => ({ code, href: (isDemo ? '' : siteAddress) + address }));
 const words = say({
-  en: { skip: 'Skip to content', home: `${site.name} ${site.by}, home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
-  fil: { skip: 'Lumaktaw sa nilalaman', home: `${site.name} ${site.by}, unang pahina`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
-  ceb: { skip: 'Laktaw ngadto sa sulod', home: `${site.name} ${site.by}, unang panid`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo', search: 'Pangita' },
+  en: { skip: 'Skip to content', home: `${site.name}, home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
+  fil: { skip: 'Lumaktaw sa nilalaman', home: `${site.name}, unang pahina`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
+  ceb: { skip: 'Laktaw ngadto sa sulod', home: `${site.name}, unang panid`, menu: 'Pangunang menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pasulit', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo', search: 'Pangita' },
 });
 const nav = [
   { href: '/#grades', label: words.grades },
@@ -86,7 +86,7 @@ const nav = [
       <div class="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-4 sm:gap-x-6">
         <a id="home" href={to('/')} class="flex items-center gap-2 sm:gap-3" aria-label={words.home}>
           <img src="/favicon.svg" width="44" height="44" alt="" class="size-9 sm:size-11" />
-          <span class="site-name">{site.name} <small lang="en">{site.by}</small></span>
+          <span class="site-name">{site.name}</span>
         </a>
         <nav aria-label={words.menu} class="site-nav">
           <ul class="flex flex-wrap items-center gap-x-3 text-ui whitespace-nowrap sm:gap-x-6 font-medium">

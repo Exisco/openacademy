@@ -1,7 +1,7 @@
 /** Change the product name here and it changes everywhere. */
 export const site = {
   name: 'Mulat',
-  /** Whose project it is. It stands under the name, in every language. */
+  /** Whose project it is. Printed pages say it after the name, in every language. The footer has its own sentence. */
   by: 'by BetterGov',
   tagline: 'Free lessons for every Filipino child',
   description:
