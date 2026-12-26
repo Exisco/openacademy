@@ -1,0 +1,159 @@
+---
+/**
+ * A Kindergarten lesson: a picture book in English and Filipino. The page shows the whole book, so that it can be printed,
+ * searched and read without a script. src/kindergarten/player.ts opens the same screens one at a time.
+ */
+import '../../styles/kindergarten.css';
+import Base from '../../layouts/Base.astro';
+import CreditRows from '../../components/CreditRows.astro';
+import DraftedByAi from '../../components/DraftedByAi.astro';
+import Icon from '../../components/Icon.astro';
+import TwoLanguages from '../../components/TwoLanguages.astro';
+import { isDemo, site } from '../../config/site';
+import { speak } from '../../config/language';
+import { nameCredits } from '../../contributors/credits';
+import { getContributors } from '../../contributors/library';
+import { getLevel } from '../../curriculum/levels';
+import { always, askOf, voiceOf } from '../../kindergarten/format';
+import { getPictureBooks, type WrittenBook } from '../../kindergarten/library';
+import { getGroup } from '../../kindergarten/plan';
+import { aiLabel, lessonUrl } from '../../lessons/library';
+import { drawScene } from '../../lessons/scenes';
+import { lessonFormUrl } from '../../review/issues';
+import { pathFacts, workFacts } from '../../sharing/facts';
+
+export async function getStaticPaths() {
+  const books = await getPictureBooks();
+  return books.map((book, i) => ({ params: { book: book.plan.id }, props: { book, next: books[i + 1] } }));
+}
+const { book, next } = Astro.props as { book: WrittenBook; next?: WrittenBook };
+const { plan, facts, goals } = book;
+const level = getLevel('kinder');
+const { language, to, say } = speak(Astro.url);
+/** The language the book opens in. The reader can change it at any time. */
+const first = language === 'en' ? 'en' : 'fil';
+const group = getGroup(plan.group);
+const page = say({
+  en: { minutes: 'minutes', both: 'English and Filipino', start: 'Start', whole: 'The whole book', how: 'Go through it together, one picture at a time. The child looks, plays, taps and talks. Half of it is play away from the screen.', about: 'About this lesson', aim: 'What it teaches', ai: 'AI use', curriculum: 'Curriculum', source: "DepEd's Kindergarten goals:", next: 'Next lesson', print: 'Print the picture cards', mistake: 'Report a mistake', review: 'Review this lesson as a teacher', account: 'Both use GitHub, with a free account.', voice: 'The English voice is made by a computer.' },
+  fil: { minutes: 'minuto', both: 'Ingles at Filipino', start: 'Simulan', whole: 'Ang buong aklat', how: 'Sabay ninyo itong gawin, isang larawan sa bawat pagkakataon. Titingin, maglalaro, pipindot at magsasalita ang bata. Kalahati nito ay larong hindi gumagamit ng screen.', about: 'Tungkol sa araling ito', aim: 'Ang itinuturo nito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', source: 'Mga layunin ng DepEd para sa Kindergarten:', next: 'Susunod na aralin', print: 'I-print ang mga larawan', mistake: 'Magsabi ng mali', review: 'Suriin ang araling ito bilang guro', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.', voice: 'Computer ang gumawa ng boses na Ingles.' },
+  ceb: { minutes: 'ka minuto', both: 'Iningles ug Filipino', start: 'Sugdi', whole: 'Ang tibuok libro', how: 'Dungan ninyo kining buhaton, usa ka hulagway matag higayon. Motan-aw, modula, mopislit ug mosulti ang bata. Katunga niini dula nga layo sa screen.', about: 'Mahitungod niining leksyona', aim: 'Ang gitudlo niini', ai: 'Paggamit sa AI', curriculum: 'Kurikulum', source: 'Mga tumong sa DepEd para sa Kindergarten:', next: 'Sunod nga leksyon', print: 'I-print ang mga hulagway', mistake: 'Isulti ang sayop', review: 'Susiha kining leksyona isip magtutudlo', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.', voice: 'Computer ang naghimo sa tingog nga Iningles.' },
+});
+/** The book's own buttons follow the book's language. */
+const ui = {
+  grownUp: { en: 'For the grown-up', fil: 'Para sa nakatatanda' },
+  picture: { en: 'Picture', fil: 'Larawan' },
+  show: { en: 'Show the answer', fil: 'Ipakita ang sagot' },
+  answer: { en: 'Answer', fil: 'Sagot' },
+  signs: { en: 'What to look for', fil: 'Ano ang mapapansin' },
+  start: { en: 'Start', fil: 'Simulan' }, next: { en: 'Next', fil: 'Susunod' }, back: { en: 'Back', fil: 'Bumalik' }, close: { en: 'Close', fil: 'Isara' },
+  hear: { en: 'Hear it', fil: 'Pakinggan' }, again: { en: 'Play again', fil: 'Ulitin' },
+  choose: { en: 'Let your child choose. Every picture says what it shows, so any tap teaches something.', fil: 'Hayaang pumili ang bata. Sinasabi ng bawat larawan kung ano ang nasa loob nito, kaya may natututuhan sa bawat pindot.' },
+  read: 'Basahin nang malakas ang mga salita. Kailangan ng device na ito ng boses na Filipino para basahin ang mga ito.',
+};
+const art = (scene: string) => drawScene(scene, 'en', (message) => new Error(message)).alone;
+const scenesOf = (s: (typeof facts.screens)[number]) => (s.kind === 'play' ? s.scenes : s.kind === 'tap' ? s.pictures.map((p) => p.scene) : [s.scene]);
+const linesOf = (s: (typeof facts.screens)[number]) => {
+  if (s.kind === 'cover') return { en: [plan.title.en], fil: [plan.title.fil] };
+  if (s.kind === 'tap') return { en: [askOf(s).en, always.tap.en], fil: [askOf(s).fil, always.tap.fil] };
+  return { en: s.en, fil: s.fil };
+};
+const escape = (text: string) => text.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
+/** Each line carries the name of its recording. Only English has one. */
+const inBoth = (said: Record<'en' | 'fil', string[]>) => (['en', 'fil'] as const).map((each) =>
+  `<div lang="${each}" data-in="${each}">${said[each].map((line) => `<p${each === 'en' ? ` data-voice="${voiceOf(line)}"` : ''}>${escape(line).replace(/\*(.+?)\*/g, '<b>$1</b>')}</p>`).join('')}</div>`).join('');
+const named = nameCredits(facts, await getContributors());
+const title = plan.title[first];
+const address = to(lessonUrl(plan.id));
+const forSearch = [
+  workFacts({ kind: 'Lesson', title, description: facts.about[first], address, minutes: facts.minutes, subject: group.name[language], plans: goals.map((competency) => ({ level: 'kinder', language: 'en' as const, competency })), languages: ['en', 'fil'], facts, author: named.author }),
+  pathFacts([[site.name, to('/')], [level.name, to('/kinder/')], [title, address]]),
+];
+const place = { id: plan.id, title: plan.title.en, level: 'kinder' };
+---
+<Base title={`${title} · Kindergarten`} description={facts.about[first]} card={`lesson-${plan.id}-${first}`} facts={forSearch} look="early">
+  <article class="book-lesson container-narrow py-8 md:py-12" id="book" data-lesson={plan.id} data-language={first}>
+    <div class="lesson-board">
+      <p class="no-print text-ui"><a class="link" href={to(`/kinder/#${plan.group}`)}>{level.name}, {group.name[language]}</a></p>
+      <h1 class="lesson-title mt-4"><TwoLanguages words={plan.title} /></h1>
+      <p class="lesson-facts mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui"><span>{page.both}</span><span>{facts.minutes} {page.minutes}</span><span><TwoLanguages words={facts.materials} /></span></p>
+      {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="lesson" language={language} />}
+      <div class="no-print mt-6 flex flex-wrap items-center gap-4">
+        <button type="button" class="btn pb-start" id="book-start" hidden>{page.start}<Icon name="arrow-right" /></button>
+        <div class="pb-languages" id="book-languages" role="group" aria-label={page.both} hidden>
+          <button type="button" data-set-language="en" lang="en" aria-pressed={first === 'en'}>English</button><button type="button" data-set-language="fil" lang="fil" aria-pressed={first === 'fil'}>Filipino</button>
+        </div>
+      </div>
+      <p class="no-print mt-4 max-w-[60ch] text-body">{page.how}</p>
+    </div>
+
+    <h2 class="no-print mt-8 text-section font-semibold">{page.whole}</h2>
+    <div class="pb" id="book-player" role="group" aria-label={title}>
+      <div class="pb-top no-print">
+        <progress id="book-bar" value="1" max={facts.screens.length} aria-hidden="true"></progress>
+        <div id="book-languages-here"></div>
+        <button type="button" class="pb-close" id="book-close"><Icon name="x" /><span class="pb-label"><TwoLanguages words={ui.close} /></span></button>
+      </div>
+      <div class="pb-stage" id="book-stage">
+        {facts.screens.map((s, i) => {
+          const scenes = scenesOf(s);
+          const said = linesOf(s);
+          return (
+            <section class:list={['pb-screen', `pb-${s.kind}`]} data-kind={s.kind} data-right={s.kind === 'tap' ? s.right : undefined} role="group" aria-label={`${i + 1}`} tabindex="-1">
+              <div class={`pb-pictures pb-has-${scenes.length}`}>
+                {scenes.map((scene, n) => s.kind === 'tap'
+                  ? <button type="button" class="pb-picture" data-picture={n} aria-label={`${ui.picture[first]} ${n + 1}`} disabled set:html={art(scene)} />
+                  : <div class="pb-picture" set:html={art(scene)} />)}
+              </div>
+              <div class="pb-words" aria-live="polite">
+                <div data-said set:html={inBoth(said)} />
+                {s.kind === 'say' && <div data-then set:html={inBoth({ en: [s.then.en], fil: [s.then.fil] })} />}
+                {s.kind === 'tap' && s.pictures.map((picture, n) => (
+                  <div class:list={['pb-reply', { 'pb-right': n === s.right }]} data-reply={n} set:html={inBoth(n === s.right
+                    ? { en: [always.yes.en, picture.en], fil: [always.yes.fil, picture.fil] }
+                    : { en: [picture.en, always.another.en], fil: [picture.fil, always.another.fil] })} />
+                ))}
+              </div>
+              {s.kind === 'say' && <button type="button" class="btn btn-ghost pb-show no-print" data-show hidden><TwoLanguages words={ui.show} /></button>}
+              <aside class="pb-tip">
+                {s.kind === 'done' ? (
+                  <><strong><TwoLanguages words={ui.signs} /></strong>
+                  <ul>{facts.signs.en.map((en, n) => <li><TwoLanguages words={{ en, fil: facts.signs.fil[n] }} /></li>)}</ul>
+                  <p><TwoLanguages words={facts.after} /></p></>
+                ) : (
+                  <><strong><TwoLanguages words={ui.grownUp} /></strong>
+                  <p><TwoLanguages words={s.kind === 'tap' ? ui.choose : s.tip} /></p></>
+                )}
+                {i === 0 && <p class="pb-read" data-in="fil" lang="fil" id="book-read" hidden>{ui.read}</p>}
+              </aside>
+            </section>
+          );
+        })}
+      </div>
+      <div class="pb-foot no-print">
+        <button type="button" class="btn btn-ghost" id="book-back"><Icon name="arrow-left" /><span class="pb-label"><TwoLanguages words={ui.back} /></span></button>
+        <button type="button" class="btn btn-ghost" id="book-hear"><Icon name="speaker" /><span class="pb-label"><TwoLanguages words={ui.hear} /></span></button>
+        <button type="button" class="btn pb-next" id="book-next"><span data-first><TwoLanguages words={ui.start} /></span><span data-middle><TwoLanguages words={ui.next} /></span><span data-last><TwoLanguages words={ui.again} /></span><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+
+    <div class="lesson-after pb-after">
+      {!isDemo && <button class="no-print btn btn-ghost" type="button" id="print"><Icon name="printer" />{page.print}</button>}
+      {next && <p class="no-print mt-4"><a class="btn h-auto! py-3 whitespace-normal!" href={to(lessonUrl(next.plan.id))}><span>{page.next}: <TwoLanguages words={next.plan.title} /></span><Icon name="arrow-right" /></a></p>}
+      <h2 class="mt-8 text-section font-semibold">{page.about}</h2>
+      <dl class="record mt-4">
+        <CreditRows {...named} />
+        <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(book, named.author, language)}. {page.voice}</dd></div>
+        <div class="record-row"><dt class="label">{page.aim}</dt><dd lang="en">{plan.aim}</dd></div>
+        <div class="record-row"><dt class="label">{page.curriculum}</dt><dd>{page.source} <span lang="en">{[...new Set(goals.map((goal) => goal.text))].join(' ')}</span></dd></div>
+      </dl>
+      <p class="no-print mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
+        <a class="link" href={lessonFormUrl('mistake', place)}>{page.mistake}</a>
+        <a class="link" href={to(`/review-lessons/#${plan.id}`)}>{page.review}</a>
+        <span>{page.account}</span>
+      </p>
+    </div>
+  </article>
+</Base>
+<script>
+  import '../../kindergarten/player';
+</script>

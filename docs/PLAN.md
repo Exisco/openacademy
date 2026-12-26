@@ -6,7 +6,7 @@ The initial version has 41 stories in 8 epics. OpenAcademy will run on Cloudflar
 
 ## What the initial version is
 
-OpenAcademy is live on its own web address. Families read or print teacher-reviewed lessons for Grades 1 to 6 without an account. Approved teachers write lessons there, and people check each lesson by hand before it is published.
+OpenAcademy is live on its own web address. Families read or print teacher-reviewed lessons from Kindergarten to Grade 6 without an account. Approved teachers write lessons there, and people check each lesson by hand before it is published.
 
 This is smaller than the pilot in the [product requirements](OpenLessonLibraryPH.md). The last section lists what is left out.
 
@@ -64,7 +64,7 @@ Each row is one ticket. "Ready" means that work can start today. "Needs Ian" mea
 | No. | Story | Done when | Status | Waits on |
 | --- | --- | --- | --- | --- |
 | 3.1 | As a teacher, I can trust the competency shown on a lesson. | Every competency in the plan has been compared with DepEd's own PDF, and differences are corrected in the lessons. | Waiting | DepEd's website, which was down when last tried |
-| 3.2 | As a teacher, I can choose from the full list for my grade. | Grades 1 to 6 are mapped for all the site's DepEd subjects, with the school term where the source shows it. | Waiting | 3.1 |
+| 3.2 | As a teacher, I can choose from the full list for my grade. | Kindergarten to Grade 6 are mapped for all the site's DepEd subjects, with the school term where the source shows it. | Waiting | 3.1 |
 
 ### 4. Launch lessons
 
@@ -145,6 +145,6 @@ The product requirements mark most of these as needed for the pilot. They are le
 | Automatic reviewer matching and scoring screens | A few reviewers can work from the checklist in 6.1. |
 | Two-step login | Few accounts exist, and nothing a teacher writes is published by itself. |
 | Sign-up by mobile number | Email is enough for an invited first group. |
-| Regional languages and Kindergarten | Each needs its own reviewers. The starter lessons begin at Grade 1. |
+| Regional languages | Each needs its own reviewers. |
 | Partner accounts and dashboards | There are no partners yet. |
 | A test with 50,000 readers at once | The first audience is small. |

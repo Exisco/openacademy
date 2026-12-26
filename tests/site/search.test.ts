@@ -29,7 +29,7 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
 
   it('says the grade and subject of every result, and the term of all but our own topics', () => {
     for (const item of items) {
-      expect(item.gradeName).toBe(`Grade ${item.grade}`);
+      expect(item.gradeName).toBe(item.grade ? `Grade ${item.grade}` : 'Kinder');
       expect(item.subject).toBeTruthy();
     }
     expect(items.some((i) => i.termName)).toBe(true);

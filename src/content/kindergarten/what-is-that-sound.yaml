@@ -1,0 +1,192 @@
+minutes: 10
+materials:
+  en: A pot and a spoon
+  fil: Kaldero at kutsara
+about:
+  en: Listen to a dog, a cat, a rooster, the rain and a drum, and find out what makes each sound.
+  fil: Pakinggan ang aso, pusa, tandang, ulan at tambol, at alamin kung ano ang gumagawa ng bawat tunog.
+screens:
+  - kind: cover
+    scene: "home: child-listening 32, drum 70"
+    tip:
+      en: Sit together in a quiet place. You need a pot and a spoon. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo sa tahimik na lugar. Kailangan ninyo ng kaldero at kutsara. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "home: dog 50 big"
+    en:
+      - "“Woof, woof!”"
+      - That is a *dog*.
+    fil:
+      - "“Aw, aw!”"
+      - "*Aso* iyan."
+    tip:
+      en: Say the sound with a big voice. Then let your child try.
+      fil: Sabihin ang tunog nang malakas. Pagkatapos, ang bata naman.
+  - kind: look
+    scene: "home: cat 50 big"
+    en:
+      - "“Meow, meow!”"
+      - That is a *cat*.
+    fil:
+      - "“Ngiyaw, ngiyaw!”"
+      - "*Pusa* iyan."
+    tip:
+      en: "Say it softly, then loudly. Ask: “Which one was soft?”"
+      fil: "Sabihin nang mahina, saka malakas. Itanong: “Alin ang mahina?”"
+  - kind: look
+    scene: "day: rooster 50 big"
+    en:
+      - "“Cock-a-doodle-doo!”"
+      - That is a *rooster*.
+    fil:
+      - "“Tiktilaok!”"
+      - "*Tandang* iyan."
+    tip:
+      en: "Ask: “When do you hear a rooster?”"
+      fil: "Itanong: “Kailan ka nakaririnig ng tandang?”"
+  - kind: look
+    scene: "rainy: child-umbrella 50"
+    en:
+      - Pitter, patter, pitter, patter.
+      - That is the *rain*.
+    fil:
+      - Tik, tik, tik.
+      - "*Ulan* iyan."
+    tip:
+      en: "Tap with your fingers: slowly for light rain, fast for heavy rain."
+      fil: "Tumapik gamit ang mga daliri: mabagal kung ambon, mabilis kung malakas ang ulan."
+  - kind: look
+    scene: "home: drum 50 big"
+    en:
+      - Boom, boom, boom!
+      - That is a *drum*.
+    fil:
+      - Bum, bum, bum!
+      - "*Tambol* iyan."
+    tip:
+      en: Gently tap the pot with the spoon three times. Your child copies you.
+      fil: Paluin nang marahan ang kaldero gamit ang kutsara nang tatlong beses. Gagayahin ka ng bata.
+  - kind: play
+    scenes:
+      - "plain: dog 50 big"
+      - "plain: cat 50 big"
+      - "plain: rooster 50 big"
+    en:
+      - Now you!
+      - Sound like a *dog*.
+      - Sound like a *cat*.
+      - Sound like a *rooster*.
+    fil:
+      - Ikaw naman!
+      - Gayahin ang tunog ng *aso*.
+      - Gayahin ang tunog ng *pusa*.
+      - Gayahin ang tunog ng *tandang*.
+    tip:
+      en: Put the screen down and play. Close your eyes while your child makes a sound, and guess what it is. Then swap.
+      fil: Ibaba ang screen at maglaro. Pumikit habang gumagawa ng tunog ang bata, at hulaan kung ano ito. Pagkatapos, magpalit kayo.
+  - kind: tap
+    ask:
+      en: "“Woof, woof!” What is that sound?"
+      fil: "“Aw, aw!” Ano ang tunog na iyan?"
+    right: 0
+    pictures:
+      - scene: "home: dog 50 big"
+        en: This is a dog.
+        fil: Aso ito.
+      - scene: "home: cat 50 big"
+        en: This is a cat.
+        fil: Pusa ito.
+  - kind: tap
+    ask:
+      en: "“Cock-a-doodle-doo!” What is that sound?"
+      fil: "“Tiktilaok!” Ano ang tunog na iyan?"
+    right: 1
+    pictures:
+      - scene: "home: dog 50 big"
+        en: This is a dog.
+        fil: Aso ito.
+      - scene: "day: rooster 50 big"
+        en: This is a rooster.
+        fil: Tandang ito.
+      - scene: "home: cat 50 big"
+        en: This is a cat.
+        fil: Pusa ito.
+  - kind: tap
+    ask:
+      en: Boom, boom, boom! What is that sound?
+      fil: Bum, bum, bum! Ano ang tunog na iyan?
+    right: 2
+    pictures:
+      - scene: "home: cat 50 big"
+        en: This is a cat.
+        fil: Pusa ito.
+      - scene: "rainy: child-umbrella 50"
+        en: This is the rain.
+        fil: Ulan ito.
+      - scene: "home: drum 50 big"
+        en: This is a drum.
+        fil: Tambol ito.
+  - kind: tap
+    ask:
+      en: Pitter, patter, pitter, patter. What is that sound?
+      fil: Tik, tik, tik. Ano ang tunog na iyan?
+    right: 0
+    pictures:
+      - scene: "rainy: child-umbrella 50"
+        en: This is the rain.
+        fil: Ulan ito.
+      - scene: "day: rooster 50 big"
+        en: This is a rooster.
+        fil: Tandang ito.
+  - kind: play
+    scenes:
+      - "home: child-listening 50"
+    en:
+      - Close your eyes and listen.
+      - What can you hear?
+    fil:
+      - Pumikit at makinig.
+      - Ano ang naririnig mo?
+    tip:
+      en: "Listen quietly together for about ten seconds. Then name what each of you heard: a tricycle, a bird, a voice."
+      fil: "Makinig kayo nang tahimik nang mga sampung segundo. Pagkatapos, sabihin ang narinig ng bawat isa: traysikel, ibon, boses."
+  - kind: say
+    scene: "home: cat 50 big"
+    en:
+      - What sound does a cat make?
+      - You tell us!
+    fil:
+      - Ano ang tunog ng pusa?
+      - Sabihin mo nga!
+    then:
+      en: A cat says, “*Meow!*”
+      fil: Sabi ng pusa, “*Ngiyaw!*”
+    tip:
+      en: Any sound that is like a cat is right. Make it together.
+      fil: Tama ang anumang tunog na parang pusa. Sabay ninyong gawin.
+  - kind: done
+    scene: "day: child-listening 24, dog 54, rooster 82"
+    en:
+      - You have good ears!
+      - Listen when you go outside.
+      - Tell someone what you hear.
+    fil:
+      - Ang galing mong makinig!
+      - Makinig kapag nasa labas ka.
+      - Sabihin sa iba ang naririnig mo.
+signs:
+  en:
+    - Makes one of the sounds
+    - Finds what makes a sound
+    - Names something you both hear, in any language
+  fil:
+    - Nagagaya ang isa sa mga tunog
+    - Nahahanap kung ano ang gumagawa ng tunog
+    - Napapangalanan ang isang bagay na naririnig ninyo, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, stop and listen a few times during the day, and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, huminto at makinig nang ilang beses sa maghapon, at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

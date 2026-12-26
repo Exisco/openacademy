@@ -92,7 +92,8 @@ function row(item: Item) {
   li.append(link);
   return li;
 }
-const placeOf = (item: Item) => [item.gradeName, item.subject, item.termName, words.languages[item.language as 'en' | 'fil']].filter(Boolean).join(' · ');
+/** A Kindergarten lesson is in both languages. */
+const placeOf = (item: Item) => [item.gradeName, item.subject, item.termName, item.grade ? words.languages[item.language as 'en' | 'fil'] : Object.values(words.languages).join(', ')].filter(Boolean).join(' · ');
 
 function showList() {
   const query = search.value.trim();
@@ -194,7 +195,7 @@ function fillIn(draft: Draft) {
 }
 const formUrl = () =>
   reviewFormUrl(
-    { id: idOf(open!), title: open!.title, level: `grade-${open!.grade}` },
+    { id: idOf(open!), title: open!.title, level: open!.grade ? `grade-${open!.grade}` : 'kinder' },
     { lesson: (chosen('lesson') ?? 'back') as Exclude<Result, 'skip'>, exam: (open!.exam && chosen('exam')) || 'skip', changes: changes.value, name: name.value },
   );
 

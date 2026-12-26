@@ -1,0 +1,178 @@
+minutes: 10
+materials:
+  en: A soft toy, or a rolled-up towel or shirt
+  fil: Malambot na laruan, o nakarolyong tuwalya o damit
+about:
+  en: Meet a nurse, a firefighter, a farmer and a teacher, and play at helping people.
+  fil: Kilalanin ang nars, bumbero, magsasaka at guro, at maglaro ng pagtulong sa iba.
+screens:
+  - kind: cover
+    scene: "day: nurse 22, firefighter 50, farmer 78"
+    tip:
+      en: Sit together, with a soft toy or a rolled-up towel close by. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang isang malambot na laruan o nakarolyong tuwalya. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "home: nurse 36, child-sad 66"
+    en:
+      - This is a *nurse*.
+      - A nurse helps sick people feel better.
+    fil:
+      - Ito ang *nars*.
+      - Tinutulungan ng nars ang mga may sakit.
+    tip:
+      en: "Ask: “When did a nurse or a doctor help you?”"
+      fil: "Itanong: “Kailan ka natulungan ng nars o doktor?”"
+  - kind: look
+    scene: "day: firefighter 34, fire 72"
+    en:
+      - This is a *firefighter*.
+      - A firefighter puts out fires.
+    fil:
+      - Ito ang *bumbero*.
+      - Pinapatay ng bumbero ang sunog.
+    tip:
+      en: "Say: “If you see a fire, go far from it and tell a grown-up.” Practice it once together."
+      fil: "Sabihin: “Kapag may nakita kang apoy, lumayo ka at magsabi sa nakatatanda.” Subukan ninyo itong gawin nang isang beses."
+  - kind: look
+    scene: "day: farmer 34, pot-sprout 56, flower-pot 78"
+    en:
+      - This is a *farmer*.
+      - A farmer grows our food.
+    fil:
+      - Ito ang *magsasaka*.
+      - Nagtatanim ng pagkain natin ang magsasaka.
+    tip:
+      en: "Ask: “What did we eat today that a farmer grew?” Rice is a good answer."
+      fil: "Itanong: “Ano ang kinain natin ngayon na itinanim ng magsasaka?” Magandang sagot ang kanin."
+  - kind: look
+    scene: "home: teacher 22, child-reading 76"
+    en:
+      - This is a *teacher*.
+      - A teacher helps us learn.
+    fil:
+      - Ito ang *guro*.
+      - Tinutulungan tayo ng guro na matuto.
+    tip:
+      en: "Say: “You can learn from many people.” Ask: “Where do we see a teacher?” School is a good answer."
+      fil: "Sabihin: “Maraming puwedeng magturo sa atin.” Itanong: “Saan natin nakikita ang guro?” Magandang sagot ang paaralan."
+  - kind: play
+    scenes:
+      - "plain: nurse 50"
+      - "plain: firefighter 50"
+      - "plain: farmer 50"
+    en:
+      - Let’s pretend!
+      - Be a *nurse*. Take care of your toy.
+      - Be a *firefighter*. Put out the pretend fire.
+      - Be a *farmer*. Plant some rice.
+    fil:
+      - Magkunwari tayo!
+      - Ikaw ang *nars*. Alagaan mo ang laruan mo.
+      - Ikaw ang *bumbero*. Patayin mo ang kunwaring sunog.
+      - Ikaw ang *magsasaka*. Magtanim ka ng palay.
+    tip:
+      en: "Put the screen down and play. You are the one who needs help, and your child is the helper. Then swap. Let your child be a teacher too, and teach the toy a song. Use no real flame, and say: “If a fire is real, go far from it and tell a grown-up.”"
+      fil: "Ibaba ang screen at maglaro. Ikaw ang nangangailangan ng tulong, at ang bata ang tutulong. Pagkatapos, magpalit kayo. Hayaan ding maging guro ang bata, at turuan ng kanta ang laruan. Huwag gumamit ng totoong apoy, at sabihin: “Kapag totoo ang apoy, lumayo ka at magsabi sa nakatatanda.”"
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "plain: nurse 50"
+        en: This is a nurse.
+        fil: Ito ang nars.
+      - scene: "plain: farmer 50"
+        en: This is a farmer.
+        fil: Ito ang magsasaka.
+  - kind: tap
+    ask:
+      en: Who puts out fires?
+      fil: Sino ang pumapatay ng sunog?
+    right: 0
+    pictures:
+      - scene: "plain: firefighter 50"
+        en: This is a firefighter.
+        fil: Ito ang bumbero.
+      - scene: "plain: teacher 50"
+        en: This is a teacher.
+        fil: Ito ang guro.
+  - kind: tap
+    ask:
+      en: Ana is sick. Who helps her feel better?
+      fil: May sakit si Ana. Sino ang tutulong sa kaniya?
+    right: 2
+    pictures:
+      - scene: "plain: farmer 50"
+        en: A farmer grows our food.
+        fil: Nagtatanim ng pagkain natin ang magsasaka.
+      - scene: "plain: firefighter 50"
+        en: A firefighter puts out fires.
+        fil: Pinapatay ng bumbero ang sunog.
+      - scene: "plain: nurse 50"
+        en: A nurse helps sick people feel better.
+        fil: Tinutulungan ng nars ang mga may sakit.
+  - kind: tap
+    ask:
+      en: Who grows our food?
+      fil: Sino ang nagtatanim ng pagkain natin?
+    right: 1
+    pictures:
+      - scene: "plain: firefighter 50"
+        en: A firefighter puts out fires.
+        fil: Pinapatay ng bumbero ang sunog.
+      - scene: "plain: farmer 50"
+        en: A farmer grows our food.
+        fil: Nagtatanim ng pagkain natin ang magsasaka.
+      - scene: "plain: nurse 50"
+        en: A nurse helps sick people feel better.
+        fil: Tinutulungan ng nars ang mga may sakit.
+  - kind: say
+    scene: "home: teacher 34"
+    en:
+      - Who is this?
+      - You tell us!
+    fil:
+      - Sino ito?
+      - Sabihin mo nga!
+    then:
+      en: This is a *teacher*. A teacher helps us learn.
+      fil: Ito ang *guro*. Tinutulungan tayo ng guro na matuto.
+    tip:
+      en: Wait, and count to five in your head. “She helps us learn” is a good answer too.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot din ang “Tinutulungan niya tayong matuto.”
+  - kind: say
+    scene: "home: woman 38, child 62"
+    en:
+      - Who helps you?
+      - You tell us!
+    fil:
+      - Sino ang tumutulong sa iyo?
+      - Sabihin mo nga!
+    then:
+      en: "You can say: “My *family* helps me.”"
+      fil: "Puwede mong sabihin: “Tinutulungan ako ng *pamilya* ko.”"
+    tip:
+      en: "Every answer is right. Ask: “How do they help you?”"
+      fil: "Tama ang bawat sagot. Itanong: “Paano ka niya tinutulungan?”"
+  - kind: done
+    scene: "day: child-waving 26, farmer 50, nurse 74"
+    en:
+      - So many people help us!
+      - Say thank you to someone who helps you.
+    fil:
+      - Ang daming tumutulong sa atin!
+      - Magpasalamat sa isang tumutulong sa iyo.
+signs:
+  en:
+    - Acts out what one of the helpers does
+    - Finds the right helper
+    - Names one person who helps, in any language
+  fil:
+    - Nagagaya ang ginagawa ng isa sa mga tumutulong
+    - Nahahanap ang tamang tao
+    - Nakapagsasabi ng isang taong tumutulong, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, name the helpers you see on your way, and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, sabihin kung sino ang mga tumutulong na nakikita ninyo sa daan, at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

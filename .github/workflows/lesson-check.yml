@@ -5,7 +5,7 @@ name: AI lesson check
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['src/content/lessons/**', 'src/content/exams/**']
+    paths: ['src/content/lessons/**', 'src/content/exams/**', 'src/content/kindergarten/**']
 
 permissions:
   contents: read

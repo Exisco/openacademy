@@ -1,8 +1,8 @@
 /**
- * Every competency we have mapped for Grades 1 to 6, one JSON file per grade in ./competencies/.
+ * Every competency we have mapped from Kindergarten to Grade 6, one JSON file per grade in ./competencies/.
  * Text, headings, terms and weeks are as printed in DepEd's three-term Budget of Work (April 2026),
  * read on 2026-12-24 from the copies that CEAP hosts, not from DepEd's own files. That document
- * prints no codes. `id` is ours and permanent. `weeks` is left out where the document sets none.
+ * prints no codes. The Kindergarten list was read on 2026-12-26. DepEd calls its lines learning goals. `id` is ours and permanent. `weeks` is left out where the document sets none.
  *
  * Our edits: two Grade 3 English lines printed twice in Term 3 are kept once; three lines of Grade 4
  * GMRC, Term 3 week 1, are parts and not competencies; the Grade 6 TLE Term 3 heading "Industrial

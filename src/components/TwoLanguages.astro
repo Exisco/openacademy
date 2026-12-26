@@ -1,0 +1,6 @@
+---
+/** The same words in English and Filipino. src/styles/kindergarten.css shows the language that the book is open in. */
+interface Props { words: Record<'en' | 'fil', string> }
+const { words } = Astro.props;
+---
+<span lang="en" data-in="en">{words.en}</span><span lang="fil" data-in="fil">{words.fil}</span>

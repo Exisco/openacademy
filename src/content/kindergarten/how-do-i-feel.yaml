@@ -1,0 +1,184 @@
+minutes: 10
+materials:
+  en: Your faces, and a mirror if you have one
+  fil: Ang mga mukha ninyo, at salamin kung mayroon
+about:
+  en: Ana is happy, sad, angry and scared. Name each feeling, make its face, and breathe slowly together.
+  fil: Masaya, malungkot, galit at natatakot si Ana. Pangalanan ang bawat damdamin, gayahin ang mukha nito, at sabay na huminga nang dahan-dahan.
+screens:
+  - kind: cover
+    scene: "day: child-waving 32, kite 62 50"
+    tip:
+      en: Sit close, where you can see each other’s faces. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo at siguraduhing nakikita ninyo ang mukha ng isa’t isa. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: child-waving 32, kite 62 50"
+    en:
+      - Ana flies her kite.
+      - Ana is *happy*.
+    fil:
+      - Nagpapalipad ng saranggola si Ana.
+      - "*Masaya* si Ana."
+    tip:
+      en: "Ask: “What makes you happy?” Tell your child what makes you happy too."
+      fil: "Itanong: “Ano ang nagpapasaya sa iyo?” Sabihin mo rin kung ano ang nagpapasaya sa iyo."
+  - kind: look
+    scene: "day: child-sad 32, balloon 62 60"
+    en:
+      - Ana’s balloon flew away.
+      - Ana is *sad*.
+    fil:
+      - Nilipad ang lobo ni Ana.
+      - "*Malungkot* si Ana."
+    tip:
+      en: "Point to Ana’s mouth. Ask: “What helps you when you are sad?” A hug is a good answer."
+      fil: "Ituro ang bibig ni Ana. Itanong: “Ano ang nakatutulong kapag malungkot ka?” Magandang sagot ang yakap."
+  - kind: look
+    scene: "home: child-angry 32, blocks-down 72"
+    en:
+      - Ana’s blocks fell down.
+      - Ana is *angry*.
+    fil:
+      - Natumba ang mga bloke ni Ana.
+      - "*Galit* si Ana."
+    tip:
+      en: "Say: “It’s okay to feel angry. We keep our hands gentle.”"
+      fil: "Sabihin: “Ayos lang na magalit. Hindi tayo nananakit.”"
+  - kind: look
+    scene: "storm: child-scared 34, lightning 74 45"
+    en:
+      - The thunder is loud.
+      - Ana is *scared*.
+    fil:
+      - Malakas ang kulog.
+      - "*Natatakot* si Ana."
+    tip:
+      en: "Say: “Everyone feels scared sometimes. You can always come to me.”"
+      fil: "Sabihin: “Natatakot din ang lahat kung minsan. Puwede kang lumapit sa akin palagi.”"
+  - kind: look
+    scene: "home: child-calm 50"
+    en:
+      - Every feeling is okay.
+      - Breathe in slowly.
+      - Breathe out slowly.
+    fil:
+      - Ayos lang ang bawat damdamin.
+      - Huminga nang malalim at dahan-dahan.
+      - Ibuga ang hangin nang dahan-dahan.
+    tip:
+      en: Put a hand on your tummy and breathe together three times. This helps with any big feeling.
+      fil: Ipatong ang kamay sa tiyan at sabay na huminga nang tatlong beses. Nakatutulong ito sa anumang matinding damdamin.
+  - kind: play
+    scenes:
+      - "plain: face-happy 50 big"
+      - "plain: face-sad 50 big"
+      - "plain: face-angry 50 big"
+    en:
+      - Now you!
+      - Make a *happy* face.
+      - Make a *sad* face.
+      - Make an *angry* face.
+    fil:
+      - Ikaw naman!
+      - Magpakita ng *masayang* mukha.
+      - Magpakita ng *malungkot* na mukha.
+      - Magpakita ng *galit* na mukha.
+    tip:
+      en: Put the screen down and play. Make a face, and your child names the feeling. Then swap. Add a scared face when these are easy.
+      fil: Ibaba ang screen at maglaro. Magpakita ng mukha, at sasabihin ng bata kung anong damdamin ito. Pagkatapos, magpalit kayo. Idagdag ang mukhang natatakot kapag madali na ang mga ito.
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "plain: face-sad 50 big"
+        en: Ana is sad.
+        fil: Malungkot si Ana.
+      - scene: "plain: face-happy 50 big"
+        en: Ana is happy.
+        fil: Masaya si Ana.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "plain: face-angry 50 big"
+        en: Ana is angry.
+        fil: Galit si Ana.
+      - scene: "plain: face-happy 50 big"
+        en: Ana is happy.
+        fil: Masaya si Ana.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "plain: face-happy 50 big"
+        en: Ana is happy.
+        fil: Masaya si Ana.
+      - scene: "plain: face-angry 50 big"
+        en: Ana is angry.
+        fil: Galit si Ana.
+      - scene: "plain: face-scared 50 big"
+        en: Ana is scared.
+        fil: Natatakot si Ana.
+  - kind: tap
+    ask:
+      en: Ana’s balloon flew away. How does Ana feel?
+      fil: Nilipad ang lobo ni Ana. Ano ang nararamdaman ni Ana?
+    right: 0
+    pictures:
+      - scene: "plain: face-sad 50 big"
+        en: Ana is sad.
+        fil: Malungkot si Ana.
+      - scene: "plain: face-happy 50 big"
+        en: Ana is happy.
+        fil: Masaya si Ana.
+  - kind: say
+    scene: "home: child-angry 32, blocks-down 72"
+    en:
+      - How does Ana feel?
+      - You tell us!
+    fil:
+      - Ano ang nararamdaman ni Ana?
+      - Sabihin mo nga!
+    then:
+      en: Ana is *angry*.
+      fil: "*Galit* si Ana."
+    tip:
+      en: Wait, and count to five in your head. If your child makes the face, name it and say the sentence together.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Kung ginaya lang ng bata ang mukha, pangalanan ito at sabay ninyong sabihin ang pangungusap.
+  - kind: say
+    scene: "day: child 50"
+    en:
+      - How do you feel today?
+      - You tell us!
+    fil:
+      - Ano ang nararamdaman mo ngayon?
+      - Sabihin mo nga!
+    then:
+      en: "You can say: “I feel *happy*,” “I feel *sad*,” or another feeling."
+      fil: "Puwede mong sabihin: “*Masaya* ako,” “*Malungkot* ako,” o iba pang damdamin."
+    tip:
+      en: Every answer is right. Say how you feel too, and why.
+      fil: Tama ang bawat sagot. Sabihin mo rin ang nararamdaman mo, at kung bakit.
+  - kind: done
+    scene: "day: child-waving 40, heart 66 45"
+    en:
+      - You know four feelings!
+      - When a feeling is big, breathe slowly.
+      - Tell a grown-up you trust how you feel.
+    fil:
+      - Alam mo na ang apat na damdamin!
+      - Kapag matindi ang nararamdaman mo, huminga nang dahan-dahan.
+      - May matanda ka bang pinagtitiwalaan? Sabihin mo sa kaniya kung ano ang nararamdaman mo.
+signs:
+  en:
+    - Makes a face that fits the feeling
+    - Finds the right face
+    - Names a feeling, in any language
+  fil:
+    - Naipapakita ang mukhang bagay sa damdamin
+    - Nahahanap ang tamang mukha
+    - Napapangalanan ang isang damdamin, sa anumang wika
+after:
+  en: "If two of these come easily, go on to a new lesson. If not, name feelings during the day: “You look happy!” Then play again tomorrow. There are no marks."
+  fil: "Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga damdamin sa maghapon: “Mukhang masaya ka!” Pagkatapos, maglaro ulit bukas. Walang marka rito."
+author: mulat
+aiUse: drafted
+review:
+  status: pending

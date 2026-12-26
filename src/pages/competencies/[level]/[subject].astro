@@ -4,7 +4,9 @@ import CompetencyParts from '../../../components/CompetencyParts.astro';
 import { speak } from '../../../config/language';
 import { plannedLessons } from '../../../curriculum/catalogue';
 import { competencyLists, lessonCompetencies, type Competency, type SubjectCompetencies } from '../../../curriculum/competencies';
-import { getLevel } from '../../../curriculum/levels';
+import { getPictureBooks } from '../../../kindergarten/library';
+import { pictureBooks } from '../../../kindergarten/plan';
+import { getLevel, type Language } from '../../../curriculum/levels';
 import { competencySubjectIn, termIn } from '../../../curriculum/names';
 import Base from '../../../layouts/Base.astro';
 import { getLessons, lessonUrl } from '../../../lessons/library';
@@ -16,31 +18,35 @@ const { list } = Astro.props as { list: SubjectCompetencies };
 const { language, to, say } = speak(Astro.url);
 const grade = getLevel(list.level).name;
 const subject = competencySubjectIn(language, list.subject);
+const whole = list.level === 'kinder' ? subject : `${grade} ${subject}`;
 const words = say({
   en: {
-    all: 'All grades and subjects', title: `${grade} ${subject} competencies`, description: `Every ${grade} ${subject} competency we have listed from DepEd's MATATAG curriculum, by term.`,
+    all: 'All grades and subjects', title: `${whole} competencies`, description: `Every ${whole} competency we have listed from DepEd's MATATAG curriculum, by term.`,
     source: "From DepEd's three-term Budget of Work for school year 2026-2027, as copied on CEAP's website. Not yet compared with DepEd's own files.", open: 'Open the document (PDF)',
     noWeeks: 'The document sets no weeks for this subject.', ictOnly: 'Only the ICT part of Grade 5 EPP is listed. We have not found the document for the rest.',
     week: (first: number, last: number) => (first === last ? `Week ${first}` : `Weeks ${first} to ${last}`),
     lesson: 'Lesson', planned: 'Lesson still to be written',
   },
   fil: {
-    all: 'Lahat ng grade at asignatura', title: `Mga kasanayan sa ${grade} ${subject}`, description: `Ang lahat ng nailista naming kasanayan sa ${grade} ${subject} mula sa MATATAG curriculum ng DepEd, ayon sa termino.`,
+    all: 'Lahat ng grade at asignatura', title: `Mga kasanayan sa ${whole}`, description: `Ang lahat ng nailista naming kasanayan sa ${whole} mula sa MATATAG curriculum ng DepEd, ayon sa termino.`,
     source: 'Mula sa three-term Budget of Work ng DepEd para sa taong panuruan 2026-2027, ayon sa kopya sa website ng CEAP. Hindi pa naihahambing sa sariling files ng DepEd.', open: 'Buksan ang dokumento (PDF)',
     noWeeks: 'Walang itinakdang linggo ang dokumento para sa asignaturang ito.', ictOnly: 'Ang bahaging ICT lang ng EPP sa Grade 5 ang nakalista. Hindi pa namin nakikita ang dokumento para sa iba pang bahagi.',
     week: (first: number, last: number) => (first === last ? `Linggo ${first}` : `Linggo ${first} hanggang ${last}`),
     lesson: 'Aralin', planned: 'Araling isusulat pa',
   },
   ceb: {
-    all: 'Tanang grade ug asignatura', title: `Mga kahanas sa ${grade} ${subject}`, description: `Ang tanang nalista namong kahanas sa ${grade} ${subject} gikan sa MATATAG curriculum sa DepEd, sumala sa termino.`,
+    all: 'Tanang grade ug asignatura', title: `Mga kahanas sa ${whole}`, description: `Ang tanang nalista namong kahanas sa ${whole} gikan sa MATATAG curriculum sa DepEd, sumala sa termino.`,
     source: 'Gikan sa three-term Budget of Work sa DepEd para sa tuig sa pagtungha 2026-2027, sumala sa kopya sa website sa CEAP. Wala pa ikumpara sa kaugalingong mga file sa DepEd.', open: 'Ablihi ang dokumento (PDF)',
     noWeeks: 'Walay gitakda nga semana ang dokumento para niining asignaturaha.', ictOnly: 'Ang bahin lang nga ICT sa EPP sa Grade 5 ang nalista. Wala pa namo makita ang dokumento para sa ubang bahin.',
     week: (first: number, last: number) => (first === last ? `Semana ${first}` : `Semana ${first} hangtod ${last}`),
     lesson: 'Leksyon', planned: 'Leksyon nga isulat pa',
   },
 });
-const published = new Set((await getLessons()).map((l) => l.plan.id));
-const lessonsFor = (id: string) => plannedLessons.filter((p) => lessonCompetencies[p.id] === id);
+const published = new Set([...(await getLessons()).map((l) => l.plan.id), ...(await getPictureBooks()).map((b) => b.plan.id)]);
+const own = language === 'en' ? 'en' : 'fil';
+const lessonsFor = (id: string): { id: string; title: string; language: Language }[] => (list.level === 'kinder'
+  ? pictureBooks.filter((b) => b.goals.includes(id)).map((b) => ({ id: b.id, title: b.title[own], language: own }))
+  : plannedLessons.filter((p) => lessonCompetencies[p.id] === id));
 /** Neighbours under the same printed heading share one. A heading can come back later in the term. */
 function underHeadings(competencies: Competency[]) {
   const groups: { domain: string; competencies: Competency[] }[] = [];

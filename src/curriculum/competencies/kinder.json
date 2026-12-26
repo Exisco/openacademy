@@ -1,0 +1,40 @@
+[
+  {
+    "subject": "kindergarten",
+    "language": "en",
+    "sources": ["https://ceap.org.ph/wp-content/uploads/2026/05/Kindergarten.pdf"],
+    "competencies": [
+      {"id": "k-t1-01", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Recognize oneself as a member of a family."},
+      {"id": "k-t1-02", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Recognize one’s rights as a child."},
+      {"id": "k-t1-03", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Identify one’s given name, friends' names, their family members, and common things they use that are found at home."},
+      {"id": "k-t1-04", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Use polite greetings and courteous expressions in appropriate situations."},
+      {"id": "k-t1-05", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Identify the body parts and their functions."},
+      {"id": "k-t1-06", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Practice ways of caring for and protecting one’s body."},
+      {"id": "k-t1-07", "term": 1, "domain": "Knowing Who We Are and Our Families", "text": "Describe objects based on attributes (shapes, sizes, uses, etc.) using senses and body parts."},
+      {"id": "k-t2-01", "term": 2, "domain": "Exploring Our Community", "text": "Follow rules and regulations in going to different places."},
+      {"id": "k-t2-02", "term": 2, "domain": "Exploring Our Community", "text": "Tell the names of the days in a week and months in a year."},
+      {"id": "k-t2-03", "term": 2, "domain": "Exploring Our Community", "text": "Give the correct sequence of events in a local text listened."},
+      {"id": "k-t2-04", "term": 2, "domain": "Exploring Our Community", "text": "Demonstrate proper ways of caring and protecting one’s community."},
+      {"id": "k-t2-05", "term": 2, "domain": "Exploring Our Community", "text": "Identify familiar sounds in the environment."},
+      {"id": "k-t2-06", "term": 2, "domain": "Exploring Our Community", "text": "Describe the different places and persons belonging in one’s community."},
+      {"id": "k-t2-07", "term": 2, "domain": "Exploring Our Community", "text": "Classify common objects in the environment according to colors and shapes."},
+      {"id": "k-t2-08", "term": 2, "domain": "Exploring Our Community", "text": "Create own patterns using local concrete objects."},
+      {"id": "k-t2-09", "term": 2, "domain": "Exploring Our Community", "text": "Identify the positions (in, on, over, under, top, and bottom) and directions (left and right, front and back) of objects in one’s environment."},
+      {"id": "k-t2-10", "term": 2, "domain": "Exploring Our Community", "text": "Demonstrate proper behavior in various situations and places in the community."},
+      {"id": "k-t2-11", "term": 2, "domain": "Exploring Our Community", "text": "Show appreciation of one’s culture and traditions."},
+      {"id": "k-t3-01", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Appreciate the natural and physical environment in the country."},
+      {"id": "k-t3-02", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Apply basic mathematical operations (formal and non-formal applications) using locally available materials."},
+      {"id": "k-t3-03", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Recognize Philippine coins and bills and their importance."},
+      {"id": "k-t3-04", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Show respect and concern for our country."},
+      {"id": "k-t3-05", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Predict outcomes based on any given situation."},
+      {"id": "k-t3-06", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Observe the changes in the weather daily (temperature, time, etc.)."},
+      {"id": "k-t3-07", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Classify objects based on observable properties."},
+      {"id": "k-t3-08", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Demonstrate preparedness during emergencies and disasters."},
+      {"id": "k-t3-09", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Create visual representations of simple concepts (pictographs, pictures, illustrations, etc.)."},
+      {"id": "k-t3-10", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Demonstrate awareness of uniqueness including but not limited to language, gender, color, culture, status in life, and ability."},
+      {"id": "k-t3-11", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Recognize different modes of transportation on land, water, and air used in the community."},
+      {"id": "k-t3-12", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Tell the names of the days in a week and months in a year."},
+      {"id": "k-t3-13", "term": 3, "domain": "Caring For Our Community and Our Environment", "text": "Show ways of caring for and protecting our environment."}
+    ]
+  }
+]

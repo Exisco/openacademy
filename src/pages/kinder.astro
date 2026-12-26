@@ -1,0 +1,92 @@
+---
+/** The Kindergarten room: picture books in five groups, for a grown-up and a child together. */
+import '../styles/classroom.css';
+import '../styles/kindergarten.css';
+import Base from '../layouts/Base.astro';
+import ClassroomArt from '../components/ClassroomArt.astro';
+import Contribute from '../components/Contribute.astro';
+import Icon from '../components/Icon.astro';
+import PictureBookCard from '../components/PictureBookCard.astro';
+import { roomColours } from '../components/subject-looks';
+import { speak } from '../config/language';
+import { site } from '../config/site';
+import { getLevel } from '../curriculum/levels';
+import { agesIn, gradeTitle } from '../curriculum/names';
+import { getPictureBooks } from '../kindergarten/library';
+import { groups, pictureBooks } from '../kindergarten/plan';
+import { lessonUrl } from '../lessons/library';
+import { drawScene } from '../lessons/scenes';
+import { pathFacts } from '../sharing/facts';
+
+const level = getLevel('kinder');
+const { language, to, say } = speak(Astro.url);
+const own = language === 'en' ? 'en' : 'fil';
+const books = await getPictureBooks();
+const title = gradeTitle(language, level.id);
+const words = say({
+  en: { description: 'Free Kindergarten lessons in English and Filipino: picture books with games, for a child and a grown-up together. No account needed.', pick: 'Sit together and pick a book.', groups: 'Kinds of picture books', count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`), minutes: 'minutes', both: 'English and Filipino', start: 'Start', waiting: 'Still to be written', how: 'How these lessons work', steps: ['A grown-up and a child do each lesson together. It takes about 10 minutes.', 'Every page is one picture, read aloud. There is nothing the child has to read.', 'Half of each lesson is a game with things you have at home.', 'Every lesson is in English and in Filipino, and prints as picture cards.'], competencies: "For teachers: DepEd's learning goals for Kindergarten" },
+  fil: { description: 'Mga libreng aralin para sa Kindergarten sa Ingles at Filipino: mga aklat na may larawan at laro, para sa bata at nakatatanda. Hindi kailangan ng account.', pick: 'Magtabi kayo at pumili ng aklat.', groups: 'Mga uri ng aklat', count: (n: number) => `${n} aralin`, minutes: 'minuto', both: 'Ingles at Filipino', start: 'Simulan', waiting: 'Isusulat pa', how: 'Paano gamitin ang mga araling ito', steps: ['Magkasamang ginagawa ng nakatatanda at ng bata ang bawat aralin. Mga 10 minuto ito.', 'Isang larawan ang bawat pahina, at binabasa ito nang malakas. Walang kailangang basahin ang bata.', 'Laro ang kalahati ng bawat aralin, gamit ang mga bagay na nasa bahay.', 'Nasa Ingles at Filipino ang bawat aralin, at puwedeng i-print ang mga larawan.'], competencies: 'Para sa mga guro: mga layunin ng DepEd para sa Kindergarten' },
+  ceb: { description: 'Libreng mga leksyon para sa Kindergarten sa Iningles ug Filipino: mga libro nga may hulagway ug dula, para sa bata ug hamtong. Dili kinahanglan og account.', pick: 'Tapad mo ug pagpili og libro.', groups: 'Mga matang sa libro', count: (n: number) => `${n} ka leksyon`, minutes: 'ka minuto', both: 'Iningles ug Filipino', start: 'Sugdi', waiting: 'Isulat pa', how: 'Giunsa paggamit kining mga leksyona', steps: ['Dungan nga buhaton sa hamtong ug sa bata ang matag leksyon. Mga 10 ka minuto kini.', 'Usa ka hulagway ang matag panid, ug basahon kini og kusog. Walay kinahanglang basahon ang bata.', 'Dula ang katunga sa matag leksyon, gamit ang mga butang nga naa sa balay.', 'Naa sa Iningles ug Filipino ang matag leksyon, ug mahimong i-print ang mga hulagway.'], competencies: 'Para sa mga magtutudlo: mga tumong sa DepEd para sa Kindergarten' },
+});
+const board = books.find((b) => b.plan.id === 'where-is-miso')!;
+const art = (scene: string) => drawScene(scene, 'en', (message) => new Error(message)).alone;
+const rooms = groups.map((group) => ({
+  ...group,
+  ready: books.filter((b) => b.plan.group === group.id),
+  waiting: pictureBooks.filter((b) => b.group === group.id && !books.some(({ plan }) => plan.id === b.id)),
+}));
+const flags = ['#d8352a', '#c85600', '#1b7f45', '#0c7690', '#2b56c9', '#5b3a9e'];
+const tilts = [-2, 2, 1.5, -1.5];
+---
+<Base title={title} description={words.description} card={`kinder-${language}`} facts={[pathFacts([[site.name, to('/')], [title, to('/kinder/')]])]} look="early">
+  <section class="scene" aria-labelledby="room-title" style={roomColours.kinder}>
+    <div class="room scene-side">
+      <div class="room-name">
+        <h1 id="room-title" aria-label={level.name}>{[...level.name].map((letter, i) => <span aria-hidden="true" style={`--flag: ${flags[i]}`}>{letter}</span>)}</h1>
+        <p>{agesIn(language, level)}. {words.pick}</p>
+      </div>
+      <div class="board">
+        <h2 lang={own}>{board.plan.title[own]}</h2>
+        <div class="board-picture" aria-hidden="true" set:html={art('home: box-back 50, dog 50 12, box-front 50, child-waving 17')} />
+        <div class="board-foot">
+          <span>{words.both}, {board.facts.minutes} {words.minutes}</span>
+          <a class="scene-button scene-button-start" href={to(lessonUrl(board.plan.id))} aria-label={`${words.start}: ${board.plan.title[own]}`}>{words.start}<Icon name="arrow-right" /></a>
+        </div>
+      </div>
+      <ul class="posters" aria-label={words.groups}>
+        {rooms.slice(0, 4).map(({ id, name, colour, poster, ready }, i) => (
+          <li>
+            <a class="poster" style={`--paper: ${colour}; --tilt: ${tilts[i]}deg`} href={`#${id}`}>
+              <span class="poster-art"><span class="poster-scene" set:html={art(poster)} /></span>
+              <span class="poster-name">{name[language]}</span>
+              <span class="poster-count">{words.count(ready.length)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="room-things"><ClassroomArt name="plant" /><ClassroomArt name="broom" /></div>
+      <ul class="desk" style="--things: 1">
+        {rooms.slice(4).map(({ id, name, ready }) => (
+          <li><a href={`#${id}`}><span class="desk-art"><ClassroomArt name="reading-and-literature" /></span><span class="poster-name">{name[language]}</span><span class="poster-count">{words.count(ready.length)}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to('/competencies/kinder/kindergarten/')}>{words.competencies}</a></p></div>
+  </section>
+  <section aria-labelledby="how-title" class="py-10 md:py-12">
+    <div class="container-page">
+      <h2 id="how-title" class="font-display text-[2rem] leading-tight font-bold">{words.how}</h2>
+      <ul class="mt-4 grid max-w-[70ch] list-disc gap-2 pl-6 text-body">{words.steps.map((step) => <li>{step}</li>)}</ul>
+    </div>
+  </section>
+  {rooms.map(({ id, name, ready, waiting }) => (
+    <section id={id} aria-labelledby={`${id}-title`} class="border-t border-rule py-10 md:py-12">
+      <div class="container-page">
+        <h2 id={`${id}-title`} class="font-display text-[2rem] leading-tight font-bold">{name[language]}</h2>
+        {ready.length > 0 && <ul class="lesson-grid mt-5">{ready.map((book) => <PictureBookCard book={book} />)}</ul>}
+        {waiting.length > 0 && <p class="mt-5 max-w-[70ch] text-small text-ink-3">{words.waiting}: <span lang={own}>{waiting.map((book) => book.title[own]).join(', ')}</span>.</p>}
+      </div>
+    </section>
+  ))}
+  <Contribute level={level} />
+</Base>

@@ -2,8 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { pathIn } from '../../src/config/language';
+import { groups } from '../../src/kindergarten/plan';
 import { subjectsFor } from '../../src/curriculum/catalogue';
-import { levels, siteLanguages } from '../../src/curriculum/levels';
+import { gradeLevels, levels, siteLanguages } from '../../src/curriculum/levels';
 
 const scene = (path: string) => {
   const html = readFileSync(`dist${path}index.html`, 'utf8');
@@ -15,7 +16,7 @@ it.each(siteLanguages)('has a door to every open grade, and no link on the other
   for (const { id, open } of levels) expect(corridor.includes(`href="${pathIn(language, `/${id}/`)}"`), id).toBe(open);
 });
 
-describe.each(levels.filter((l) => l.open).map((l) => l.id))('the room of %s', (level) => {
+describe.each(gradeLevels.map((l) => l.id))('the room of %s', (level) => {
   it.each(siteLanguages)('has every subject and the exams, leading to a part of the page, in "%s"', (language) => {
     const { html, scene: room } = scene(pathIn(language, `/${level}/`));
     for (const id of [...subjectsFor(level).map((s) => s.id), 'exams']) {
@@ -23,4 +24,12 @@ describe.each(levels.filter((l) => l.open).map((l) => l.id))('the room of %s', (
       expect(html).toContain(`<section id="${id}"`);
     }
   });
+});
+
+it.each(siteLanguages)('the room of kinder has every group of picture books, leading to a part of the page, in "%s"', (language) => {
+  const { html, scene: room } = scene(pathIn(language, '/kinder/'));
+  for (const { id } of groups) {
+    expect(room).toContain(`href="#${id}"`);
+    expect(html).toContain(`<section id="${id}"`);
+  }
 });

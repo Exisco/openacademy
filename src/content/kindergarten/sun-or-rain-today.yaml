@@ -1,0 +1,171 @@
+minutes: 10
+materials:
+  en: A window or an open door
+  fil: Bintana o bukas na pinto
+about:
+  en: Sunny, rainy, windy or stormy? Look outside, name the weather, and learn what to wear.
+  fil: Maaraw, maulan, mahangin o may bagyo? Tumingin sa labas, sabihin ang panahon, at alamin ang isusuot.
+screens:
+  - kind: cover
+    scene: "plain: rain-cloud 28 50, sun-big 72 52"
+    tip:
+      en: Sit where you can look outside. Remind your child never to look straight at the sun. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Umupo kung saan ninyo natatanaw ang labas. Paalalahanan ang bata na huwag tumingin nang diretso sa araw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: child-hat 50"
+    en:
+      - It is *sunny*.
+      - Ana wears a hat.
+    fil:
+      - "*Maaraw*."
+      - Nakasombrero si Ana.
+    tip:
+      en: "Ask: “How does the sun feel on your skin?” Say: “We drink water and find some shade.”"
+      fil: "Itanong: “Ano ang nararamdaman mo kapag naaarawan ka?” Sabihin: “Uminom tayo ng tubig at sumilong sa lilim.”"
+  - kind: look
+    scene: "rainy: child-umbrella 50"
+    en:
+      - It is *rainy*.
+      - Ana has an umbrella.
+    fil:
+      - "*Maulan*."
+      - May payong si Ana.
+    tip:
+      en: "Tap your fingers softly on the table together: that is the rain."
+      fil: "Sabay na itapik nang mahina ang mga daliri sa mesa: iyan ang ulan."
+  - kind: look
+    scene: "windy: child 26, tree-windy 68"
+    en:
+      - It is *windy*.
+      - The tree sways.
+    fil:
+      - "*Mahangin*."
+      - Umuugoy ang puno.
+    tip:
+      en: "Blow on your child’s hand. Say: “That is a small wind. When the wind is strong, we hold on to our hats.”"
+      fil: "Hipan ang kamay ng bata. Sabihin: “Mahinang hangin iyan. Kapag malakas ang hangin, hawakan natin ang sombrero.”"
+  - kind: look
+    scene: "home: woman 38, child-calm 64"
+    en:
+      - There is a *storm* outside.
+      - We stay inside together.
+    fil:
+      - May *bagyo* sa labas.
+      - Sama-sama tayo sa loob.
+    tip:
+      en: "Say: “In a storm, we stay inside and listen to the grown-ups. If we are told to move to a safer place, we go together.” Show where you keep a flashlight and drinking water for a storm."
+      fil: "Sabihin: “Kapag may bagyo, nasa loob tayo at nakikinig sa mga nakatatanda. Kung pinalilikas tayo, sama-sama tayong pupunta sa mas ligtas na lugar.” Ipakita kung nasaan ang flashlight at inuming tubig na handa para sa bagyo."
+  - kind: play
+    scenes:
+      - "plain: sun-big 50 48"
+      - "rainy: tree 50"
+      - "windy: tree-windy 50"
+    en:
+      - Now you!
+      - Make a big *sun* with your arms.
+      - Make *rain* with your fingers.
+      - Sway like a tree in the *wind*.
+    fil:
+      - Ikaw naman!
+      - Gumawa ng malaking *araw* gamit ang mga braso.
+      - Gumawa ng *ulan* gamit ang mga daliri.
+      - Umugoy na parang puno sa *hangin*.
+    tip:
+      en: Put the screen down and play. You call the weather, and your child moves. Then look outside and find the move for today.
+      fil: Ibaba ang screen at maglaro. Sabihin ang panahon, at gagalaw ang bata. Pagkatapos, tumingin sa labas at gawin ang galaw na bagay sa panahon ngayon.
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "plain: sun-big 50 48"
+        en: It is sunny.
+        fil: Maaraw.
+      - scene: "rainy: tree 50"
+        en: It is rainy.
+        fil: Maulan.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "plain: sun-big 50 48"
+        en: It is sunny.
+        fil: Maaraw.
+      - scene: "windy: tree-windy 50"
+        en: It is windy.
+        fil: Mahangin.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "rainy: tree 50"
+        en: It is rainy.
+        fil: Maulan.
+      - scene: "plain: sun-big 50 48"
+        en: It is sunny.
+        fil: Maaraw.
+      - scene: "windy: tree-windy 50"
+        en: It is windy.
+        fil: Mahangin.
+  - kind: tap
+    ask:
+      en: It is raining. What keeps Ana dry?
+      fil: Umuulan. Ano ang gamit ni Ana para hindi siya mabasa?
+    right: 0
+    pictures:
+      - scene: "plain: child-umbrella 50 big"
+        en: Ana has an umbrella.
+        fil: May payong si Ana.
+      - scene: "plain: child-hat 50 big"
+        en: Ana has a hat.
+        fil: May sombrero si Ana.
+  - kind: say
+    scene: "rainy: child-umbrella 50"
+    en:
+      - What is the weather here?
+      - You tell us!
+    fil:
+      - Ano ang panahon dito?
+      - Sabihin mo nga!
+    then:
+      en: It is *rainy*.
+      fil: "*Maulan*."
+    tip:
+      en: "Wait, and count to five in your head. If your child says “rain”, say: “Yes, it is rainy.”"
+      fil: "Maghintay, at magbilang hanggang lima sa isip. Kung “ulan” ang sabi ng bata, sabihin: “Oo, maulan.”"
+  - kind: say
+    scene: "home: child-looking 50"
+    en:
+      - Look outside.
+      - What is the weather today?
+    fil:
+      - Tumingin sa labas.
+      - Ano ang panahon ngayon?
+    then:
+      en: "You can say: “It is *sunny*,” “It is *rainy*,” or “It is *windy*.”"
+      fil: "Puwede mong sabihin: “*Maaraw*,” “*Maulan*,” o “*Mahangin*.”"
+    tip:
+      en: "Go to the window or the door together. The right answer is what you both see. If it is cloudy and still, say: “It is cloudy today.” If there is a storm or lightning, stay away from the window and door, and listen instead."
+      fil: "Pumunta kayo sa bintana o pinto. Ang tamang sagot ay ang nakikita ninyong dalawa. Kung maulap lang, sabihin: “Maulap ngayon.” Kung may bagyo o kidlat, lumayo sa bintana at pinto, at makinig na lang."
+  - kind: done
+    scene: "day: child-waving 34, tree 72"
+    en:
+      - You know the weather!
+      - Look outside again tomorrow.
+      - Is it the same, or did it change?
+    fil:
+      - Alam mo na ang panahon!
+      - Bukas, tumingin ulit sa labas.
+      - Pareho ba, o nagbago?
+signs:
+  en:
+    - Moves like the sun, the rain or the wind
+    - Finds the right weather
+    - Says what the weather is today, in any language
+  fil:
+    - Gumagalaw na parang araw, ulan o hangin
+    - Nahahanap ang tamang panahon
+    - Nasasabi ang panahon ngayon, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. Look outside every morning and ask, “What is the weather today?” There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Tumingin sa labas tuwing umaga at itanong, “Ano ang panahon ngayon?” Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

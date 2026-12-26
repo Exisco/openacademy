@@ -10,6 +10,7 @@ export interface Item {
   /** The language of the title and the description, for screen readers. */
   language: string;
   about?: string;
+  /** 0 for Kindergarten. */
   grade: number;
   gradeName: string;
   /** Missing for our own topics, which belong to no term. */
