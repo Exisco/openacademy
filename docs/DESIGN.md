@@ -366,7 +366,7 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
-- **Footer:** beam-dark band under a wooden skirting, three columns (1.4fr 1fr 1fr) from 768 px; a 32 px mark tile with the wordmark in Title at weight 700, column headings in Sub (for example "On this site"); states plainly that the project is independent and not a government website, and credits the BETTERGOV.PH guidelines.
+- **Footer:** beam-dark band under a wooden skirting, three columns (1.4fr 1fr 1fr) from 768 px; a 32 px mark tile with the wordmark in Title at weight 700, column headings in Sub (for example "On this site"); states plainly that the project is independent and not a government website, and credits Lucide for the icons. The README credits the BETTERGOV.PH guidelines.
 
 ### Section Header
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On navy bands the title goes white and the meta navy-soft.
@@ -433,4 +433,4 @@ Each page is a place in the school.
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present OpenAcademy as BetterGov or as a government site, or use BetterGov's name or marks beyond the footer credit.
+- **Don't** present OpenAcademy as BetterGov or as a government site, or use BetterGov's name or marks on the site.
