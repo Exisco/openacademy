@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { draw, drawExam } from '../src/exams/drawing';
 import { getPlannedLesson } from '../src/curriculum/catalogue';
-import { examProblems, examSchema } from '../src/exams/format';
+import { examProblems, examSchema, wrongSums } from '../src/exams/format';
 import { bandFor, countRight, markAnswers } from '../src/exams/marking';
 import { starterExam } from '../src/exams/starter';
 import { renderLessonText } from '../src/lessons/render';
@@ -119,16 +119,7 @@ describe.each(files)('%s', (file) => {
     expect(first).toBeLessThan(all.length / 1.8);
   });
   it('shows correct sums in the explanations', () => {
-    for (const q of all) {
-      for (const [sum, left, right] of q.why.replace(/(\d),(?=\d{3})/g, '$1').matchAll(/(?<![\d/] ?[+−×÷] ?|[\d/])(\d+(?: [+−×÷] \d+)+) = (\d+)(?![\d/])/g)) {
-        const [first, ...rest] = left.split(/ (?=[+−×÷])/);
-        const total = rest.reduce((n, part) => {
-          const by = Number(part.slice(2));
-          return { '+': n + by, '−': n - by, '×': n * by, '÷': n / by }[part[0]]!;
-        }, Number(first));
-        expect(`${sum} is ${total}`).toBe(`${sum} is ${right}`);
-      }
-    }
+    for (const q of all) expect(wrongSums(q.why)).toEqual([]);
   });
   it('has the right answer wherever it can be worked out', () => {
     for (const q of all) {

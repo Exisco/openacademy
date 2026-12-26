@@ -1,5 +1,6 @@
 // GitHub and Git for the scripts that look after teachers' issues.
 import { execFileSync } from 'node:child_process';
+import { previewIn } from '../src/review/corrections.ts';
 
 export const repository = process.env.GITHUB_REPOSITORY || 'Exisco/openacademy';
 export const [owner] = repository.split('/');
@@ -24,4 +25,11 @@ export function fileAt(commit, path) {
   } catch {
     return undefined;
   }
+}
+/** The preview of our own pull request, once every check is green and the AI check left a review in one of these states. */
+export function checkedPreview({ number, head: { sha } }, ...states) {
+  const { check_runs: runs } = github('GET', `commits/${sha}/check-runs?per_page=100`);
+  const green = ['All checks', 'AI lesson check'].every((name) => runs.some((r) => r.name === name)) && runs.every((r) => r.conclusion === 'success');
+  const last = all(`pulls/${number}/reviews`).findLast((r) => r.user?.login === 'github-actions[bot]' && r.commit_id === sha);
+  return green && states.includes(last?.state) ? previewIn(all(`issues/${number}/comments`), sha) : undefined;
 }

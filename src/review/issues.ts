@@ -11,6 +11,7 @@ export const forms = {
   mistake: { file: '1-mistake.yml', title: 'Mistake: ' },
   review: { file: '2-review.yml', title: 'Review: ' },
   reviewer: { file: '3-reviewer.yml', title: 'New reviewer' },
+  lesson: { file: '4-lesson.yml', title: 'New lesson: ' },
 } as const;
 
 export const formUrl = (form: keyof typeof forms, fields: Record<string, string> = {}) =>

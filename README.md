@@ -52,6 +52,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
+| Lessons that teachers write with their own AI: the page, the message for the AI, the standard document and its checks | `src/pages/submit-lesson/`, `src/submit/`, `scripts/submissions.mjs` |
 | Corrections that teachers ask for: which ones the AI may draft, and what it may change | `src/review/corrections.ts`, `scripts/reviews.mjs` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
@@ -75,6 +76,44 @@ New lessons and exams follow [five teaching principles](docs/TEACHING-PRINCIPLES
 The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first. Either way, the grade with the fewest lessons goes first.
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
+
+### Lessons from teachers
+
+At `/submit-lesson/` a teacher chooses a competency that has no lesson yet, and copies a message for the AI assistant they already use. The message starts a conversation about their class. It ends in one standard document, which they paste into [a form on GitHub](.github/ISSUE_TEMPLATE/4-lesson.yml). They need a GitHub account, and nothing on our side: no login, and no database.
+
+**The document** is Markdown with a few details on top. It holds the lesson, with the same parts as our own files, and its exam:
+
+```markdown
+---
+openacademy: 1
+lesson: g3-math-t1-12
+title: Round to the nearest ten
+minutes: 20
+materials: Paper and pencil
+---
+
+## Objective
+...
+## Practice exam
+
+### Skill 1: Round up or down
+
+#### Question 1 (easy)
+
+What is 47, rounded to the nearest ten?
+
+- [ ] 40
+- [x] 50
+- [ ] 60
+
+Why: 47 is 3 away from 50 and 7 away from 40.
+```
+
+A picture is one line, such as `[picture: count mango 5]`, because a code block inside the document would break the one it is copied from. `lesson` is the competency's id, or the lesson's own if it is already planned.
+
+`src/submit/document.ts` reads it, checks it by the rules that our own lessons follow, and turns it into the two files. The number after `openacademy` is the version of the format. Raise it when an older document can't be read any more. When a rule for lessons or exams changes, change the message in `src/submit/prompt.ts` too. `npm test` turns every lesson we have into a document and back, and checks that the message's own example can be read.
+
+What happens to a lesson after it arrives is in [Lessons that teachers send](docs/MAINTAINING.md#lessons-that-teachers-send). Reading and Literature isn't offered, because its stories need drawings that we make here.
 
 ### Reading and Literature
 

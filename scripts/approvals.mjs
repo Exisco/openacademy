@@ -10,8 +10,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { addReviewer, approvesInComment, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
 import { planOf } from '../src/review/ai-check.ts';
-import { announced, announcement, branchFor, coversPlan, fixProblems, previewIn, thank } from '../src/review/corrections.ts';
-import { all, fileAt, git, github, owner, repository } from './github.mjs';
+import { announced, announcement, branchFor, coversPlan, fixProblems, thank } from '../src/review/corrections.ts';
+import { all, checkedPreview, fileAt, git, github, owner, repository } from './github.mjs';
 
 const main = git('rev-parse', 'HEAD');
 const only = process.argv[2] && Number(process.argv[2]);
@@ -79,11 +79,8 @@ function announce({ issue, comments, plan, fix, review }) {
     label(issue.number, 'needs a look');
     return `correction held back: ${problems.join(' ')}`;
   }
-  const { check_runs: runs } = github('GET', `commits/${sha}/check-runs?per_page=100`);
-  const green = ['All checks', 'AI lesson check'].every((name) => runs.some((r) => r.name === name)) && runs.every((r) => r.conclusion === 'success');
-  const approved = all(`pulls/${fix.number}/reviews`).some((r) => r.user?.login === 'github-actions[bot]' && r.state === 'APPROVED' && r.commit_id === sha);
-  const preview = previewIn(all(`issues/${fix.number}/comments`), sha);
-  if (!green || !approved || !preview) return 'correction not ready yet';
+  const preview = checkedPreview(fix, 'APPROVED');
+  if (!preview) return 'correction not ready yet';
   github('POST', `issues/${issue.number}/comments`, { body: announcement({ plan, preview, sha, changes: `https://github.com/${repository}/pull/${fix.number}/files`, review }) });
   unlabel(issue, 'fix it', 'needs a look', 'approved');
   if (review) label(issue.number, 'teacher to check');
