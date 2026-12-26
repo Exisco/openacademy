@@ -33,3 +33,9 @@ it.each(siteLanguages)('the room of kinder has every group of picture books, lea
     expect(html).toContain(`<section id="${id}"`);
   }
 });
+
+it.each(siteLanguages)('has the button that stops the Christmas snow in every scene, hidden until it snows, in "%s"', (language) => {
+  for (const path of ['/', ...levels.filter((l) => l.open).map(({ id }) => `/${id}/`)]) {
+    expect(scene(pathIn(language, path)).scene, path).toMatch(/<button[^>]*snow-button[^>]* hidden/);
+  }
+});

@@ -17,6 +17,7 @@ import { groups, pictureBooks } from '../kindergarten/plan';
 import { lessonUrl } from '../lessons/library';
 import { drawScene } from '../lessons/scenes';
 import { pathFacts } from '../sharing/facts';
+import Snow from '../components/Snow.astro';
 
 const level = getLevel('kinder');
 const { language, to, say } = speak(Astro.url);
@@ -71,7 +72,7 @@ const tilts = [-2, 2, 1.5, -1.5];
         ))}
       </ul>
     </div>
-    <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to('/competencies/kinder/kindergarten/')}>{words.competencies}</a></p></div>
+    <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to('/competencies/kinder/kindergarten/')}>{words.competencies}</a></p><Snow /></div>
   </section>
   <section aria-labelledby="how-title" class="py-10 md:py-12">
     <div class="container-page">

@@ -8,6 +8,7 @@ import { getPictureBooks } from '../kindergarten/library';
 import { getLessons } from '../lessons/library';
 import { objectAlone } from '../lessons/pictures';
 import { gradeColours, gradeDoors } from './subject-looks';
+import Snow from './Snow.astro';
 
 const { to, say } = speak(Astro.url);
 const words = say({
@@ -66,5 +67,6 @@ const all = levels.map((level, step) => {
       <a class="scene-button corridor-exam" href={to('/exams/')}>{words.exam}</a>
       <a class="scene-button scene-button-dark" href={to('/help-review/')}>{words.teacher}</a>
     </div>
+    <Snow />
   </div>
 </section>
