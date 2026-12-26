@@ -1,5 +1,5 @@
 ---
-name: OpenAcademy
+name: Mulat
 description: Free, teacher-written, peer-reviewed lessons in a site that looks like a Filipino school.
 colors:
   beam: "#14524A"
@@ -182,7 +182,7 @@ components:
     textColor: "{colors.white}"
 ---
 
-# Design System: OpenAcademy
+# Design System: Mulat
 
 ## Overview
 
@@ -239,7 +239,7 @@ Ink and paper do the reading work, one blue acts, red warns, and the school's gr
 ### Semantic
 - **Reviewed Green** (success): reviewed, approved, saved; the peer-reviewed flag.
 - **Signal Amber** (warning): warning-notice border only; ink text sits on its tint, never on amber itself as a fill for running text.
-- **Warning Wash** (warning-tint): warning-notice fill. An OpenAcademy addition.
+- **Warning Wash** (warning-tint): warning-notice fill. A Mulat addition.
 - **Error Red** (error): form errors, invalid-field borders, failed checks.
 
 ### Restricted
@@ -264,7 +264,7 @@ Ink and paper do the reading work, one blue acts, red warns, and the school's gr
 - **Display** (Figtree 700, 32 to 56 px fluid, 1.05, -0.02em): the one h1 per page and the masthead title, capped at 18ch.
 - **Section** (Figtree 600, 24 px, 1.25, -0.01em): section headers (h2/h3).
 - **Title** (Figtree 600, 20 px, 1.4): card titles and in-section headings; at weight 700 it sets the footer wordmark.
-- **Wordmark** (Figtree 700, 22 px, 1.2, -0.01em): the "OpenAcademy" wordmark in the site header only.
+- **Wordmark** (Figtree 700, 22 px, 1.2, -0.01em): the "Mulat" wordmark in the site header only.
 - **Sub** (Figtree 600, 18 px, 1.4): sub-headings, footer column heads and FAQ questions.
 - **Lede** (Inter 400, 18 px, 1.625): the sentence under a page title, max 55 to 60ch.
 - **Body** (Inter 400, 17 px, 1.625): lesson and guide prose, max 70ch.
@@ -423,4 +423,4 @@ Each page is a place in the school.
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present OpenAcademy as BetterGov or as a government site, or use BetterGov's name or marks on the site.
+- **Don't** present Mulat as BetterGov or as a government site, or use BetterGov's name or marks on the site.
