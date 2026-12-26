@@ -89,6 +89,11 @@ const bowl = (inside: string) => `<ellipse cx="0" cy="-15" rx="19" ry="5" fill="
 const drop = (x: number, y: number) => `<path d="M${x} ${y}c4 6 4 9 0 9s-4-3 0-9z" fill="${WATER}" stroke-width="1.4"/>`;
 const dog = `${limb('M-19-22c-10-3-13-11-9-17', BROWN, 4)}${limb('M-14-12V-2', BROWN)}${limb('M8-12V-2', BROWN)}<ellipse cx="-3" cy="-19" rx="18" ry="11" fill="${BROWN}"/><circle cx="16" cy="-34" r="12" fill="${BROWN}"/><path d="M8-44c-8 0-9 12-5 18 5-2 8-9 5-18zM22-44c8 1 9 12 5 17-5-2-8-9-5-17z" fill="${DARK_BROWN}"/><ellipse cx="18" cy="-29" rx="6.500" ry="5" fill="#fff"/>${dots([12, -37], [21, -37])}<ellipse cx="18" cy="-32" rx="2.500" ry="1.800" fill="${INK}"/>${line('M15-28q3 3 6 0')}`;
 
+const GRAY = '#b9bcc4';
+const shortHair = (color: string) => `<path d="M-13-69C-16-88 16-88 13-69 9-77-6-79-13-69z" fill="${color}"/>`;
+const friar = (look: string) =>
+  `<path d="M-12-56H12L20 0h-40z" fill="${DARK_BROWN}"/>${limb('M-11-52l-6 18', DARK_BROWN, 6)}${limb('M11-52l9 14', DARK_BROWN, 6)}${line('M-14-30h28M4-30v20', 2.4)}<path d="M-13-58q13 9 26 0l-3 9h-20z" fill="${BROWN}"/><circle cx="0" cy="-69" r="13" fill="${SKIN}"/><path d="M-13-68c-2-4-1-8 2-10l2 6zM13-68c2-4 1-8-2-10l-2 6z" fill="${GRAY}"/>${dots([-4, -68], [5, -68])}${look}`;
+
 /** Each one stands on 0, 0 and faces right. Names are for screen readers. */
 const cast = {
   child: { en: 'a child', fil: 'isang bata', art: child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l7 13', SKIN, 4)) },
@@ -180,6 +185,16 @@ const cast = {
   shoe: { en: 'a slipper', fil: 'isang tsinelas', art: `<path d="M-24-6C-24-14 24-16 25-6 25 1-24 1-24-6z" fill="${BLUE}"/><path d="M-2-8C2-22 14-22 18-9" fill="none" stroke-width="5"/>` },
   tree: { en: 'a tree', fil: 'isang puno', art: `<path d="M-5-34h10L8 0H-8z" fill="${BROWN}"/><path d="M-24-34C-40-40-34-60-22-60-22-82 20-84 22-62 38-60 38-38 22-34z" fill="${LEAFY}"/>` },
   'tree-windy': { en: 'a tree bending in the wind', fil: 'isang punong yumuyuko sa hangin', art: `<path d="M-8 0C-6-16-2-26 8-36l8 4C6-22 6-10 6 0z" fill="${BROWN}"/><path d="M4-34C-8-44 4-62 16-58 24-76 58-66 54-50 66-40 52-26 40-30z" fill="${LEAFY}"/>${line('M-58-62h32q8-1 7-7M-64-46h40M-54-30h26q8 1 6 8', 2.4)}<path d="M66-66c6-4 10-2 12 0-4 4-8 4-12 0zM74-26c6-4 10-2 12 0-4 4-8 4-12 0z" fill="${LEAFY}" stroke-width="1.4"/>` },
+  // Families, and guests at a dinner in José Rizal's time.
+  man: { en: 'a man', fil: 'isang lalaki', art: grownUp(BLUE, LEAFY, shortHair(INK)) },
+  'old-woman': { en: 'an old woman with gray hair', fil: 'isang matandang babaeng may uban', art: `${womanBody.replace(LEAF, '#c79bd0')}${limb('M-9-50l-7 18', SKIN, 4)}${limb('M9-50l12 9', SKIN, 4)}<circle cx="0" cy="-66" r="13" fill="${SKIN}"/><circle cx="-9" cy="-81" r="6" fill="${GRAY}"/><path d="M-13-65C-15-82 15-82 13-65 8-73-4-75-13-65z" fill="${GRAY}"/><path d="M-7-64a4 4 0 1 0 .1 0zM5-64a4 4 0 1 0 .1 0z" fill="none" stroke-width="1.4" transform="translate(0 -3)"/>${dots([-7, -63], [5, -63])}${line('M-4-57q4 4 8 0')}` },
+  friar: { en: 'a friar in a brown robe', fil: 'isang prayleng nakaabito', art: friar(line('M-4-62h8')) },
+  'friar-angry': { en: 'an angry friar in a brown robe', fil: 'isang galit na prayleng nakaabito', art: friar(line('M-8-75l6 3M9-75l-6 3M-4-60q4-4 8 0', 2)) },
+  gentleman: { en: 'a young man in black', fil: 'isang binatang nakaitim', art: `${grownUp('#33394a', '#33394a', shortHair(INK))}<path d="M-5-56H5L0-44z" fill="#fff"/>` },
+  officer: { en: 'an old officer in uniform', fil: 'isang matandang opisyal na naka-uniporme', art: `${grownUp('#e9ddc4', BLUE, shortHair(GRAY))}<path d="M-6-62q6-5 13 0-6 3-13 0z" fill="${GRAY}"/><g fill="${YELLOW}" stroke-width="1"><circle cx="0" cy="-50" r="2"/><circle cx="0" cy="-43" r="2"/><circle cx="0" cy="-36" r="2"/></g>` },
+  'dinner-table': { en: 'a table set for dinner', fil: 'isang mesang may hapunan', art: `<path d="M-52-40h8V0h-8zM44-40h8V0h-8z" fill="${BROWN}"/><path d="M-60-46H60l4 20H-64z" fill="#fff"/><g transform="translate(-34 -44) scale(.7)">${bowl(YELLOW)}</g><g transform="translate(0 -44)">${bowl(YELLOW)}</g><g transform="translate(34 -44) scale(.7)">${bowl(YELLOW)}</g>${line('M-8-68q-4-5 0-10M4-68q-4-5 0-10', 1.6)}` },
+  duck: { en: 'a duck', fil: 'isang bibe', art: `${line('M-6-6V0M5-6V0M-10 0h7M1 0h7', 2.4)}<path d="M-26-24C-24-2 18-2 20-20 22-28 12-32 8-28-2-22-16-22-26-24z" fill="#fff"/><circle cx="14" cy="-40" r="9" fill="#fff"/><path d="M8-34L8-22 18-22 19-33z" fill="#fff" stroke="none"/>${line('M7-35V-26M20-34V-22')}<path d="M22-42h12q2 5-4 6h-8z" fill="#f08a3c"/>${dots([17, -42])}${line('M-14-18q8 8 18 0')}` },
+  duckling: { en: 'a duckling', fil: 'isang inakay na bibe', art: `${line('M-3-4V0M3-4V0', 2)}<ellipse cx="0" cy="-9" rx="10" ry="7" fill="${YELLOW}"/><circle cx="7" cy="-18" r="6" fill="${YELLOW}"/><path d="M13-19h6q0 4-6 4z" fill="#f08a3c"/>${dots([9, -19])}` },
 } as const;
 
 const window = `<path d="M96 20h48v44H96z" fill="#5a6f9e"/><circle cx="131" cy="34" r="7" fill="${YELLOW}" stroke="none"/>${line('M120 20v44M96 42h48')}`;

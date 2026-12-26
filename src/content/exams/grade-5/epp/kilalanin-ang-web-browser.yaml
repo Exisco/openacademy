@@ -1,0 +1,164 @@
+plan: kilalanin-ang-web-browser
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga uri ng web browser"
+    questions:
+      - ask: "Alin ang web browser?"
+        level: easy
+        choices: ["printer", "keyboard", "Mozilla Firefox"]
+        answer: "Mozilla Firefox"
+        why: "Programa ang Firefox na nagbubukas ng mga website."
+      - ask: "Alin ang web browser?"
+        level: easy
+        choices: ["Safari", "monitor", "mouse"]
+        answer: "Safari"
+        why: "Programa ang Safari na gawa ng Apple."
+      - ask: "Ano ang ginagawa ng web browser?"
+        level: easy
+        choices: ["Nagpapalamig ito ng computer", "Nagbubukas ito ng mga website", "Naglilimbag ito sa papel"]
+        answer: "Nagbubukas ito ng mga website"
+        why: "Ginagamit ito para tumingin ng mga website."
+      - ask: "Alin ang web browser na gawa ng Microsoft?"
+        level: easy
+        choices: ["Microsoft Edge", "Google Chrome", "Safari"]
+        answer: "Microsoft Edge"
+        why: "Nasa pangalan na nito ang gumawa."
+      - ask: "Alin ang web browser na gawa ng Google?"
+        level: easy
+        choices: ["Mozilla Firefox", "Opera", "Google Chrome"]
+        answer: "Google Chrome"
+        why: "Google ang gumawa ng Chrome."
+      - ask: "Aling pangkat ang **puro web browser**?"
+        level: hard
+        choices: ["Firefox, Edge, Google Search", "Chrome, Safari, Opera", "Chrome, Bing, Opera"]
+        answer: "Chrome, Safari, Opera"
+        why: "Search engine ang Bing at ang Google Search."
+      - ask: "Sabi ni Tim, \"Magbubukas ako ng Chrome, saka ako pupunta sa Google Search.\" Ano ang search engine sa sinabi niya?"
+        level: hard
+        choices: ["Google Search", "Chrome", "ang dalawa"]
+        answer: "Google Search"
+        why: "Browser ang Chrome. Dito niya binuksan ang Google Search."
+      - ask: "Walang Chrome sa computer ng aklatan, pero may Firefox. Makabubukas pa rin ba si Ana ng mga website?"
+        level: hard
+        choices: ["Hindi, dahil laro ang Firefox", "Hindi, dahil Chrome lang ang nagbubukas ng website", "Oo, dahil web browser din ang Firefox"]
+        answer: "Oo, dahil web browser din ang Firefox"
+        why: "Iisa ang pangunahing gamit ng mga browser."
+      - ask: "Alin ang tamang paghahambing?"
+        level: hard
+        choices: ["Browser ang naghahanap ng impormasyon; search engine ang printer", "Magkapareho ang browser at search engine", "Browser ang nagbubukas ng website; search engine ang naghahanap ng impormasyon"]
+        answer: "Browser ang nagbubukas ng website; search engine ang naghahanap ng impormasyon"
+        why: "Magkaiba ang gamit ng dalawa."
+      - ask: "Bakit parang pinto ang web browser?"
+        level: hard
+        choices: ["Isa lang ang puwedeng gumamit nito", "Dito tayo dumaraan papunta sa mga website", "Gawa ito sa kahoy"]
+        answer: "Dito tayo dumaraan papunta sa mga website"
+        why: "Kailangan ang browser para makita ang mga website."
+  - name: "Kilalanin ang bahagi"
+    questions:
+      - ask: "Saan nakasulat ang address ng website?"
+        level: easy
+        choices: ["address bar", "menu", "bookmark"]
+        answer: "address bar"
+        why: "Mahabang kahon ito sa itaas o ibaba."
+      - ask: "Anong bahagi ang may palasong pakaliwa (←)?"
+        level: easy
+        choices: ["Forward", "Back", "Reload"]
+        answer: "Back"
+        why: "Bumabalik ito sa nakaraang pahina."
+      - ask: "Anong bahagi ang may bilog na palaso (↻)?"
+        level: easy
+        choices: ["Reload", "New tab", "Bookmark"]
+        answer: "Reload"
+        why: "Inilo-load nito muli ang pahina."
+      - ask: "Anong bahagi ang madalas na may bituin (☆)?"
+        level: easy
+        choices: ["Tab", "Bookmark", "Back"]
+        answer: "Bookmark"
+        why: "Itinatabi nito ang address ng pahina."
+      - ask: "Ano ang pipindutin para magbukas ng bagong tab?"
+        level: easy
+        choices: ["←", "↻", "+"]
+        answer: "+"
+        why: "Bagong tab ang ibig sabihin ng +."
+      - ask: "May tatlong bukas na website si Leo sa iisang browser. Ano ang magsasabi kung ilan ang bukas?"
+        level: hard
+        choices: ["ang kulay ng menu", "ang bilang ng mga tab", "ang haba ng address bar"]
+        answer: "ang bilang ng mga tab"
+        why: "May sariling tab ang bawat bukas na pahina."
+      - ask: "Tatlong tuldok ang nakita ni Rosa sa sulok ng browser. Ano ito, at ano ang makikita rito?"
+        level: hard
+        choices: ["Menu, na may iba pang pagpipilian at settings", "Bookmark, na may mga bituin", "Reload, na may bagong pahina"]
+        answer: "Menu, na may iba pang pagpipilian at settings"
+        why: "Madalas na tatlong tuldok o tatlong guhit ang menu."
+      - ask: "Aling dalawang bahagi ang may palasong **magkasalungat** ang turo?"
+        level: hard
+        choices: ["Reload at Bookmark", "Tab at Menu", "Back at Forward"]
+        answer: "Back at Forward"
+        why: "Pakaliwa ang Back, at pakanan ang Forward."
+      - ask: "Iginuhit ni Noel ang browser. Nilagyan niya ng \"address bar\" ang maliit na tatak na may pamagat ng pahina at x. Ano ang tamang pangalan nito?"
+        level: hard
+        choices: ["Forward", "tab", "bookmark"]
+        answer: "tab"
+        why: "Nasa tab ang pamagat ng bawat bukas na pahina."
+      - ask: "Kulay-abo at hindi mapindot ang Forward pagkabukas ng browser. Bakit?"
+        level: hard
+        choices: ["Sira ang keyboard", "Hindi pa ginamit ang Back", "Walang address bar"]
+        answer: "Hindi pa ginamit ang Back"
+        why: "May pupuntahan lang ang Forward kapag bumalik ka muna."
+  - name: "Gamitin ang tamang bahagi"
+    questions:
+      - ask: "Pinindot mo ang isang link. Gusto mong bumalik sa dating pahina. Ano ang pipindutin?"
+        level: easy
+        choices: ["Reload", "New tab", "Back"]
+        answer: "Back"
+        why: "Bumabalik ang Back sa nakaraang pahina."
+      - ask: "Gusto mong madaling balikan ang website ng aklatan araw-araw. Ano ang gagamitin?"
+        level: easy
+        choices: ["Forward", "Back", "Bookmark"]
+        answer: "Bookmark"
+        why: "Itinatabi ng bookmark ang address."
+      - ask: "Hindi lumabas nang buo ang pahina. Ano ang susubukan mo?"
+        level: easy
+        choices: ["Reload", "Menu", "Bookmark"]
+        answer: "Reload"
+        why: "Inilo-load muli nito ang pahina."
+      - ask: "Alam mo ang address ng website. Saan mo ito ita-type?"
+        level: easy
+        choices: ["address bar", "tab", "bookmark"]
+        answer: "address bar"
+        why: "Pagkatapos, pindutin ang Enter."
+      - ask: "Gusto mong magbukas ng ikalawang pahina at iwang bukas ang una. Ano ang gagamitin?"
+        level: easy
+        choices: ["Back", "New tab", "Reload"]
+        answer: "New tab"
+        why: "May sariling tab ang bawat pahina."
+      - ask: "Bumalik si Mika gamit ang Back. Nagbago ang isip niya at gusto niyang makita ulit ang iniwan niyang pahina. Ano ang pipindutin?"
+        level: hard
+        choices: ["Forward", "Back", "New tab"]
+        answer: "Forward"
+        why: "Binabalikan ng Forward ang pahinang iniwan gamit ang Back."
+      - ask: "Pumunta si Jun sa pahina A, saka sa B, saka sa C. Dalawang beses niyang pinindot ang Back. Nasaan siya?"
+        level: hard
+        choices: ["pahina A", "pahina C", "pahina B"]
+        answer: "pahina A"
+        why: "Mula C papuntang B, saka mula B papuntang A."
+      - ask: "Pumunta si Lea sa pahina A, saka sa B, saka sa C. Pinindot niya ang Back nang dalawang beses at ang Forward nang isang beses. Nasaan siya?"
+        level: hard
+        choices: ["pahina C", "pahina A", "pahina B"]
+        answer: "pahina B"
+        why: "C papuntang B, B papuntang A, saka Forward papuntang B."
+      - ask: "May biglang lumabas na nakakatakot na pahina. Ano ang pinakamabuting gawin?"
+        level: hard
+        choices: ["Mag-type ng pangalan at address", "I-bookmark ang pahina", "Isara ang tab at sabihin sa nakatatanda"]
+        answer: "Isara ang tab at sabihin sa nakatatanda"
+        why: "Puwedeng isara ang tab. Hindi ito kasalanan ng bata."
+      - ask: "May bukas na tab si Allan para sa takdang-aralin. Gusto niyang maghanap ng larawan nang hindi nawawala ito. Ano ang ayos ng gagawin?"
+        level: hard
+        choices: ["Pindutin ang Back, saka maghanap", "Magbukas ng bagong tab, saka maghanap doon", "Isara ang tab, saka maghanap"]
+        answer: "Magbukas ng bagong tab, saka maghanap doon"
+        why: "Mananatiling bukas ang unang tab."

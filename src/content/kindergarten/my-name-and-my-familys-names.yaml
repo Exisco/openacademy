@@ -1,0 +1,186 @@
+minutes: 10
+materials:
+  en: A soft ball or a pair of rolled-up socks
+  fil: Malambot na bola o nakarolyong medyas
+about:
+  en: Meet Nina, her family and a friend, then say your own name and the names of people and things at home.
+  fil: Kilalanin si Nina, ang pamilya niya at ang isang kaibigan. Pagkatapos, sabihin ang pangalan mo at ng mga tao at bagay sa bahay.
+screens:
+  - kind: cover
+    scene: "home: man 20, child-waving 50, old-woman 80"
+    tip:
+      en: Sit together, with a soft ball or rolled-up socks close by. Use the names of the people in your own family, whoever they are. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang malambot na bola o nakarolyong medyas. Gamitin ang pangalan ng mga tao sa sarili ninyong pamilya, sinuman sila. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "home: child-waving 50 big"
+    en:
+      - Hello!
+      - My *name* is Nina.
+    fil:
+      - Kumusta!
+      - Nina ang *pangalan* ko.
+    tip:
+      en: "Wave back to Nina. Say your own name: “My name is ...”"
+      fil: "Kumaway kay Nina. Sabihin ang pangalan mo: “Ako si ...”"
+  - kind: say
+    scene: "home: child-waving 28, dog 68 flip"
+    en:
+      - What is *your* name?
+      - Say it to Nina!
+    fil:
+      - Ano ang pangalan *mo*?
+      - Sabihin mo kay Nina!
+    then:
+      en: Hello! I am happy to meet you!
+      fil: Kumusta! Masaya akong makilala ka!
+    tip:
+      en: Wait, and count to five in your head. A nickname is fine. If your child is shy, say it together.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Puwede ang palayaw. Kung nahihiya ang bata, sabay ninyong sabihin.
+  - kind: look
+    scene: "home: child 32, man 66"
+    en:
+      - This is my *Tatay*.
+      - His name is Ben.
+    fil:
+      - Ito ang *tatay* ko.
+      - Ben ang pangalan niya.
+    tip:
+      en: "Ask about someone who takes care of your child: “What do you call me? What is my name?”"
+      fil: "Magtanong tungkol sa nag-aalaga sa bata: “Ano ang tawag mo sa akin? Ano ang pangalan ko?”"
+  - kind: look
+    scene: "home: child 32, old-woman 66"
+    en:
+      - This is my *Lola*.
+      - Her name is Ana.
+    fil:
+      - Ito ang *lola* ko.
+      - Ana ang pangalan niya.
+    tip:
+      en: "Ask: “Who else is in our family?” Say each name together."
+      fil: "Itanong: “Sino pa ang nasa pamilya natin?” Sabay ninyong sabihin ang bawat pangalan."
+  - kind: look
+    scene: "day: child-waving 30, child-hat 66"
+    en:
+      - This is my *friend*.
+      - His name is Omar.
+    fil:
+      - Ito ang *kaibigan* ko.
+      - Omar ang pangalan niya.
+    tip:
+      en: "Omar is wearing the hat. Ask: “What is your friend’s name?” A cousin or a neighbor counts too."
+      fil: "Si Omar ang may sombrero. Itanong: “Ano ang pangalan ng kaibigan mo?” Puwede ring pinsan o kapitbahay."
+  - kind: play
+    scenes:
+      - "home: child 26, ball 50, man 76"
+    en:
+      - Let’s play!
+      - Roll the ball to someone.
+      - Say that person’s *name*.
+    fil:
+      - Maglaro tayo!
+      - Pagulungin ang bola papunta sa kasama mo.
+      - Sabihin ang *pangalan* niya.
+    tip:
+      en: "Put the screen down and sit on the floor. Start by rolling the ball to your child and saying your child’s name. If only two of you are home, let toys have names and join in. Play until everyone has had five turns."
+      fil: "Ibaba ang screen at umupo sa sahig. Ikaw ang mauna: pagulungin ang bola sa bata at sabihin ang pangalan niya. Kung dalawa lang kayo, bigyan ng pangalan ang mga laruan at isali sila. Maglaro hanggang makalimang beses ang bawat isa."
+  - kind: look
+    scene: "home: table 32, chair-back 78, chair 78"
+    en:
+      - Things have names too.
+      - This is a *table*, and this is a *chair*.
+    fil:
+      - May pangalan din ang mga bagay.
+      - Ito ang *mesa*, at ito ang *upuan*.
+    tip:
+      en: Point to the table first, then to the chair. Then point to one thing near you and say its name.
+      fil: Ituro muna ang mesa, saka ang upuan. Pagkatapos, ituro ang isang bagay na malapit sa inyo at sabihin ang pangalan nito.
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "home: man 50 big"
+        en: This is Tatay.
+        fil: Ito si Tatay.
+      - scene: "home: old-woman 50 big"
+        en: This is Lola.
+        fil: Ito si Lola.
+  - kind: tap
+    ask:
+      en: Omar has a hat. Where is Omar?
+      fil: May sombrero si Omar. Nasaan si Omar?
+    right: 0
+    pictures:
+      - scene: "day: child-hat 50 big"
+        en: This is Omar.
+        fil: Ito si Omar.
+      - scene: "day: child-waving 50 big"
+        en: This is Nina.
+        fil: Ito si Nina.
+      - scene: "day: old-woman 50 big"
+        en: This is Lola.
+        fil: Ito si Lola.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "home: table 50"
+        en: This is a table.
+        fil: Ito ang mesa.
+      - scene: "home: shoe 50 big"
+        en: This is a slipper.
+        fil: Ito ang tsinelas.
+      - scene: "home: chair-back 50, chair 50"
+        en: This is a chair.
+        fil: Ito ang upuan.
+  - kind: play
+    scenes:
+      - "home: chair-back 50, chair 50"
+      - "home: table 50"
+      - "home: shoe 50 big"
+    en:
+      - Touch a *chair*.
+      - Touch a *table*.
+      - Find a *slipper*.
+    fil:
+      - Hawakan ang *upuan*.
+      - Hawakan ang *mesa*.
+      - Hanapin ang *tsinelas*.
+    tip:
+      en: "Put the screen down and walk around the room together. Each time, your child says the name of the thing. Use what you have: a mat, a cup or a spoon is fine. Leave hot, sharp or electric things out of the game."
+      fil: "Ibaba ang screen at maglakad sa silid nang magkasama. Sa bawat isa, sasabihin ng bata ang pangalan ng bagay. Gamitin kung ano ang mayroon kayo: puwede ang banig, tasa o kutsara. Huwag isali ang mainit, matalim o de-kuryenteng gamit."
+  - kind: say
+    scene: "home: child 28, old-woman 64"
+    en:
+      - Who is with Nina?
+      - You tell us!
+    fil:
+      - Sino ang kasama ni Nina?
+      - Sabihin mo nga!
+    then:
+      en: It is her *Lola*. Her name is Ana.
+      fil: Ang *lola* niya. Ana ang pangalan niya.
+    tip:
+      en: “Lola” or “Ana” are both good answers. If your child points, say the sentence and try it together.
+      fil: Parehong mabuting sagot ang “Lola” at “Ana.” Kung itinuro lang ng bata, sabihin ang pangungusap at sabay ninyong ulitin.
+  - kind: done
+    scene: "home: man 14, child-waving 36, old-woman 58, dog 82 flip"
+    en:
+      - You know so many names!
+      - Today, greet someone by name.
+    fil:
+      - Ang dami mo nang alam na pangalan!
+      - Ngayong araw, batiin ang isang tao sa pangalan niya.
+signs:
+  en:
+    - Says their own name
+    - Names two or more people at home
+    - Names two or more things at home, in any language
+  fil:
+    - Nasasabi ang sariling pangalan
+    - Nasasabi ang pangalan ng dalawa o higit pang tao sa bahay
+    - Nasasabi ang pangalan ng dalawa o higit pang bagay sa bahay, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, play the ball game again tomorrow. Teach your child to keep their full name and address for people you trust. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, laruin ulit bukas ang laro ng bola. Ituro sa bata na sabihin lang ang buong pangalan at tirahan sa mga taong pinagkakatiwalaan ninyo. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

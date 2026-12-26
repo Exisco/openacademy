@@ -1,0 +1,164 @@
+plan: what-makes-a-fish-raiser-succeed
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the characteristic"
+    questions:
+      - ask: "Aling Nena attends a free training on raising tilapia. What does this show?"
+        level: easy
+        choices: ["She is careless", "She is wasteful", "She is willing to learn"]
+        answer: "She is willing to learn"
+        why: "Training is a way to find better methods."
+      - ask: "Mang Pedro writes his costs and sales in a notebook. What does this show?"
+        level: easy
+        choices: ["He is organized", "He is impatient", "He is forgetful"]
+        answer: "He is organized"
+        why: "Keeping records is part of being organized."
+      - ask: "Joel shares his net and helps his neighbors harvest. What does this show?"
+        level: easy
+        choices: ["He is selfish", "He is cooperative", "He is wasteful"]
+        answer: "He is cooperative"
+        why: "He works with others and shares."
+      - ask: "A fish raiser starts again after a typhoon broke her pond. What does this show?"
+        level: easy
+        choices: ["She is determined", "She is careless", "She gives up easily"]
+        answer: "She is determined"
+        why: "She keeps going when it is hard."
+      - ask: "Lina feeds her fish on time every day. What does this show?"
+        level: easy
+        choices: ["She is careless", "She is hardworking", "She is wasteful"]
+        answer: "She is hardworking"
+        why: "She does the daily work well."
+      - ask: "Mang Ernie uses old, clean bamboo to fix his fish cage and doesn't need to buy more. Which characteristic fits **best**?"
+        level: hard
+        choices: ["cooperative", "patient", "resourceful"]
+        answer: "resourceful"
+        why: "He uses what he already has in a wise way."
+      - ask: "Two characteristics are in this sentence: \"Aling Cora asked an expert about sick fish, then wrote the advice in her record book.\" Which two?"
+        level: hard
+        choices: ["patient and careless", "willing to learn and organized", "cooperative and wasteful"]
+        answer: "willing to learn and organized"
+        why: "She asked, so she wants to learn. She kept a record, so she is organized."
+      - ask: "Which action shows a **responsible** fish raiser?"
+        level: hard
+        choices: ["hiding a fish sickness from the neighbors", "throwing dead fish into the river", "cleaning the pond water before letting it out"]
+        answer: "cleaning the pond water before letting it out"
+        why: "Clean water protects the river and the people who use it."
+      - ask: "Baste says, \"Harvest is still two months away. I will keep feeding my fish and wait until they are big enough.\" Which characteristic fits **best**?"
+        level: hard
+        choices: ["impatient", "wasteful", "patient"]
+        answer: "patient"
+        why: "He does not rush. He waits for the right time."
+      - ask: "Which action does **not** show an organized fish raiser?"
+        level: hard
+        choices: ["guessing how much money was spent", "planning the month of harvest", "making a list of the costs"]
+        answer: "guessing how much money was spent"
+        why: "Guessing is the opposite of planning and keeping records."
+  - name: "What does the fish raiser do?"
+    questions:
+      - ask: "What should a fish raiser do if many fish die?"
+        level: easy
+        choices: ["Find out why, and ask someone who knows", "Add more fish right away", "Tell no one"]
+        answer: "Find out why, and ask someone who knows"
+        why: "Knowing the cause helps stop it from happening again."
+      - ask: "Why do good fish raisers measure the feed?"
+        level: easy
+        choices: ["So that the water gets dirty", "So that none is wasted", "So that the fish stay small"]
+        answer: "So that none is wasted"
+        why: "Extra feed costs money and makes the water dirty."
+      - ask: "Why is it useful to keep records?"
+        level: easy
+        choices: ["They show what was spent and earned", "They make the pond deeper", "They stop storms"]
+        answer: "They show what was spent and earned"
+        why: "Records help in making the next plan."
+      - ask: "Aling Belen's fish died because the pond was too full. What did she do the next year?"
+        level: easy
+        choices: ["She stopped feeding them", "She raised more fish", "She raised fewer fish"]
+        answer: "She raised fewer fish"
+        why: "She learned from training and changed what she did."
+      - ask: "What should fish raisers do when a typhoon is coming?"
+        level: easy
+        choices: ["Wait until the wind is strong", "Prepare early and stay safe", "Stay in the fish cages"]
+        answer: "Prepare early and stay safe"
+        why: "People's safety comes first."
+      - ask: "Ruben spent ₱8,000 on feed and young fish. He sold fish for ₱11,000. How much more did he get than he spent?"
+        level: hard
+        choices: ["₱3,000", "₱19,000", "₱2,000"]
+        answer: "₱3,000"
+        why: "11,000 − 8,000 = 3,000. Records make this easy to see."
+      - ask: "Tess's record book shows that fish grew well in the pond with 200 fish, but poorly in the same-size pond with 500. What is the best plan?"
+        level: hard
+        choices: ["Put 500 fish in both ponds", "Throw away the record book", "Put fewer fish in the second pond"]
+        answer: "Put fewer fish in the second pond"
+        why: "Her own records show that too many fish grow poorly."
+      - ask: "Feed became expensive. Which step shows a fish raiser who is resourceful **and** careful with the fish?"
+        level: hard
+        choices: ["Stop feeding the fish for a month", "Ask an expert how much feed the fish really need", "Feed the fish anything from the trash"]
+        answer: "Ask an expert how much feed the fish really need"
+        why: "He saves money without hurting the fish."
+      - ask: "Danny puts the dirty pond water into the river to save time. What may happen?"
+        level: hard
+        choices: ["Nothing, because rivers are big", "The river will have cleaner water", "The river may get dirty and hurt other people and fish"]
+        answer: "The river may get dirty and hurt other people and fish"
+        why: "A successful fish raiser thinks about others who use the water."
+      - ask: "A new fish raiser wants to learn from Aling Belen. Which question will help him the most?"
+        level: hard
+        choices: ["How old is your house?", "What is your favorite color?", "What did you change after your fish died?"]
+        answer: "What did you change after your fish died?"
+        why: "The answer tells him which practices worked."
+  - name: "Give a reason with proof"
+    questions:
+      - ask: "\"Mang Ador is resourceful **because** ___.\" What is the best ending?"
+        level: easy
+        choices: ["he measured the feed so none was wasted", "he lives by the bay", "he is tall"]
+        answer: "he measured the feed so none was wasted"
+        why: "The proof must be something he did."
+      - ask: "Which is the best **proof** that someone is hardworking?"
+        level: easy
+        choices: ["She wears a hat", "She checks the water every morning", "She has a big pond"]
+        answer: "She checks the water every morning"
+        why: "Look at what the person does."
+      - ask: "Which sentence gives a characteristic **and** a proof?"
+        level: easy
+        choices: ["Ana is organized because she keeps a record book.", "Ana has a pond.", "Ana is organized."]
+        answer: "Ana is organized because she keeps a record book."
+        why: "Organized is the characteristic. The record book is the proof."
+      - ask: "Which shows success in raising fish?"
+        level: easy
+        choices: ["more spent than earned every year", "healthy fish and steady income", "dirty water and sick fish"]
+        answer: "healthy fish and steady income"
+        why: "Success can be seen in the fish, the income and the water."
+      - ask: "What does a **characteristic** tell about a person?"
+        level: easy
+        choices: ["where the person lives", "how much the person weighs", "what the person is like"]
+        answer: "what the person is like"
+        why: "Patient and organized are characteristics."
+      - ask: "Rico writes, \"She is successful because she is lucky.\" What is the best way to fix it?"
+        level: hard
+        choices: ["Write that she is very, very lucky", "Tell what she did, such as training and checking the water", "Write only her name"]
+        answer: "Tell what she did, such as training and checking the water"
+        why: "Actions are proof. Luck isn't shown in the story."
+      - ask: "Lolo Ben is hardworking and keeps records, but a flood washed away his fish. What does this tell us?"
+        level: hard
+        choices: ["He isn't a good fish raiser", "Records cause floods", "Good characteristics help, but problems can still happen"]
+        answer: "Good characteristics help, but problems can still happen"
+        why: "Storms can hurt even a very good fish raiser."
+      - ask: "\"Mila is cooperative because her fish are big.\" What is wrong?"
+        level: hard
+        choices: ["The proof doesn't match the characteristic", "Cooperative is not a characteristic", "Nothing is wrong"]
+        answer: "The proof doesn't match the characteristic"
+        why: "Big fish don't show that she works with others."
+      - ask: "Which fish raiser is **most** successful?"
+        level: hard
+        choices: ["one with the most fish, but most of them are sick", "one with healthy fish, clean water and income each year", "one who earned a lot once, but whose pond water made the river dirty"]
+        answer: "one with healthy fish, clean water and income each year"
+        why: "Look at the fish, the income and the care for the community together."
+      - ask: "Two neighbors lost fish. One joined a group and got advice. The other blamed the group. What is the best conclusion?"
+        level: hard
+        choices: ["The first is more willing to learn", "The second is more cooperative", "Both are organized"]
+        answer: "The first is more willing to learn"
+        why: "Asking for advice after a loss shows a wish to learn."

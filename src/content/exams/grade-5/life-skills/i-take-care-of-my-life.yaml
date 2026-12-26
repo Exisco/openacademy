@@ -1,0 +1,164 @@
+plan: i-take-care-of-my-life
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ways to take care of my life"
+    questions:
+      - ask: "Which act takes care of your **body**?"
+        level: easy
+        choices: ["staying up all night", "skipping breakfast", "sleeping enough"]
+        answer: "sleeping enough"
+        why: "The body needs rest to grow."
+      - ask: "Which act takes care of your **mind**?"
+        level: easy
+        choices: ["reading a book", "never asking questions", "looking at a screen all day"]
+        answer: "reading a book"
+        why: "Reading helps your mind grow."
+      - ask: "Which act takes care of your **feelings**?"
+        level: easy
+        choices: ["hiding every worry", "talking to someone you trust", "laughing at others"]
+        answer: "talking to someone you trust"
+        why: "Sharing a worry makes it easier to carry."
+      - ask: "Which act keeps you **safe**?"
+        level: easy
+        choices: ["climbing onto a high roof", "saying no to a dangerous dare", "playing with matches"]
+        answer: "saying no to a dangerous dare"
+        why: "Saying no can protect your life."
+      - ask: "Someone offers you a cigarette. What is the best thing to do?"
+        level: easy
+        choices: ["Try it once", "Keep it for later", "Say no and walk away"]
+        answer: "Say no and walk away"
+        why: "Cigarettes harm your body."
+      - ask: "Nena drinks water, reads, and tells her aunt about a worry. Which three did she take care of, in order?"
+        level: hard
+        choices: ["body, mind, feelings", "feelings, body, mind", "mind, body, safety"]
+        answer: "body, mind, feelings"
+        why: "Water is for the body, reading is for the mind, and talking is for feelings."
+      - ask: "Which act **improves** your life, and doesn't only keep it the same?"
+        level: hard
+        choices: ["sitting in the same chair all day", "learning to swim with a teacher", "doing only what you already know"]
+        answer: "learning to swim with a teacher"
+        why: "Improving means you grow or learn something new."
+      - ask: "Marco studies until midnight every day and falls asleep in class. What is the best change?"
+        level: hard
+        choices: ["Study earlier and sleep on time", "Study even longer", "Stop studying"]
+        answer: "Study earlier and sleep on time"
+        why: "His mind needs study, and his body needs sleep."
+      - ask: "Which plan is the easiest to follow and check?"
+        level: hard
+        choices: ["I will sleep by 9:00 for three days", "I will be perfect", "I will be healthy someday"]
+        answer: "I will sleep by 9:00 for three days"
+        why: "It is small and clear, so you can check it each day."
+      - ask: "Ella exercises a lot but never tells anyone that she is afraid of a classmate. Which parts does she still need to take care of?"
+        level: hard
+        choices: ["nothing more", "feelings and safety", "only her body"]
+        answer: "feelings and safety"
+        why: "She should tell an adult she trusts, so that she feels better and stays safe."
+  - name: "Why my life matters"
+    questions:
+      - ask: "What is **dignity**?"
+        level: easy
+        choices: ["the money a person has", "a prize for good grades", "the worth that every person has"]
+        answer: "the worth that every person has"
+        why: "Everyone has dignity just by being a person."
+      - ask: "Who has dignity?"
+        level: easy
+        choices: ["only people who win", "only adults", "every person"]
+        answer: "every person"
+        why: "Dignity doesn't depend on age or winning."
+      - ask: "Why do we take care of ourselves?"
+        level: easy
+        choices: ["because someone is watching", "because our life is important", "because we want to be better than others"]
+        answer: "because our life is important"
+        why: "Taking care of yourself shows respect for your life."
+      - ask: "Which one can make it **harder** to take care of yourself?"
+        level: easy
+        choices: ["a family that cares", "a safe place to rest", "friends who push you to do dangerous things"]
+        answer: "friends who push you to do dangerous things"
+        why: "This is called peer pressure."
+      - ask: "Which one can make it **easier** to take care of yourself?"
+        level: easy
+        choices: ["people who care about you", "keeping every problem a secret", "staying up late every night"]
+        answer: "people who care about you"
+        why: "Caring people help you keep good habits."
+      - ask: "Leo lost a race and says, \"I'm worth less than the winner.\" What is true?"
+        level: hard
+        choices: ["He has the same worth as the winner", "He will be worth something only if he wins", "He is right, because he lost"]
+        answer: "He has the same worth as the winner"
+        why: "Winning doesn't change a person's worth."
+      - ask: "Ana's family has little money this month, and she feels ashamed. What should she remember?"
+        level: hard
+        choices: ["She should hide from her friends", "It isn't her fault, and her worth hasn't changed", "She is worth less now"]
+        answer: "It isn't her fault, and her worth hasn't changed"
+        why: "Money doesn't measure a person."
+      - ask: "How does taking care of yourself help **other people** too?"
+        level: hard
+        choices: ["It makes you more important than they are", "It means that you never share", "When you are well, you are ready to help"]
+        answer: "When you are well, you are ready to help"
+        why: "Rested and healthy people can care for others better."
+      - ask: "A child says, \"It's only my body, so I can do dangerous things.\" What is the best answer?"
+        level: hard
+        choices: ["Your life matters, and getting hurt hurts you and the people who love you", "You are right, nobody cares", "Only do dangerous things at home"]
+        answer: "Your life matters, and getting hurt hurts you and the people who love you"
+        why: "Respect for life includes respect for your own life."
+      - ask: "Two children made the same mistake. One says, \"I'm bad.\" The other says, \"I'll learn from this.\" Which one shows respect for his own life?"
+        level: hard
+        choices: ["the first, because he is hard on himself", "neither, because they made a mistake", "the second, because he sees that he can grow"]
+        answer: "the second, because he sees that he can grow"
+        why: "A mistake doesn't take away worth, and learning improves your life."
+  - name: "What will I do?"
+    questions:
+      - ask: "You are very tired, but a new show is starting. What takes care of your life?"
+        level: easy
+        choices: ["watching until morning", "going to sleep", "drinking coffee"]
+        answer: "going to sleep"
+        why: "Your body needs rest."
+      - ask: "A friend dares you to run across a busy road. What will you do?"
+        level: easy
+        choices: ["Say no and use the crossing", "Close your eyes and run", "Run fast"]
+        answer: "Say no and use the crossing"
+        why: "A dare isn't worth your life."
+      - ask: "You feel sad for many days. What should you do?"
+        level: easy
+        choices: ["Stop eating", "Keep it a secret", "Tell an adult you trust"]
+        answer: "Tell an adult you trust"
+        why: "Adults can help, and asking is brave."
+      - ask: "You are thirsty after playing. What is the best choice?"
+        level: easy
+        choices: ["nothing at all", "clean water", "water from a puddle"]
+        answer: "clean water"
+        why: "Clean water keeps you healthy."
+      - ask: "You made a mistake in your work. What helps you improve?"
+        level: easy
+        choices: ["Tear up all your notebooks", "Say that you can never learn", "Find out why, and try again"]
+        answer: "Find out why, and try again"
+        why: "We grow by learning from mistakes."
+      - ask: "You told one adult about your problem, but nothing changed. What is the best next step?"
+        level: hard
+        choices: ["Never tell anyone again", "Tell another adult you trust", "Fix it alone in secret"]
+        answer: "Tell another adult you trust"
+        why: "Keep asking until someone helps."
+      - ask: "Your group wants to try a vape. You don't want to lose your friends. Which answer respects your life **and** is kind?"
+        level: hard
+        choices: ["\"Fine, just one.\"", "\"You are all stupid.\"", "\"No, thanks. Let's play basketball instead.\""]
+        answer: "\"No, thanks. Let's play basketball instead.\""
+        why: "You can say no clearly and still be friendly."
+      - ask: "You planned to sleep early for three days, but you missed the second day. What now?"
+        level: hard
+        choices: ["Start again on the third day", "Stop, because the plan failed", "Stay awake all night"]
+        answer: "Start again on the third day"
+        why: "One missed day doesn't end a good plan."
+      - ask: "A classmate whispers, \"I want to hurt myself. Don't tell anyone.\" What should you do?"
+        level: hard
+        choices: ["Keep the secret", "Tell an adult you trust right away", "Laugh, because it may be a joke"]
+        answer: "Tell an adult you trust right away"
+        why: "Some secrets are not safe to keep. Telling an adult can save a life."
+      - ask: "You have one free hour, and you sat all day. You are not tired. Which choice takes care of your body **and** your feelings?"
+        level: hard
+        choices: ["playing outside with friends in a safe place", "scrolling on a phone alone", "sitting and worrying"]
+        answer: "playing outside with friends in a safe place"
+        why: "Moving helps the body, and friends lift your feelings."

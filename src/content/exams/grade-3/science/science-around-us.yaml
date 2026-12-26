@@ -1,0 +1,164 @@
+plan: science-around-us
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Object, activity or natural event?"
+    questions:
+      - ask: "What is a **broom**?"
+        level: easy
+        choices: ["a natural event", "an object", "an activity"]
+        answer: "an object"
+        why: "We can see and touch a broom."
+      - ask: "What is **rain**?"
+        level: easy
+        choices: ["a natural event", "an activity", "an object that people make"]
+        answer: "a natural event"
+        why: "Rain happens in nature by itself."
+      - ask: "What is **cooking rice**?"
+        level: easy
+        choices: ["a natural event", "an object", "an activity"]
+        answer: "an activity"
+        why: "Cooking is something people do."
+      - ask: "What is **sunset**?"
+        level: easy
+        choices: ["an activity", "an object", "a natural event"]
+        answer: "a natural event"
+        why: "Nobody makes the sun set. It happens in nature."
+      - ask: "What is **kicking a ball**?"
+        level: easy
+        choices: ["an activity", "an object", "a natural event"]
+        answer: "an activity"
+        why: "Kicking is something people do."
+      - ask: "Read: \"Tatay fixes his fishing net.\" Which part is the **object**?"
+        level: hard
+        choices: ["fixing", "the fishing net", "Tatay's idea"]
+        answer: "the fishing net"
+        why: "We can touch the net. Fixing is the activity."
+      - ask: "Read: \"Strong wind blows while Mia flies her kite.\" Which part is the **natural event**?"
+        level: hard
+        choices: ["the strong wind", "the kite", "flying the kite"]
+        answer: "the strong wind"
+        why: "The wind blows by itself. Mia does the flying, and the kite is an object."
+      - ask: "Which group has only **natural events**?"
+        level: hard
+        choices: ["wind, lightning, a rainbow", "sweeping, lightning, rain", "wind, an umbrella, a rainbow"]
+        answer: "wind, lightning, a rainbow"
+        why: "An umbrella is an object, and sweeping is an activity."
+      - ask: "Which group has **one object, one activity and one natural event**, in that order?"
+        level: hard
+        choices: ["washing clothes, a pot, thunder", "a pot, washing clothes, thunder", "a pot, a spoon, thunder"]
+        answer: "a pot, washing clothes, thunder"
+        why: "A pot is an object, washing is an activity, and thunder is a natural event."
+      - ask: "Ana says, \"A flashlight makes light, and the sun makes light. So a flashlight is a natural event.\" What is wrong?"
+        level: hard
+        choices: ["A flashlight doesn't give light", "The sun is an activity", "People make a flashlight, and we can touch it. It is an object"]
+        answer: "People make a flashlight, and we can touch it. It is an object"
+        why: "A natural event happens in nature by itself."
+  - name: "Which one is a science question?"
+    questions:
+      - ask: "Which question can science answer?"
+        level: easy
+        choices: ["Who is the best singer?", "Why does ice melt?", "Which song is the nicest?"]
+        answer: "Why does ice melt?"
+        why: "We can watch and test how ice melts."
+      - ask: "Which question can science answer?"
+        level: easy
+        choices: ["Which bird is the cutest?", "What should I name my bird?", "How do birds fly?"]
+        answer: "How do birds fly?"
+        why: "We can look closely at wings and study how they move air."
+      - ask: "Which question helps us know if science can explain something?"
+        level: easy
+        choices: ["Is it beautiful?", "Can we find the answer by looking closely, measuring or testing?", "Do my friends like it?"]
+        answer: "Can we find the answer by looking closely, measuring or testing?"
+        why: "Science uses looking, measuring and testing."
+      - ask: "Which question is about what someone **likes**, so testing can't give one right answer?"
+        level: easy
+        choices: ["Why does salt disappear in water?", "Is adobo more delicious than sinigang?", "Why does soup get cold?"]
+        answer: "Is adobo more delicious than sinigang?"
+        why: "People like different food."
+      - ask: "Which question can science answer?"
+        level: easy
+        choices: ["Is day better than night?", "Which moon story is the best?", "Why do we have day and night?"]
+        answer: "Why do we have day and night?"
+        why: "We can study how the Earth turns."
+      - ask: "Ben wants to know which paper airplane flies the **farthest**. Can science help?"
+        level: hard
+        choices: ["Yes, because he can throw each one and measure", "No, because airplanes are toys", "No, because everyone likes a different one"]
+        answer: "Yes, because he can throw each one and measure"
+        why: "Distance can be measured, so he can test it."
+      - ask: "Change \"Is my plant pretty?\" into a science question. Which one is best?"
+        level: hard
+        choices: ["Does my plant grow taller with more sunlight?", "Do you like my plant?", "Is my plant prettier than yours?"]
+        answer: "Does my plant grow taller with more sunlight?"
+        why: "We can measure how tall the plant is."
+      - ask: "Two questions: (1) Why is the sky dark at night? (2) Is night scary? Which one can science answer by testing or looking closely?"
+        level: hard
+        choices: ["both questions", "only question 2", "only question 1"]
+        answer: "only question 1"
+        why: "Some people are scared at night and others aren't, so question 2 has no one right answer."
+      - ask: "Lia asks, \"Which soap smells nicest?\" and \"Which soap takes off more oil?\" Which one can she test to find one answer?"
+        level: hard
+        choices: ["neither one", "Which soap takes off more oil?", "Which soap smells nicest?"]
+        answer: "Which soap takes off more oil?"
+        why: "She can wash two oily plates and compare them. People like different smells."
+      - ask: "Paolo says, \"I can't test it with my hands, so science can't explain the moon.\" What is the best answer?"
+        level: hard
+        choices: ["He is right, because the moon is not an object", "He is right, because the moon is too far", "Science also looks closely and measures, so it can study the moon"]
+        answer: "Science also looks closely and measures, so it can study the moon"
+        why: "Scientists study faraway things by looking closely and measuring."
+  - name: "What does science explain?"
+    questions:
+      - ask: "Wet clothes dry on the line. Where does the water go?"
+        level: easy
+        choices: ["into the clothes", "nowhere, because water disappears", "into the air"]
+        answer: "into the air"
+        why: "Tiny bits of water go into the air. This is evaporation."
+      - ask: "What makes a shadow?"
+        level: easy
+        choices: ["Something blocks the light", "The ground gets wet", "The wind blows"]
+        answer: "Something blocks the light"
+        why: "Light can't go through your body, so there is a dark shape."
+      - ask: "When is your shadow long?"
+        level: easy
+        choices: ["when the sun is low", "when it is raining hard", "when the sun is high"]
+        answer: "when the sun is low"
+        why: "When the sun is low, the shadow stretches."
+      - ask: "Why does an umbrella keep you dry?"
+        level: easy
+        choices: ["It is always red", "Water rolls off its cloth", "It makes the rain stop"]
+        answer: "Water rolls off its cloth"
+        why: "Its cloth doesn't let water soak through easily."
+      - ask: "What do we call it when water goes into the air?"
+        level: easy
+        choices: ["thunder", "shadow", "evaporation"]
+        answer: "evaporation"
+        why: "The water in the wet cloth goes into the air by evaporation."
+      - ask: "Two wet towels are the same. One is folded inside a closed box. One hangs in the wind. Which one dries first, and why?"
+        level: hard
+        choices: ["both, because they are the same", "the one in the box, because it is dark", "the one in the wind, because moving air helps the water leave"]
+        answer: "the one in the wind, because moving air helps the water leave"
+        why: "Wind makes evaporation faster."
+      - ask: "At noon, Carlo's shadow is short. What will he most likely see at 5 o'clock on a sunny afternoon?"
+        level: hard
+        choices: ["a longer shadow", "two suns", "a shorter shadow"]
+        answer: "a longer shadow"
+        why: "The sun is lower in the afternoon, so the shadow gets longer."
+      - ask: "There was a puddle in the yard this morning. The sun was out all day, and nobody touched the puddle. Now it is much smaller. What is one good explanation?"
+        level: hard
+        choices: ["The puddle got tired", "Some of the water evaporated", "The water became stones"]
+        answer: "Some of the water evaporated"
+        why: "The sun warmed the water, and some of it went into the air. Some can also soak into the soil."
+      - ask: "Mira wants to know if sun makes a cloth dry faster. What should she do?"
+        level: hard
+        choices: ["Hang one wet cloth in the sun and the same kind in the shade, then compare", "Hang one wet cloth in the sun only", "Ask which cloth is prettier"]
+        answer: "Hang one wet cloth in the sun and the same kind in the shade, then compare"
+        why: "She needs two cloths to compare. Only the place should be different."
+      - ask: "Why can we say that Lola's drying of fish in the sun is something science can explain?"
+        level: hard
+        choices: ["Fish is delicious", "The sun and air take water out of the fish", "Lola is a scientist"]
+        answer: "The sun and air take water out of the fish"
+        why: "Water leaves the fish by evaporation. Dry fish keeps longer."

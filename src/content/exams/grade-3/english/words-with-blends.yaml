@@ -1,0 +1,164 @@
+plan: words-with-blends
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Know the pattern"
+    questions:
+      - ask: "What is the pattern of the word **flat**?"
+        level: easy
+        choices: ["CVC", "CVCC", "CCVC"]
+        answer: "CCVC"
+        why: "f, l, a, t: two consonants, a vowel, a consonant."
+      - ask: "What is the pattern of the word **lamp**?"
+        level: easy
+        choices: ["CVC", "CVCC", "CCVC"]
+        answer: "CVCC"
+        why: "l, a, m, p: a consonant, a vowel, two consonants."
+      - ask: "What is the pattern of the word **drop**?"
+        level: easy
+        choices: ["CCVC", "CVC", "CVCC"]
+        answer: "CCVC"
+        why: "d, r, o, p: two consonants, a vowel, a consonant."
+      - ask: "What is the pattern of the word **sand**?"
+        level: easy
+        choices: ["CCVC", "CVCC", "CVC"]
+        answer: "CVCC"
+        why: "s, a, n, d: a consonant, a vowel, two consonants."
+      - ask: "Where is the blend in the word **twig**?"
+        level: easy
+        choices: ["at the start", "at the end", "in the middle"]
+        answer: "at the start"
+        why: "The blend tw comes before the vowel."
+      - ask: "Which word has the pattern **CVCC**?"
+        level: hard
+        choices: ["pot", "plot", "pond"]
+        answer: "pond"
+        why: "p, o, n, d: a consonant, a vowel, two consonants."
+      - ask: "Which word has the pattern **CCVC**?"
+        level: hard
+        choices: ["nest", "sap", "snap"]
+        answer: "snap"
+        why: "s, n, a, p: two consonants, a vowel, a consonant."
+      - ask: "Which group has **only** words with the pattern CCVC?"
+        level: hard
+        choices: ["silk, camp, plum", "slip, crab, plum", "slip, mist, plum"]
+        answer: "slip, crab, plum"
+        why: "Each word in the group starts with a blend and has one consonant after the vowel."
+      - ask: "Which group has **only** words with the pattern CVCC?"
+        level: hard
+        choices: ["belt, fast, dump", "belt, flat, dump", "bled, fast, plum"]
+        answer: "belt, fast, dump"
+        why: "Each word in the group ends with a blend."
+      - ask: "Lena changes **sip** to **slip**. What happens to the pattern?"
+        level: hard
+        choices: ["It stays the same", "CVC becomes CCVC", "CVC becomes CVCC"]
+        answer: "CVC becomes CCVC"
+        why: "The l makes a blend at the start: sl."
+  - name: "Put the sounds together"
+    questions:
+      - ask: "Put the sounds together: /s/ /t/ /e/ /m/. What is the word?"
+        level: easy
+        choices: ["stem", "seem", "step"]
+        answer: "stem"
+        why: "st ... em ... stem."
+      - ask: "Put the sounds together: /b/ /e/ /l/ /t/. What is the word?"
+        level: easy
+        choices: ["bell", "bet", "belt"]
+        answer: "belt"
+        why: "be ... lt ... belt."
+      - ask: "Put the sounds together: /g/ /r/ /i/ /n/. What is the word?"
+        level: easy
+        choices: ["grid", "gin", "grin"]
+        answer: "grin"
+        why: "gr ... in ... grin."
+      - ask: "Put the sounds together: /d/ /u/ /s/ /t/. What is the word?"
+        level: easy
+        choices: ["dusk", "dust", "bust"]
+        answer: "dust"
+        why: "du ... st ... dust."
+      - ask: "Put the sounds together: /s/ /l/ /e/ /d/. What is the word?"
+        level: easy
+        choices: ["sled", "slid", "led"]
+        answer: "sled"
+        why: "sl ... ed ... sled."
+      - ask: "Take away the first sound of **clip**. What word is left?"
+        level: hard
+        choices: ["lip", "cup", "clap"]
+        answer: "lip"
+        why: "c ... lip. Without the c, we read lip."
+      - ask: "Add **t** to the end of **ten**. What word do you make?"
+        level: hard
+        choices: ["net", "test", "tent"]
+        answer: "tent"
+        why: "ten ... t ... tent."
+      - ask: "Change the first sound of **hand** to /s/. What is the new word?"
+        level: hard
+        choices: ["hard", "sand", "band"]
+        answer: "sand"
+        why: "h-and, s-and."
+      - ask: "Change the vowel of **flip** to /o/. What is the new word?"
+        level: hard
+        choices: ["lip", "flop", "flap"]
+        answer: "flop"
+        why: "fl ... o ... p. Only the vowel changes."
+      - ask: "Rico reads the word **spin** as \"ispin\". What should he do?"
+        level: hard
+        choices: ["Start with s and add no sound before it", "Say each letter's name", "Read only pin"]
+        answer: "Start with s and add no sound before it"
+        why: "The word starts with a blend: sp."
+  - name: "Read it in a sentence"
+    questions:
+      - ask: "Which word fits? \"I drink ___ in the morning.\""
+        level: easy
+        choices: ["silk", "mill", "milk"]
+        answer: "milk"
+        why: "We drink milk. Listen to both sounds at the end: l and k."
+      - ask: "Which word fits? \"The green ___ jumps into the pond.\""
+        level: easy
+        choices: ["fog", "frog", "flag"]
+        answer: "frog"
+        why: "A frog can jump. The blend is fr."
+      - ask: "Which word fits? \"Hold my ___ when we cross the road.\""
+        level: easy
+        choices: ["hand", "ham", "hen"]
+        answer: "hand"
+        why: "We hold a hand. The blend nd is at the end."
+      - ask: "Which word fits? \"I can ___ in the sea with my father.\""
+        level: easy
+        choices: ["sum", "skin", "swim"]
+        answer: "swim"
+        why: "We swim in the sea. The blend is sw."
+      - ask: "Which word fits? \"Turn on the ___. It is dark.\""
+        level: easy
+        choices: ["lap", "lamp", "clamp"]
+        answer: "lamp"
+        why: "A lamp gives light. The blend mp is at the end."
+      - ask: "Which word fits? \"Lola put the money in a small ___ with a lock.\""
+        level: hard
+        choices: ["test", "chest", "chess"]
+        answer: "chest"
+        why: "A chest is a strong box. The word ends with the blend st."
+      - ask: "Which word fits? \"Take one ___ to the left, then stop.\""
+        level: hard
+        choices: ["step", "stop", "stem"]
+        answer: "step"
+        why: "We take a step when we walk. The vowel is e, and the last sound is p."
+      - ask: "Which sentence has **two** words with a blend at the **start**?"
+        level: hard
+        choices: ["The tent is by the pond.", "The cat is on the mat.", "The crab is on the flat rock."]
+        answer: "The crab is on the flat rock."
+        why: "Crab starts with cr, and flat starts with fl."
+      - ask: "Which sentence has **two** words with a blend at the **end**?"
+        level: hard
+        choices: ["Grab the red drum.", "The dog ran to Dad.", "Put the gift on the desk."]
+        answer: "Put the gift on the desk."
+        why: "Gift ends with ft, and desk ends with sk."
+      - ask: "Ana reads, \"I **bet** my knees.\" But the word on the page is **bent**. Which sound did she skip?"
+        level: hard
+        choices: ["n", "b", "t"]
+        answer: "n"
+        why: "The end of bent has two sounds: n and t. She left out the n."

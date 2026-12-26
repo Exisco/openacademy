@@ -11,7 +11,7 @@ from kokoro_onnx import Kokoro
 
 voice, lines, recordings = sys.argv[1:]
 # Names that the voice would say wrongly, spelled as they sound.
-said_as = {"Miso": "Meeso"}
+said_as = {"Miso": "Meeso", "Tatay": "Tahtye"}
 
 kokoro = Kokoro(f"{voice}/kokoro-v1.0.int8.onnx", f"{voice}/voices-v1.0.bin")
 with open(lines, encoding="utf-8") as file:

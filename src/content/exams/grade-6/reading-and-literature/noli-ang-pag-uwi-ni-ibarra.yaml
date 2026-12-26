@@ -1,0 +1,164 @@
+plan: noli-ang-pag-uwi-ni-ibarra
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ang nangyari sa hapunan"
+    questions:
+      - ask: "Kaninong bahay ginanap ang handaan?"
+        level: easy
+        choices: ["kay Kapitan Tiago", "kay Padre Damaso", "kay Ibarra"]
+        answer: "kay Kapitan Tiago"
+        why: "Sa bahay ni Kapitan Tiago sa Binondo."
+      - ask: "Saan nanggaling si Ibarra?"
+        level: easy
+        choices: ["sa Amerika", "sa Hapon", "sa Europa"]
+        answer: "sa Europa"
+        why: "Kagagaling lang niya sa Europa."
+      - ask: "Ano ang ginawa ni Padre Damaso nang iabot ni Ibarra ang kamay niya?"
+        level: easy
+        choices: ["Hindi niya ito tinanggap", "Binigyan niya ito ng regalo", "Niyakap niya si Ibarra"]
+        answer: "Hindi niya ito tinanggap"
+        why: "Sabi pa niya, hindi niya naging kaibigan ang ama nito."
+      - ask: "Sino ang pumuri sa ama ni Ibarra?"
+        level: easy
+        choices: ["ang kusinero", "ang matandang tenyente", "si Padre Damaso"]
+        answer: "ang matandang tenyente"
+        why: "Sabi niya, isa ito sa pinakamararangal na tao sa Pilipinas."
+      - ask: "Aling bahagi ng manok ang napunta kay Padre Damaso?"
+        level: easy
+        choices: ["atay", "leeg at matigas na pakpak", "pitso at hita"]
+        answer: "leeg at matigas na pakpak"
+        why: "Kaya dinurog niya ang upo at itinulak ang pinggan."
+      - ask: "Alin ang **nauna**?"
+        level: hard
+        choices: ["Inihain ang tinola", "Itinaas ni Ibarra ang baso", "Itinanggi ni Padre Damaso ang pagkakaibigan"]
+        answer: "Itinanggi ni Padre Damaso ang pagkakaibigan"
+        why: "Nangyari ito sa sala, bago pa ang hapunan."
+      - ask: "Alin ang nangyari **pagkatapos** sabihin ng pari na sayang ang pera?"
+        level: hard
+        choices: ["Mahinahong sumagot si Ibarra at nagpaalam", "Iniabot ni Ibarra ang kamay niya", "Lumapit ang tenyente sa sala"]
+        answer: "Mahinahong sumagot si Ibarra at nagpaalam"
+        why: "Pinigil niya ang galit, sumagot, saka umalis."
+      - ask: "Bakit napaluha si Ibarra sa sinabi ng tenyente?"
+        level: hard
+        choices: ["Nagutom na siya", "Natakot siya sa tenyente", "Naantig siya sa papuri sa yumao niyang ama"]
+        answer: "Naantig siya sa papuri sa yumao niyang ama"
+        why: "Matagal siyang nawala, at wala na ang ama niya."
+      - ask: "Bakit nanginig ang pari nang banggitin ni Ibarra ang hapag ng ama nito?"
+        level: hard
+        choices: ["Naalala niya ang malamig na panahon", "Ipinakita nitong malapit siya noon sa pamilya, taliwas sa sinabi niya", "Gusto pa niya ng tinola"]
+        answer: "Ipinakita nitong malapit siya noon sa pamilya, taliwas sa sinabi niya"
+        why: "Itinanggi niya ang pagkakaibigan, pero madalas pala siyang kumain doon."
+      - ask: "Alin ang **pinakamagandang** buod ng eksena?"
+        level: hard
+        choices: ["Naglakbay si Ibarra sa Europa nang pitong taon.", "Kumain ng tinola ang mga bisita sa Binondo.", "Umuwi si Ibarra, ipinahiya siya ni Padre Damaso sa hapunan, at mahinahon siyang umalis."]
+        answer: "Umuwi si Ibarra, ipinahiya siya ni Padre Damaso sa hapunan, at mahinahon siyang umalis."
+        why: "May simula, problema at wakas ang buod."
+  - name: "Mula sa bawat panig"
+    questions:
+      - ask: "Mula sa panig ni Ibarra, bakit niya binati ang pari?"
+        level: easy
+        choices: ["Gusto niyang humingi ng pera", "Akala niya ay kaibigan ito ng ama niya", "Inutusan siya ng tenyente"]
+        answer: "Akala niya ay kaibigan ito ng ama niya"
+        why: "Sabi niya, \"Matalik po kayong kaibigan ng aking ama.\""
+      - ask: "Ano ang ipinakita ni Ibarra nang hindi siya sumigaw?"
+        level: easy
+        choices: ["pagpipigil sa sarili", "pagkainggit", "katamaran"]
+        answer: "pagpipigil sa sarili"
+        why: "Galit siya, pero mahinahon siyang nagsalita."
+      - ask: "Ano ang naramdaman ng mga bisita nang manghiya ang pari?"
+        level: easy
+        choices: ["natuwa", "inantok", "nagulat"]
+        answer: "nagulat"
+        why: "\"Nagulat ang lahat. Walang nagsalita.\""
+      - ask: "Para kay Padre Damaso, ano si Ibarra?"
+        level: easy
+        choices: ["mahiyain", "tamad", "mayabang"]
+        answer: "mayabang"
+        why: "Ito ang sinabi niya nang umalis ang binata."
+      - ask: "Ano ang ibig sabihin ng tingnan ang eksena mula sa **panig** ng isang tauhan?"
+        level: easy
+        choices: ["Laging sumang-ayon sa kaniya", "Isipin ang nakikita at nararamdaman niya", "Umupo sa kaliwa niya"]
+        answer: "Isipin ang nakikita at nararamdaman niya"
+        why: "Mauunawaan natin siya kahit hindi tayo sang-ayon."
+      - ask: "\"Naku, magkakagulo pa yata sa handaan ko!\" Kaninong panig ito malamang?"
+        level: hard
+        choices: ["kay Kapitan Tiago", "kay Padre Damaso", "kay Ibarra"]
+        answer: "kay Kapitan Tiago"
+        why: "Siya ang may handa, kaya gusto niyang maayos ang gabi."
+      - ask: "\"Bakit siya ang tinatanong nila at hindi ako?\" Kaninong panig ito malamang?"
+        level: hard
+        choices: ["sa tenyente", "kay Padre Damaso", "kay Ibarra"]
+        answer: "kay Padre Damaso"
+        why: "Hindi niya nagustuhan na si Ibarra ang pinakikinggan."
+      - ask: "\"Kilala ko ang ama niya. Hindi tama ang sinabi ng pari.\" Kaninong panig ito malamang?"
+        level: hard
+        choices: ["sa tenyente", "kay Padre Damaso", "kay Ibarra"]
+        answer: "sa tenyente"
+        why: "Siya ang pumuri sa ama ni Ibarra."
+      - ask: "Sabi ni Gio, \"Naiintindihan ko kung bakit nainis ang pari, kaya tama ang ginawa niya.\" Ano ang mali?"
+        level: hard
+        choices: ["Puwedeng maunawaan ang inis niya, pero mali pa rin ang manghiya", "Hindi puwedeng mainis ang pari", "Walang dapat umunawa sa pari"]
+        answer: "Puwedeng maunawaan ang inis niya, pero mali pa rin ang manghiya"
+        why: "Magkaiba ang pag-unawa at ang pagsang-ayon."
+      - ask: "Alin ang **hula** lang tungkol sa iniisip ng tauhan at hindi nakasulat sa kuwento?"
+        level: hard
+        choices: ["Itinulak ng pari ang pinggan.", "Inggit ang nararamdaman ng pari.", "Sinabi ng pari na sayang ang pera."]
+        answer: "Inggit ang nararamdaman ng pari."
+        why: "Nakasulat ang ginawa at sinabi niya. Hinuhulaan natin ang damdamin."
+  - name: "Ang eksena at ang panahon nito"
+    questions:
+      - ask: "Sino ang sumulat ng Noli Me Tangere?"
+        level: easy
+        choices: ["Francisco Balagtas", "Andres Bonifacio", "José Rizal"]
+        answer: "José Rizal"
+        why: "Isinulat ito ni José Rizal."
+      - ask: "Kailan inilathala ang Noli Me Tangere?"
+        level: easy
+        choices: ["1887", "1521", "1946"]
+        answer: "1887"
+        why: "Inilathala ito sa Berlin noong 1887."
+      - ask: "Aling bansa ang may sakop sa Pilipinas noong isinulat ang nobela?"
+        level: easy
+        choices: ["Hapon", "Espanya", "Alemanya"]
+        answer: "Espanya"
+        why: "Panahon iyon ng Espanya."
+      - ask: "Ano ang **prayle** sa nobela?"
+        level: easy
+        choices: ["sundalong Pilipino", "mag-aaral sa Europa", "paring Espanyol na may malaking kapangyarihan"]
+        answer: "paring Espanyol na may malaking kapangyarihan"
+        why: "Pinamamahalaan nila ang maraming parokya noon."
+      - ask: "Ayon kay Ibarra, saan nakasalalay ang pag-unlad ng isang bansa?"
+        level: easy
+        choices: ["sa lamig ng panahon", "sa dami ng handaan", "sa kalayaan ng mga tao"]
+        answer: "sa kalayaan ng mga tao"
+        why: "Ito ang napansin niya sa mga bansang napuntahan niya."
+      - ask: "Bakit malamang na walang nagtanggol kay Ibarra sa mesa?"
+        level: hard
+        choices: ["Hindi nila narinig ang pari", "Takot ang mga tao sa makapangyarihang prayle noon", "Hindi sila marunong magsalita"]
+        answer: "Takot ang mga tao sa makapangyarihang prayle noon"
+        why: "Mapanganib noon ang kumontra sa makapangyarihan."
+      - ask: "Bakit maaaring hindi nagustuhan ng makapangyarihan ang sinabi ni Ibarra tungkol sa **kalayaan**?"
+        level: hard
+        choices: ["Hindi malaya ang Pilipinas noon, at puwedeng humingi ng pagbabago ang mga tao", "Ayaw nila sa mga taong naglalakbay", "Mali ang mga bansang binanggit niya"]
+        answer: "Hindi malaya ang Pilipinas noon, at puwedeng humingi ng pagbabago ang mga tao"
+        why: "Kung maghahangad ng kalayaan ang mga tao, mababawasan ang kapangyarihan ng iba."
+      - ask: "Ano ang malamang na gustong ipakita ni Rizal sa hapunang ito?"
+        level: hard
+        choices: ["ang di-pantay na kapangyarihan sa kaniyang panahon", "ang tamang pagluluto ng tinola", "ang ganda ng mga bahay sa Binondo"]
+        answer: "ang di-pantay na kapangyarihan sa kaniyang panahon"
+        why: "Malaya ang pari na manghiya, at natatakot sumagot ang iba."
+      - ask: "Alin ang tamang paghahambing ng noon at ngayon?"
+        level: hard
+        choices: ["Noon, malaya ang bansa. Ngayon, sakop ito ng Espanya.", "Pareho ang namumuno noon at ngayon.", "Noon, sakop ng Espanya ang bansa. Ngayon, malaya na ito."]
+        answer: "Noon, sakop ng Espanya ang bansa. Ngayon, malaya na ito."
+        why: "Nagbago na ang pamahalaan mula noong 1887."
+      - ask: "Paano nakatulong kay Ibarra ang pag-aaral sa Europa, ayon sa eksena?"
+        level: hard
+        choices: ["Natuto siyang sumigaw sa mesa", "Nakakita siya ng ibang bansa at nagkaroon ng bagong ideya", "Nakalimutan niya ang kaniyang ama"]
+        answer: "Nakakita siya ng ibang bansa at nagkaroon ng bagong ideya"
+        why: "Inihambing niya ang mga bansa at ang kalayaan ng mga tao."

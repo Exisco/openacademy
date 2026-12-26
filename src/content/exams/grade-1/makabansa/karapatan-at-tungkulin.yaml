@@ -1,0 +1,164 @@
+plan: karapatan-at-tungkulin
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Karapatan ng bata"
+    questions:
+      - ask: "Alin ang karapatan ng bawat bata?"
+        level: easy
+        choices: ["manakit ng iba", "mag-aral", "magsayang ng pagkain"]
+        answer: "mag-aral"
+        why: "Dapat makapag-aral ang bawat bata."
+      - ask: "May sakit ang bata. Ano ang karapatan niya?"
+        level: easy
+        choices: ["magbuhat ng mabigat", "lumiban sa pagkain", "magpagamot"]
+        answer: "magpagamot"
+        why: "Dapat gamutin ang batang may sakit."
+      - ask: "Sino ang may karapatan?"
+        level: easy
+        choices: ["ang matatalino lang", "ang bawat bata", "ang malalaki lang"]
+        answer: "ang bawat bata"
+        why: "Para sa lahat ng bata ang karapatan."
+      - ask: "Gutom ang bata. Anong karapatan ang kailangan niya?"
+        level: easy
+        choices: ["kumain ng masustansiyang pagkain", "maglaro", "magkaroon ng pangalan"]
+        answer: "kumain ng masustansiyang pagkain"
+        why: "Kailangan ng bata ang masustansiyang pagkain."
+      - ask: "\"Tawagin mo akong Lea!\" Anong karapatan ito?"
+        level: easy
+        choices: ["magkaroon ng pangalan", "magpahinga", "magpagamot"]
+        answer: "magkaroon ng pangalan"
+        why: "May karapatan ang bata sa sariling pangalan."
+      - ask: "Buong araw na nagtatrabaho ang bata at hindi nakakapasok. Anong karapatan ang hindi natutupad?"
+        level: hard
+        choices: ["magkaroon ng pangalan", "magkaroon ng laruan", "mag-aral"]
+        answer: "mag-aral"
+        why: "Dapat nasa paaralan ang bata."
+      - ask: "Bagong lipat si Omar. Iba ang wika at relihiyon niya. May karapatan ba siyang mag-aral at maglaro?"
+        level: hard
+        choices: ["Wala, dahil bago siya", "Oo, dahil para sa lahat ng bata ito", "Wala, dahil iba ang wika niya"]
+        answer: "Oo, dahil para sa lahat ng bata ito"
+        why: "Pareho ang karapatan ng lahat ng bata."
+      - ask: "Pagod na si Nena at gusto niyang matulog. Anong karapatan ang tutulong sa kaniya?"
+        level: hard
+        choices: ["magpahinga", "mag-aral", "magpagamot"]
+        answer: "magpahinga"
+        why: "Kasama ng paglalaro ang karapatang magpahinga."
+      - ask: "May gumagamit ng saklay sa klase. Ayaw siyang isali ng iba sa laro. Ano ang tama?"
+        level: hard
+        choices: ["Isali siya, dahil may karapatan din siyang maglaro", "Umuwi na lang siya", "Manood lang siya lagi"]
+        answer: "Isali siya, dahil may karapatan din siyang maglaro"
+        why: "May karapatang maglaro ang bawat bata."
+      - ask: "Sabi ng isang bata, \"Premyo ang pag-aaral. Para lang ito sa mababait.\" Ano ang mali?"
+        level: hard
+        choices: ["Tama siya, dahil premyo ito", "Karapatan ito, kaya para sa lahat ng bata", "Para lang ito sa matatanda"]
+        answer: "Karapatan ito, kaya para sa lahat ng bata"
+        why: "Hindi premyo ang karapatan."
+  - name: "Tungkulin ng bata"
+    questions:
+      - ask: "Alin ang tungkulin ng bata sa bahay?"
+        level: easy
+        choices: ["magmaneho ng jeep", "bumili ng bahay", "tumulong sa magaang gawain"]
+        answer: "tumulong sa magaang gawain"
+        why: "Kaya ng bata ang magaang gawain."
+      - ask: "Alin ang tungkulin ng bata sa paaralan?"
+        level: easy
+        choices: ["mag-ingay habang may klase", "sirain ang aklat", "makinig sa guro"]
+        answer: "makinig sa guro"
+        why: "Natututo tayo kapag nakikinig."
+      - ask: "Tapos nang maglaro si Ben. Ano ang tungkulin niya?"
+        level: easy
+        choices: ["iligpit ang laruan", "iwan ang laruan sa daan", "itapon ang laruan"]
+        answer: "iligpit ang laruan"
+        why: "Iniingatan natin ang mga gamit."
+      - ask: "Kausap ni Mila si Lola. Ano ang tungkulin niya?"
+        level: easy
+        choices: ["sumigaw", "tumalikod", "gumalang"]
+        answer: "gumalang"
+        why: "Gumagalang tayo sa iba."
+      - ask: "Kumuha ka ng kanin. Ano ang tungkulin mo?"
+        level: easy
+        choices: ["paglaruan ito", "huwag itong sayangin", "itapon ito"]
+        answer: "huwag itong sayangin"
+        why: "Kumuha lang ng kayang ubusin."
+      - ask: "Kailangan ng tulong ni Tatay. Alin ang bagay sa batang anim na taon?"
+        level: hard
+        choices: ["magbuhat ng mabigat na sako", "magluto nang mag-isa", "ilagay ang mga kutsara sa mesa"]
+        answer: "ilagay ang mga kutsara sa mesa"
+        why: "Ligtas at magaan ang gawaing ito."
+      - ask: "Humiram ka ng aklat. Napunit ang isang pahina. Ano ang tungkulin mo?"
+        level: hard
+        choices: ["Sabihin ang totoo at tumulong na ayusin ito", "Itago ang aklat", "Sabihing iba ang nakapunit"]
+        answer: "Sabihin ang totoo at tumulong na ayusin ito"
+        why: "Tungkulin nating mag-ingat at magsabi ng totoo."
+      - ask: "Sabay na nagsasalita ang mga bata, kaya walang nagkakarinigan. Ano ang magandang gawin mo?"
+        level: hard
+        choices: ["sumigaw nang mas malakas", "makinig muna at maghintay", "magtakip ng tainga"]
+        answer: "makinig muna at maghintay"
+        why: "Paggalang ang pakikinig sa iba."
+      - ask: "May basura sa sahig ng silid ninyo. Alin ang gagawin ng batang tumutupad sa tungkulin?"
+        level: hard
+        choices: ["Itatapon ito sa basurahan at maghuhugas ng kamay", "Hihintayin na may ibang pumulot", "Sisipain ito sa ilalim ng mesa"]
+        answer: "Itatapon ito sa basurahan at maghuhugas ng kamay"
+        why: "Tumutulong siya na maging malinis ang silid."
+      - ask: "Dalawa ang ginawa ni Lito: nag-aral siya, at nanukso siya ng kaklase. Alin ang tungkulin niya?"
+        level: hard
+        choices: ["ang dalawa", "ang mag-aral", "ang manukso"]
+        answer: "ang mag-aral"
+        why: "Hindi tungkulin ang manukso. Nakasasakit ito."
+  - name: "Magkasama ang dalawa"
+    questions:
+      - ask: "Karapatan mong maglaro. Ano ang kasama nitong tungkulin?"
+        level: easy
+        choices: ["iligpit ang laruan", "magkaroon ng pangalan", "magpagamot"]
+        answer: "iligpit ang laruan"
+        why: "Pagkatapos maglaro, magliligpit tayo."
+      - ask: "Karapatan mong mag-aral. Ano ang kasama nitong tungkulin?"
+        level: easy
+        choices: ["tumira sa ligtas na lugar", "matulog habang may klase", "makinig sa guro"]
+        answer: "makinig sa guro"
+        why: "Makinig para matuto."
+      - ask: "Ano ang **karapatan**?"
+        level: easy
+        choices: ["bagay na para sa iisang bata lang", "bagay na dapat mayroon ang bawat bata", "bagay na binibili"]
+        answer: "bagay na dapat mayroon ang bawat bata"
+        why: "Para sa bawat bata ang karapatan."
+      - ask: "Ano ang **tungkulin**?"
+        level: easy
+        choices: ["bagay na kinakain", "bagay na ibinibigay sa kaarawan", "bagay na dapat mong gawin"]
+        answer: "bagay na dapat mong gawin"
+        why: "Ginagawa natin ang tungkulin."
+      - ask: "May nananakit sa bata. Ano ang gagawin niya?"
+        level: easy
+        choices: ["Ilihim ito", "Magsabi sa matandang pinagkakatiwalaan niya", "Sisihin ang sarili"]
+        answer: "Magsabi sa matandang pinagkakatiwalaan niya"
+        why: "Hindi niya ito kasalanan, at may tutulong sa kaniya."
+      - ask: "\"Pinakain ako ni Lola. Pagkatapos, inilagay ko ang plato ko sa lababo.\" Alin ang tungkulin dito?"
+        level: hard
+        choices: ["ilagay ang plato sa lababo", "magkaroon ng lola", "pakainin ni Lola"]
+        answer: "ilagay ang plato sa lababo"
+        why: "Karapatan ang kumain. Tungkulin ang tumulong."
+      - ask: "\"Nagbasa ako ng aklat sa paaralan. Ibinalik ko ito nang maayos.\" Alin ang karapatan dito?"
+        level: hard
+        choices: ["mag-aral at magbasa", "ibalik ang aklat", "ayusin ang aklat"]
+        answer: "mag-aral at magbasa"
+        why: "Karapatan ang mag-aral. Tungkulin ang mag-ingat ng aklat."
+      - ask: "Hindi naglinis ng mesa si Dino. Mawawala ba ang karapatan niyang kumain?"
+        level: hard
+        choices: ["Oo, hanggang bukas", "Oo, buong araw", "Hindi. Dapat pa rin siyang kumain"]
+        answer: "Hindi. Dapat pa rin siyang kumain"
+        why: "Hindi nawawala ang karapatan. Puwede niyang gawin ngayon ang tungkulin."
+      - ask: "Alin ang magkapares nang tama?"
+        level: hard
+        choices: ["karapatan: manakit; tungkulin: maglaro", "karapatan: maglaro; tungkulin: magligpit", "karapatan: magligpit; tungkulin: magkaroon ng pangalan"]
+        answer: "karapatan: maglaro; tungkulin: magligpit"
+        why: "Dapat makapaglaro ang bata, at dapat din siyang magligpit."
+      - ask: "May nagsabi sa bata, \"Kasalanan mo kaya ka sinaktan.\" Ano ang totoo?"
+        level: hard
+        choices: ["Dapat niya itong ilihim", "Tama iyon, dahil bata siya", "Hindi kasalanan ng bata, at may karapatan siyang protektahan"]
+        answer: "Hindi kasalanan ng bata, at may karapatan siyang protektahan"
+        why: "Walang batang dapat saktan. Magsabi agad sa matandang pinagkakatiwalaan."
