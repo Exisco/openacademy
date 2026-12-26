@@ -49,6 +49,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Search: how words are matched, the window, and what can be found | `src/search/`. The lists are built to `/search.json`, `/fil/search.json` and `/ceb/search.json` |
 | Reading aloud | `src/lessons/listen.ts` |
 | Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
+| Videos for teachers, played from our own site | `public/videos/`, `src/components/TeacherVideo.astro`, `src/api/video.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
@@ -63,7 +64,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [lesson video](#add-a-video-to-a-lesson).
 
-The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
+The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. It also sends the videos in `public/videos/` in pieces, because iPhones don't play them otherwise. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
 The teacher area is closed, and nothing on the site links to it. Teachers review lessons on GitHub instead, and `/teachers/` says so. Its code is kept: asking to join, approving, joining with a code, logging in with a link that we email, logging out, saving drafts, sending them for review and returning them work on Cloudflare. The numbers page doesn't yet: see Phase 3 of [the plan](docs/CLOUDFLARE-MIGRATION.md). To open it, see [Open the teacher area](docs/MAINTAINING.md#open-the-teacher-area). A finished lesson is a file in this repository.
 

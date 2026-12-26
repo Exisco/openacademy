@@ -1,0 +1,36 @@
+---
+/**
+ * A video for teachers, on /help-review/, played from public/videos/. Nothing but its picture loads until someone presses play.
+ * The server sends it in pieces: see src/api/video.ts. The videos are in English, so their captions are too.
+ */
+import { speak } from '../config/language';
+interface Props {
+  video: 'invitation' | 'how-to';
+}
+const { video } = Astro.props;
+const words = speak(Astro.url).say({
+  en: {
+    'invitation': { title: 'Video: how you can help', length: 'About two and a half minutes, with captions. It uses about 4 MB of data.' },
+    'how-to': { title: 'Video: a review from start to end', length: 'About a minute and a half, with captions. It uses about 3 MB of data.' },
+  },
+  fil: {
+    'invitation': { title: 'Video: kung paano ka makakatulong', length: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption. Gumagamit ito ng mga 4 MB na data.' },
+    'how-to': { title: 'Video: ang pagsusuri mula simula hanggang dulo', length: 'Mga isa\'t kalahating minuto, sa Ingles at may caption. Gumagamit ito ng mga 3 MB na data.' },
+  },
+  ceb: {
+    'invitation': { title: 'Video: giunsa ka makatabang', length: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption. Mogamit kini og mga 4 MB nga data.' },
+    'how-to': { title: 'Video: ang pagsusi gikan sa sinugdan hangtod sa katapusan', length: 'Mga usa ug tunga ka minuto, sa Iningles ug adunay caption. Mogamit kini og mga 3 MB nga data.' },
+  },
+})[video];
+---
+<figure class="lesson-video no-print mt-6">
+  <video class="lesson-screen" src={`/videos/${video}.mp4`} poster={`/videos/${video}.webp`} width="1280" height="720" aria-label={words.title} controls playsinline preload="none">
+    <track kind="captions" src={`/videos/${video}.vtt`} srclang="en" label="English" default />
+  </video>
+  <figcaption class="mt-1 text-xs text-ink-3"><strong class="font-semibold">{words.title}.</strong> {words.length}</figcaption>
+</figure>
+<script>
+  // Starting one video pauses the others, so that two never talk at once.
+  const videos = document.querySelectorAll('video');
+  for (const video of videos) video.addEventListener('play', () => videos.forEach((other) => other !== video && other.pause()));
+</script>
