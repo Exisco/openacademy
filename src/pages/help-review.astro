@@ -3,6 +3,7 @@
  * Takes a teacher who has never used GitHub from no account to a finished review.
  * GitHub's own screens are in English, so the names of its buttons stay in English in every language.
  */
+import TeacherVideo from '../components/TeacherVideo.astro';
 import Base from '../layouts/Base.astro';
 import { speak } from '../config/language';
 import { repository, site } from '../config/site';
@@ -128,6 +129,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
   <div class="container-narrow py-10 md:py-14">
     <h1 class="masthead-title">{words.title}</h1>
     <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <TeacherVideo video="invitation" />
     <p class="mt-4 max-w-[60ch] text-body">{words.instead} <a class="link" href={to('/submit-lesson/')}>{words.submit}</a></p>
     <ol class="mt-6 max-w-[60ch] list-decimal space-y-2 pl-6 text-body">
       {parts.map((part, i) => <li><a class="link" href={`#${ids[i]}`}>{part}</a></li>)}
@@ -153,6 +155,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
 
     <section class="mt-10" id="check">
       <h2 class="text-section font-semibold">4. {words.check}</h2>
+      <TeacherVideo video="how-to" />
       <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.checkSteps.map((step) => <li>{step}</li>)}</ol>
       <p class="mt-4"><a class="btn" href={to('/review-checklist/')}>{words.checklist}</a></p>
     </section>

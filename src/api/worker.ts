@@ -1,10 +1,11 @@
 /**
- * The only code that runs on the server. Cloudflare sends it `/api/*` and one daily call (wrangler.jsonc),
+ * The only code that runs on the server. Cloudflare sends it `/api/*`, the videos and one daily call (wrangler.jsonc),
  * so lessons and exams still open if this or the database fails.
  */
 import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
 import { addOne } from './count';
 import { addTry } from './exam';
+import { sendVideo } from './video';
 
 export interface Env {
   /** The built site. */
@@ -30,6 +31,7 @@ const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exa
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const { origin, pathname } = new URL(request.url);
+    if (pathname.startsWith('/videos/')) return sendVideo(request, env.ASSETS);
     // Loaded only when a teacher needs it, so counting stays quick.
     if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
     const action = Object.hasOwn(actions, pathname) && actions[pathname];

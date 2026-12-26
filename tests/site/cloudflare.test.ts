@@ -47,3 +47,22 @@ it('keeps styles, scripts and fonts on the device, but asks for a fresh page eac
   expect(kept.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
   expect((await get('/')).headers.get('cache-control')).toBe('public, max-age=0, must-revalidate');
 });
+
+it('sends a video in pieces, which iPhones need, and with the same security settings', async () => {
+  const ask = (Range?: string) => fetch(new URL('/videos/how-to.mp4', site), { headers: Range ? { Range } : {} });
+  const whole = await ask();
+  expect(whole.status).toBe(200);
+  expect(whole.headers.get('content-type')).toBe('video/mp4');
+  expect(whole.headers.get('accept-ranges')).toBe('bytes');
+  expect(whole.headers.get('x-content-type-options')).toBe('nosniff');
+  const bytes = new Uint8Array(await whole.arrayBuffer());
+  // Safari's first question.
+  for (const [range, from, to] of [['bytes=0-1', 0, 1], ['bytes=1000-1999', 1000, 1999], [`bytes=${bytes.length - 10}-`, bytes.length - 10, bytes.length - 1]] as const) {
+    const piece = await ask(range);
+    expect(piece.status).toBe(206);
+    expect(piece.headers.get('content-range')).toBe(`bytes ${from}-${to}/${bytes.length}`);
+    expect(new Uint8Array(await piece.arrayBuffer())).toEqual(bytes.slice(from, to + 1));
+  }
+  expect((await ask(`bytes=${bytes.length}-`)).status).toBe(416);
+  expect((await get('/videos/no-such-video.mp4')).status).toBe(404);
+});
