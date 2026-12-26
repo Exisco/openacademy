@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
@@ -30,7 +31,6 @@ const help = `npm run video -- <command>
 
 For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4`;
 
-const liveSite = 'https://openacademy.ian-09e.workers.dev';
 // site.ts needs Vite, which plain Node doesn't have, so read the name as text.
 const siteName = readFileSync('src/config/site.ts', 'utf8').match(/name: '([^']+)'/)[1];
 const saved = join(homedir(), '.config', 'openacademy', 'youtube.json');
@@ -46,7 +46,7 @@ function readLesson(id) {
   if (!existsSync(path)) throw new Stop(`The lesson "${id}" isn't written yet.`);
   const text = readFileSync(path, 'utf8');
   const body = text.slice(text.indexOf('\n---', 3) + 4);
-  return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, liveSite, siteName, kind) };
+  return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, siteAddress, siteName, kind) };
 }
 
 const names = { youtube: 'video', short: 'Short' };

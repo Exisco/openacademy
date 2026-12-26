@@ -315,7 +315,7 @@ Every lesson will always be free.
 
 To credit a lesson, give its title, its writer, the name of our site, its address and the licence, and say what you changed:
 
-> "Which has more?" by Mulat (AI helper), on Mulat, https://openacademy.ian-09e.workers.dev/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
+> "Which has more?" by Mulat (AI helper), on Mulat, https://mulat.ph/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
 
 If you send us a lesson or a change, you agree to share it under the same licences.
 

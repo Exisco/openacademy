@@ -24,6 +24,8 @@ describe.each(english)('%s', (page) => {
       const html = language === 'en' ? en : read(`${language}/${page}`);
       expect(html).toContain(`<html lang="${language}">`);
       expect(html).toContain('<script src="/language.js">');
+      // Search engines get one address for a page that also opens at our first one. Those they should skip, such as unreviewed lessons, need none.
+      expect(html.includes(`<link rel="canonical" href="https://mulat.ph${pathIn(language, address(page))}">`)).toBe(!html.includes('<meta name="robots" content="noindex">'));
       for (const each of siteLanguages) {
         const href = pathIn(each, address(page));
         expect(html).toContain(`<a href="${href}" lang="${each}"`);

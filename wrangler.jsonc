@@ -3,6 +3,9 @@
   "name": "openacademy",
   "compatibility_date": "2026-12-17",
   "main": "src/api/worker.ts",
+  // The site's own address, mulat.ph, is set in the dashboard, under the Worker's Settings > Domains & Routes, so don't add "routes" here.
+  // This keeps the first address on too, because old links, video descriptions and marks saved in browsers still use it.
+  "workers_dev": true,
   // Pages are only files, so a page can't fail because our code did. Their headers are in public/_headers.
   "assets": {
     "directory": "./dist",
@@ -15,9 +18,9 @@
   "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
   // Once a day, just after 3 AM in the Philippines, src/api/cleanup.ts deletes old details.
   "triggers": { "crons": ["7 19 * * *"] },
-  // Who our emails come from. Resend's own test address reaches only the person who has the Resend account.
-  // Change it to an address at our domain once Resend has checked that domain.
-  "vars": { "EMAIL_FROM": "Mulat <onboarding@resend.dev>" },
+  // Who our emails come from.
+  // This address works once Resend has checked mulat.ph: see "Open the teacher area" in docs/MAINTAINING.md.
+  "vars": { "EMAIL_FROM": "Mulat <login@mulat.ph>" },
   // Cloudflare builds a preview of each pull request, and refuses to without this. Empty, so a preview has no database and counts nothing.
   "previews": {},
   // Off, because a log entry holds the visitor's internet address and the time, and /what-we-count/ promises we keep neither.

@@ -1,7 +1,7 @@
 # Maintain the live site
 
 > [!IMPORTANT]
-> **For maintainers only.** These steps run the live OpenAcademy site and its YouTube channel. They need accounts and keys that aren't in this repository, so in a fork they stop with an error or ask you to log in. That is expected, and nothing in your copy is broken.
+> **For maintainers only.** These steps run the live Mulat site and its YouTube channel. They need accounts and keys that aren't in this repository, so in a fork they stop with an error or ask you to log in. That is expected, and nothing in your copy is broken.
 >
 > To build the site, change it, or write lessons, you need none of this. Start with the [README](../README.md).
 
@@ -22,7 +22,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | --- | --- |
 | The site's name | `src/config/site.ts` |
 | The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
-| The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
+| The site's address | `siteAddress` in `src/config/address.ts` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
@@ -48,7 +48,7 @@ Do this once. The public pages and the totals fit Cloudflare's free plan.
 5. Choose **Save and Deploy**. The first try stops at the database, because the key that Cloudflare made for these builds can't change databases. Go to **My Profile > API Tokens**, edit that token and add the permission **Account > D1 > Edit**. Then run the build again.
 6. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
 7. On a phone, open an address that doesn't exist, go through a lesson step by step and finish an exam. Then check [the numbers](#lesson-and-exam-numbers).
-8. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
+8. When you have a domain, add it to the same Cloudflare account under **Domains**, and enter Cloudflare's two nameservers where you bought it. Once it is **Active**, open the Worker and add it under **Settings > Domains & Routes > Add > Custom Domain**. Then change `siteAddress` in `src/config/address.ts`. The `workers.dev` address stays on, because `wrangler.jsonc` says so, and old links need it.
 
 After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
 
@@ -85,7 +85,7 @@ The teacher area is on hold, because teachers review lessons on GitHub. If you o
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
 1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
-2. In `wrangler.jsonc`, change `EMAIL_FROM` to an address at that domain, and merge it. With Resend's test address, emails reach only the owner of the Resend account.
+2. Check that `EMAIL_FROM` in `wrangler.jsonc` is an address at that domain. It is `login@mulat.ph` now.
 3. In Resend, create an API key with **Sending access** to that domain only.
 4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
 5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.

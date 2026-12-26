@@ -1,9 +1,8 @@
 // Does what the site itself never can: makes an approver, makes a login link when email doesn't work, or closes an account.
 // It changes the live database through your Cloudflare login (npx wrangler login).
 import { createHash, randomUUID } from 'node:crypto';
+import { siteAddress } from '../src/config/address.ts';
 import { databaseHelp, readEmail, run, start, Stop, take, text } from './database.mjs';
-
-const liveSite = 'https://openacademy.ian-09e.workers.dev';
 
 const help = `npm run accounts -- <command>
 
@@ -12,10 +11,10 @@ const help = `npm run accounts -- <command>
   close <email>                    Show what we keep about someone. Add --yes to delete it all
 
 Options:
-  --site <address>   The site's address, if it isn't ${liveSite}
+  --site <address>   The site's address, if it isn't ${siteAddress}
 ${databaseHelp}`;
 
-const site = take('--site', true) ?? liveSite;
+const site = take('--site', true) ?? siteAddress;
 const sure = take('--yes');
 
 /** The same record as Better Auth makes for a login link, which keeps only a hash of it. */
