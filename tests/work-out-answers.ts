@@ -439,6 +439,91 @@ const solvers: Record<string, Solver> = {
     if (/kapareho/.test(ask)) return pick(choices, (c) => c[0] === words[0][0]);
     return `/${words[0][0]}/`;
   },
+  'tessellation': (ask, choices) => {
+    const [a, b] = wholeNumbers(ask.replace(/\bTwo\b/, '2').replace(/\bThree\b/, '3'));
+    if (/degrees are left open/.test(ask)) return `${360 - a * b}°`;
+    if (/fit exactly around/.test(ask)) return 360 / a;
+    if (/Each angle is/.test(ask)) return pick(choices, (c) => c.startsWith('Yes') === (360 % b === 0) && c.includes(`360 ÷ ${b}`));
+    const [drawn] = picture(ask).slice(1);
+    return /Does this shape tessellate/.test(ask) ? (drawn === 'circle' ? 'No' : 'Yes') : undefined;
+  },
+  'area-by-multiplying': (ask, choices) => {
+    const [kind, rows, inRow] = picture(ask);
+    if (kind === 'tiles') {
+      if (/How many rows/.test(ask)) return rows;
+      if (/length of one row/.test(ask)) return `${inRow} tiles`;
+      return `${rows} × ${inRow} = ${Number(rows) * Number(inRow)}`;
+    }
+    const n = wholeNumbers(ask);
+    if (/Which number sentence/.test(ask)) return `${n[0]} × ${n[1]} = ${n[0] * n[1]}`;
+    if (/Which side gives/.test(ask)) return Math.sqrt(n.at(-1)!);
+    if (/makes a table/.test(ask)) return n.at(-2)! * n.at(-1)!;
+    if (/not\*\* follow/.test(ask)) return pick(choices, (c) => { const [w, l, area] = wholeNumbers(c); return w * l !== area; });
+    if (/more\*\* tiles/.test(ask)) return n[0] * (n[2] - n[1]);
+    if (/one more row/.test(ask)) return `${(n[0] + 1) * n[1]} square tiles`;
+    if (/bigger area/.test(ask)) {
+      const [a, b] = [n[0] * n[1], n[2] * n[2]];
+      return a === b ? 'They are the same' : a > b ? 'Mat A' : 'Mat B';
+    }
+    if (/How wide/.test(ask)) return `${n[1] / n[0]} tiles`;
+    if (/two mats together/.test(ask)) return `${2 * n[0] * n[1]} square tiles`;
+    if (/can you still see/.test(ask)) return n[0] * n[1] - n[2];
+    if (/^A rectangle.*What is its area/.test(ask)) return `${n[0] * n[1]} square tiles`;
+    if (/^A square.*What is its area/.test(ask)) return `${n[0] * n[0]} square tiles`;
+    return undefined;
+  },
+  'words-with-blends': (ask, choices) => {
+    const pattern = (word: string) => [...word].map((letter) => ('aeiou'.includes(letter) ? 'V' : 'C')).join('');
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const words = boldWords(ask);
+    if (/pattern of the word/.test(ask)) return pattern(words[0]);
+    if (/word has the pattern/.test(ask)) return pick(choices, (c) => pattern(c) === words[0]);
+    if (/only words with the pattern|\*\*only\*\* words/.test(ask)) return pick(choices, (c) => c.split(', ').every((word) => pattern(word) === /CV?C+V?C*/.exec(ask.replace(/.*pattern /, ''))![0]));
+    if (/Put the sounds together/.test(ask)) return sounds.join('');
+    if (/Take away the first/.test(ask)) return words[0].slice(1);
+    if (/to the end of/.test(ask)) return /Then change the first sound/.test(ask) ? sounds[0] + words[1].slice(1) + words[0] : words[1] + words[0];
+    if (/Change the first sound/.test(ask)) return sounds[0] + words[0].slice(1);
+    if (/Change the vowel/.test(ask)) return words[0].replace(/[aeiou]/, sounds[0]);
+    if (/blend at the/.test(ask)) return pick(choices, (c) => wordsIn(c).filter((word) => (/start/.test(ask) ? /^(?!th)[^aeiou]{2}/ : /[^aeiou]{2}$/).test(word)).length === 2);
+    return undefined;
+  },
+  'tunog-ng-mga-letra': (ask, choices) => {
+    const inSounds = (letters: string) => letters.toLowerCase().split(' ').map((letter) => `/${letter}/`).join(' ');
+    const [bold] = boldWords(ask);
+    if (picture(ask).length) {
+      const sound = firstSound(/aria-label="(?:1 )?(.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1]);
+      return /Aling letra/.test(ask) ? sound[1] : sound;
+    }
+    if (/^Tingnan/.test(ask)) return inSounds(bold);
+    if (/^Pakinggan/.test(ask)) return pick(choices, (c) => ask.includes(`: ${inSounds(c)}.`));
+    if (/Aling dalawang/.test(ask)) return pick(choices, (c) => (new Set(c.toLowerCase().split(' at ')).size === 1) === /magkapareho/.test(ask));
+    if (/may tunog na/.test(ask)) return /\/(\w)\//.exec(ask)![1];
+    return /nagsisimula/.test(ask) ? pick(choices, (c) => c[0] === bold) : undefined;
+  },
+  'patinig-at-katinig': (ask, choices) => {
+    const soundsOf = (word: string) => word.match(/ng|./g)!;
+    const isVowel = (sound: string) => 'aeiou'.includes(sound);
+    const [word] = boldWords(ask);
+    if (/^Alin ang (patinig|katinig)/.test(ask)) return pick(choices, (c) => isVowel(c.slice(1, -1)) === /patinig/.test(ask));
+    if (/ilang patinig/.test(ask)) return soundsOf(word).filter(isVowel).length;
+    if (/aling mga tunog ang patinig/.test(ask)) return soundsOf(word).filter(isVowel).map((sound) => `/${sound}/`).join(' at ');
+    if (/puro katinig/.test(ask)) return pick(choices, (c) => c.split(' ').every((sound) => !isVowel(sound.slice(1, -1))));
+    if (/nagsisimula sa patinig/.test(ask)) return pick(choices, (c) => isVowel(c[0]) && isVowel(c.at(-1)!));
+    if (/may ayos na/.test(ask)) return pick(choices, (c) => soundsOf(c).map((sound) => (isVowel(sound) ? 'p' : 'k')).join('') === 'pkp');
+    if (/dalawang beses/.test(ask)) return pick(choices, (c) => c.replace(/[^bmp]/g, '').length === 2);
+    if (/Ano ang mga tunog sa/.test(ask)) return soundsOf(word).map((sound) => `/${sound}/`).join(' ');
+    if (/unang tunog ng/.test(ask)) return firstSound(word);
+    return /Palitan ng/.test(ask) ? /\/(\w)\//.exec(ask)![1] + word.slice(1) : undefined;
+  },
+  'ang-bibe-ni-abe': (ask) => {
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const [word] = boldWords(ask);
+    if (/Pagsamahin/.test(ask)) return sounds.join('');
+    if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
+    if (/huling tunog/.test(ask)) return word.slice(0, -1) + sounds[0];
+    if (/Palitan/.test(ask)) return word.replace(sounds[1], sounds[0]);
+    return /Ilang salita/.test(ask) ? wordsIn(/"(.+)"/.exec(ask)![1]).length : undefined;
+  },
 };
 
 export function workOut(plan: string, ask: string, choices: string[]): string | undefined {
