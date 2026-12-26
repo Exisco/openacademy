@@ -1,0 +1,175 @@
+minutes: 10
+materials:
+  en: A plant to look at, a soft toy and a cup
+  fil: Halamang puwedeng tingnan, malambot na laruan at baso
+about:
+  en: "A thirsty plant and a hungry dog: find out what living things need, and care for them gently."
+  fil: "Halamang nauuhaw at asong nagugutom: alamin ang kailangan ng mga may buhay, at alagaan sila nang marahan."
+screens:
+  - kind: cover
+    scene: "day: flower-pot 30, dog 68"
+    tip:
+      en: Sit together. You need a plant to look at, a soft toy and a cup. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng halamang puwedeng tingnan, malambot na laruan at baso. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+  - kind: look
+    scene: "home: child-sad 32, pot-wilted 66"
+    en:
+      - This plant is dry.
+      - It needs *water*.
+    fil:
+      - Tuyo na ang halamang ito.
+      - Kailangan nito ng *tubig*.
+    tip:
+      en: "Point to the leaves. Ask: “How do they look?”"
+      fil: "Ituro ang mga dahon. Itanong: “Ano ang hitsura ng mga ito?”"
+  - kind: look
+    scene: "day: child-watering 32, flower-pot 68"
+    en:
+      - Ana gives it water.
+      - It gets *sun* too.
+    fil:
+      - Diniligan ito ni Ana.
+      - Naaarawan din ito.
+    tip:
+      en: "Say: “Plants need water and sun.” Touch the soil of a real plant. Is it dry or wet?"
+      fil: "Sabihin: “Kailangan ng halaman ang tubig at araw.” Hawakan ang lupa ng isang totoong halaman. Tuyo ba o basa?"
+  - kind: look
+    scene: "home: child-feeding 30, dog 68"
+    en:
+      - Miso is hungry.
+      - Ana gives Miso *food*.
+    fil:
+      - Nagugutom si Miso.
+      - Binigyan ni Ana si Miso ng *pagkain*.
+    tip:
+      en: "Ask: “What do you do when you are hungry?” Say: “Miso needs food and water, like us.”"
+      fil: "Itanong: “Ano ang ginagawa mo kapag nagugutom ka?” Sabihin: “Kailangan ni Miso ang pagkain at tubig, tulad natin.”"
+  - kind: look
+    scene: "home: child-calm 36, dog 62 flip"
+    en:
+      - We are *gentle* with Miso.
+      - Miso feels safe.
+    fil:
+      - "*Marahan* tayo kay Miso."
+      - Panatag si Miso.
+    tip:
+      en: "Stroke your child’s arm softly: “This is gentle.” Say: “We ask a grown-up before we touch a dog or a cat.”"
+      fil: "Haplusin nang marahan ang braso ng bata: “Ganito ang marahan.” Sabihin: “Magtanong muna sa nakatatanda bago humawak ng aso o pusa.”"
+  - kind: play
+    scenes:
+      - "day: child-watering 50 big"
+      - "home: child-feeding 50 big"
+      - "home: dog 50 big"
+    en:
+      - Now you!
+      - Give a plant some *water*.
+      - Give your toy some *food*.
+      - Be *gentle* with your toy.
+    fil:
+      - Ikaw naman!
+      - Bigyan ng *tubig* ang isang halaman.
+      - Bigyan ng *pagkain* ang laruan mo.
+      - Maging *marahan* sa laruan mo.
+    tip:
+      en: Put the screen down and play. Half a cup of water is enough for a small plant. The toy is your child’s pet today.
+      fil: Ibaba ang screen at maglaro. Sapat na ang kalahating baso ng tubig sa maliit na halaman. Ang laruan ang alaga ng bata ngayon.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "day: child-watering 34, pot-sprout 68"
+        en: Ana waters the plant.
+        fil: Nagdidilig ng halaman si Ana.
+      - scene: "home: child-feeding 30, dog 68"
+        en: Ana feeds Miso.
+        fil: Pinapakain ni Ana si Miso.
+  - kind: tap
+    ask:
+      en: The plant is dry. What does it need?
+      fil: Tuyo na ang halaman. Ano ang kailangan nito?
+    right: 1
+    pictures:
+      - scene: "home: ball 50 big"
+        en: This is a ball.
+        fil: Bola ito.
+      - scene: "day: watering-can 50 big"
+        en: This is water for plants.
+        fil: Tubig ito para sa halaman.
+  - kind: tap
+    ask:
+      en: Miso is hungry. What does Miso need?
+      fil: Nagugutom si Miso. Ano ang kailangan ni Miso?
+    right: 2
+    pictures:
+      - scene: "home: ball 50 big"
+        en: This is a ball.
+        fil: Bola ito.
+      - scene: "day: watering-can 50 big"
+        en: This is water for plants.
+        fil: Tubig ito para sa halaman.
+      - scene: "home: bowl-food 50 big"
+        en: This is food.
+        fil: Pagkain ito.
+  - kind: tap
+    ask:
+      en: Which plant is growing well?
+      fil: Aling halaman ang malusog?
+    right: 0
+    pictures:
+      - scene: "day: flower-pot 50 big"
+        en: This plant had water and sun.
+        fil: Nadiligan at naarawan ang halamang ito.
+      - scene: "home: pot-wilted 50 big"
+        en: This plant is dry.
+        fil: Tuyo na ang halamang ito.
+  - kind: say
+    scene: "home: pot-wilted 50 big"
+    en:
+      - What does this plant need?
+      - You tell us!
+    fil:
+      - Ano ang kailangan ng halamang ito?
+      - Ikaw ang magsabi!
+    then:
+      en: The plant needs *water*.
+      fil: Kailangan ng halaman ang *tubig*.
+    tip:
+      en: Wait, and count to five in your head. If your child points to the cup, say the whole sentence and try it together.
+      fil: Maghintay, at magbilang ng lima sa isip. Kung itinuro lang ng bata ang baso, sabihin ang buong pangungusap at sabay ninyong ulitin.
+  - kind: say
+    scene: "home: dog 36, bowl-food 62, bowl-water 82"
+    en:
+      - What does Miso need?
+      - You tell us!
+    fil:
+      - Ano ang kailangan ni Miso?
+      - Ikaw ang magsabi!
+    then:
+      en: Miso needs *food* and *water*.
+      fil: Kailangan ni Miso ang *pagkain* at *tubig*.
+    tip:
+      en: "One of the two is a good start. Then ask: “What else?” Love and play are good answers too."
+      fil: "Magandang simula ang isa sa dalawa. Pagkatapos, itanong: “Ano pa?” Magandang sagot din ang pagmamahal at laro."
+  - kind: done
+    scene: "day: flower-pot 20, child-waving 46, dog 74 flip"
+    en:
+      - You take good care of living things!
+      - Look at your plant again tomorrow.
+    fil:
+      - Mahusay kang mag-alaga ng mga may buhay!
+      - Tingnan mo ulit ang halaman mo bukas.
+signs:
+  en:
+    - Shows how to water a plant or feed a pet
+    - Finds what a plant or an animal needs
+    - Says one thing that living things need, in any language
+  fil:
+    - Naipapakita kung paano magdilig o magpakain ng alaga
+    - Nahahanap ang kailangan ng halaman o hayop
+    - Nakapagsasabi ng isang kailangan ng mga may buhay, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, water a plant together tomorrow and play again. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magdilig kayo ng halaman bukas at maglaro ulit. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

@@ -402,8 +402,10 @@ Each page is a place in the school.
 - **Things work:** a door, poster, book or blackboard is always a real link with its name and lesson count written on it. Decoration (the window, bell, gecko, plant and broom) is hidden from screen readers and never carries meaning.
 - **The corridor:** the home page. One door for each grade, taller from grade to grade. On phones and tablets the corridor becomes a building, with two or four doors on each floor. A door swings open under a mouse or keyboard focus, and stays still for people who ask for less motion.
 - **Rooms of Grades 1 to 4** (`GradeRoom.astro`): the blackboard shows one lesson and a Start button. Four subjects hang on the wall, and the others lie on the desk with the exams. Grades 1 and 2 have their name on bunting, tilted posters, a plant and a broom. Grades 3 and 4 have a plain sign and straight posters.
+- **The Kinder room** (`src/pages/kinder.astro`): like Grades 1 and 2, but each poster is a group of picture books, and the cards below show each book's cover.
 - **Rooms of Grades 5 and 6** (`StudyRoom.astro`): the board lists the first lesson of each subject, and every subject is a book on a shelf. The letters are the site's own.
 - **A new subject** needs a colour in `subject-looks.ts`, and a drawing in `ClassroomArt.astro` if a room of Grades 1 to 4 has it.
+- **Picture books** (`src/styles/kindergarten.css`): on the page, every screen is a white card, and the cards print two to a row. Start opens one screen at a time over the whole window, on the Kinder room's mint wall: the pictures, one or two lines in large Andika, then a white note for the grown-up. Back, Hear it and Next stay on a green ledge at the bottom, 64 pixels high. A picture that was tapped gets a yellow edge, and the right one a green edge and a tick. Nothing is ever red.
 - **Type:** Grandstander 800 for signs, and Andika for what children up to Grade 4 read in a room. Grandstander is self-hosted and covers basic Latin only.
 - **Contrast:** 4.5:1 for text everywhere, or 3:1 when large.
 

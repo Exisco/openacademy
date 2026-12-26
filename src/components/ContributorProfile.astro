@@ -3,7 +3,7 @@
 import { byOneTeacher, countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
 import { speak } from '../config/language';
 import { getLevel } from '../curriculum/levels';
-import { subjectIn } from '../curriculum/names';
+import { areaIn } from '../curriculum/names';
 interface Props { profile: Profile; all: string }
 const { profile: { person, wrote, reviewed, helped }, all } = Astro.props;
 const { language, to, say } = speak(Astro.url);
@@ -48,7 +48,7 @@ const words = say({
     },
   },
 });
-const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${subjectIn(language, work.subject).name}${work.kind === 'exam' ? words.exam : ''}`;
+const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${areaIn(language, work.level, work.subject)}${work.kind === 'exam' ? words.exam : ''}`;
 const aiUse = { none: '', assisted: words.assisted, drafted: words.draftedByAi };
 const sections = [
   {

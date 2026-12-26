@@ -38,7 +38,8 @@ export function openSlots({ lists, pairs, written }: { lists: SubjectCompetencie
       textLanguage: ['filipino', 'makabansa', 'epp'].includes(p.subject) ? 'fil' : 'en',
     }));
   const covered = new Set(Object.values(pairs));
-  const open = lists.flatMap((list) => list.competencies.filter((c) => !covered.has(c.id)).map((c): Slot => {
+  // Kindergarten lessons are picture books, which need drawings and recordings.
+  const open = lists.filter((list) => list.level !== 'kinder').flatMap((list) => list.competencies.filter((c) => !covered.has(c.id)).map((c): Slot => {
     const subject = getSubject(subjectHere(list.subject)).id;
     return { code: c.id, level: list.level, subject, language: taughtIn(subject), term: c.term, text: c.text + inLines(c.parts), textLanguage: c.language ?? list.language };
   }));

@@ -43,6 +43,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Science ideas inside Grade 1 and 2 lessons, before Science is a subject | `scienceIdeas` in `src/curriculum/catalogue.ts` |
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
+| Kindergarten: the plan, what a picture book's file holds, and the player | `src/kindergarten/`, books in `src/content/kindergarten/`, recordings in `public/voice/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
@@ -74,7 +75,7 @@ New lessons and exams follow [five teaching principles](docs/TEACHING-PRINCIPLES
 
 ### Write the next lessons
 
-The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first. Either way, the grade with the fewest lessons goes first.
+The goal is a lesson and an exam for every DepEd competency. `npm run next-lessons` shows what to write next, one per subject and one for Kindergarten, and how many competencies each subject has left. `npm run next-lessons -- 2` shows two per subject. Lessons already in the plan come first. Either way, the grade with the fewest lessons goes first.
 
 A competency counts as covered once it has one lesson. Some are broad and need more than one, so check the long ones again at the end.
 
@@ -139,6 +140,23 @@ night: child-scared 25, bear-shadow 70
 A tiny book for letter sounds uses only the sounds that its aim and the lessons before it name. Lessons to listen to, in Grade 1, are read aloud by an adult or the Listen button, so their questions are about the story and not about reading English.
 
 For a long work, such as a novel, retell a scene of one or two pages that makes sense without the rest. `src/curriculum/full-books.ts` holds the links to the full books, and the lesson page shows them to parents and teachers.
+
+### Kindergarten
+
+A Kindergarten lesson is a picture book that a grown-up and a child go through together, in English and Filipino. There is nothing the child has to read, and there are no marks and no exam. `src/kindergarten/plan.ts` lists the 40 books and the DepEd goals each one teaches. A book is written once it has a file in `src/content/kindergarten/`, named by its id. `where-is-miso.yaml` is a good one to copy. `src/kindergarten/format.ts` has the rules.
+
+A book has about 12 screens:
+
+1. `cover`: the title, and what the grown-up should have ready.
+2. `look`: one picture and one or two short sentences. Put stars around the word that the lesson is about: `Miso is *in* the box.`
+3. `play`: a game away from the screen, with things from any home. Half the lesson is play.
+4. `tap`: two or three pictures, and the child finds one. `right` is its place, counted from 0. Every picture says what it shows, so a different tap teaches something too. Only one may fit the question. Without `ask`, the child hears what the right one shows.
+5. `say`: the child answers aloud, and `then` is one good answer.
+6. `done`: something to do next.
+
+`signs` says what the grown-up can look for. `tip` is what they can say or do on that screen. Pictures come from `src/lessons/scenes.ts`, as in [Reading and Literature](#reading-and-literature).
+
+Every English line has a recording, because a device's own voice differs from one to the next. [Record the new lines](docs/MAINTAINING.md#record-the-kindergarten-voice) after you change any words, or `npm test` fails. Filipino is read by the device if it has a Filipino voice. If not, the grown-up reads it aloud.
 
 ### Add a video to a lesson
 
@@ -228,9 +246,9 @@ When a pull request adds or changes a lesson or exam, four AI agents read it bef
 3. One checks competency, age fit, language and cultural sensitivity.
 4. The approver looks again at everything the others say must be fixed, and drops what is mistaken.
 
-The first three can't see each other's answers, and none of them sees how the lesson was written. The first runs on Claude Sonnet and the others on Claude Opus. To run them all on one model, set `LESSON_CHECK_MODEL`. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
+The first three can't see each other's answers, and none of them sees how the lesson was written. The first runs on Claude Sonnet and the others on Claude Opus. To run them all on one model, set `LESSON_CHECK_MODEL`. A Kindergarten lesson has no exam, so the first has nothing to do there. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
 
-The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. A new push is checked again, and only changed lessons are read again. A person still merges.
+The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. Drawings and recordings count as such, because the AI can't see or hear them. A new push is checked again, and only changed lessons are read again. A person still merges.
 
 It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "ready for a teacher's review", and no AI may be added to a lesson's `reviewers`.
 

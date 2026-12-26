@@ -1,0 +1,183 @@
+minutes: 10
+materials:
+  en: Room to move
+  fil: Lugar na puwedeng gumalaw
+about:
+  en: "Clap, jump, reach, look and listen: a moving game about hands, feet, arms, eyes and ears."
+  fil: "Pumalakpak, tumalon, umabot, tumingin at makinig: isang larong may galaw tungkol sa kamay, paa, braso, mata at tainga."
+screens:
+  - kind: cover
+    scene: "day: child-jumping 50"
+    tip:
+      en: Stand up together, with room to move. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Tumayo kayo sa lugar na puwedeng gumalaw. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+  - kind: look
+    scene: "home: child-clapping 50"
+    en:
+      - These are my *hands*.
+      - My hands can clap.
+    fil:
+      - Ito ang mga *kamay* ko.
+      - Kayang pumalakpak ng mga kamay ko.
+    tip:
+      en: "Clap together. Ask: “What else can your hands do?”"
+      fil: "Sabay kayong pumalakpak. Itanong: “Ano pa ang kaya ng mga kamay mo?”"
+  - kind: look
+    scene: "day: child-jumping 50"
+    en:
+      - These are my *feet*.
+      - My feet can jump.
+    fil:
+      - Ito ang mga *paa* ko.
+      - Kayang tumalon ng mga paa ko.
+    tip:
+      en: Point to your feet and say “feet”. Then your child points to theirs.
+      fil: Ituro ang mga paa mo at sabihin ang “paa”. Pagkatapos, ituturo naman ng bata ang sa kaniya.
+  - kind: look
+    scene: "home: child-reaching 50"
+    en:
+      - These are my *arms*.
+      - My arms can reach up.
+    fil:
+      - Ito ang mga *braso* ko.
+      - Kayang umabot sa itaas ng mga braso ko.
+    tip:
+      en: Stretch up high together. Then put your arms around each other.
+      fil: Sabay na iunat ang mga braso pataas. Pagkatapos, magyakapan kayo.
+  - kind: look
+    scene: "home: child-looking 50"
+    en:
+      - These are my *eyes*.
+      - My eyes can see.
+    fil:
+      - Ito ang mga *mata* ko.
+      - Nakakakita ang mga mata ko.
+    tip:
+      en: "Ask: “What can you see that is yellow?”"
+      fil: "Itanong: “Ano ang nakikita mong kulay dilaw?”"
+  - kind: look
+    scene: "home: child-listening 50"
+    en:
+      - These are my *ears*.
+      - My ears can hear.
+    fil:
+      - Ito ang mga *tainga* ko.
+      - Nakaririnig ang mga tainga ko.
+    tip:
+      en: "Be quiet together for a moment. Ask: “What can you hear?”"
+      fil: "Tumahimik kayo sandali. Itanong: “Ano ang naririnig mo?”"
+  - kind: play
+    scenes:
+      - "plain: child-clapping 50 big"
+      - "plain: child-jumping 50 big"
+      - "plain: child-reaching 50 big"
+    en:
+      - Now you!
+      - Clap your *hands*.
+      - Jump with your *feet*.
+      - Reach up with your *arms*.
+    fil:
+      - Ikaw naman!
+      - Ipalakpak ang mga *kamay*.
+      - Tumalon gamit ang mga *paa*.
+      - Iunat pataas ang mga *braso*.
+    tip:
+      en: Put the screen down and play. You call a move, and your child does it. Then swap. Every body moves in its own way, so let your child choose how.
+      fil: Ibaba ang screen at maglaro. Ikaw ang magsasabi ng galaw, at gagawin ito ng bata. Pagkatapos, magpalit kayo. May sariling paraan ng paggalaw ang bawat katawan, kaya hayaang pumili ang bata.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "plain: child-clapping 50 big"
+        en: My hands can clap.
+        fil: Kayang pumalakpak ng mga kamay ko.
+      - scene: "plain: child-jumping 50 big"
+        en: My feet can jump.
+        fil: Kayang tumalon ng mga paa ko.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "plain: child-reaching 50 big"
+        en: My arms can reach up.
+        fil: Kayang umabot sa itaas ng mga braso ko.
+      - scene: "plain: child-clapping 50 big"
+        en: My hands can clap.
+        fil: Kayang pumalakpak ng mga kamay ko.
+      - scene: "plain: child-jumping 50 big"
+        en: My feet can jump.
+        fil: Kayang tumalon ng mga paa ko.
+  - kind: tap
+    ask:
+      en: Who is listening?
+      fil: Sino ang nakikinig?
+    right: 1
+    pictures:
+      - scene: "plain: child-looking 50 big"
+        en: My eyes can see.
+        fil: Nakakakita ang mga mata ko.
+      - scene: "plain: child-listening 50 big"
+        en: My ears can hear.
+        fil: Nakaririnig ang mga tainga ko.
+  - kind: tap
+    ask:
+      en: Who is looking for something?
+      fil: Sino ang may hinahanap ng tingin?
+    right: 0
+    pictures:
+      - scene: "plain: child-looking 50 big"
+        en: My eyes can see.
+        fil: Nakakakita ang mga mata ko.
+      - scene: "plain: child-listening 50 big"
+        en: My ears can hear.
+        fil: Nakaririnig ang mga tainga ko.
+  - kind: play
+    scenes:
+      - "day: child-one-foot 50"
+    en:
+      - Stand on one *foot*.
+      - "Count: one, two, three!"
+    fil:
+      - Tumayo sa isang *paa*.
+      - "Bumilang: isa, dalawa, tatlo!"
+    tip:
+      en: Hold your child’s hand if they want. Then try the other foot.
+      fil: Hawakan ang kamay ng bata kung gusto niya. Pagkatapos, subukan ang kabilang paa.
+  - kind: say
+    scene: "home: child-clapping 50"
+    en:
+      - What can your hands do?
+      - You tell us!
+    fil:
+      - Ano ang kaya ng mga kamay mo?
+      - Ikaw ang magsabi!
+    then:
+      en: My *hands* can clap.
+      fil: Kayang pumalakpak ng mga *kamay* ko.
+    tip:
+      en: "Wave, wash, draw, hold: there are many good answers. Say your child’s answer back as a whole sentence."
+      fil: "Kumaway, maghugas, magguhit, humawak: maraming magandang sagot. Ulitin ang sagot ng bata bilang buong pangungusap."
+  - kind: done
+    scene: "day: child-jumping 34, child-reaching 68"
+    en:
+      - Your body can do so much!
+      - Show someone how you move.
+      - Then give yourself a big hug.
+    fil:
+      - Ang dami mong kayang gawin!
+      - Ipakita sa iba kung paano ka gumalaw.
+      - Pagkatapos, yakapin mo ang sarili mo.
+signs:
+  en:
+    - Points to hands, feet, arms, eyes or ears when you name them
+    - Finds the right picture
+    - Tells or shows what one part can do
+  fil:
+    - Naituturo ang kamay, paa, braso, mata o tainga kapag sinabi mo
+    - Nahahanap ang tamang larawan
+    - Nasasabi o naipapakita ang kaya ng isang bahagi
+after:
+  en: If two of these come easily, go on to a new lesson. If not, name the parts at bath time and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga bahagi habang naliligo at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

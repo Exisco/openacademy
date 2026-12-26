@@ -3,6 +3,7 @@
 //   npm run check:lessons                          what differs from origin/main
 //   npm run check:lessons -- --base HEAD^1         what differs from another commit
 //   npm run check:lessons -- grade-1/mathematics/count-to-100    these ones, changed or not
+//   npm run check:lessons -- kindergarten/count-to-3             a Kindergarten lesson
 //   npm run check:lessons -- --by-hand             write the prompts to files instead of asking Claude Code
 //
 // Every question and answer is kept in .lesson-check/ under a name made from the question, so a lesson that
@@ -14,6 +15,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
+import { getPictureBook } from '../src/kindergarten/plan.ts';
+import { lists } from './curriculum.mjs';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict } from '../src/review/ai-check.ts';
 
 const { values, positionals } = parseArgs({
@@ -27,7 +30,7 @@ const modelFor = (checker) => process.env.LESSON_CHECK_MODEL || (checker === 'an
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
 /** Deleted files are changes too, but there is nothing left to check in them. */
 const changed = positionals.length
-  ? positionals.flatMap((id) => [`src/content/lessons/${id}.md`, `src/content/exams/${id}.yaml`].filter(existsSync))
+  ? positionals.flatMap((id) => [`src/content/lessons/${id}.md`, `src/content/exams/${id}.yaml`, `src/content/${id}.yaml`].filter(existsSync))
   : [...new Set([...git('diff', '--name-only', '--no-renames', '--merge-base', values.base), ...git('ls-files', '--others', '--exclude-standard')])];
 if (positionals.length && unitIds(changed).length !== new Set(positionals).size) throw new Error('Name each lesson like grade-1/mathematics/count-to-100');
 
@@ -36,6 +39,11 @@ for (const old of ['event', 'report.md']) rmSync(`${folder}/${old}`, { force: tr
 
 const read = (path) => ({ path, text: readFileSync(path, 'utf8') });
 function load(id) {
+  if (id.startsWith('kindergarten/')) {
+    const plan = getPictureBook(id.split('/')[1]);
+    const goals = lists.filter((l) => l.level === 'kinder').flatMap((l) => l.competencies);
+    return { id, plans: [], book: { ...plan, goalTexts: plan.goals.map((goal) => goals.find((c) => c.id === goal).text) }, lessons: [read(`src/content/${id}.yaml`)] };
+  }
   const lesson = `src/content/lessons/${id}.md`;
   const examPath = `src/content/exams/${id}.yaml`;
   const exam = existsSync(examPath) ? { ...read(examPath), data: parse(readFileSync(examPath, 'utf8')) } : undefined;
@@ -116,11 +124,11 @@ function before(path) {
   }
 }
 const worthReading = positionals.length ? changed : changed.filter((path) => {
-  if (!/^src\/content\/(lessons|exams)\//.test(path) || !existsSync(path)) return true;
+  if (!/^src\/content\/(lessons|exams|kindergarten)\//.test(path) || !existsSync(path)) return true;
   const old = before(path);
   return old === undefined || !saysTheSame(old, readFileSync(path, 'utf8'));
 });
-const ids = unitIds(worthReading).filter((id) => existsSync(`src/content/lessons/${id}.md`) || existsSync(`src/content/exams/${id}.yaml`));
+const ids = unitIds(worthReading).filter((id) => ['lessons', 'exams', '.'].some((place) => existsSync(`src/content/${place}/${id}.${place === 'lessons' ? 'md' : 'yaml'}`)));
 const save = (event, body) => {
   writeFileSync(`${folder}/event`, event);
   writeFileSync(`${folder}/report.md`, body);

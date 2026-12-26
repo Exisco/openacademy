@@ -1,5 +1,5 @@
 ---
-/** Foot of every page: the name, a number block for each open grade, and the links for teachers and about the project. */
+/** Foot of every page: the name, a block for each open grade, and the links for teachers and about the project. */
 import { speak } from '../config/language';
 import { repository, site } from '../config/site';
 import { levels } from '../curriculum/levels';
@@ -69,7 +69,7 @@ const groups = [
       <div>
         <h2>{words.grades}</h2>
         <ul class="foot-blocks">
-          {grades.map(({ id, name }) => <li><a href={to(`/${id}/`)} aria-label={name} style={`background:${gradeColours[id]}`}>{name.replace(/^\D+/, '')}</a></li>)}
+          {grades.map(({ id, name }) => <li><a href={to(`/${id}/`)} aria-label={name} style={`background:${gradeColours[id]}`}>{name.match(/\d+/)?.[0] ?? name[0]}</a></li>)}
         </ul>
       </div>
       {groups.map(({ title, links }) => (

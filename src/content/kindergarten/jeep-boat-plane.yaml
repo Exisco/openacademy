@@ -1,0 +1,175 @@
+minutes: 10
+materials:
+  en: Room to move
+  fil: Lugar na puwedeng gumalaw
+about:
+  en: Ride a jeep, a tricycle, a boat and a plane, and find out which go on the road, on the water and in the sky.
+  fil: Sumakay sa jeep, traysikel, bangka at eroplano, at alamin kung alin ang dumadaan sa kalsada, sa tubig at sa langit.
+screens:
+  - kind: cover
+    scene: "road: jeep 50 8"
+    tip:
+      en: Sit together. You need room to move. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng lugar na puwedeng gumalaw. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+  - kind: look
+    scene: "road: jeep 50 8"
+    en:
+      - This is a *jeep*.
+      - It goes on the road.
+    fil:
+      - Ito ang *jeep*.
+      - Dumadaan ito sa kalsada.
+    tip:
+      en: "Ask: “Where would you like to go by jeep?”"
+      fil: "Itanong: “Saan mo gustong pumunta sakay ng jeep?”"
+  - kind: look
+    scene: "road: tricycle 50 8"
+    en:
+      - This is a *tricycle*.
+      - It goes on the road too.
+    fil:
+      - Ito ang *traysikel*.
+      - Dumadaan din ito sa kalsada.
+    tip:
+      en: "Say: “We hold on and stay seated.” Show how you hold on."
+      fil: "Sabihin: “Humawak at manatiling nakaupo.” Ipakita kung paano humawak."
+  - kind: look
+    scene: "sea: boat 50 6"
+    en:
+      - This is a *boat*.
+      - It goes on the water.
+    fil:
+      - Ito ang *bangka*.
+      - Dumadaan ito sa tubig.
+    tip:
+      en: Rock slowly from side to side together, like a boat on small waves.
+      fil: Sabay na umugoy nang dahan-dahan, parang bangka sa maliliit na alon.
+  - kind: look
+    scene: "sky: plane 50 50"
+    en:
+      - This is a *plane*.
+      - It flies in the sky.
+    fil:
+      - Ito ang *eroplano*.
+      - Lumilipad ito sa langit.
+    tip:
+      en: "Ask: “Have you seen a plane in the sky? What did it sound like?”"
+      fil: "Itanong: “Nakakita ka na ba ng eroplano sa langit? Ano ang tunog nito?”"
+  - kind: play
+    scenes:
+      - "road: jeep 50 8"
+      - "sea: boat 50 6"
+      - "sky: plane 50 50"
+    en:
+      - Now you!
+      - Drive like a *jeep*. Beep, beep!
+      - Row like a *boat*.
+      - Fly like a *plane*.
+    fil:
+      - Ikaw naman!
+      - Umandar na parang *jeep*. Bip, bip!
+      - Sumagwan na parang nasa *bangka*.
+      - Lumipad na parang *eroplano*.
+    tip:
+      en: Put the screen down and play. You call “road”, “water” or “sky”, and your child moves like something that goes there. Then swap.
+      fil: Ibaba ang screen at maglaro. Sabihin ang “kalsada”, “tubig” o “langit”, at gagalaw ang bata na parang sasakyang dumadaan doon. Pagkatapos, magpalit kayo.
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "road: jeep 50 8"
+        en: The jeep goes on the road.
+        fil: Dumadaan sa kalsada ang jeep.
+      - scene: "sea: boat 50 6"
+        en: The boat goes on the water.
+        fil: Dumadaan sa tubig ang bangka.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "sky: plane 50 50"
+        en: The plane flies in the sky.
+        fil: Lumilipad sa langit ang eroplano.
+      - scene: "road: tricycle 50 8"
+        en: The tricycle goes on the road.
+        fil: Dumadaan sa kalsada ang traysikel.
+  - kind: tap
+    ask:
+      en: Which one goes on the road?
+      fil: Alin ang dumadaan sa kalsada?
+    right: 2
+    pictures:
+      - scene: "sky: plane 50 50"
+        en: The plane flies in the sky.
+        fil: Lumilipad sa langit ang eroplano.
+      - scene: "sea: boat 50 6"
+        en: The boat goes on the water.
+        fil: Dumadaan sa tubig ang bangka.
+      - scene: "road: jeep 50 8"
+        en: The jeep goes on the road.
+        fil: Dumadaan sa kalsada ang jeep.
+  - kind: tap
+    ask:
+      en: We want to go to a small island. Which one takes us across the water?
+      fil: Gusto nating pumunta sa maliit na isla. Alin ang magtatawid sa atin sa tubig?
+    right: 1
+    pictures:
+      - scene: "road: jeep 50 8"
+        en: The jeep goes on the road.
+        fil: Dumadaan sa kalsada ang jeep.
+      - scene: "sea: boat 50 6"
+        en: The boat goes on the water.
+        fil: Dumadaan sa tubig ang bangka.
+      - scene: "road: tricycle 50 8"
+        en: The tricycle goes on the road.
+        fil: Dumadaan sa kalsada ang traysikel.
+  - kind: say
+    scene: "sky: plane 50 50"
+    en:
+      - What is this?
+      - Where does it go?
+    fil:
+      - Ano ito?
+      - Saan ito dumadaan?
+    then:
+      en: This is a *plane*. It flies in the sky.
+      fil: Ito ang *eroplano*. Lumilipad ito sa langit.
+    tip:
+      en: Wait, and count to five in your head. Pointing up is a good start. Say the whole sentence together.
+      fil: Maghintay, at magbilang ng lima sa isip. Magandang simula ang pagturo sa itaas. Sabay ninyong sabihin ang buong pangungusap.
+  - kind: say
+    scene: "road: tricycle 50 8"
+    en:
+      - What do you like to ride?
+      - You tell us!
+    fil:
+      - Ano ang gusto mong sakyan?
+      - Ikaw ang magsabi!
+    then:
+      en: "You can say: “I like to ride a *tricycle*.”"
+      fil: "Puwede mong sabihin: “Gusto kong sumakay sa *traysikel*.”"
+    tip:
+      en: "Every answer is right. Ask: “Does it go on the road, on the water or in the sky?”"
+      fil: "Tama ang bawat sagot. Itanong: “Dumadaan ba ito sa kalsada, sa tubig o sa langit?”"
+  - kind: done
+    scene: "road: child-waving 14, jeep 62 8"
+    en:
+      - You went on the road, on the water and in the sky!
+      - Look for a jeep or a tricycle outside.
+    fil:
+      - Nakarating ka sa kalsada, sa tubig at sa langit!
+      - Maghanap ng jeep o traysikel sa labas.
+signs:
+  en:
+    - Moves like a jeep, a boat or a plane
+    - Finds what goes on the road, on the water or in the sky
+    - Names one thing people ride, in any language
+  fil:
+    - Gumagalaw na parang jeep, bangka o eroplano
+    - Nahahanap ang dumadaan sa kalsada, sa tubig o sa langit
+    - Nakapagsasabi ng isang sinasakyan, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, name what goes past your home, and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga dumadaan sa tapat ng bahay, at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

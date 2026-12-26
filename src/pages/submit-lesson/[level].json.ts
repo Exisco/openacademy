@@ -2,14 +2,14 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getLessons } from '../../lessons/library';
 import { competencyLists, lessonCompetencies } from '../../curriculum/competencies';
-import { levels } from '../../curriculum/levels';
+import { gradeLevels } from '../../curriculum/levels';
 import { promptFor } from '../../submit/prompt';
 import { openSlots, type Slot } from '../../submit/slots';
 
 /** `message` has these marks where the chosen lesson goes. */
 export interface Choices { slots: Pick<Slot, 'code' | 'subject' | 'title' | 'term' | 'text' | 'textLanguage'>[]; messages: Record<string, { planned: string; open: string }> }
 
-export const getStaticPaths = (() => levels.filter((l) => l.open).map(({ id }) => ({ params: { level: id } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (() => gradeLevels.map(({ id }) => ({ params: { level: id } }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute = async ({ params }) => {
   const written = new Set((await getLessons()).map((l) => l.plan.id));

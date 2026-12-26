@@ -2,6 +2,7 @@
  * Names from the lesson plan in the site's language. Lesson and topic titles are not here:
  * they stay in the language the lesson is taught in.
  */
+import { getGroup } from '../kindergarten/plan.ts';
 import { basisOf, getSubject, scienceIdeas, type PlannedLesson, type Subject } from './catalogue';
 import { getLevel, languageNames, type Language, type Level, type SiteLanguage } from './levels';
 
@@ -102,10 +103,15 @@ const fullNames: Record<string, string> = {
   gmrc: getSubject('life-skills').officialName!,
   epp: getSubject('epp').officialName!,
   tle: getSubject('tle').officialName!,
+  // DepEd's list for Kindergarten isn't split into subjects.
+  kindergarten: 'Kindergarten',
 };
 
 /** A subject's name on the competency pages, which follow DepEd's subjects and not ours. */
 export const competencySubjectIn = (language: SiteLanguage, id: string): string => fullNames[id] ?? subjectIn(language, id).name;
+
+/** The subject of a grade's lesson, or the group that a Kindergarten lesson is in. */
+export const areaIn = (language: SiteLanguage, level: string, id: string): string => (level === 'kinder' ? getGroup(id).name[language] : subjectIn(language, id).name);
 
 export const groupIn = (language: SiteLanguage, group: string) => translated(groups, language, group, group);
 

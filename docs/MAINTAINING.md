@@ -289,6 +289,15 @@ Videos go only to the channel whose id is `channelId` in `src/lessons/video-uplo
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
 
+## Record the Kindergarten voice
+
+Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a recording in `public/voice/`, named after its words. The voice is Kokoro, which is free (Apache 2.0) and runs on your computer. You need Python, `ffmpeg` and about 120 MB.
+
+1. Run `pip install kokoro-onnx soundfile`.
+2. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from [its release page](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into one folder.
+3. Run `npm run kindergarten-voice -- <folder>`. It records only new lines, about one every two seconds, and deletes recordings that no lesson uses. `npm run kindergarten-voice -- --check` only says what is missing.
+4. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again.
+
 ## The videos for teachers
 
 Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. A third, on `/submit-lesson/`, shows how to send a lesson. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):

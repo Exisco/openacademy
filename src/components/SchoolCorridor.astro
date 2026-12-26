@@ -4,6 +4,7 @@ import '../styles/classroom.css';
 import ClassroomArt from './ClassroomArt.astro';
 import { speak } from '../config/language';
 import { levels } from '../curriculum/levels';
+import { getPictureBooks } from '../kindergarten/library';
 import { getLessons } from '../lessons/library';
 import { objectAlone } from '../lessons/pictures';
 import { gradeColours, gradeDoors } from './subject-looks';
@@ -24,13 +25,14 @@ const words = say({
   },
 });
 const lessons = await getLessons();
+const books = await getPictureBooks();
 const all = levels.map((level, step) => {
   const [thing, fill] = gradeDoors[level.id];
   const [, word, number] = level.name.match(/^(.*?)(?: (\d+))?$/)!;
   return {
     ...level, step, word, number, picture: objectAlone(thing),
     style: `--door: ${gradeColours[level.id]}; --picture-fill: ${fill}`,
-    count: level.open ? words.count(lessons.filter((l) => l.plan.level === level.id).length) : words.later,
+    count: level.open ? words.count(level.id === 'kinder' ? books.length : lessons.filter((l) => l.plan.level === level.id).length) : words.later,
   };
 });
 ---

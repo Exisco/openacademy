@@ -1,0 +1,162 @@
+minutes: 10
+materials:
+  en: A soft toy, a box, and a table or chair
+  fil: Malambot na laruan, kahon, at mesa o upuan
+about:
+  en: A picture story and a hiding game about in, on and under, with Miso the dog.
+  fil: Kuwentong may larawan at larong taguan tungkol sa loob, ibabaw at ilalim, kasama ang asong si Miso.
+screens:
+  - kind: cover
+    scene: "home: box-back 50, dog 50 12, box-front 50, child-waving 17"
+    tip:
+      en: Sit together. You need a soft toy, a box or basin, and a table or chair. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng malambot na laruan, kahon o palanggana, at mesa o upuan. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+  - kind: look
+    scene: "home: child-waving 28, dog 62"
+    en:
+      - This is Miso.
+      - Miso likes to hide.
+    fil:
+      - Ito si Miso.
+      - Mahilig magtago si Miso.
+    tip:
+      en: "Ask: “Where do you like to hide?” Let your child tell you or show you."
+      fil: "Itanong: “Saan mo gustong magtago?” Hayaang sabihin o ipakita ng bata."
+  - kind: look
+    scene: "home: box-back 50, dog 50 12, box-front 50"
+    en:
+      - Miso is *in* the box.
+    fil:
+      - Nasa *loob* ng kahon si Miso.
+    tip:
+      en: "Point to Miso. Say it together: “In the box.”"
+      fil: "Ituro si Miso. Sabay ninyong sabihin: “Nasa loob ng kahon.”"
+  - kind: look
+    scene: "home: box-closed 50, dog 50 28"
+    en:
+      - Miso is *on* the box.
+    fil:
+      - Nasa *ibabaw* ng kahon si Miso.
+    tip:
+      en: "Put your hand on your head. Say: “My hand is on my head.” Now your child tries."
+      fil: "Ipatong ang kamay sa ulo. Sabihin: “Nasa ibabaw ng ulo ang kamay ko.” Ang bata naman."
+  - kind: look
+    scene: "home: table 50, dog 50"
+    en:
+      - Miso is *under* the table.
+    fil:
+      - Nasa *ilalim* ng mesa si Miso.
+    tip:
+      en: "Ask: “What is under our table?” Look together."
+      fil: "Itanong: “Ano ang nasa ilalim ng mesa natin?” Tingnan ninyo."
+  - kind: play
+    scenes:
+      - "home: box-back 50 big, ball 50 26 big, box-front 50 big"
+      - "home: box-closed 50 big, ball 50 41 big"
+      - "home: table 50, ball 50 big"
+    en:
+      - Now you!
+      - Put your toy *in* the box.
+      - Put it *on* the box.
+      - Put it *under* the table.
+    fil:
+      - Ikaw naman!
+      - Ilagay ang laruan sa *loob* ng kahon.
+      - Ilagay sa *ibabaw* ng kahon.
+      - Ilagay sa *ilalim* ng mesa.
+    tip:
+      en: "Put the screen down and play. You say where, and your child moves the toy. Then swap: your child says where. If the toy lands somewhere else, name it: “That’s on. Let’s try in.”"
+      fil: "Ibaba ang screen at maglaro. Ikaw ang magsasabi kung saan, at ililipat ng bata ang laruan. Pagkatapos, magpalit kayo. Kung sa iba niya nailagay, sabihin kung nasaan: “Nasa ibabaw iyan. Subukan natin sa loob.”"
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "home: table 50, dog 50 42"
+        en: Miso is on the table.
+        fil: Nasa ibabaw ng mesa si Miso.
+      - scene: "home: table 50, dog 50"
+        en: Miso is under the table.
+        fil: Nasa ilalim ng mesa si Miso.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "home: box-back 50, dog 50 12, box-front 50"
+        en: Miso is in the box.
+        fil: Nasa loob ng kahon si Miso.
+      - scene: "home: box-closed 50, dog 50 28"
+        en: Miso is on the box.
+        fil: Nasa ibabaw ng kahon si Miso.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "home: chair-back 50, dog 50 32, chair 50"
+        en: Miso is on the chair.
+        fil: Nasa ibabaw ng upuan si Miso.
+      - scene: "home: chair-back 50, chair 50, dog-lying 50"
+        en: Miso is under the chair.
+        fil: Nasa ilalim ng upuan si Miso.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "home: box-back 50, dog 50 12, box-front 50"
+        en: Miso is in the box.
+        fil: Nasa loob ng kahon si Miso.
+      - scene: "home: table 50, dog 50 42"
+        en: Miso is on the table.
+        fil: Nasa ibabaw ng mesa si Miso.
+      - scene: "home: chair-back 50, chair 50, dog-lying 50"
+        en: Miso is under the chair.
+        fil: Nasa ilalim ng upuan si Miso.
+  - kind: say
+    scene: "home: table 50, dog 50 42"
+    en:
+      - Where is Miso?
+      - You tell us!
+    fil:
+      - Nasaan si Miso?
+      - Ikaw ang magsabi!
+    then:
+      en: Miso is *on* the table.
+      fil: Nasa *ibabaw* ng mesa si Miso.
+    tip:
+      en: Wait, and count to five in your head. If your child points, say the whole sentence and try it together.
+      fil: Maghintay, at magbilang ng lima sa isip. Kung itinuro lang ng bata, sabihin ang buong pangungusap at sabay ninyong ulitin.
+  - kind: say
+    scene: "home: child-waving 14, table 58, dog 58"
+    en:
+      - Where is Miso now?
+      - You tell us!
+    fil:
+      - Nasaan na si Miso?
+      - Ikaw ang magsabi!
+    then:
+      en: Miso is *under* the table.
+      fil: Nasa *ilalim* ng mesa si Miso.
+    tip:
+      en: "“Under” is often harder to say than to understand. Pointing is a good start."
+      fil: Madalas na mas mahirap sabihin ang “ilalim” kaysa maintindihan ito. Magandang simula ang pagturo.
+  - kind: done
+    scene: "home: child-waving 34, dog 62 flip, heart 49 52"
+    en:
+      - You found Miso!
+      - Now hide your toy.
+      - Ask someone, “Where is it?”
+    fil:
+      - Nahanap mo si Miso!
+      - Itago mo naman ang laruan mo.
+      - Itanong sa iba, “Nasaan ito?”
+signs:
+  en:
+    - Puts the toy in, on or under when you ask
+    - Finds the right picture
+    - Says “in”, “on” or “under”, in any language
+  fil:
+    - Nailalagay ang laruan sa loob, ibabaw o ilalim kapag sinabi mo
+    - Nahahanap ang tamang larawan
+    - Nasasabi ang “loob”, “ibabaw” o “ilalim”, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, play again tomorrow with another toy. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, maglaro ulit bukas gamit ang ibang laruan. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

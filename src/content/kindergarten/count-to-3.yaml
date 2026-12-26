@@ -1,0 +1,161 @@
+minutes: 10
+materials:
+  en: Three spoons, or three other things of one kind
+  fil: Tatlong kutsara, o tatlong iba pang magkakaparehong bagay
+about:
+  en: Count chicks, mangoes and spoons, one by one, up to three.
+  fil: Magbilang ng sisiw, mangga at kutsara, isa-isa, hanggang tatlo.
+screens:
+  - kind: cover
+    scene: "day: chick 20 big, chick 50 big, chick 80 big"
+    tip:
+      en: Sit together, with three spoons close by. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang tatlong kutsara. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+  - kind: look
+    scene: "day: chick 50 big"
+    en:
+      - "*One* chick."
+    fil:
+      - "*Isang* sisiw."
+    tip:
+      en: Point to the chick and say “one”. Hold up one finger together.
+      fil: Ituro ang sisiw at sabihin ang “isa”. Sabay na itaas ang isang daliri.
+  - kind: look
+    scene: "day: chick 34 big, chick 66 big"
+    en:
+      - "Count with me: one, two."
+      - "*Two* chicks."
+    fil:
+      - "Magbilang tayo: isa, dalawa."
+      - "*Dalawang* sisiw."
+    tip:
+      en: "Touch each chick once as you count. Then ask: “How many?”"
+      fil: "Pindutin nang tig-isang beses ang bawat sisiw habang nagbibilang. Pagkatapos, itanong: “Ilan?”"
+  - kind: look
+    scene: "day: chick 20 big, chick 50 big, chick 80 big"
+    en:
+      - "Count with me: one, two, three."
+      - "*Three* chicks."
+    fil:
+      - "Magbilang tayo: isa, dalawa, tatlo."
+      - "*Tatlong* sisiw."
+    tip:
+      en: "The last number you say is how many there are. Say it again slowly: “Three. Three chicks.”"
+      fil: "Ang huling bilang na sinabi ang nagsasabi kung ilan lahat. Ulitin nang dahan-dahan: “Tatlo. Tatlong sisiw.”"
+  - kind: play
+    scenes:
+      - "home: mango 50 big"
+      - "home: mango 34 big, mango 66 big"
+      - "home: mango 20 big, mango 50 big, mango 80 big"
+    en:
+      - Now you!
+      - Give me *one* spoon.
+      - Give me *two* spoons.
+      - Give me *three* spoons.
+    fil:
+      - Ikaw naman!
+      - Bigyan mo ako ng *isang* kutsara.
+      - Bigyan mo ako ng *dalawang* kutsara.
+      - Bigyan mo ako ng *tatlong* kutsara.
+    tip:
+      en: "Put the screen down and play. Count each spoon as it lands in your hand. Then swap: your child asks, and you give. The pictures show one, two and three."
+      fil: "Ibaba ang screen at maglaro. Bilangin ang bawat kutsara pagdating sa kamay mo. Pagkatapos, magpalit kayo: ang bata ang hihingi, at ikaw ang magbibigay. Makikita sa mga larawan ang isa, dalawa at tatlo."
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "day: chick 34 big, chick 66 big"
+        en: Two chicks.
+        fil: Dalawang sisiw.
+      - scene: "day: chick 50 big"
+        en: One chick.
+        fil: Isang sisiw.
+  - kind: tap
+    right: 1
+    pictures:
+      - scene: "home: mango 50 big"
+        en: One mango.
+        fil: Isang mangga.
+      - scene: "home: mango 20 big, mango 50 big, mango 80 big"
+        en: Three mangoes.
+        fil: Tatlong mangga.
+  - kind: tap
+    right: 2
+    pictures:
+      - scene: "day: ball 20 big, ball 50 big, ball 80 big"
+        en: Three balls.
+        fil: Tatlong bola.
+      - scene: "day: ball 50 big"
+        en: One ball.
+        fil: Isang bola.
+      - scene: "day: ball 34 big, ball 66 big"
+        en: Two balls.
+        fil: Dalawang bola.
+  - kind: tap
+    ask:
+      en: Which picture has three?
+      fil: Aling larawan ang may tatlo?
+    right: 1
+    pictures:
+      - scene: "home: mango 34 big, mango 66 big"
+        en: Two mangoes.
+        fil: Dalawang mangga.
+      - scene: "day: chick 20 big, chick 50 big, chick 80 big"
+        en: Three chicks.
+        fil: Tatlong sisiw.
+      - scene: "day: ball 50 big"
+        en: One ball.
+        fil: Isang bola.
+  - kind: say
+    scene: "home: mango 20 big, mango 50 big, mango 80 big"
+    en:
+      - How many mangoes?
+      - You tell us!
+    fil:
+      - Ilan ang mangga?
+      - Ikaw ang magsabi!
+    then:
+      en: One, two, three. *Three* mangoes.
+      fil: Isa, dalawa, tatlo. *Tatlong* mangga.
+    tip:
+      en: Wait, and let your child touch and count. If one is counted twice, count again together, slowly.
+      fil: Maghintay, at hayaang ituro at bilangin ng bata. Kung may nabilang nang dalawang beses, magbilang ulit kayo nang dahan-dahan.
+  - kind: say
+    scene: "day: ball 34 big, ball 66 big"
+    en:
+      - How many balls?
+      - You tell us!
+    fil:
+      - Ilan ang bola?
+      - Ikaw ang magsabi!
+    then:
+      en: One, two. *Two* balls.
+      fil: Isa, dalawa. *Dalawang* bola.
+    tip:
+      en: Showing two fingers is a good answer too. Say the number together.
+      fil: Magandang sagot din ang pagpapakita ng dalawang daliri. Sabay ninyong sabihin ang bilang.
+  - kind: done
+    scene: "day: chick 18, chick 38, chick 58, child-waving 84"
+    en:
+      - You counted to three!
+      - Now find three leaves.
+      - Count them one by one.
+    fil:
+      - Nakabilang ka hanggang tatlo!
+      - Humanap naman ng tatlong dahon.
+      - Bilangin ang mga ito, isa-isa.
+signs:
+  en:
+    - Gives you one, two or three things when you ask
+    - Finds the picture with the right number
+    - Counts to three, one number for each thing
+  fil:
+    - Nakapagbibigay ng isa, dalawa o tatlong bagay kapag hiningi mo
+    - Nahahanap ang larawang may tamang bilang
+    - Nakabibilang hanggang tatlo, isang bilang sa bawat bagay
+after:
+  en: If two of these come easily, go on to a new lesson. If not, count stairs, spoons and slippers during the day, and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang ng baitang, kutsara at tsinelas sa buong araw, at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

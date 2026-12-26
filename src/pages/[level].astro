@@ -8,15 +8,16 @@ import LessonCard from '../components/LessonCard.astro';
 import StudyRoom from '../components/StudyRoom.astro';
 import { speak } from '../config/language';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
-import { levels, type Level } from '../curriculum/levels';
+import { gradeLevels, type Level } from '../curriculum/levels';
 import { gradeTitle, groupIn, subjectIn, termIn } from '../curriculum/names';
 import { site } from '../config/site';
 import { pathFacts } from '../sharing/facts';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
+/** Kindergarten has a page of its own: kinder.astro. */
 export function getStaticPaths() {
-  return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
+  return gradeLevels.map((level) => ({ params: { level: level.id }, props: { level } }));
 }
 const { level } = Astro.props as { level: Level };
 const { language, to, say } = speak(Astro.url);
