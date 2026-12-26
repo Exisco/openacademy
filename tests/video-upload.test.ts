@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, subjectOrder, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
 import { problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -152,6 +152,41 @@ describe('a scheduled video', () => {
   it('is the only kind that can move, and YouTube has to confirm the time', async () => {
     await expect(move({ privacyStatus: 'public', selfDeclaredMadeForKids: true })).rejects.toThrow("isn't scheduled");
     await expect(move(scheduled, scheduled)).rejects.toThrow('should be scheduled for');
+  });
+});
+
+describe('a subject\'s playlist', () => {
+  const [first, second, third] = subjectOrder('mathematics');
+  const videos = new Map([[first, 'video-of-1-'], [second, 'video-of-2-'], [third, 'video-of-3-']]);
+  const run = async (planId: string, ...answers: object[]) => {
+    const asked: { url: string; method?: string; body: any }[] = [];
+    const result = await addToPlaylist(planId, videos, 'Mulat', 'token', (async (url: string, init: RequestInit) => {
+      asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
+      return json(answers.shift()!);
+    }) as unknown as typeof fetch);
+    return { result, made: asked.filter(({ method }) => method === 'POST') };
+  };
+  const isPublic = { items: [{ status: { privacyStatus: 'public' } }] };
+  const list = { id: 'list', snippet: { title: 'Mathematics | Mulat' } };
+  const inside = (...ids: string[]) => ({ items: ids.map((videoId) => ({ snippet: { resourceId: { videoId } } })) });
+  it('is made for the first video', async () => {
+    const { result, made } = await run(first, isPublic, { items: [] }, list, {});
+    expect(result).toEqual({ title: 'Mathematics | Mulat', id: 'list', added: true });
+    expect(made.map(({ body }) => body)).toEqual([
+      { snippet: { title: 'Mathematics | Mulat' }, status: { privacyStatus: 'public' } },
+      { snippet: { playlistId: 'list', position: 0, resourceId: { kind: 'youtube#video', videoId: 'video-of-1-' } } },
+    ]);
+  });
+  it('keeps the order of the lessons, also when YouTube gives it in pages', async () => {
+    const { made } = await run(second, isPublic, { items: [], nextPageToken: 'more' }, { items: [list] }, inside('video-of-1-', 'video-of-3-'), {});
+    expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
+    expect((await run(third, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet.position).toBe(1);
+  });
+  it('takes a video once, and only a public one', async () => {
+    const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));
+    expect(result.added).toBe(false);
+    expect(made).toEqual([]);
+    await expect(run(first, { items: [{ status: { privacyStatus: 'private' } }] })).rejects.toThrow("isn't public yet");
   });
 });
 
