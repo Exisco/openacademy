@@ -1,6 +1,6 @@
 ---
 plan: different-games-good-friends
-minutes: 20
+minutes: 30
 materials: "Paper and pencil"
 author: ian
 aiUse: drafted
@@ -35,12 +35,12 @@ Do you think everyone likes the same game?
 ## Explanation
 
 ```picture
-words ball cap
+words ball
 ```
 
-Look at the ball and the cap.
+Look at the ball.
 
-Lito likes playing ball. Mila likes playing tag. She wears a cap when she plays outside.
+Lito likes playing ball. Mila likes playing tag.
 
 They like different games.
 
@@ -58,6 +58,7 @@ We can be good friends by:
 - Respecting what others like.
 - Calling others by their correct names.
 - Inviting others to play without forcing them.
+- Taking turns.
 
 When we tell the truth, we help our friends know us better.
 
@@ -133,6 +134,8 @@ How can he fix his mistake?
 
 Tomas can respect Maya's choice and call her by her correct name.
 
+If someone calls you an unkind name, it is not your fault. Tell an adult you trust.
+
 ## Practice
 
 Say your answers aloud or write them on paper.
@@ -141,7 +144,7 @@ Say your answers aloud or write them on paper.
 
 2. Cora likes playing tag. Dan likes playing ball. Can they still be friends? Why?
 
-3. Nilo asks Ella to play ball. Ella does not want to play. What can Ella say?
+3. Nilo asks Ella to play ball. Ella likes drawing more. What honest and kind words can Ella say?
 
 4. Pepe wants to play hide-and-seek. Sita wants to play sungka. What can Pepe do to respect Sita's choice?
 
@@ -192,7 +195,7 @@ If you made a mistake, read the examples again and try once more. You can ask an
 
 2. Yes. Friends can like different games and still be kind to each other.
 
-3. "No, thank you."
+3. "No, thank you. I like drawing more."
 
 4. Pepe can let Sita play sungka. He can ask her to play another time.
 

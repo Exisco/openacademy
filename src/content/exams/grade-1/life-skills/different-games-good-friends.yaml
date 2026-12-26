@@ -30,7 +30,7 @@ concepts:
         why: "Listening shows that we care about our friends."
       - ask: "A new playmate says his name is Paolo. What should you call him?"
         level: easy
-        choices: ["Slow Boy", "Crybaby", "Paolo"]
+        choices: ["An unkind name", "Another child's name", "Paolo"]
         answer: "Paolo"
         why: "Calling someone by their correct name shows respect."
       - ask: "Lando wants to join a game of patintero. The children are already playing. What should he do?"
@@ -65,11 +65,11 @@ concepts:
         choices: ["No, because their games are different.", "Yes, even if they like different games.", "Only if Noel stops playing patintero."]
         answer: "Yes, even if they like different games."
         why: "Friends do not need to like the same games."
-      - ask: "Dina and Pio both like playing with toy cars. What do they both like?"
+      - ask: "Dina likes toy cars. She sees that Pio likes toy cars, too. What can Dina tell Pio?"
         level: easy
-        choices: ["Playing with toy cars.", "Playing tag.", "Playing sungka."]
-        answer: "Playing with toy cars."
-        why: "Dina and Pio both enjoy playing with toy cars."
+        choices: ["\"We both like toy cars!\"", "\"You may not like toy cars.\"", "\"Only I can play with toy cars.\""]
+        answer: "\"We both like toy cars!\""
+        why: "Dina and Pio like the same thing, and Dina tells him so kindly."
       - ask: "Belen likes drawing. Tony likes jumping rope. Is it okay to like different activities?"
         level: easy
         choices: ["Yes, people can like different activities.", "No, friends must like drawing.", "No, friends must like jumping rope."]
@@ -142,11 +142,11 @@ concepts:
         choices: ["\"Jumping rope is a bad game.\"", "\"I am sorry. I really like playing piko.\"", "\"You must all play piko.\""]
         answer: "\"I am sorry. I really like playing piko.\""
         why: "Mona can fix her mistake by telling the truth kindly."
-      - ask: "Arnel calls his friend Bea by the wrong name. Bea tells him her correct name. What should Arnel do?"
+      - ask: "Bea shows Arnel her favorite game. Arnel likes tag more. He wants to be honest and kind. What should he say?"
         level: hard
-        choices: ["Keep using the wrong name.", "Say sorry and call her Bea.", "Tell Bea to change her name."]
-        answer: "Say sorry and call her Bea."
-        why: "Arnel can fix his mistake by listening and using Bea's correct name."
+        choices: ["\"Your game is boring.\"", "\"I like tag more. Thank you for showing me your game.\"", "\"I like your game best,\" even though he does not."]
+        answer: "\"I like tag more. Thank you for showing me your game.\""
+        why: "Arnel tells the truth, and he uses kind words, too."
       - ask: "Cris likes playing with toy cars. His friend says toy cars are boring. What can Cris say?"
         level: hard
         choices: ["\"Your favorite game is bad, too.\"", "\"I will never talk to you again.\"", "\"I like toy cars. It is okay to like different things.\""]
