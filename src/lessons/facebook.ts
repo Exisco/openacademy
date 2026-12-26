@@ -4,7 +4,7 @@
  */
 import { getPlannedLesson, getSubject } from '../curriculum/catalogue.ts';
 import { getLevel } from '../curriculum/levels.ts';
-import { describeVideo, philippineTime, Stop } from './video-upload.ts';
+import { philippineTime, Stop } from './video-upload.ts';
 
 type Fetch = typeof fetch;
 
@@ -51,11 +51,13 @@ export async function signInToPage(app: { id: string; secret: string }, shortTok
   return { id: page.id, name: page.name, token: page.access_token };
 }
 
-/** The words under the Reel. Unlike on YouTube, the lesson's address can be tapped. */
-export function describeReel(planId: string, objective: string, site: string, siteName: string): string {
+/**
+ * The words under the Reel. They hold no link, because Meta limits how many posts with links a Page gets each month:
+ * https://www.facebook.com/help/1929252614431792
+ */
+export function describeReel(planId: string, objective: string): string {
   const plan = getPlannedLesson(planId);
-  const { description } = describeVideo(planId, objective, site, siteName, 'short').snippet;
-  return `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name}\n\n${description}`;
+  return `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name}\n\n${objective.replace(/[*_`]/g, '').trim()}`;
 }
 
 /** Stops for a video that Facebook wouldn't take as a Reel. */
@@ -99,6 +101,12 @@ export async function postReel(video: Uint8Array<ArrayBuffer>, description: stri
     throw new Stop(`${error instanceof Stop ? error.message : 'The connection broke at the last step.'}\nLook at the Page's posts and scheduled posts in Meta Business Suite before you try again.`);
   }
   return id;
+}
+
+/** Changes the words under a Reel that Facebook already has, posted or scheduled. */
+export async function rewordReel(id: string, description: string, page: Page, get: Fetch = fetch): Promise<void> {
+  const { success } = await ask(get, id, page.token, { description });
+  if (success !== true) throw new Stop('Facebook didn\'t confirm the new words. Look at the Reel before you try again.');
 }
 
 /** What Facebook says about a Reel now, in one line. */

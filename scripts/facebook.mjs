@@ -5,10 +5,9 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'n
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelStatus, signInToPage } from '../src/lessons/facebook.ts';
+import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
@@ -16,10 +15,10 @@ const help = `npm run facebook -- <command>
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
+  reword <lesson>...         Give Reels that Facebook already has the words that show prints
   status [<lesson>...]       Say what Facebook has now for the Reels posted from this computer
   show <lesson>              Show the words that the Reel would get. Posts nothing`;
 
-const siteName = readFileSync('src/config/site.ts', 'utf8').match(/name: '([^']+)'/)[1];
 const folder = join(homedir(), '.config', 'openacademy');
 const saved = join(folder, 'facebook.json');
 // Which lesson has which Reel, so that running a command twice can't post one twice.
@@ -47,7 +46,7 @@ function wordsFor(id) {
   const path = lessonFile(plan);
   if (!existsSync(path)) throw new Stop(`The lesson "${id}" isn't written yet.`);
   const text = readFileSync(path, 'utf8');
-  return describeReel(id, parseParts(text.slice(text.indexOf('\n---', 3) + 4)).objective, siteAddress, siteName);
+  return describeReel(id, parseParts(text.slice(text.indexOf('\n---', 3) + 4)).objective);
 }
 
 function checkFile(file) {
@@ -100,6 +99,19 @@ const commands = {
     save(reelsFile, { ...reels, [id]: { id: reel, at: (at ?? new Date()).toISOString() } });
     console.log(at ? `Facebook posts it on ${philippineTime(at)}, Philippine time.` : 'Posted. Facebook needs a few minutes before it plays.');
     console.log(`Check it with: npm run facebook -- status ${id}`);
+  },
+
+  async reword(...ids) {
+    const reels = readReels();
+    if (!ids.length) throw new Stop('Name the lessons.');
+    const missing = ids.filter((id) => !reels[id]);
+    if (missing.length) throw new Stop(`No Reel was posted from this computer for: ${missing.join(', ')}`);
+    const page = signedIn();
+    for (const id of ids) {
+      const words = wordsFor(id);
+      await rewordReel(reels[id].id, words, page);
+      console.log(`${id} now says:\n${words}\n`);
+    }
   },
 
   async status(...ids) {

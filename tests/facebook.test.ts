@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReel, checkReelTime, describeReel, pageAddress, postReel, reelStatus, signInToPage } from '../src/lessons/facebook';
+import { checkReel, checkReelTime, describeReel, pageAddress, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
 
 const page = { id: '42', name: 'Mulat', token: 'page-token' };
 const video = new Uint8Array([1, 2, 3]);
@@ -60,10 +60,14 @@ describe('posting a Reel', () => {
     expect(() => checkReelTime(new Date('2026-12-27T00:05:00Z'), now)).toThrow('15 minutes');
     expect(() => checkReelTime(new Date('2027-01-26T00:00:00Z'), now)).toThrow('29 days');
   });
-  it('names the lesson and links to it, without the YouTube tag', () => {
-    const words = describeReel('which-has-more', 'We tell **which** has more.', 'https://example.org', 'Mulat');
-    expect(words).toMatch(/^Which has more\? \| Grade 1 Mathematics\n\nWe tell which has more\.\n\n.*https:\/\/example\.org\/lessons\/which-has-more\//);
-    expect(words).not.toContain('#Shorts');
+  it('names the lesson and what it teaches, without a link', () => {
+    expect(describeReel('which-has-more', 'We tell **which** has more.')).toBe('Which has more? | Grade 1 Mathematics\n\nWe tell which has more.');
+  });
+  it('changes only the words of a Reel, and needs a yes from Facebook', async () => {
+    const { asked, get } = facebook(json({ success: true }));
+    await rewordReel('7', 'New words', page, get);
+    expect(asked[0]).toMatchObject({ url: 'https://graph.facebook.com/v26.0/7', body: { description: 'New words' } });
+    await expect(rewordReel('7', '', page, facebook(json({})).get)).rejects.toThrow('confirm');
   });
   it('says what Facebook has', async () => {
     const status = { video_status: 'ready', publishing_phase: { publish_status: 'scheduled', publish_time: 1798534800 } };
