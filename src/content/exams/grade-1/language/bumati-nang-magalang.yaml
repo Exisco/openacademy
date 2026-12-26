@@ -1,0 +1,164 @@
+plan: bumati-nang-magalang
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pumili ng tamang bati"
+    questions:
+      - ask: "Umaga na. Nakita mo ang guro mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Paalam po!", "Magandang gabi po!", "Magandang umaga po!"]
+        answer: "Magandang umaga po!"
+        why: "Umaga na, at matanda ang guro."
+      - ask: "Gabi na. Dumating si Lola. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Magandang gabi po!", "Magandang hapon po!", "Magandang umaga po!"]
+        answer: "Magandang gabi po!"
+        why: "Gabi na nang dumating si Lola."
+      - ask: "Hapon na. Nakita mo si Tito. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Paalam po!", "Magandang umaga po!", "Magandang hapon po!"]
+        answer: "Magandang hapon po!"
+        why: "Hapon na, kaya magandang hapon po."
+      - ask: "Tanghali na. May bisita kayong matanda. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Magandang umaga po!", "Magandang tanghali po!", "Magandang gabi po!"]
+        answer: "Magandang tanghali po!"
+        why: "Tanghali na, kaya magandang tanghali po."
+      - ask: "Aling salita ang nagpapakita ng paggalang sa matanda?"
+        level: easy
+        choices: ["bilis", "po", "hoy"]
+        answer: "po"
+        why: "Magalang ang po."
+      - ask: "Hapon na. Kausap mo si Lolo. Alin ang pinakamagalang?"
+        level: hard
+        choices: ["Magandang hapon po, Lolo!", "Hoy, Lolo!", "Magandang hapon!"]
+        answer: "Magandang hapon po, Lolo!"
+        why: "May tamang oras, may po, at may tamang tawag."
+      - ask: "Kagigising lang ni Kiko at sumisikat na ang araw. Ano ang sasabihin niya kay Nanay?"
+        level: hard
+        choices: ["Magandang hapon po!", "Magandang umaga po!", "Magandang gabi po!"]
+        answer: "Magandang umaga po!"
+        why: "Sumisikat ang araw sa umaga."
+      - ask: "Madilim na at may mga bituin. Dumating ang kapitbahay na si Aling Rosa. Ano ang sasabihin mo?"
+        level: hard
+        choices: ["Magandang gabi po, Aling Rosa!", "Magandang umaga po, Aling Rosa!", "Magandang tanghali po, Aling Rosa!"]
+        answer: "Magandang gabi po, Aling Rosa!"
+        why: "Gabi na kapag madilim at may mga bituin."
+      - ask: "Umaga na. Sabi ni Dino sa guro, \"Magandang gabi po, Titser!\" Ano ang aayusin niya?"
+        level: hard
+        choices: ["ang tawag na Titser", "ang salitang po", "ang oras sa bati"]
+        answer: "ang oras sa bati"
+        why: "Umaga na, kaya magandang umaga po."
+      - ask: "Gabi na. Sabi ni Lina kay Lolo, \"Magandang umaga, Lolo!\" Ano ang dapat niyang sabihin?"
+        level: hard
+        choices: ["Magandang gabi, hoy!", "Magandang umaga po, Lolo!", "Magandang gabi po, Lolo!"]
+        answer: "Magandang gabi po, Lolo!"
+        why: "Gabi na, at matanda ang kausap niya."
+  - name: "Tawagin nang tama"
+    questions:
+      - ask: "Ano ang tawag sa nakatatandang kapatid na babae?"
+        level: easy
+        choices: ["Kuya", "Ate", "Lolo"]
+        answer: "Ate"
+        why: "Ate ang tawag sa nakatatandang kapatid na babae."
+      - ask: "Ano ang tawag sa nakatatandang kapatid na lalaki?"
+        level: easy
+        choices: ["Kuya", "Ate", "Tita"]
+        answer: "Kuya"
+        why: "Kuya ang tawag sa nakatatandang kapatid na lalaki."
+      - ask: "Ano ang tawag sa tatay ng nanay mo?"
+        level: easy
+        choices: ["Kuya", "Lolo", "Tito"]
+        answer: "Lolo"
+        why: "Lolo ang tatay ng magulang mo."
+      - ask: "Ano ang tawag sa kapatid na babae ng tatay mo?"
+        level: easy
+        choices: ["Tita", "Lola", "Ate"]
+        answer: "Tita"
+        why: "Tita ang kapatid na babae ng magulang mo."
+      - ask: "Ano ang tawag sa nagtuturo sa iyo sa paaralan?"
+        level: easy
+        choices: ["Lolo", "Titser", "Tito"]
+        answer: "Titser"
+        why: "Titser o guro ang nagtuturo."
+      - ask: "Si Rey ay kapatid ng nanay ni Mila. Ano ang itatawag ni Mila sa kaniya?"
+        level: hard
+        choices: ["Kuya Rey", "Lolo Rey", "Tito Rey"]
+        answer: "Tito Rey"
+        why: "Tito ang kapatid na lalaki ng magulang."
+      - ask: "Si Nita ang nanay ng tatay ni Ben. Ano ang itatawag ni Ben sa kaniya?"
+        level: hard
+        choices: ["Lola Nita", "Ate Nita", "Tita Nita"]
+        answer: "Lola Nita"
+        why: "Lola ang nanay ng magulang."
+      - ask: "Anim na taon si Lea. Sampung taon ang kapatid niyang si Marko. Ano ang puwedeng itawag ni Lea sa kaniya?"
+        level: hard
+        choices: ["Lolo Marko", "Tito Marko", "Kuya Marko"]
+        answer: "Kuya Marko"
+        why: "Mas matanda ang kapatid niyang lalaki, kaya Kuya."
+      - ask: "Umaga na. Babatiin ni Abdul ang ate niyang si Sara. Alin ang tama?"
+        level: hard
+        choices: ["Magandang umaga, Ate Sara!", "Magandang umaga, Kuya Sara!", "Magandang gabi, Ate Sara!"]
+        answer: "Magandang umaga, Ate Sara!"
+        why: "Tama ang oras at ang tawag."
+      - ask: "Alin ang may tamang tawag sa **dalawang** tao: sa guro at sa nanay ng nanay mo?"
+        level: hard
+        choices: ["Titser at Lola", "Titser at Tita", "Kuya at Lola"]
+        answer: "Titser at Lola"
+        why: "Titser ang guro. Lola ang nanay ng nanay mo."
+  - name: "Sumagot at magpaalam"
+    questions:
+      - ask: "Sabi ni Lola, \"Magandang umaga!\" Ano ang isasagot mo?"
+        level: easy
+        choices: ["Paalam po!", "Ayaw ko po!", "Magandang umaga rin po!"]
+        answer: "Magandang umaga rin po!"
+        why: "Ibinabalik natin ang bati."
+      - ask: "Sabi ng guro, \"Kumusta ka?\" Masaya ka. Ano ang isasagot mo?"
+        level: easy
+        choices: ["Magandang gabi po!", "Mabuti po!", "Paalam po!"]
+        answer: "Mabuti po!"
+        why: "Tinatanong niya kung ano ang lagay mo."
+      - ask: "Uuwi ka na. Ano ang sasabihin mo kay Titser?"
+        level: easy
+        choices: ["Kumusta po?", "Paalam po!", "Mabuti po!"]
+        answer: "Paalam po!"
+        why: "Nagpapaalam tayo bago umalis."
+      - ask: "Sabi ni Tito, \"Magandang gabi!\" Ano ang isasagot mo?"
+        level: easy
+        choices: ["Aalis na po ako!", "Magandang umaga po!", "Magandang gabi rin po!"]
+        answer: "Magandang gabi rin po!"
+        why: "Pareho ang oras ng bati at ng sagot."
+      - ask: "Kailan natin sinasabi ang \"Paalam po\"?"
+        level: easy
+        choices: ["kapag kumakain", "kapag kararating lang", "kapag aalis na"]
+        answer: "kapag aalis na"
+        why: "Sinasabi ito bago umalis."
+      - ask: "Ayaw mong yumakap sa bisita. Ano ang puwede mong gawin?"
+        level: hard
+        choices: ["Pilitin ang sarili na yumakap", "Ngumiti at sabihin, \"Magandang hapon po!\"", "Itulak ang bisita"]
+        answer: "Ngumiti at sabihin, \"Magandang hapon po!\""
+        why: "Magalang pa rin ang ngiti at bati. Hindi mo kailangang yumakap."
+      - ask: "Sabi ni Tita, \"Kumusta ka?\" Masakit ang tiyan mo. Ano ang magandang sagot?"
+        level: hard
+        choices: ["Masakit po ang tiyan ko.", "Paalam po!", "Magandang umaga rin po!"]
+        answer: "Masakit po ang tiyan ko."
+        why: "Sabihin ang totoo para matulungan ka."
+      - ask: "Dumating si Mila sa bahay ng lola niya. Pagkatapos ng ilang oras, uuwi na siya. Ano ang una at huli niyang sasabihin?"
+        level: hard
+        choices: ["Magandang hapon po! ... Paalam po!", "Paalam po! ... Paalam po!", "Paalam po! ... Magandang hapon po!"]
+        answer: "Magandang hapon po! ... Paalam po!"
+        why: "Bati muna pagdating, saka paalam bago umalis."
+      - ask: "Tinanong ni Titser si Ben, \"Kumusta ka?\" Sabi ni Ben, \"Mabuti po.\" Ano pa ang puwede niyang sabihin para matuloy ang usapan?"
+        level: hard
+        choices: ["Paalam po!", "Kayo po, kumusta?", "Magandang gabi po!"]
+        answer: "Kayo po, kumusta?"
+        why: "Magandang magtanong din tungkol sa kausap."
+      - ask: "Aalis si Abdul. Magpapaalam siya sa kaibigan niyang kaedad niya. Alin ang bagay?"
+        level: hard
+        choices: ["Mabuti po!", "Magandang umaga po, Lolo!", "Paalam! Bukas ulit!"]
+        answer: "Paalam! Bukas ulit!"
+        why: "Magkaedad sila, at aalis na siya."
