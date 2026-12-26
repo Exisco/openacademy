@@ -1,0 +1,164 @@
+plan: numbers-to-10000
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Read numbers in words"
+    questions:
+      - ask: "How do we read **4268**?"
+        level: easy
+        choices: ["four hundred twenty-six thousand eight", "four thousand two hundred sixty-eight", "four thousand six hundred twenty-eight"]
+        answer: "four thousand two hundred sixty-eight"
+        why: "4 thousands, 2 hundreds, 6 tens and 8 ones."
+      - ask: "How do we read **7531**?"
+        level: easy
+        choices: ["seven thousand five hundred thirty-one", "five thousand seven hundred thirty-one", "seven thousand three hundred fifty-one"]
+        answer: "seven thousand five hundred thirty-one"
+        why: "7 thousands, 5 hundreds, 3 tens and 1 one."
+      - ask: "How do we read **9100**?"
+        level: easy
+        choices: ["nine thousand ten", "nine thousand one", "nine thousand one hundred"]
+        answer: "nine thousand one hundred"
+        why: "There are 9 thousands and 1 hundred. The other two columns are empty."
+      - ask: "How do we read **2645**?"
+        level: easy
+        choices: ["two thousand six hundred forty-five", "two thousand four hundred sixty-five", "six thousand two hundred forty-five"]
+        answer: "two thousand six hundred forty-five"
+        why: "2 thousands, 6 hundreds, 4 tens and 5 ones."
+      - ask: "How do we read **10 000**?"
+        level: easy
+        choices: ["one thousand", "ten thousand", "ten hundred"]
+        answer: "ten thousand"
+        why: "10 000 is ten thousands."
+      - ask: "How do we read **6070**?"
+        level: hard
+        choices: ["six thousand seven", "six thousand seven hundred", "six thousand seventy"]
+        answer: "six thousand seventy"
+        why: "There are no hundreds. The 7 is in the tens column, so it is seventy."
+      - ask: "How do we read **3015**?"
+        level: hard
+        choices: ["three thousand one hundred five", "three thousand fifteen", "three thousand fifty"]
+        answer: "three thousand fifteen"
+        why: "There are no hundreds. 1 ten and 5 ones is fifteen."
+      - ask: "How do we read **8408**?"
+        level: hard
+        choices: ["eight thousand four hundred eight", "eight thousand forty-eight", "eight thousand four hundred eighty"]
+        answer: "eight thousand four hundred eight"
+        why: "There are 4 hundreds, no tens and 8 ones."
+      - ask: "How do we read the number that comes just after **5999**?"
+        level: hard
+        choices: ["six thousand nine hundred ninety-nine", "five thousand one hundred", "six thousand"]
+        answer: "six thousand"
+        why: "One more than 5999 is 6000."
+      - ask: "How do we read the number that comes just before **4000**?"
+        level: hard
+        choices: ["three thousand nine hundred", "four thousand nine hundred ninety-nine", "three thousand nine hundred ninety-nine"]
+        answer: "three thousand nine hundred ninety-nine"
+        why: "One less than 4000 is 3999."
+  - name: "Write numbers in numerals"
+    questions:
+      - ask: "Write **three thousand seven hundred eighty-four** in numerals."
+        level: easy
+        choices: ["7384", "3748", "3784"]
+        answer: "3784"
+        why: "3 thousands, 7 hundreds, 8 tens and 4 ones."
+      - ask: "Write **eight thousand one hundred fifty-six** in numerals."
+        level: easy
+        choices: ["8156", "8165", "1856"]
+        answer: "8156"
+        why: "8 thousands, 1 hundred, 5 tens and 6 ones."
+      - ask: "Write **five thousand** in numerals."
+        level: easy
+        choices: ["500", "5000", "50 000"]
+        answer: "5000"
+        why: "5 thousands and nothing in the other three columns."
+      - ask: "Write **one thousand nine hundred twenty-three** in numerals."
+        level: easy
+        choices: ["9123", "1932", "1923"]
+        answer: "1923"
+        why: "1 thousand, 9 hundreds, 2 tens and 3 ones."
+      - ask: "Write **ten thousand** in numerals."
+        level: easy
+        choices: ["10 000", "100", "1000"]
+        answer: "10 000"
+        why: "Ten thousand has five digits."
+      - ask: "Write **four thousand six** in numerals."
+        level: hard
+        choices: ["4600", "4006", "4060"]
+        answer: "4006"
+        why: "There are no hundreds and no tens, so we write 0 in both columns."
+      - ask: "Write **nine thousand three hundred two** in numerals."
+        level: hard
+        choices: ["9032", "9302", "9320"]
+        answer: "9302"
+        why: "There are no tens, so we write 0 in the tens column."
+      - ask: "Write **seven thousand eighty** in numerals."
+        level: hard
+        choices: ["7080", "7008", "7800"]
+        answer: "7080"
+        why: "There are no hundreds and no ones. Eighty is 8 tens."
+      - ask: "Write **two thousand fourteen** in numerals."
+        level: hard
+        choices: ["2104", "2140", "2014"]
+        answer: "2014"
+        why: "There are no hundreds. Fourteen is 1 ten and 4 ones."
+      - ask: "Tomas writes \"six thousand two hundred nine\" as 6000209. What should he write?"
+        level: hard
+        choices: ["60 209", "6209", "6290"]
+        answer: "6209"
+        why: "Each column holds one digit: 6 thousands, 2 hundreds, 0 tens and 9 ones."
+  - name: "Use the columns"
+    questions:
+      - ask: "Which number has **5 thousands, 3 hundreds, 1 ten and 7 ones**?"
+        level: easy
+        choices: ["5371", "5317", "3517"]
+        answer: "5317"
+        why: "Write the digits in order: thousands, hundreds, tens, ones."
+      - ask: "Which number has **9 thousands, 4 hundreds, 2 tens and 6 ones**?"
+        level: easy
+        choices: ["9426", "4926", "9462"]
+        answer: "9426"
+        why: "Write the digits in order: thousands, hundreds, tens, ones."
+      - ask: "Which digit of **8352** is in the hundreds column?"
+        level: easy
+        choices: ["8", "5", "3"]
+        answer: "3"
+        why: "From left to right: 8 thousands, 3 hundreds, 5 tens, 2 ones."
+      - ask: "Which digit of **2947** is in the thousands column?"
+        level: easy
+        choices: ["2", "7", "9"]
+        answer: "2"
+        why: "The first of four digits tells the thousands."
+      - ask: "Which digit of **6185** is in the tens column?"
+        level: easy
+        choices: ["1", "5", "8"]
+        answer: "8"
+        why: "From left to right: 6 thousands, 1 hundred, 8 tens, 5 ones."
+      - ask: "Which number has **2 tens, 7 thousands and 5 ones**, and no hundreds?"
+        level: hard
+        choices: ["7205", "7025", "2705"]
+        answer: "7025"
+        why: "Put each part in its column. Write 0 for the hundreds."
+      - ask: "Which number has **9 hundreds, 4 ones and 1 thousand**, and no tens?"
+        level: hard
+        choices: ["9104", "1940", "1904"]
+        answer: "1904"
+        why: "Put each part in its column. Write 0 for the tens."
+      - ask: "Grace has bottle caps in columns: 6 under thousands, 0 under hundreds, 3 under tens, 8 under ones. She adds 2 caps under **hundreds**. What number does she have now?"
+        level: hard
+        choices: ["6238", "8038", "6058"]
+        answer: "6238"
+        why: "The hundreds go from 0 to 2. The other columns stay the same."
+      - ask: "Ben's caps show **4573**. He takes away all the caps under **tens**. What number is left?"
+        level: hard
+        choices: ["453", "4503", "4073"]
+        answer: "4503"
+        why: "The tens column is empty now, so we write 0 there."
+      - ask: "A box holds 1000 pencils. A small pack holds 100. A school has 3 boxes, 6 packs and 5 single pencils. How many pencils is that?"
+        level: hard
+        choices: ["3650", "365", "3605"]
+        answer: "3605"
+        why: "3 thousands, 6 hundreds, 0 tens and 5 ones."

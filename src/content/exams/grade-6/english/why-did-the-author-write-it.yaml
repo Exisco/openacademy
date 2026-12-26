@@ -1,0 +1,197 @@
+plan: why-did-the-author-write-it
+minutes: 11
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the purpose"
+    questions:
+      - ask: |
+          > Whales are mammals. They breathe air through blowholes on top of their heads.
+
+          What is the author's purpose?
+        level: easy
+        choices: ["to persuade", "to entertain", "to inform"]
+        answer: "to inform"
+        why: "The text gives facts about whales."
+      - ask: |
+          > Buy one, take one! Crispy banana chips, today only. Don't miss out!
+
+          What is the author's purpose?
+        level: easy
+        choices: ["to persuade", "to inform", "to entertain"]
+        answer: "to persuade"
+        why: "The author wants you to buy the chips."
+      - ask: |
+          > The spoon ran away from the soup. "Too hot!" it yelled, and it jumped into the ice cream.
+
+          What is the author's purpose?
+        level: easy
+        choices: ["to inform", "to entertain", "to persuade"]
+        answer: "to entertain"
+        why: "A spoon that runs and talks is there to make you smile."
+      - ask: |
+          > First, fold the paper in half. Next, fold the corners down. Last, pull the sides open to make a hat.
+
+          What is the author's purpose?
+        level: easy
+        choices: ["to inform", "to persuade", "to entertain"]
+        answer: "to inform"
+        why: "The text explains how to make a paper hat."
+      - ask: |
+          > Vote for Lorna as class president! She is the most helpful pupil in Grade 6.
+
+          What is the author's purpose?
+        level: easy
+        choices: ["to entertain", "to persuade", "to inform"]
+        answer: "to persuade"
+        why: "The author wants you to vote for Lorna."
+      - ask: |
+          > Plastic bags can take many years to break down. They clog our canals and make floods worse. A cloth bag costs little and lasts for years. Isn't it time to switch?
+
+          What is the author's **main** purpose?
+        level: hard
+        choices: ["to inform", "to entertain", "to persuade"]
+        answer: "to persuade"
+        why: "The facts are reasons. The last question asks you to change what you do."
+      - ask: |
+          > At noon the shadow of the flagpole was so short that Ben thought someone had stolen it. He told the guard. The guard, very seriously, wrote a report about a missing shadow.
+
+          What is the author's **main** purpose?
+        level: hard
+        choices: ["to persuade", "to entertain", "to inform"]
+        answer: "to entertain"
+        why: "The text has a fact about shadows, but it works as a funny story."
+      - ask: |
+          > Some people say that school gardens are a waste of time. Others love them. A study of three schools counted how many vegetables pupils ate before and after they planted a garden.
+
+          What is the author's **main** purpose?
+        level: hard
+        choices: ["to inform", "to entertain", "to persuade"]
+        answer: "to inform"
+        why: "The author tells about both sides and a study, and doesn't ask us to agree with one side."
+      - ask: |
+          > Ladies and gentlemen, my little brother has invented a new sport: sleeping while standing. He has won every game so far. Nobody else has joined.
+
+          What is the author's **main** purpose?
+        level: hard
+        choices: ["to persuade", "to inform", "to entertain"]
+        answer: "to entertain"
+        why: "The author jokes about a brother. There is nothing to buy, do or study."
+      - ask: |
+          > Our barangay library closes at 4:00, when most pupils are still walking home from school. Three more hours would let them read and study there. The council must keep it open until 7:00.
+
+          What is the author's **main** purpose?
+        level: hard
+        choices: ["to persuade", "to entertain", "to inform"]
+        answer: "to persuade"
+        why: "The word *must* and the reasons show that the author wants the council to act."
+  - name: "Find the clues"
+    questions:
+      - ask: "Which words are a clue that an author wants to **persuade**?"
+        level: easy
+        choices: ["step 1, step 2", "you should, join now", "once upon a time"]
+        answer: "you should, join now"
+        why: "These words push the reader to do something."
+      - ask: "Which one is a clue that an author wants to **entertain**?"
+        level: easy
+        choices: ["a talking crab and a funny problem", "a list of ingredients", "a table of bus times"]
+        answer: "a talking crab and a funny problem"
+        why: "Funny characters and events are there to be enjoyed."
+      - ask: "Which one is a clue that an author wants to **inform**?"
+        level: easy
+        choices: ["jokes and riddles", "the words \"best ever\"", "dates, numbers and definitions"]
+        answer: "dates, numbers and definitions"
+        why: "Facts help the reader to know something."
+      - ask: "Where would you most likely find a text that **informs**?"
+        level: easy
+        choices: ["in a book of jokes", "on a poster that asks for votes", "in a Science textbook"]
+        answer: "in a Science textbook"
+        why: "Textbooks explain facts and ideas."
+      - ask: "Where would you most likely find a text that **persuades**?"
+        level: easy
+        choices: ["in a bus schedule", "in an ad for shampoo", "in a dictionary"]
+        answer: "in an ad for shampoo"
+        why: "An ad wants you to buy something."
+      - ask: |
+          > (1) The old bridge was built in 1965. (2) About 300 people cross it each day. (3) It must be repaired before the rainy season.
+
+          Which sentence shows best that the author wants to persuade?
+        level: hard
+        choices: ["sentence 3", "sentence 1", "sentence 2"]
+        answer: "sentence 3"
+        why: "*It must be repaired* tells the reader what ought to be done. The other two give facts."
+      - ask: "A text has five facts and ends with, \"So choose brown rice at your next meal.\" Why did the author most likely include the facts?"
+        level: hard
+        choices: ["to give reasons for the advice", "to hide the topic", "to make the text funny"]
+        answer: "to give reasons for the advice"
+        why: "In a persuasive text, facts can support what the author wants you to do."
+      - ask: "Two texts are about typhoons. Text A lists the wind speed for each signal number. Text B tells how a proud umbrella learned to fly. What tells you that their purposes are different?"
+        level: hard
+        choices: ["the length of each text", "what each author does with the topic", "the topic of each text"]
+        answer: "what each author does with the topic"
+        why: "The topic is the same. Text A gives facts, and text B tells a playful story."
+      - ask: "An author writes, \"Everyone who cares about children agrees with me.\" What is this sentence trying to do?"
+        level: hard
+        choices: ["teach you a fact", "make you laugh at a joke", "make you want to agree"]
+        answer: "make you want to agree"
+        why: "No one has checked \"everyone\". The sentence pushes you to take the author's side."
+      - ask: "You read only the first line of a text: \"Did you know that bees can't see red?\" Why is it too early to be sure of the purpose?"
+        level: hard
+        choices: ["Questions are always jokes.", "First lines never have facts.", "The rest could go on to sell, explain or tell a story."]
+        answer: "The rest could go on to sell, explain or tell a story."
+        why: "Read the whole text first. One sentence can mislead you."
+  - name: "Same topic, other purpose"
+    questions:
+      - ask: "The topic is **mangoes**. Which sentence **informs**?"
+        level: easy
+        choices: ["Mango trees can live for more than 100 years.", "Eat our mangoes, the sweetest in the world!", "\"I'm blushing,\" said the ripe mango."]
+        answer: "Mango trees can live for more than 100 years."
+        why: "It gives a fact that can be checked."
+      - ask: "The topic is **bicycles**. Which sentence **persuades**?"
+        level: easy
+        choices: ["A bicycle has two wheels.", "The bicycle sneezed and rang its own bell.", "You should ride a bicycle to school."]
+        answer: "You should ride a bicycle to school."
+        why: "*You should* asks the reader to do something."
+      - ask: "The topic is **rain**. Which sentence **entertains**?"
+        level: easy
+        choices: ["Rain falls from clouds.", "The raindrop held its nose and shouted, \"Here I go!\"", "Always bring an umbrella."]
+        answer: "The raindrop held its nose and shouted, \"Here I go!\""
+        why: "A raindrop that shouts is playful and made up."
+      - ask: "The topic is **sleep**. Which sentence **informs**?"
+        level: easy
+        choices: ["Children aged 6 to 12 need about 9 to 12 hours of sleep.", "Go to bed early tonight!", "The pillow snored louder than Lolo."]
+        answer: "Children aged 6 to 12 need about 9 to 12 hours of sleep."
+        why: "It gives a fact with numbers."
+      - ask: "The topic is **reading**. Which sentence **persuades**?"
+        level: easy
+        choices: ["The library has 500 books.", "Join our book club and make new friends!", "The book yawned and closed itself."]
+        answer: "Join our book club and make new friends!"
+        why: "*Join* asks the reader to act."
+      - ask: "You want to **describe** a volcano so that readers can picture it. Which sentence fits your purpose best?"
+        level: hard
+        choices: ["\"Excuse me,\" burped the volcano.", "Visit it this weekend for the best view of your life!", "Its slopes are green below and gray near the top, where steam rises."]
+        answer: "Its slopes are green below and gray near the top, where steam rises."
+        why: "Describing is part of informing. The sentence tells what the volcano looks like."
+      - ask: "This sentence informs: \"Our canteen sells vegetable soup on Mondays.\" Which change makes it **persuade**?"
+        level: hard
+        choices: ["Our canteen, near the gate, sells vegetable soup on Mondays.", "Skip the chips on Monday and try our canteen's warm vegetable soup!", "Our canteen sells vegetable soup on Mondays and Fridays."]
+        answer: "Skip the chips on Monday and try our canteen's warm vegetable soup!"
+        why: "The new sentence tells the reader what to do and makes the soup sound good."
+      - ask: "This sentence persuades: \"Everyone must plant a tree this month!\" Which change makes it **inform**?"
+        level: hard
+        choices: ["Plant two trees, not only one!", "Trees are the best gift of all!", "Forty families planted trees this month."]
+        answer: "Forty families planted trees this month."
+        why: "The new sentence only reports what happened."
+      - ask: "Rina wants to explain to small children how a seed grows. She writes about a seed that tells jokes on its way up. Each part shows a real step. What is the best description of her purposes?"
+        level: hard
+        choices: ["Mainly to inform, and she entertains to help", "Only to entertain", "Only to persuade"]
+        answer: "Mainly to inform, and she entertains to help"
+        why: "She wants children to learn the steps. The jokes make it fun."
+      - ask: "A pupil says, \"This ad made me laugh, so its main purpose is to entertain.\" What is the best reply?"
+        level: hard
+        choices: ["The humor is there to make you want to buy.", "Ads never make people laugh.", "Every funny text has the same purpose."]
+        answer: "The humor is there to make you want to buy."
+        why: "Look at what the whole text works for. An ad wants to sell."
