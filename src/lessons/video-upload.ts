@@ -87,9 +87,9 @@ export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/conten
 
 const settings = { selfDeclaredMadeForKids: true, embeddable: true };
 
-const words: Record<Language, { read: string; ai: string }> = {
-  en: { read: 'Read the full lesson and try the practice exam', ai: 'Made with Mulat, our AI helper.' },
-  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', ai: 'Ginawa sa tulong ni Mulat, ang aming AI helper.' },
+const words: Record<Language, { read: string; madeWith: string }> = {
+  en: { read: 'Read the full lesson and try the practice exam', madeWith: 'Made with Mulat.' },
+  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', madeWith: 'Ginawa sa tulong ni Mulat.' },
 };
 
 /** The lesson's video, or its Short: a puzzle about the same idea, upright for phones. Each is named on a line of the lesson's file. */
@@ -105,7 +105,7 @@ export function kindOf(width: number, height: number, seconds: number): Kind {
 /** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
 export function describeVideo(planId: string, objective: string, site: string, siteName: string, kind: Kind = 'youtube') {
   const plan = getPlannedLesson(planId);
-  const { read, ai } = words[plan.language];
+  const { read, madeWith } = words[plan.language];
   const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} ${kind === 'short' ? '#Shorts' : `| ${siteName}`}`;
   // YouTube refuses these two signs in both, and longer titles.
   const plain = (text: string) => text.replace(/[<>]/g, '');
@@ -113,13 +113,13 @@ export function describeVideo(planId: string, objective: string, site: string, s
   return {
     snippet: {
       title: plain(title),
-      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${ai}`),
+      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${madeWith}`),
       // Education
       categoryId: '27',
       defaultLanguage: plan.language,
       defaultAudioLanguage: plan.language,
     },
-    // Unlisted until a person has watched it: see publishVideo. Without a privacy setting, YouTube would make it public.
+    // Unlisted until a person has watched it: see setPrivacy. Without a privacy setting, YouTube would make it public.
     status: { ...settings, privacyStatus: 'unlisted' },
   };
 }
@@ -186,8 +186,8 @@ export async function setThumbnail(id: string, picture: Uint8Array<ArrayBuffer>,
   if (!answer.ok) throw await refusal(answer);
 }
 
-/** Lets everyone find a video. Changes nothing else about it. */
-export async function publishVideo(id: string, token: string, get: Fetch = fetch): Promise<void> {
+/** Lets everyone find a video, or only people with its link. Changes nothing else about it. */
+export async function setPrivacy(id: string, privacyStatus: 'public' | 'unlisted', token: string, get: Fetch = fetch): Promise<void> {
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' };
   // YouTube resets some settings that a change leaves out, so send back the ones it has.
   const found = await get(`${videosAddress}?part=status&id=${id}`, { headers });
@@ -195,12 +195,19 @@ export async function publishVideo(id: string, token: string, get: Fetch = fetch
   const status = (await found.json()).items?.[0]?.status;
   if (!status) throw new Stop(`YouTube has no video ${id}.`);
   const { embeddable, license, publicStatsViewable } = status;
-  const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, privacyStatus: 'public' };
+  const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, privacyStatus };
   const answer = await get(`${videosAddress}?part=status`, { method: 'PUT', headers, body: JSON.stringify({ id, status: wanted }) });
   if (!answer.ok) throw await refusal(answer);
   const now = (await answer.json()).status;
-  if (now?.privacyStatus !== 'public' || now.selfDeclaredMadeForKids !== true)
-    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be public and made for kids, but YouTube says "${now?.privacyStatus}" and made for kids "${now?.selfDeclaredMadeForKids}".`);
+  if (now?.privacyStatus !== privacyStatus || now.selfDeclaredMadeForKids !== true)
+    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be ${privacyStatus} and made for kids, but YouTube says "${now?.privacyStatus}" and made for kids "${now?.selfDeclaredMadeForKids}".`);
+}
+
+/** The id in a video's address, or the id itself. */
+export function videoId(given: string): string {
+  const id = given.match(/^(?:https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/)))?([\w-]{11})(?:[?&].*)?$/)?.[1];
+  if (!id) throw new Stop(`"${given}" isn't the address or id of a YouTube video.`);
+  return id;
 }
 
 /** The lesson's file with the video or Short named in its front matter. */

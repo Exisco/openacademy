@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishVideo, readClient, scope, setThumbnail, signInUrl, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, readClient, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
 import { problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -121,12 +121,27 @@ describe('the thumbnail', () => {
   });
 });
 
+describe('a replaced video', () => {
+  it('becomes unlisted and stays made for kids', async () => {
+    const asked: RequestInit[] = [];
+    const status = { privacyStatus: 'unlisted', selfDeclaredMadeForKids: true };
+    const answers = [json({ items: [{ status: { ...status, privacyStatus: 'public' } }] }), json({ status })];
+    await setPrivacy('AbCdEfGh123', 'unlisted', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
+    expect(JSON.parse(String(asked[1].body))).toMatchObject({ id: 'AbCdEfGh123', status });
+  });
+  it('is named by its address or its id', () => {
+    for (const given of ['AbCdEfGh-_3', 'https://youtu.be/AbCdEfGh-_3', 'https://www.youtube.com/watch?v=AbCdEfGh-_3&t=1', 'https://www.youtube.com/shorts/AbCdEfGh-_3'])
+      expect(videoId(given)).toBe('AbCdEfGh-_3');
+    expect(() => videoId('which-has-more')).toThrow('address or id');
+  });
+});
+
 describe('the Short', () => {
   const file = (path: string) => readFileSync(path, 'utf8');
-  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'OpenAcademy' };
+  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'Mulat' };
   const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
   it('has the lesson\'s name, and the colors of its thumbnail', () => {
-    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'OpenAcademy', siteSpoken: 'Open Academy' });
+    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'Mulat', siteSpoken: 'Moolaht' });
     expect(look('kinds-of-angles').back).toBe('#0c8577');
     expect(Buffer.from(look('which-has-more').mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
   });
@@ -164,7 +179,7 @@ describe('making a video public', () => {
   const had = { privacyStatus: 'unlisted', embeddable: true, license: 'youtube', publicStatsViewable: true, madeForKids: true, uploadStatus: 'processed' };
   const publish = async (...answers: Response[]) => {
     const asked: RequestInit[] = [];
-    await publishVideo('AbCdEfGh123', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
+    await setPrivacy('AbCdEfGh123', 'public', 'token', (async (_: string, init: RequestInit) => { asked.push(init); return answers.shift()!; }) as unknown as typeof fetch);
     return asked;
   };
   it('changes who can see it and keeps the rest, since YouTube resets what is left out', async () => {
