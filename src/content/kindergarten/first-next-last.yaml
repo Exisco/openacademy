@@ -50,7 +50,7 @@ screens:
       - "*Last*, open your arms like a flower."
     fil:
       - Maging buto tayo!
-      - "*Una*, bumaluktot at magpaliit."
+      - "*Una*, mamaluktot at magpaliit."
       - "*Sunod*, tumayo at umunat pataas."
       - "*Huli*, ibuka ang mga braso na parang bulaklak."
     tip:
@@ -96,7 +96,7 @@ screens:
       - "*Next*, wash and scrub."
       - "*Last*, shake yourself dry."
     fil:
-      - Maging Miso tayo!
+      - Magkunwari tayong si Miso!
       - "*Una*, maglaro sa putik."
       - "*Sunod*, maligo at magkuskos."
       - "*Huli*, ipagpag ang tubig sa katawan."
@@ -157,10 +157,10 @@ screens:
   - kind: say
     scene: "home: dog-bath 50 big"
     en:
-      - What happens last?
+      - Miso takes a bath. What happens last?
       - You tell us!
     fil:
-      - Ano ang huling nangyari?
+      - Naligo si Miso. Ano ang nangyari sa huli?
       - Ikaw ang magsabi!
     then:
       en: "*Last*, Miso is clean."
@@ -176,7 +176,7 @@ screens:
       - "“First, next, last!”"
     fil:
       - Kaya mo nang magkuwento nang sunod-sunod!
-      - "Kapag naghuhugas ka ng kamay, sabihin:"
+      - "Kapag naghuhugas ka ng kamay, sabihin mo:"
       - "“Una, sunod, huli!”"
 signs:
   en:

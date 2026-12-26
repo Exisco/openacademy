@@ -63,8 +63,8 @@ screens:
       - Breathe out slowly.
     fil:
       - Ayos lang ang bawat damdamin.
-      - Huminga nang dahan-dahan.
-      - Ilabas ang hininga nang dahan-dahan.
+      - Huminga nang papasok, dahan-dahan.
+      - Ibuga ang hangin nang dahan-dahan.
     tip:
       en: Put a hand on your tummy and breathe together three times. This helps with any big feeling.
       fil: Ipatong ang kamay sa tiyan at sabay na huminga nang tatlong beses. Nakatutulong ito sa anumang matinding damdamin.
@@ -80,9 +80,9 @@ screens:
       - Make an *angry* face.
     fil:
       - Ikaw naman!
-      - Ipakita ang *masayang* mukha.
-      - Ipakita ang *malungkot* na mukha.
-      - Ipakita ang *galit* na mukha.
+      - Gumawa ng *masayang* mukha.
+      - Gumawa ng *malungkot* na mukha.
+      - Gumawa ng *galit* na mukha.
     tip:
       en: Put the screen down and play. Make a face, and your child names the feeling. Then swap. Add a scared face when these are easy.
       fil: Ibaba ang screen at maglaro. Magpakita ng mukha, at sasabihin ng bata kung anong damdamin ito. Pagkatapos, magpalit kayo. Idagdag ang mukhang natatakot kapag madali na ang mga ito.
@@ -165,7 +165,7 @@ screens:
     fil:
       - Alam mo na ang apat na damdamin!
       - Kapag matindi ang nararamdaman mo, huminga nang dahan-dahan.
-      - Sabihin ang nararamdaman mo sa nakatatandang pinagkakatiwalaan mo.
+      - May matanda ka bang pinagtitiwalaan? Sabihin mo sa kaniya kung ano ang nararamdaman mo.
 signs:
   en:
     - Makes a face that fits the feeling

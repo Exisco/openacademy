@@ -17,7 +17,7 @@ screens:
       - This plant is dry.
       - It needs *water*.
     fil:
-      - Tuyo na ang halamang ito.
+      - Nalalanta na ang halamang ito.
       - Kailangan nito ng *tubig*.
     tip:
       en: "Point to the leaves. Ask: “How do they look?”"
@@ -54,7 +54,7 @@ screens:
       - Hindi natatakot si Miso.
     tip:
       en: "Stroke your child’s arm softly: “This is gentle.” Say: “We ask a grown-up before we touch or feed a dog or a cat. We leave it alone while it eats.”"
-      fil: "Haplusin nang marahan ang braso ng bata: “Ganito ang marahan.” Sabihin: “Magtanong muna sa nakatatanda bago humawak o magpakain ng aso o pusa. Huwag itong gambalain habang kumakain.”"
+      fil: "Haplusin nang marahan ang braso ng bata: “Ganito ang marahan.” Sabihin: “Magpaalam muna sa nakatatanda bago humawak o magpakain ng aso o pusa. Huwag itong gambalain habang kumakain.”"
   - kind: play
     scenes:
       - "day: child-watering 50 big"
@@ -85,7 +85,7 @@ screens:
   - kind: tap
     ask:
       en: The plant is dry. What does it need?
-      fil: Tuyo na ang halaman. Ano ang kailangan nito?
+      fil: Nalalanta na ang halaman. Ano ang kailangan nito?
     right: 1
     pictures:
       - scene: "home: ball 50 big"
@@ -120,7 +120,7 @@ screens:
         fil: Nadiligan at naarawan ang halamang ito.
       - scene: "home: pot-wilted 50 big"
         en: This plant is dry.
-        fil: Tuyo na ang halamang ito.
+        fil: Nalalanta na ang halamang ito.
   - kind: say
     scene: "home: pot-wilted 50 big"
     en:

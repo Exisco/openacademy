@@ -97,12 +97,12 @@ screens:
   - kind: tap
     right: 2
     pictures:
-      - scene: "home: box-back 50, dog 50 12, box-front 50"
-        en: Miso is in the box.
-        fil: Nasa loob ng kahon si Miso.
-      - scene: "home: table 50, dog 50 42"
-        en: Miso is on the table.
-        fil: Nasa ibabaw ng mesa si Miso.
+      - scene: "home: chair-back 50, dog 50 32, chair 50"
+        en: Miso is on the chair.
+        fil: Nasa ibabaw ng upuan si Miso.
+      - scene: "home: table 50, dog 50"
+        en: Miso is under the table.
+        fil: Nasa ilalim ng mesa si Miso.
       - scene: "home: chair-back 50, chair 50, dog-lying 50"
         en: Miso is under the chair.
         fil: Nasa ilalim ng upuan si Miso.

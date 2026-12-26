@@ -58,8 +58,8 @@ screens:
       - Bigyan mo ako ng *dalawang* kutsara.
       - Bigyan mo ako ng *tatlong* kutsara.
     tip:
-      en: "Put the screen down and play. Count each spoon as it lands in your hand. Then swap: your child asks, and you give. The pictures show one, two and three."
-      fil: "Ibaba ang screen at maglaro. Bilangin ang bawat kutsara pagdating sa kamay mo. Pagkatapos, magpalit kayo: ang bata ang hihingi, at ikaw ang magbibigay. Makikita sa mga larawan ang isa, dalawa at tatlo."
+      en: "Put the screen down and play. Count each spoon as it lands in your hand, and give the spoons back before you ask again. Then swap: your child asks, and you give. The pictures show one, two and three."
+      fil: "Ibaba ang screen at maglaro. Bilangin ang bawat kutsara pagdating sa kamay mo, at ibalik ang mga ito bago humingi ulit. Pagkatapos, magpalit kayo: ang bata ang hihingi, at ikaw ang magbibigay. Makikita sa mga larawan ang isa, dalawa at tatlo."
   - kind: tap
     right: 0
     pictures:
@@ -141,7 +141,7 @@ screens:
       - Count them one by one.
     fil:
       - Nakabilang ka hanggang tatlo!
-      - Humanap naman ng tatlong dahon kasama ang nakatatanda.
+      - Humanap naman kayo ng tatlong dahon.
       - Bilangin ang mga ito, isa-isa.
 signs:
   en:

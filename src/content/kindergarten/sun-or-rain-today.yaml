@@ -53,8 +53,8 @@ screens:
       - May *bagyo* sa labas.
       - Sama-sama tayo sa loob.
     tip:
-      en: "Say: “In a storm, we stay inside and listen to the grown-ups.” Show where your light and water are."
-      fil: "Sabihin: “Kapag may bagyo, nasa loob tayo at nakikinig sa mga nakatatanda.” Ipakita kung nasaan ang ilaw at tubig ninyo."
+      en: "Say: “In a storm, we stay inside and listen to the grown-ups. If we are told to move to a safer place, we go together.” Show where your light and water are."
+      fil: "Sabihin: “Kapag may bagyo, nasa loob tayo at nakikinig sa mga nakatatanda. Kung pinalilikas tayo, sama-sama tayong pupunta sa mas ligtas na lugar.” Ipakita kung nasaan ang ilaw at tubig ninyo."
   - kind: play
     scenes:
       - "plain: sun-big 50 48"
@@ -141,8 +141,8 @@ screens:
       en: "You can say: “It is *sunny*,” “It is *rainy*,” or “It is *windy*.”"
       fil: "Puwede mong sabihin: “*Maaraw*,” “*Maulan*,” o “*Mahangin*.”"
     tip:
-      en: Go to the window or the door together. The right answer is what you both see. In a storm, stay away from the window and door, and listen instead.
-      fil: Pumunta kayo sa bintana o pinto. Ang tamang sagot ay ang nakikita ninyong dalawa. Kung may bagyo o kidlat, lumayo sa bintana at pinto, at makinig na lang.
+      en: "Go to the window or the door together. The right answer is what you both see. If it is cloudy and still, say: “It is cloudy today.” If there is a storm or lightning, stay away from the window and door, and listen instead."
+      fil: "Pumunta kayo sa bintana o pinto. Ang tamang sagot ay ang nakikita ninyong dalawa. Kung maulap lang, sabihin: “Maulap ngayon.” Kung may bagyo o kidlat, lumayo sa bintana at pinto, at makinig na lang."
   - kind: done
     scene: "day: child-waving 34, tree 72"
     en:
@@ -151,7 +151,7 @@ screens:
       - Is it the same, or did it change?
     fil:
       - Alam mo na ang panahon!
-      - Tumingin ulit sa labas bukas.
+      - Bukas, tumingin ulit sa labas.
       - Pareho ba, o nagbago?
 signs:
   en:

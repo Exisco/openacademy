@@ -32,7 +32,7 @@ screens:
       - Dumadaan din ito sa kalsada.
     tip:
       en: "Say: “We hold on and stay seated.” Show how you hold on."
-      fil: "Sabihin: “Humawak at manatiling nakaupo.” Ipakita kung paano humawak."
+      fil: "Sabihin: “Kumapit tayo at umupo nang maayos.” Ipakita kung paano kumapit."
   - kind: look
     scene: "sea: boat 50 6"
     en:
@@ -109,7 +109,7 @@ screens:
   - kind: tap
     ask:
       en: We want to go to a small island. Which one takes us across the water?
-      fil: Gusto nating pumunta sa maliit na isla. Alin ang magtatawid sa atin sa tubig?
+      fil: Gusto nating pumunta sa maliit na isla. Alin ang sasakyan natin para makatawid sa tubig?
     right: 1
     pictures:
       - scene: "road: jeep 50 8"
@@ -156,9 +156,9 @@ screens:
       - Look for a jeep or a tricycle with a grown-up.
       - Hold hands and stay away from the road.
     fil:
-      - Umandar ka sa kalsada, sumagwan sa tubig at lumipad sa langit!
-      - Maghanap ng jeep o traysikel kasama ang nakatatanda.
-      - Humawak sa kamay niya at lumayo sa kalsada.
+      - Bumiyahe ka sa kalsada, sa tubig at sa langit!
+      - Humanap naman kayo ng jeep o traysikel.
+      - Humawak ka sa kamay ng kasama mo, at lumayo sa kalsada.
 signs:
   en:
     - Moves like a jeep, a boat or a plane

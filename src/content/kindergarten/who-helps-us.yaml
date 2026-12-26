@@ -67,9 +67,9 @@ screens:
       - Be a *farmer*. Plant some rice.
     fil:
       - Magkunwari tayo!
-      - Maging *nars*. Alagaan ang laruan mo.
-      - Maging *bumbero*. Patayin ang kunwaring sunog.
-      - Maging *magsasaka*. Magtanim ng palay.
+      - Ikaw ang *nars*. Alagaan mo ang laruan mo.
+      - Ikaw ang *bumbero*. Patayin mo ang kunwaring sunog.
+      - Ikaw ang *magsasaka*. Magtanim ka ng palay.
     tip:
       en: "Put the screen down and play. You are the one who needs help, and your child is the helper. Then swap. Let your child be a teacher too, and teach the toy a song. Use no real flame, and say: “If a fire is real, go far from it and tell a grown-up.”"
       fil: "Ibaba ang screen at maglaro. Ikaw ang nangangailangan ng tulong, at ang bata ang tutulong. Pagkatapos, magpalit kayo. Hayaan ding maging guro ang bata, at turuan ng kanta ang laruan. Huwag gumamit ng totoong apoy, at sabihin: “Kapag totoo ang apoy, lumayo ka at magsabi sa nakatatanda.”"
@@ -171,7 +171,7 @@ signs:
     - Nakapagsasabi ng isang taong tumutulong, sa anumang wika
 after:
   en: If two of these come easily, go on to a new lesson. If not, name the helpers you see on your way, and play again tomorrow. There are no marks.
-  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga tumutulong na nakikita ninyo sa daan, at maglaro ulit bukas. Walang marka rito.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, sabihin kung sino ang mga tumutulong na nakikita ninyo sa daan, at maglaro ulit bukas. Walang marka rito.
 author: mulat
 aiUse: drafted
 review:

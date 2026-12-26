@@ -64,7 +64,7 @@ screens:
       - Bum, bum, bum!
       - "*Tambol* iyan."
     tip:
-      en: Tap the pot with the spoon three times. Your child copies you.
+      en: Gently tap the pot with the spoon three times. Your child copies you.
       fil: Paluin nang marahan ang kaldero gamit ang kutsara nang tatlong beses. Gagayahin ka ng bata.
   - kind: play
     scenes:
@@ -120,7 +120,7 @@ screens:
       - scene: "home: cat 50 big"
         en: This is a cat.
         fil: Pusa ito.
-      - scene: "rainy: tree 50"
+      - scene: "rainy: child-umbrella 50"
         en: This is the rain.
         fil: Ulan ito.
       - scene: "home: drum 50 big"
@@ -132,7 +132,7 @@ screens:
       fil: Tik, tik, tik. Ano ang tunog na iyan?
     right: 0
     pictures:
-      - scene: "rainy: tree 50"
+      - scene: "rainy: child-umbrella 50"
         en: This is the rain.
         fil: Ulan ito.
       - scene: "day: rooster 50 big"
