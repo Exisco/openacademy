@@ -7,7 +7,7 @@ about:
   fil: Kilalanin ang nars, bumbero, magsasaka at guro, at maglaro ng pagtulong sa iba.
 screens:
   - kind: cover
-    scene: "day: nurse 20, firefighter 40, farmer 60, teacher 80"
+    scene: "day: nurse 22, firefighter 50, farmer 78"
     tip:
       en: Sit together, with a soft toy close by. It takes about 10 minutes, and half of it is play away from the screen.
       fil: Magtabi kayo, at ihanda ang isang malambot na laruan. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
@@ -45,7 +45,7 @@ screens:
       en: "Ask: “What did we eat today that a farmer grew?” Rice is a good answer."
       fil: "Itanong: “Ano ang kinain natin ngayon na itinanim ng magsasaka?” Magandang sagot ang kanin."
   - kind: look
-    scene: "room: teacher 34, child-reading 66"
+    scene: "home: teacher 22, child-reading 76"
     en:
       - This is a *teacher*.
       - A teacher helps us learn.
@@ -125,7 +125,7 @@ screens:
         en: A nurse helps sick people feel better.
         fil: Tinutulungan ng nars ang mga may sakit.
   - kind: say
-    scene: "room: teacher 50"
+    scene: "home: teacher 34"
     en:
       - Who is this?
       - You tell us!
