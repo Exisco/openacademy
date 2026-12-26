@@ -1,6 +1,7 @@
 // Looks after teachers' issues, with no AI. GitHub runs it: see .github/workflows/approvals.yml.
 //
 // - Tells a teacher when the correction they asked for is ready, with a link to its preview.
+// - Tells the teacher who wrote a lesson when someone reports a correction to it.
 // - Puts teachers' names on the lessons they approved, in a pull request for a person to merge.
 // - Labels a report that a person or a confirmed teacher must clear before the AI may act on it.
 //
@@ -10,8 +11,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { addReviewer, approvesInComment, decide, fingerprint, labelFor, latestApproval, pathOf, readForm, readReviewers, recall, remember, replies } from '../src/review/approvals.ts';
 import { planOf } from '../src/review/ai-check.ts';
-import { announced, announcement, branchFor, coversPlan, fixProblems, thank } from '../src/review/corrections.ts';
+import { announced, announcement, askWriter, branchFor, changeAsked, coversPlan, fixProblems, thank, writerAsked } from '../src/review/corrections.ts';
 import { all, checkedPreview, fileAt, git, github, owner, repository } from './github.mjs';
+import { writerOf } from './writers.mjs';
 
 const main = git('rev-parse', 'HEAD');
 const only = process.argv[2] && Number(process.argv[2]);
@@ -64,8 +66,19 @@ function handle(number) {
     if (cleared || !comments.length) label(number, cleared ? 'fix it' : 'needs a look');
     done.push(cleared ? 'cleared by a confirmed teacher' : 'waits for a go-ahead');
   }
+  if (!fix && tellWriter(issue, comments)) done.push('told the writer');
   if (has('review')) done.push(approve(issue, comments));
   return done.join(', ') || 'nothing to do';
+}
+
+/** Once for each report, unless it is the writer's own. */
+function tellWriter(issue, comments) {
+  const asked = changeAsked(issue);
+  if (typeof asked === 'string' || comments.some((c) => c.user?.login === 'github-actions[bot]' && c.body.includes(writerAsked))) return false;
+  const writer = writerOf(asked.plan);
+  if (!writer || writer.id === issue.user.id) return false;
+  github('POST', `issues/${issue.number}/comments`, { body: askWriter({ login: writer.login, ...asked }) });
+  return true;
 }
 
 /** Tells the person that their correction can be read, once every check is green and the AI check approved it. */

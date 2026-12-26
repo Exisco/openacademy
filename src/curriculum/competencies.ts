@@ -115,7 +115,6 @@ export const lessonCompetencies: Record<string, string> = {
   'things-i-love-to-do': 'g3-gmrc-t1-01',
   'talas-snack': 'g1-gmrc-t2-09',
   'this-is-me': 'g1-gmrc-t1-01',
-  'different-games-good-friends': 'g1-gmrc-t1-02',
   'the-broken-pot': 'g2-gmrc-t2-04',
   'the-new-neighbor': 'g3-gmrc-t1-06',
   'everyone-can-join': 'g4-gmrc-t2-09',

@@ -6,7 +6,7 @@ import { getSubject } from '../curriculum/catalogue.ts';
 import { getLevel, type Language } from '../curriculum/levels.ts';
 import { perLevel } from '../exams/drawing.ts';
 import { exampleWord, fewestExamples, mathematicsSteps } from '../lessons/checks.ts';
-import { objectNames, shapeNames } from '../lessons/pictures.ts';
+import { objectsDrawn, shapeNames } from '../lessons/pictures.ts';
 import { examHeading, version } from './document.ts';
 import type { Slot } from './slots.ts';
 
@@ -88,7 +88,7 @@ Why: one short sentence that explains the right answer.
 };
 
 const youngPictures = `- [picture: count mango 5] draws 5 mangoes. Also: groups egg 3 2 (groups of 3 and 2), takeaway fish 6 2 (6 fish, 2 crossed out), words house sun (one of each)
-  Things you can draw: ${objectNames.join(', ')}. At most 20 of a thing.`;
+  Things you can draw: ${objectsDrawn.join(', ')}. At most 20 of a thing.`;
 const mathPictures = `- [picture: row 5 3] draws 5 shaded and 3 white boxes
 - [picture: bar 18 ? = 52] draws one bar in parts with the whole under it. Write ? for the number to find
 - [picture: compare Ana 45 Ben 28 = ?] draws two bars and the difference, the bigger one first
@@ -152,7 +152,7 @@ Tell me when you aren't sure of a fact. I check everything before I send it.
 
 You can't add images. The site draws a few pictures from one line of text, alone on its line. Use them only where they help, only these, and exactly as written:
 
-${mathematics || level.reading === 'early' ? youngPictures : `- [picture: words house sun] draws one of each. Things you can draw: ${objectNames.join(', ')}`}${mathematics ? `\n${mathPictures}` : ''}${id === 'science' ? '\n- [picture: plant] draws a plant with its parts named, and [picture: plant letters] has letters in place of the names\n- [picture: grow 4 9 15] draws a plant at 2 to 4 heights in centimeters, from 2 to 20' : ''}${language === 'fil' ? '\n- [picture: boxes ba-hay] draws one box for each syllable' : ''}
+${mathematics || level.reading === 'early' ? youngPictures : `- [picture: words house sun] draws one of each. Things you can draw: ${objectsDrawn.join(', ')}`}${mathematics ? `\n${mathPictures}` : ''}${id === 'science' ? '\n- [picture: plant] draws a plant with its parts named, and [picture: plant letters] has letters in place of the names\n- [picture: grow 4 9 15] draws a plant at 2 to 4 heights in centimeters, from 2 to 20' : ''}${language === 'fil' ? '\n- [picture: boxes ba-hay] draws one box for each syllable' : ''}
 
 # The final document
 

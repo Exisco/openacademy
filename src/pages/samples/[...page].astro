@@ -33,7 +33,7 @@ const props = Astro.props as Props;
       <h2 class="mt-10 text-section font-semibold">About this lesson</h2>
       <dl class="record mt-4">
         <CreditRows {...nameCredits(props.lesson.credits, samplePeople)} />
-        <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel({ facts: props.lesson.credits })}</dd></div>
+        <div class="record-row"><dt class="label">AI use</dt><dd>{aiLabel({ facts: props.lesson.credits }, nameCredits(props.lesson.credits, samplePeople).author)}</dd></div>
       </dl>
     </article>
   )}

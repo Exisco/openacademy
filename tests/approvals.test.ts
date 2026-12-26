@@ -109,6 +109,9 @@ else if (route === 'POST issues/1/comments') s.comments.push(out = { ...body, us
 else if (route === 'POST issues/1/labels') out = s.issue.labels = [...new Set([...s.issue.labels.map((l) => l.name), ...body.labels])].map((name) => ({ name }));
 else if (route.startsWith('DELETE issues/1/labels/')) out = s.issue.labels = s.issue.labels.filter((l) => l.name !== decodeURIComponent(route.split('/').pop()));
 else if (route.startsWith('GET pulls?state=open&head=o:')) out = s.pulls.filter((p) => p.state === 'open' && p.head.ref === route.split('head=o:')[1]);
+else if (route.startsWith('GET commits?')) out = [{ sha: 'video' }, { sha: 'added' }];
+else if (/^GET commits\\/(video|added)\\/pulls/.test(route)) out = route.includes('added') ? s.cameIn ?? [] : [];
+else if (route === 'GET issues/12') out = { user: { id: 5, login: 'ben-gh' } };
 else if (/^GET pulls\\/\\d+\\/reviews/.test(route)) out = s.reviews ?? [];
 else if (/^GET commits\\/.+\\/check-runs/.test(route)) out = { check_runs: s.runs ?? [] };
 else if (/^GET issues\\/\\d+\\/comments/.test(route)) out = s.pullComments ?? [];
@@ -126,7 +129,7 @@ console.log(JSON.stringify(out));
   beforeEach(() => {
     rmSync(inRepo('.'), { recursive: true, force: true });
     mkdirSync(inRepo('src'), { recursive: true });
-    for (const path of ['package.json', 'scripts/approvals.mjs', 'scripts/github.mjs', 'src/review', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
+    for (const path of ['package.json', 'scripts/approvals.mjs', 'scripts/github.mjs', 'scripts/writers.mjs', 'src/review', 'src/submit', 'src/contributors', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
     symlinkSync(join(process.cwd(), 'node_modules'), inRepo('node_modules'));
     for (const path of Object.values(paths)) edit(path, (text) => text.replace(/^review:\n(?: .*\n)+/m, 'review:\n  status: pending\n'));
     writeFileSync(inRepo('src/content/contributors/ana.yaml'), 'name: Teacher Ana\n');
@@ -267,6 +270,26 @@ console.log(JSON.stringify(out));
     say('/fix', 21, 7);
     run();
     expect(labels()).toEqual(['mistake', 'fix it']);
+  });
+
+  it('tells the teacher who wrote the lesson once, unless they report it themselves', () => {
+    const cameIn = (repo: string) => setState((s) => { s.cameIn = [{ merged_at: at(1), head: { ref: 'claude/lesson-12', repo: { full_name: repo } } }]; });
+    cameIn('o/r');
+    send(form(sendBack, onlyLesson));
+    expect(run()).toBe('#1: no approval');
+    edit(paths.lesson, (text) => text.replace('author: mulat', 'author: ben'));
+    writeFileSync(inRepo('src/content/contributors/ben.yaml'), 'name: Teacher Ben\n');
+    git(1, 'add', '.');
+    publish(1);
+    cameIn('stranger/r');
+    expect(run()).toBe('#1: no approval');
+    cameIn('o/r');
+    expect(run()).toBe('#1: told the writer, no approval');
+    expect(state().comments).toEqual([expect.objectContaining({ body: expect.stringMatching(/^@ben-gh, /) })]);
+    expect(run()).toBe('#1: no approval');
+    setState((s) => { s.comments = []; s.issue.user = { id: 5, login: 'ben-gh' }; });
+    expect(run()).toBe('#1: waits for a go-ahead, no approval');
+    expect(state().comments).toEqual([]);
   });
 
   it('also thanks a teacher for a correction they asked for, once it is on the site', () => {

@@ -38,7 +38,8 @@ const objects = {
 } as const;
 
 type ObjectName = keyof typeof objects;
-export const objectNames = Object.keys(objects);
+/** The names of the objects, with what is drawn where the name alone could mean something else: a "cap" is a bottle cap. */
+export const objectsDrawn = Object.entries(objects).map(([name, { en }]) => (name === en[0] ? name : `${name} (a ${en[0]})`));
 
 const shapes = {
   triangle: '<path d="M24 6 44 42H4z"/>',
