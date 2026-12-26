@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import ExamCard from '../components/ExamCard.astro';
 import ExamList from '../components/ExamList.astro';
 import Contribute from '../components/Contribute.astro';
+import GradeRoom from '../components/GradeRoom.astro';
 import LessonCard from '../components/LessonCard.astro';
+import StudyRoom from '../components/StudyRoom.astro';
 import { speak } from '../config/language';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
 import { levels, type Level } from '../curriculum/levels';
-import { agesIn, groupIn, subjectIn, termIn } from '../curriculum/names';
+import { groupIn, subjectIn, termIn } from '../curriculum/names';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
@@ -15,11 +17,11 @@ export function getStaticPaths() {
   return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
 }
 const { level } = Astro.props as { level: Level };
-const { language, to, say } = speak(Astro.url);
+const { language, say } = speak(Astro.url);
 const words = say({
-  en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, pick: 'Pick a lesson and start.', exams: 'Practice exams', waiting: 'Still to be written', competencies: `For teachers: every ${level.name} competency` },
-  fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, pick: 'Pumili ng aralin at magsimula.', exams: 'Mga pagsusulit', waiting: 'Isusulat pa', competencies: `Para sa mga guro: lahat ng kasanayan sa ${level.name}` },
-  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, pick: 'Pagpili og leksyon ug sugdi.', exams: 'Mga pasulit', waiting: 'Isulat pa', competencies: `Para sa mga magtutudlo: tanang kahanas sa ${level.name}` },
+  en: { title: `${level.name} lessons`, description: `Free ${level.name} lessons to read or print. No account needed.`, exams: 'Practice exams', waiting: 'Still to be written' },
+  fil: { title: `Mga aralin sa ${level.name}`, description: `Mga libreng aralin sa ${level.name} na mababasa o mai-print. Hindi kailangan ng account.`, exams: 'Mga pagsusulit', waiting: 'Isusulat pa' },
+  ceb: { title: `Mga leksyon sa ${level.name}`, description: `Libreng mga leksyon sa ${level.name} nga mabasa o ma-print. Dili kinahanglan og account.`, exams: 'Mga pasulit', waiting: 'Isulat pa' },
 });
 const lessons = (await getLessons()).filter((l) => l.plan.level === level.id);
 const exams = (await getExams()).filter((e) => e.level === level.id);
@@ -48,19 +50,26 @@ const groups = subjectsFor(level.id).map((subject) => ({
     })
     .filter((t) => t.ready.length || t.waiting.length),
 }));
+/** What each room's blackboard shows: one lesson with pictures up to Grade 4, and a list of lessons after that. */
+const boards: Record<string, { lesson: string; pictures: string[] }> = {
+  'grade-1': { lesson: 'which-has-more', pictures: ['count mango 5', 'count mango 3'] },
+  'grade-2': { lesson: 'draw-a-bar', pictures: ['row 5 7', 'bar 18 ? = 52'] },
+  'grade-3': { lesson: 'area-with-tiles', pictures: ['tiles 3 4'] },
+  'grade-4': { lesson: 'kinds-of-angles', pictures: ['angles 45 90 130'] },
+};
+const board = boards[level.id];
+const boardLesson = board && lessons.find((l) => l.plan.id === board.lesson);
+if (board && !boardLesson) throw new Error(`The ${level.name} blackboard shows "${board.lesson}", which isn't one of its lessons`);
+/** The first lesson of each subject. */
+const firstLessons = groups.flatMap(({ parts }) => parts.flatMap((part) => part.ready).slice(0, 1));
+const room = {
+  level,
+  subjects: groups.map(({ subject }) => ({ id: subject.id, name: subject.name, count: lessons.filter((l) => l.plan.subject === subject.id).length })),
+  hasExams: exams.length > 0,
+};
 ---
-<Base title={words.title} description={words.description}>
-  <div class="masthead py-10!">
-    <div class="container-page">
-      <h1 class="masthead-title">{words.title}</h1>
-      <p class="masthead-lede">{agesIn(language, level)}. {words.pick}</p>
-      <ul class="mt-5 flex flex-wrap gap-3">
-        {groups.map(({ subject }) => <li><a class="btn btn-ghost bg-white!" href={`#${subject.id}`}>{subject.name}</a></li>)}
-        {exams.length > 0 && <li><a class="btn btn-ghost bg-white!" href="#exams">{words.exams}</a></li>}
-      </ul>
-      <p class="mt-5 text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p>
-    </div>
-  </div>
+<Base title={words.title} description={words.description} look={level.reading}>
+  {boardLesson ? <GradeRoom {...room} board={boardLesson} pictures={board.pictures} /> : <StudyRoom {...room} board={firstLessons} />}
   {groups.map(({ subject, parts }) => (
     <section id={subject.id} aria-labelledby={`${subject.id}-title`} class="border-t border-rule py-10 md:py-12">
       <div class="container-page">

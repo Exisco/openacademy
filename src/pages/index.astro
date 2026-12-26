@@ -4,30 +4,23 @@ import Contribute from '../components/Contribute.astro';
 import Icon from '../components/Icon.astro';
 import ExamCard from '../components/ExamCard.astro';
 import LessonCard from '../components/LessonCard.astro';
+import SchoolCorridor from '../components/SchoolCorridor.astro';
 import SubjectList from '../components/SubjectList.astro';
 import { speak } from '../config/language';
-import { levels } from '../curriculum/levels';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
-import { renderLessonText } from '../lessons/render';
 
 const { to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'Free lessons for every Filipino child', lede: 'Short lessons to read on a phone or print at home. No account needed, and every lesson will always be free.',
-    grade: 'Choose a grade', teacher: "I'm a teacher", count: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, later: 'Coming later',
     subject: 'Or choose a subject', first: 'Lessons to start with', exam: 'Try a practice exam', exams: 'All practice exams',
     marks: 'See your marks right away, and try again as often as you like.',
   },
   fil: {
-    title: 'Libreng aralin para sa bawat batang Pilipino', lede: 'Maiikling aralin na mababasa sa telepono o mai-print sa bahay. Hindi kailangan ng account, at mananatiling libre ang bawat aralin.',
-    grade: 'Pumili ng grade', teacher: 'Guro ako', count: (n: number) => `${n} aralin`, later: 'Sa susunod pa',
     subject: 'O pumili ng asignatura', first: 'Mga araling pang-umpisa', exam: 'Subukan ang isang pagsusulit', exams: 'Lahat ng pagsusulit',
     marks: 'Tingnan agad ang marka mo, at umulit kahit ilang beses.',
   },
   ceb: {
-    title: 'Libreng mga leksyon para sa matag batang Pilipino', lede: 'Mugbong mga leksyon nga mabasa sa telepono o ma-print sa balay. Dili kinahanglan og account, ug magpabiling libre ang matag leksyon.',
-    grade: 'Pagpili og grade', teacher: 'Magtutudlo ko', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa',
     subject: 'O pagpili og asignatura', first: 'Mga leksyon nga pangsugod', exam: 'Sulayi ang usa ka pasulit', exams: 'Tanang pasulit',
     marks: 'Tan-awa dayon ang imong iskor, ug usba kapila nimo gusto.',
   },
@@ -37,54 +30,9 @@ const mixedExams = (await getExams()).filter((e) => !e.lesson);
 const featured = ['which-has-more', 'ang-payong-ni-lena', 'words-that-rhyme', 'area-with-tiles', 'roots-and-shoots', 'equivalent-ratios'].map(
   (id) => lessons.find((l) => l.plan.id === id)!,
 );
-const count = (id: string) => lessons.filter((l) => l.plan.level === id).length;
-const sample = renderLessonText('```picture\ncount mango 5\n```', 'en');
-const sampleB = renderLessonText('```picture\ncount mango 3\n```', 'en');
 ---
-<Base>
-  <section class="masthead-hero on-navy">
-    <div class="container-page grid items-center gap-10 lg:grid-cols-[1fr_26rem] lg:gap-16">
-      <div>
-        <h1 class="masthead-title">{words.title}</h1>
-        <p class="masthead-lede">{words.lede}</p>
-        <div class="masthead-actions">
-          <a class="btn" href="#grades">{words.grade}</a>
-          <a class="btn btn-ghost" href={to('/help-review/')}>{words.teacher}</a>
-        </div>
-      </div>
-      <a href={to('/lessons/which-has-more/')} lang="en" class="lesson block bg-white p-6 text-ink" data-reading="early">
-        <span class="block font-reading text-[1.75rem] leading-tight font-bold">Which has more?</span>
-        <span class="lesson-text grid gap-3">
-          <span class="grid grid-cols-[1.5rem_1fr] items-center gap-3"><strong>A</strong><Fragment set:html={sample} /></span>
-          <span class="mt-0! grid grid-cols-[1.5rem_1fr] items-center gap-3"><strong>B</strong><Fragment set:html={sampleB} /></span>
-        </span>
-        <span class="arrow-link mt-2 text-navy!">Try this lesson<Icon name="arrow-right" /></span>
-      </a>
-    </div>
-  </section>
-
-  <section id="grades" aria-labelledby="grades-title" class="py-12 md:py-16">
-    <div class="container-page">
-      <h2 id="grades-title" class="text-section font-semibold">{words.grade}</h2>
-      <ul class="mt-6 grid grid-cols-2 border-t border-l border-rule sm:grid-cols-4 xl:grid-cols-7">
-        {levels.map((level) => (
-          <li class="border-r border-b border-rule">
-            {level.open ? (
-              <a href={to(`/${level.id}/`)} class="group flex h-full flex-col p-5 text-ink hover:bg-navy hover:text-white">
-                <span class="font-display text-title font-bold text-navy group-hover:text-white">{level.name}</span>
-                <span class="mt-1 text-ui text-ink-2 group-hover:text-white">{words.count(count(level.id))}</span>
-              </a>
-            ) : (
-              <span class="flex h-full flex-col p-5">
-                <span class="font-display text-title font-bold text-ink-3">{level.name}</span>
-                <span class="mt-1 text-ui text-ink-3">{words.later}</span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+<Base look="children">
+  <SchoolCorridor />
 
   <section aria-labelledby="subjects-title" class="border-t border-rule py-12 md:py-16">
     <div class="container-page">

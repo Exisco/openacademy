@@ -1,16 +1,23 @@
 ---
 name: Mulat
-description: Free, teacher-written, peer-reviewed lessons in the quiet civic language of the BETTERGOV.PH National Design Guidelines.
+description: Free, teacher-written, peer-reviewed lessons in a site that looks like a Filipino school.
 colors:
-  ink: "#0C1B33"
-  ink-2: "#2B3A55"
-  ink-3: "#4A5670"
-  ink-4: "#8A95AA"
+  beam: "#14524A"
+  beam-dark: "#0D3D37"
+  chalkboard: "#1F5B4A"
+  chalk-dust: "#D5EBE2"
+  wood: "#A5672F"
+  wood-dark: "#7A4A1E"
+  pencil: "#FFD15C"
+  ink: "#14352F"
+  ink-2: "#29473F"
+  ink-3: "#47605A"
+  ink-4: "#7C928B"
   paper: "#FFFFFF"
-  paper-2: "#F4F7FC"
-  paper-3: "#E6ECF5"
-  rule: "#DBE3EF"
-  rule-strong: "#9FB2CC"
+  paper-2: "#EFF7F3"
+  paper-3: "#DFECE6"
+  rule: "#D2E2DB"
+  rule-strong: "#93AFA5"
   navy: "#0B4FD9"
   navy-2: "#0A44BD"
   navy-ink: "#08286E"
@@ -88,7 +95,9 @@ typography:
     lineHeight: 1.5
     letterSpacing: "0.14em"
 rounded:
-  none: "0px"
+  small: "8px"
+  control: "14px"
+  card: "20px"
   radio: "9999px"
 spacing:
   "1": "4px"
@@ -110,7 +119,7 @@ components:
     backgroundColor: "{colors.navy}"
     textColor: "{colors.white}"
     typography: "{typography.ui}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
     padding: "0 20px"
     height: "44px"
   button-primary-hover:
@@ -123,7 +132,7 @@ components:
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
     padding: "0 20px"
     height: "44px"
   button-ghost-hover:
@@ -138,7 +147,7 @@ components:
   input:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
     padding: "10px 14px"
     height: "44px"
   label:
@@ -148,23 +157,17 @@ components:
     backgroundColor: "{colors.paper-2}"
     textColor: "{colors.ink-2}"
     typography: "{typography.flag}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
     padding: "3px 8px"
-  flag-navy:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.white}"
   flag-tint:
     backgroundColor: "{colors.navy-tint}"
     textColor: "{colors.navy-ink}"
-  flag-red:
-    backgroundColor: "{colors.red}"
-    textColor: "{colors.white}"
   flag-success:
     backgroundColor: "{colors.white}"
     textColor: "{colors.success}"
   card:
     backgroundColor: "{colors.white}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.control}"
     padding: "24px"
   notice-info:
     backgroundColor: "{colors.navy-tint}"
@@ -174,12 +177,8 @@ components:
     backgroundColor: "{colors.warning-tint}"
     textColor: "{colors.ink}"
     padding: "16px"
-  notice-urgent:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.red-ink}"
-    padding: "16px"
-  masthead-hero:
-    backgroundColor: "{colors.navy-2}"
+  masthead:
+    backgroundColor: "{colors.chalkboard}"
     textColor: "{colors.white}"
 ---
 
@@ -187,32 +186,37 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Public Reading Room"**
+**Creative North Star: "The School"**
 
-Mulat speaks the quiet national civic language of the BETTERGOV.PH National Design Guidelines, adopted by the user on 6 Dec 2026, under its own name and wordmark. The page reads like a well-kept public notice board: navy-black ink on paper white, hairline steel rules that divide everything, and one working blue that means "you can act here". Nothing floats, nothing glows, nothing is rounded. Trust comes from plainness and order, not decoration.
+The whole site is a school, chosen by Ian on 26 Dec 2026: first for the student pages, then the same day for "the entire site". A green beam holds the menu, a blackboard names the page, and lessons are sheets of paper. "The classroom" below describes the places. It replaces the plain look the site took from the BETTERGOV.PH National Design Guidelines on 6 Dec 2026, whose type scale, spacing grid, labels and working blue stay.
 
-Density is moderate and list-like. Pages are stacks of full-width bands (pre-launch strip, header, masthead, content sections, footer), each holding one centred container. Inside a band, content is organised by ruled rows (records, usage lists, contents trees) rather than by boxed cards; the card exists, but only as a bordered link to one destination. Every surface is built to survive a low-end Android phone on prepaid data and a black-and-white printout, so meaning never rides on colour alone.
-
-Mulat follows BetterGov but deviates deliberately in five places, recorded here as decisions: category labels sit beneath titles, never above them; `ink-3` is a mid slate (#4A5670) rather than BetterGov's near-black #252629, which inverted the text hierarchy; `navy-soft` and `warning-tint` are added for secondary text on navy bands and warning notices; the default Tailwind palette and radius scale are switched off entirely; do and don't lists are headed by a leading check or cross icon, not coloured side bars. Mulat never presents itself as BetterGov or as a government site.
+Places for children are full of things to press. Places for adults, such as the review page, share the blackboard, wood and round corners but keep the site's own letters and a plain layout. Every surface is built to survive a low-end Android phone on prepaid data and a black-and-white printout, so meaning never rides on colour alone. On paper the blackboards turn into plain black headings.
 
 **Key Characteristics:**
-- Navy-black ink (#0C1B33) on paper white; hairline rules (#DBE3EF) do all the separating.
-- One working blue (#0B4FD9) for every link, primary button, focus ring and selected state.
-- Square corners everywhere; the radio button is the only round shape.
-- No shadows, no gradients; depth is band colour and rules.
-- Figtree for headings, Inter for everything read and used, JetBrains Mono uppercase for metadata only.
+- Green-black ink (#14352F) on paper white; hairline rules divide lists.
+- One working blue (#0B4FD9) for links, primary buttons, focus rings and selected answers on paper. On green or wood, chalk white and pencil yellow do that work.
+- Round corners in three sizes: 8 px for flags, 14 px for things to press, 20 px for sheets and cards.
+- No shadows. Depth is drawn: a frame, a ledge, a floor.
+- Grandstander on signs for children, Figtree for other headings, Inter and Andika for reading, JetBrains Mono for metadata only.
 - Full-width bands, one centred container each; a 4 px spacing grid.
 
 ## Colors
 
-A deliberately quiet civic palette: ink and paper do the work, one blue acts, red warns, and everything else is rare.
+Ink and paper do the reading work, one blue acts, red warns, and the school's green, wood and yellow frame the page.
+
+### School
+- **Beam** (beam) and **Dark Beam** (beam-dark): the header, and the footer and wells in the header.
+- **Chalkboard** (chalkboard): mastheads, a lesson's name, and the background of step by step. White text is 7.9:1. **Chalk Dust** (chalk-dust) is secondary text on it.
+- **Wood** (wood, wood-dark): frames and ledges. Only wood-dark carries text.
+- **Pencil Yellow** (pencil): the button that starts or goes on, the selected choice on green, and progress. Always with ink text.
+- **Subject and room colours:** `src/components/subject-looks.ts`. A subject has the same colour on its poster, its book and the Subjects page.
 
 ### Primary
 - **Working Blue** (navy): links, primary buttons, focus outlines, checked controls, the selected language. 6.7:1 on paper.
-- **Pressed Blue** (navy-2): button hover and the single flat fill for hero mastheads.
-- **Deep Navy Ink** (navy-ink): pressed buttons, link hover, text on navy-tint, the pre-launch strip band.
+- **Pressed Blue** (navy-2): button hover.
+- **Deep Navy Ink** (navy-ink): pressed buttons, link hover, text on navy-tint.
 - **Blue Wash** (navy-tint): ghost-button hover, info notices, text selection, the outer focus halo on inputs.
-- **Soft Periwinkle** (navy-soft): secondary text, ghost-button borders and link underlines on navy bands only (5.7:1 on navy-2). A Mulat addition to the BetterGov set.
+- **Soft Periwinkle** (navy-soft): spare; no shipped use.
 
 ### Secondary
 - **Civic Red** (red): urgency only: takedowns, safety reports, urgent notices, red flags, and the arrow-link icon on hover.
@@ -222,10 +226,10 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 - **Sage** (sage) and **Archive Gold** (gold): rare editorial marks, never interactive; gold is never text (3.1:1). Both are defined tokens with no shipped use beyond the swatch; they are reserved, not invitations.
 
 ### Neutral
-- **Navy-Black Ink** (ink): headings, input text, strong values. 
-- **Slate Ink** (ink-2): body and lesson text; the page default.
-- **Mid Slate** (ink-3): secondary text, metadata labels, hints, placeholders, disabled text (7.4:1). Mulat's correction of BetterGov's #252629.
-- **Pale Slate** (ink-4): edges of form controls and exam choices, decorative marks and disabled ornaments; 3.0:1, the WCAG minimum for a control's edge. Never text.
+- **Green-Black Ink** (ink): headings, input text, strong values. 
+- **Soft Ink** (ink-2): body and lesson text; the page default.
+- **Mid Ink** (ink-3): secondary text, metadata labels, hints, placeholders, disabled text (6.7:1).
+- **Pale Ink** (ink-4): edges of form controls and exam choices, decorative marks and disabled ornaments; 3.3:1, the WCAG minimum for a control's edge. Never text.
 - **Paper** (paper): page background.
 - **Cool Paper** (paper-2): tinted bands (masthead, footer), specimen bars, inline code, disabled input fill.
 - **Well Grey-Blue** (paper-3): wells and disabled button fills.
@@ -242,7 +246,7 @@ A deliberately quiet civic palette: ink and paper do the work, one blue acts, re
 - **Print Black** (black): black-ink print replicas only, such as the landing page's A4 preview and real print styles. Never screen UI; on screen, the darkest colour is ink.
 
 ### Named Rules
-**The One Working Blue Rule.** Navy is the only colour that means "act". If something is navy, it is clickable, focused or selected; if it is clickable, it is navy (or white on a navy band).
+**The One Working Blue Rule.** Navy is the only colour that means "act". If something is navy, it is clickable, focused or selected; if it is clickable, it is navy, or white or yellow on green and wood. Doors, posters and books are the exception: they are the thing itself.
 
 **The Closed Palette Rule.** The default Tailwind palette is removed (`--color-*: initial`). Only the tokens above exist; an arbitrary hex in markup is a defect.
 
@@ -288,7 +292,7 @@ Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops fill
 
 ## Elevation & Depth
 
-Flat. There are no box shadows for depth and no gradients anywhere. Separation comes from hairline rules and space; emphasis comes from band colour (paper-2 tinted bands, a navy-2 hero band, a navy-ink pre-launch strip). The only `box-shadow` values in the system are focus and state rings, not elevation.
+Flat. Nothing floats. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
 
 ### Shadow Vocabulary
 - **Input focus ring** (`box-shadow: 0 0 0 1px #0B4FD9, 0 0 0 4px #E8EFFF`): inputs, selects, textareas on focus.
@@ -300,27 +304,27 @@ Flat. There are no box shadows for depth and no gradients anywhere. Separation c
 
 ## Shapes
 
-Square. The radius scale is removed (`--radius-*: initial`), so every button, input, card, flag, notice, specimen and logo tile has 0 px corners. The single exception is the radio control (9999px), where roundness is the affordance that distinguishes it from a checkbox. Borders are 1 px hairlines in rule or rule-strong; Heavier lines are structural: a 2 px ink rule opens each major level of a long document (and a 1 px ink rule heads tables and summary grids), and 2 px navy appears only on process-step rails. Icons are 24 px-grid line icons (1.75 stroke, round caps and joins, `currentColor`) from one sprite, at 16, 18, 20 or 24 px. Process-step markers are small navy squares, not dots. The landing page's phone preview is framed by a 6 px ink border, a stand-in for the device body inside the print-preview exception, not a border weight for components.
+Round. `--radius-small`, `--radius-control` and `--radius-card` are the whole scale. The radio button stays the only full circle, so it can be told from a checkbox. Borders are 1 px hairlines in rule or rule-strong; Heavier lines are structural: a 2 px ink rule opens each major level of a long document (and a 1 px ink rule heads tables and summary grids), and 2 px navy appears only on process-step rails. Icons are 24 px-grid line icons (1.75 stroke, round caps and joins, `currentColor`) from one sprite, at 16, 18, 20 or 24 px. Process-step markers are small navy squares, not dots. The landing page's phone preview is framed by a 6 px ink border, a stand-in for the device body inside the print-preview exception, not a border weight for components.
 
 ## Components
 
 ### Buttons
 Plain, solid, aligned to inputs.
-- **Shape:** square (0 px), fixed height 44 px so buttons line up with inputs; 36 px small; 48 px large.
+- **Shape:** control radius, fixed height 44 px so buttons line up with inputs; 36 px small; 48 px large.
 - **Primary:** navy fill and border, white UI-weight text (Inter 500, 14 px), 20 px side padding, optional 18 px leading or trailing icon with 8 px gap.
 - **Hover / Active:** navy-2, then navy-ink, 150 ms `cubic-bezier(0.16, 1, 0.3, 1)` colour transition. Focus is the global 2 px navy outline, 2 px offset.
 - **Ghost:** transparent with navy border and text; hover fills navy-tint and darkens text to navy-ink.
 - **Disabled:** paper-3 fill, ink-3 text, not-allowed cursor; `aria-busy` shows a progress cursor.
-- **On navy bands:** primary inverts to white fill with navy-ink text; ghost becomes navy-soft border with white text.
+- **On a masthead:** the ghost button fills white, and turns pencil yellow on hover.
 
 ### Links
 - **Inline link:** navy, 1 px underline at 45% navy, 0.2em offset; hover goes navy-ink with a solid underline.
 - **Arrow link:** navy, weight 500, trailing 16 px arrow; on hover the text underlines and the arrow turns red and slides 3 px right (200 ms).
-- On navy bands both go white with navy-soft underlines.
+- On the blackboard and in the footer links go white with a full underline.
 
 ### Labels and Flags
 - **Label:** JetBrains Mono 11 px caps, ink-3; navy and red variants for scheduling and moderation status.
-- **Flag:** square tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: outline (transparent), navy (solid), tint (navy-tint / navy-ink), red (solid), success (white with green border and text, used for "Peer reviewed").
+- **Flag:** small-radius tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: tint (navy-tint / navy-ink), success (white with green border and text, used for "Peer reviewed").
 
 ### Inputs / Fields
 - **Style:** white fill, 1 px ink-4 border, 0 px radius, 44 px min height, 10 px by 14 px padding, Inter 16 px ink. Placeholders italic ink-3. Selects carry a drawn chevron; textareas start at 112 px.
@@ -331,15 +335,15 @@ Plain, solid, aligned to inputs.
 - **Field:** label (Inter 500 14 px ink) above, hint (14 px ink-3) below.
 
 ### Cards / Containers
-- **Corner Style:** square.
+- **Corner Style:** card radius.
 - **Background:** white.
 - **Shadow Strategy:** none; see Elevation.
-- **Border:** 1 px rule; hover turns the border navy and underlines the title in navy.
+- **Border:** 2 px rule; hover turns the border navy and underlines the title in navy.
 - **Internal Padding:** 24 px, 8 px internal gap. The whole card is one link via a stretched `::after`; focus-within draws the 2 px navy outline around the card.
 - **Lesson card order:** title (Figtree 600 20 px), label line beneath it, description (15 px ink-2), meta row above a top rule (14 px ink-3).
 
 ### Notices
-Bordered, square, icon-led, 16 px padding, 15 px text.
+Bordered, round, icon-led, 16 px padding, 15 px text.
 - **Info:** navy border on navy-tint, navy-ink text, navy icon.
 - **Warning:** amber border on warning-tint, ink text, alert icon; `role="note"`.
 - **Urgent:** red border on white, red-ink text, red icon; `role="alert"` only for live problems.
@@ -348,17 +352,17 @@ Bordered, square, icon-led, 16 px padding, 15 px text.
 Mulat is a tarsier with an antenna and a screen on its chest, and stands for the AI that drafts lessons (chosen by Ian, 22 Dec 2026). It appears only where AI drafted the work: in full beside the words that say so, and as a face of 40 px or more beside the credit. The words always come with it, because the picture alone doesn't say "AI". Mulat never appears as a teacher or a reviewer, never holds a check mark, and never talks with children.
 
 ### Navigation
-- **Site header:** white band with a rule beneath; wordmark is a 36 px navy square tile holding the white mark plus "Mulat" in the Wordmark style (Figtree 700, 22 px). Main nav is Inter 500 14 px ink, hover navy; the current page is navy with a 1 px underline at 0.35em offset and `aria-current="page"`. Phones wrap the nav to a two-column grid below the wordmark. On the landing page the nav is three in-page anchors plus a small primary "Join the pilot" button.
+- **Site header:** beam green with white text; the mark sits on a pencil-yellow tile beside the name in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
-- **Language switch:** two square segmented buttons in a rule-strong frame, each named in its own language; the pressed choice fills navy with white text. Sits after the main nav, and beside the wordmark on phones. Each half is a link to the same page in that language.
-- **Footer:** paper-2 band, three columns (1.4fr 1fr 1fr) from 768 px; a 32 px mark tile with the wordmark in Title at weight 700, column headings in Sub (for example "On this site"); states plainly that the project is independent and not a government website, and credits the BETTERGOV.PH guidelines.
+- **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
+- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The name on its yellow tile and one sentence that says the project is independent and not a government website; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Its last sentence credits Lucide for the icons. The README credits the BETTERGOV.PH guidelines.
 
 ### Section Header
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On navy bands the title goes white and the meta navy-soft.
 
 ### Lesson Search
-A bordered button in the header (44 px, search icon and "Search" in navy; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, over an ink backdrop at 60%. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
+A dark-green button in the header (44 px, search icon and "Search"; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, in a wooden frame over a green backdrop. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
 
 ### Lesson Grid
 One column, two from 768 px, three from 1280 px, 16 px gaps. Cards span five subgrid rows so titles, labels, descriptions, meta rows and flags align across a row.
@@ -370,7 +374,13 @@ On the landing page below 1024 px, the sample lesson shows one form at a time. A
 Native `<details>` rows between 1 px rules, max 48rem wide. The summary is the question in Sub (Figtree 600, 18 px, ink, hover navy) with a 20 px chevron on the right that rotates 180 degrees when open; the answer is Body text capped at 65ch with 20 px bottom padding. No boxes and no plus/minus glyphs.
 
 ### Masthead
-Paper-2 band (or navy-2 for the hero) holding a Display title capped at 18ch, a lede at 55ch (navy-soft on the hero), and a wrapping action row with 12 px gaps.
+A blackboard across the page, with a wooden ledge that holds chalk and a duster. It holds a Display title capped at 18ch, a lede at 55ch, and a wrapping row of buttons.
+
+### Lesson and exam pages
+The name, facts and Mulat's notice are on a framed blackboard. Each part of the lesson is a white sheet on the wall: yellow for Grades 1 and 2, green for 3 and 4, blue for 5 and 6. On phones the sheets reach the edges. Step by step puts one sheet on a full-window blackboard, with Back and Next on its ledge. These rules are in `global.css` and `exam.css`, without the signs' font, so exam pages stay under their weight limit.
+
+### Review inbox
+A wooden frame around three columns. The open lesson has its name in chalk, and Lesson, Exam and My review are folder tabs.
 
 ### Review Record
 The trust signature. A definition list between two rules: each row is a mono label key and an Inter 15 px value, rules between rows, two columns (11rem key) from 640 px. Carries writer, reviewer with a Peer reviewed flag, review date, AI-use flag with explanation, competency and licence.
@@ -378,12 +388,26 @@ The trust signature. A definition list between two rules: each row is a mono lab
 ### Specimen Frame (guide only)
 Rule-strong bordered white frame with a paper-2 caption bar in 10 px mono caps (what it shows, left; variant notes, right), body padded 24 px (32 px from 768 px). It frames examples in the design guide; it is not a product component. Two more guide-only parts share its look: the usage pair (a "Use it for" / "Not for" two-column list with check and cross icons, ruled rows, 15 px text) and the code block (paper-2, 1 px rule, 13 px mono, horizontal scroll).
 
+## The classroom
+
+Each page is a place in the school.
+
+- **Where it lives:** `src/styles/classroom.css` holds the corridor, the rooms, the posters and the signs' font. Only pages that show them import it. Everything else is in `global.css`.
+- **`look` on `Base`:** the reading style of a grade, or `children` for pages that all children use. It picks the wall behind a lesson, and round letters where `classroom.css` is loaded. Pages for adults leave it out.
+- **Things work:** a door, poster, book or blackboard is always a real link with its name and lesson count written on it. Decoration (the window, bell, gecko, plant and broom) is hidden from screen readers and never carries meaning.
+- **The corridor:** the home page. One door for each grade, taller from grade to grade. On phones and tablets the corridor becomes a building, with two or four doors on each floor. A door swings open under a mouse or keyboard focus, and stays still for people who ask for less motion.
+- **Rooms of Grades 1 to 4** (`GradeRoom.astro`): the blackboard shows one lesson and a Start button. Four subjects hang on the wall, and the others lie on the desk with the exams. Grades 1 and 2 have their name on bunting, tilted posters, a plant and a broom. Grades 3 and 4 have a plain sign and straight posters.
+- **Rooms of Grades 5 and 6** (`StudyRoom.astro`): the board lists the first lesson of each subject, and every subject is a book on a shelf. The letters are the site's own.
+- **A new subject** needs a colour in `subject-looks.ts`, and a drawing in `ClassroomArt.astro` if a room of Grades 1 to 4 has it.
+- **Type:** Grandstander 800 for signs, and Andika for what children up to Grade 4 read in a room. Grandstander is self-hosted and covers basic Latin only.
+- **Contrast:** 4.5:1 for text everywhere, or 3:1 when large.
+
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use navy (#0B4FD9) for every action and nothing else; white on navy bands.
+- **Do** use navy (#0B4FD9) for actions on paper; white or pencil yellow on green and wood.
 - **Do** pair every colour that carries meaning with a word or an icon; lessons print in black and white.
-- **Do** use the single flat navy-2 (#0A44BD) fill for hero bands.
+- **Do** give every page a blackboard with its name, unless it is a scene of its own.
 - **Do** separate sections with a 1 px rule and space from the 4 px grid.
 - **Do** put category and metadata labels beneath the title they describe.
 - **Do** hold every page in `container-page` (1504 px) or `container-narrow` (1040 px); never hard-code widths.
@@ -391,12 +415,12 @@ Rule-strong bordered white frame with a paper-2 caption bar in 10 px mono caps (
 - **Do** keep buttons and inputs at the shared 44 px height.
 
 ### Don't:
-- **Don't** use gradients, glows or shadows for depth; focus rings are the only box-shadows.
-- **Don't** round corners; the radio control is the only round shape.
+- **Don't** use soft gradients, glows or shadows for depth.
+- **Don't** add another corner size; use the three in the scale.
 - **Don't** use red for emphasis; it means urgent or wrong.
-- **Don't** set ink-4 (#8A95AA) or gold (#B8893A) as text.
+- **Don't** set ink-4 (#7C928B) or gold (#B8893A) as text.
 - **Don't** use black (#000000) on screen UI; it exists only for black-ink print replicas.
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present Mulat as BetterGov or as a government site, or use BetterGov's name or marks beyond the footer credit.
+- **Don't** present Mulat as BetterGov or as a government site, or use BetterGov's name or marks on the site.

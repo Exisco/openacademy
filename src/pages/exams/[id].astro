@@ -79,12 +79,13 @@ const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
 const adultTitle = headingsFor(level.reading, language).adultNote;
 const early = level.reading === 'early';
 ---
-<Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'}>
+<Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'} look={level.reading}>
   <ArtSheet icons={['speaker', 'stop', 'check', 'x']} pictures={sheet()} />
   <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-edition={edition} data-lessons={exam.plans.map((p) => p.id).join(' ')} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
+    <div class="lesson-board">
     <p class="no-print text-ui"><a class="link" href={to(`/exams/#${level.id}`)}>{page.all}</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
-    <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3">
+    <p class="lesson-facts mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui">
       <span class="hidden print:inline">{site.name}</span><span>{level.name}, {subject.name}</span>{exam.term && <span>{termIn(siteLanguage, exam.term)}</span>}<span>{languageIn(siteLanguage, language)}</span>
       <span class="no-print">{page.length}</span><span class="no-print">{page.minutes}</span>
     </p>
@@ -92,8 +93,9 @@ const early = level.reading === 'early';
     {!named.author.ai && facts.review.status === 'pending' && (
       <p class="notice notice-info mt-6"><Icon name="info" /><span>{page.pending}</span></p>
     )}
+    </div>
 
-    <div class="no-print mt-8" id="exam-start" hidden>
+    <div class="exam-sheet no-print" id="exam-start" hidden>
       <div class="flex flex-wrap gap-3" lang={language}>
         <button type="button" class="btn exam-btn" id="start"><span data-fresh>{words.start}</span><span data-resume hidden>{words.resume}</span><Icon name="arrow-right" /></button>
         <button type="button" class="btn btn-ghost exam-btn" id="restart" hidden>{words.again}</button>
@@ -179,7 +181,8 @@ const early = level.reading === 'early';
       <details class="answers"><summary>{words.showKey}</summary><ol class="lesson-text list-decimal pl-8">{questions.map((q) => <li><strong set:html={q.html.answer} /><Fragment set:html={q.html.why} /></li>)}</ol></details>
     </section>
 
-    <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
+    <div class="exam-sheet">
+    <h2 class="text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
       <CreditRows {...named} />
       <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(exam, named.author, siteLanguage)}</dd></div>
@@ -189,6 +192,7 @@ const early = level.reading === 'early';
       </dd></div>
     </dl>
     {!isDemo && <button class="no-print btn btn-ghost mt-6" type="button" id="print"><Icon name="printer" />{page.print}</button>}
+    </div>
   </article>
 </Base>
 <script>
