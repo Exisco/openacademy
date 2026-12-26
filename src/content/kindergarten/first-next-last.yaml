@@ -105,7 +105,7 @@ screens:
       fil: Ibaba ang screen at iarte ito, gamit ang kunwaring putik at kunwaring tubig. Pagkatapos, magpalit kayo, at ang bata ang magsasabi kung ano ang una, sunod at huli.
   - kind: tap
     ask:
-      en: What was Miso like first?
+      en: What was Miso like at first?
       fil: Ano ang hitsura ni Miso noong una?
     right: 0
     pictures:
@@ -173,11 +173,11 @@ screens:
     en:
       - You can tell a story in order!
       - "When you wash your hands, say it:"
-      - "“First, next, last!”"
+      - "“First, wet. Next, soap. Last, rinse!”"
     fil:
       - Kaya mo nang magkuwento nang sunod-sunod!
       - "Kapag naghuhugas ka ng kamay, sabihin mo:"
-      - "“Una, sunod, huli!”"
+      - "“Una, magbasa. Sunod, magsabon. Huli, magbanlaw!”"
 signs:
   en:
     - Does the three moves in order

@@ -133,8 +133,8 @@ screens:
       - Sino ito?
       - Ikaw ang magsabi!
     then:
-      en: This is a *teacher*.
-      fil: Ito ang *guro*.
+      en: This is a *teacher*. A teacher helps us learn.
+      fil: Ito ang *guro*. Tinutulungan tayo ng guro na matuto.
     tip:
       en: Wait, and count to five in your head. “She helps us learn” is a good answer too.
       fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot din ang “Tinutulungan niya tayong matuto.”

@@ -71,8 +71,8 @@ screens:
       - Bigyan ng *pagkain* ang laruan mo.
       - Haplusin nang *marahan* ang laruan mo.
     tip:
-      en: Put the screen down and play. Half a cup of water is enough for a small plant. The toy is your child’s pet today.
-      fil: Ibaba ang screen at maglaro. Sapat na ang kalahating baso ng tubig sa maliit na halaman. Ang laruan ang alaga ng bata ngayon.
+      en: "Put the screen down and play. Half a cup of water is enough for a small plant. The toy is your child’s pet today, and its food is pretend: the empty cup will do."
+      fil: "Ibaba ang screen at maglaro. Sapat na ang kalahating baso ng tubig sa maliit na halaman. Ang laruan ang alaga ng bata ngayon, at kunwari lang ang pagkain nito: puwede ang basong walang laman."
   - kind: tap
     right: 0
     pictures:

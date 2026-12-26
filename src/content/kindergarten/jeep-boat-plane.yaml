@@ -67,7 +67,7 @@ screens:
       - Fly like a *plane*.
     fil:
       - Ikaw naman!
-      - Umandar na parang *jeep*. Bip, bip!
+      - Magmaneho na parang nasa *jeep*. Bip, bip!
       - Sumagwan na parang nasa *bangka*.
       - Lumipad na parang *eroplano*.
     tip:
@@ -150,15 +150,15 @@ screens:
       en: "Every answer is right. Ask: “Does it go on the road, on the water or in the sky?”"
       fil: "Tama ang bawat sagot. Itanong: “Dumadaan ba ito sa kalsada, sa tubig o sa langit?”"
   - kind: done
-    scene: "road: child-waving 14, jeep 62 8"
+    scene: "road: jeep 50 8"
     en:
       - You went on the road, on the water and in the sky!
-      - Look for a jeep or a tricycle with a grown-up.
-      - Hold hands and stay away from the road.
+      - Go with a grown-up, and hold hands.
+      - Stay away from the road. Can you see a jeep?
     fil:
       - Bumiyahe ka sa kalsada, sa tubig at sa langit!
-      - Humanap naman kayo ng jeep o traysikel.
-      - Humawak ka sa kamay ng kasama mo, at lumayo sa kalsada.
+      - Magpasama ka sa nakatatanda, at humawak sa kamay niya.
+      - Lumayo sa kalsada. May nakikita ka bang jeep?
 signs:
   en:
     - Moves like a jeep, a boat or a plane

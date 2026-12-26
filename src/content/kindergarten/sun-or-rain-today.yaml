@@ -53,8 +53,8 @@ screens:
       - May *bagyo* sa labas.
       - Sama-sama tayo sa loob.
     tip:
-      en: "Say: “In a storm, we stay inside and listen to the grown-ups. If we are told to move to a safer place, we go together.” Show where your light and water are."
-      fil: "Sabihin: “Kapag may bagyo, nasa loob tayo at nakikinig sa mga nakatatanda. Kung pinalilikas tayo, sama-sama tayong pupunta sa mas ligtas na lugar.” Ipakita kung nasaan ang ilaw at tubig ninyo."
+      en: "Say: “In a storm, we stay inside and listen to the grown-ups. If we are told to move to a safer place, we go together.” Show where you keep a flashlight and drinking water for a storm."
+      fil: "Sabihin: “Kapag may bagyo, nasa loob tayo at nakikinig sa mga nakatatanda. Kung pinalilikas tayo, sama-sama tayong pupunta sa mas ligtas na lugar.” Ipakita kung nasaan ang flashlight at inuming tubig na handa para sa bagyo."
   - kind: play
     scenes:
       - "plain: sun-big 50 48"
@@ -72,7 +72,7 @@ screens:
       - Umugoy na parang puno sa *hangin*.
     tip:
       en: Put the screen down and play. You call the weather, and your child moves. Then look outside and find the move for today.
-      fil: Ibaba ang screen at maglaro. Sabihin ang panahon, at gagalaw ang bata. Pagkatapos, tumingin sa labas at hanapin ang galaw para sa araw na ito.
+      fil: Ibaba ang screen at maglaro. Sabihin ang panahon, at gagalaw ang bata. Pagkatapos, tumingin sa labas at gawin ang galaw na bagay sa panahon ngayon.
   - kind: tap
     right: 1
     pictures:
@@ -106,7 +106,7 @@ screens:
   - kind: tap
     ask:
       en: It is raining. What keeps Ana dry?
-      fil: Umuulan. Ano ang makatutulong para hindi mabasa si Ana?
+      fil: Umuulan. Ano ang kailangan ni Ana?
     right: 0
     pictures:
       - scene: "plain: child-umbrella 50 big"
