@@ -20,6 +20,8 @@ export const label = 'new lesson';
 /** Somebody we trust says that our agents may bring this lesson in. */
 export const readyLabel = 'ready to add';
 export const branchFor = (issue: number) => `claude/lesson-${issue}`;
+/** The issue that such a branch belongs to. */
+export const issueOf = (branch: string) => Number(/^claude\/lesson-(\d+)$/.exec(branch)?.[1]) || undefined;
 
 interface Post { body: string | null; created_at: string; user: { id: number; login: string } | null }
 

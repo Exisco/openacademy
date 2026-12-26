@@ -110,7 +110,7 @@ const reviewed = facts.review.status === 'approved';
     <h2 class="mt-10 text-section font-semibold">{page.about}</h2>
     <dl class="record mt-4">
       <CreditRows {...named} />
-      <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, language)}</dd></div>
+      <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(lesson, named.author, language)}</dd></div>
       <div class="record-row"><dt class="label">{page.curriculum}</dt><dd><span lang={competencyLanguage(plan)}>{plan.competency.text}</span> <span class="text-ink-3">{basisIn(language, plan)}</span></dd></div>
       {scienceIdea && <div class="record-row"><dt class="label">{page.science}</dt><dd>{scienceIdea}. <span class="text-ink-3">{page.ours}</span></dd></div>}
       {fullBook && <div class="record-row"><dt class="label">{page.book}</dt><dd><span lang="en"><a class="link" href={fullBook.url} rel="noopener">{fullBook.title}</a>, {fullBook.note}.</span> <span class="text-ink-3">{page.needs}</span></dd></div>}

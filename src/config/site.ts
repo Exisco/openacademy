@@ -21,11 +21,11 @@ export const siteCeb = {
 /** Where people send reviews and report mistakes. The forms are in .github/ISSUE_TEMPLATE. */
 export const repository = 'https://github.com/Exisco/openacademy';
 
-/** The ids of the YouTube videos for teachers on /help-review/. An empty one isn't shown. */
-export const teacherVideos: Record<'invitation' | 'howTo', string> = {
-  invitation: '',
+/** The ids of the YouTube videos for teachers on /help-review/. While one is empty, our own copy in public/videos/ plays. */
+export const teacherVideos: Record<'invitation' | 'how-to', string> = {
+  'invitation': '',
   /** From sending a review on GitHub to approving the fix. */
-  howTo: '',
+  'how-to': '',
 };
 
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */

@@ -10,7 +10,9 @@ const size = (address: string) => statSync(join('dist', address)).size;
 it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
   // The addresses of the page in the other languages are links, not something the browser loads.
-  const loaded = [...html.matchAll(/<(?:script|link(?! rel="alternate")|img|iframe)[^>]*?\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+  // A video loads only its picture until someone plays it.
+  const loaded = [...html.matchAll(/<(?:script|link(?! rel="alternate")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  for (const [video] of html.matchAll(/<video[^>]*>/g)) expect(video).toContain('preload="none"');
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 
   const css = loaded.filter((a) => a.endsWith('.css'));
@@ -47,11 +49,11 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?lessons\/[^/]+\/index/.test(p)))('%s
   expect(drawIt).toBeGreaterThan(video);
 });
 
-it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows each video for teachers in its place, once it has an id', (page) => {
+it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows each video for teachers in its place, from YouTube or our own copy', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  const { invitation, howTo } = teacherVideos;
-  expect([...html.matchAll(/data-video="([^"]*)"/g)].map(([, id]) => id)).toEqual([invitation, howTo].filter(Boolean));
-  for (const id of [invitation, howTo]) expect(id).toMatch(/^([\w-]{11})?$/);
-  if (invitation) expect(html.indexOf(`data-video="${invitation}"`)).toBeLessThan(html.indexOf('id="github"'));
-  if (howTo) expect(html.slice(html.indexOf('id="check"'), html.indexOf('id="next"'))).toContain(`data-video="${howTo}"`);
+  const mark = (video: keyof typeof teacherVideos) => (teacherVideos[video] ? `data-video="${teacherVideos[video]}"` : `src="/videos/${video}.mp4"`);
+  for (const id of Object.values(teacherVideos)) expect(id).toMatch(/^([\w-]{11})?$/);
+  expect(html.slice(0, html.indexOf('id="github"'))).toContain(mark('invitation'));
+  expect(html.slice(html.indexOf('id="check"'), html.indexOf('id="next"'))).toContain(mark('how-to'));
+  expect(html.match(/class="lesson-video/g)).toHaveLength(2);
 });
