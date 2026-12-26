@@ -126,9 +126,11 @@ const parts = [words.what, words.account, words.choose, words.check, words.next,
 const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
 ---
 <Base title={words.title} description={words.description}>
-  <div class="container-narrow py-10 md:py-14">
+  <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">{words.title}</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <p class="masthead-lede">{words.lede}</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12">
     <TeacherVideo video="invitation" />
     <p class="mt-4 max-w-[60ch] text-body">{words.instead} <a class="link" href={to('/submit-lesson/')}>{words.submit}</a></p>
     <ol class="mt-6 max-w-[60ch] list-decimal space-y-2 pl-6 text-body">

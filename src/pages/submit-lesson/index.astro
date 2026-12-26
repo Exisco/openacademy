@@ -74,9 +74,11 @@ const names = Object.fromEntries(subjects.map(({ id }) => [id, subjectIn(languag
 const inPage = { loading: words.loading, offline: words.offline, choose: words.chooseOne, term: words.term, copied: words.copied, select: words.select };
 ---
 <Base title={words.title} description={words.description}>
-  <div class="container-narrow py-10 md:py-14" id="submit-lesson" data-home={language === 'en' ? './' : '../../submit-lesson/'} data-subjects={JSON.stringify(names)} data-words={JSON.stringify(inPage)}>
+  <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">{words.title}</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <p class="masthead-lede">{words.lede}</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12" id="submit-lesson" data-home={language === 'en' ? './' : '../../submit-lesson/'} data-subjects={JSON.stringify(names)} data-words={JSON.stringify(inPage)}>
     <p class="mt-4 text-body">{words.more} <a class="link" href={to('/help-review/#account')}>{words.guide}</a></p>
     <noscript><p class="mt-4 text-body">{words.script}</p></noscript>
 

@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import { isTranslated, pathIn, speak } from '../config/language';
 import { site, siteCeb, siteFil } from '../config/site';
-import { siteLanguages, type SiteLanguage } from '../curriculum/levels';
+import { siteLanguages, type ReadingStyle, type SiteLanguage } from '../curriculum/levels';
 
 const { language, to, say } = speak(Astro.url);
 const about = say<{ tagline: string; description: string }>({ en: site, fil: siteFil, ceb: siteCeb });
@@ -12,8 +12,9 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** The classroom look for student pages. A page that sets it also imports styles/classroom.css. */
-  look?: 'classroom';
+  /** Whose page it is: a grade's reading style, or all children. It sets the wall behind a
+      lesson, and round letters where the page also imports styles/classroom.css. Pages for adults leave it out. */
+  look?: ReadingStyle | 'children';
 }
 const { title, description = about.description, noindex = false, look } = Astro.props;
 const path = Astro.url.pathname;
@@ -50,18 +51,18 @@ const nav = [
       </>
     )}
   </head>
-  <body class:list={['flex min-h-dvh flex-col bg-paper text-ink-2', look]}>
+  <body class="flex min-h-dvh flex-col bg-paper text-ink-2" data-look={look}>
     <a class="skip-link" href="#main">{words.skip}</a>
-    <header class="no-print border-b border-rule bg-white">
+    <header class="no-print site-header">
       <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-        <a id="home" href={to('/')} class="flex items-center gap-3 text-ink" aria-label={words.home}>
-          <span class="grid size-9 place-items-center max-[24rem]:hidden bg-navy text-white"><Icon name="mark" class="size-6" /></span>
-          <span class="font-display text-wordmark font-bold">{site.name}</span>
+        <a id="home" href={to('/')} class="flex items-center gap-3" aria-label={words.home}>
+          <span class="grid size-9 place-items-center max-[24rem]:hidden rounded-small bg-pencil text-ink"><Icon name="mark" class="size-6" /></span>
+          <span class="site-name">{site.name}</span>
         </a>
         <nav aria-label={words.menu} class="site-nav">
-          <ul class="flex flex-wrap items-center gap-x-3 text-ui whitespace-nowrap sm:gap-x-6 font-medium text-ink">
+          <ul class="flex flex-wrap items-center gap-x-3 text-ui whitespace-nowrap sm:gap-x-6 font-medium">
             {nav.map((item) => (
-              <li><a class="inline-block py-2.5 hover:text-navy" href={to(item.href)} aria-current={(item.href !== '/#grades' && englishPath.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a></li>
+              <li><a class="inline-block py-2.5" href={to(item.href)} aria-current={(item.href !== '/#grades' && englishPath.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -70,24 +71,24 @@ const nav = [
       </div>
     </header>
     <main id="main" class="flex-1"><slot /></main>
-    <footer class="no-print border-t border-rule bg-paper-2">
+    <footer class="no-print site-footer">
       <div class="container-page grid gap-8 py-10 text-small md:grid-cols-[1.4fr_1fr]">
         {language === 'en' && (
           <>
-            <p class="max-w-[52ch]"><strong class="font-semibold text-ink">{site.name}</strong> is an independent, volunteer-built, non-profit project. It is not a government website. <a class="link" href="/contributors/">See who writes and reviews the lessons</a>, <a class="link" href="/review-checklist/">how they are checked</a>, <a class="link" href="/help-review/">how to help</a>, <a class="link" href="/what-we-count/">what we count</a>, and our <a class="link" rel="privacy-policy" href="/privacy/">privacy notice</a>.</p>
-            <p class="text-ui text-ink-3">Visual language adapted from the <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Icons follow Lucide (ISC licence).</p>
+            <p class="max-w-[52ch]"><strong class="font-semibold">{site.name}</strong> is an independent, volunteer-built, non-profit project. It is not a government website. <a class="link" href="/contributors/">See who writes and reviews the lessons</a>, <a class="link" href="/review-checklist/">how they are checked</a>, <a class="link" href="/help-review/">how to help</a>, <a class="link" href="/what-we-count/">what we count</a>, and our <a class="link" rel="privacy-policy" href="/privacy/">privacy notice</a>.</p>
+            <p class="text-ui">Visual language adapted from the <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Icons follow Lucide (ISC licence).</p>
           </>
         )}
         {language === 'fil' && (
           <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno. <a class="link" href={to('/contributors/')}>Tingnan kung sino ang sumusulat at sumusuri ng mga aralin</a>, <a class="link" href={to('/review-checklist/')}>kung paano sinusuri ang mga ito</a>, <a class="link" href={to('/help-review/')}>kung paano tumulong</a>, <a class="link" href={to('/what-we-count/')}>kung ano ang binibilang namin</a>, at ang aming <a class="link" rel="privacy-policy" href={to('/privacy/')}>abiso sa privacy (sa Ingles)</a>.</p>
-            <p class="text-ui text-ink-3">Hango ang disenyo sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Batay sa Lucide (lisensiyang ISC) ang mga icon.</p>
+            <p class="max-w-[52ch]">Ang <strong class="font-semibold">{site.name}</strong> ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno. <a class="link" href={to('/contributors/')}>Tingnan kung sino ang sumusulat at sumusuri ng mga aralin</a>, <a class="link" href={to('/review-checklist/')}>kung paano sinusuri ang mga ito</a>, <a class="link" href={to('/help-review/')}>kung paano tumulong</a>, <a class="link" href={to('/what-we-count/')}>kung ano ang binibilang namin</a>, at ang aming <a class="link" rel="privacy-policy" href={to('/privacy/')}>abiso sa privacy (sa Ingles)</a>.</p>
+            <p class="text-ui">Hango ang disenyo sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Batay sa Lucide (lisensiyang ISC) ang mga icon.</p>
           </>
         )}
         {language === 'ceb' && (
           <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold text-ink">{site.name}</strong> usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno. <a class="link" href={to('/contributors/')}>Tan-awa kinsa ang nagsulat ug nagsusi sa mga leksyon</a>, <a class="link" href={to('/review-checklist/')}>giunsa kini pagsusi</a>, <a class="link" href={to('/help-review/')}>giunsa pagtabang</a>, <a class="link" href={to('/what-we-count/')}>unsa ang among giihap</a>, ug ang among <a class="link" rel="privacy-policy" href={to('/privacy/')}>pahibalo sa privacy (sa Iningles)</a>.</p>
-            <p class="text-ui text-ink-3">Gikuha ang disenyo gikan sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Gibase sa Lucide (lisensya nga ISC) ang mga icon.</p>
+            <p class="max-w-[52ch]">Ang <strong class="font-semibold">{site.name}</strong> usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno. <a class="link" href={to('/contributors/')}>Tan-awa kinsa ang nagsulat ug nagsusi sa mga leksyon</a>, <a class="link" href={to('/review-checklist/')}>giunsa kini pagsusi</a>, <a class="link" href={to('/help-review/')}>giunsa pagtabang</a>, <a class="link" href={to('/what-we-count/')}>unsa ang among giihap</a>, ug ang among <a class="link" rel="privacy-policy" href={to('/privacy/')}>pahibalo sa privacy (sa Iningles)</a>.</p>
+            <p class="text-ui">Gikuha ang disenyo gikan sa <a class="link" href="https://bettergov.ph/design/styles">BETTERGOV.PH National Design Guidelines</a>. Gibase sa Lucide (lisensya nga ISC) ang mga icon.</p>
           </>
         )}
       </div>

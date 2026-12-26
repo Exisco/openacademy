@@ -1,6 +1,7 @@
 /* The review inbox at /review-lessons/. One column on a phone, where the open lesson takes the list's place.
    Two from 64rem. Three from 80rem, which src/review/inbox.ts also uses. Each column then scrolls by itself. */
-.inbox { margin-top: 1rem; border: 1px solid var(--color-rule-strong); }
+/* The frame is the blackboard's wood, and the open lesson has its name in chalk. */
+.inbox { margin-top: 1rem; border: 0.75rem solid var(--color-wood); border-radius: 0.75rem; background: var(--color-white); }
 .inbox [hidden] { display: none !important; }
 
 .inbox-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.75rem; border-bottom: 1px solid var(--color-rule); background: var(--color-paper-2); }
@@ -15,14 +16,17 @@
 .inbox-row-place { font-size: var(--text-ui); line-height: 1.4; color: var(--color-ink-3); }
 
 .inbox-empty { display: grid; place-items: center; align-content: center; gap: 0.75rem; padding: 2rem; height: 100%; text-align: center; color: var(--color-ink-3); }
-.inbox-head { padding: 0.75rem 1rem; }
+.inbox-head { padding: 0.75rem 1rem; background: var(--color-chalkboard); color: var(--color-white); }
+.inbox-head h2 { color: inherit; }
+.inbox-head #inbox-place { color: var(--color-chalk-dust); }
+.inbox-head :focus-visible { outline-color: var(--color-white); }
 .inbox-head h2 { font: 600 var(--text-title)/1.3 var(--font-display); }
 .inbox-head h2:focus, #inbox-sent:focus { outline: none; }
-.inbox-back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font: 500 1rem/1 var(--font-sans); color: var(--color-navy); }
-.inbox-tabs { position: sticky; top: 0; z-index: 1; display: flex; border-block: 1px solid var(--color-rule-strong); background: var(--color-white); }
-.inbox-tabs button { flex: 1; min-height: 2.75rem; padding: 0.5rem; font: 500 1rem/1.25 var(--font-sans); color: var(--color-navy); cursor: pointer; }
+.inbox-back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font: 500 1rem/1 var(--font-sans); }
+.inbox-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 0.375rem; padding: 0.375rem 0.5rem 0; border-bottom: 2px solid var(--color-chalkboard); background: var(--color-paper-3); }
+.inbox-tabs button { flex: 1; min-height: 2.75rem; padding: 0.5rem; border-radius: 0.625rem 0.625rem 0 0; font: 500 1rem/1.25 var(--font-sans); color: var(--color-navy); cursor: pointer; }
 .inbox-tabs button:hover { background: var(--color-navy-tint); }
-.inbox-tabs button[aria-pressed="true"] { background: var(--color-navy); color: var(--color-white); }
+.inbox-tabs button[aria-pressed="true"] { background: var(--color-chalkboard); color: var(--color-white); }
 .inbox-tabs button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 .inbox-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem 1rem; min-height: 3.25rem; border-bottom: 1px solid var(--color-rule); }
 .inbox-tools a { margin-left: auto; }
@@ -30,6 +34,9 @@
 .inbox-preview { position: relative; min-width: 0; overflow-wrap: break-word; }
 .inbox-preview:focus-visible { outline-offset: -2px; }
 .inbox-preview .lesson { padding: 1rem; }
+.inbox-preview .lesson-board { padding: 0; border: 0; background: none; color: inherit; }
+.inbox-preview .lesson-facts { color: var(--color-ink-3); }
+.inbox-preview .exam-sheet { padding: 0; }
 .inbox-preview .lesson > p:empty { display: none; }
 .inbox-preview .lesson-part { padding-block: 1.25rem; }
 .inbox-preview .exam .lesson-steps { margin-top: 0; }
@@ -42,7 +49,7 @@
 .inbox-review label:has(.check) { display: flex; align-items: flex-start; gap: 0.625rem; cursor: pointer; }
 .inbox-review strong { font-weight: 600; color: var(--color-ink); }
 .inbox-review label > span > strong { display: block; }
-.inbox-checklist { border: 1px solid var(--color-rule-strong); background: var(--color-white); padding-inline: 0.75rem; }
+.inbox-checklist { border: 1px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-white); padding-inline: 0.75rem; }
 .inbox-checklist[open] { padding-bottom: 0.75rem; }
 .inbox-checklist summary { padding-block: 0.625rem; font-weight: 500; color: var(--color-navy); cursor: pointer; }
 .inbox-checklist h3 { font: 600 var(--text-small)/1.4 var(--font-sans); }
@@ -51,7 +58,7 @@
 
 @media (max-width: 63.99rem) {
   /* The page's side space goes inside the inbox, so the words have the same room as on other pages. */
-  .inbox { margin-inline: calc(-1 * var(--gutter)); border-inline: 0; }
+  .inbox { margin-inline: calc(-1 * var(--gutter)); border-inline: 0; border-radius: 0; }
   .inbox :is(.inbox-filters, .inbox-head, .inbox-tools, .inbox-note, .inbox-review, .inbox-side li a), .inbox-preview .lesson { padding-inline: var(--gutter); }
   .inbox[data-view="list"] :is(.inbox-reader, .inbox-review), .inbox[data-view="lesson"] .inbox-side { display: none; }
 }

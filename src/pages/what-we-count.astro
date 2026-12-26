@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import { passMark } from '../usage/format';
 ---
 <Base title="What we count" description="We count how lessons and practice exams are used and how the exams go, never who used them.">
-  <div class="container-narrow py-10 md:py-14">
+  <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">What we count</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">We count how lessons and practice exams are used and how the exams go, so we can make them better. We never keep anything about who used them.</p>
-    <div class="prose-oa mt-10">
+    <p class="masthead-lede">We count how lessons and practice exams are used and how the exams go, so we can make them better. We never keep anything about who used them.</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12">
+    <div class="prose-oa">
       <h2>What we keep</h2>
       <p>For each lesson, two numbers: how many times someone started it step by step, and how many times someone reached the last step.</p>
       <p>For each practice exam, three numbers: how many tries got every answer right, how many others got at least {passMark}% right, and how many got less than that.</p>

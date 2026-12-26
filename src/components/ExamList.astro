@@ -8,7 +8,7 @@ const { to } = speak(Astro.url);
 ---
 <ul class="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
   {exams.map((exam) => (
-    <li><a class="flex h-full min-h-12 flex-wrap items-center justify-between gap-x-4 border border-navy px-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={to(examUrl(exam.id))}>
+    <li><a class="pick h-full" href={to(examUrl(exam.id))}>
       <span lang={exam.language}>{exam.title}</span>
       <span class="text-ui font-semibold text-success" data-marks-for={exam.id} hidden></span>
     </a></li>

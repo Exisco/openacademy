@@ -1,4 +1,5 @@
 ---
+import '../../styles/classroom.css';
 import Contribute from '../../components/Contribute.astro';
 import SubjectList from '../../components/SubjectList.astro';
 import { speak } from '../../config/language';
@@ -11,8 +12,8 @@ const words = say({
   ceb: { title: 'Mga asignatura', description: 'Libreng mga leksyon sumala sa asignatura para sa Grade 1 hangtod 6. Dili kinahanglan og account.', ask: 'Unsa ang gusto nimong makat-onan karon?' },
 });
 ---
-<Base title={words.title} description={words.description}>
-  <div class="masthead py-10!">
+<Base title={words.title} description={words.description} look="children">
+  <div class="masthead">
     <div class="container-page">
       <h1 class="masthead-title">{words.title}</h1>
       <p class="masthead-lede">{words.ask}</p>
