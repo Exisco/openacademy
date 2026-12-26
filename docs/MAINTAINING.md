@@ -270,7 +270,7 @@ To replace a video, remove its line from the lesson's file and upload the new on
 
 You can upload a video or a Short alone: `upload` tells them apart by their shape.
 
-**To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. Videos go out on Mondays and Thursdays and Shorts on Saturdays, at 5 PM Philippine time.
+**To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. `reschedule` moves it to another time, and `status` says what YouTube has now. Videos go out on Mondays, Wednesdays and Fridays at 5 PM Philippine time, and each one's Short the day after: at 5 PM, or at 10 AM on a Saturday.
 
 **The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
