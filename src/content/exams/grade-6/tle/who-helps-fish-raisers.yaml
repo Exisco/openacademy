@@ -1,0 +1,164 @@
+plan: who-helps-fish-raisers
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Government agency or NGO?"
+    questions:
+      - ask: "What is the **Department of Agriculture**?"
+        level: easy
+        choices: ["a government agency", "a private store", "an NGO"]
+        answer: "a government agency"
+        why: "It leads the government's work on farming and fisheries."
+      - ask: "What is the **Tambuyog Development Center**?"
+        level: easy
+        choices: ["a government agency", "a fish port", "an NGO"]
+        answer: "an NGO"
+        why: "It is a private group that works with small fishers."
+      - ask: "What is **PFDA**?"
+        level: easy
+        choices: ["an NGO", "a government agency", "a school club"]
+        answer: "a government agency"
+        why: "The Philippine Fisheries Development Authority is attached to the Department of Agriculture."
+      - ask: "What is **WWF-Philippines**?"
+        level: easy
+        choices: ["a government agency", "an NGO", "a local government unit"]
+        answer: "an NGO"
+        why: "It is a private group that works to protect nature."
+      - ask: "What does **NGO** mean?"
+        level: easy
+        choices: ["national government office", "new group of officers", "non-government organization"]
+        answer: "non-government organization"
+        why: "It is a group that is not part of the government."
+      - ask: "Which list has **only** government agencies?"
+        level: hard
+        choices: ["BFAR, NFRDI, PFDA", "Rare, Tambuyog, WWF-Philippines", "BFAR, Rare, PFDA"]
+        answer: "BFAR, NFRDI, PFDA"
+        why: "Rare, Tambuyog and WWF-Philippines are NGOs."
+      - ask: "Which list has **only** NGOs?"
+        level: hard
+        choices: ["Rare, Tambuyog Development Center", "Rare, BFAR", "NFRDI, Tambuyog Development Center"]
+        answer: "Rare, Tambuyog Development Center"
+        why: "BFAR and NFRDI are part of the government."
+      - ask: "A private group uses donations to train fishers. It is not run by any government office. What kind of group is it?"
+        level: hard
+        choices: ["a government agency", "an NGO", "an LGU"]
+        answer: "an NGO"
+        why: "It is private and works for a cause."
+      - ask: "A name has the word \"Center\" in it. Can you be sure that it is a government agency?"
+        level: hard
+        choices: ["Yes, NGOs never use that word.", "Yes, all centers are government agencies.", "No, ask if it is part of the government."]
+        answer: "No, ask if it is part of the government."
+        why: "A name is only a clue. Tambuyog Development Center is an NGO."
+      - ask: "What is one difference between BFAR and Rare?"
+        level: hard
+        choices: ["BFAR can enforce fishery laws, and Rare can't.", "Rare is part of the government, and BFAR isn't.", "BFAR works with fish, and Rare doesn't."]
+        answer: "BFAR can enforce fishery laws, and Rare can't."
+        why: "BFAR is a government agency. Rare is an NGO that helps towns and fishers."
+  - name: "What does each one do?"
+    questions:
+      - ask: "Which agency builds and runs **fish ports**?"
+        level: easy
+        choices: ["PFDA", "NFRDI", "Rare"]
+        answer: "PFDA"
+        why: "The Philippine Fisheries Development Authority takes care of fish ports."
+      - ask: "Which agency does **research** on fisheries?"
+        level: easy
+        choices: ["PFDA", "WWF-Philippines", "NFRDI"]
+        answer: "NFRDI"
+        why: "The R in NFRDI stands for Research."
+      - ask: "Which department leads the government's work on farming and fisheries?"
+        level: easy
+        choices: ["Department of Education", "Department of Agriculture", "Department of Tourism"]
+        answer: "Department of Agriculture"
+        why: "BFAR is under this department."
+      - ask: "Who can make a **local** fishing rule for the waters near a town's shore?"
+        level: easy
+        choices: ["a fish vendor", "an NGO", "the local government unit"]
+        answer: "the local government unit"
+        why: "The LGU manages the waters near its shore."
+      - ask: "Which group trains towns and fishers to manage **nearshore** fishing?"
+        level: easy
+        choices: ["Rare", "PFDA", "the Department of Tourism"]
+        answer: "Rare"
+        why: "Rare is an NGO that works with towns and their fishers."
+      - ask: "What do BFAR and WWF-Philippines have **in common**?"
+        level: hard
+        choices: ["Both make national laws.", "Both work to keep fish and waters healthy.", "Both are part of the government."]
+        answer: "Both work to keep fish and waters healthy."
+        why: "One is an agency and one is an NGO, but they share this goal."
+      - ask: "\"It develops, manages and protects the country's fish and waters, and carries out fishery laws.\" Which group is this?"
+        level: hard
+        choices: ["BFAR", "PFDA", "Tambuyog Development Center"]
+        answer: "BFAR"
+        why: "PFDA takes care of fish ports. Tambuyog is an NGO."
+      - ask: "A pupil says, \"NFRDI and PFDA do the same job, because both names have the word *Fisheries*.\" What is the best reply?"
+        level: hard
+        choices: ["They are two names for one agency.", "NFRDI runs fish ports, and PFDA does research.", "NFRDI does research, and PFDA runs fish ports."]
+        answer: "NFRDI does research, and PFDA runs fish ports."
+        why: "Both are government agencies, but their jobs are different."
+      - ask: "Which job can an NGO do **without** being part of the government?"
+        level: hard
+        choices: ["arrest people who break fishing laws", "train fishers to form a group", "pass a town ordinance"]
+        answer: "train fishers to form a group"
+        why: "Arrests and ordinances are the work of the government."
+      - ask: "Why do government agencies and NGOs often work together?"
+        level: hard
+        choices: ["Each can do things that the other can't, or can't do alone.", "NGOs are the bosses of the agencies.", "Agencies are not allowed to train people."]
+        answer: "Each can do things that the other can't, or can't do alone."
+        why: "For example, a town makes a rule, and an NGO helps people to follow it."
+  - name: "Who can help?"
+    questions:
+      - ask: "A fish raiser doesn't know whom to ask. Where is a good place to start?"
+        level: easy
+        choices: ["the agriculture or fisheries office at the city or municipal hall", "a movie house", "an airport in another country"]
+        answer: "the agriculture or fisheries office at the city or municipal hall"
+        why: "The staff there can point to BFAR and other groups."
+      - ask: "Boats need a place to land fish and keep them cold. Which agency's work is this?"
+        level: easy
+        choices: ["NFRDI", "Tambuyog Development Center", "PFDA"]
+        answer: "PFDA"
+        why: "PFDA builds and runs fish ports."
+      - ask: "Small fishers want to organize a group and manage their fishing ground. Which NGO does this kind of work?"
+        level: easy
+        choices: ["NFRDI", "Tambuyog Development Center", "PFDA"]
+        answer: "Tambuyog Development Center"
+        why: "Tambuyog helps small fishers to organize. The other two are government agencies."
+      - ask: "A fisher wants to be on the town's list of fishers. Where should they go?"
+        level: easy
+        choices: ["to the local government", "to a fish port in another region", "to a pet shop"]
+        answer: "to the local government"
+        why: "The LGU lists the fishers in its area."
+      - ask: "Scientists want to test a better way to raise young fish. Which agency's work is closest to this?"
+        level: easy
+        choices: ["PFDA", "NFRDI", "the Department of Tourism"]
+        answer: "NFRDI"
+        why: "NFRDI does fisheries research and shares new technology."
+      - ask: "A storm destroys the ponds of 30 families. They need young fish and advice to start again. What is the **best first step**?"
+        level: hard
+        choices: ["Wait for an NGO to arrest someone.", "Ask PFDA to pass a town ordinance.", "Go to the municipal office, which can contact BFAR."]
+        answer: "Go to the municipal office, which can contact BFAR."
+        why: "The local office is the place to start, and BFAR helps with training and advice."
+      - ask: "A town wants to protect a place where fish breed. It needs a local rule **and** training for its fishers. Which pair fits best?"
+        level: hard
+        choices: ["NFRDI and a movie house", "PFDA and a fish vendor", "the LGU and Rare"]
+        answer: "the LGU and Rare"
+        why: "The LGU can make the rule, and Rare trains towns and fishers."
+      - ask: "Someone fishes with explosives near the shore. Who can **enforce** the law?"
+        level: hard
+        choices: ["BFAR, the LGU and the police", "fish vendors and buyers", "WWF-Philippines and Rare"]
+        answer: "BFAR, the LGU and the police"
+        why: "Enforcing the law is the work of the government. Children should tell an adult and stay away."
+      - ask: "Tuna fishers want to form groups and fish in ways that last. Which NGO in the lesson has done this kind of work?"
+        level: hard
+        choices: ["PFDA", "WWF-Philippines", "BFAR"]
+        answer: "WWF-Philippines"
+        why: "BFAR and PFDA are government agencies, not NGOs."
+      - ask: "A message says, \"I am from BFAR. Send me money first, and I will send you young fish.\" What is the wisest thing to do?"
+        level: hard
+        choices: ["Send half of the money.", "Ask at the municipal office before sending anything.", "Send the money quickly."]
+        answer: "Ask at the municipal office before sending anything."
+        why: "Anyone can use the name of an agency. Check with the office first."

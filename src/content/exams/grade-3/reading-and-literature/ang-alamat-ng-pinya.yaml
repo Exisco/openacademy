@@ -1,0 +1,164 @@
+plan: ang-alamat-ng-pinya
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Basahin nang may damdamin"
+    questions:
+      - ask: "\"Naku, Pinang!\" sabi ni Aling Rosa nang hindi makita ang sandok. Ano ang damdamin niya?"
+        level: easy
+        choices: ["nagmamayabang", "pagod at naiinis", "tuwang-tuwa"]
+        answer: "pagod at naiinis"
+        why: "Masakit ang ulo niya, at hindi pa nakikita ang sandok."
+      - ask: "\"Aray! Nasugatan ako!\" iyak ni Tina. Paano ito babasahin?"
+        level: easy
+        choices: ["parang nasasaktan", "pabiro", "masaya"]
+        answer: "parang nasasaktan"
+        why: "Umiiyak siya dahil may sugat."
+      - ask: "\"Alam ko na po iyan, Nanay!\" lagi niyang sagot. Kaninong boses ang gagamitin?"
+        level: easy
+        choices: ["sa kapitbahay", "kay Aling Rosa", "kay Pinang"]
+        answer: "kay Pinang"
+        why: "Si Pinang ang sumasagot sa nanay niya."
+      - ask: "May sakit si Aling Rosa nang sabihin niya: \"Nariyan lang iyan, anak.\" Anong boses ang bagay?"
+        level: easy
+        choices: ["masaya at pakanta", "malakas at mabilis", "mahina at mabagal"]
+        answer: "mahina at mabagal"
+        why: "Nanghihina siya, kaya mahina at mabagal ang boses."
+      - ask: "Ano ang iisipin mo bago mo basahin ang sinasabi ng tauhan?"
+        level: easy
+        choices: ["ang kulay ng damit niya", "ang nararamdaman niya", "ang haba ng kuwento"]
+        answer: "ang nararamdaman niya"
+        why: "Ang damdamin ng tauhan ang gagawin mong boses."
+      - ask: "Basahin: \"Nakita ko na po!\" sigaw ni Rey habang tumatalon. Anong boses ang bagay?"
+        level: hard
+        choices: ["tuwang-tuwa at malakas", "pagod at mahina", "malungkot at mabagal"]
+        answer: "tuwang-tuwa at malakas"
+        why: "Sumisigaw at tumatalon siya sa tuwa."
+      - ask: "Basahin: \"Sige na nga,\" sabi ni Kiko, at yumuko siya. Ayaw niyang ibigay ang laruan. Anong boses ang bagay?"
+        level: hard
+        choices: ["mabilis at masaya", "mabagal at walang sigla", "malakas at mayabang"]
+        answer: "mabagal at walang sigla"
+        why: "Napilitan lang si Kiko, at nakayuko siya."
+      - ask: "Alin ang babasahin nang **pabulong**?"
+        level: hard
+        choices: ["\"Yehey! Nanalo tayo!\"", "\"Takbo! May paparating na alon!\"", "\"Huwag kang maingay. Natutulog ang sanggol.\""]
+        answer: "\"Huwag kang maingay. Natutulog ang sanggol.\""
+        why: "Ayaw magising ang sanggol, kaya mahina ang boses."
+      - ask: "Dalawang beses tinawag ni Lolo si Ben. Sa ikalawa, nag-aalala na siya. Paano magbabago ang boses mo sa ikalawang tawag?"
+        level: hard
+        choices: ["mas malakas at may kaba", "pareho lang sa una", "mas inaantok"]
+        answer: "mas malakas at may kaba"
+        why: "Nagbago ang damdamin ni Lolo, kaya magbabago rin ang boses."
+      - ask: "Pareho ang boses ni Lara sa lahat ng tauhan. Ano ang mabuting gawin niya?"
+        level: hard
+        choices: ["laktawan ang mga usapan", "bigyan ng sariling boses ang bawat tauhan", "bilisan ang pagbasa"]
+        answer: "bigyan ng sariling boses ang bawat tauhan"
+        why: "Kapag magkaiba ang boses, alam ng nakikinig kung sino ang nagsasalita."
+  - name: "Unawain ang alamat"
+    questions:
+      - ask: "Ano ang ipinaliliwanag ng alamat na ito?"
+        level: easy
+        choices: ["kung saan nagmula ang pinya", "kung paano gumawa ng sandok", "kung paano magluto ng lugaw"]
+        answer: "kung saan nagmula ang pinya"
+        why: "Sinasabi ng alamat kung saan nagmula ang isang bagay."
+      - ask: "Ano ang hinahanap ni Pinang?"
+        level: easy
+        choices: ["ang bigas", "ang sandok", "ang palayok"]
+        answer: "ang sandok"
+        why: "Kailangan niya ng sandok sa pagluluto ng lugaw."
+      - ask: "Bakit si Pinang ang inutusang magluto?"
+        level: easy
+        choices: ["Kaarawan niya", "May bisita sila", "May sakit ang nanay niya"]
+        answer: "May sakit ang nanay niya"
+        why: "Hindi makatayo si Aling Rosa, kaya nakiusap siya kay Pinang."
+      - ask: "Ano ang nakita ni Aling Rosa sa bakuran nang gumaling siya?"
+        level: easy
+        choices: ["isang kakaibang halaman", "isang bagong sandok", "isang ibong umaawit"]
+        answer: "isang kakaibang halaman"
+        why: "May bunga itong napaliligiran ng maraming mata."
+      - ask: "Alin ang tinatawag na \"mga mata\" sa bunga ng pinya?"
+        level: easy
+        choices: ["ang matamis na katas", "ang mga dahon sa itaas", "ang mga marka sa balat"]
+        answer: "ang mga marka sa balat"
+        why: "Ang mga bilog-bilog na marka sa balat ang parang mga mata."
+      - ask: "Laging sinasabi ni Pinang na alam na niya ang gawain. Ano ang ipinakita ng paghahanap niya ng sandok?"
+        level: hard
+        choices: ["Magaling na siyang magluto", "Hindi pa niya talaga alam ang gawain", "Ayaw niyang kumain ng lugaw"]
+        answer: "Hindi pa niya talaga alam ang gawain"
+        why: "Hindi niya alam kung nasaan ang gamit, dahil hindi niya ginagawa ang itinuturo sa kaniya."
+      - ask: "Galit ba talaga si Aling Rosa kay Pinang? Alin ang pinakamabuting patunay?"
+        level: hard
+        choices: ["Oo, dahil nagluto siya ng lugaw", "Hindi, dahil hinanap at iniyakan niya si Pinang", "Oo, dahil gumaling siya"]
+        answer: "Hindi, dahil hinanap at iniyakan niya si Pinang"
+        why: "Ipinakikita ng paghahanap at pag-iyak na mahal niya ang anak."
+      - ask: "Bakit **maraming mata** ang bunga sa alamat?"
+        level: hard
+        choices: ["Dahil iyon ang nasabi ni Aling Rosa kay Pinang", "Dahil maraming kapatid si Pinang", "Dahil may sakit sa mata si Aling Rosa"]
+        answer: "Dahil iyon ang nasabi ni Aling Rosa kay Pinang"
+        why: "Sinabi niyang sana ay magkaroon si Pinang ng maraming mata."
+      - ask: "Alin ang aral na bagay sa kuwentong ito?"
+        level: hard
+        choices: ["Huwag kumain ng lugaw", "Huwag magtanim sa bakuran", "Makinig at subukang gawin ang itinuturo sa iyo"]
+        answer: "Makinig at subukang gawin ang itinuturo sa iyo"
+        why: "Nahirapan si Pinang dahil hindi niya ginagawa ang itinuturo ng nanay niya."
+      - ask: "Alin sa mga ito ang isa ring **alamat**?"
+        level: hard
+        choices: ["listahan ng bibilhin sa palengke", "balita tungkol sa bagyo kahapon", "kuwento kung saan nagmula ang unang bahaghari"]
+        answer: "kuwento kung saan nagmula ang unang bahaghari"
+        why: "Sinasabi ng alamat kung saan nagmula ang isang bagay."
+  - name: "Ikuwentong muli"
+    questions:
+      - ask: "Alin ang nangyari sa **simula** ng kuwento?"
+        level: easy
+        choices: ["Tinawag na pinya ang bunga", "Tinuturuan ni Aling Rosa si Pinang ng mga gawain", "May tumubong halaman"]
+        answer: "Tinuturuan ni Aling Rosa si Pinang ng mga gawain"
+        why: "Nakilala muna natin ang mag-ina bago nagkaproblema."
+      - ask: "Alin ang **problema** sa kuwento?"
+        level: easy
+        choices: ["Nagkasakit si Aling Rosa at hindi makita ni Pinang ang sandok", "Umulan nang malakas", "Naubos ang pinya"]
+        answer: "Nagkasakit si Aling Rosa at hindi makita ni Pinang ang sandok"
+        why: "Dito nagsimula ang hirap ni Pinang."
+      - ask: "Ano ang nangyari pagkatapos lumabas ni Pinang sa bakuran?"
+        level: easy
+        choices: ["Nagluto siya ng lugaw", "Natulog siya sa silid", "Hindi na siya bumalik"]
+        answer: "Hindi na siya bumalik"
+        why: "Gumabi na, pero hindi pa siya bumabalik."
+      - ask: "Alin ang **wakas** ng kuwento?"
+        level: easy
+        choices: ["Kinuha ni Pinang ang palayok", "Nagkasakit si Aling Rosa", "Tinawag na pinya ang halaman"]
+        answer: "Tinawag na pinya ang halaman"
+        why: "Sa dulo, nalaman natin kung saan nagmula ang pangalan ng pinya."
+      - ask: "Ano ang gagamitin mo kapag ikinukuwento mong muli ang alamat?"
+        level: easy
+        choices: ["mga salitang walang kinalaman sa kuwento", "sarili kong salita", "mga salitang kinabisado ko lang"]
+        answer: "sarili kong salita"
+        why: "Hindi kailangang kabisaduhin ang kuwento. Sapat na tama ang mga pangyayari."
+      - ask: "Alin ang tamang ayos?"
+        level: hard
+        choices: ["nagkasakit ang nanay, hinanap ang sandok, nawala si Pinang", "nawala si Pinang, nagkasakit ang nanay, hinanap ang sandok", "hinanap ang sandok, nawala si Pinang, nagkasakit ang nanay"]
+        answer: "nagkasakit ang nanay, hinanap ang sandok, nawala si Pinang"
+        why: "Nagluto si Pinang dahil may sakit ang nanay, kaya nauna ang pagkakasakit."
+      - ask: "Ano ang nangyari **sa pagitan** ng pagkawala ni Pinang at ng pagkakita sa halaman?"
+        level: hard
+        choices: ["Gumaling si Aling Rosa", "Tinawag na pinya ang bunga", "Kinuha ni Pinang ang bigas"]
+        answer: "Gumaling si Aling Rosa"
+        why: "Gumaling muna si Aling Rosa, saka niya nakita ang halaman."
+      - ask: "Ikinuwento ni Sam: \"May batang ayaw gumawa ng gawain. Nawala siya. May tumubong pinya.\" Anong mahalagang bahagi ang kulang?"
+        level: hard
+        choices: ["ang lasa ng lugaw", "ang kulay ng bahay", "ang sinabi ng nanay tungkol sa maraming mata"]
+        answer: "ang sinabi ng nanay tungkol sa maraming mata"
+        why: "Kung wala ito, hindi maiintindihan kung bakit maraming mata ang pinya."
+      - ask: "Alin ang pinakamabuting **isang pangungusap** na buod?"
+        level: hard
+        choices: ["May sandok sa bahay ni Aling Rosa.", "Naging halamang may maraming mata si Pinang matapos niyang hindi makita ang sandok.", "Masarap ang pinya kapag hinog."]
+        answer: "Naging halamang may maraming mata si Pinang matapos niyang hindi makita ang sandok."
+        why: "Nasa pangungusap na ito ang tauhan, ang problema at ang wakas."
+      - ask: "Kung hindi nagkasakit si Aling Rosa, alin ang malamang na **hindi** rin nangyari?"
+        level: hard
+        choices: ["ang pagiging mag-ina nila", "ang pag-uutos na magluto ng lugaw", "ang pagtira nila sa bahay"]
+        answer: "ang pag-uutos na magluto ng lugaw"
+        why: "Nag-utos siyang magluto dahil may sakit siya."

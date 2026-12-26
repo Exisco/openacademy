@@ -1,0 +1,164 @@
+plan: lam-ang-1-ang-kanyang-paglaki
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sundan ang kuwento"
+    questions:
+      - ask: "Sino ang mga magulang ni Lam-ang?"
+        level: easy
+        choices: ["Don Juan at Amburayan", "Don Juan at Namongan", "Nalbuan at Namongan"]
+        answer: "Don Juan at Namongan"
+        why: "Ang Nalbuan ay bayan, at ang Amburayan ay ilog."
+      - ask: "Bakit namangha ang mga tao nang isilang si Lam-ang?"
+        level: easy
+        choices: ["Tulog siya nang tulog", "Napakaliit niya", "Nakapagsalita siya agad"]
+        answer: "Nakapagsalita siya agad"
+        why: "Hindi pa nakapagsasalita ang karaniwang bagong silang na sanggol."
+      - ask: "Saan nagpunta si Don Juan bago isilang ang kaniyang anak?"
+        level: easy
+        choices: ["sa kabundukan", "sa palengke", "sa dagat"]
+        answer: "sa kabundukan"
+        why: "Umalis siya patungo sa kabundukan upang makipaglaban."
+      - ask: "Ilang buwan si Lam-ang nang hanapin niya ang kaniyang ama?"
+        level: easy
+        choices: ["dalawa", "siyam", "labindalawa"]
+        answer: "siyam"
+        why: "Sabi ni Namongan: \"Siyam na buwan ka pa lamang!\""
+      - ask: "Saan naligo si Lam-ang sa kaniyang pag-uwi?"
+        level: easy
+        choices: ["sa dagat", "sa isang balon", "sa Ilog Amburayan"]
+        answer: "sa Ilog Amburayan"
+        why: "Sa ilog na iyon nahugasan ang putik at dumi sa kaniyang katawan."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["umalis si Don Juan, isinilang si Lam-ang, nanaginip si Lam-ang", "nanaginip si Lam-ang, umalis si Don Juan, isinilang si Lam-ang", "isinilang si Lam-ang, umalis si Don Juan, nanaginip si Lam-ang"]
+        answer: "umalis si Don Juan, isinilang si Lam-ang, nanaginip si Lam-ang"
+        why: "Nakaalis na ang ama nang isilang si Lam-ang. Nanaginip siya habang naghahanap."
+      - ask: "Bakit nagmadali si Lam-ang nang magising siya sa bundok?"
+        level: hard
+        choices: ["Napanaginipan niyang nasa panganib ang ama niya", "Nagugutom siya", "Tinatawag siya ni Namongan"]
+        answer: "Napanaginipan niyang nasa panganib ang ama niya"
+        why: "Dahil sa panaginip, gusto niyang makarating agad."
+      - ask: "Ano ang naging bunga ng pagpaligo ni Lam-ang?"
+        level: hard
+        choices: ["Natuyo ang ilog", "Dumami ang mga isda", "Namatay ang mga isda dahil sa dumi"]
+        answer: "Namatay ang mga isda dahil sa dumi"
+        why: "Napakaraming putik at dumi ang napunta sa ilog."
+      - ask: "Alin ang nangyari **pagkatapos** ng labanan at **bago** siya niyakap ng ina?"
+        level: hard
+        choices: ["Pinili niya ang kaniyang pangalan", "Naligo siya sa ilog", "Nagpaalam siya kay Namongan"]
+        answer: "Naligo siya sa ilog"
+        why: "Naligo siya habang pauwi pa lamang."
+      - ask: "Kung nakauwi si Don Juan bago isilang ang anak, alin ang malamang na **hindi** nangyari?"
+        level: hard
+        choices: ["ang pagtira ni Namongan sa Nalbuan", "ang pagsilang ni Lam-ang", "ang paglalakbay ni Lam-ang upang hanapin siya"]
+        answer: "ang paglalakbay ni Lam-ang upang hanapin siya"
+        why: "Umalis si Lam-ang dahil hindi bumabalik ang kaniyang ama."
+  - name: "Ilarawan ang tauhan"
+    questions:
+      - ask: "Hinarap ni Lam-ang ang maraming mandirigma kahit nag-iisa siya. Anong katangian ang ipinakikita nito?"
+        level: easy
+        choices: ["mahiyain", "matapang", "tamad"]
+        answer: "matapang"
+        why: "Hindi siya umatras kahit marami ang kalaban."
+      - ask: "\"Hahanapin ko po siya,\" sabi ni Lam-ang tungkol sa kaniyang ama. Ano ang ipinakikita nito?"
+        level: easy
+        choices: ["takot siya sa kaniyang ama", "nakalimutan niya ang kaniyang ama", "mahal niya ang kaniyang ama"]
+        answer: "mahal niya ang kaniyang ama"
+        why: "Handa siyang maglakbay para sa kaniyang ama."
+      - ask: "Niyakap ni Namongan ang anak pag-uwi nito. Anong uri siya ng ina?"
+        level: easy
+        choices: ["mapagmahal", "walang pakialam", "masungit"]
+        answer: "mapagmahal"
+        why: "Ipinakikita ng yakap ang pagmamahal niya."
+      - ask: "Alin ang **ginawa** ni Lam-ang na nagpapakita ng lakas?"
+        level: easy
+        choices: ["Nagpaalam siya sa ina", "Sinalo niya ang mga sibat", "Nakatulog siya sa bundok"]
+        answer: "Sinalo niya ang mga sibat"
+        why: "Hindi ito kaya ng karaniwang tao."
+      - ask: "Ano ang kailangan kapag inilalarawan ang isang tauhan?"
+        level: easy
+        choices: ["isang katangian at patunay mula sa kuwento", "ang bilang ng mga pahina", "isang hula at isang biro"]
+        answer: "isang katangian at patunay mula sa kuwento"
+        why: "Ang patunay ang nagpapakita na tama ang paglalarawan."
+      - ask: "Alin ang pinakamabuting **patunay** na magalang si Lam-ang?"
+        level: hard
+        choices: ["Nanaginip siya sa bundok", "Malakas siya na parang binata", "Gumagamit siya ng \"po\" kapag kausap ang ina"]
+        answer: "Gumagamit siya ng \"po\" kapag kausap ang ina"
+        why: "Ang \"po\" ay tanda ng paggalang."
+      - ask: "Sabi ni Rico: \"Walang puso si Lam-ang.\" Aling pangyayari ang sumasalungat dito?"
+        level: hard
+        choices: ["Labis siyang nalungkot sa sinapit ng ama", "Tumawid siya sa mga ilog", "Mabilis siyang lumaki"]
+        answer: "Labis siyang nalungkot sa sinapit ng ama"
+        why: "Ang pagkalungkot niya ay tanda ng pagmamahal."
+      - ask: "Nakiusap si Namongan na huwag umalis ang anak, pero umalis pa rin ito matapos magpaalam. Ano ang masasabi tungkol kay Namongan?"
+        level: hard
+        choices: ["Hindi niya alam na umalis ang anak", "Gusto niyang mapahamak ang anak", "Nag-aalala siya, pero hinayaan niyang umalis ang anak"]
+        answer: "Nag-aalala siya, pero hinayaan niyang umalis ang anak"
+        why: "Nakiusap siya dahil nag-aalala. Nagpaalam nang maayos si Lam-ang bago umalis."
+      - ask: "Alin ang pangungusap na may katangian **at** tamang patunay?"
+        level: hard
+        choices: ["Desidido si Lam-ang.", "Desidido si Lam-ang, dahil nagpatuloy siya kahit malayo at matarik ang daan.", "Desidido si Lam-ang, dahil Nalbuan ang bayan niya."]
+        answer: "Desidido si Lam-ang, dahil nagpatuloy siya kahit malayo at matarik ang daan."
+        why: "Ang pagpapatuloy sa mahirap na daan ang nagpapakita na desidido siya."
+      - ask: "Alin ang nagpapakita na **naiiba** si Lam-ang sa karaniwang bata, at hindi lang mabait?"
+        level: hard
+        choices: ["Nalungkot siya", "Mahal niya ang kaniyang ina", "Siya mismo ang pumili ng pangalan niya pagkasilang"]
+        answer: "Siya mismo ang pumili ng pangalan niya pagkasilang"
+        why: "Walang karaniwang sanggol ang makapagsasabi ng sariling pangalan."
+  - name: "Kilalanin ang epiko"
+    questions:
+      - ask: "Ano ang **epiko**?"
+        level: easy
+        choices: ["maikling tula tungkol sa bulaklak", "mahabang tulang nagkukuwento tungkol sa isang bayani", "listahan ng mga bayan"]
+        answer: "mahabang tulang nagkukuwento tungkol sa isang bayani"
+        why: "Bayaning may kakaibang lakas ang karaniwang bida sa epiko."
+      - ask: "Kaninong epiko ang *Biag ni Lam-ang*?"
+        level: easy
+        choices: ["sa mga Ilokano", "sa mga Bisaya", "sa mga Tausug"]
+        answer: "sa mga Ilokano"
+        why: "Nagmula ito sa hilagang Luzon."
+      - ask: "Ano ang ibig sabihin ng *Biag ni Lam-ang*?"
+        level: easy
+        choices: ["Bahay ni Lam-ang", "Awit ni Namongan", "Buhay ni Lam-ang"]
+        answer: "Buhay ni Lam-ang"
+        why: "\"Buhay\" ang ibig sabihin ng \"biag\" sa Ilokano."
+      - ask: "Paano ipinasa ang epiko noong unang panahon?"
+        level: easy
+        choices: ["inaawit o binibigkas", "ipinalalabas sa telebisyon", "ipinadadala sa cellphone"]
+        answer: "inaawit o binibigkas"
+        why: "Naririnig ito ng mga bata mula sa matatanda."
+      - ask: "Ano ang karaniwang mayroon ang bayani ng epiko?"
+        level: easy
+        choices: ["maraming cellphone", "malaking tindahan", "kakaibang lakas"]
+        answer: "kakaibang lakas"
+        why: "May mga kaya siyang gawin na hindi kaya ng karaniwang tao."
+      - ask: "Alin sa mga pangyayaring ito ang **maaaring** mangyari sa totoong buhay?"
+        level: hard
+        choices: ["Nagwagi ang siyam na buwang gulang sa labanan", "Nakiusap ang ina na huwag umalis ang anak", "Nagsalita ang bagong silang na sanggol"]
+        answer: "Nakiusap ang ina na huwag umalis ang anak"
+        why: "Ginagawa ng totoong mga ina ang makiusap sa anak."
+      - ask: "Bakit isinama ng mga nagkukuwento ang mga kababalaghan, tulad ng sanggol na nagsasalita?"
+        level: hard
+        choices: ["Para ipakitang pambihira ang bayani", "Para magmukhang balita ang kuwento", "Para ituro kung paano mag-alaga ng sanggol"]
+        answer: "Para ipakitang pambihira ang bayani"
+        why: "Ipinakikita ng mga kababalaghan na hindi karaniwan ang bayani."
+      - ask: "Alin ang pinakamalapit sa simula ng isang **epiko**?"
+        level: hard
+        choices: ["Bukas ang aklatan hanggang ikalima ng hapon", "Awitin natin ang buhay ng bayaning nakabubuhat ng bundok", "Paghaluin ang harina at asukal"]
+        answer: "Awitin natin ang buhay ng bayaning nakabubuhat ng bundok"
+        why: "May bayani itong may kakaibang lakas, at inaawit ito."
+      - ask: "Magkaiba ang ilang detalye sa dalawang bersiyon ng epiko. Ano ang malamang na dahilan?"
+        level: hard
+        choices: ["Iisang tao lang ang nagkuwento nito", "May nagkamali ng bili ng aklat", "Matagal itong ipinasa sa pagsasalita ng maraming tao"]
+        answer: "Matagal itong ipinasa sa pagsasalita ng maraming tao"
+        why: "Kapag maraming tao ang nagkukuwento, may nagbabagong detalye."
+      - ask: "Anong pagpapahalaga ang **pinakamalinaw** sa unang bahagi ng epiko?"
+        level: hard
+        choices: ["pag-aalaga ng halaman", "pagmamahal sa magulang", "pagtitipid ng pera"]
+        answer: "pagmamahal sa magulang"
+        why: "Naglakbay si Lam-ang para sa kaniyang ama at bumalik sa kaniyang ina."

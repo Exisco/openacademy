@@ -1,0 +1,220 @@
+plan: magsabi-ng-magkatugma
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Magsabi ng dalawa"
+    questions:
+      - ask: "Alin ang puwedeng isama sa **tulog**?"
+        level: easy
+        choices: ["walis", "mesa", "niyog"]
+        answer: "niyog"
+        why: "Tul**og**, niy**og**. Pareho ang dulo."
+      - ask: "Alin ang puwedeng isama sa **kalabaw**?"
+        level: easy
+        choices: ["ilong", "sabaw", "itik"]
+        answer: "sabaw"
+        why: "Kalab**aw**, sab**aw**. Pareho ang dulo."
+      - ask: "Alin ang puwedeng isama sa **talong**?"
+        level: easy
+        choices: ["ilong", "saging", "papel"]
+        answer: "ilong"
+        why: "Tal**ong**, il**ong**. Pareho ang dulo."
+      - ask: |
+          ```picture
+          words umbrella
+          ```
+
+          Alin ang katugma ng nasa larawan?
+        level: easy
+        choices: ["bahay", "saging", "gulong"]
+        answer: "gulong"
+        why: "Pay**ong**, gul**ong**. Pareho ang dulo."
+      - ask: |
+          ```picture
+          words house
+          ```
+
+          Alin ang katugma ng nasa larawan?
+        level: easy
+        choices: ["sabon", "gulay", "ilong"]
+        answer: "gulay"
+        why: "Bah**ay**, gul**ay**. Pareho ang dulo."
+      - ask: "Alin ang **dalawang** salitang magkatugma?"
+        level: hard
+        choices: ["suklay at tinapay", "suklay at salamin", "tinapay at kahon"]
+        answer: "suklay at tinapay"
+        why: "Sukl**ay**, tinap**ay**. Pareho ang dulo."
+      - ask: "Alin ang **dalawang** salitang magkatugma?"
+        level: hard
+        choices: ["bayabas at singsing", "medyas at sapin", "medyas at bayabas"]
+        answer: "medyas at bayabas"
+        why: "Medy**as**, bayab**as**. Pareho ang dulo."
+      - ask: "Sabi ni Ana: \"Magkatugma ang **kutsara** at **tinidor**.\" Tama ba siya?"
+        level: hard
+        choices: ["Oo, dahil gamit silang dalawa sa pagkain", "Hindi, dahil magkaiba ang tunog sa dulo", "Oo, dahil mahaba silang dalawa"]
+        answer: "Hindi, dahil magkaiba ang tunog sa dulo"
+        why: "Sa tunog ng dulo tayo nakikinig, hindi sa gamit."
+      - ask: "Pareho ang simula ng **bulak** at **bulsa**. Magkatugma ba sila?"
+        level: hard
+        choices: ["Hindi, dahil magkaiba ang dulo", "Oo, dahil pareho ang simula", "Oo, dahil pareho silang may **b**"]
+        answer: "Hindi, dahil magkaiba ang dulo"
+        why: "Bul**ak**, bul**sa**. Dulo ang pinakikinggan natin."
+      - ask: "Naghahanap si Leo ng katugma ng **walis**. Aling dulo ang hahanapin niya?"
+        level: hard
+        choices: ["al", "is", "wa"]
+        answer: "is"
+        why: "Wal**is**. Ang dulo ay **is**, tulad ng sa lapis."
+  - name: "Magsabi ng tatlo"
+    questions:
+      - ask: "**Ulan, buwan, ___.** Alin ang kasunod?"
+        level: easy
+        choices: ["daan", "hangin", "bituin"]
+        answer: "daan"
+        why: "Ul**an**, buw**an**, da**an**."
+      - ask: "**Sayaw, kalabaw, ___.** Alin ang kasunod?"
+        level: easy
+        choices: ["bituin", "langaw", "langit"]
+        answer: "langaw"
+        why: "Say**aw**, kalab**aw**, lang**aw**."
+      - ask: "**Sabon, kahon, ___.** Alin ang kasunod?"
+        level: easy
+        choices: ["sanga", "bulaklak", "balon"]
+        answer: "balon"
+        why: "Sab**on**, kah**on**, bal**on**."
+      - ask: "**Malamig, tubig, ___.** Alin ang kasunod?"
+        level: easy
+        choices: ["pinto", "sahig", "ilong"]
+        answer: "sahig"
+        why: "Malam**ig**, tub**ig**, sah**ig**."
+      - ask: "**Talong, gulong, ___.** Alin ang kasunod?"
+        level: easy
+        choices: ["gubat", "itik", "payong"]
+        answer: "payong"
+        why: "Tal**ong**, gul**ong**, pay**ong**."
+      - ask: "Alin ang **tatlong** salitang magkakatugma?"
+        level: hard
+        choices: ["gatas, medyas, bayabas", "gatas, kuting, papel", "gatas, medyas, papel"]
+        answer: "gatas, medyas, bayabas"
+        why: "Gat**as**, medy**as**, bayab**as**. Pareho ang dulo ng tatlo."
+      - ask: "Alin ang **tatlong** salitang magkakatugma?"
+        level: hard
+        choices: ["pating, bola, singsing", "pating, kuting, singsing", "pating, kuting, aso"]
+        answer: "pating, kuting, singsing"
+        why: "Pat**ing**, kut**ing**, sings**ing**. Pareho ang dulo ng tatlo."
+      - ask: "Sabi ni Ben: \"**Baboy, apoy, saging.**\" Aling salita ang papalitan para magkatugma ang tatlo?"
+        level: hard
+        choices: ["saging", "baboy", "apoy"]
+        answer: "saging"
+        why: "Bab**oy** at ap**oy** ang magkatugma. Iba ang dulo ng sag**ing**."
+      - ask: "Sabi ni Lina: \"**Gatas, itlog, bayabas.**\" Aling salita ang papalitan para magkatugma ang tatlo?"
+        level: hard
+        choices: ["bayabas", "gatas", "itlog"]
+        answer: "itlog"
+        why: "Gat**as** at bayab**as** ang magkatugma. Iba ang dulo ng itl**og**."
+      - ask: "May **suklay, gulay, tinapay** na si Omar. Alin ang puwede pa niyang idagdag?"
+        level: hard
+        choices: ["pinto", "palay", "braso"]
+        answer: "palay"
+        why: "Pal**ay** ang may dulong **ay**."
+  - name: "Gumawa ng tugma"
+    questions:
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Hinugasan ang **kamay**,
+          >
+          > bago kumain ng ___.
+        level: easy
+        choices: ["kanin", "gulay", "itlog"]
+        answer: "gulay"
+        why: "Kam**ay**, gul**ay**. Pareho ang dulo."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > May dumapong **lamok**,
+          >
+          > sa aking ___.
+        level: easy
+        choices: ["mukha", "binti", "buhok"]
+        answer: "buhok"
+        why: "Lam**ok**, buh**ok**. Pareho ang dulo."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Kumain ng **saging**,
+          >
+          > ang aking ___.
+        level: easy
+        choices: ["kuting", "pinsan", "aso"]
+        answer: "kuting"
+        why: "Sag**ing**, kut**ing**. Pareho ang dulo."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Hawak ko ang **lapis**,
+          >
+          > hawak mo ang ___.
+        level: easy
+        choices: ["bag", "walis", "bola"]
+        answer: "walis"
+        why: "Lap**is**, wal**is**. Pareho ang dulo."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Dala ko ang **sabon**,
+          >
+          > nasa loob ng ___.
+        level: easy
+        choices: ["kahon", "silid", "bag"]
+        answer: "kahon"
+        why: "Sab**on**, kah**on**. Pareho ang dulo."
+      - ask: "Alin ang may magkatugmang dulo?"
+        level: hard
+        choices: ["Mataas ang bituin, / mainit ang sabaw.", "Mataas ang araw, / mainit ang kape.", "Mataas ang araw, / mainit ang sabaw."]
+        answer: "Mataas ang araw, / mainit ang sabaw."
+        why: "Ar**aw**, sab**aw**. Magkatugma ang dulo ng dalawang linya."
+      - ask: "Alin ang may magkatugmang dulo?"
+        level: hard
+        choices: ["Umulan sa bukid, / basa ang manok.", "Umulan sa bundok, / basa ang manok.", "Umulan sa bundok, / basa ang pusa."]
+        answer: "Umulan sa bundok, / basa ang manok."
+        why: "Bund**ok**, man**ok**. Magkatugma ang dulo ng dalawang linya."
+      - ask: |
+          Palitan ang huling salita para magkatugma.
+
+          > May dala akong **bayabas**,
+          >
+          > may dala kang **tubig**.
+
+          Ano ang ipapalit sa **tubig**?
+        level: hard
+        choices: ["gatas", "kanin", "itlog"]
+        answer: "gatas"
+        why: "Bayab**as**, gat**as**. Pareho ang dulo."
+      - ask: |
+          Palitan ang huling salita para magkatugma.
+
+          > Nahulog ang **niyog**,
+          >
+          > nabasag ang **baso**.
+
+          Ano ang ipapalit sa **baso**?
+        level: hard
+        choices: ["mesa", "bintana", "itlog"]
+        answer: "itlog"
+        why: "Niy**og**, itl**og**. Pareho ang dulo."
+      - ask: |
+          Gusto ni Mila na tapusin ang tugma.
+
+          > Bilog ang **gulong**,
+          >
+          > mahaba ang ___.
+
+          Alin ang pipiliin niya?
+        level: hard
+        choices: ["daan", "talong", "sitaw"]
+        answer: "talong"
+        why: "Gul**ong**, tal**ong**. Pareho ang dulo."

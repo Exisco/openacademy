@@ -1,0 +1,170 @@
+plan: paano-magtanim
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Kilalanin ang pamamaraan"
+    questions:
+      - ask: "Itinanim ang buto diretso sa lupang paglalakihan nito. Anong pamamaraan ito?"
+        level: easy
+        choices: ["di-tuwirang pagtatanim", "pagtatanim ng sanga", "tuwirang pagtatanim"]
+        answer: "tuwirang pagtatanim"
+        why: "Hindi na inililipat ang halaman."
+      - ask: "Pinatubo muna ang buto sa punlaan bago inilipat. Anong pamamaraan ito?"
+        level: easy
+        choices: ["di-tuwirang pagtatanim", "pagtatanim ng talbos", "tuwirang pagtatanim"]
+        answer: "di-tuwirang pagtatanim"
+        why: "May punlaan at may paglilipat."
+      - ask: "Talbos ang itinanim, hindi buto. Anong pamamaraan ito?"
+        level: easy
+        choices: ["tuwirang pagtatanim ng buto", "pagtatanim ng bahagi ng halaman", "pagpupunla"]
+        answer: "pagtatanim ng bahagi ng halaman"
+        why: "Bahagi ng halaman ang talbos."
+      - ask: "Ano ang **punla**?"
+        level: easy
+        choices: ["hinog na bunga", "tuyong dahon", "batang halaman mula sa punlaan"]
+        answer: "batang halaman mula sa punlaan"
+        why: "Inililipat ito sa taniman kapag malakas na."
+      - ask: "Ano ang **punlaan**?"
+        level: easy
+        choices: ["gamit sa pagdidilig", "lugar kung saan muna pinatutubo ang mga buto", "lugar kung saan ibinebenta ang gulay"]
+        answer: "lugar kung saan muna pinatutubo ang mga buto"
+        why: "Puwede itong kahon o paso."
+      - ask: |
+          > Naghasik si Aling Mercy ng maliliit na buto sa kahon. Pagkalipas ng tatlong linggo, isa-isa niyang itinanim ang mga ito sa hardin.
+
+          Anong pamamaraan ang ginamit niya?
+        level: hard
+        choices: ["di-tuwiran", "pagtatanim ng sanga", "tuwiran"]
+        answer: "di-tuwiran"
+        why: "Nagsimula sa kahon at inilipat sa hardin."
+      - ask: |
+          > Pumutol si Mang Rey ng sanga ng gumamela. Ibinaon niya ang dulo nito sa lupa, at nagkaugat ito.
+
+          Anong pamamaraan ang ginamit niya?
+        level: hard
+        choices: ["pagtatanim ng bahagi ng halaman", "tuwirang pagtatanim ng buto", "di-tuwirang pagtatanim ng buto"]
+        answer: "pagtatanim ng bahagi ng halaman"
+        why: "Sanga ang itinanim, hindi buto."
+      - ask: "Ano ang **pareho** sa tuwiran at di-tuwirang pagtatanim ng gulay?"
+        level: hard
+        choices: ["Parehong sanga ang gamit", "Parehong inililipat ang halaman", "Buto ang simula ng dalawa"]
+        answer: "Buto ang simula ng dalawa"
+        why: "Magkaiba lang kung saan unang pinatutubo ang buto."
+      - ask: "Parehong nagtanim ng buto sina Ana at Ben. Inilipat ni Ana ang sa kaniya. Hindi inilipat ang kay Ben. Alin ang tama?"
+        level: hard
+        choices: ["Parehong tuwiran", "Di-tuwiran ang kay Ana, at tuwiran ang kay Ben", "Tuwiran ang kay Ana, at di-tuwiran ang kay Ben"]
+        answer: "Di-tuwiran ang kay Ana, at tuwiran ang kay Ben"
+        why: "Ang paglilipat ang palatandaan ng di-tuwiran."
+      - ask: "Sabi ni Nilo: \"Di-tuwiran ang pagtatanim ko, dahil sa paso ko itinanim ang munggo at doon na ito lumaki.\" Tama ba siya?"
+        level: hard
+        choices: ["Oo, dahil munggo ang itinanim", "Oo, dahil may paso", "Hindi, dahil hindi niya ito inilipat"]
+        answer: "Hindi, dahil hindi niya ito inilipat"
+        why: "Kung sa paso na ito lumaki, tuwiran pa rin iyon."
+  - name: "Piliin ang bagay na pamamaraan"
+    questions:
+      - ask: "Malaki ang buto ng mais. Alin ang karaniwang pamamaraan para dito?"
+        level: easy
+        choices: ["di-tuwiran", "tuwiran", "pagtatanim ng sanga"]
+        answer: "tuwiran"
+        why: "Madaling itanim nang diretso ang malalaking buto."
+      - ask: "Napakaliit ng buto ng repolyo. Alin ang pamamaraang itinuro sa aralin para dito?"
+        level: easy
+        choices: ["tuwiran", "pagtatanim ng talbos", "di-tuwiran"]
+        answer: "di-tuwiran"
+        why: "Mas madaling bantayan ang maliliit na buto sa punlaan."
+      - ask: "May talbos ka ng kangkong. Ano ang gagawin mo para tumubo ito?"
+        level: easy
+        choices: ["Ibabaon ang tangkay sa lupa at didiligan", "Patutuyuin ito sa araw", "Hihintayin itong magkabuto"]
+        answer: "Ibabaon ang tangkay sa lupa at didiligan"
+        why: "Nagkakaugat ang tangkay ng kangkong."
+      - ask: "Alin ang puwedeng itanim gamit ang **sanga**?"
+        level: easy
+        choices: ["munggo", "malunggay", "mais"]
+        answer: "malunggay"
+        why: "Nagkakaugat ang sanga ng malunggay."
+      - ask: "Aling halaman ang karaniwang itinatanim nang **tuwiran**?"
+        level: easy
+        choices: ["kamatis", "talong", "sitaw"]
+        answer: "sitaw"
+        why: "Malaki ang buto ng sitaw, kaya diretso ito sa taniman."
+      - ask: "May buto ka ng kalabasa, at madaling masira ang ugat nito kapag inilipat. Alin ang pipiliin mo?"
+        level: hard
+        choices: ["tuwiran, para hindi na magalaw ang ugat", "pagtatanim ng dahon, para walang ugat", "di-tuwiran, para magalaw ang ugat"]
+        answer: "tuwiran, para hindi na magalaw ang ugat"
+        why: "Iniiwasan ng tuwirang pagtatanim ang paglilipat."
+      - ask: "Malakas ang ulan ngayong buwan, at natatangay ang maliliit na buto ng kamatis sa taniman. Ano ang mabuting gawin?"
+        level: hard
+        choices: ["Maghasik ng mas maraming buto sa ulan", "Itanim ang bunga nang buo", "Magpatubo muna sa kahong may silong"]
+        answer: "Magpatubo muna sa kahong may silong"
+        why: "Ligtas sa ulan ang mga buto sa punlaang may silong."
+      - ask: "May tatlong gamit si Tess: buto ng okra, buto ng sili at sanga ng malunggay. Alin ang tamang tugma?"
+        level: hard
+        choices: ["okra: tuwiran; sili: di-tuwiran; malunggay: bahagi ng halaman", "okra: di-tuwiran; sili: bahagi ng halaman; malunggay: tuwiran", "okra: bahagi ng halaman; sili: tuwiran; malunggay: di-tuwiran"]
+        answer: "okra: tuwiran; sili: di-tuwiran; malunggay: bahagi ng halaman"
+        why: "Malaki ang buto ng okra, maliit ang sa sili, at sanga ang sa malunggay."
+      - ask: "Limang buto lang ng talong ang mayroon si Leo. Bakit makatutulong ang punlaan sa kaniya?"
+        level: hard
+        choices: ["Dadami ang buto sa kahon", "Mas mababantayan niya ang bawat buto", "Hindi na kailangan ng tubig"]
+        answer: "Mas mababantayan niya ang bawat buto"
+        why: "Kapag nasa iisang lugar, madaling diligan at alagaan ang mga ito."
+      - ask: "Gusto ni Lola ng gumamelang **kapareho ng kulay** ng nasa hardin niya. Alin ang pinakamabuti?"
+        level: hard
+        choices: ["magtanim ng tuyong dahon", "magtanim ng sanga mula sa halamang iyon", "bumili ng buto ng ibang bulaklak"]
+        answer: "magtanim ng sanga mula sa halamang iyon"
+        why: "Bahagi ng halamang iyon ang sanga, kaya magiging kapareho ito."
+  - name: "Ilipat ang punla"
+    questions:
+      - ask: "Kailan mabuting ilipat ang punla?"
+        level: easy
+        choices: ["kapag may bagyo", "sa tanghaling-tapat", "sa hapon o kapag makulimlim"]
+        answer: "sa hapon o kapag makulimlim"
+        why: "Hindi agad malalanta ang punla kapag hindi mainit."
+      - ask: "Ilang tunay na dahon ang hinihintay bago ilipat ang punla?"
+        level: easy
+        choices: ["wala pa", "tatlo hanggang apat", "dalawampu"]
+        answer: "tatlo hanggang apat"
+        why: "Sapat na ang lakas ng punla kapag may tatlo hanggang apat na dahon."
+      - ask: "Ano ang gagawin sa punlaan bago kunin ang punla?"
+        level: easy
+        choices: ["diligan", "patuyuin", "takpan ng bato"]
+        answer: "diligan"
+        why: "Lumalambot ang lupa, kaya hindi masisira ang ugat."
+      - ask: "Ano ang isasama kapag kinuha ang punla?"
+        level: easy
+        choices: ["ang mga bato", "ang lupang nakakapit sa ugat", "ang kahon"]
+        answer: "ang lupang nakakapit sa ugat"
+        why: "Pinoprotektahan ng lupa ang ugat."
+      - ask: "Ano ang gagawin pagkatapos ilagay ang punla sa hukay?"
+        level: easy
+        choices: ["putulin ang ugat", "iwang nakalitaw ang ugat", "tabunan ang ugat at diligan"]
+        answer: "tabunan ang ugat at diligan"
+        why: "Kailangan ng ugat ang lupa at tubig."
+      - ask: "Alin ang tamang ayos?"
+        level: hard
+        choices: ["diligan ang punlaan, kunin ang punla, itanim sa hukay", "kunin ang punla, itanim sa hukay, diligan ang punlaan", "itanim sa hukay, diligan ang punlaan, kunin ang punla"]
+        answer: "diligan ang punlaan, kunin ang punla, itanim sa hukay"
+        why: "Pinalalambot muna ang lupa bago kunin ang punla."
+      - ask: "Inilipat ni Carlo ang mga punla noong tanghali, kasama ang lupa sa ugat. Nalanta ang mga ito. Ano ang malamang na dahilan?"
+        level: hard
+        choices: ["May lupa ang ugat", "Masyadong mainit ang oras", "Masyadong malamig ang hapon"]
+        answer: "Masyadong mainit ang oras"
+        why: "Tama ang tungkol sa lupa. Ang oras ang mali."
+      - ask: "Isa pa lang ang maliit na dahon ng punla. Gusto na itong ilipat ni Mia. Ano ang ipapayo mo?"
+        level: hard
+        choices: ["Maghintay muna, dahil mahina pa ito", "Ilipat agad, dahil maliit pa ito", "Alisin ang dahon bago ilipat"]
+        answer: "Maghintay muna, dahil mahina pa ito"
+        why: "Hinihintay ang tatlo hanggang apat na tunay na dahon."
+      - ask: "Bakit malalanta ang punla kapag nasira ang ugat?"
+        level: hard
+        choices: ["Bibigat ang mga dahon nito", "Hindi ito makakakita ng araw", "Hindi ito makasisipsip ng sapat na tubig"]
+        answer: "Hindi ito makasisipsip ng sapat na tubig"
+        why: "Ang ugat ang sumisipsip ng tubig mula sa lupa."
+      - ask: "Mainit pa rin sa araw matapos ilipat ang mga punla. Ano ang makatutulong sa mga unang araw?"
+        level: hard
+        choices: ["alisin ang lupa sa ugat", "bigyan ng lilim at diligan", "ilipat ulit araw-araw"]
+        answer: "bigyan ng lilim at diligan"
+        why: "Mahina pa ang punla, kaya kailangan nito ng tubig at kaunting lilim."

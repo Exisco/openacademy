@@ -1,0 +1,174 @@
+plan: words-i-know-at-once
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the word"
+    questions:
+      - ask: "Find the word **was**."
+        level: easy
+        choices: ["wag", "saw", "was"]
+        answer: "was"
+        why: "Look at each letter: w, a, s."
+      - ask: "Find the word **you**."
+        level: easy
+        choices: ["you", "your", "yes"]
+        answer: "you"
+        why: "Look at each letter: y, o, u."
+      - ask: "Find the word **are**."
+        level: easy
+        choices: ["ate", "are", "arm"]
+        answer: "are"
+        why: "Look at each letter: a, r, e."
+      - ask: "Find the word **two**."
+        level: easy
+        choices: ["two", "ten", "tow"]
+        answer: "two"
+        why: "Look at each letter: t, w, o."
+      - ask: "Find the word **some**."
+        level: easy
+        choices: ["home", "some", "same"]
+        answer: "some"
+        why: "Look at each letter: s, o, m, e."
+      - ask: "Which sentence has the word **have**?"
+        level: hard
+        choices: ["Bats live in a cave.", "We see a big wave.", "We have a cat."]
+        answer: "We have a cat."
+        why: "Look for h, a, v, e. The words **wave** and **cave** look almost the same."
+      - ask: "Which sentence has the word **some**?"
+        level: hard
+        choices: ["I see the same bus.", "We come home at six.", "I ate some corn."]
+        answer: "I ate some corn."
+        why: "Look for s, o, m, e."
+      - ask: "Which sentence has **both** **what** and **you**?"
+        level: hard
+        choices: ["What do you see?", "What is in the hat?", "That is for you."]
+        answer: "What do you see?"
+        why: "Look for each word. The other sentences have only one of the two."
+      - ask: "Which sentence has **both** **one** and **two**?"
+        level: hard
+        choices: ["Ten men have two boats.", "I had one pen, but now I have two.", "One man is on the bus."]
+        answer: "I had one pen, but now I have two."
+        why: "Look for each word. The other sentences have only one of the two."
+      - ask: |
+          How many times is the word **are** in this?
+
+          > We are here. They are at the gate. Ana is at home.
+        level: hard
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "**We are here** has one. **They are at the gate** has one more."
+  - name: "Pick the word that fits"
+    questions:
+      - ask: "\"___ is in the box?\" Which word fits?"
+        level: easy
+        choices: ["Was", "What", "Two"]
+        answer: "What"
+        why: "**What** asks about a thing."
+      - ask: "\"I ___ a blue cup.\" Which word fits?"
+        level: easy
+        choices: ["come", "are", "have"]
+        answer: "have"
+        why: "**I have** tells what is mine."
+      - ask: |
+          I see ___ star.
+
+          ```picture
+          count star 1
+          ```
+
+          Which word fits?
+        level: easy
+        choices: ["one", "two", "are"]
+        answer: "one"
+        why: "Count: 1. The word is **one**."
+      - ask: "\"It ___ cold last week.\" Which word fits?"
+        level: easy
+        choices: ["what", "they", "was"]
+        answer: "was"
+        why: "**Was** tells about a time that has passed."
+      - ask: "\"___ here, Ben!\" Which word fits?"
+        level: easy
+        choices: ["One", "Come", "Some"]
+        answer: "Come"
+        why: "We call Ben. The word is **Come**."
+      - ask: "\"Ana and Leo are sick. ___ are in bed.\" Which word fits?"
+        level: hard
+        choices: ["They", "You", "What"]
+        answer: "They"
+        why: "**They** stands for Ana and Leo."
+      - ask: "\"The mango is sweet. Do you want ___?\" Which word fits?"
+        level: hard
+        choices: ["was", "some", "come"]
+        answer: "some"
+        why: "**Some** means a part of the mango. **Come** looks almost the same, but it does not fit."
+      - ask: "\"I had 1 egg. Mama gave me 1 more. Now I have ___ eggs.\" Which word fits?"
+        level: hard
+        choices: ["two", "some", "one"]
+        answer: "two"
+        why: "1 and 1 more is 2. The word is **two**."
+      - ask: "\"They ___ at the park now.\" Which word fits?"
+        level: hard
+        choices: ["have", "was", "are"]
+        answer: "are"
+        why: "We say **they are**."
+      - ask: "\"___ did you eat?\" \"I ate rice.\" Which word fits?"
+        level: hard
+        choices: ["What", "They", "Have"]
+        answer: "What"
+        why: "The answer names a thing, so the question asks **What**."
+  - name: "Spell the word"
+    questions:
+      - ask: "Which one is spelled correctly?"
+        level: easy
+        choices: ["wat", "what", "waht"]
+        answer: "what"
+        why: "The letters are w, h, a, t."
+      - ask: "Which one is spelled correctly?"
+        level: easy
+        choices: ["tey", "thay", "they"]
+        answer: "they"
+        why: "The letters are t, h, e, y."
+      - ask: "Which one is spelled correctly?"
+        level: easy
+        choices: ["come", "cume", "kum"]
+        answer: "come"
+        why: "The letters are c, o, m, e."
+      - ask: "What letter is missing? **y _ u**"
+        level: easy
+        choices: ["a", "e", "o"]
+        answer: "o"
+        why: "The word is **you**."
+      - ask: "What letter is missing? **h a _ e**, as in \"I ___ a bag.\""
+        level: easy
+        choices: ["t", "v", "r"]
+        answer: "v"
+        why: "The word is **have**."
+      - ask: "Mia wants to write **they**, but she writes **thay**. What must she do?"
+        level: hard
+        choices: ["Change a to e", "Add one more letter", "Take away the letter y"]
+        answer: "Change a to e"
+        why: "The letters are t, h, e, y."
+      - ask: "Take away the first letter of **what**. What word is left?"
+        level: hard
+        choices: ["hot", "hat", "that"]
+        answer: "hat"
+        why: "**What** is w, h, a, t. Without w, it is **hat**."
+      - ask: "Change the first letter of **come** to make another word on our list. What is the word?"
+        level: hard
+        choices: ["some", "one", "are"]
+        answer: "some"
+        why: "Change c to s: **some**."
+      - ask: "Which word does **not** sound the way it looks?"
+        level: hard
+        choices: ["pig", "hat", "one"]
+        answer: "one"
+        why: "**One** sounds like \"wun\". You can sound out **pig** and **hat**."
+      - ask: "Which sentence has all its words spelled correctly?"
+        level: hard
+        choices: ["What do you have?", "What do yu have?", "Wat do you have?"]
+        answer: "What do you have?"
+        why: "**What** has an h after w. **You** is y, o, u."
