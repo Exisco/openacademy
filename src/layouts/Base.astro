@@ -5,8 +5,9 @@ import LanguageSwitch from '../components/LanguageSwitch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { siteAddress } from '../config/address';
 import { isTranslated, pathIn, speak } from '../config/language';
-import { site, siteCeb, siteFil } from '../config/site';
+import { isDemo, site, siteCeb, siteFil } from '../config/site';
 import { siteLanguages, type ReadingStyle, type SiteLanguage } from '../curriculum/levels';
+import { asJson, cardSize, type Facts } from '../sharing/facts';
 
 const { language, to, say } = speak(Astro.url);
 const about = say<{ tagline: string; description: string }>({ en: site, fil: siteFil, ceb: siteCeb });
@@ -14,16 +15,29 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** The picture that Facebook and other apps show beside a link to this page, from src/pages/share. */
+  card?: string;
+  /** What search engines and AI tools should know: see src/sharing/facts.ts. */
+  facts?: Facts[];
   /** Whose page it is: a grade's reading style, or all children. It sets the wall behind a
       lesson, and round letters where the page also imports styles/classroom.css. Pages for adults leave it out. */
   look?: ReadingStyle | 'children';
 }
-const { title, description = about.description, noindex = false, look } = Astro.props;
+const { title, description = about.description, noindex = false, card = `home-${language}`, facts, look } = Astro.props;
 const path = Astro.url.pathname;
 const englishPath = language === 'en' ? path : path.slice(`/${language}`.length);
 const addresses = isTranslated(englishPath)
   ? (Object.fromEntries(siteLanguages.map((each) => [each, pathIn(each, englishPath)])) as Record<SiteLanguage, string>)
   : undefined;
+const heading = title ?? `${site.name} ${site.by} · ${about.tagline}`;
+const picture = `${siteAddress}/share/${card}.png`;
+/** Search engines ask for full addresses, and for the page itself among them. In the preview, public/language.js needs addresses there. */
+const alternates = addresses && Object.entries({
+  ...addresses,
+  // Google knows Filipino only by the two-letter code for Tagalog, and has none for Cebuano.
+  tl: addresses.fil,
+  'x-default': addresses.en,
+}).map(([code, address]) => ({ code, href: (isDemo ? '' : siteAddress) + address }));
 const words = say({
   en: { skip: 'Skip to content', home: `${site.name} ${site.by}, home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
   fil: { skip: 'Lumaktaw sa nilalaman', home: `${site.name} ${site.by}, unang pahina`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
@@ -42,13 +56,26 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · ${site.name}` : `${site.name} ${site.by} · ${about.tagline}`}</title>
+    <title>{title ? `${title} · ${site.name}` : heading}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={siteAddress + path} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} ${site.by}`} />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={siteAddress + path} />
+    <meta property="og:locale" content={{ en: 'en_US', fil: 'tl_PH', ceb: 'cx_PH' }[language]} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content={String(cardSize.width)} />
+    <meta property="og:image:height" content={String(cardSize.height)} />
+    <meta property="og:image:alt" content={heading} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {facts && <script is:inline type="application/ld+json" set:html={asJson(facts)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {addresses && (
+    <link rel="apple-touch-icon" href="/mulat.png" />
+    {alternates && (
       <>
-        {siteLanguages.filter((each) => each !== language).map((each) => <link rel="alternate" hreflang={each} href={addresses[each]} />)}
+        {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
         <script is:inline src="/language.js"></script>
       </>
     )}

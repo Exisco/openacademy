@@ -17,6 +17,7 @@ import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
 import { renderLessonText } from '../../lessons/render';
+import { pathFacts, workFacts } from '../../sharing/facts';
 import { lessonFormUrl } from '../../review/issues';
 
 export async function getStaticPaths() {
@@ -54,9 +55,13 @@ const ui = plan.language === 'fil'
 const exam = await examForLesson(plan.id);
 const takeExam = plan.language === 'fil' ? 'Subukan ang pagsusulit' : level.reading === 'early' ? 'Try the practice exam' : 'Take the practice exam';
 const named = nameCredits(facts, await getContributors());
-const reviewed = facts.review.status === 'approved';
+const address = to(lessonUrl(plan.id));
+const forSearch = [
+  workFacts({ kind: 'Lesson', title: plan.title, description: parts.objective, address, minutes: facts.minutes, subject: subject.name, plans: [plan], facts, author: named.author }),
+  pathFacts([[site.name, to('/')], [level.name, to(`/${level.id}/`)], [plan.title, address]]),
+];
 ---
-<Base title={plan.title} description={parts.objective} noindex={!reviewed} look={level.reading}>
+<Base title={`${plan.title} · ${level.name} ${subject.name}`} description={parts.objective} card={`lesson-${plan.id}`} facts={forSearch} look={level.reading}>
   <article class="lesson container-narrow py-8 md:py-12" data-mode="full" data-lesson={plan.id} data-reading={level.reading} data-language={plan.language}>
     <div class="lesson-board">
     <p class="no-print text-ui"><a class="link" href={to(`/${level.id}/#${plan.subject}`)}>{level.name}, {subject.name}</a></p>

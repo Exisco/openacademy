@@ -29,9 +29,31 @@ const promisesCeb = [
   ['Matinud-anong mga label', 'Gisulti sa matag leksyon kinsa ang nagsulat, kinsa ang nagsusi ug giunsa paggamit ang AI.'],
   ['Independente', 'Dili mi website sa gobyerno ug dili mi modawat og kwarta sa gobyerno. Walay mahimong tingog ang mga tigsuporta sa itudlo sa mga leksyon.'],
 ];
+/** Short, whole answers, because search engines and AI tools quote them to people who never open the page. */
+const answersEn = [
+  ['What is Mulat?', 'Mulat is a free website with short lessons and practice exams for Filipino children in Grades 1 to 6. It is a project by BetterGov.'],
+  ['Who is it for?', 'Children who learn alone or with a parent, and teachers and community tutors who want lessons to use or print. Nobody needs an account.'],
+  ['Which subjects does it have?', 'Mathematics, science, English, Filipino, Makabansa, reading, EPP, TLE and life skills. Each lesson is in English or Filipino. The menus are also in Cebuano.'],
+  ["Does it follow DepEd's curriculum?", "Most lessons are based on a competency in DepEd's MATATAG curriculum, and each lesson names its own. We add some topics of our own, such as saving money, and say so. Mulat is independent of DepEd."],
+  ['Can I print the lessons?', 'Yes. Every lesson and practice exam has a print button. You may copy, print and share them for free, with credit, under the CC BY-NC-SA 4.0 licence.'],
+];
+const answersFil = [
+  ['Ano ang Mulat?', 'Ang Mulat ay libreng website na may maiikling aralin at pagsusulit para sa mga batang Pilipino sa Grade 1 hanggang 6. Proyekto ito ng BetterGov.'],
+  ['Para kanino ito?', 'Para sa mga batang nag-aaral nang mag-isa o kasama ang magulang, at sa mga guro at tagapagturo sa komunidad na gustong gumamit o mag-print ng mga aralin. Hindi kailangan ng account.'],
+  ['Anong mga asignatura ang mayroon dito?', 'Matematika, agham, Ingles, Filipino, Makabansa, pagbasa, EPP, TLE at kasanayan sa buhay. Nasa Ingles o Filipino ang bawat aralin. May Cebuano rin ang mga menu.'],
+  ['Sumusunod ba ito sa kurikulum ng DepEd?', 'Karamihan sa mga aralin ay batay sa isang kasanayan sa MATATAG curriculum ng DepEd, at nakasulat sa bawat aralin kung alin. May idinagdag kaming mga sariling paksa, gaya ng pag-iipon ng pera, at sinasabi namin ito. Hiwalay ang Mulat sa DepEd.'],
+  ['Puwede bang i-print ang mga aralin?', 'Oo. May button sa pag-print ang bawat aralin at pagsusulit. Libre mong makokopya, mai-print at maibabahagi ang mga ito, basta may pagkilala, sa ilalim ng lisensiyang CC BY-NC-SA 4.0.'],
+];
+const answersCeb = [
+  ['Unsa ang Mulat?', 'Ang Mulat usa ka libre nga website nga adunay mugbong mga leksyon ug pasulit para sa mga batang Pilipino sa Grade 1 hangtod 6. Proyekto kini sa BetterGov.'],
+  ['Para kang kinsa kini?', 'Para sa mga bata nga nagtuon nga mag-inusara o uban sa ginikanan, ug sa mga magtutudlo ug tigtudlo sa komunidad nga gustong mogamit o mo-print og mga leksyon. Dili kinahanglan og account.'],
+  ['Unsang mga asignatura ang naa dinhi?', 'Matematika, siyensya, Iningles, Filipino, Makabansa, pagbasa, EPP, TLE ug kahanas sa kinabuhi. Naa sa Iningles o Filipino ang matag leksyon. Naa sab sa Cebuano ang mga menu.'],
+  ['Nagsunod ba kini sa kurikulum sa DepEd?', 'Kadaghanan sa mga leksyon gibase sa usa ka kahanas sa MATATAG curriculum sa DepEd, ug nakasulat sa matag leksyon kon asa niini. Nagdugang mi og kaugalingong mga hilisgutan, sama sa pagtigom og kwarta, ug gisulti namo kini. Bulag ang Mulat sa DepEd.'],
+  ['Mahimo bang i-print ang mga leksyon?', 'Oo. Adunay button sa pag-print ang matag leksyon ug pasulit. Libre nimong makopya, ma-print ug mapaambit kini, basta adunay pag-ila, ubos sa lisensya nga CC BY-NC-SA 4.0.'],
+];
 const words = say({
   en: {
-    title: 'About', description: "Why we're building Mulat, our mission and our vision.",
+    title: 'About', description: 'Mulat is a free website with lessons and practice exams for Filipino children in Grades 1 to 6. Read why we are building it, and answers to common questions.',
     why: "Why we're building Mulat", lede: 'A good lesson should reach every Filipino child, even one with a borrowed phone, a weak signal or only a printed page.',
     problem: 'The problem',
     story: [
@@ -48,12 +70,13 @@ const words = say({
       "That is what a good lesson does. A child looks again at something ordinary, such as a handful of beads or a rainy sky, and this time understands it. We want that moment for every Filipino child.",
       "Our AI helper is called Mulat too. It is the tarsier with the big, open eyes. When you see the tarsier beside a lesson, AI wrote the draft, and reviewing it is a job for teachers.",
     ],
+    questions: 'Common questions', answers: answersEn,
     hold: 'What we hold to', promises: promisesEn,
     now: 'Where we are now', nowText: "We are just starting, with a few lessons in reading, language, mathematics and science for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.",
     lessons: 'See the lessons', contributors: 'See the contributors',
   },
   fil: {
-    title: 'Tungkol sa amin', description: 'Kung bakit namin ginagawa ang Mulat, ang aming misyon at ang aming bisyon.',
+    title: 'Tungkol sa amin', description: 'Ang Mulat ay libreng website na may mga aralin at pagsusulit para sa mga batang Pilipino sa Grade 1 hanggang 6. Basahin kung bakit namin ito ginagawa, at ang sagot sa mga karaniwang tanong.',
     why: 'Bakit namin ginagawa ang Mulat', lede: 'Dapat makarating ang mahusay na aralin sa bawat batang Pilipino, kahit hiram ang telepono, mahina ang signal o naka-print na pahina lang ang mayroon.',
     problem: 'Ang problema',
     story: [
@@ -70,12 +93,13 @@ const words = say({
       "Iyan ang nagagawa ng mahusay na aralin. Muling tinitingnan ng bata ang isang karaniwang bagay, gaya ng isang dakot na butil o ng maulang langit, at ngayon ay nauunawaan na niya ito. Gusto naming maranasan iyan ng bawat batang Pilipino.",
       "Mulat din ang pangalan ng aming AI helper. Siya ang tarsier na may malalaki at dilat na mata. Kapag nakita mo ang tarsier sa tabi ng isang aralin, AI ang sumulat ng draft nito, at guro ang sumusuri nito.",
     ],
+    questions: 'Mga karaniwang tanong', answers: answersFil,
     hold: 'Ang pinaninindigan namin', promises: promisesFil,
     now: 'Kung nasaan na kami', nowText: 'Nagsisimula pa lang kami, na may ilang aralin sa pagbasa, wika, matematika at agham para sa Grade 1 hanggang 6. AI ang gumawa ng draft ng mga nauna at kailangan pang suriin ng guro ang mga ito. Sinasabi ito sa bawat aralin.',
     lessons: 'Tingnan ang mga aralin', contributors: 'Tingnan ang mga kontribyutor',
   },
   ceb: {
-    title: 'Mahitungod namo', description: 'Nganong gihimo namo ang Mulat, ang among misyon ug ang among bisyon.',
+    title: 'Mahitungod namo', description: 'Ang Mulat usa ka libre nga website nga adunay mga leksyon ug pasulit para sa mga batang Pilipino sa Grade 1 hangtod 6. Basaha nganong gihimo namo kini, ug ang tubag sa kasagarang mga pangutana.',
     why: 'Nganong gihimo namo ang Mulat', lede: 'Ang maayong leksyon kinahanglang moabot sa matag batang Pilipino, bisan hinulaman ang telepono, hinay ang signal o giprint nga panid lang ang naa.',
     problem: 'Ang problema',
     story: [
@@ -92,6 +116,7 @@ const words = say({
       "Mao kana ang mahimo sa maayong leksyon. Tan-awon pag-usab sa bata ang usa ka ordinaryong butang, sama sa usa ka kumkom nga lusok o sa ulanong langit, ug karon nasabtan na niya kini. Gusto namong masinati kana sa matag batang Pilipino.",
       "Mulat sab ang ngalan sa among AI helper. Siya ang tarsier nga adunay dagko ug bukas nga mga mata. Kon makita nimo ang tarsier tapad sa usa ka leksyon, AI ang nagsulat sa draft niini, ug magtutudlo ang mosusi niini.",
     ],
+    questions: 'Kasagarang mga pangutana', answers: answersCeb,
     hold: 'Ang among gibarogan', promises: promisesCeb,
     now: 'Asa na mi karon', nowText: 'Nagsugod pa lang mi, nga adunay pipila ka leksyon sa pagbasa, pinulongan, matematika ug siyensya para sa Grade 1 hangtod 6. AI ang naghimo sa draft sa mga una ug kinahanglan pa kining susihon sa magtutudlo. Gisulti kini sa matag leksyon.',
     lessons: 'Tan-awa ang mga leksyon', contributors: 'Tan-awa ang mga kontribyutor',
@@ -148,6 +173,20 @@ const words = say({
           </div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="questions-title" class="border-t border-rule py-12 md:py-16">
+    <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <h2 id="questions-title" class="text-section font-semibold">{words.questions}</h2>
+      <div class="divide-y divide-rule border-y border-rule">
+        {words.answers.map(([question, answer]) => (
+          <div class="py-4">
+            <h3 class="text-body font-semibold text-ink">{question}</h3>
+            <p class="mt-1 max-w-[60ch] text-body">{answer}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

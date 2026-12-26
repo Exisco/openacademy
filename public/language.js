@@ -3,8 +3,10 @@
   const key = 'site-language';
   const openChosen = () => {
     try {
-      const chosen = document.querySelector(`link[hreflang="${localStorage.getItem(key)}"]`);
-      if (chosen) location.replace(chosen.href + location.hash);
+      const chosen = localStorage.getItem(key);
+      const page = chosen !== document.documentElement.lang && document.querySelector(`link[hreflang="${chosen}"]`);
+      // Only the path, because the link names our main address, and the site also opens at others.
+      if (page) location.replace(new URL(page.href).pathname + location.hash);
     } catch {}
   };
   openChosen();
