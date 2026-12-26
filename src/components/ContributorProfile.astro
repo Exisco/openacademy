@@ -13,7 +13,7 @@ const words = say({
     drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed', helped: 'Helped improve',
     all: 'All contributors',
     picture: 'Mulat, a blue tarsier with big yellow eyes, an antenna, a screen on its chest and a pencil',
-    mulat: 'Mulat is our AI helper, a computer program. When you see Mulat on a page, AI wrote the draft. Reviewing is a job for teachers, and each page says whether a teacher has checked it. The name is Tagalog for eyes open.',
+    mulat: 'Mulat is our AI helper, a computer program. When you see Mulat on a page, AI wrote the draft. Reviewing is a job for teachers, and each page says whether a teacher has checked it. Our site and our helper share this name, which is Tagalog for eyes open.',
     reviewedOn: 'Reviewed on', draftedBy: 'Drafted by', writtenBy: 'Written by', notReviewed: "Ready for a teacher's review.", another: "Ready for another teacher's review.", reviewedBy: 'Reviewed by',
     did: {
       'asked-for-changes': (date: string) => `Asked for changes on ${date}. They are now made.`,
@@ -26,7 +26,7 @@ const words = say({
     drafted: 'Mga ginawang draft', wrote: 'Mga isinulat', reviewed: 'Mga sinuri', helped: 'Mga tinulungang mapahusay',
     all: 'Lahat ng kontribyutor',
     picture: 'Si Mulat, isang asul na tarsier na may malalaking dilaw na mata, antena, screen sa dibdib at lapis',
-    mulat: 'Si Mulat ang aming AI helper, isang computer program. Kapag nakita mo si Mulat sa isang pahina, AI ang sumulat ng draft nito. Guro ang sumusuri nito, at sinasabi sa bawat pahina kung nasuri na. Ang ibig sabihin ng pangalan niya ay nakadilat ang mga mata.',
+    mulat: 'Si Mulat ang aming AI helper, isang computer program. Kapag nakita mo si Mulat sa isang pahina, AI ang sumulat ng draft nito. Guro ang sumusuri nito, at sinasabi sa bawat pahina kung nasuri na. Magkapangalan ang aming site at ang aming helper. Ang ibig sabihin ng mulat sa Tagalog ay nakadilat ang mga mata.',
     reviewedOn: 'Sinuri noong', draftedBy: 'Gumawa ng draft:', writtenBy: 'Sumulat:', notReviewed: 'Handa na para sa pagsusuri ng guro.', another: 'Handa na para sa pagsusuri ng ibang guro.', reviewedBy: 'Sumuri:',
     did: {
       'asked-for-changes': (date: string) => `Humiling ng pagbabago noong ${date}. Nagawa na ito.`,
@@ -39,7 +39,7 @@ const words = say({
     drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', helped: 'Mga gitabangan nga mapaayo',
     all: 'Tanang kontribyutor',
     picture: 'Si Mulat, usa ka asul nga tarsier nga adunay dagkong dalag nga mga mata, antena, screen sa dughan ug lapis',
-    mulat: 'Si Mulat ang among AI helper, usa ka computer program. Kon makita nimo si Mulat sa usa ka panid, AI ang nagsulat sa draft niini. Magtutudlo ang mosusi niini, ug isulti sa matag panid kon nasusi na ba. Tagalog ang iyang ngalan, ug ang buot ipasabot niini mao ang bukas nga mga mata.',
+    mulat: 'Si Mulat ang among AI helper, usa ka computer program. Kon makita nimo si Mulat sa usa ka panid, AI ang nagsulat sa draft niini. Magtutudlo ang mosusi niini, ug isulti sa matag panid kon nasusi na ba. Parehas og ngalan ang among site ug ang among helper. Tagalog kini, ug ang buot ipasabot mao ang bukas nga mga mata.',
     reviewedOn: 'Gisusi niadtong', draftedBy: 'Naghimo sa draft:', writtenBy: 'Nagsulat:', notReviewed: 'Andam na para sa pagsusi sa magtutudlo.', another: 'Andam na para sa pagsusi sa laing magtutudlo.', reviewedBy: 'Nagsusi:',
     did: {
       'asked-for-changes': (date: string) => `Mihangyo og kausaban niadtong ${date}. Nahimo na kini.`,
@@ -65,7 +65,7 @@ const sections = [
   },
 ].filter((s) => s.rows.length);
 ---
-<div class="masthead py-10!">
+<div class="masthead">
   <div class="container-page">
     <p class="text-ui"><a class="link" href={to(all)}>{words.all}</a></p>
     <h1 class="masthead-title mt-3 wrap-anywhere">{person.name}</h1>

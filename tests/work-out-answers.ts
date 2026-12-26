@@ -79,6 +79,13 @@ const countWord: Solver = (ask) => {
   return wordsIn(ask.split('\n').filter((line) => line.startsWith('>')).join(' ')).filter((word) => word === boldWords(ask)[0]).length;
 };
 
+/** 4021 as "four thousand twenty-one", up to 10 000. */
+const inLongWords = (n: number) =>
+  [[Math.floor(n / 1000), 'thousand'], [Math.floor(n / 100) % 10, 'hundred']].flatMap(([many, name]) => (many ? [`${inWords(Number(many))} ${name}`] : [])).concat(n % 100 ? inWords(n % 100) : []).join(' ');
+/** 4021, and 10 000 with its space. */
+const inNumerals = (n: number) => (n < 10_000 ? String(n) : String(n).replace(/(\d{3})$/, ' $1'));
+const upTo10000 = Array.from({ length: 10_001 }, (_, n) => n);
+
 const upTo100 = Array.from({ length: 101 }, (_, n) => n);
 
 const solvers: Record<string, Solver> = {
@@ -130,6 +137,19 @@ const solvers: Record<string, Solver> = {
     if (/tens? and \d/.test(ask)) return a * 10 + b;
     if (/How many/.test(ask)) return /tens/.test(ask) ? Math.floor(a / 10) : a % 10;
     return first;
+  },
+  'numbers-to-10000': (ask) => {
+    const columns = { thousand: 1000, hundred: 100, ten: 10, one: 1 };
+    const [bold, second] = boldWords(ask);
+    if (/How do we read/.test(ask)) return inLongWords(Number(bold.replace(' ', '')) + (/just after/.test(ask) ? 1 : /just before/.test(ask) ? -1 : 0));
+    const words = /^Write \*\*/.test(ask) ? bold : /writes "(.+?)"/.exec(ask)?.[1];
+    if (words) return inNumerals(upTo10000.find((n) => inLongWords(n) === words)!);
+    if (/Which number has/.test(ask)) return [...bold.matchAll(/(\d) (thousand|hundred|ten|one)/g)].reduce((sum, m) => sum + Number(m[1]) * columns[m[2] as keyof typeof columns], 0);
+    if (/Which digit/.test(ask)) return bold[['thousands', 'hundreds', 'tens', 'ones'].findIndex((name) => ask.includes(`the ${name} column`))];
+    if (/takes away all the caps under/.test(ask)) return Number(bold) - (Math.floor(Number(bold) / 10) % 10) * 10;
+    const [a, b, c, d, more] = wholeNumbers(ask);
+    if (/She adds/.test(ask)) return a * 1000 + (b + more) * 100 + c * 10 + d;
+    return second === undefined && /boxes/.test(ask) ? c * a + d * b + more : undefined;
   },
   'make-ten': (ask, choices) => {
     const [kind, , a, b] = picture(ask);
@@ -288,10 +308,22 @@ const solvers: Record<string, Solver> = {
     return pick(choices, (c) => readTime(c)!.minutes === times[0].minutes && readTime(c)!.twelve !== times[0].twelve && !/right/.test(c));
   },
   'multiply-fractions': (ask, choices) => {
-    const m = /(\d+)\/(\d+)(?: ×| of).*?(\d+)\/(\d+)/s.exec(ask);
-    if (!m || /true/.test(ask)) return undefined;
-    const [a, b, c, d] = m.slice(1).map(Number);
+    const fractions = [...ask.matchAll(/(\d+)\/(\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    // Two fractions and an answer that is only a fraction: a product. "What is left" and "which is true" ask for something else.
+    if (fractions.length !== 2 || /true|left/.test(ask) || !choices.every((choice) => /^\d+\/\d+$/.test(choice))) return undefined;
+    const [[a, b], [c, d]] = fractions;
     return pick(choices, (choice) => sameRatio(fractionIn(choice), [a * c, b * d]) && (!/simplest/.test(ask) || isSimplest(fractionIn(choice))));
+  },
+  // A right group shares its whole ending. Any other group must differ in its last vowel, because words such as "gatas" and "ulap" can pass for a rhyme.
+  'magsabi-ng-magkatugma': (ask, choices) => {
+    const last = (word: string) => word.match(/[aeiou]/g)!.at(-1)!.replace('e', 'i').replace('u', 'o');
+    const fits = (given: string[]) => pick(choices, (c) => rhyme(c) === rhyme(given[0]) || last(c) === last(given[0]));
+    if (/larawan/.test(ask)) return fits([/aria-label="(.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1]]);
+    if (/Alin ang katugma|bubuo|ipapalit|pipiliin|puwede pa|Alin pa/.test(ask)) return fits(wordsIn(boldWords(ask)[0]));
+    if (/Alin ang \*\*(?:dalawang|tatlong)/.test(ask)) return pick(choices, (c) => new Set(c.split(/ at |, /).map(rhyme)).size === 1);
+    if (/magkatugmang dulo/.test(ask)) return pick(choices, (c) => new Set(c.split(' / ').map((line) => rhyme(wordsIn(line).at(-1)!))).size === 1);
+    if (/Aling salita ang papalitan/.test(ask)) return pick(choices, (c) => choices.filter((other) => rhyme(other) === rhyme(c)).length === 1);
+    return undefined;
   },
   'equivalent-ratios': (ask, choices) => {
     if (/Which ratio/.test(ask)) return pick(choices, (c) => sameRatio(ratioIn(c), ratioIn(ask)) !== /\*\*not\*\*/.test(ask));

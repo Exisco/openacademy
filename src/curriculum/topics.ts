@@ -169,6 +169,7 @@ export const topics: Topic[] = [
     'g6-english-stories': 'Stories and flashbacks',
     'g6-english-main-idea': 'Main idea and details',
     'g6-english-persuasion': 'Persuading people',
+    'g6-english-purpose': 'Why authors write',
     'g6-english-propaganda': 'Spotting propaganda',
     'g6-english-grammar': 'Grammar',
     'g6-english-media': 'Pictures and video',
@@ -314,6 +315,7 @@ export const topics: Topic[] = [
     'g3-gmrc-bayan': 'Loving our country',
   }),
   ...values(4, {
+    'g4-gmrc-sarili': 'What makes me special',
     'g4-gmrc-katapatan': 'Honesty',
     'g4-gmrc-pananagutan': 'Taking responsibility',
     'g4-gmrc-pagtitipid': 'Being thrifty and saving',

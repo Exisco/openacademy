@@ -68,6 +68,9 @@ export class PictureError extends Error {}
 const escape = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+/** One object by itself, as decoration: whatever shows it says in words what it stands for. */
+export const objectAlone = (name: ObjectName) => `<svg viewBox="0 0 48 48" aria-hidden="true"><g ${attrs}>${objects[name].art}</g></svg>`;
+
 const at = (x: number, y: number, art: string) => `<g transform="translate(${x} ${y})" ${attrs}>${art}</g>`;
 
 const text = (x: number, y: number, s: string, size = 22) =>

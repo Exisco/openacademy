@@ -85,7 +85,7 @@ export const replies: Record<Outcome, (problems: string[]) => string> = {
 Salamat sa aralin mo! May ilang kailangang baguhin bago namin ito maidagdag. Kopyahin ang nasa kahon sa parehong chat ninyo ng AI assistant mo. Pagkatapos, i-paste rito ang bagong dokumento **bilang comment**.
 
 \`\`\`text
-OpenAcademy checked the document. Please correct these points, keep everything else as it is, and give me the whole document again in one code block:
+Mulat checked the document. Please correct these points, keep everything else as it is, and give me the whole document again in one code block:
 
 ${problems.slice(0, mostProblems).map((p, i) => `${i + 1}. ${boxed(p)}`).join('\n')}${problems.length > mostProblems ? `\n\nThere are ${problems.length - mostProblems} more points like these. Check the whole document against the rules in my first message.` : ''}
 \`\`\``,

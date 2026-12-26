@@ -1,0 +1,164 @@
+plan: reversible-changes
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Physical or chemical?"
+    questions:
+      - ask: "Ice cream melts in a cup. What kind of change is this?"
+        level: easy
+        choices: ["physical", "chemical", "no change at all"]
+        answer: "physical"
+        why: "It is still ice cream. Only its state changes."
+      - ask: "A sheet of newspaper burns. What kind of change is this?"
+        level: easy
+        choices: ["no change at all", "chemical", "physical"]
+        answer: "chemical"
+        why: "The paper becomes ash, smoke and gases, which are new materials."
+      - ask: "An iron gate rusts. What kind of change is this?"
+        level: easy
+        choices: ["no change at all", "physical", "chemical"]
+        answer: "chemical"
+        why: "Rust is a new material. It is not the same as iron."
+      - ask: "Papa saws a wooden board in two. What kind of change is this?"
+        level: easy
+        choices: ["no change at all", "chemical", "physical"]
+        answer: "physical"
+        why: "Both pieces are still wood."
+      - ask: "Mama fries an egg. What kind of change happens to the egg white?"
+        level: easy
+        choices: ["chemical", "physical", "no change at all"]
+        answer: "chemical"
+        why: "The clear, runny part turns white and firm. It can't become runny again."
+      - ask: "Water in a kettle bubbles and turns into steam. A pupil says, \"Bubbles prove that it is a chemical change.\" What is the best reply?"
+        level: hard
+        choices: ["It is chemical, because all bubbles are new materials.", "It is physical, because steam is still water.", "It is chemical, because heat was used."]
+        answer: "It is physical, because steam is still water."
+        why: "One clue is not proof. Steam can cool and become liquid water again."
+      - ask: "A plate breaks into 20 pieces and nobody can fix it. What kind of change is it, and why?"
+        level: hard
+        choices: ["Physical, because every piece is still the same material", "Chemical, because nobody can fix it", "Chemical, because there are many pieces"]
+        answer: "Physical, because every piece is still the same material"
+        why: "Look at the material, not at how hard it is to fix."
+      - ask: "Which list has **only** chemical changes?"
+        level: hard
+        choices: ["burning, melting, rusting", "freezing, folding, cutting", "burning, rusting, rotting"]
+        answer: "burning, rusting, rotting"
+        why: "Melting, freezing, folding and cutting make no new material."
+      - ask: "Which list has **only** physical changes?"
+        level: hard
+        choices: ["dissolving, rusting, tearing", "dissolving, freezing, tearing", "cooking, freezing, melting"]
+        answer: "dissolving, freezing, tearing"
+        why: "Rusting and cooking make new materials."
+      - ask: "Two iron nails start out the same. Nail A is bent. Nail B is left in the rain for months and becomes brown and crumbly. Which nail had a chemical change?"
+        level: hard
+        choices: ["Both nails", "Only nail A", "Only nail B"]
+        answer: "Only nail B"
+        why: "Bending changes only the shape. Rust on nail B is a new material."
+  - name: "Explain why"
+    questions:
+      - ask: "What stays the same in a physical change?"
+        level: easy
+        choices: ["the material", "the shape", "the size"]
+        answer: "the material"
+        why: "The shape, size or state may change, but the material does not."
+      - ask: "What does a chemical change always make?"
+        level: easy
+        choices: ["a smaller size", "a loud sound", "one or more new materials"]
+        answer: "one or more new materials"
+        why: "A new material is what makes the change chemical."
+      - ask: "What does **reversible** mean?"
+        level: easy
+        choices: ["It is very fast.", "It can be undone.", "It needs fire."]
+        answer: "It can be undone."
+        why: "In a reversible change, we can bring the material back."
+      - ask: "Why can we turn melted ice back into ice?"
+        level: easy
+        choices: ["It has lost its water.", "It is still water.", "It has become a new material."]
+        answer: "It is still water."
+        why: "Only the state changed. Freezing makes it solid again."
+      - ask: "Why can't ash become paper again?"
+        level: easy
+        choices: ["The paper has turned into new materials.", "The ash is too cold.", "The ash is still paper."]
+        answer: "The paper has turned into new materials."
+        why: "Burning changed the paper into ash, smoke and gases."
+      - ask: "Lito cools a boiled egg in the refrigerator, hoping that it will become raw again. Why doesn't it work?"
+        level: hard
+        choices: ["The egg needs to be cooled for a week.", "The refrigerator isn't cold enough.", "Cooking changed the egg into something new, and cooling can't undo that."]
+        answer: "Cooking changed the egg into something new, and cooling can't undo that."
+        why: "Cooling can undo a change of state. It can't undo a chemical change."
+      - ask: "Heat melts butter, and heat also burns toast. Why can we undo only one of them?"
+        level: hard
+        choices: ["Toast gets hot, but butter does not.", "Butter is yellow, but toast is brown.", "Butter only changes state, but burnt toast has new materials."]
+        answer: "Butter only changes state, but burnt toast has new materials."
+        why: "What matters is whether a new material is made, not that heat was used."
+      - ask: "Salt \"disappears\" in water. How do we know that this is **not** a chemical change?"
+        level: hard
+        choices: ["The spoon does not melt.", "The salt is left behind when the water evaporates.", "The water stays clear."]
+        answer: "The salt is left behind when the water evaporates."
+        why: "We get the same salt back, so no new material was made."
+      - ask: "Someone tears a letter into pieces and then burns the pieces. Which step makes it impossible to get the paper back?"
+        level: hard
+        choices: ["only the burning", "each of the two steps", "only the tearing"]
+        answer: "only the burning"
+        why: "Torn pieces are still paper. Burning turns them into new materials."
+      - ask: "Which sentence explains **why** physical changes are reversible?"
+        level: hard
+        choices: ["No new material is made, so the material can go back to how it was.", "They always happen slowly, so there is time to stop them.", "They never need heat, so nothing is lost."]
+        answer: "No new material is made, so the material can go back to how it was."
+        why: "The material is still there after the change."
+  - name: "Changes around you"
+    questions:
+      - ask: "How can you undo **freezing**?"
+        level: easy
+        choices: ["Put the ice in a colder place.", "Add more ice.", "Warm the ice until it melts."]
+        answer: "Warm the ice until it melts."
+        why: "Ice becomes liquid water again when it warms up."
+      - ask: "Fruit is left on the table for two weeks and rots. Can we undo it?"
+        level: easy
+        choices: ["No, because new materials were made.", "Yes, by cooling the fruit.", "Yes, by washing the fruit."]
+        answer: "No, because new materials were made."
+        why: "Rotting is a chemical change."
+      - ask: "Which one can be undone?"
+        level: easy
+        choices: ["burning wood", "folding a blanket", "baking bread"]
+        answer: "folding a blanket"
+        why: "The blanket is still a blanket. We can unfold it."
+      - ask: "A new color, a new smell or gas bubbles can be a clue to what?"
+        level: easy
+        choices: ["a change of shape", "a chemical change", "a change of size"]
+        answer: "a chemical change"
+        why: "These clues tell us to check if there is a new material."
+      - ask: "Seawater dries in a salt bed. What is left behind?"
+        level: easy
+        choices: ["rust", "sand made from water", "salt"]
+        answer: "salt"
+        why: "The water evaporates, and the salt that was dissolved in it stays."
+      - ask: "A cook melts sugar in a pan. Later the sugar turns dark brown, smells bitter and smokes. Which part is a chemical change?"
+        level: hard
+        choices: ["the sugar turning dark and smoking", "the sugar being put in the pan", "the sugar melting"]
+        answer: "the sugar turning dark and smoking"
+        why: "The dark color, bitter smell and smoke come from new materials."
+      - ask: "Vinegar is poured on baking soda. It fizzes, and a gas that was not there before comes out. A pupil wants to get the baking soda back by drying the mix. What will happen?"
+        level: hard
+        choices: ["It will work, because drying undoes every change.", "It won't work, because the baking soda has turned into new materials.", "It will work, because fizzing is like boiling."]
+        answer: "It won't work, because the baking soda has turned into new materials."
+        why: "A new gas is a sign of a chemical change. Drying can't undo that."
+      - ask: "Aling Rosa wants to store fish. She freezes some and grills some. Which fish can go back to being raw and unfrozen?"
+        level: hard
+        choices: ["only the grilled fish", "both", "only the frozen fish"]
+        answer: "only the frozen fish"
+        why: "Freezing can be undone by thawing. Grilling makes new materials."
+      - ask: "Old paper is soaked, mashed and pressed into new sheets. Why does this work?"
+        level: hard
+        choices: ["The paper is still paper, even in tiny pieces.", "Soaking turns paper into wood again.", "Pressing burns the paper."]
+        answer: "The paper is still paper, even in tiny pieces."
+        why: "Soaking and mashing are physical changes, so the material stays the same."
+      - ask: "You mix a powder and a liquid. Which result is the **best** evidence of a chemical change?"
+        level: hard
+        choices: ["The powder dissolves, and drying brings it back.", "The powder sinks to the bottom.", "A new solid with a new color forms, and drying doesn't bring back the powder."]
+        answer: "A new solid with a new color forms, and drying doesn't bring back the powder."
+        why: "A new material that can't go back is the sign of a chemical change."

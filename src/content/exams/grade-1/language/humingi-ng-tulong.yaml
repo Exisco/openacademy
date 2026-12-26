@@ -1,0 +1,164 @@
+plan: humingi-ng-tulong
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sabihin ang kailangan"
+    questions:
+      - ask: "Inaantok ka. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Magandang umaga po.\"", "\"Puwede po bang matulog?\"", "\"Kain na po tayo.\""]
+        answer: "\"Puwede po bang matulog?\""
+        why: "Tulog ang kailangan mo."
+      - ask: "Nilalamig ka. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Nilalamig po ako.\"", "\"Busog po ako.\"", "\"Ang init po.\""]
+        answer: "\"Nilalamig po ako.\""
+        why: "Sabihin kung ano ang nararamdaman mo."
+      - ask: "Alin ang **paghiling**?"
+        level: easy
+        choices: ["\"Maliit po ang pusa.\"", "\"Kumain na po ako.\"", "\"Pakiabot po ng papel.\""]
+        answer: "\"Pakiabot po ng papel.\""
+        why: "Sinasabi ng **paki-** na may hinihiling ka."
+      - ask: "Kailangan mong pumunta sa banyo habang may klase. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Magpapaalam ako sa guro.", "Iiyak ako sa upuan.", "Aalis ako nang tahimik."]
+        answer: "Magpapaalam ako sa guro."
+        why: "Alam ng guro kung nasaan ka kapag nagpaalam ka."
+      - ask: "Gusto mong gamitin ang pandikit ni Ana. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Pangit ang pandikit mo.\"", "\"Akin na iyan!\"", "\"Puwede ba akong makigamit ng pandikit?\""]
+        answer: "\"Puwede ba akong makigamit ng pandikit?\""
+        why: "Magalang ang paghiling na ito."
+      - ask: "Masakit ang ngipin ni Leo. Tanong ni Nanay: \"Bakit hindi ka kumakain?\" Alin ang makatutulong na sagot?"
+        level: hard
+        choices: ["\"Ayaw ko lang po.\"", "\"Masakit po ang ngipin ko.\"", "\"Wala po.\""]
+        answer: "\"Masakit po ang ngipin ko.\""
+        why: "Kapag alam ni Nanay ang masakit, matutulungan niya si Leo."
+      - ask: "Alin ang nagsasabi ng kailangan **at** ng dahilan?"
+        level: hard
+        choices: ["\"Puwede po bang magpalit ng damit? Basa po kasi ito.\"", "\"Basa po.\"", "\"Puwede po bang magpalit ng damit?\""]
+        answer: "\"Puwede po bang magpalit ng damit? Basa po kasi ito.\""
+        why: "Sinabi ang gusto, at sinabi kung bakit."
+      - ask: "Humingi si Mia ng tubig kay Kuya. Sabi ni Kuya: \"Sandali lang, may binubuhat ako.\" Ano ang mabuting gawin ni Mia?"
+        level: hard
+        choices: ["kunin ang buhat ni Kuya", "sumigaw ulit", "maghintay sandali"]
+        answer: "maghintay sandali"
+        why: "Tutulong si Kuya kapag tapos na siya."
+      - ask: "Hindi pinahiram ni Ben ang laruan niya. Ano ang mabuting sabihin mo?"
+        level: hard
+        choices: ["\"Kukunin ko iyan!\"", "\"Sige, sa susunod na lang.\"", "\"Hindi na tayo bati!\""]
+        answer: "\"Sige, sa susunod na lang.\""
+        why: "Puwedeng tumanggi ang iba kapag humiling tayo."
+      - ask: "Sabi ni Dan: \"Titser, iyon po!\" Hindi alam ng guro kung ano ang gusto niya. Alin ang mas malinaw?"
+        level: hard
+        choices: ["\"Titser, pakiabot po ng pulang bola.\"", "\"Titser, iyon nga po!\"", "\"Titser, dali po!\""]
+        answer: "\"Titser, pakiabot po ng pulang bola.\""
+        why: "Sinasabi nito kung ano mismo ang kailangan niya."
+  - name: "Humingi ng tulong"
+    questions:
+      - ask: "Hindi mo mabuksan ang baunan mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Patulong po. Hindi ko po ito mabuksan.\"", "\"Ayaw ko na!\"", "\"Ang ganda po nito.\""]
+        answer: "\"Patulong po. Hindi ko po ito mabuksan.\""
+        why: "Sinabi mo kung ano ang mahirap."
+      - ask: "Hindi mo naintindihan ang gagawin. Ano ang sasabihin mo sa guro?"
+        level: easy
+        choices: ["\"Tapos na po ako.\"", "\"Uuwi na po ako.\"", "\"Hindi ko pa po naiintindihan. Pakiulit po.\""]
+        answer: "\"Hindi ko pa po naiintindihan. Pakiulit po.\""
+        why: "Uulitin ito ng guro para sa iyo."
+      - ask: "Tinulungan ka ni Ate. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Ang bagal mo.\"", "\"Salamat po, Ate.\"", "\"Umalis ka na.\""]
+        answer: "\"Salamat po, Ate.\""
+        why: "Nagpapasalamat tayo kapag tinulungan."
+      - ask: "May usok sa kusina! Ano ang gagawin mo?"
+        level: easy
+        choices: ["Lalayo ako at tatawag agad ng matanda.", "Titingnan ko ito nang malapitan.", "Hihintayin kong mawala ang usok."]
+        answer: "Lalayo ako at tatawag agad ng matanda."
+        why: "Kapag may panganib, lumayo at tumawag agad."
+      - ask: "Nadapa ang kaibigan mo at dumudugo ang tuhod. Kanino ka tatawag?"
+        level: easy
+        choices: ["sa isang manika", "sa isang pusa", "sa isang matanda"]
+        answer: "sa isang matanda"
+        why: "Matutulungan siya ng guro, magulang o ibang matanda."
+      - ask: "May kausap si Nanay sa telepono. Nakita mong umaapaw ang kumukulong kaldero. Ano ang gagawin mo?"
+        level: hard
+        choices: ["Hihintayin kong matapos si Nanay.", "Sasabihin ko agad kay Nanay.", "Hahawakan ko ang kaldero."]
+        answer: "Sasabihin ko agad kay Nanay."
+        why: "May panganib, kaya hindi na maghihintay. Huwag hawakan ang mainit."
+      - ask: "Nahihirapan si Omar sa sapatos niya. Ano ang **unang** mabuting sabihin mo?"
+        level: hard
+        choices: ["\"Akin na lang iyan.\"", "\"Ang bagal mo naman!\"", "\"Gusto mo ba ng tulong?\""]
+        answer: "\"Gusto mo ba ng tulong?\""
+        why: "Tinatanong muna natin kung gusto niya ng tulong."
+      - ask: "Alin ang pinakamalinaw na paghingi ng tulong?"
+        level: hard
+        choices: ["\"Patulong po. Hindi ko po maabot ang bag ko.\"", "\"Patulong po!\"", "\"Ang taas po.\""]
+        answer: "\"Patulong po. Hindi ko po maabot ang bag ko.\""
+        why: "Sinasabi nito kung anong tulong ang kailangan."
+      - ask: "Umiiyak si Sara dahil nawawala ang bag niya. Ano ang makatutulong sa kaniya?"
+        level: hard
+        choices: ["umuwi nang mag-isa", "sabihin sa guro kung ano ang nawawala", "magtago sa sulok"]
+        answer: "sabihin sa guro kung ano ang nawawala"
+        why: "Matutulungan siya ng guro na hanapin ang bag kapag alam nito ang problema."
+      - ask: "Tinulungan ni Lea si Ken. Ayaw na ni Ken ng tulong, dahil kaya na niya. Ano ang magalang niyang sasabihin?"
+        level: hard
+        choices: ["\"Umalis ka nga!\"", "\"Kaya ko na. Salamat!\"", "\"Hindi ko sinabing tumulong ka!\""]
+        answer: "\"Kaya ko na. Salamat!\""
+        why: "Puwedeng tumanggi at magpasalamat nang sabay."
+  - name: "Magpalitan sa usapan"
+    questions:
+      - ask: "Nagsasalita pa ang kaibigan mo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["sasabay ng salita", "tatakpan ang tainga", "makikinig muna"]
+        answer: "makikinig muna"
+        why: "Ikaw naman ang magsasalita kapag tapos na siya."
+      - ask: "Tapos nang magkuwento si Tatay. Gusto mo ring magkuwento. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Matutulog ako.", "Magsasalita na ako.", "Aalis ako."]
+        answer: "Magsasalita na ako."
+        why: "Pagkakataon mo na ngayon."
+      - ask: "Sa klase, gusto mong magsalita. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Itataas ko ang kamay ko.", "Hahampasin ko ang mesa.", "Sisigaw ako."]
+        answer: "Itataas ko ang kamay ko."
+        why: "Senyas ito na gusto mong magsalita."
+      - ask: "Gusto mong umupo sa tabi ng kaibigan mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Akin ang upuan!\"", "\"Umalis ka diyan!\"", "\"Puwede ba akong umupo rito?\""]
+        answer: "\"Puwede ba akong umupo rito?\""
+        why: "Magalang itong pagtatanong."
+      - ask: "Tanong ni Lola: \"Kumusta ang klase mo?\" Alin ang sagot?"
+        level: easy
+        choices: ["\"Nasa mesa po.\"", "\"Masaya po. Gumuhit kami.\"", "\"Pusa po.\""]
+        answer: "\"Masaya po. Gumuhit kami.\""
+        why: "Tungkol sa klase ang sagot."
+      - ask: "Kuwento ni Ana: \"May bago kaming tuta.\" Alin ang magandang **isunod** mo?"
+        level: hard
+        choices: ["\"Ano ang pangalan ng tuta mo?\"", "\"May sapatos ako.\"", "\"Umulan kahapon.\""]
+        answer: "\"Ano ang pangalan ng tuta mo?\""
+        why: "Tungkol sa kuwento niya ang tanong mo."
+      - ask: "Sabay na nagsalita sina Pia at Rey. Ano ang mabuting sabihin ni Pia?"
+        level: hard
+        choices: ["\"Tumahimik ka!\"", "\"Sige, ikaw muna.\"", "\"Ako lang ang magsasalita!\""]
+        answer: "\"Sige, ikaw muna.\""
+        why: "Nagpapalitan tayo sa usapan."
+      - ask: "Apat kayong nagkukuwentuhan. Hindi pa nagsasalita si Nilo. Ano ang puwede mong sabihin?"
+        level: hard
+        choices: ["\"Ikaw naman, Nilo. Ano ang gusto mo?\"", "\"Huwag kang magsasalita, Nilo.\"", "\"Ako ulit!\""]
+        answer: "\"Ikaw naman, Nilo. Ano ang gusto mo?\""
+        why: "Binibigyan mo si Nilo ng pagkakataong magsalita."
+      - ask: "Hindi mo narinig ang huling sinabi ng kaibigan mo. Ano ang sasabihin mo?"
+        level: hard
+        choices: ["\"Tama na iyan.\"", "\"Hindi ako makikinig.\"", "\"Ano ulit iyon? Hindi ko narinig.\""]
+        answer: "\"Ano ulit iyon? Hindi ko narinig.\""
+        why: "Nagtatanong tayo kapag hindi malinaw."
+      - ask: "Sabi ni Mia: \"Gusto ko ng mangga.\" Sabi mo: \"Ako rin!\" Alin ang magpapatuloy sa usapan?"
+        level: hard
+        choices: ["\"Hinog ba o hilaw ang gusto mo?\"", "\"Paalam na.\"", "\"Asul ang bag ko.\""]
+        answer: "\"Hinog ba o hilaw ang gusto mo?\""
+        why: "Tungkol pa rin sa mangga ang tanong."
