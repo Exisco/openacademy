@@ -27,7 +27,7 @@ export const repository = 'https://github.com/Exisco/openacademy';
 export const teacherVideos: Record<'invitation' | 'how-to' | 'submit-lesson', string> = {
   'invitation': 'uMNMNtupWKs',
   /** From sending a review on GitHub to approving the fix. */
-  'how-to': '',
+  'how-to': 'YU1EfY-vIbM',
   /** From choosing a competency to seeing the lesson published. */
   'submit-lesson': '',
 };
