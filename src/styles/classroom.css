@@ -36,6 +36,19 @@ body:is([data-look="children"], [data-look="early"], [data-look="middle"]) { --f
 .scene-button-start { --edge: var(--color-pencil-dark); background: var(--color-pencil); font: 800 1.4375rem/1.2 var(--font-display); }
 .scene-button .icon { stroke-width: 2.5; }
 
+/* Christmas snow (src/components/snow.ts): in front of the wall, and behind everything that stands or hangs there */
+.scene, .room, .study { position: relative; isolation: isolate; }
+.snow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; color: var(--color-white); }
+.snow span { position: absolute; top: 0; display: flex; align-items: flex-end; width: var(--size); height: 100%; animation: snow-fall var(--fall) var(--wait) linear infinite; }
+.snow svg { width: 100%; animation: snow-sway var(--sway) ease-in-out infinite alternate; }
+@keyframes snow-fall { from { transform: translateY(-100%); } to { transform: translateY(var(--size)); } }
+@keyframes snow-sway { from { transform: translateX(-0.75rem) rotate(-30deg); } to { transform: translateX(0.75rem) rotate(30deg); } }
+.scene-floor { position: relative; }
+.snow-button { min-height: 2.75rem; margin-top: 1rem; padding-inline: 1rem; font-size: 1rem; }
+.snow-button[hidden] { display: none; }
+.snow-button svg { width: 1.25rem; }
+@media (min-width: 48rem) { .snow-button { position: absolute; right: max(var(--side), calc((100% - 94rem) / 2 + var(--side))); top: calc(50% - 1.125rem); margin: 0; } }
+
 /* Home: the school corridor, with a door for each grade */
 .corridor-top { position: relative; padding-block: 2.25rem 1.5rem; }
 .corridor-top h1 { max-width: 40rem; font: 800 clamp(2.5rem, 1.4rem + 4.4vw, 4.25rem)/1 var(--font-display); letter-spacing: -0.01em; }

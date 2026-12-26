@@ -9,6 +9,7 @@ import type { Level } from '../curriculum/levels';
 import { agesIn, subjectIn } from '../curriculum/names';
 import { lessonUrl, type Lesson } from '../lessons/library';
 import { renderPicture } from '../lessons/pictures';
+import Snow from './Snow.astro';
 
 interface Props {
   level: Level;
@@ -71,5 +72,5 @@ const bunting = level.reading === 'early';
       {hasExams && <li><a href="#exams"><span class="desk-art"><ClassroomArt name="exams" /></span><span class="poster-name">{words.exams}</span><span class="poster-count">{words.marks}</span></a></li>}
     </ul>
   </div>
-  <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p></div>
+  <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p><Snow /></div>
 </section>
