@@ -1,36 +1,60 @@
 ---
 /**
- * A video for teachers, on /help-review/, played from public/videos/. Nothing but its picture loads until someone presses play.
- * The server sends it in pieces: see src/api/video.ts. The videos are in English, so their captions are too.
+ * A video for teachers, on /help-review/. It plays from YouTube once `teacherVideos` has its id, and until then from
+ * public/videos/, which the server sends in pieces (src/api/video.ts). Either way, only a picture or a button loads until
+ * someone presses play. The videos are in English, so their captions are too.
  */
+import Icon from './Icon.astro';
 import { speak } from '../config/language';
+import { teacherVideos } from '../config/site';
 interface Props {
-  video: 'invitation' | 'how-to';
+  video: keyof typeof teacherVideos;
 }
 const { video } = Astro.props;
-const words = speak(Astro.url).say({
+const id = teacherVideos[video];
+const { language, say } = speak(Astro.url);
+const words = say({
   en: {
-    'invitation': { title: 'Video: how you can help', length: 'About two and a half minutes, with captions. It uses about 4 MB of data.' },
-    'how-to': { title: 'Video: a review from start to end', length: 'About a minute and a half, with captions. It uses about 3 MB of data.' },
+    'invitation': { title: 'Video: how you can help', play: 'Watch how you can help', length: 'About two and a half minutes, with captions.', data: 'It uses about 4 MB of data.' },
+    'how-to': { title: 'Video: a review from start to end', play: 'Watch a review from start to end', length: 'About a minute and a half, with captions.', data: 'It uses about 3 MB of data.' },
+    youtube: 'The video comes from YouTube and uses the internet. When you tap it, YouTube sees your internet address.',
   },
   fil: {
-    'invitation': { title: 'Video: kung paano ka makakatulong', length: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption. Gumagamit ito ng mga 4 MB na data.' },
-    'how-to': { title: 'Video: ang pagsusuri mula simula hanggang dulo', length: 'Mga isa\'t kalahating minuto, sa Ingles at may caption. Gumagamit ito ng mga 3 MB na data.' },
+    'invitation': { title: 'Video: kung paano ka makakatulong', play: 'Panoorin kung paano ka makakatulong', length: 'Mga dalawa\'t kalahating minuto, sa Ingles at may caption.', data: 'Gumagamit ito ng mga 4 MB na data.' },
+    'how-to': { title: 'Video: ang pagsusuri mula simula hanggang dulo', play: 'Panoorin ang pagsusuri mula simula hanggang dulo', length: 'Mga isa\'t kalahating minuto, sa Ingles at may caption.', data: 'Gumagamit ito ng mga 3 MB na data.' },
+    youtube: 'Mula sa YouTube ang video at gumagamit ito ng internet. Kapag pinindot mo ito, makikita ng YouTube ang internet address mo.',
   },
   ceb: {
-    'invitation': { title: 'Video: giunsa ka makatabang', length: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption. Mogamit kini og mga 4 MB nga data.' },
-    'how-to': { title: 'Video: ang pagsusi gikan sa sinugdan hangtod sa katapusan', length: 'Mga usa ug tunga ka minuto, sa Iningles ug adunay caption. Mogamit kini og mga 3 MB nga data.' },
+    'invitation': { title: 'Video: giunsa ka makatabang', play: 'Tan-awa giunsa ka makatabang', length: 'Mga duha ug tunga ka minuto, sa Iningles ug adunay caption.', data: 'Mogamit kini og mga 4 MB nga data.' },
+    'how-to': { title: 'Video: ang pagsusi gikan sa sinugdan hangtod sa katapusan', play: 'Tan-awa ang pagsusi gikan sa sinugdan hangtod sa katapusan', length: 'Mga usa ug tunga ka minuto, sa Iningles ug adunay caption.', data: 'Mogamit kini og mga 3 MB nga data.' },
+    youtube: 'Gikan sa YouTube ang video ug naggamit kini og internet. Kon pinduton nimo kini, makita sa YouTube ang imong internet address.',
   },
-})[video];
+});
+const { title, play, length, data } = words[video];
 ---
-<figure class="lesson-video no-print mt-6">
-  <video class="lesson-screen" src={`/videos/${video}.mp4`} poster={`/videos/${video}.webp`} width="1280" height="720" aria-label={words.title} controls playsinline preload="none">
-    <track kind="captions" src={`/videos/${video}.vtt`} srclang="en" label="English" default />
-  </video>
-  <figcaption class="mt-1 text-xs text-ink-3"><strong class="font-semibold">{words.title}.</strong> {words.length}</figcaption>
-</figure>
+{id ? (
+  <div class="lesson-video no-print mt-6" data-video={id} data-title={title} data-language={language} data-captions="en" hidden>
+    <div class="lesson-screen">
+      <button type="button"><Icon name="play" />{play}</button>
+    </div>
+    <p class="mt-1 text-xs text-ink-3">{length} {words.youtube}</p>
+  </div>
+) : (
+  <figure class="lesson-video no-print mt-6">
+    <video class="lesson-screen" src={`/videos/${video}.mp4`} poster={`/videos/${video}.webp`} width="1280" height="720" aria-label={title} controls playsinline preload="none">
+      <track kind="captions" src={`/videos/${video}.vtt`} srclang="en" label="English" default />
+    </video>
+    <figcaption class="mt-1 text-xs text-ink-3"><strong class="font-semibold">{title}.</strong> {length} {data}</figcaption>
+  </figure>
+)}
 <script>
-  // Starting one video pauses the others, so that two never talk at once.
-  const videos = document.querySelectorAll('video');
-  for (const video of videos) video.addEventListener('play', () => videos.forEach((other) => other !== video && other.pause()));
+  import { playOnTap } from '../lessons/player';
+  // Starting one video stops the others, so that two never talk at once.
+  const own = document.querySelectorAll<HTMLVideoElement>('.lesson-video video');
+  const quiet = (playing?: HTMLVideoElement) => {
+    for (const close of closeYouTube) close();
+    for (const video of own) if (video !== playing) video.pause();
+  };
+  const closeYouTube = [...document.querySelectorAll<HTMLElement>('[data-video]')].map((video) => playOnTap(video, quiet));
+  for (const video of own) video.addEventListener('play', () => quiet(video));
 </script>
