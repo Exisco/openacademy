@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, philippineTime, publishLater, publishTime, readClient, reschedule, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, philippineTime, publishLater, publishTime, readClient, reschedule, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -29,6 +29,7 @@ const help = `npm run video -- <command>
   reschedule <video> <time>  Move a scheduled video to another Philippine time
   status <video>...          Say whether each video is public, unlisted or private, and when a scheduled one goes public
   publish <lesson>           Make the lesson's video and Short public
+  playlist <lesson>...       Put public lesson videos in their subject's playlist, in the order to learn them
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
@@ -305,6 +306,22 @@ const commands = {
     for (const video of videos) {
       await setPrivacy(video, 'public', access);
       console.log(`Public now: https://youtu.be/${video}`);
+    }
+  },
+
+  async playlist(...ids) {
+    if (ids.length === 0) throw new Stop('Name the lessons.');
+    const lessons = ids.map(readLesson);
+    for (const { path, text } of lessons) if (!videoOf(text)) throw new Stop(`${path} names no video.`);
+    const videos = new Map(plannedLessons.filter((plan) => existsSync(lessonFile(plan))).flatMap((plan) => {
+      const video = videoOf(read(lessonFile(plan)));
+      return video ? [[plan.id, video]] : [];
+    }));
+    const access = await signedIn();
+    await checkChannel(access);
+    for (const id of ids) {
+      const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access);
+      console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
     }
   },
 

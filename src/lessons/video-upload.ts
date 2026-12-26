@@ -2,8 +2,8 @@
  * Uploads a lesson's video to YouTube, for `npm run video` (scripts/video.mjs). It uses YouTube's own API:
  * https://developers.google.com/youtube/v3/docs/videos/insert
  */
-import { getPlannedLesson, getSubject, type PlannedLesson } from '../curriculum/catalogue.ts';
-import { getLevel, type Language } from '../curriculum/levels.ts';
+import { getPlannedLesson, getSubject, plannedLessons, type PlannedLesson } from '../curriculum/catalogue.ts';
+import { getLevel, levels, type Language } from '../curriculum/levels.ts';
 
 type Fetch = typeof fetch;
 
@@ -24,6 +24,8 @@ const thumbnailAddress = 'https://www.googleapis.com/upload/youtube/v3/thumbnail
 const channelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
 const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
 const videosAddress = 'https://www.googleapis.com/youtube/v3/videos';
+const playlistsAddress = 'https://www.googleapis.com/youtube/v3/playlists';
+const playlistItemsAddress = 'https://www.googleapis.com/youtube/v3/playlistItems';
 
 export interface Client { id: string; secret: string }
 
@@ -245,6 +247,53 @@ export async function reschedule(id: string, at: Date, token: string, get: Fetch
   const now = await changeStatus(id, status, { privacyStatus: 'private', publishAt: at.toISOString() }, token, get);
   if (new Date(now.publishAt ?? NaN).getTime() !== at.getTime())
     throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be scheduled for ${at.toISOString()}, but YouTube says "${now.publishAt}".`);
+}
+
+/** Every item of a list that YouTube gives in pages. */
+async function listAll(address: string, token: string, get: Fetch) {
+  const items = [];
+  let page = '';
+  do {
+    const answer = await get(`${address}&maxResults=50${page && `&pageToken=${page}`}`, { headers: jsonHeaders(token) });
+    if (!answer.ok) throw await refusal(answer);
+    const reply = await answer.json();
+    items.push(...(reply.items ?? []));
+    page = reply.nextPageToken ?? '';
+  } while (page);
+  return items;
+}
+
+async function create(address: string, body: object, token: string, get: Fetch) {
+  const answer = await get(address, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify(body) });
+  if (!answer.ok) throw await refusal(answer);
+  return answer.json();
+}
+
+/** The lessons of a subject in the order to learn them: by grade, then as planned. */
+export const subjectOrder = (subject: string) =>
+  levels.flatMap((level) => plannedLessons.filter((plan) => plan.subject === subject && plan.level === level.id).map((plan) => plan.id));
+
+/**
+ * Puts a lesson's video in its subject's public playlist, between the lessons before and after it. Makes the playlist if it's missing.
+ * `videos` gives the video of each lesson that has one.
+ */
+export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, get: Fetch = fetch): Promise<{ title: string; id: string; added: boolean }> {
+  const { subject } = getPlannedLesson(planId);
+  const video = videos.get(planId);
+  if (!video) throw new Stop('This lesson has no video yet.');
+  // People would see a gap in the playlist.
+  const { status } = await findVideo(video, token, get);
+  if (status.privacyStatus !== 'public') throw new Stop(`https://youtu.be/${video} isn't public yet. Add it once it is.`);
+  const title = `${getSubject(subject).name} | ${siteName}`;
+  const found = (await listAll(`${playlistsAddress}?part=snippet&mine=true`, token, get)).find((list) => list.snippet.title === title);
+  const { id } = found ?? await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get);
+  const inside: string[] = found ? (await listAll(`${playlistItemsAddress}?part=snippet&playlistId=${id}`, token, get)).map((item) => item.snippet.resourceId.videoId) : [];
+  if (inside.includes(video)) return { title, id, added: false };
+  const order = subjectOrder(subject);
+  const later = new Set(order.slice(order.indexOf(planId) + 1).map((other) => videos.get(other)));
+  const next = inside.findIndex((other) => later.has(other));
+  await create(`${playlistItemsAddress}?part=snippet`, { snippet: { playlistId: id, position: next < 0 ? inside.length : next, resourceId: { kind: 'youtube#video', videoId: video } } }, token, get);
+  return { title, id, added: true };
 }
 
 /** The id in a video's address, or the id itself. */
