@@ -157,7 +157,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang tunog ng pusa?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: A cat says, “*Meow!*”
       fil: Sabi ng pusa, “*Ngiyaw!*”

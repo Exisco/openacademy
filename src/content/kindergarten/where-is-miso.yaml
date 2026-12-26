@@ -1,7 +1,7 @@
 minutes: 10
 materials:
-  en: A soft toy, a box, and a table or chair
-  fil: Malambot na laruan, kahon, at mesa o upuan
+  en: A soft toy or a clean sock, a box or basin, and a table or chair
+  fil: Malambot na laruan o malinis na medyas, kahon o palanggana, at mesa o upuan
 about:
   en: A picture story and a hiding game about in, on and under, with Miso the dog.
   fil: Kuwentong may larawan at larong taguan tungkol sa loob, ibabaw at ilalim, kasama ang asong si Miso.
@@ -113,7 +113,7 @@ screens:
       - You tell us!
     fil:
       - Nasaan si Miso?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: Miso is *on* the table.
       fil: Nasa *ibabaw* ng mesa si Miso.
@@ -127,7 +127,7 @@ screens:
       - You tell us!
     fil:
       - Nasaan na si Miso?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: Miso is *under* the table.
       fil: Nasa *ilalim* ng mesa si Miso.

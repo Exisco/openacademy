@@ -135,7 +135,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang nararamdaman ni Ana?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: Ana is *angry*.
       fil: "*Galit* si Ana."
@@ -149,7 +149,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang nararamdaman mo ngayon?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: "You can say: “I feel *happy*,” “I feel *sad*,” or another feeling."
       fil: "Puwede mong sabihin: “*Masaya* ako,” “*Malungkot* ako,” o iba pang damdamin."

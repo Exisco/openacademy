@@ -1,7 +1,7 @@
 minutes: 10
 materials:
-  en: A plant to look at, a soft toy and a cup
-  fil: Halamang puwedeng tingnan, malambot na laruan at baso
+  en: A plant to look at, a soft toy and a cup that won’t break
+  fil: Halamang puwedeng tingnan, malambot na laruan at basong hindi nababasag
 about:
   en: "A thirsty plant and a hungry dog: find out what living things need, and care for them gently."
   fil: "Halamang nauuhaw at asong nagugutom: alamin ang kailangan ng mga may buhay, at alagaan sila nang marahan."
@@ -9,8 +9,8 @@ screens:
   - kind: cover
     scene: "day: flower-pot 30, dog 68"
     tip:
-      en: Sit together. You need a plant to look at, a soft toy and a cup. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo. Kailangan ninyo ng halamang puwedeng tingnan, malambot na laruan at baso. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+      en: Sit together. You need a plant to look at, a soft toy and a cup that won’t break. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng halamang puwedeng tingnan, malambot na laruan at basong hindi nababasag. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: child-sad 32, pot-wilted 66"
     en:
@@ -128,7 +128,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang kailangan ng halamang ito?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: The plant needs *water*.
       fil: Kailangan ng halaman ng *tubig*.
@@ -142,7 +142,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang kailangan ni Miso?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: Miso needs *food* and *water*.
       fil: Kailangan ni Miso ng *pagkain* at *tubig*.
@@ -159,11 +159,11 @@ screens:
       - Tingnan mo ulit ang halaman mo bukas.
 signs:
   en:
-    - Shows how to water a plant or feed a pet
+    - Shows how to water a plant, feed a pet or stroke it gently
     - Finds what a plant or an animal needs
     - Says one thing that living things need, in any language
   fil:
-    - Naipapakita kung paano magdilig o magpakain ng alaga
+    - Naipapakita kung paano magdilig, magpakain ng alaga o humaplos nang marahan
     - Nahahanap ang kailangan ng halaman o hayop
     - Nakapagsasabi ng isang kailangan ng mga may buhay, sa anumang wika
 after:

@@ -53,8 +53,8 @@ screens:
       - Ito ang *guro*.
       - Tinutulungan tayo ng guro na matuto.
     tip:
-      en: "Say: “You can learn from many people.” Name someone who taught you something."
-      fil: "Sabihin: “Maraming puwedeng magturo sa atin.” Magbanggit ng isang taong may itinuro sa iyo."
+      en: "Say: “You can learn from many people.” Ask: “Where do we see a teacher?” School is a good answer."
+      fil: "Sabihin: “Maraming puwedeng magturo sa atin.” Itanong: “Saan natin nakikita ang guro?” Magandang sagot ang paaralan."
   - kind: play
     scenes:
       - "plain: nurse 50"
@@ -131,7 +131,7 @@ screens:
       - You tell us!
     fil:
       - Sino ito?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: This is a *teacher*. A teacher helps us learn.
       fil: Ito ang *guro*. Tinutulungan tayo ng guro na matuto.
@@ -145,7 +145,7 @@ screens:
       - You tell us!
     fil:
       - Sino ang tumutulong sa iyo?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: "You can say: “My *family* helps me.”"
       fil: "Puwede mong sabihin: “Tinutulungan ako ng *pamilya* ko.”"

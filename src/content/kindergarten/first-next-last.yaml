@@ -161,7 +161,7 @@ screens:
       - You tell us!
     fil:
       - Naligo si Miso. Ano ang nangyari sa huli?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: "*Last*, Miso is clean."
       fil: "*Huli*, malinis na si Miso."
@@ -177,16 +177,16 @@ screens:
     fil:
       - Kaya mo nang magkuwento nang sunod-sunod!
       - "Kapag naghuhugas ka ng kamay, sabihin mo:"
-      - "“Una, magbasa. Sunod, magsabon. Huli, magbanlaw!”"
+      - "“Una, basain ang kamay. Sunod, magsabon. Huli, magbanlaw!”"
 signs:
   en:
     - Does the three moves in order
     - Finds what comes first, next or last
-    - Tells what happened with “first” or “last”, in any language
+    - Tells a story in order, first, next and last, in any language
   fil:
     - Nagagawa ang tatlong galaw nang sunod-sunod
     - Nahahanap ang una, sunod o huli
-    - Nakapagkukuwento gamit ang “una” o “huli”, sa anumang wika
+    - Naikukuwento nang sunod-sunod ang una, sunod at huli, sa anumang wika
 after:
   en: If two of these come easily, go on to a new lesson. If not, say “first, next, last” while you dress or cook, and play again tomorrow. There are no marks.
   fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, sabihin ang “una, sunod, huli” habang nagbibihis o nagluluto, at maglaro ulit bukas. Walang marka rito.

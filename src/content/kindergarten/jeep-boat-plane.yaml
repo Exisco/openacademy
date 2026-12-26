@@ -142,7 +142,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang gusto mong sakyan?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: "You can say: “I like to ride a *tricycle*.”"
       fil: "Puwede mong sabihin: “Gusto kong sumakay sa *traysikel*.”"
@@ -153,11 +153,11 @@ screens:
     scene: "road: jeep 50 8"
     en:
       - You went on the road, on the water and in the sky!
-      - Go with a grown-up, and hold hands.
+      - Go outside with a grown-up, and hold hands.
       - Stay away from the road. Can you see a jeep?
     fil:
       - Bumiyahe ka sa kalsada, sa tubig at sa langit!
-      - Magpasama ka sa nakatatanda, at humawak sa kamay niya.
+      - Lumabas kasama ang nakatatanda, at humawak sa kamay niya.
       - Lumayo sa kalsada. May nakikita ka bang jeep?
 signs:
   en:

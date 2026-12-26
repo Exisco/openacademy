@@ -106,7 +106,7 @@ screens:
   - kind: tap
     ask:
       en: It is raining. What keeps Ana dry?
-      fil: Umuulan. Ano ang kailangan ni Ana?
+      fil: Umuulan. Ano ang gamit ni Ana para hindi siya mabasa?
     right: 0
     pictures:
       - scene: "plain: child-umbrella 50 big"
@@ -122,7 +122,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang panahon dito?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: It is *rainy*.
       fil: "*Maulan*."

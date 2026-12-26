@@ -112,7 +112,7 @@ screens:
       - You tell us!
     fil:
       - Ilan ang mangga?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: One, two, three. *Three* mangoes.
       fil: Isa, dalawa, tatlo. *Tatlong* mangga.
@@ -126,7 +126,7 @@ screens:
       - You tell us!
     fil:
       - Ilan ang bola?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: One, two. *Two* balls.
       fil: Isa, dalawa. *Dalawang* bola.
@@ -154,7 +154,7 @@ signs:
     - Nakabibilang hanggang tatlo, isang bilang sa bawat bagay
 after:
   en: If two of these come easily, go on to a new lesson. If not, count stairs, spoons and slippers during the day, and play again tomorrow. There are no marks.
-  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang ng baitang, kutsara at tsinelas paminsan-minsan sa maghapon, at maglaro ulit bukas. Walang marka rito.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang ng baitang ng hagdan, kutsara at tsinelas paminsan-minsan sa maghapon, at maglaro ulit bukas. Walang marka rito.
 author: mulat
 aiUse: drafted
 review:

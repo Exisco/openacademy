@@ -40,7 +40,7 @@ screens:
       - My arms can reach up.
     fil:
       - Ito ang mga *braso* ko.
-      - Kayang umabot ng mga braso ko sa itaas.
+      - Kayang umabot sa itaas ng mga braso ko.
     tip:
       en: Stretch up high together. Then put your arms around each other.
       fil: Sabay na iunat ang mga braso pataas. Pagkatapos, magyakapan kayo.
@@ -98,7 +98,7 @@ screens:
     pictures:
       - scene: "plain: child-reaching 50 big"
         en: My arms can reach up.
-        fil: Kayang umabot ng mga braso ko sa itaas.
+        fil: Kayang umabot sa itaas ng mga braso ko.
       - scene: "plain: child-clapping 50 big"
         en: My hands can clap.
         fil: Kayang pumalakpak ng mga kamay ko.
@@ -107,8 +107,8 @@ screens:
         fil: Kayang tumalon ng mga paa ko.
   - kind: tap
     ask:
-      en: Who is listening?
-      fil: Sino ang nakikinig?
+      en: Who is using their ears to listen?
+      fil: Sino ang gumagamit ng mga tainga para makinig?
     right: 1
     pictures:
       - scene: "plain: child-looking 50 big"
@@ -119,8 +119,8 @@ screens:
         fil: Nakaririnig ang mga tainga ko.
   - kind: tap
     ask:
-      en: Who is looking far away?
-      fil: Sino ang tumitingin sa malayo?
+      en: Who is using their eyes to look far away?
+      fil: Sino ang gumagamit ng mga mata para tumingin sa malayo?
     right: 0
     pictures:
       - scene: "plain: child-looking 50 big"
@@ -148,7 +148,7 @@ screens:
       - You tell us!
     fil:
       - Ano ang kaya ng mga kamay mo?
-      - Ikaw ang magsabi!
+      - Sabihin mo nga!
     then:
       en: My *hands* can clap.
       fil: Kayang pumalakpak ng mga *kamay* ko.
