@@ -13,6 +13,17 @@ export const subjectColours: Record<string, string> = {
   'life-skills': '#a3357c',
 };
 
+/** Each grade's door in the corridor, and its number block at the foot of the page. */
+export const gradeColours: Record<string, string> = {
+  kinder: '#e3c08c',
+  'grade-1': '#d8352a',
+  'grade-2': '#c85600',
+  'grade-3': '#1b7f45',
+  'grade-4': '#0c7690',
+  'grade-5': '#2b56c9',
+  'grade-6': '#5b3a9e',
+};
+
 /** Each grade's walls and floor. They get calmer as children get older. */
 export const roomColours: Record<string, string> = {
   'grade-1': '--wall: #ffdd75; --panel: #46b3a0; --floor: #b23a2a; --skirting: #8c2a1d',

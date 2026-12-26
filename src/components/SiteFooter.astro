@@ -1,9 +1,10 @@
 ---
-/** Foot of every page: the name, a door for each open grade, and the links for teachers and about the project. */
+/** Foot of every page: the name, a number block for each open grade, and the links for teachers and about the project. */
 import Icon from './Icon.astro';
 import { speak } from '../config/language';
 import { site } from '../config/site';
 import { levels } from '../curriculum/levels';
+import { gradeColours } from './subject-looks';
 
 const { language, to, say } = speak(Astro.url);
 const words = say({
@@ -47,8 +48,8 @@ const groups = [
     <nav class="foot-links" aria-label={words.links}>
       <div>
         <h2>{words.grades}</h2>
-        <ul class="foot-doors">
-          {grades.map(({ id, name }) => <li><a href={to(`/${id}/`)} aria-label={name}>{name.replace(/^\D+/, '')}</a></li>)}
+        <ul class="foot-blocks">
+          {grades.map(({ id, name }) => <li><a href={to(`/${id}/`)} aria-label={name} style={`background:${gradeColours[id]}`}>{name.replace(/^\D+/, '')}</a></li>)}
         </ul>
       </div>
       {groups.map(({ title, links }) => (

@@ -6,6 +6,7 @@ import { speak } from '../config/language';
 import { levels } from '../curriculum/levels';
 import { getLessons } from '../lessons/library';
 import { objectAlone } from '../lessons/pictures';
+import { gradeColours } from './subject-looks';
 
 const { to, say } = speak(Astro.url);
 const words = say({
@@ -22,23 +23,23 @@ const words = say({
     grades: 'Pagpili og grade', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa', exam: 'Sulayi ang usa ka pasulit', teacher: 'Magtutudlo ko',
   },
 });
-/** Each door's colour, and the thing in its window with a colour of its own. */
-const doors: Record<string, [door: string, thing: Parameters<typeof objectAlone>[0], fill: string]> = {
-  kinder: ['#e3c08c', 'star', '#ffffff'],
-  'grade-1': ['#d8352a', 'mango', '#ffd15c'],
-  'grade-2': ['#c85600', 'fish', '#8ed6f0'],
-  'grade-3': ['#1b7f45', 'sprout', '#9bdb6b'],
-  'grade-4': ['#0c7690', 'butterfly', '#ffb347'],
-  'grade-5': ['#2b56c9', 'sun', '#ffd15c'],
-  'grade-6': ['#5b3a9e', 'cloud', '#cfe6ff'],
+/** The thing in each door's window, with a colour of its own. */
+const doors: Record<string, [thing: Parameters<typeof objectAlone>[0], fill: string]> = {
+  kinder: ['star', '#ffffff'],
+  'grade-1': ['mango', '#ffd15c'],
+  'grade-2': ['fish', '#8ed6f0'],
+  'grade-3': ['sprout', '#9bdb6b'],
+  'grade-4': ['butterfly', '#ffb347'],
+  'grade-5': ['sun', '#ffd15c'],
+  'grade-6': ['cloud', '#cfe6ff'],
 };
 const lessons = await getLessons();
 const all = levels.map((level, step) => {
-  const [colour, thing, fill] = doors[level.id];
+  const [thing, fill] = doors[level.id];
   const [, word, number] = level.name.match(/^(.*?)(?: (\d+))?$/)!;
   return {
     ...level, step, word, number, picture: objectAlone(thing),
-    style: `--door: ${colour}; --picture-fill: ${fill}`,
+    style: `--door: ${gradeColours[level.id]}; --picture-fill: ${fill}`,
     count: level.open ? words.count(lessons.filter((l) => l.plan.level === level.id).length) : words.later,
   };
 });
