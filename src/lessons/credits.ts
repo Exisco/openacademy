@@ -1,7 +1,7 @@
 /** Who made a lesson or an exam, how AI was used, and whether a teacher has checked it. */
 import { z } from 'astro/zod';
-import { contributorId } from '../contributors/format';
-import { aiUses } from './format';
+import { contributorId } from '../contributors/format.ts';
+import { aiUses } from './format.ts';
 
 const reviewer = z.object({ id: contributorId, date: z.coerce.date() }).strict();
 const reviewers = z

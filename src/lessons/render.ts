@@ -6,8 +6,8 @@
  */
 import { Marked, Renderer } from 'marked';
 import type { Language } from '../curriculum/levels';
-import { bookPages } from './book';
-import { PictureError, renderPicture } from './pictures';
+import { bookPages } from './book.ts';
+import { PictureError, renderPicture } from './pictures.ts';
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);

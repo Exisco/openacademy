@@ -41,6 +41,7 @@ const words = say({
     mistake: 'Report one mistake',
     mistakeText: 'You don\'t have to be a teacher or review a whole lesson. Anyone with a GitHub account can tell us about one wrong answer or one unclear sentence. Add a name if you want it on our contributors page once we correct the mistake.',
     report: 'Report a mistake',
+    write: 'Write a new lesson', writeText: 'Do you have an idea for a lesson? Write it with your own AI assistant, using our message, and send it to us here on GitHub.', submit: 'Submit a lesson', instead: 'Want to write one?',
     edit: 'Change the text yourself',
     editText: 'You never have to do this to review a lesson. It is for people who want to write the correction themselves.',
     editSteps: ['Open the lesson files on GitHub. Choose the grade, the subject and then the lesson.', 'Press the pencil. GitHub offers to make your own copy, called a fork. Press "Fork this repository".', 'Change the words, and press "Commit changes", then "Propose changes".', 'Press "Create pull request", and say what you changed and why. We read it before anything changes on the site.'],
@@ -76,6 +77,7 @@ const words = say({
     mistake: 'Magsabi ng isang mali',
     mistakeText: 'Hindi mo kailangang maging guro o magsuri ng buong aralin. Kahit sinong may GitHub account ay puwedeng magsabi ng isang maling sagot o isang malabong pangungusap. Maglagay ng pangalan kung gusto mong lumabas ito sa pahina ng mga kontribyutor kapag naitama na namin ang mali.',
     report: 'Magsabi ng mali',
+    write: 'Sumulat ng bagong aralin', writeText: 'May ideya ka ba para sa isang aralin? Isulat ito kasama ang sarili mong AI assistant gamit ang aming mensahe, at ipadala sa amin sa GitHub.', submit: 'Magpadala ng aralin', instead: 'Gusto mo bang sumulat ng aralin?',
     edit: 'Ikaw mismo ang magbago ng teksto',
     editText: 'Hindi mo ito kailangang gawin para magsuri ng aralin. Para ito sa gustong sila mismo ang sumulat ng pagtatama.',
     editSteps: ['Buksan ang mga file ng aralin sa GitHub. Piliin ang grade, ang asignatura at saka ang aralin.', 'Pindutin ang lapis. Mag-aalok ang GitHub na gumawa ng sarili mong kopya, na tinatawag na fork. Pindutin ang "Fork this repository".', 'Baguhin ang mga salita, at pindutin ang "Commit changes", saka ang "Propose changes".', 'Pindutin ang "Create pull request", at sabihin kung ano ang binago mo at bakit. Binabasa namin ito bago may magbago sa site.'],
@@ -111,6 +113,7 @@ const words = say({
     mistake: 'Isulti ang usa ka sayop',
     mistakeText: 'Dili kinahanglan nga magtutudlo ka o magsusi og tibuok leksyon. Bisan kinsa nga adunay GitHub account makasulti og usa ka sayop nga tubag o usa ka dili klaro nga tudling-pulong. Pagbutang og ngalan kon gusto nimo nga makita kini sa panid sa mga kontribyutor kon matarong na namo ang sayop.',
     report: 'Isulti ang sayop',
+    write: 'Pagsulat og bag-ong leksyon', writeText: 'Aduna ka bay ideya para sa usa ka leksyon? Isulat kini uban sa imong kaugalingong AI assistant gamit ang among mensahe, ug ipadala kanamo sa GitHub.', submit: 'Pagpadala og leksyon', instead: 'Gusto ka bang mosulat og leksyon?',
     edit: 'Ikaw mismo ang mag-usab sa teksto',
     editText: 'Dili nimo kini kinahanglang buhaton aron makasusi og leksyon. Para kini sa gustong sila mismo ang mosulat sa pagtarong.',
     editSteps: ['Ablihi ang mga file sa leksyon sa GitHub. Pilia ang grade, ang asignatura ug dayon ang leksyon.', 'Pislita ang lapis. Motanyag ang GitHub nga maghimo sa imong kaugalingong kopya, nga gitawag og fork. Pislita ang "Fork this repository".', 'Usba ang mga pulong, ug pislita ang "Commit changes", dayon ang "Propose changes".', 'Pislita ang "Create pull request", ug isulti kon unsa ang imong giusab ug ngano. Basahon namo kini sa dili pa adunay mausab sa site.'],
@@ -125,6 +128,7 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
   <div class="container-narrow py-10 md:py-14">
     <h1 class="masthead-title">{words.title}</h1>
     <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <p class="mt-4 max-w-[60ch] text-body">{words.instead} <a class="link" href={to('/submit-lesson/')}>{words.submit}</a></p>
     <ol class="mt-6 max-w-[60ch] list-decimal space-y-2 pl-6 text-body">
       {parts.map((part, i) => <li><a class="link" href={`#${ids[i]}`}>{part}</a></li>)}
     </ol>
@@ -170,6 +174,12 @@ const ids = ['github', 'account', 'choose', 'check', 'next', 'credit'];
       <h2 class="text-section font-semibold">{words.mistake}</h2>
       <p class="mt-4 max-w-[65ch] text-body">{words.mistakeText}</p>
       <p class="mt-4"><a class="btn btn-ghost" href={formUrl('mistake')}>{words.report}</a></p>
+    </section>
+
+    <section class="mt-10" id="write">
+      <h2 class="text-section font-semibold">{words.write}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.writeText}</p>
+      <p class="mt-4"><a class="btn btn-ghost" href={to('/submit-lesson/')}>{words.submit}</a></p>
     </section>
 
     <section class="mt-10" id="edit">

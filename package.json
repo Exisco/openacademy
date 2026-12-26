@@ -18,6 +18,7 @@
     "test:site": "astro build && vitest run tests/site",
     "test:undo": "node scripts/test-undo.mjs",
     "reviews": "node scripts/reviews.mjs",
+    "submissions": "node scripts/submissions.mjs",
     "check:lessons": "node scripts/check-lessons.mjs",
     "admin": "node scripts/admin.mjs",
     "accounts": "node scripts/accounts.mjs",

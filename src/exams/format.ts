@@ -9,9 +9,9 @@
  * Grade, subject, language and competencies come from src/curriculum/catalogue.ts.
  */
 import { z } from 'astro/zod';
-import { plannedLessons } from '../curriculum/catalogue';
-import { perLevel } from './drawing';
-import { credits } from '../lessons/credits';
+import { plannedLessons } from '../curriculum/catalogue.ts';
+import { perLevel } from './drawing.ts';
+import { credits } from '../lessons/credits.ts';
 
 const plan = z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts');
 
@@ -96,4 +96,16 @@ export function examProblems(data: unknown): string[] {
   const kind = data && typeof data === 'object' && 'plan' in data ? lessonExam : mixedExam;
   const result = kind.safeParse(data);
   return result.success ? [] : result.error.issues.map((i) => `${i.path.join('.') || 'exam'}: ${i.message}`);
+}
+
+/** Sums in a text that don't add up, such as "7 + 5 = 13", each with the right total. */
+export function wrongSums(text: string): { sum: string; total: number }[] {
+  return [...text.replace(/(\d),(?=\d{3})/g, '$1').matchAll(/(?<![\d/] ?[+−×÷] ?|[\d/])(\d+(?: [+−×÷] \d+)+) = (\d+)(?![\d/])/g)].flatMap(([sum, left, right]) => {
+    const [first, ...rest] = left.split(/ (?=[+−×÷])/);
+    const total = rest.reduce((n, part) => {
+      const by = Number(part.slice(2));
+      return { '+': n + by, '−': n - by, '×': n * by, '÷': n / by }[part[0]]!;
+    }, Number(first));
+    return total === Number(right) ? [] : [{ sum, total }];
+  });
 }

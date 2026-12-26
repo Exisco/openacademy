@@ -5,7 +5,7 @@ import { basisOf, plannedLessons, scienceIdeas, subjects, topicOf } from '../src
 import { fullBooks } from '../src/curriculum/full-books';
 import { topics } from '../src/curriculum/topics';
 import { levels } from '../src/curriculum/levels';
-import { findProblems } from '../src/lessons/checks';
+import { findHeadingProblems, findProblems } from '../src/lessons/checks';
 import { emptyParts, parseParts, parts, toMarkdown, type LessonParts } from '../src/lessons/format';
 import { bookPages } from '../src/lessons/book';
 import { renderPicture } from '../src/lessons/pictures';
@@ -42,18 +42,9 @@ describe('lesson files', () => {
     expect(findProblems({ minutes, materials: 'Paper', parts: lesson })).toEqual([]);
     for (const { key } of parts) expect(() => renderLessonText(lesson[key], plan.language)).not.toThrow();
   });
-  it.each(files)('%s has at least five worked examples, numbered in order', (file) => {
-    const { workedExamples } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
+  it.each(files)('%s has at least five worked examples, and a mathematics lesson goes from real things to a drawing to numbers', (file) => {
     const plan = plannedLessons.find((p) => file.endsWith(`/${p.id}.md`))!;
-    const headings = [...workedExamples.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
-    const word = plan.language === 'fil' ? 'Halimbawa' : 'Example';
-    expect(headings).toEqual(Array.from({ length: Math.max(5, headings.length) }, (_, i) => `${word} ${i + 1}`));
-  });
-  const mathematics = files.filter((f) => f.includes('/mathematics/'));
-  it.each(mathematics)('%s goes from real things to a drawing to numbers', (file) => {
-    const { explanation } = parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8')));
-    const steps = [...explanation.matchAll(/^### (\d\. .+)$/gm)].map((m) => m[1]);
-    expect(steps).toEqual(['1. Do it', '2. Draw it', '3. Write it']);
+    expect(findHeadingProblems(plan, parseParts(bodyOf(readFileSync(`${folder}/${file}`, 'utf8'))))).toEqual([]);
   });
   it.each(files)('%s has a practice exam of its own', (file) => {
     const exam = `src/content/exams/${file.replace(/\.md$/, '.yaml')}`;

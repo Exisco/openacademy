@@ -6,7 +6,7 @@
  *   count mango 5
  *   ```
  */
-import type { Language } from '../curriculum/levels';
+import type { Language } from '../curriculum/levels.ts';
 
 const INK = '#0c1b33';
 const TINT = 'var(--picture-fill, #ffd15c)';
@@ -38,6 +38,7 @@ const objects = {
 } as const;
 
 type ObjectName = keyof typeof objects;
+export const objectNames = Object.keys(objects);
 
 const shapes = {
   triangle: '<path d="M24 6 44 42H4z"/>',
@@ -52,6 +53,7 @@ const shapes = {
 } as const;
 
 type ShapeName = keyof typeof shapes;
+export const shapeNames = Object.keys(shapes);
 
 /** Things to measure, drawn as long as `w`. */
 const longThings = {
