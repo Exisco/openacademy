@@ -1,0 +1,164 @@
+plan: i-can-think-and-care
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "What makes people special"
+    questions:
+      - ask: "Which ability helps you ask, \"Is this right?\" before you act?"
+        level: easy
+        choices: ["growing tall", "running fast", "thinking and choosing"]
+        answer: "thinking and choosing"
+        why: "People can think about what is right before they act."
+      - ask: "Which ability helps you know that a friend is sad?"
+        level: easy
+        choices: ["understanding how others feel", "counting quickly", "jumping high"]
+        answer: "understanding how others feel"
+        why: "We can notice clues and imagine how someone feels."
+      - ask: "Who has the ability to think and care?"
+        level: easy
+        choices: ["only pupils with high marks", "every person", "only grown-ups"]
+        answer: "every person"
+        why: "Every person has this gift, whatever their age or grades."
+      - ask: "What can **only people** do?"
+        level: easy
+        choices: ["run from danger", "eat when hungry", "promise to do better tomorrow"]
+        answer: "promise to do better tomorrow"
+        why: "Animals eat and run too. Making a promise needs thinking about what is right."
+      - ask: "Lara lost a race. Is she still valuable?"
+        level: easy
+        choices: ["Only if she wins next time.", "Yes, because every person is.", "No, because she lost."]
+        answer: "Yes, because every person is."
+        why: "A person's value does not depend on winning."
+      - ask: "\"My dog stays beside me when I cry, so dogs and people are the same in every way.\" What is the best reply?"
+        level: hard
+        choices: ["Dogs can show love, but people can also think about what is right.", "Dogs feel nothing at all.", "People can't show love."]
+        answer: "Dogs can show love, but people can also think about what is right."
+        why: "Animals can care. Only people can ask what the right thing to do is."
+      - ask: "Carlo has a low mark in Mathematics. Which thought shows that he values himself?"
+        level: hard
+        choices: ["\"I can ask for help and try again.\"", "\"I am good for nothing.\"", "\"I will hide my paper forever.\""]
+        answer: "\"I can ask for help and try again.\""
+        why: "One mark does not tell what a person is worth."
+      - ask: "Ella uses a wheelchair. She listens well and helps her friends solve problems. What does this show?"
+        level: hard
+        choices: ["She must run to be special.", "She uses her ability to think and care.", "She needs high marks to be valuable."]
+        answer: "She uses her ability to think and care."
+        why: "This gift belongs to every person, whatever their body can do."
+      - ask: "Two pupils spill paint by accident. Nena says nothing. Paul thinks about it, tells the teacher the truth and helps to clean up. What did Paul use?"
+        level: hard
+        choices: ["his strong arms only", "his good luck", "his ability to choose what is right"]
+        answer: "his ability to choose what is right"
+        why: "He thought about the right thing to do, and he did it."
+      - ask: "Why can people get better at being kind?"
+        level: hard
+        choices: ["We can think about what we did and choose differently next time.", "We never make mistakes.", "We are born knowing everything."]
+        answer: "We can think about what we did and choose differently next time."
+        why: "Thinking about our choices helps us to improve."
+  - name: "Stop, think, feel, choose"
+    questions:
+      - ask: "What is the **first** step when you feel angry?"
+        level: easy
+        choices: ["Stop and take a slow breath.", "Shout.", "Throw something."]
+        answer: "Stop and take a slow breath."
+        why: "Stopping gives you time to think."
+      - ask: "Which question belongs to the **Think** step?"
+        level: easy
+        choices: ["\"What time is it?\"", "\"What could happen after each choice?\"", "\"What color is my bag?\""]
+        answer: "\"What could happen after each choice?\""
+        why: "We think about our choices and what may happen."
+      - ask: "Which question belongs to the **Feel** step?"
+        level: easy
+        choices: ["\"How many choices are on the list?\"", "\"Who is the tallest?\"", "\"How will others feel?\""]
+        answer: "\"How will others feel?\""
+        why: "We imagine how our choice will feel to others."
+      - ask: "What should you do if a choice is hard or unsafe?"
+        level: easy
+        choices: ["Keep it a secret.", "Ask an adult you trust.", "Do it quickly."]
+        answer: "Ask an adult you trust."
+        why: "A trusted adult can help you to stay safe."
+      - ask: "You made a poor choice. What can you do?"
+        level: easy
+        choices: ["Blame a friend.", "Say that it never happened.", "Say sorry and choose better next time."]
+        answer: "Say sorry and choose better next time."
+        why: "Everyone makes mistakes. We can make things right."
+      - ask: "Ben's brother breaks his toy by accident. Ben wants to push him. Which shows **all four steps**?"
+        level: hard
+        choices: ["He breathes, thinks of his choices, imagines his brother's fear, and talks calmly.", "He runs away and never talks about it.", "He breathes, then pushes him."]
+        answer: "He breathes, thinks of his choices, imagines his brother's fear, and talks calmly."
+        why: "He stops, thinks, feels and then chooses what is kind."
+      - ask: "Mia took a breath and thought of three choices. Then she picked the one that made her friend cry. Which step did she forget?"
+        level: hard
+        choices: ["Feel", "Stop", "Think"]
+        answer: "Feel"
+        why: "She did not imagine how her friend would feel."
+      - ask: "You find ₱100 on the classroom floor. Which choice shows that you thought about others?"
+        level: hard
+        choices: ["Keep it, because nobody saw you.", "Leave it, because it is not your problem.", "Give it to the teacher, because someone may need it."]
+        answer: "Give it to the teacher, because someone may need it."
+        why: "You imagine how the owner feels, and you do what is right."
+      - ask: "Your team wants to leave out a new pupil. You feel shy to speak. Which choice is kind **and** brave?"
+        level: hard
+        choices: ["Say nothing and feel bad about it later.", "\"Let's give her a turn too.\"", "Leave the game without a word."]
+        answer: "\"Let's give her a turn too.\""
+        why: "You understand how she may feel, and you choose to help."
+      - ask: "Rex answers a mean message right away with another mean message. What could have helped him most?"
+        level: hard
+        choices: ["waiting, thinking and telling an adult", "asking friends to send mean messages too", "typing faster"]
+        answer: "waiting, thinking and telling an adult"
+        why: "Stopping first gives time to choose. An adult can help with mean messages."
+  - name: "Understand how others feel"
+    questions:
+      - ask: "Your friend looks down and speaks softly. What may this tell you?"
+        level: easy
+        choices: ["They may feel sad or shy.", "They want to race.", "They have won a prize."]
+        answer: "They may feel sad or shy."
+        why: "A person's face, body and voice give clues."
+      - ask: "What is a good way to find out how someone feels?"
+        level: easy
+        choices: ["Laugh at them.", "Tell everyone about them.", "Ask kindly, \"Are you all right?\""]
+        answer: "Ask kindly, \"Are you all right?\""
+        why: "We can guess from clues, but asking is better."
+      - ask: "Your classmate forgot their pencil. Which act shows that you care?"
+        level: easy
+        choices: ["\"You always forget!\"", "\"You can use my extra one.\"", "\"That's your problem.\""]
+        answer: "\"You can use my extra one.\""
+        why: "You notice a need and help."
+      - ask: "Lola has a headache. What is a caring choice?"
+        level: easy
+        choices: ["Bang a pot.", "Turn up the music.", "Play quietly."]
+        answer: "Play quietly."
+        why: "You imagine how noise feels to her."
+      - ask: "\"What if I were in their place?\" Why is this a good question?"
+        level: easy
+        choices: ["It makes us forget them.", "It helps us to imagine how they feel.", "It helps us to win."]
+        answer: "It helps us to imagine how they feel."
+        why: "This question helps us to understand others."
+      - ask: "Your friend says, \"I'm fine,\" but there are tears in their eyes. What is a kind thing to do?"
+        level: hard
+        choices: ["Say, \"I'm here if you want to talk.\"", "Say, \"Good, then stop crying.\"", "Tell the class that they are crying."]
+        answer: "Say, \"I'm here if you want to talk.\""
+        why: "The clues don't match the words. You can offer help without forcing them to talk."
+      - ask: "Dina wants to cheer up Omar. She loves loud parties, but Omar likes quiet places. What shows that she understands **his** feelings?"
+        level: hard
+        choices: ["She invites him to sit and draw with her.", "She plans a loud party for him.", "She tells him to like parties."]
+        answer: "She invites him to sit and draw with her."
+        why: "She thinks of what Omar likes, not only of what she likes."
+      - ask: "A friend says, \"If you care about me, lie to the teacher for me.\" What is the best answer?"
+        level: hard
+        choices: ["\"Then we are not friends anymore.\"", "\"All right, I'll lie this once.\"", "\"I care about you, so I'll go with you to tell the truth.\""]
+        answer: "\"I care about you, so I'll go with you to tell the truth.\""
+        why: "Caring does not mean doing something wrong. You can still help."
+      - ask: "Two friends want the same swing, and both feel upset. Which idea thinks about **both** of them?"
+        level: hard
+        choices: ["Nobody may use the swing again.", "They take turns and count to 20 each time.", "The bigger one always goes first."]
+        answer: "They take turns and count to 20 each time."
+        why: "Taking turns is fair to both."
+      - ask: "Sam feels hurt because his friend didn't greet him. Then he learns that his friend's lolo is sick. What may Sam do now?"
+        level: hard
+        choices: ["Stop greeting everyone.", "Stay angry for a week.", "Ask how his friend is, because he understands the reason."]
+        answer: "Ask how his friend is, because he understands the reason."
+        why: "When we learn what others go through, we can choose to be kind."

@@ -1,0 +1,173 @@
+plan: kasaysayan-ng-ating-pook
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Tao, lugar o pangyayari?"
+    questions:
+      - ask: "\"si Kapitan Moy\" Ano ito?"
+        level: easy
+        choices: ["lugar", "pangyayari", "tao"]
+        answer: "tao"
+        why: "Pangalan ito ng tao."
+      - ask: "\"ang lumang munisipyo\" Ano ito?"
+        level: easy
+        choices: ["tao", "lugar", "pangyayari"]
+        answer: "lugar"
+        why: "Gusali itong napupuntahan."
+      - ask: "\"Dumating ang unang tren sa bayan.\" Ano ito?"
+        level: easy
+        choices: ["pangyayari", "tao", "lugar"]
+        answer: "pangyayari"
+        why: "May naganap."
+      - ask: "\"ang plasa sa tabi ng simbahan\" Ano ito?"
+        level: easy
+        choices: ["tao", "pangyayari", "lugar"]
+        answer: "lugar"
+        why: "Pook itong napupuntahan."
+      - ask: "\"ang unang doktor ng bayan\" Ano ito?"
+        level: easy
+        choices: ["lugar", "tao", "pangyayari"]
+        answer: "tao"
+        why: "Tao ang doktor."
+      - ask: |
+          > Noong 1960, itinayo ni Aling Senya ang unang aklatan sa Barangay Mabini.
+
+          Sino ang mahalagang **tao**?
+        level: hard
+        choices: ["si Aling Senya", "ang Barangay Mabini", "ang aklatan"]
+        answer: "si Aling Senya"
+        why: "Siya ang nagtayo ng aklatan."
+      - ask: |
+          > Noong 1960, itinayo ni Aling Senya ang unang aklatan sa Barangay Mabini.
+
+          Alin ang **pangyayari**?
+        level: hard
+        choices: ["ang Barangay Mabini", "si Aling Senya", "ang pagtatayo ng aklatan"]
+        answer: "ang pagtatayo ng aklatan"
+        why: "Ito ang naganap noong 1960."
+      - ask: |
+          > Sa ilalim ng malaking punong akasya nagpulong ang mga tao. Doon nila napagkasunduang gumawa ng kalsada.
+
+          Bakit mahalagang **lugar** ang punong akasya?
+        level: hard
+        choices: ["Doon napagkasunduan ang paggawa ng kalsada", "Maraming dahon ang puno", "Malaki ang puno"]
+        answer: "Doon napagkasunduan ang paggawa ng kalsada"
+        why: "Mahalaga ang lugar dahil sa nangyari doon."
+      - ask: "Alin ang pangkat na may isang **tao**, isang **lugar** at isang **pangyayari**?"
+        level: hard
+        choices: ["guro, nars, magsasaka", "guro, tulay, pagdating ng kuryente", "tulay, plasa, paaralan"]
+        answer: "guro, tulay, pagdating ng kuryente"
+        why: "Tao ang guro, lugar ang tulay, at pangyayari ang pagdating ng kuryente."
+      - ask: "Alin ang **mahalagang pangyayari** sa kasaysayan ng isang barangay?"
+        level: hard
+        choices: ["Kumain ng gulay si Lina.", "Nawala ang tsinelas ni Ben.", "Nagkaroon ng malinis na tubig ang lahat ng bahay."]
+        answer: "Nagkaroon ng malinis na tubig ang lahat ng bahay."
+        why: "May epekto ito sa maraming tao sa barangay."
+  - name: "Ang kasaysayan ng Marikina"
+    questions:
+      - ask: "Ano ang sinimulang gawin ni Kapitan Moy at ng mga kapitbahay niya?"
+        level: easy
+        choices: ["palayok", "sapatos", "bangka"]
+        answer: "sapatos"
+        why: "Pinag-aralan nila kung paano gumawa ng sapatos."
+      - ask: "Ano ang tunay na pangalan ni Kapitan Moy?"
+        level: easy
+        choices: ["Laureano Guevarra", "Andres Bonifacio", "Jose Rizal"]
+        answer: "Laureano Guevarra"
+        why: "Mas kilala si Laureano Guevarra bilang Kapitan Moy."
+      - ask: "Kailan nagsimula ang paggawa ng sapatos sa kuwento?"
+        level: easy
+        choices: ["2007", "1987", "1887"]
+        answer: "1887"
+        why: "Mahigit isang daang taon na ang nakalipas."
+      - ask: "Saan ang unang pagawaan nila ng sapatos?"
+        level: easy
+        choices: ["sa ilalim ng tulay", "sa loob ng simbahan", "sa ibaba ng bahay ni Kapitan Moy"]
+        answer: "sa ibaba ng bahay ni Kapitan Moy"
+        why: "Ginawa niyang pagawaan ang ibaba ng kaniyang bahay."
+      - ask: "Ano na ngayon ang bahay ni Kapitan Moy?"
+        level: easy
+        choices: ["palaisdaan", "sentrong pangkultura", "ospital"]
+        answer: "sentrong pangkultura"
+        why: "Nakatayo pa rin ito, at isa na itong sentrong pangkultura."
+      - ask: "Tinuruan ni Mang Ambo ang mga kapitbahay na maghabi ng banig, at naging hanapbuhay nila ito. Paano siya natutulad kay Kapitan Moy?"
+        level: hard
+        choices: ["Pareho silang nakatulong sa hanapbuhay ng marami", "Pareho silang gumawa ng sapatos", "Pareho silang nakatira sa Marikina"]
+        answer: "Pareho silang nakatulong sa hanapbuhay ng marami"
+        why: "Magkaiba ang ginawa nila, pero pareho silang nakatulong sa hanapbuhay ng iba."
+      - ask: "Ano ang nagsimula ng lahat sa kuwento ni Kapitan Moy?"
+        level: hard
+        choices: ["Naging sentrong pangkultura ang bahay", "Nakilala ang bayan", "Nasira ang suwelas ng sapatos niya"]
+        answer: "Nasira ang suwelas ng sapatos niya"
+        why: "Dahil nasira ang sapatos, pinag-aralan niya kung paano ito gawin."
+      - ask: "Alin ang tamang ayos?"
+        level: hard
+        choices: ["pinag-aralan ang paggawa ng sapatos, dumami ang gumagawa, nakilala ang bayan", "dumami ang gumagawa, nakilala ang bayan, pinag-aralan ang paggawa ng sapatos", "nakilala ang bayan, pinag-aralan ang paggawa ng sapatos, dumami ang gumagawa"]
+        answer: "pinag-aralan ang paggawa ng sapatos, dumami ang gumagawa, nakilala ang bayan"
+        why: "Nagsimula ito sa iilan, saka lumaganap sa bayan."
+      - ask: "Ano ang **nagbago** sa bayan dahil sa paggawa ng sapatos?"
+        level: hard
+        choices: ["Naging isla ang bayan", "Nagkaroon ng bagong hanapbuhay", "Nawala ang lahat ng magsasaka"]
+        answer: "Nagkaroon ng bagong hanapbuhay"
+        why: "Kumita rin ang mga tao kahit hindi panahon ng anihan."
+      - ask: "Nagtulungan si Kapitan Moy at ang mga kapitbahay. Ano ang ipinakikita nito tungkol sa kasaysayan ng isang pook?"
+        level: hard
+        choices: ["Isang tao lang ang gumagawa nito", "Walang kinalaman dito ang karaniwang tao", "Binubuo ito ng maraming tao"]
+        answer: "Binubuo ito ng maraming tao"
+        why: "Tumulong ang mga kapitbahay kay Kapitan Moy, kaya bahagi rin sila ng kasaysayan ng Marikina."
+  - name: "Alamin ang kasaysayan"
+    questions:
+      - ask: "Ano ang **kasaysayan**?"
+        level: easy
+        choices: ["kuwento ng mga totoong nangyari noon", "kuwento ng mga higante", "hula tungkol sa bukas"]
+        answer: "kuwento ng mga totoong nangyari noon"
+        why: "Totoong nangyari ang nasa kasaysayan."
+      - ask: "Kanino ka puwedeng magtanong tungkol sa inyong pook noong unang panahon?"
+        level: easy
+        choices: ["sa mga alagang hayop", "sa mga sanggol", "sa matatanda"]
+        answer: "sa matatanda"
+        why: "Naaalala nila ang mga nangyari noon."
+      - ask: "Ano ang makikita sa **pananda** sa lumang gusali?"
+        level: easy
+        choices: ["kung ano ang ulam ngayon", "kung ano ang nangyari doon", "kung sino ang mananalo bukas"]
+        answer: "kung ano ang nangyari doon"
+        why: "Ipinaliliwanag ng pananda kung bakit mahalaga ang lugar."
+      - ask: "Alin ang makatutulong sa pag-aaral ng kasaysayan?"
+        level: easy
+        choices: ["bagong laruan", "bakanteng papel", "lumang larawan"]
+        answer: "lumang larawan"
+        why: "Makikita sa lumang larawan ang hitsura ng pook noon."
+      - ask: "Saan ka makakakita ng mga lumang gamit at paliwanag tungkol sa mga ito?"
+        level: easy
+        choices: ["sa paradahan", "sa museo", "sa palaruan"]
+        answer: "sa museo"
+        why: "Iniingatan sa museo ang mga gamit mula sa nakaraan."
+      - ask: "Gusto mong malaman kung **bakit** itinayo ang tulay. Alin ang pinakamabuting itanong?"
+        level: hard
+        choices: ["\"Paano po kayo tumatawid noong wala pang tulay?\"", "\"Ano po ang paborito ninyong kulay?\"", "\"Malakas po ba ang ulan ngayon?\""]
+        answer: "\"Paano po kayo tumatawid noong wala pang tulay?\""
+        why: "Makikita sa sagot kung bakit kinailangan ang tulay."
+      - ask: "Sabi ni Lolo, 1970 itinayo ang paaralan. Sabi ni Lola, 1972. Ano ang mabuting gawin?"
+        level: hard
+        choices: ["piliin ang mas madaling tandaan", "tumingin sa pananda o talaan ng paaralan", "huwag nang isulat ang paaralan"]
+        answer: "tumingin sa pananda o talaan ng paaralan"
+        why: "Kapag magkaiba ang kuwento, tumingin sa nakasulat."
+      - ask: "Alin ang pinakamabuting **patunay** na may palengke na sa bayan noong 1955?"
+        level: hard
+        choices: ["pangarap ng isang tindera", "bagong guhit ng isang bata", "larawan ng palengke na may petsang 1955"]
+        answer: "larawan ng palengke na may petsang 1955"
+        why: "Ipinakikita ng lumang larawan na naroon na ang palengke."
+      - ask: "Isinulat ni Ana: \"Mahalaga ang lumang balon sa amin.\" Ano ang kulang para mas malinaw?"
+        level: hard
+        choices: ["ang dahilan kung bakit ito mahalaga", "ang pangalan ng aso niya", "ang paboritong pagkain niya"]
+        answer: "ang dahilan kung bakit ito mahalaga"
+        why: "Sinasabi ng dahilan kung ano ang kinalaman ng lugar sa mga tao."
+      - ask: "Bakit mabuting isulat ang mga kuwento ng matatanda?"
+        level: hard
+        choices: ["Para mapalitan ang mga nangyari", "Para hindi na sila kausapin", "Para malaman din ito ng mga susunod na bata"]
+        answer: "Para malaman din ito ng mga susunod na bata"
+        why: "Nakakalimutan ang kuwento kapag hindi naisulat o naikuwento."

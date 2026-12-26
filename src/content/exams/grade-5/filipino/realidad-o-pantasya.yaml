@@ -1,0 +1,194 @@
+plan: realidad-o-pantasya
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Realidad o pantasya?"
+    questions:
+      - ask: "\"Nagwalis ng bakuran si Lolo.\" Ano ito?"
+        level: easy
+        choices: ["pantasya", "hindi masasabi", "realidad"]
+        answer: "realidad"
+        why: "Ginagawa ito ng mga tao araw-araw."
+      - ask: "\"Kinain ng halimaw ang araw.\" Ano ito?"
+        level: easy
+        choices: ["pantasya", "realidad", "hindi masasabi"]
+        answer: "pantasya"
+        why: "Walang makakakain ng araw."
+      - ask: "\"Lumangoy ang mga bata sa ilog kasama ang kanilang tatay.\" Ano ito?"
+        level: easy
+        choices: ["hindi masasabi", "realidad", "pantasya"]
+        answer: "realidad"
+        why: "Maaari itong mangyari. Dapat laging may kasamang nakatatanda ang batang lumalangoy."
+      - ask: "\"Naging bato ang binata dahil sa sumpa.\" Ano ito?"
+        level: easy
+        choices: ["pantasya", "realidad", "hindi masasabi"]
+        answer: "pantasya"
+        why: "Hindi nagiging bato ang tao."
+      - ask: "Ano ang itatanong mo para makilala ang pantasya?"
+        level: easy
+        choices: ["Mahaba ba ang kuwento?", "Sino ang sumulat nito?", "Kaya ba itong mangyari sa totoong buhay?"]
+        answer: "Kaya ba itong mangyari sa totoong buhay?"
+        why: "Pantasya kapag hindi ito maaaring mangyari."
+      - ask: "\"Nakahuli si Mang Tino ng isdang mas mabigat pa sa kaniya.\" Ano ito, at bakit?"
+        level: hard
+        choices: ["Pantasya, dahil bihira ito", "Realidad, dahil may ganoon kalalaking isda", "Pantasya, dahil nakakagulat ito"]
+        answer: "Realidad, dahil may ganoon kalalaking isda"
+        why: "Bihira ito, pero maaaring mangyari."
+      - ask: "\"Tumugtog ng gitara ang limang taong gulang na bata sa harap ng maraming tao.\" Ano ito, at bakit?"
+        level: hard
+        choices: ["Realidad, dahil may mga batang kaya ito", "Pantasya, dahil bata pa siya", "Pantasya, dahil maraming nanood"]
+        answer: "Realidad, dahil may mga batang kaya ito"
+        why: "Kahanga-hanga ito, pero maaaring mangyari."
+      - ask: "\"Tinulungan ng aso ang kaniyang amo na tumawid sa kalsada.\" Ano ito, at bakit?"
+        level: hard
+        choices: ["Pantasya, dahil hindi natututo ang aso", "Realidad, dahil may mga asong sinanay para dito", "Pantasya, dahil hayop ang tauhan"]
+        answer: "Realidad, dahil may mga asong sinanay para dito"
+        why: "May mga asong gabay ng mga taong hindi nakakakita."
+      - ask: "\"Tinulungan ng aso ang kaniyang amo sa pagbasa ng liham.\" Ano ito, at bakit?"
+        level: hard
+        choices: ["Realidad, dahil may totoong liham", "Realidad, dahil matalino ang aso", "Pantasya, dahil hindi nakababasa ang aso"]
+        answer: "Pantasya, dahil hindi nakababasa ang aso"
+        why: "Natututo ang aso ng utos, pero hindi ito nakababasa ng liham."
+      - ask: "Alin ang pangkat na **puro pantasya**?"
+        level: hard
+        choices: ["lumilipad na ibon, umaawit na dalaga", "umiiyak na bata, lumilipad na kalabaw", "umiiyak na bundok, lumilipad na kalabaw"]
+        answer: "umiiyak na bundok, lumilipad na kalabaw"
+        why: "Hindi umiiyak ang bundok, at hindi lumilipad ang kalabaw."
+  - name: "Hanapin ito sa kuwento"
+    questions:
+      - ask: |
+          > Pumunta si Lando sa gubat. Kinamayan siya ng isang puno.
+
+          Alin ang pantasya?
+        level: easy
+        choices: ["Pumunta siya sa gubat", "Kinamayan siya ng puno", "May gubat"]
+        answer: "Kinamayan siya ng puno"
+        why: "Walang kamay ang puno."
+      - ask: |
+          > Nagluto ng hapunan si Aling Pising. Umawit ang palayok habang kumukulo ang sabaw.
+
+          Alin ang pantasya?
+        level: easy
+        choices: ["Umawit ang palayok", "Kumulo ang sabaw", "Nagluto siya ng hapunan"]
+        answer: "Umawit ang palayok"
+        why: "Hindi umaawit ang palayok."
+      - ask: |
+          > Lumipad si Dalisay sakay ng ulap. Nakita niya ang mga bangka sa dagat.
+
+          Alin ang maaaring mangyari sa totoong buhay?
+        level: easy
+        choices: ["Sumakay siya sa ulap", "Lumipad siya sa ulap", "May mga bangka sa dagat"]
+        answer: "May mga bangka sa dagat"
+        why: "Totoong may mga bangka sa dagat."
+      - ask: |
+          > Uminom ng tubig ang kalabaw. "Ang lamig!" sabi nito sa tagak.
+
+          Alin ang pantasya?
+        level: easy
+        choices: ["Uminom ang kalabaw", "Nagsalita ang kalabaw", "Malamig ang tubig"]
+        answer: "Nagsalita ang kalabaw"
+        why: "Hindi nakapagsasalita ng wika ng tao ang kalabaw."
+      - ask: |
+          > Inayos ni Mayumi ang bubong. Biglang bumaba ang isang bituin at iniabot ang martilyo.
+
+          Alin ang realidad?
+        level: easy
+        choices: ["Iniabot ng bituin ang martilyo", "Bumaba ang bituin sa kaniya", "Inayos ni Mayumi ang bubong"]
+        answer: "Inayos ni Mayumi ang bubong"
+        why: "Kaya ng totoong tao ang mag-ayos ng bubong."
+      - ask: |
+          > Tatlong araw naglakad si Isko sa disyerto. Naubos ang tubig niya. Sa ikatlong gabi, umulan. Isinahod niya ang kaniyang sumbrero at uminom.
+
+          May pantasya ba sa talata?
+        level: hard
+        choices: ["Wala, dahil maaaring mangyari ang lahat", "Mayroon, dahil umulan sa disyerto", "Mayroon, dahil tatlong araw siyang naglakad"]
+        answer: "Wala, dahil maaaring mangyari ang lahat"
+        why: "Mahirap at bihira ito, pero maaaring mangyari ang bawat pangyayari sa talata."
+      - ask: |
+          > Nagtanim si Ela ng buto. Kinabukasan, abot-langit na ang puno. Umakyat siya at pumitas ng mangga.
+
+          Aling bahagi ng kuwento ang pantasya?
+        level: hard
+        choices: ["ang pagtatanim ng buto", "ang pagpitas ng mangga", "ang pag-abot ng puno sa langit sa loob ng isang gabi"]
+        answer: "ang pag-abot ng puno sa langit sa loob ng isang gabi"
+        why: "Taon ang kailangan ng puno para lumaki, at walang punong abot-langit."
+      - ask: |
+          > (1) Nagalit ang hari. (2) Isinara niya ang tarangkahan. (3) Bumuga siya ng apoy. (4) Tumakbo ang mga tao.
+
+          Aling pangungusap ang pantasya?
+        level: hard
+        choices: ["ang una", "ang ikatlo", "ang ikaapat"]
+        answer: "ang ikatlo"
+        why: "Walang taong bumubuga ng apoy kapag galit."
+      - ask: |
+          > "Kahit gaano kalayo, babalik ako," pangako ng mandaragat. Pagkalipas ng sampung taon, bumalik nga siya.
+
+          Realidad o pantasya ang pagbabalik niya?
+        level: hard
+        choices: ["Realidad, dahil may mga taong bumabalik matapos ang maraming taon", "Pantasya, dahil napakatagal ng sampung taon", "Pantasya, dahil may pangako"]
+        answer: "Realidad, dahil may mga taong bumabalik matapos ang maraming taon"
+        why: "Matagal ang sampung taon, pero maaaring mangyari ito."
+      - ask: |
+          Alin ang idaragdag mo para magkaroon ng **pantasya** ang kuwentong ito?
+
+          > Naglalaba si Aling Bining sa ilog.
+        level: hard
+        choices: ["Tiniklop ng ilog ang mga damit niya.", "Naubos ang sabon niya.", "Dumating ang anak niya para tumulong."]
+        answer: "Tiniklop ng ilog ang mga damit niya."
+        why: "Hindi nakapagtitiklop ng damit ang ilog."
+  - name: "Mag-isip nang mabuti"
+    questions:
+      - ask: "Ano ang **mito**?"
+        level: easy
+        choices: ["listahan ng mga hakbang", "balita tungkol sa panahon", "lumang uri ng kuwento tungkol sa mga diyos, diyosa o simula ng mundo"]
+        answer: "lumang uri ng kuwento tungkol sa mga diyos, diyosa o simula ng mundo"
+        why: "Madalas may pantasya sa mito."
+      - ask: "Alin ang madalas may **pantasya**?"
+        level: easy
+        choices: ["mito", "resipe", "balita"]
+        answer: "mito"
+        why: "May mga diyos at kababalaghan sa mito."
+      - ask: "Imbento si Ligaya, pero nag-aayos siya ng lambat. Ano ang pag-aayos ng lambat?"
+        level: easy
+        choices: ["sumpa", "realidad", "pantasya"]
+        answer: "realidad"
+        why: "Kaya itong gawin ng totoong mangingisda."
+      - ask: "Bakit nilalagyan ng pantasya ang kuwento?"
+        level: easy
+        choices: ["Para maging mas masaya ito", "Para maging mas maikli ito", "Para maging balita ito"]
+        answer: "Para maging mas masaya ito"
+        why: "Pinasasaya ng pantasya ang kuwento."
+      - ask: "Bihirang mangyari ang isang bagay, pero puwede. Ano ito?"
+        level: easy
+        choices: ["mito", "realidad", "pantasya"]
+        answer: "realidad"
+        why: "Ang bihira ay hindi pantasya."
+      - ask: "Sabi ni Roel: \"Pantasya ang buong pabula, dahil nagsasalita ang mga hayop.\" Sa pabula, umulan at nabasa ang pugad. Tama ba siya?"
+        level: hard
+        choices: ["Oo, dahil walang ulan sa pabula", "Oo, dahil hayop ang lahat ng tauhan", "Hindi, dahil maaaring mangyari ang pag-ulan"]
+        answer: "Hindi, dahil maaaring mangyari ang pag-ulan"
+        why: "Suriin ang bawat pangyayari. Totoong umuulan at nababasa ang pugad."
+      - ask: "Sa isang mito, tinulungan ng diyosa ng ulan ang mga taong nagtutulungan. Alin ang **totoong aral** na makukuha rito?"
+        level: hard
+        choices: ["May diyosang nakatira sa ulap", "Mabuti ang magtulungan", "Nauutusan ang ulan"]
+        answer: "Mabuti ang magtulungan"
+        why: "Puwedeng magturo ng totoong aral ang kuwentong may pantasya."
+      - ask: "Paano babaguhin ang pangungusap na \"Lumipad si Tonyo patungong Cebu gamit ang kaniyang mga pakpak\" para maging **realidad** ito?"
+        level: hard
+        choices: ["Lumipad si Tonyo patungong Cebu sakay ng eroplano.", "Lumipad si Tonyo patungong Cebu sakay ng walis.", "Lumipad si Tonyo patungong Cebu gamit ang mas malaking pakpak."]
+        answer: "Lumipad si Tonyo patungong Cebu sakay ng eroplano."
+        why: "Nakasasakay ang tao sa eroplano, pero wala siyang pakpak."
+      - ask: "Dalawang kuwento ang tungkol sa bagyo. Sa una, lumikas ang pamilya sa paaralan. Sa ikalawa, hinipan ng higante ang bagyo palayo. Ano ang pagkakaiba nila?"
+        level: hard
+        choices: ["May pantasya ang una", "Parehong puro pantasya", "May pantasya ang ikalawa"]
+        answer: "May pantasya ang ikalawa"
+        why: "Lumilikas ang mga totoong pamilya. Walang higanteng humihihip ng bagyo."
+      - ask: "Alin ang **maling** dahilan para tawaging pantasya ang isang pangyayari?"
+        level: hard
+        choices: ["Hindi ito maaaring mangyari.", "Hindi ko pa ito naranasan.", "Imposible ito sa totoong buhay."]
+        answer: "Hindi ko pa ito naranasan."
+        why: "Maraming totoong bagay ang hindi mo pa nararanasan."
