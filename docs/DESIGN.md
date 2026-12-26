@@ -18,11 +18,12 @@ colors:
   paper-3: "#DFECE6"
   rule: "#D2E2DB"
   rule-strong: "#93AFA5"
-  navy: "#0B4FD9"
-  navy-2: "#0A44BD"
-  navy-ink: "#08286E"
-  navy-tint: "#E8EFFF"
-  navy-soft: "#C9D8FF"
+  leaf: "#08714A"
+  leaf-2: "#0A8056"
+  leaf-dark: "#07482F"
+  leaf-tint: "#DDF2E4"
+  pencil-tint: "#FFF2C2"
+  pencil-dark: "#C4870C"
   red: "#C8102E"
   red-ink: "#8C0A20"
   sage: "#4A6B5A"
@@ -116,34 +117,32 @@ spacing:
   gutter-desktop: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.navy}"
+    backgroundColor: "{colors.leaf}"
     textColor: "{colors.white}"
     typography: "{typography.ui}"
     rounded: "{rounded.control}"
     padding: "0 20px"
     height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.navy-2}"
-  button-primary-active:
-    backgroundColor: "{colors.navy-ink}"
+    backgroundColor: "{colors.leaf-2}"
   button-primary-disabled:
     backgroundColor: "{colors.paper-3}"
     textColor: "{colors.ink-3}"
   button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.navy}"
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.leaf-dark}"
     rounded: "{rounded.control}"
     padding: "0 20px"
     height: "44px"
   button-ghost-hover:
-    backgroundColor: "{colors.navy-tint}"
-    textColor: "{colors.navy-ink}"
+    backgroundColor: "{colors.leaf-tint}"
+    textColor: "{colors.leaf-dark}"
   button-small:
     padding: "0 14px"
     height: "36px"
-  button-on-navy:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.navy-ink}"
+  button-on-chalkboard:
+    backgroundColor: "{colors.pencil}"
+    textColor: "{colors.ink}"
   input:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
@@ -160,8 +159,8 @@ components:
     rounded: "{rounded.control}"
     padding: "3px 8px"
   flag-tint:
-    backgroundColor: "{colors.navy-tint}"
-    textColor: "{colors.navy-ink}"
+    backgroundColor: "{colors.leaf-tint}"
+    textColor: "{colors.leaf-dark}"
   flag-success:
     backgroundColor: "{colors.white}"
     textColor: "{colors.success}"
@@ -170,8 +169,8 @@ components:
     rounded: "{rounded.control}"
     padding: "24px"
   notice-info:
-    backgroundColor: "{colors.navy-tint}"
-    textColor: "{colors.navy-ink}"
+    backgroundColor: "{colors.leaf-tint}"
+    textColor: "{colors.leaf-dark}"
     padding: "16px"
   notice-warning:
     backgroundColor: "{colors.warning-tint}"
@@ -188,13 +187,13 @@ components:
 
 **Creative North Star: "The School"**
 
-The whole site is a school, chosen by Ian on 26 Dec 2026: first for the student pages, then the same day for "the entire site". A green beam holds the menu, a blackboard names the page, and lessons are sheets of paper. "The classroom" below describes the places. It replaces the plain look the site took from the BETTERGOV.PH National Design Guidelines on 6 Dec 2026, whose type scale, spacing grid, labels and working blue stay.
+The whole site is a school, chosen by Ian on 26 Dec 2026: first for the student pages, then the same day for "the entire site". A green beam holds the menu, a blackboard names the page, and lessons are sheets of paper. "The classroom" below describes the places. It replaces the plain look the site took from the BETTERGOV.PH National Design Guidelines on 6 Dec 2026, whose type scale, spacing grid, and labels stay. Its working blue went the same day, when Ian called it off-brand.
 
 Places for children are full of things to press. Places for adults, such as the review page, share the blackboard, wood and round corners but keep the site's own letters and a plain layout. Every surface is built to survive a low-end Android phone on prepaid data and a black-and-white printout, so meaning never rides on colour alone. On paper the blackboards turn into plain black headings.
 
 **Key Characteristics:**
 - Green-black ink (#14352F) on paper white; hairline rules divide lists.
-- One working blue (#0B4FD9) for links, primary buttons, focus rings and selected answers on paper. On green or wood, chalk white and pencil yellow do that work.
+- One working green (#08714A) for links, primary buttons and checked controls on paper. Pencil yellow marks what is chosen. On green or wood, chalk white and pencil yellow do the work.
 - Round corners in three sizes: 8 px for flags, 14 px for things to press, 20 px for sheets and cards.
 - No shadows. Depth is drawn: a frame, a ledge, a floor.
 - Grandstander on signs for children, Figtree for other headings, Inter and Andika for reading, JetBrains Mono for metadata only.
@@ -202,7 +201,7 @@ Places for children are full of things to press. Places for adults, such as the 
 
 ## Colors
 
-Ink and paper do the reading work, one blue acts, red warns, and the school's green, wood and yellow frame the page.
+Ink and paper do the reading work, one green acts, red warns, and the school's green, wood and yellow frame the page.
 
 ### School
 - **Beam** (beam) and **Dark Beam** (beam-dark): the header, and the footer and wells in the header.
@@ -212,11 +211,11 @@ Ink and paper do the reading work, one blue acts, red warns, and the school's gr
 - **Subject and room colours:** `src/components/subject-looks.ts`. A subject has the same colour on its poster, its book and the Subjects page.
 
 ### Primary
-- **Working Blue** (navy): links, primary buttons, focus outlines, checked controls, the selected language. 6.7:1 on paper.
-- **Pressed Blue** (navy-2): button hover.
-- **Deep Navy Ink** (navy-ink): pressed buttons, link hover, text on navy-tint.
-- **Blue Wash** (navy-tint): ghost-button hover, info notices, text selection, the outer focus halo on inputs.
-- **Soft Periwinkle** (navy-soft): spare; no shipped use.
+- **Leaf** (leaf): links, primary buttons, the edge of secondary buttons, checked controls. 6.1:1 on paper, and at least 5:1 on the yellow, green and blue walls.
+- **Light Leaf** (leaf-2): a primary button under the pointer. 5.0:1 with white.
+- **Dark Leaf** (leaf-dark): the edge of a primary button, link hover, text on leaf-tint.
+- **Leaf Wash** (leaf-tint): secondary-button hover, info notices, the outer halo on inputs.
+- **Pencil Wash** (pencil-tint): the chosen answer, the open lesson in the review list, and the words being read aloud. **Pencil Edge** (pencil-dark) is the edge of a yellow button, never text.
 
 ### Secondary
 - **Civic Red** (red): urgency only: takedowns, safety reports, urgent notices, red flags, and the arrow-link icon on hover.
@@ -246,7 +245,7 @@ Ink and paper do the reading work, one blue acts, red warns, and the school's gr
 - **Print Black** (black): black-ink print replicas only, such as the landing page's A4 preview and real print styles. Never screen UI; on screen, the darkest colour is ink.
 
 ### Named Rules
-**The One Working Blue Rule.** Navy is the only colour that means "act". If something is navy, it is clickable, focused or selected; if it is clickable, it is navy, or white or yellow on green and wood. Doors, posters and books are the exception: they are the thing itself.
+**The Leaf and Pencil Rule.** On paper, leaf means "press me" and pencil yellow means "this one is chosen". On green and wood, things to press are white or yellow. A chosen exam answer is yellow and ink, never leaf, because green there means the right answer. Bright blue is only the colour of Grade 5 and of English. Doors, posters and books are the exception: they are the thing itself.
 
 **The Closed Palette Rule.** The default Tailwind palette is removed (`--color-*: initial`). Only the tokens above exist; an arbitrary hex in markup is a defect.
 
@@ -288,63 +287,66 @@ Pages are stacks of full-width bands, each holding one centred container. Two co
 
 Spacing is a 4 px grid, used in steps 4, 8, 12, 16, 24, 32, 48, 64 px. Band rhythm: masthead 40 px on phones, 64 px from 768 px (the landing hero masthead uses 40 px top padding at every width, with the meta line under its actions 24 px below them); content sections 48 px (32 px on phones); card padding 24 px. Leave more space above a heading than below it. The smallest supported layout is 320 px wide.
 
-Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops filling the screen), 768 px (two-column grids), 1024 px (guide sidebar appears, sticky, 15rem wide), 1280 px (three-column lesson grid, widest gutters). The landing hero breaks the band stack once, deliberately: the navy-2 hero masthead carries extra bottom padding (160 to 192 px) and the next section pulls up with a negative top margin (-128 to -176 px), so the sample lesson's phone and print views rise out of the band's lower edge into the first viewport. Use this overlap only to show a real artifact, not as decoration. On phones the guide's contents tree folds into a "Contents" disclosure. Lesson grids use subgrid so title, label, description and meta line up across a row.
+Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops filling the screen), 768 px (two-column grids), 1024 px (guide sidebar appears, sticky, 15rem wide), 1280 px (three-column lesson grid, widest gutters). The landing hero breaks the band stack once, deliberately: the leaf-2 hero masthead carries extra bottom padding (160 to 192 px) and the next section pulls up with a negative top margin (-128 to -176 px), so the sample lesson's phone and print views rise out of the band's lower edge into the first viewport. Use this overlap only to show a real artifact, not as decoration. On phones the guide's contents tree folds into a "Contents" disclosure. Lesson grids use subgrid so title, label, description and meta line up across a row.
 
 ## Elevation & Depth
 
 Flat. Nothing floats. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
 
 ### Shadow Vocabulary
-- **Input focus ring** (`box-shadow: 0 0 0 1px #0B4FD9, 0 0 0 4px #E8EFFF`): inputs, selects, textareas on focus.
+- **Input focus ring** (`box-shadow: 0 0 0 1px #08714A, 0 0 0 4px #DDF2E4`): inputs, selects, textareas on focus.
 - **Invalid ring** (`box-shadow: 0 0 0 1px #B42525`): fields with `aria-invalid="true"`.
-- **Radio dot** (`box-shadow: inset 0 0 0 4px #0B4FD9`): the checked radio.
+- **Radio dot** (`box-shadow: inset 0 0 0 4px #08714A`): the checked radio. Ink in an exam.
+- **Button edge** (`box-shadow: inset 0 -3px 0` in the button's edge colour): the side of a painted block. It is hard-edged, inside the button, and gone while the button is pressed.
 
 ### Named Rules
 **The Rules Not Shadows Rule.** Never separate sections or lift cards with shadows or floating boxes; use a rule and space.
 
 ## Shapes
 
-Round. `--radius-small`, `--radius-control` and `--radius-card` are the whole scale. The radio button stays the only full circle, so it can be told from a checkbox. Borders are 1 px hairlines in rule or rule-strong; Heavier lines are structural: a 2 px ink rule opens each major level of a long document (and a 1 px ink rule heads tables and summary grids), and 2 px navy appears only on process-step rails. Icons are 24 px-grid line icons (1.75 stroke, round caps and joins, `currentColor`) from one sprite, at 16, 18, 20 or 24 px. Process-step markers are small navy squares, not dots. The landing page's phone preview is framed by a 6 px ink border, a stand-in for the device body inside the print-preview exception, not a border weight for components.
+Round. `--radius-small`, `--radius-control` and `--radius-card` are the whole scale. The radio button stays the only full circle, so it can be told from a checkbox. Borders are 1 px hairlines in rule or rule-strong; Heavier lines are structural: a 2 px ink rule opens each major level of a long document (and a 1 px ink rule heads tables and summary grids), and 2 px leaf appears only on process-step rails. Icons are 24 px-grid line icons (1.75 stroke, round caps and joins, `currentColor`) from one sprite, at 16, 18, 20 or 24 px. Process-step markers are small leaf squares, not dots. The landing page's phone preview is framed by a 6 px ink border, a stand-in for the device body inside the print-preview exception, not a border weight for components.
 
 ## Components
 
 ### Buttons
 Plain, solid, aligned to inputs.
 - **Shape:** control radius, fixed height 44 px so buttons line up with inputs; 36 px small; 48 px large.
-- **Primary:** navy fill and border, white UI-weight text (Inter 500, 14 px), 20 px side padding, optional 18 px leading or trailing icon with 8 px gap.
-- **Hover / Active:** navy-2, then navy-ink, 150 ms `cubic-bezier(0.16, 1, 0.3, 1)` colour transition. Focus is the global 2 px navy outline, 2 px offset.
-- **Ghost:** transparent with navy border and text; hover fills navy-tint and darkens text to navy-ink.
+- **Shape:** a painted wooden block. A 2 px edge all round, 5 px at the bottom, and heading-font 700 words at 16 px. Pressed, the bottom edge goes and the words sink 3 px. Three variables hold the colours (`--face`, `--edge`, `--words`), so a new setting changes only those.
+- **Primary:** leaf face, leaf-dark edge, white words, 20 px side padding, optional 18 px leading or trailing icon with 8 px gap.
+- **Hover:** the face goes leaf-2, over 150 ms `cubic-bezier(0.16, 1, 0.3, 1)`. **Focus:** the global 3 px beam-dark outline, 2 px offset, or white on green and wood.
+- **Ghost:** white face, leaf edge, leaf-dark words; hover fills leaf-tint.
 - **Disabled:** paper-3 fill, ink-3 text, not-allowed cursor; `aria-busy` shows a progress cursor.
-- **On a masthead:** the ghost button fills white, and turns pencil yellow on hover.
+- **On a blackboard or its ledge:** the primary button is pencil yellow with a pencil-dark edge and ink words, and pencil-tint on hover. The ghost button is white on a masthead, and an outline on the ledge of step by step.
+- **In the scenes** (`.scene-button`): the same block without the 2 px edge, in white, floor red or pencil yellow.
 
 ### Links
-- **Inline link:** navy, 1 px underline at 45% navy, 0.2em offset; hover goes navy-ink with a solid underline.
-- **Arrow link:** navy, weight 500, trailing 16 px arrow; on hover the text underlines and the arrow turns red and slides 3 px right (200 ms).
+- **Inline link:** leaf, 2 px underline at 45% leaf, 0.2em offset; hover goes leaf-dark with a solid underline. The underline always shows, because leaf is close to ink.
+- **Arrow link:** leaf, weight 500, trailing 16 px arrow; on hover the text underlines and the arrow slides 3 px right (200 ms).
 - On the blackboard and in the footer links go white with a full underline.
 
 ### Labels and Flags
-- **Label:** JetBrains Mono 11 px caps, ink-3; navy and red variants for scheduling and moderation status.
-- **Flag:** small-radius tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: tint (navy-tint / navy-ink), success (white with green border and text, used for "Peer reviewed").
+- **Label:** JetBrains Mono 11 px caps, ink-3; leaf and red variants for scheduling and moderation status.
+- **Flag:** small-radius tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: tint (leaf-tint / leaf-dark), success (white with green border and text, used for "Peer reviewed").
 
 ### Inputs / Fields
 - **Style:** white fill, 1 px ink-4 border, 0 px radius, 44 px min height, 10 px by 14 px padding, Inter 16 px ink. Placeholders italic ink-3. Selects carry a drawn chevron; textareas start at 112 px.
 - **Hover:** border darkens to ink-3.
-- **Focus:** navy border plus the two-step navy / navy-tint ring; no outline.
+- **Focus:** leaf border plus the two-step leaf / leaf-tint ring; no outline.
 - **Error / Disabled:** error border and 1 px error ring, with a field-error line (icon plus Inter 500 14 px error text); disabled fills paper-2 with rule border and ink-3 text.
-- **Checkbox / Radio:** 20 px, ink-4 border; checked fills navy with a white drawn check; radio is the one round control, checked as an inset navy dot.
+- **Checkbox / Radio:** 20 px, ink-4 border; checked fills leaf with a white drawn check; radio is the one round control, checked as an inset leaf dot.
 - **Field:** label (Inter 500 14 px ink) above, hint (14 px ink-3) below.
 
 ### Cards / Containers
 - **Corner Style:** card radius.
 - **Background:** white.
 - **Shadow Strategy:** none; see Elevation.
-- **Border:** 2 px rule; hover turns the border navy and underlines the title in navy.
-- **Internal Padding:** 24 px, 8 px internal gap. The whole card is one link via a stretched `::after`; focus-within draws the 2 px navy outline around the card.
+- **Border:** 2 px rule; hover turns the border leaf and underlines the title in leaf.
+- **Internal Padding:** 24 px, 8 px internal gap. The whole card is one link via a stretched `::after`; focus-within draws a 2 px leaf outline around the card.
 - **Lesson card order:** title (Figtree 600 20 px), label line beneath it, description (15 px ink-2), meta row above a top rule (14 px ink-3).
 
 ### Notices
 Bordered, round, icon-led, 16 px padding, 15 px text.
-- **Info:** navy border on navy-tint, navy-ink text, navy icon.
+- **Info:** leaf border on leaf-tint, leaf-dark text, leaf icon.
 - **Warning:** amber border on warning-tint, ink text, alert icon; `role="note"`.
 - **Urgent:** red border on white, red-ink text, red icon; `role="alert"` only for live problems.
 
@@ -353,13 +355,13 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 
 ### Navigation
 - **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones; "by BetterGov" stands under the name in small Inter, in English on every page in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
-- **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
+- **Pre-launch strip:** leaf-dark band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
-- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The logo, the name and one sentence that says the project is independent and not a government website; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Its last sentence credits Lucide for the icons. The README credits the BETTERGOV.PH guidelines.
+- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The logo, the name and one sentence that says the project is independent and not a government website; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Under the links, "Licences" says in plain words what people may do with the lessons (CC BY-NC-SA 4.0) and the code (MIT), what is not included, and whose fonts and icons these are. The README credits the BETTERGOV.PH guidelines.
 
 ### Section Header
-A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On navy bands the title goes white and the meta navy-soft.
+A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On green bands the title goes white and the meta chalk-dust.
 
 ### Lesson Search
 A dark-green button in the header (44 px, search icon and "Search"; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, in a wooden frame over a green backdrop. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
@@ -368,10 +370,10 @@ A dark-green button in the header (44 px, search icon and "Search"; full width u
 One column, two from 768 px, three from 1280 px, 16 px gaps. Cards span five subgrid rows so titles, labels, descriptions, meta rows and flags align across a row.
 
 ### Phone / Paper View Switch
-On the landing page below 1024 px, the sample lesson shows one form at a time. A segmented control in a white-bordered navy-2 frame ("On a phone", "On paper", each with a 16 px icon, 40 px tall, Inter 500 14 px white) sets `data-view` on the group; the pressed button fills white with navy-ink text. From 1024 px both views show side by side and the switch hides. It follows the Language Switch pattern (square segments, `aria-pressed`), inverted for a navy band.
+On the landing page below 1024 px, the sample lesson shows one form at a time. A segmented control in a white-bordered leaf-2 frame ("On a phone", "On paper", each with a 16 px icon, 40 px tall, Inter 500 14 px white) sets `data-view` on the group; the pressed button fills white with leaf-dark text. From 1024 px both views show side by side and the switch hides. It follows the Language Switch pattern (square segments, `aria-pressed`), inverted for a green band.
 
 ### FAQ Disclosure
-Native `<details>` rows between 1 px rules, max 48rem wide. The summary is the question in Sub (Figtree 600, 18 px, ink, hover navy) with a 20 px chevron on the right that rotates 180 degrees when open; the answer is Body text capped at 65ch with 20 px bottom padding. No boxes and no plus/minus glyphs.
+Native `<details>` rows between 1 px rules, max 48rem wide. The summary is the question in Sub (Figtree 600, 18 px, ink, hover leaf) with a 20 px chevron on the right that rotates 180 degrees when open; the answer is Body text capped at 65ch with 20 px bottom padding. No boxes and no plus/minus glyphs.
 
 ### Masthead
 A blackboard across the page, with a wooden ledge that holds chalk and a duster. It holds a Display title capped at 18ch, a lede at 55ch, and a wrapping row of buttons.
@@ -405,7 +407,7 @@ Each page is a place in the school.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use navy (#0B4FD9) for actions on paper; white or pencil yellow on green and wood.
+- **Do** use leaf (#08714A) for actions on paper; white or pencil yellow on green and wood.
 - **Do** pair every colour that carries meaning with a word or an icon; lessons print in black and white.
 - **Do** give every page a blackboard with its name, unless it is a scene of its own.
 - **Do** separate sections with a 1 px rule and space from the 4 px grid.
@@ -415,7 +417,7 @@ Each page is a place in the school.
 - **Do** keep buttons and inputs at the shared 44 px height.
 
 ### Don't:
-- **Don't** use soft gradients, glows or shadows for depth.
+- **Don't** use soft gradients, glows or soft shadows for depth. A hard edge, as on a button, is fine.
 - **Don't** add another corner size; use the three in the scale.
 - **Don't** use red for emphasis; it means urgent or wrong.
 - **Don't** set ink-4 (#7C928B) or gold (#B8893A) as text.

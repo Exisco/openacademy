@@ -47,7 +47,7 @@ const grades = [...new Set(competencyLists.map((list) => list.level))].map((id) 
         <h2 id={`${level.id}-title`} class="font-display text-[2rem] leading-tight font-bold">{level.name}</h2>
         <ul class="divide-y divide-rule border-y border-rule">
           {lists.map(({ subject, competencies }) => (
-            <li><a class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 py-2.5 text-body font-medium text-navy hover:bg-navy-tint" href={to(`/competencies/${level.id}/${subject}/`)}>{competencySubjectIn(language, subject)}<span class="text-ui font-normal text-ink-3">{words.count(competencies.length)}</span></a></li>
+            <li><a class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 py-2.5 text-body font-medium text-leaf hover:bg-leaf-tint" href={to(`/competencies/${level.id}/${subject}/`)}>{competencySubjectIn(language, subject)}<span class="text-ui font-normal text-ink-3">{words.count(competencies.length)}</span></a></li>
           ))}
         </ul>
       </div>
