@@ -105,7 +105,7 @@ export function drawCard({ title, above, level }: Card) {
 ${above ? write(above, left, board.y + 86, Math.min(40, (40 * (board.width - 104)) / widthOf(above, 40)), '#ffd15c') : ''}
 ${lines.map((line, i) => write(line, left, top + size * (0.82 + i * 1.08), size, '#fff')).join('')}
 ${level ? door(level) : `<svg x="860" y="232" width="332" height="332" viewBox="${mulatBox}">${mulat}</svg>`}
-<svg x="52" y="558" width="60" height="60" viewBox="-8 -4 136 136">${logo}</svg>${write(`${site.name} ${site.by}`, 128, 602, 40, '#fff')}
+<svg x="52" y="558" width="60" height="60" viewBox="-8 -4 136 136">${logo}</svg>${write(site.name, 128, 602, 40, '#fff')}
 ${write(new URL(siteAddress).host, 1148, 602, 40, '#fff', 'right')}</svg>`;
 }
 
