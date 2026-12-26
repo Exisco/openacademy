@@ -54,6 +54,7 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 - No sponsor branding or advertising inside lessons; supporters are acknowledged on an About page only.
 - The site looks like a Filipino school, in our own style: Ian chose this on 26 Dec 2026, and `DESIGN.md` describes it. The type scale, spacing grid and labels still come from the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles), chosen on 6 Dec 2026; the README credits them. Mulat keeps its own name and never presents itself as a government site.
 - "Mulat is an educational initiative by BetterGov, operated by Exisco." (Ian's words, 26 Dec 2026). The footer says so, with a link to bettergov.ph, and printed pages say "Mulat by BetterGov". The logo, search results, shared links and share pictures say only "Mulat" (Ian, the same day).
+- The site doesn't call Mulat "non-profit" (Ian, 26 Dec 2026). It still promises free lessons, and the lesson licence still forbids selling them.
 - No logo or voice guide exists yet beyond the plain-language rules in the design system.
 
 ## Evidence on Hand
