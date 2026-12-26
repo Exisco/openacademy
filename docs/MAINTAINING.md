@@ -12,6 +12,7 @@
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
 | [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
+| [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 
 ## Run your own copy
@@ -25,6 +26,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The site's address | `siteAddress` in `src/config/address.ts` |
 | Who runs the site and its YouTube channel, for search engines | `siteFacts` in `src/sharing/facts.ts` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
+| The Facebook Page that Reels go to, and that the footer links to | `pageName` in `src/lessons/facebook.ts` |
 | The videos for teachers | `teacherVideos` in `src/config/site.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
@@ -288,6 +290,29 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+## Post Shorts on Facebook
+
+Each lesson's Short also goes on [our Facebook Page](https://www.facebook.com/mulatacademy/) as a Reel, at the same time as on YouTube:
+
+```sh
+npm run facebook -- show shapes-around-us      # the words it would get
+npm run facebook -- post shapes-around-us shapes-around-us-short.mp4 --at 2027-01-10T10:00
+npm run facebook -- status                     # what Facebook has now
+```
+
+The time is Philippine time. Facebook posts the Reel then by itself, so the computer can be off. It takes times from 15 minutes to 29 days ahead. Without `--at`, the Reel is public at once. To move or cancel one, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). The command posts each lesson once, and keeps the list in `~/.config/openacademy/facebook-reels.json`.
+
+Reels carry Facebook's "AI info" label, because Meta asks for it when a computer's voice sounds real.
+
+**Set it up once**, on your own computer, with the Facebook account that has full control of the Page:
+
+1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. It needs no App Review, because it posts only on your own Page.
+2. Under **App settings > Basic**, put `https://mulat.ph/privacy/` as the privacy policy, and save. Then publish the app. Until you do, only people with a role in the app see what it posts.
+3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same three permissions and choose **Generate Access Token**. Tick only the Mulat Page.
+4. Run `npm run facebook -- login` in a terminal. Paste the app's ID, its secret (from **App settings > Basic**) and the token.
+
+The sign-in is saved in `~/.config/openacademy/facebook.json`, and the app's secret isn't kept. Whoever has that file can post on the Page, so keep it out of this repository, chat and email. It ends if you change your Facebook password. To take it back, remove the app under **Settings > Business integrations** on Facebook.
 
 ## Record the Kindergarten voice
 
