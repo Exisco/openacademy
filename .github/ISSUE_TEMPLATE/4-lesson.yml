@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Start at [Submit a lesson](https://openacademy.ian-09e.workers.dev/submit-lesson/). It gives you a message for ChatGPT, Claude, Gemini or any other AI assistant, which then helps you write the lesson. | Magsimula sa [Magpadala ng aralin](https://openacademy.ian-09e.workers.dev/fil/submit-lesson/). Bibigyan ka nito ng mensahe para sa ChatGPT, Claude, Gemini o iba pang AI assistant, na tutulong sa iyong sumulat ng aralin.
+        Start at [Submit a lesson](https://mulat.ph/submit-lesson/). It gives you a message for ChatGPT, Claude, Gemini or any other AI assistant, which then helps you write the lesson. | Magsimula sa [Magpadala ng aralin](https://mulat.ph/fil/submit-lesson/). Bibigyan ka nito ng mensahe para sa ChatGPT, Claude, Gemini o iba pang AI assistant, na tutulong sa iyong sumulat ng aralin.
 
         **Everyone can read what you write here and see your GitHub username.** Please leave out your school, phone number and email, and the names or photos of children.
   - type: textarea

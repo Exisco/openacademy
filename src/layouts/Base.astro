@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { siteAddress } from '../config/address';
 import { isTranslated, pathIn, speak } from '../config/language';
 import { site, siteCeb, siteFil } from '../config/site';
 import { siteLanguages, type ReadingStyle, type SiteLanguage } from '../curriculum/levels';
@@ -43,7 +44,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${site.name}` : `${site.name} ${site.by} · ${about.tagline}`}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={siteAddress + path} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {addresses && (
       <>

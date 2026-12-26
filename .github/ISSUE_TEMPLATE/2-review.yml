@@ -8,9 +8,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Coming from the [review page](https://openacademy.ian-09e.workers.dev/review-lessons/)? Your answers are already here: tick the box at the end and press Create. | Galing ka ba sa [pahina ng pagsusuri](https://openacademy.ian-09e.workers.dev/fil/review-lessons/)? Narito na ang mga sagot mo: lagyan ng tsek ang kahon sa dulo at pindutin ang Create.
+        Coming from the [review page](https://mulat.ph/review-lessons/)? Your answers are already here: tick the box at the end and press Create. | Galing ka ba sa [pahina ng pagsusuri](https://mulat.ph/fil/review-lessons/)? Narito na ang mga sagot mo: lagyan ng tsek ang kahon sa dulo at pindutin ang Create.
 
-        Check the lesson and its exam with the [checklist](https://openacademy.ian-09e.workers.dev/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://openacademy.ian-09e.workers.dev/fil/review-checklist/).
+        Check the lesson and its exam with the [checklist](https://mulat.ph/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://mulat.ph/fil/review-checklist/).
 
         **Everyone can read what you write here.** Please leave out phone numbers, emails, licence numbers, your school, and the names or photos of children.
   - type: input
