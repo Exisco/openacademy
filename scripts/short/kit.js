@@ -2,6 +2,7 @@
 // and Khan Explainer renders it. `g`, `seg` and `scene` are Khan Explainer's.
 // Everything is centered on x 360. From the cards down it stays inside x 100..620 and y 250..1010, clear of YouTube's buttons and title.
 const INK = '#08286e', BLUE = '#0b4fd9', RED = '#c8102e', GREEN = '#1c8a4a';
+const SITE_GREEN = '#08714a';   // the site's green, for the name button and the countdown. A is blue and B is red, as on the thumbnails
 
 document.fonts.add(new FontFace('Short', `url(data:font/woff2;base64,${LOOK.font})`));
 document.fonts.load('10px Short');
@@ -23,7 +24,7 @@ function text(words, x, y, size, color, most = 640) {
 const card = (x, y, w, h, r, fill) => { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
 const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 function face(x, y, r) {
-  disc(x, y, r, '#fff'); disc(x, y, r * .93, '#e8efff');
+  disc(x, y, r, '#fff'); disc(x, y, r * .93, '#e6f6ea');
   if (mulat.complete) g.drawImage(mulat, x - r * .95, y - r * .95, r * 1.9, r * 1.9);
 }
 
@@ -45,7 +46,7 @@ function says(words, color = INK, ring = -1) {
   g.fillStyle = '#fff'; g.beginPath(); g.moveTo(230, 905); g.lineTo(204, 928); g.lineTo(230, 950); g.fill();
   if (ring < 0) return text(words, 412, 945, 56, color, 325);
   g.lineWidth = 12; g.lineCap = 'round'; g.strokeStyle = '#e3e8f3'; g.beginPath(); g.arc(412, 926, 46, 0, 7); g.stroke();
-  g.strokeStyle = BLUE; g.beginPath(); g.arc(412, 926, 46, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - ring)); g.stroke();
+  g.strokeStyle = SITE_GREEN; g.beginPath(); g.arc(412, 926, 46, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - ring)); g.stroke();
   text(words, 412, 946, 58, INK);
 }
 
@@ -86,7 +87,7 @@ function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remem
         if (LOOK.title.length <= 20) text(LOOK.title, 360, 700, 70, LOOK.text);
         else { text(words.slice(0, half).join(' '), 360, 645, 62, LOOK.text); text(words.slice(half).join(' '), 360, 712, 62, LOOK.text); }
         text(LOOK.lesson, 360, 762, 40, LOOK.text);
-        card(105, 815, 510, 120, 60, BLUE); text(LOOK.site, 360, 895, 62, '#fff', 430);
+        card(105, 815, 510, 120, 60, SITE_GREEN); text(LOOK.site, 360, 895, 62, '#fff', 430);
       } },
     ],
   });
