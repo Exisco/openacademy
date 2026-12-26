@@ -4,6 +4,7 @@
  * paste what it gives them into a form on GitHub. GitHub's buttons stay in English in every language.
  */
 import Base from '../../layouts/Base.astro';
+import TeacherVideo from '../../components/TeacherVideo.astro';
 import { speak } from '../../config/language';
 import { subjects } from '../../curriculum/catalogue';
 import { levels } from '../../curriculum/levels';
@@ -79,6 +80,7 @@ const inPage = { loading: words.loading, offline: words.offline, choose: words.c
     <p class="masthead-lede">{words.lede}</p>
   </div></div>
   <div class="container-narrow py-10 md:py-12" id="submit-lesson" data-home={language === 'en' ? './' : '../../submit-lesson/'} data-subjects={JSON.stringify(names)} data-words={JSON.stringify(inPage)}>
+    <TeacherVideo video="submit-lesson" />
     <p class="mt-4 text-body">{words.more} <a class="link" href={to('/help-review/#account')}>{words.guide}</a></p>
     <noscript><p class="mt-4 text-body">{words.script}</p></noscript>
 
