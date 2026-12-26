@@ -103,7 +103,7 @@ export function promptFor({ code, level: grade, subject: id, language, title, te
   const subject = getSubject(id);
   const word = exampleWord(language);
   const mathematics = id === 'mathematics';
-  return `I am a teacher in the Philippines. Help me write one free lesson and its practice exam for Open Aral, a library that children use on a phone or on paper, often alone or with a parent. Talk it through with me first. Write the finished document only at the end.
+  return `I am a teacher in the Philippines. Help me write one free lesson and its practice exam for Mulat, a library that children use on a phone or on paper, often alone or with a parent. Talk it through with me first. Write the finished document only at the end.
 
 # The lesson
 

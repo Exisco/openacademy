@@ -94,8 +94,8 @@ async function sendLink(env: Env, origin: string, email: string) {
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {
     to: email,
-    subject: 'Log in to Open Aral',
-    text: `Hello ${person.name},\n\nOpen this link to log in to Open Aral:\n${origin}/teachers/#enter-${token}\n\nIt works once, for ${linkMinutes} minutes. Please don't share it. If you didn't ask for this, you can ignore it.`,
+    subject: 'Log in to Mulat',
+    text: `Hello ${person.name},\n\nOpen this link to log in to Mulat:\n${origin}/teachers/#enter-${token}\n\nIt works once, for ${linkMinutes} minutes. Please don't share it. If you didn't ask for this, you can ignore it.`,
   });
 }
 

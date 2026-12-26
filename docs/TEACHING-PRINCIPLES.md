@@ -1,4 +1,4 @@
-# How Open Aral teaches
+# How Mulat teaches
 
 Five principles for every new lesson and exam. The aim is to use what works in other countries without stressing the child. They sit on top of DepEd's curriculum, which still decides what is taught in each grade.
 

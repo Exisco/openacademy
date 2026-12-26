@@ -6,9 +6,9 @@ type Props = Named;
 const { author, reviewers } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
-  en: { drafted: 'Drafted by', written: 'Written by', helper: ", Open Aral's AI helper", reviewed: 'Reviewed by', review: 'Review', ready: "Ready for a teacher's review", another: "Ready for another teacher's review" },
-  fil: { drafted: 'Gumawa ng draft', written: 'Sumulat', helper: ', ang AI helper ng Open Aral', reviewed: 'Sumuri', review: 'Pagsusuri', ready: 'Handa na para sa pagsusuri ng guro', another: 'Handa na para sa pagsusuri ng ibang guro' },
-  ceb: { drafted: 'Naghimo sa draft', written: 'Nagsulat', helper: ', ang AI helper sa Open Aral', reviewed: 'Nagsusi', review: 'Pagsusi', ready: 'Andam na para sa pagsusi sa magtutudlo', another: 'Andam na para sa pagsusi sa laing magtutudlo' },
+  en: { drafted: 'Drafted by', written: 'Written by', helper: ', our AI helper', reviewed: 'Reviewed by', review: 'Review', ready: "Ready for a teacher's review", another: "Ready for another teacher's review" },
+  fil: { drafted: 'Gumawa ng draft', written: 'Sumulat', helper: ', ang aming AI helper', reviewed: 'Sumuri', review: 'Pagsusuri', ready: 'Handa na para sa pagsusuri ng guro', another: 'Handa na para sa pagsusuri ng ibang guro' },
+  ceb: { drafted: 'Naghimo sa draft', written: 'Nagsulat', helper: ', ang among AI helper', reviewed: 'Nagsusi', review: 'Pagsusi', ready: 'Andam na para sa pagsusi sa magtutudlo', another: 'Andam na para sa pagsusi sa laing magtutudlo' },
 });
 ---
 <div class="record-row"><dt class="label">{author.ai ? words.drafted : words.written}</dt><dd class:list={{ byline: author.ai }}>{author.ai && <img src="/mulat-face.svg" width="40" height="40" alt="" />}<span><a class="link" href={to(author.href)}>{author.name}</a>{author.ai && words.helper}</span></dd></div>

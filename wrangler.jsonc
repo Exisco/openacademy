@@ -17,7 +17,7 @@
   "triggers": { "crons": ["7 19 * * *"] },
   // Who our emails come from. Resend's own test address reaches only the person who has the Resend account.
   // Change it to an address at our domain once Resend has checked that domain.
-  "vars": { "EMAIL_FROM": "Open Aral <onboarding@resend.dev>" },
+  "vars": { "EMAIL_FROM": "Mulat <onboarding@resend.dev>" },
   // Cloudflare builds a preview of each pull request, and refuses to without this. Empty, so a preview has no database and counts nothing.
   "previews": {},
   // Off, because a log entry holds the visitor's internet address and the time, and /what-we-count/ promises we keep neither.

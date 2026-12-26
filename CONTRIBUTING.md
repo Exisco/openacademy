@@ -1,4 +1,4 @@
-# Help with Open Aral
+# Help with Mulat
 
 You don't need to know any code to help. All you need is a free GitHub account.
 
