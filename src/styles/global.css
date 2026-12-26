@@ -670,12 +670,16 @@
 .foot-blocks { display: grid; grid-template-columns: repeat(3, 3rem); gap: 0.625rem; padding-top: 0.25rem; }
 .foot-blocks a { display: grid; place-items: center; height: 3rem; border-radius: 0.75rem; font: 700 1.375rem/1 "Figtree", var(--font-sans); }
 .foot-blocks a:hover { outline: 3px solid var(--color-pencil); }
+.foot-licences { display: grid; gap: 0.5rem; max-width: 75ch; }
+.foot-licences h2 { margin-bottom: 0; }
+.foot-licences a { text-decoration: underline; text-underline-offset: 0.2em; }
+.foot-licences a:hover { color: var(--color-pencil); }
 .foot-school { width: 100%; max-width: 22rem; fill: none; stroke: var(--color-chalk-dust); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
-@media (min-width: 40rem) and (max-width: 63.99rem) { .foot-school { justify-self: end; margin-top: -4.5rem; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .foot-school { justify-self: end; } }
 @media (min-width: 64rem) {
-  .foot { grid-template: "name links" auto "school links" 1fr "school icons" auto / 1fr 2.2fr; gap: 1.5rem 4rem; }
+  .foot { grid-template: "name links" auto "school links" 1fr "school licences" auto / 1fr 2.2fr; gap: 1.5rem 4rem; }
   .foot-links { grid-area: links; }
-  .foot-icons { grid-area: icons; padding-bottom: 1.5rem; }
+  .foot-licences { grid-area: licences; padding-bottom: 2rem; }
   .foot-school { grid-area: school; align-self: end; }
 }
 /* Language switch: beside the name on a phone, after the menu on a computer. */
