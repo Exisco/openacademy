@@ -27,7 +27,7 @@ export const repository = 'https://github.com/Exisco/openacademy';
 export const teacherVideos: Record<'invitation' | 'how-to', string> = {
   'invitation': 'uMNMNtupWKs',
   /** From sending a review on GitHub to approving the fix. */
-  'how-to': '',
+  'how-to': 'YU1EfY-vIbM',
 };
 
 /** The person responsible for teachers' details, shown on /privacy/. Fill this in before teacher accounts open. */

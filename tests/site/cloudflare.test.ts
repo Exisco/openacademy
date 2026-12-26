@@ -1,15 +1,22 @@
 /** Serves the built site with Cloudflare's own server, on this computer, and checks what a visitor gets. */
-import { readdirSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { unstable_startWorker } from 'wrangler';
 
 let server: Awaited<ReturnType<typeof unstable_startWorker>>;
 let site: URL;
+/** Stands in for a video of our own, because the site may have none: 5,000 bytes that tell where they are. */
+const video = 'dist/videos/test-only.mp4';
 beforeAll(async () => {
+  mkdirSync('dist/videos', { recursive: true });
+  writeFileSync(video, Uint8Array.from({ length: 5000 }, (_, at) => at % 251));
   server = await unstable_startWorker({ config: 'wrangler.jsonc', dev: { server: { port: 0 }, inspector: false, logLevel: 'error' } });
   site = await server.url;
 }, 30_000);
-afterAll(() => server?.dispose());
+afterAll(async () => {
+  rmSync(video, { force: true });
+  await server?.dispose();
+});
 
 const get = (address: string) => fetch(new URL(address, site), { redirect: 'manual' });
 const first = (folder: string) => `/${folder}/${readdirSync(`dist/${folder}`, { withFileTypes: true }).find((f) => f.isDirectory())!.name}/`;
@@ -49,7 +56,7 @@ it('keeps styles, scripts and fonts on the device, but asks for a fresh page eac
 });
 
 it('sends a video in pieces, which iPhones need, and with the same security settings', async () => {
-  const ask = (Range?: string) => fetch(new URL('/videos/how-to.mp4', site), { headers: Range ? { Range } : {} });
+  const ask = (Range?: string) => fetch(new URL('/videos/test-only.mp4', site), { headers: Range ? { Range } : {} });
   const whole = await ask();
   expect(whole.status).toBe(200);
   expect(whole.headers.get('content-type')).toBe('video/mp4');
