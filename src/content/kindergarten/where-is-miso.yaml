@@ -10,7 +10,7 @@ screens:
     scene: "home: box-back 50, dog 50 12, box-front 50, child-waving 17"
     tip:
       en: Sit together. You need a soft toy, a box or basin, and a table or chair. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo. Kailangan ninyo ng malambot na laruan, kahon o palanggana, at mesa o upuan. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo. Kailangan ninyo ng malambot na laruan, kahon o palanggana, at mesa o upuan. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: child-waving 28, dog 62"
     en:
@@ -65,8 +65,8 @@ screens:
       - Ilagay sa *ibabaw* ng kahon.
       - Ilagay sa *ilalim* ng mesa.
     tip:
-      en: "Put the screen down and play. You say where, and your child moves the toy. Then swap: your child says where. If the toy lands somewhere else, name it: “That’s on. Let’s try in.”"
-      fil: "Ibaba ang screen at maglaro. Ikaw ang magsasabi kung saan, at ililipat ng bata ang laruan. Pagkatapos, magpalit kayo. Kung sa iba niya nailagay, sabihin kung nasaan: “Nasa ibabaw iyan. Subukan natin sa loob.”"
+      en: "Put the screen down and play. Before “on”, close the box or turn it upside down. You say where, and your child moves the toy. Then swap: your child says where. If the toy lands somewhere else, name it: “That’s on. Let’s try in.”"
+      fil: "Ibaba ang screen at maglaro. Bago ang “ibabaw”, isara o itaob muna ang kahon. Ikaw ang magsasabi kung saan, at ililipat ng bata ang laruan. Pagkatapos, magpalit kayo. Kung sa iba niya nailagay, sabihin kung nasaan: “Nasa ibabaw iyan. Subukan natin sa loob.”"
   - kind: tap
     right: 1
     pictures:
@@ -119,7 +119,7 @@ screens:
       fil: Nasa *ibabaw* ng mesa si Miso.
     tip:
       en: Wait, and count to five in your head. If your child points, say the whole sentence and try it together.
-      fil: Maghintay, at magbilang ng lima sa isip. Kung itinuro lang ng bata, sabihin ang buong pangungusap at sabay ninyong ulitin.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Kung itinuro lang ng bata, sabihin ang buong pangungusap at sabay ninyong ulitin.
   - kind: say
     scene: "home: child-waving 14, table 58, dog 58"
     en:
@@ -143,7 +143,7 @@ screens:
     fil:
       - Nahanap mo si Miso!
       - Itago mo naman ang laruan mo.
-      - Itanong sa iba, “Nasaan ito?”
+      - Itanong sa iba, “Nasaan ang laruan ko?”
 signs:
   en:
     - Puts the toy in, on or under when you ask

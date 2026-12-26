@@ -9,8 +9,8 @@ screens:
   - kind: cover
     scene: "plain: rain-cloud 28 50, sun-big 72 52"
     tip:
-      en: Sit where you can look outside. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Umupo kung saan ninyo natatanaw ang labas. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      en: Sit where you can look outside. Remind your child never to look straight at the sun. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Umupo kung saan ninyo natatanaw ang labas. Paalalahanan ang bata na huwag tumingin nang diretso sa araw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "day: child-hat 50"
     en:
@@ -21,7 +21,7 @@ screens:
       - Nakasombrero si Ana.
     tip:
       en: "Ask: “How does the sun feel on your skin?” Say: “We drink water and find some shade.”"
-      fil: "Itanong: “Ano ang pakiramdam ng araw sa balat mo?” Sabihin: “Uminom tayo ng tubig at sumilong sa lilim.”"
+      fil: "Itanong: “Ano ang nararamdaman mo kapag naaarawan ka?” Sabihin: “Uminom tayo ng tubig at sumilong sa lilim.”"
   - kind: look
     scene: "rainy: child-umbrella 50"
     en:
@@ -42,8 +42,8 @@ screens:
       - "*Mahangin*."
       - Umuugoy ang puno.
     tip:
-      en: "Blow on your child’s hand. Say: “That is a small wind.”"
-      fil: "Hipan ang kamay ng bata. Sabihin: “Maliit na hangin iyan.”"
+      en: "Blow on your child’s hand. Say: “That is a small wind. When the wind is strong, we hold on to our hats.”"
+      fil: "Hipan ang kamay ng bata. Sabihin: “Mahinang hangin iyan. Kapag malakas ang hangin, hawakan natin ang sombrero.”"
   - kind: look
     scene: "home: woman 38, child-calm 64"
     en:
@@ -128,7 +128,7 @@ screens:
       fil: "*Maulan*."
     tip:
       en: "Wait, and count to five in your head. If your child says “rain”, say: “Yes, it is rainy.”"
-      fil: "Maghintay, at magbilang ng lima sa isip. Kung “ulan” ang sabi ng bata, sabihin: “Oo, maulan.”"
+      fil: "Maghintay, at magbilang hanggang lima sa isip. Kung “ulan” ang sabi ng bata, sabihin: “Oo, maulan.”"
   - kind: say
     scene: "home: child-looking 50"
     en:
@@ -138,11 +138,11 @@ screens:
       - Tumingin sa labas.
       - Ano ang panahon ngayon?
     then:
-      en: "You can say: “It is *sunny* today.”"
-      fil: "Puwede mong sabihin: “*Maaraw* ngayon.”"
+      en: "You can say: “It is *sunny*,” “It is *rainy*,” or “It is *windy*.”"
+      fil: "Puwede mong sabihin: “*Maaraw*,” “*Maulan*,” o “*Mahangin*.”"
     tip:
-      en: Go to the window or the door together. The right answer is what you both see.
-      fil: Pumunta kayo sa bintana o pinto. Ang tamang sagot ay ang nakikita ninyong dalawa.
+      en: Go to the window or the door together. The right answer is what you both see. In a storm, stay away from the window and door, and listen instead.
+      fil: Pumunta kayo sa bintana o pinto. Ang tamang sagot ay ang nakikita ninyong dalawa. Kung may bagyo o kidlat, lumayo sa bintana at pinto, at makinig na lang.
   - kind: done
     scene: "day: child-waving 34, tree 72"
     en:

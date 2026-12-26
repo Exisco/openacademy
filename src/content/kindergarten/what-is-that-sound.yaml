@@ -10,7 +10,7 @@ screens:
     scene: "home: child-listening 32, drum 70"
     tip:
       en: Sit together in a quiet place. You need a pot and a spoon. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo sa tahimik na lugar. Kailangan ninyo ng kaldero at kutsara. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo sa tahimik na lugar. Kailangan ninyo ng kaldero at kutsara. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: dog 50 big"
     en:
@@ -56,7 +56,7 @@ screens:
       en: "Tap with your fingers: slowly for light rain, fast for heavy rain."
       fil: "Tumapik gamit ang mga daliri: mabagal kung ambon, mabilis kung malakas ang ulan."
   - kind: look
-    scene: "home: child-clapping 28, drum 68"
+    scene: "home: drum 50 big"
     en:
       - Boom, boom, boom!
       - That is a *drum*.
@@ -65,7 +65,7 @@ screens:
       - "*Tambol* iyan."
     tip:
       en: Tap the pot with the spoon three times. Your child copies you.
-      fil: Tapikin ang kaldero gamit ang kutsara nang tatlong beses. Gagayahin ka ng bata.
+      fil: Paluin nang marahan ang kaldero gamit ang kutsara nang tatlong beses. Gagayahin ka ng bata.
   - kind: play
     scenes:
       - "plain: dog 50 big"
@@ -91,11 +91,11 @@ screens:
     right: 0
     pictures:
       - scene: "home: dog 50 big"
-        en: This is Miso the dog.
-        fil: Ito ang asong si Miso.
+        en: This is a dog.
+        fil: Aso ito.
       - scene: "home: cat 50 big"
         en: This is a cat.
-        fil: Ito ang pusa.
+        fil: Pusa ito.
   - kind: tap
     ask:
       en: "“Cock-a-doodle-doo!” What is that sound?"
@@ -103,14 +103,14 @@ screens:
     right: 1
     pictures:
       - scene: "home: dog 50 big"
-        en: This is Miso the dog.
-        fil: Ito ang asong si Miso.
+        en: This is a dog.
+        fil: Aso ito.
       - scene: "day: rooster 50 big"
         en: This is a rooster.
-        fil: Ito ang tandang.
+        fil: Tandang ito.
       - scene: "home: cat 50 big"
         en: This is a cat.
-        fil: Ito ang pusa.
+        fil: Pusa ito.
   - kind: tap
     ask:
       en: Boom, boom, boom! What is that sound?
@@ -119,13 +119,13 @@ screens:
     pictures:
       - scene: "home: cat 50 big"
         en: This is a cat.
-        fil: Ito ang pusa.
+        fil: Pusa ito.
       - scene: "rainy: tree 50"
         en: This is the rain.
-        fil: Ito ang ulan.
+        fil: Ulan ito.
       - scene: "home: drum 50 big"
         en: This is a drum.
-        fil: Ito ang tambol.
+        fil: Tambol ito.
   - kind: tap
     ask:
       en: Pitter, patter, pitter, patter. What is that sound?
@@ -134,10 +134,10 @@ screens:
     pictures:
       - scene: "rainy: tree 50"
         en: This is the rain.
-        fil: Ito ang ulan.
+        fil: Ulan ito.
       - scene: "day: rooster 50 big"
         en: This is a rooster.
-        fil: Ito ang tandang.
+        fil: Tandang ito.
   - kind: play
     scenes:
       - "home: child-listening 50"
@@ -185,7 +185,7 @@ signs:
     - Napapangalanan ang isang bagay na naririnig ninyo, sa anumang wika
 after:
   en: If two of these come easily, go on to a new lesson. If not, stop and listen a few times during the day, and play again tomorrow. There are no marks.
-  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, huminto at makinig nang ilang beses sa buong araw, at maglaro ulit bukas. Walang marka rito.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, huminto at makinig nang ilang beses sa maghapon, at maglaro ulit bukas. Walang marka rito.
 author: mulat
 aiUse: drafted
 review:

@@ -1,7 +1,7 @@
 minutes: 10
 materials:
   en: Room to move
-  fil: Lugar na puwedeng gumalaw
+  fil: Maluwag na lugar para makagalaw
 about:
   en: Two tiny stories, a seed and a muddy dog, about what comes first, next and last.
   fil: Dalawang maikling kuwento, isang buto at isang asong maputik, tungkol sa kung ano ang una, sunod at huli.
@@ -10,7 +10,7 @@ screens:
     scene: "day: pot-seed 20, pot-sprout 50, flower-pot 80"
     tip:
       en: Sit together. You need room to move. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo. Kailangan ninyo ng lugar na puwedeng gumalaw. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo. Kailangan ninyo ng maluwag na lugar para makagalaw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: child 34, pot-seed 66"
     en:
@@ -28,7 +28,7 @@ screens:
       - "*Sunod*, diniligan niya ito."
     tip:
       en: "Hold up two fingers and say “next”. Ask: “Why does the seed need water?”"
-      fil: "Itaas ang dalawang daliri at sabihin ang “sunod”. Itanong: “Bakit kailangan ng buto ang tubig?”"
+      fil: "Itaas ang dalawang daliri at sabihin ang “sunod”. Itanong: “Bakit kailangan ng tubig ang buto?”"
   - kind: look
     scene: "day: child-waving 32, flower-pot 68"
     en:
@@ -50,8 +50,8 @@ screens:
       - "*Last*, open your arms like a flower."
     fil:
       - Maging buto tayo!
-      - "*Una*, bumaluktot nang maliit."
-      - "*Sunod*, umunat nang mataas."
+      - "*Una*, bumaluktot at magpaliit."
+      - "*Sunod*, tumayo at umunat pataas."
       - "*Huli*, ibuka ang mga braso na parang bulaklak."
     tip:
       en: Put the screen down and play. Do it two or three times, and let your child say “first, next, last” the last time.
@@ -85,6 +85,24 @@ screens:
     tip:
       en: "Tell the whole story together with three fingers: first, next, last."
       fil: "Sabay na ikuwento ang lahat gamit ang tatlong daliri: una, sunod, huli."
+  - kind: play
+    scenes:
+      - "day: dog-muddy 50 big"
+      - "home: dog-bath 50 big"
+      - "home: dog 50 big"
+    en:
+      - Be Miso!
+      - "*First*, play in the mud."
+      - "*Next*, wash and scrub."
+      - "*Last*, shake yourself dry."
+    fil:
+      - Maging Miso tayo!
+      - "*Una*, maglaro sa putik."
+      - "*Sunod*, maligo at magkuskos."
+      - "*Huli*, ipagpag ang tubig sa katawan."
+    tip:
+      en: Put the screen down and act it out, with pretend mud and pretend water. Then swap, and let your child tell you what to do first, next and last.
+      fil: Ibaba ang screen at iarte ito, gamit ang kunwaring putik at kunwaring tubig. Pagkatapos, magpalit kayo, at ang bata ang magsasabi kung ano ang una, sunod at huli.
   - kind: tap
     ask:
       en: What was Miso like first?
@@ -100,7 +118,7 @@ screens:
   - kind: tap
     ask:
       en: Miso is muddy. What happens next?
-      fil: Maputik si Miso. Ano ang sunod na mangyayari?
+      fil: Maputik si Miso. Ano ang susunod na mangyayari?
     right: 1
     pictures:
       - scene: "home: dog 50 big"
@@ -112,7 +130,7 @@ screens:
   - kind: tap
     ask:
       en: Think of Ana’s seed. What happens last?
-      fil: Isipin ang buto ni Ana. Ano ang huling mangyayari?
+      fil: Isipin ang buto ni Ana. Ano ang huling nangyari?
     right: 2
     pictures:
       - scene: "home: pot-seed 50 big"
@@ -142,14 +160,14 @@ screens:
       - What happens last?
       - You tell us!
     fil:
-      - Ano ang huling mangyayari?
+      - Ano ang huling nangyari?
       - Ikaw ang magsabi!
     then:
       en: "*Last*, Miso is clean."
       fil: "*Huli*, malinis na si Miso."
     tip:
       en: Wait, and count to five in your head. “Clean!” is a good answer. Say the whole sentence together.
-      fil: Maghintay, at magbilang ng lima sa isip. Magandang sagot ang “malinis!” Sabay ninyong sabihin ang buong pangungusap.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot ang “malinis!” Sabay ninyong sabihin ang buong pangungusap.
   - kind: done
     scene: "day: flower-pot 20, child-waving 46, dog 74 flip"
     en:

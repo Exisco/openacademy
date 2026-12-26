@@ -1,7 +1,7 @@
 minutes: 10
 materials:
   en: Room to move
-  fil: Lugar na puwedeng gumalaw
+  fil: Maluwag na lugar para makagalaw
 about:
   en: "Clap, jump, reach, look and listen: a moving game about hands, feet, arms, eyes and ears."
   fil: "Pumalakpak, tumalon, umabot, tumingin at makinig: isang larong may galaw tungkol sa kamay, paa, braso, mata at tainga."
@@ -10,7 +10,7 @@ screens:
     scene: "day: child-jumping 50"
     tip:
       en: Stand up together, with room to move. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Tumayo kayo sa lugar na puwedeng gumalaw. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Tumayo kayo sa maluwag na lugar para makagalaw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: child-clapping 50"
     en:
@@ -40,7 +40,7 @@ screens:
       - My arms can reach up.
     fil:
       - Ito ang mga *braso* ko.
-      - Kayang umabot sa itaas ng mga braso ko.
+      - Kayang umabot ng mga braso ko sa itaas.
     tip:
       en: Stretch up high together. Then put your arms around each other.
       fil: Sabay na iunat ang mga braso pataas. Pagkatapos, magyakapan kayo.
@@ -98,7 +98,7 @@ screens:
     pictures:
       - scene: "plain: child-reaching 50 big"
         en: My arms can reach up.
-        fil: Kayang umabot sa itaas ng mga braso ko.
+        fil: Kayang umabot ng mga braso ko sa itaas.
       - scene: "plain: child-clapping 50 big"
         en: My hands can clap.
         fil: Kayang pumalakpak ng mga kamay ko.
@@ -119,8 +119,8 @@ screens:
         fil: Nakaririnig ang mga tainga ko.
   - kind: tap
     ask:
-      en: Who is looking for something?
-      fil: Sino ang may hinahanap ng tingin?
+      en: Who is looking far away?
+      fil: Sino ang tumitingin sa malayo?
     right: 0
     pictures:
       - scene: "plain: child-looking 50 big"
@@ -154,7 +154,7 @@ screens:
       fil: Kayang pumalakpak ng mga *kamay* ko.
     tip:
       en: "Wave, wash, draw, hold: there are many good answers. Say your child’s answer back as a whole sentence."
-      fil: "Kumaway, maghugas, magguhit, humawak: maraming magandang sagot. Ulitin ang sagot ng bata bilang buong pangungusap."
+      fil: "Kumaway, maghugas, gumuhit, humawak: maraming magandang sagot. Ulitin ang sagot ng bata bilang buong pangungusap."
   - kind: done
     scene: "day: child-jumping 34, child-reaching 68"
     en:

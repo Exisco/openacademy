@@ -10,7 +10,7 @@ screens:
     scene: "day: child-waving 32, kite 62 50"
     tip:
       en: Sit close, where you can see each other’s faces. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo at siguraduhing nakikita ninyo ang mukha ng isa’t isa. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo at siguraduhing nakikita ninyo ang mukha ng isa’t isa. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "day: child-waving 32, kite 62 50"
     en:
@@ -141,7 +141,7 @@ screens:
       fil: "*Galit* si Ana."
     tip:
       en: Wait, and count to five in your head. If your child makes the face, name it and say the sentence together.
-      fil: Maghintay, at magbilang ng lima sa isip. Kung ginaya lang ng bata ang mukha, pangalanan ito at sabay ninyong sabihin ang pangungusap.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Kung ginaya lang ng bata ang mukha, pangalanan ito at sabay ninyong sabihin ang pangungusap.
   - kind: say
     scene: "day: child 50"
     en:
@@ -151,8 +151,8 @@ screens:
       - Ano ang nararamdaman mo ngayon?
       - Ikaw ang magsabi!
     then:
-      en: "You can say: “I feel *happy*.”"
-      fil: "Puwede mong sabihin: “*Masaya* ako.”"
+      en: "You can say: “I feel *happy*,” “I feel *sad*,” or another feeling."
+      fil: "Puwede mong sabihin: “*Masaya* ako,” “*Malungkot* ako,” o iba pang damdamin."
     tip:
       en: Every answer is right. Say how you feel too, and why.
       fil: Tama ang bawat sagot. Sabihin mo rin ang nararamdaman mo, at kung bakit.
@@ -161,11 +161,11 @@ screens:
     en:
       - You know four feelings!
       - When a feeling is big, breathe slowly.
-      - Tell someone how you feel.
+      - Tell a grown-up you trust how you feel.
     fil:
       - Alam mo na ang apat na damdamin!
       - Kapag matindi ang nararamdaman mo, huminga nang dahan-dahan.
-      - Sabihin sa iba ang nararamdaman mo.
+      - Sabihin ang nararamdaman mo sa nakatatandang pinagkakatiwalaan mo.
 signs:
   en:
     - Makes a face that fits the feeling
@@ -177,7 +177,7 @@ signs:
     - Napapangalanan ang isang damdamin, sa anumang wika
 after:
   en: "If two of these come easily, go on to a new lesson. If not, name feelings during the day: “You look happy!” Then play again tomorrow. There are no marks."
-  fil: "Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga damdamin sa buong araw: “Mukhang masaya ka!” Pagkatapos, maglaro ulit bukas. Walang marka rito."
+  fil: "Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang mga damdamin sa maghapon: “Mukhang masaya ka!” Pagkatapos, maglaro ulit bukas. Walang marka rito."
 author: mulat
 aiUse: drafted
 review:

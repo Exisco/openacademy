@@ -152,6 +152,7 @@ const cast = {
   'child-umbrella': { en: 'a child under an umbrella', fil: 'isang batang nakapayong', art: `${child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l7 2', SKIN, 4))}${line('M16-30V-86', 2.4)}<path d="M-24-68C-20-98 40-98 48-68 40-74 30-74 24-68 18-74 6-74 0-68-6-74-16-74-24-68z" fill="${RED}"/>` },
   'child-hat': { en: 'a child wearing a sun hat', fil: 'isang batang may sombrero', art: `${child(armsDown, openSmile)}<path d="M-11-57C-11-72 11-72 11-57z" fill="${STEM}"/><path d="M-23-55q23-8 46 0-23 5-46 0z" fill="${STEM}"/>` },
   'child-watering': { en: 'a child with a watering can', fil: 'isang batang may pandilig', art: `${child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l12 7', SKIN, 4))}<path d="M20-33h16v15H20z" fill="${WATER}"/><path d="M36-22l14-10 3 4-17 13z" fill="${WATER}"/>${line('M20-30c-7 0-7 9 0 9')}${drop(56, -26)}${drop(51, -20)}${drop(60, -17)}` },
+  'child-petting': { en: 'a child stroking softly', fil: 'isang batang humahaplos nang marahan', art: child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l22 1', SKIN, 4)) },
   'child-feeding': { en: 'a child holding out a bowl of food', fil: 'isang batang may hawak na mangkok ng pagkain', art: `${child(limb('M-9-33l4 7', SKIN, 4) + limb('M9-33l8 7', SKIN, 4))}<g transform="translate(17 -20) scale(.65)">${bowl(MUD)}</g>` },
   'face-happy': { en: 'a happy face', fil: 'isang masayang mukha', art: face(openSmile) },
   'face-sad': { en: 'a sad face', fil: 'isang malungkot na mukha', art: face(`${sad}${drop(8, -45)}`) },

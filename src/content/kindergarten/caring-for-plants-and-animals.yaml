@@ -10,7 +10,7 @@ screens:
     scene: "day: flower-pot 30, dog 68"
     tip:
       en: Sit together. You need a plant to look at, a soft toy and a cup. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo. Kailangan ninyo ng halamang puwedeng tingnan, malambot na laruan at baso. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo. Kailangan ninyo ng halamang puwedeng tingnan, malambot na laruan at baso. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: child-sad 32, pot-wilted 66"
     en:
@@ -31,35 +31,35 @@ screens:
       - Diniligan ito ni Ana.
       - Naaarawan din ito.
     tip:
-      en: "Say: “Plants need water and sun.” Touch the soil of a real plant. Is it dry or wet?"
-      fil: "Sabihin: “Kailangan ng halaman ang tubig at araw.” Hawakan ang lupa ng isang totoong halaman. Tuyo ba o basa?"
+      en: "Say: “Plants need water and sun.” Touch the soil of a real plant. Is it dry or wet? Wash your hands with soap after."
+      fil: "Sabihin: “Kailangan ng halaman ng tubig at araw.” Hawakan ang lupa ng isang totoong halaman. Tuyo ba o basa? Maghugas ng kamay gamit ang sabon pagkatapos."
   - kind: look
     scene: "home: child-feeding 30, dog 68"
     en:
-      - Miso is hungry.
+      - Miso the dog is hungry.
       - Ana gives Miso *food*.
     fil:
-      - Nagugutom si Miso.
+      - Nagugutom ang asong si Miso.
       - Binigyan ni Ana si Miso ng *pagkain*.
     tip:
       en: "Ask: “What do you do when you are hungry?” Say: “Miso needs food and water, like us.”"
-      fil: "Itanong: “Ano ang ginagawa mo kapag nagugutom ka?” Sabihin: “Kailangan ni Miso ang pagkain at tubig, tulad natin.”"
+      fil: "Itanong: “Ano ang ginagawa mo kapag nagugutom ka?” Sabihin: “Kailangan ni Miso ng pagkain at tubig, tulad natin.”"
   - kind: look
-    scene: "home: child-calm 36, dog 62 flip"
+    scene: "home: child-petting 38, dog 62 flip"
     en:
       - We are *gentle* with Miso.
       - Miso feels safe.
     fil:
-      - "*Marahan* tayo kay Miso."
-      - Panatag si Miso.
+      - "*Marahan* nating hinahaplos si Miso."
+      - Hindi natatakot si Miso.
     tip:
-      en: "Stroke your child’s arm softly: “This is gentle.” Say: “We ask a grown-up before we touch a dog or a cat.”"
-      fil: "Haplusin nang marahan ang braso ng bata: “Ganito ang marahan.” Sabihin: “Magtanong muna sa nakatatanda bago humawak ng aso o pusa.”"
+      en: "Stroke your child’s arm softly: “This is gentle.” Say: “We ask a grown-up before we touch or feed a dog or a cat. We leave it alone while it eats.”"
+      fil: "Haplusin nang marahan ang braso ng bata: “Ganito ang marahan.” Sabihin: “Magtanong muna sa nakatatanda bago humawak o magpakain ng aso o pusa. Huwag itong gambalain habang kumakain.”"
   - kind: play
     scenes:
       - "day: child-watering 50 big"
       - "home: child-feeding 50 big"
-      - "home: dog 50 big"
+      - "home: child-petting 38, dog 62 flip"
     en:
       - Now you!
       - Give a plant some *water*.
@@ -69,7 +69,7 @@ screens:
       - Ikaw naman!
       - Bigyan ng *tubig* ang isang halaman.
       - Bigyan ng *pagkain* ang laruan mo.
-      - Maging *marahan* sa laruan mo.
+      - Haplusin nang *marahan* ang laruan mo.
     tip:
       en: Put the screen down and play. Half a cup of water is enough for a small plant. The toy is your child’s pet today.
       fil: Ibaba ang screen at maglaro. Sapat na ang kalahating baso ng tubig sa maliit na halaman. Ang laruan ang alaga ng bata ngayon.
@@ -131,10 +131,10 @@ screens:
       - Ikaw ang magsabi!
     then:
       en: The plant needs *water*.
-      fil: Kailangan ng halaman ang *tubig*.
+      fil: Kailangan ng halaman ng *tubig*.
     tip:
       en: Wait, and count to five in your head. If your child points to the cup, say the whole sentence and try it together.
-      fil: Maghintay, at magbilang ng lima sa isip. Kung itinuro lang ng bata ang baso, sabihin ang buong pangungusap at sabay ninyong ulitin.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Kung itinuro lang ng bata ang baso, sabihin ang buong pangungusap at sabay ninyong ulitin.
   - kind: say
     scene: "home: dog 36, bowl-food 62, bowl-water 82"
     en:
@@ -145,17 +145,17 @@ screens:
       - Ikaw ang magsabi!
     then:
       en: Miso needs *food* and *water*.
-      fil: Kailangan ni Miso ang *pagkain* at *tubig*.
+      fil: Kailangan ni Miso ng *pagkain* at *tubig*.
     tip:
       en: "One of the two is a good start. Then ask: “What else?” Love and play are good answers too."
       fil: "Magandang simula ang isa sa dalawa. Pagkatapos, itanong: “Ano pa?” Magandang sagot din ang pagmamahal at laro."
   - kind: done
     scene: "day: flower-pot 20, child-waving 46, dog 74 flip"
     en:
-      - You take good care of living things!
+      - You take good care of plants and animals!
       - Look at your plant again tomorrow.
     fil:
-      - Mahusay kang mag-alaga ng mga may buhay!
+      - Mahusay kang mag-alaga ng halaman at hayop!
       - Tingnan mo ulit ang halaman mo bukas.
 signs:
   en:

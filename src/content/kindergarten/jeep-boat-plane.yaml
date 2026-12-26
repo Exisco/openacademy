@@ -1,7 +1,7 @@
 minutes: 10
 materials:
   en: Room to move
-  fil: Lugar na puwedeng gumalaw
+  fil: Maluwag na lugar para makagalaw
 about:
   en: Ride a jeep, a tricycle, a boat and a plane, and find out which go on the road, on the water and in the sky.
   fil: Sumakay sa jeep, traysikel, bangka at eroplano, at alamin kung alin ang dumadaan sa kalsada, sa tubig at sa langit.
@@ -10,7 +10,7 @@ screens:
     scene: "road: jeep 50 8"
     tip:
       en: Sit together. You need room to move. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo. Kailangan ninyo ng lugar na puwedeng gumalaw. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo. Kailangan ninyo ng maluwag na lugar para makagalaw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "road: jeep 50 8"
     en:
@@ -63,7 +63,7 @@ screens:
     en:
       - Now you!
       - Drive like a *jeep*. Beep, beep!
-      - Row like a *boat*.
+      - Row like you are in a *boat*.
       - Fly like a *plane*.
     fil:
       - Ikaw naman!
@@ -134,7 +134,7 @@ screens:
       fil: Ito ang *eroplano*. Lumilipad ito sa langit.
     tip:
       en: Wait, and count to five in your head. Pointing up is a good start. Say the whole sentence together.
-      fil: Maghintay, at magbilang ng lima sa isip. Magandang simula ang pagturo sa itaas. Sabay ninyong sabihin ang buong pangungusap.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang simula ang pagturo sa itaas. Sabay ninyong sabihin ang buong pangungusap.
   - kind: say
     scene: "road: tricycle 50 8"
     en:
@@ -153,10 +153,12 @@ screens:
     scene: "road: child-waving 14, jeep 62 8"
     en:
       - You went on the road, on the water and in the sky!
-      - Look for a jeep or a tricycle outside.
+      - Look for a jeep or a tricycle with a grown-up.
+      - Hold hands and stay away from the road.
     fil:
-      - Nakarating ka sa kalsada, sa tubig at sa langit!
-      - Maghanap ng jeep o traysikel sa labas.
+      - Umandar ka sa kalsada, sumagwan sa tubig at lumipad sa langit!
+      - Maghanap ng jeep o traysikel kasama ang nakatatanda.
+      - Humawak sa kamay niya at lumayo sa kalsada.
 signs:
   en:
     - Moves like a jeep, a boat or a plane

@@ -10,7 +10,7 @@ screens:
     scene: "day: chick 20 big, chick 50 big, chick 80 big"
     tip:
       en: Sit together, with three spoons close by. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo, at ihanda ang tatlong kutsara. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      fil: Magtabi kayo, at ihanda ang tatlong kutsara. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "day: chick 50 big"
     en:
@@ -41,7 +41,7 @@ screens:
       - "*Tatlong* sisiw."
     tip:
       en: "The last number you say is how many there are. Say it again slowly: “Three. Three chicks.”"
-      fil: "Ang huling bilang na sinabi ang nagsasabi kung ilan lahat. Ulitin nang dahan-dahan: “Tatlo. Tatlong sisiw.”"
+      fil: "Ang huling bilang na binanggit ninyo ang sagot kung ilan ang lahat. Ulitin nang dahan-dahan: “Tatlo. Tatlong sisiw.”"
   - kind: play
     scenes:
       - "home: mango 50 big"
@@ -118,7 +118,7 @@ screens:
       fil: Isa, dalawa, tatlo. *Tatlong* mangga.
     tip:
       en: Wait, and let your child touch and count. If one is counted twice, count again together, slowly.
-      fil: Maghintay, at hayaang ituro at bilangin ng bata. Kung may nabilang nang dalawang beses, magbilang ulit kayo nang dahan-dahan.
+      fil: Maghintay, at hayaang hawakan at bilangin ng bata ang bawat isa. Kung may nabilang nang dalawang beses, magbilang ulit kayo nang dahan-dahan.
   - kind: say
     scene: "day: ball 34 big, ball 66 big"
     en:
@@ -137,11 +137,11 @@ screens:
     scene: "day: chick 18, chick 38, chick 58, child-waving 84"
     en:
       - You counted to three!
-      - Now find three leaves.
+      - Now find three leaves with a grown-up.
       - Count them one by one.
     fil:
       - Nakabilang ka hanggang tatlo!
-      - Humanap naman ng tatlong dahon.
+      - Humanap naman ng tatlong dahon kasama ang nakatatanda.
       - Bilangin ang mga ito, isa-isa.
 signs:
   en:
@@ -154,7 +154,7 @@ signs:
     - Nakabibilang hanggang tatlo, isang bilang sa bawat bagay
 after:
   en: If two of these come easily, go on to a new lesson. If not, count stairs, spoons and slippers during the day, and play again tomorrow. There are no marks.
-  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang ng baitang, kutsara at tsinelas sa buong araw, at maglaro ulit bukas. Walang marka rito.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang ng baitang, kutsara at tsinelas paminsan-minsan sa maghapon, at maglaro ulit bukas. Walang marka rito.
 author: mulat
 aiUse: drafted
 review:

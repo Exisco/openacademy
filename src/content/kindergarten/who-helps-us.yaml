@@ -1,7 +1,7 @@
 minutes: 10
 materials:
-  en: A soft toy
-  fil: Malambot na laruan
+  en: A soft toy, or a rolled-up towel or shirt
+  fil: Malambot na laruan, o nakarolyong tuwalya o damit
 about:
   en: Meet a nurse, a firefighter, a farmer and a teacher, and play at helping people.
   fil: Kilalanin ang nars, bumbero, magsasaka at guro, at maglaro ng pagtulong sa iba.
@@ -9,8 +9,8 @@ screens:
   - kind: cover
     scene: "day: nurse 22, firefighter 50, farmer 78"
     tip:
-      en: Sit together, with a soft toy close by. It takes about 10 minutes, and half of it is play away from the screen.
-      fil: Magtabi kayo, at ihanda ang isang malambot na laruan. Mga 10 minuto ito, at kalahati nito ay laro na malayo sa screen.
+      en: Sit together, with a soft toy or a rolled-up towel close by. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang isang malambot na laruan o nakarolyong tuwalya. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
   - kind: look
     scene: "home: nurse 36, child-sad 66"
     en:
@@ -31,7 +31,7 @@ screens:
       - Ito ang *bumbero*.
       - Pinapatay ng bumbero ang sunog.
     tip:
-      en: "Say: “If you see a fire, go far from it and tell a grown-up.” Practise it once together."
+      en: "Say: “If you see a fire, go far from it and tell a grown-up.” Practice it once together."
       fil: "Sabihin: “Kapag may nakita kang apoy, lumayo ka at magsabi sa nakatatanda.” Subukan ninyo itong gawin nang isang beses."
   - kind: look
     scene: "day: farmer 34, pot-sprout 56, flower-pot 78"
@@ -63,16 +63,16 @@ screens:
     en:
       - Let’s pretend!
       - Be a *nurse*. Take care of your toy.
-      - Be a *firefighter*. Put out the fire.
+      - Be a *firefighter*. Put out the pretend fire.
       - Be a *farmer*. Plant some rice.
     fil:
       - Magkunwari tayo!
       - Maging *nars*. Alagaan ang laruan mo.
-      - Maging *bumbero*. Patayin ang sunog.
+      - Maging *bumbero*. Patayin ang kunwaring sunog.
       - Maging *magsasaka*. Magtanim ng palay.
     tip:
-      en: Put the screen down and play. You are the one who needs help, and your child is the helper. Then swap.
-      fil: Ibaba ang screen at maglaro. Ikaw ang nangangailangan ng tulong, at ang bata ang tutulong. Pagkatapos, magpalit kayo.
+      en: "Put the screen down and play. You are the one who needs help, and your child is the helper. Then swap. Let your child be a teacher too, and teach the toy a song. Use no real flame, and say: “If a fire is real, go far from it and tell a grown-up.”"
+      fil: "Ibaba ang screen at maglaro. Ikaw ang nangangailangan ng tulong, at ang bata ang tutulong. Pagkatapos, magpalit kayo. Hayaan ding maging guro ang bata, at turuan ng kanta ang laruan. Huwag gumamit ng totoong apoy, at sabihin: “Kapag totoo ang apoy, lumayo ka at magsabi sa nakatatanda.”"
   - kind: tap
     right: 1
     pictures:
@@ -137,7 +137,7 @@ screens:
       fil: Ito ang *guro*.
     tip:
       en: Wait, and count to five in your head. “She helps us learn” is a good answer too.
-      fil: Maghintay, at magbilang ng lima sa isip. Magandang sagot din ang “Tinutulungan niya tayong matuto.”
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot din ang “Tinutulungan niya tayong matuto.”
   - kind: say
     scene: "home: woman 38, child 62"
     en:
