@@ -1,6 +1,10 @@
 // Draws a lesson's Short: a puzzle with two cards, 720 by 1280. `npm run video -- short` joins this, a puzzle from this folder and the lesson's LOOK,
 // and Khan Explainer renders it. `g`, `seg` and `scene` are Khan Explainer's.
-// Everything is centered on x 360. From the cards down it stays inside x 100..620 and y 250..1010, clear of YouTube's buttons and title.
+// YouTube draws its buttons over the right edge and the channel name and title over the bottom. Google's guide for upright videos keeps
+// 288 pixels free at the top, 672 at the bottom, 48 on the left and 192 on the right of 1080 by 1920 (https://support.google.com/google-ads/answer/9128498).
+// Here that leaves x 32..592 and y 192..832, so everything is centered on MIDDLE. Only Mulat's bubble goes lower, to y 925: the guide's
+// bottom also has room for an advert's button, which a lesson's Short doesn't have.
+const MIDDLE = 312;
 const INK = '#08286e', BLUE = '#0b4fd9', RED = '#c8102e', GREEN = '#1c8a4a';
 const SITE_GREEN = '#08714a';   // the site's green, for the name button and the countdown. A is blue and B is red, as on the thumbnails
 
@@ -16,7 +20,7 @@ window.frame = (t) => paint(Math.max(t, .301));
 /** Grows a little too far, then settles. */
 const pop = (p) => p <= 0 ? 0 : p >= 1 ? 1 : 1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2;
 /** Words centered on x. They shrink to fit `most`. */
-function text(words, x, y, size, color, most = 640) {
+function text(words, x, y, size, color, most = 540) {
   g.font = `${size}px Short`;
   g.font = `${size * Math.min(1, most / g.measureText(words).width)}px Short`;
   g.textAlign = 'center'; g.fillStyle = color; g.fillText(words, x, y); g.textAlign = 'left';
@@ -62,8 +66,8 @@ function says(words, color = INK, ring = -1) {
 function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remember }) {
   const board = (forA, forB, ...bubble) => {
     g.fillStyle = LOOK.back; g.fillRect(0, 0, 720, 1280);
-    text(question, 360, 214, 78, LOOK.text);
-    g.save(); g.translate(360, 256); g.scale(.93, .93); g.translate(-320, -250);   // cards and bubble are drawn around x 320
+    text(question, MIDDLE, 244, 72, LOOK.text);
+    g.save(); g.translate(MIDDLE, 276); g.scale(.86, .86); g.translate(-320, -250);   // cards and bubble are drawn around x 320
     choice('A', 250, a, BLUE, forA); choice('B', 556, b, RED, forB);
     says(...bubble);
     g.restore();
@@ -82,12 +86,12 @@ function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remem
       { say: tip, draw: () => board(...done(1, 1), remember) },
       { say: `Find the full lesson on ${LOOK.siteSpoken}.`, draw: (p) => {
         g.fillStyle = LOOK.back; g.fillRect(0, 0, 720, 1280);
-        face(360, 400, 190 * pop(seg(p, 0, .2)));
+        face(MIDDLE, 330, 132 * pop(seg(p, 0, .2)));
         const words = LOOK.title.split(' '), half = Math.ceil(words.length / 2);
-        if (LOOK.title.length <= 20) text(LOOK.title, 360, 700, 70, LOOK.text);
-        else { text(words.slice(0, half).join(' '), 360, 645, 62, LOOK.text); text(words.slice(half).join(' '), 360, 712, 62, LOOK.text); }
-        text(LOOK.lesson, 360, 762, 40, LOOK.text);
-        card(105, 815, 510, 120, 60, SITE_GREEN); text(LOOK.site, 360, 895, 62, '#fff', 430);
+        if (LOOK.title.length <= 20) text(LOOK.title, MIDDLE, 570, 66, LOOK.text);
+        else { text(words.slice(0, half).join(' '), MIDDLE, 522, 58, LOOK.text); text(words.slice(half).join(' '), MIDDLE, 584, 58, LOOK.text); }
+        text(LOOK.lesson, MIDDLE, 648, 38, LOOK.text);
+        card(MIDDLE - 240, 700, 480, 112, 56, SITE_GREEN); text(LOOK.site, MIDDLE, 775, 58, '#fff', 420);
       } },
     ],
   });
