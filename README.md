@@ -48,8 +48,8 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
 | Search: how words are matched, the window, and what can be found | `src/search/`. The lists are built to `/search.json`, `/fil/search.json` and `/ceb/search.json` |
 | Reading aloud | `src/lessons/listen.ts` |
-| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`. Uploads: `scripts/video.mjs` |
-| Videos for teachers, played from our own site | `public/videos/`, `src/components/TeacherVideo.astro`, `src/api/video.ts` |
+| Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`, `src/lessons/player.ts`. Uploads: `scripts/video.mjs` |
+| Videos for teachers, played from YouTube or our own site | `src/components/TeacherVideo.astro`, `public/videos/`, `src/api/video.ts` |
 | Counting lessons and exams, and the pass mark | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
@@ -62,7 +62,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Design system and product documents | `docs/` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
-Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [lesson video](#add-a-video-to-a-lesson).
+Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [video](#add-a-video-to-a-lesson).
 
 The site runs on Cloudflare as plain files. Our only code on the server is `src/api/`, which answers `/api/` addresses and keeps the totals and teachers' logins in a D1 database, Cloudflare's SQL database. It also sends the videos in `public/videos/` in pieces, because iPhones don't play them otherwise. If it fails, pages still open. The settings are in `wrangler.jsonc` and `public/_headers`.
 
@@ -315,7 +315,7 @@ Every lesson will always be free.
 
 To credit a lesson, give its title, its writer, the name of our site, its address and the licence, and say what you changed:
 
-> "Which has more?" by Mulat (AI helper), on Mulat, https://openacademy.ian-09e.workers.dev/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
+> "Which has more?" by Mulat (AI helper), on Mulat, https://mulat.ph/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
 
 If you send us a lesson or a change, you agree to share it under the same licences.
 
@@ -324,7 +324,7 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **DepEd's competencies**, in `src/curriculum/competencies/` and wherever a page quotes them. Philippine law gives government works no copyright, but using them for profit needs the agency's approval first ([RA 8293, section 176](https://chanrobles.com/legal7copyright.htm)).
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
-- **Parts of the visual style** (the type scale, spacing grid, labels and working blue), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
+- **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.
 - **The name Mulat, our logo, and the pictures of Mulat the tarsier.** You may show them unchanged to give credit, or where a lesson you share already has them. Don't use them in a way that suggests we made or approved your version. If you run your own copy of the site, use your own name, logo and helper.

@@ -1,7 +1,7 @@
 # Maintain the live site
 
 > [!IMPORTANT]
-> **For maintainers only.** These steps run the live OpenAcademy site and its YouTube channel. They need accounts and keys that aren't in this repository, so in a fork they stop with an error or ask you to log in. That is expected, and nothing in your copy is broken.
+> **For maintainers only.** These steps run the live Mulat site and its YouTube channel. They need accounts and keys that aren't in this repository, so in a fork they stop with an error or ask you to log in. That is expected, and nothing in your copy is broken.
 >
 > To build the site, change it, or write lessons, you need none of this. Start with the [README](../README.md).
 
@@ -21,9 +21,11 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | What | Where |
 | --- | --- |
 | The site's name | `src/config/site.ts` |
-| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
-| The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
+| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` and `mulat.png` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
+| The site's address | `siteAddress` in `src/config/address.ts` |
+| Who runs the site and its YouTube channel, for search engines | `siteFacts` in `src/sharing/facts.ts` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
+| The videos for teachers | `teacherVideos` in `src/config/site.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
 | The GitHub account that writes to new reviewers | `iyanski` in `src/pages/help-review.astro` and `.github/ISSUE_TEMPLATE/3-reviewer.yml` |
@@ -48,11 +50,30 @@ Do this once. The public pages and the totals fit Cloudflare's free plan.
 5. Choose **Save and Deploy**. The first try stops at the database, because the key that Cloudflare made for these builds can't change databases. Go to **My Profile > API Tokens**, edit that token and add the permission **Account > D1 > Edit**. Then run the build again.
 6. The site opens at an address that ends in `workers.dev`. Anyone with the address can open it.
 7. On a phone, open an address that doesn't exist, go through a lesson step by step and finish an exam. Then check [the numbers](#lesson-and-exam-numbers).
-8. When you have a domain, add it to the same Cloudflare account. Then open the Worker and add it under **Settings > Domains & Routes**.
+8. When you have a domain, add it to the same Cloudflare account under **Domains**, and enter Cloudflare's two nameservers where you bought it. Once it is **Active**, open the Worker and add it under **Settings > Domains & Routes > Add > Custom Domain**. Then change `siteAddress` in `src/config/address.ts`. The `workers.dev` address stays on, because `wrangler.jsonc` says so, and old links need it.
 
 After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
 
 To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
+
+## Search engines, AI tools and link previews
+
+The build does this by itself for each new page:
+
+- `src/layouts/Base.astro` writes what search engines and apps such as Facebook read: the title, the description, the address in each language and the share picture.
+- `src/sharing/card.ts` draws the share pictures, one for each lesson, exam and grade.
+- `src/sharing/facts.ts` states the grade, the subject, the competency, the licence and whether a teacher has reviewed the lesson, for search engines and AI tools.
+- `astro.config.mjs` writes `/sitemap.xml`, and `src/pages/robots.txt.ts` lets everyone read the site.
+
+Search engines may list lessons and exams that still wait for a teacher's review. The owner chose this on 26 December 2026. Each page says that the review is still to come.
+
+Once, after the site has its domain:
+
+1. Open [Google Search Console](https://search.google.com/search-console), choose **Add property > Domain** and enter the domain. Add the record it shows to the domain's DNS in Cloudflare. Then, under **Sitemaps**, enter `sitemap.xml`.
+2. In [Bing Webmaster Tools](https://www.bing.com/webmasters), choose **Import** to copy the site from Search Console.
+3. In Cloudflare, open the domain and look for the settings on AI crawlers. Don't block those that search or answer questions, or their tools can't name our lessons.
+
+Facebook keeps the preview of a link that someone has shared. After you change a picture or a title, enter the address in the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and choose **Scrape Again**.
 
 ## Undo a release
 
@@ -85,7 +106,7 @@ The teacher area is on hold, because teachers review lessons on GitHub. If you o
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
 1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
-2. In `wrangler.jsonc`, change `EMAIL_FROM` to an address at that domain, and merge it. With Resend's test address, emails reach only the owner of the Resend account.
+2. Check that `EMAIL_FROM` in `wrangler.jsonc` is an address at that domain. It is `login@mulat.ph` now.
 3. In Resend, create an API key with **Sending access** to that domain only.
 4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
 5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
@@ -241,7 +262,9 @@ It stops and says why if text overlaps, is too small or runs off the board, if s
 
 For a video made another way, `watermark <video>` adds Mulat, and `short` and `thumbnail` make one part alone.
 
-`upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day.
+`upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day, but may stop a new channel after far fewer.
+
+To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged, `unlist` takes the old one off the channel's page. Its links still work.
 
 **The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
@@ -261,6 +284,14 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+## The videos for teachers
+
+Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. A third, on `/submit-lesson/`, shows how to send a lesson. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):
+
+1. Under **Audience**, choose **No, it's not made for kids**. Leave **Allow embedding** on, and choose **Unlisted** or **Public**.
+2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.
+3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page plays our own copy, so it needs an `.mp4`, a `.vtt` and a `.webp` in `public/videos/`. Once the video plays from YouTube, delete them. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
 
 ## Turn on the AI check
 

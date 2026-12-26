@@ -6,7 +6,7 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
-youtube: "5FOlLHt7qUM"
+youtube: "xC_OBMco3fk"
 short: "KRy8Ampwt-w"
 ---
 

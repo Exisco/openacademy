@@ -1,8 +1,9 @@
 ---
 /** Foot of every page: the name, a number block for each open grade, and the links for teachers and about the project. */
 import { speak } from '../config/language';
-import { site } from '../config/site';
+import { repository, site } from '../config/site';
 import { levels } from '../curriculum/levels';
+import { channelId } from '../lessons/video-upload';
 import { gradeColours } from './subject-looks';
 
 const { language, to, say } = speak(Astro.url);
@@ -11,22 +12,31 @@ const words = say({
     links: 'More on this site', grades: 'Grades', teachers: 'For teachers', about: 'About',
     who: 'is an independent, volunteer-built, non-profit project. It is not a government website.',
     submit: 'Submit a lesson', checked: 'How lessons are checked', help: 'How to help',
-    project: `About ${site.name}`, people: 'Who writes and reviews the lessons', count: 'What we count', privacy: 'Privacy notice',
-    icons: 'Icons follow Lucide (ISC licence).',
+    project: `About ${site.name}`, people: 'Who writes and reviews the lessons', youtube: `${site.name} on YouTube`, count: 'What we count', privacy: 'Privacy notice',
+    licences: 'Licences',
+    lessons: 'Lessons and exams are free to copy, print, translate and change under', terms: 'Give credit, share your version under the same licence, and never sell them.',
+    code: 'The code is under the', codeName: 'MIT licence', others: 'Neither covers the name Mulat, our logo, the pictures of Mulat or the videos.', all: 'See all the details',
+    credits: 'Fonts: Andika, Figtree, Grandstander, Inter and JetBrains Mono (SIL Open Font License). Icons follow Lucide (ISC licence).',
   },
   fil: {
     links: 'Iba pa sa website na ito', grades: 'Mga grade', teachers: 'Para sa mga guro', about: 'Tungkol sa amin',
     who: 'ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno.',
     submit: 'Magpadala ng aralin', checked: 'Paano sinusuri ang mga aralin', help: 'Paano tumulong',
-    project: `Tungkol sa ${site.name}`, people: 'Sino ang sumusulat at sumusuri ng mga aralin', count: 'Ano ang binibilang namin', privacy: 'Abiso sa privacy (sa Ingles)',
-    icons: 'Batay sa Lucide (lisensiyang ISC) ang mga icon.',
+    project: `Tungkol sa ${site.name}`, people: 'Sino ang sumusulat at sumusuri ng mga aralin', youtube: `${site.name} sa YouTube`, count: 'Ano ang binibilang namin', privacy: 'Abiso sa privacy (sa Ingles)',
+    licences: 'Mga lisensiya',
+    lessons: 'Libreng kopyahin, i-print, isalin at baguhin ang mga aralin at pagsusulit sa ilalim ng', terms: 'Magbigay ng pagkilala, ibahagi ang iyong bersiyon sa parehong lisensiya, at huwag itong ibenta.',
+    code: 'Ang code ay nasa ilalim ng', codeName: 'lisensiyang MIT', others: 'Hindi sakop ng dalawang ito ang pangalang Mulat, ang aming logo, ang mga larawan ni Mulat at ang mga video.', all: 'Tingnan ang lahat ng detalye (sa Ingles)',
+    credits: 'Mga font: Andika, Figtree, Grandstander, Inter at JetBrains Mono (SIL Open Font License). Batay sa Lucide (lisensiyang ISC) ang mga icon.',
   },
   ceb: {
     links: 'Uban pa niining website', grades: 'Mga grade', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo',
     who: 'usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno.',
     submit: 'Pagpadala og leksyon', checked: 'Giunsa pagsusi ang mga leksyon', help: 'Giunsa pagtabang',
-    project: `Mahitungod sa ${site.name}`, people: 'Kinsa ang nagsulat ug nagsusi sa mga leksyon', count: 'Unsa ang among giihap', privacy: 'Pahibalo sa privacy (sa Iningles)',
-    icons: 'Gibase sa Lucide (lisensya nga ISC) ang mga icon.',
+    project: `Mahitungod sa ${site.name}`, people: 'Kinsa ang nagsulat ug nagsusi sa mga leksyon', youtube: `${site.name} sa YouTube`, count: 'Unsa ang among giihap', privacy: 'Pahibalo sa privacy (sa Iningles)',
+    licences: 'Mga lisensya',
+    lessons: 'Libre nga kopyahon, i-print, hubaron ug usbon ang mga leksyon ug pasulit ubos sa', terms: 'Hatagi og pag-ila ang nagsulat, ipaambit ang imong bersyon ubos sa samang lisensya, ug ayaw kini ibaligya.',
+    code: 'Ang code ubos sa', codeName: 'lisensya nga MIT', others: 'Dili sakop niining duha ang ngalan nga Mulat, ang among logo, ang mga hulagway ni Mulat ug ang mga video.', all: 'Tan-awa ang tanang detalye (sa Iningles)',
+    credits: 'Mga font: Andika, Figtree, Grandstander, Inter ug JetBrains Mono (SIL Open Font License). Gibase sa Lucide (lisensya nga ISC) ang mga icon.',
   },
 });
 const grades = levels.filter((level) => level.open);
@@ -40,9 +50,16 @@ const groups = [
     <div class="foot-name">
       <p class="flex items-center gap-3">
         <img src="/favicon.svg" width="44" height="44" alt="" />
-        <strong class="site-name">{site.name}</strong>
+        <strong class="site-name">{site.name} <small lang="en">{site.by}</small></strong>
       </p>
       <p class="mt-4 max-w-[38ch]">{language !== 'en' && 'Ang '}<strong class="font-semibold">{site.name}</strong> {words.who}</p>
+      <ul class="foot-social">
+        <li>
+          <a href={`https://www.youtube.com/channel/${channelId}`} aria-label={words.youtube} title={words.youtube}>
+            <svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M6 .7C13 0 21 0 28 .7c3 .3 5 2.300 5.300 5.300.4 4 .4 8 0 12-.3 3-2.300 5-5.300 5.300-7 .7-15 .7-22 0C3 23 1 21 .7 18c-.4-4-.4-8 0-12C1 3 3 1 6 .7zM13.700 6.900v10.200l8.800-5.100z" /></svg>
+          </a>
+        </li>
+      </ul>
     </div>
     <nav class="foot-links" aria-label={words.links}>
       <div>
@@ -60,7 +77,12 @@ const groups = [
         </div>
       ))}
     </nav>
-    <p class="foot-icons">{words.icons}</p>
+    <section class="foot-licences" aria-labelledby="licences">
+      <h2 id="licences">{words.licences}</h2>
+      <p>{words.lessons} <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. {words.terms}</p>
+      <p>{words.code} <a href={`${repository}/blob/main/LICENSE`}>{words.codeName}</a>. {words.others} <a href={`${repository}#share-and-reuse`}>{words.all}</a></p>
+      <p>{words.credits}</p>
+    </section>
     <svg class="foot-school" viewBox="0 0 300 84" aria-hidden="true">
       <path d="M92 83V42h116v41M84 43l22-20h88l22 20zM138 83V58h24v25M150 58v25M104 52h22v17h-22zM115 52v17M104 60h22M174 52h22v17h-22zM185 52v17M174 60h22M150 23V3M150 4c7-3 11 3 19 0v11c-8 3-12-3-19 0" />
       <path d="M40 83c1-17 0-30 6-44M46 39c-8-9-19-8-25 1M46 39c-11-2-19 5-19 15M46 39c-2-11 5-18 15-17M46 39c10-4 19 1 21 10M46 39c5 3 8 9 7 16M262 83V62M262 64c-16 1-20-13-11-19-2-13 17-18 22-7 13 0 15 17 4 20-2 5-9 7-15 6M225 83V72M241 83V72M221 73h24M2 83h296" />

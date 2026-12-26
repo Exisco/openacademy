@@ -4,6 +4,7 @@
  * scripts/reviews.mjs is for the daily run, and scripts/approvals.mjs checks and announces its work.
  */
 import { parse, parseDocument } from 'yaml';
+import { siteAddress } from '../config/address.ts';
 import type { Helped } from '../contributors/format.ts';
 import type { PlannedLesson } from '../curriculum/catalogue.ts';
 import { approvesInComment, pathOf, readForm, type Reviewer } from './approvals.ts';
@@ -79,7 +80,7 @@ export const writerAsked = '<!-- writer asked -->';
  * The report itself stays out of the box for their AI: it is a stranger's text, and they should read it first.
  */
 export const askWriter = ({ login, plan, stop }: { login: string; plan: PlannedLesson; stop: boolean }) => {
-  const page = `https://openacademy.ian-09e.workers.dev/lessons/${plan.id}/`;
+  const page = `${siteAddress}/lessons/${plan.id}/`;
   return `@${login}, this is about [the lesson you wrote](${page}). Does the correction above make sense to you? Tell us here what to change, or why it should stay as it is. ${stop ? 'It may be about safety, so we go on with it right away.' : `We wait ${daysForWriter} days for you, and then go on without your answer.`} A person on our team reads every correction before it goes on the site.
 
 Tungkol ito sa [araling isinulat mo](${page.replace('/lessons/', '/fil/lessons/')}). May katuwiran ba para sa iyo ang pagtatama sa itaas? Sabihin mo rito kung ano ang babaguhin, o kung bakit dapat itong manatili. ${stop ? 'Maaaring tungkol ito sa kaligtasan, kaya itutuloy na namin ito agad.' : `Maghihintay kami nang ${daysForWriter} araw sa sagot mo, at pagkatapos ay itutuloy na namin ito.`} Babasahin ng isang tao sa aming team ang bawat pagtatama bago ito ilagay sa site.

@@ -50,9 +50,10 @@ Teachers' AI-assisted lessons currently stay in their own files. The DepEd LR Po
 
 ## Brand Commitments
 
-- Name: **Mulat** (chosen by the user on 26 Dec 2026; replaces "OpenAcademy" and the PRD's working name "Open Lesson Library PH"). It is Tagalog for open-eyed, and so for awake and aware. The AI helper has the same name, so a credit always says "Mulat, our AI helper", and never "Mulat" alone. In Filipino and Cebuano, "si Mulat" is the helper and "ang Mulat" is the site. The About page tells the story. The repository, Worker, database and live address keep the name `openacademy`.
+- Name: **Mulat** (chosen by the user on 26 Dec 2026; replaces "OpenAcademy" and the PRD's working name "Open Lesson Library PH"). It is Tagalog for open-eyed, and so for awake and aware. The AI helper has the same name, so a credit always says "Mulat, our AI helper", and never "Mulat" alone. In Filipino and Cebuano, "si Mulat" is the helper and "ang Mulat" is the site. The About page tells the story. The site's address is mulat.ph. The repository, Worker, database and first address keep the name `openacademy`.
 - No sponsor branding or advertising inside lessons; supporters are acknowledged on an About page only.
-- The site looks like a Filipino school, in our own style: Ian chose this on 26 Dec 2026, and `DESIGN.md` describes it. The type scale, spacing grid, labels and working blue still come from the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles), chosen on 6 Dec 2026; the README credits them. Mulat keeps its own name and wordmark and never presents itself as BetterGov or as a government site.
+- The site looks like a Filipino school, in our own style: Ian chose this on 26 Dec 2026, and `DESIGN.md` describes it. The type scale, spacing grid and labels still come from the BETTERGOV.PH National Design Guidelines (https://bettergov.ph/design/styles), chosen on 6 Dec 2026; the README credits them. Mulat keeps its own name and never presents itself as a government site.
+- Mulat is a project by BetterGov (Ian, 26 Dec 2026). The header, footer, home page title and printed pages say "Mulat by BetterGov"; running text says "Mulat".
 - No logo or voice guide exists yet beyond the plain-language rules in the design system.
 
 ## Evidence on Hand

@@ -16,6 +16,7 @@ import { getContributors } from '../../contributors/library';
 import { wordsFor } from '../../exams/words';
 import { aiLabel, getLessons, lessonUrl } from '../../lessons/library';
 import { artSheet } from '../../lessons/pictures';
+import { pathFacts, workFacts } from '../../sharing/facts';
 import { renderLessonText } from '../../lessons/render';
 
 export async function getStaticPaths() {
@@ -52,21 +53,21 @@ const named = nameCredits(facts, await getContributors());
 const another = byOneTeacher(named.author);
 const page = say({
   en: {
-    title: `${title}, ${level.name} practice exam`, description: `A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`,
+    title: `${title} · ${level.name} practice exam`, description: `A free ${level.name} ${subject.name} practice exam with instant marks. No account needed.`,
     all: `${level.name} practice exams`, length: `${exam.length} questions${lesson ? ' each time' : ''}`, minutes: `About ${facts.minutes} minutes, no timer`,
     pending: facts.aiUse === 'drafted' ? `AI drafted these questions and answers. They are ready for ${another ? 'another' : 'a'} teacher's review.` : `These questions are ready for ${another ? 'another' : 'a'} teacher's review.`,
     privacy: "No name and no account. You can take the exam as many times as you like. This device remembers your marks. When you finish, we add your answers to our totals, so we can make our lessons better. We don't know they are yours.",
     count: 'What we count', about: 'About this exam', ai: 'AI use', curriculum: 'Curriculum', unofficial: 'This is not an official DepEd exam.', print: 'Print this exam',
   },
   fil: {
-    title: `${title}, pagsusulit sa ${level.name}`, description: `Libreng pagsusulit sa ${subject.name} para sa ${level.name}. Makikita agad ang marka. Hindi kailangan ng account.`,
+    title: `${title} · Pagsusulit sa ${level.name}`, description: `Libreng pagsusulit sa ${subject.name} para sa ${level.name}. Makikita agad ang marka. Hindi kailangan ng account.`,
     all: `Mga pagsusulit sa ${level.name}`, length: `${exam.length} tanong${lesson ? ' bawat pagsubok' : ''}`, minutes: `Mga ${facts.minutes} minuto, walang orasan`,
     pending: facts.aiUse === 'drafted' ? `AI ang gumawa ng draft ng mga tanong at sagot na ito. Handa na ang mga ito para sa pagsusuri ng ${another ? 'ibang ' : ''}guro.` : `Handa na ang mga tanong na ito para sa pagsusuri ng ${another ? 'ibang ' : ''}guro.`,
     privacy: 'Hindi kailangan ng pangalan o account. Puwede mong ulitin ang pagsusulit kahit ilang beses. Natatandaan ng device na ito ang mga marka mo. Kapag natapos ka, idinaragdag namin ang mga sagot mo sa aming mga bilang para mapaganda ang mga aralin. Hindi namin alam na sa iyo ang mga iyon.',
     count: 'Ang binibilang namin', about: 'Tungkol sa pagsusulit na ito', ai: 'Paggamit ng AI', curriculum: 'Kurikulum', unofficial: 'Hindi ito opisyal na pagsusulit ng DepEd.', print: 'I-print ang pagsusulit na ito',
   },
   ceb: {
-    title: `${title}, pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
+    title: `${title} · Pasulit sa ${level.name}`, description: `Libreng pasulit sa ${subject.name} para sa ${level.name}. Makita dayon ang iskor. Dili kinahanglan og account.`,
     all: `Mga pasulit sa ${level.name}`, length: `${exam.length} ka pangutana${lesson ? ' matag sulay' : ''}`, minutes: `Mga ${facts.minutes} ka minuto, walay orasan`,
     pending: facts.aiUse === 'drafted' ? `AI ang naghimo sa draft niining mga pangutana ug tubag. Andam na kini para sa pagsusi sa ${another ? 'laing ' : ''}magtutudlo.` : `Andam na kining mga pangutana para sa pagsusi sa ${another ? 'laing ' : ''}magtutudlo.`,
     privacy: 'Dili kinahanglan og ngalan o account. Mahimo nimong usbon ang pasulit kapila nimo gusto. Mahinumdoman niining device ang imong mga iskor. Inig human nimo, among idugang ang imong mga tubag sa among mga ihap aron mapaayo ang mga leksyon. Wala mi masayod nga imoha kadto.',
@@ -78,15 +79,20 @@ const fill = (text: string, n: number) => text.replace('{n}', String(n)).replace
 const plainMarks = { en: '{n} out of {total}', fil: '{n} sa {total}' };
 const adultTitle = headingsFor(level.reading, language).adultNote;
 const early = level.reading === 'early';
+const address = to(examUrl(exam.id));
+const forSearch = [
+  workFacts({ kind: 'Practice exam', title, description: page.description, address, minutes: facts.minutes, subject: subject.name, plans: exam.plans, facts, author: named.author }),
+  pathFacts([[site.name, to('/')], [page.all, to('/exams/')], [title, address]]),
+];
 ---
-<Base title={page.title} description={page.description} noindex={facts.review.status !== 'approved'} look={level.reading}>
+<Base title={page.title} description={page.description} card={`exam-${exam.id}`} facts={forSearch} look={level.reading}>
   <ArtSheet icons={['speaker', 'stop', 'check', 'x']} pictures={sheet()} />
   <article class="lesson exam container-narrow py-8 md:py-12" data-reading={level.reading} data-exam={exam.id} data-edition={edition} data-lessons={exam.plans.map((p) => p.id).join(' ')} data-each={exam.each} data-more={more} data-question={words.question} data-language={language}>
     <div class="lesson-board">
     <p class="no-print text-ui"><a class="link" href={to(`/exams/#${level.id}`)}>{page.all}</a></p>
     <h1 class="lesson-title mt-4" lang={language}>{title}</h1>
     <p class="lesson-facts mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui">
-      <span class="hidden print:inline">{site.name}</span><span>{level.name}, {subject.name}</span>{exam.term && <span>{termIn(siteLanguage, exam.term)}</span>}<span>{languageIn(siteLanguage, language)}</span>
+      <span class="hidden print:inline">{site.name} {site.by}</span><span>{level.name}, {subject.name}</span>{exam.term && <span>{termIn(siteLanguage, exam.term)}</span>}<span>{languageIn(siteLanguage, language)}</span>
       <span class="no-print">{page.length}</span><span class="no-print">{page.minutes}</span>
     </p>
     {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="exam" language={siteLanguage === 'en' ? language : siteLanguage} />}

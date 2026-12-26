@@ -3,6 +3,7 @@
  * the words of an issue. scripts/submissions.mjs runs it. A person still merges.
  */
 import { createHash } from 'node:crypto';
+import { siteAddress } from '../config/address.ts';
 import type { AiUse } from '../lessons/format.ts';
 import type { Reviewer } from '../review/approvals.ts';
 import { documentProblems, findDocument, readDocument, type Submission } from './document.ts';
@@ -71,7 +72,7 @@ export function judge({ issue, comments, slots, known, reviewers }: { issue: Pos
   return { outcome, problems, found, slot, trusted };
 }
 
-const page = 'https://openacademy.ian-09e.workers.dev/submit-lesson/';
+const page = `${siteAddress}/submit-lesson/`;
 const pageFil = page.replace('/submit', '/fil/submit');
 const mostProblems = 25;
 /** Quoted words come from the sender, so they may not end the box, or call somebody by an @name. */

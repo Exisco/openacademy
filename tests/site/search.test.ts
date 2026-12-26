@@ -22,8 +22,8 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
     expect(toReview.length).toBeGreaterThan(0);
     for (const { path, exam } of toReview) {
       const pages = [path, ...(exam ? [exam] : [])].map((address) => readFileSync(join(home, address, 'index.html'), 'utf8'));
-      // A page asks search engines to wait until a teacher has approved it.
-      expect(pages.some((html) => html.includes('content="noindex"')), path).toBe(true);
+      // Search engines list these too, so the page itself has to say that a review is still to come.
+      expect(pages.some((html) => /"creativeWorkStatus":"[^"]*ready for/.test(html)), path).toBe(true);
     }
   });
 

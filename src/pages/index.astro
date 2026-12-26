@@ -7,10 +7,13 @@ import LessonCard from '../components/LessonCard.astro';
 import SchoolCorridor from '../components/SchoolCorridor.astro';
 import SubjectList from '../components/SubjectList.astro';
 import { speak } from '../config/language';
+import { site, siteCeb, siteFil } from '../config/site';
+import { siteFacts } from '../sharing/facts';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
-const { to, say } = speak(Astro.url);
+const { language, to, say } = speak(Astro.url);
+const about = say<{ description: string }>({ en: site, fil: siteFil, ceb: siteCeb });
 const words = say({
   en: {
     subject: 'Or choose a subject', first: 'Lessons to start with', exam: 'Try a practice exam', exams: 'All practice exams',
@@ -31,7 +34,7 @@ const featured = ['which-has-more', 'ang-payong-ni-lena', 'words-that-rhyme', 'a
   (id) => lessons.find((l) => l.plan.id === id)!,
 );
 ---
-<Base look="children">
+<Base facts={siteFacts(language, about.description)} look="children">
   <SchoolCorridor />
 
   <section aria-labelledby="subjects-title" class="border-t border-rule py-12 md:py-16">

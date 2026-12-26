@@ -2,15 +2,16 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
+import { teacherVideos } from '../../src/config/site';
 
 const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html') && !f.startsWith('teachers'));
 const size = (address: string) => statSync(join('dist', address)).size;
 
 it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
-  // The addresses of the page in the other languages are links, not something the browser loads.
+  // The addresses of the page in each language are links, not something the browser loads. A phone gets the big icon only to put the site on its home screen.
   // A video loads only its picture until someone plays it.
-  const loaded = [...html.matchAll(/<(?:script|link(?! rel="alternate")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  const loaded = [...html.matchAll(/<(?:script|link(?! rel="(?:alternate|canonical|apple-touch-icon)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
   for (const [video] of html.matchAll(/<video[^>]*>/g)) expect(video).toContain('preload="none"');
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 
@@ -22,7 +23,8 @@ it.each(pages)('%s is light and loads nothing from other sites', (page) => {
 });
 
 it.each(pages)('%s has no script written into the page, which the security policy blocks', (page) => {
-  expect(readFileSync(join('dist', page), 'utf8')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
+  // Facts for search engines are data, which the browser never runs.
+  expect(readFileSync(join('dist', page), 'utf8').replaceAll('<script type="application/ld+json">', '')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
 
 it('has no sample people, who belong only in the preview', () => {
@@ -46,4 +48,19 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?lessons\/[^/]+\/index/.test(p)))('%s
   expect(doIt).toBeGreaterThan(0);
   expect(video).toBeGreaterThan(doIt);
   expect(drawIt).toBeGreaterThan(video);
+});
+
+it.each(pages.filter((p) => /^((fil|ceb)\/)?help-review\/index/.test(p)))('%s shows each video for teachers in its place, from YouTube or our own copy', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const mark = (video: keyof typeof teacherVideos) => (teacherVideos[video] ? `data-video="${teacherVideos[video]}"` : `src="/videos/${video}.mp4"`);
+  for (const id of Object.values(teacherVideos)) expect(id).toMatch(/^([\w-]{11})?$/);
+  expect(html.slice(0, html.indexOf('id="github"'))).toContain(mark('invitation'));
+  expect(html.slice(html.indexOf('id="check"'), html.indexOf('id="next"'))).toContain(mark('how-to'));
+  expect(html.match(/class="lesson-video/g)).toHaveLength(2);
+});
+
+it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s shows the video about submitting a lesson above its steps', (page) => {
+  const html = readFileSync(join('dist', page), 'utf8');
+  const id = teacherVideos['submit-lesson'];
+  expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
 });

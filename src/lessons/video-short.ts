@@ -12,6 +12,9 @@ export interface ShortParts {
   font: Uint8Array; mulat: string; siteName: string;
 }
 
+/** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
+const spoken: Record<string, string> = { Mulat: 'Moolaht' };
+
 /** A scene for Khan Explainer that needs no other file. */
 export function shortScene(planId: string, { kit, puzzle, look, font, mulat, siteName }: ShortParts): string {
   checkVoice(planId);
@@ -23,7 +26,7 @@ export function shortScene(planId: string, { kit, puzzle, look, font, mulat, sit
   const facts = {
     back: color('back'), text: color('text'),
     title: plan.title, lesson: `${level.name} ${getSubject(plan.subject).name}`,
-    site: siteName, siteSpoken: siteName.replace(/([a-z])([A-Z])/g, '$1 $2'),
+    site: siteName, siteSpoken: spoken[siteName] ?? siteName.replace(/([a-z])([A-Z])/g, '$1 $2'),
     font: base64(font),
     // A canvas cuts a drawing off at its edge, and Mulat's ears reach past it.
     mulat: base64(mulat.replace('viewBox="0 0 120 120"', 'viewBox="-8 -8 136 136" width="544" height="544"')),

@@ -7,9 +7,10 @@ import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
+import { siteAddress } from '../src/config/address.ts';
+import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishVideo, readClient, setThumbnail, signInUrl, Stop, uploadVideo, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, readClient, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -24,13 +25,13 @@ const help = `npm run video -- <command>
   short <lesson> <js>        Make the lesson's Short from a puzzle: see scripts/short. Needs ffmpeg, and Khan Explainer in KHAN_EXPLAINER
   upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
   publish <lesson>           Make the lesson's video and Short public
+  unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
   show <lesson>              Show the titles and descriptions that the video and Short would get. Uploads nothing
 
 For example: npm run video -- upload which-has-more ~/Movies/which-has-more-watermark.mp4 which-has-more-short.mp4`;
 
-const liveSite = 'https://openacademy.ian-09e.workers.dev';
 // site.ts needs Vite, which plain Node doesn't have, so read the name as text.
 const siteName = readFileSync('src/config/site.ts', 'utf8').match(/name: '([^']+)'/)[1];
 const saved = join(homedir(), '.config', 'openacademy', 'youtube.json');
@@ -46,7 +47,7 @@ function readLesson(id) {
   if (!existsSync(path)) throw new Stop(`The lesson "${id}" isn't written yet.`);
   const text = readFileSync(path, 'utf8');
   const body = text.slice(text.indexOf('\n---', 3) + 4);
-  return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, liveSite, siteName, kind) };
+  return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, siteAddress, siteName, kind) };
 }
 
 const names = { youtube: 'video', short: 'Short' };
@@ -270,8 +271,25 @@ const commands = {
     const access = await signedIn();
     await checkChannel(access);
     for (const video of videos) {
-      await publishVideo(video, access);
+      await setPrivacy(video, 'public', access);
       console.log(`Public now: https://youtu.be/${video}`);
+    }
+  },
+
+  async unlist(...given) {
+    if (given.length === 0) throw new Stop('Name the videos, by address or id.');
+    const videos = given.map(videoId);
+    // A lesson's own video should stay public.
+    const used = plannedLessons.map(lessonFile).filter((path) => existsSync(path)).map((path) => [path, readFileSync(path, 'utf8')]);
+    for (const video of videos) {
+      const [path] = used.find(([, text]) => Object.keys(names).some((kind) => videoOf(text, kind) === video)) ?? [];
+      if (path) throw new Stop(`${path} still uses ${video}. Put the new video there first.`);
+    }
+    const access = await signedIn();
+    await checkChannel(access);
+    for (const video of videos) {
+      await setPrivacy(video, 'unlisted', access);
+      console.log(`Unlisted now: https://youtu.be/${video}`);
     }
   },
 

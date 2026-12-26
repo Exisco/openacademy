@@ -17,17 +17,17 @@ const { language, to, say } = speak(Astro.url);
 const { name, about } = subjectIn(language, subject.id);
 const words = say({
   en: {
-    description: `Free ${name} lessons by grade and topic. No account needed.`,
+    title: `${name} lessons`, description: `Free ${name} lessons by grade and topic. No account needed.`,
     all: 'All subjects', pick: 'Find your grade, then pick a topic.', soon: 'Coming soon', minutes: 'minutes',
     science: 'Science becomes its own subject in Grade 3. These lessons bring it into other subjects.',
   },
   fil: {
-    description: `Mga libreng aralin sa ${name} ayon sa grade at paksa. Hindi kailangan ng account.`,
+    title: `Mga aralin sa ${name}`, description: `Mga libreng aralin sa ${name} ayon sa grade at paksa. Hindi kailangan ng account.`,
     all: 'Lahat ng asignatura', pick: 'Hanapin ang grade mo, saka pumili ng paksa.', soon: 'Malapit na', minutes: 'minuto',
     science: 'Nagiging hiwalay na asignatura ang Agham sa Grade 3. Dinadala ito ng mga araling ito sa ibang asignatura.',
   },
   ceb: {
-    description: `Libreng mga leksyon sa ${name} sumala sa grade ug hilisgutan. Dili kinahanglan og account.`,
+    title: `Mga leksyon sa ${name}`, description: `Libreng mga leksyon sa ${name} sumala sa grade ug hilisgutan. Dili kinahanglan og account.`,
     all: 'Tanang asignatura', pick: 'Pangitaa ang imong grade, dayon pagpili og hilisgutan.', soon: 'Hapit na', minutes: 'ka minuto',
     science: 'Mahimong bulag nga asignatura ang Siyensya sa Grade 3. Gidala kini niining mga leksyona ngadto sa ubang asignatura.',
   },
@@ -51,7 +51,7 @@ const grades = levels
     groups: [...new Set(topics.map((t) => t.group))].map((name) => ({ name, topics: topics.filter((t) => t.group === name) })),
   }));
 ---
-<Base title={name} description={words.description} look="children">
+<Base title={words.title} description={words.description} look="children">
   <div class="masthead">
     <div class="container-page">
       <p class="text-ui"><a class="link" href={to('/subjects/')}>{words.all}</a></p>
@@ -60,7 +60,7 @@ const grades = levels
       {about && <p class="mt-3 max-w-[60ch] text-body">{about}</p>}
       {grades.length + early.length > 1 && (
         <ul class="mt-5 flex flex-wrap gap-3">
-          {[...early, ...grades].map(({ level }) => <li><a class="btn btn-ghost bg-white!" href={`#${level.id}`}>{level.name}</a></li>)}
+          {[...early, ...grades].map(({ level }) => <li><a class="btn btn-ghost" href={`#${level.id}`}>{level.name}</a></li>)}
         </ul>
       )}
     </div>

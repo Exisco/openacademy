@@ -112,6 +112,12 @@ export const groupIn = (language: SiteLanguage, group: string) => translated(gro
 export const scienceIdeaIn = (language: SiteLanguage, planId: string): string | undefined =>
   scienceIdeas[planId] && translated(ideas, language, planId, scienceIdeas[planId]);
 
+/** The heading of a grade's own page. */
+export const gradeTitle = (language: SiteLanguage, level: string) => {
+  const { name } = getLevel(level);
+  return { en: `${name} lessons`, fil: `Mga aralin sa ${name}`, ceb: `Mga leksyon sa ${name}` }[language];
+};
+
 export const termIn = (language: SiteLanguage, term: number) => `${words[language].term} ${term}`;
 
 /** "Ages 6 to 7" */
