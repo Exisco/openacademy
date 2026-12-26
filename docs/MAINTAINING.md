@@ -21,7 +21,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | What | Where |
 | --- | --- |
 | The site's name | `src/config/site.ts` |
-| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `mark` in `src/components/icons.ts`, and `favicon.svg`, `mulat.svg` and `mulat-face.svg` in `public/` |
+| The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
 | The site's address, in video descriptions and login links | `liveSite` in `scripts/video.mjs` and `scripts/accounts.mjs` |
 | The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
