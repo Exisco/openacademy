@@ -5,22 +5,14 @@
  * grade with the fewest lessons, and that grade's first DepEd competency without one.
  * Subjects that src/curriculum/catalogue.ts doesn't have yet are listed at the end.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { plannedLessons, subjects } from '../src/curriculum/catalogue.ts';
+import { lists, pairs, written } from './curriculum.mjs';
 
 const each = Number(process.argv[2] ?? 1);
 if (!Number.isInteger(each) || each < 1) throw new Error('Say how many lessons per subject, for example: npm run next-lessons -- 2');
 
-const folder = 'src/curriculum/competencies';
-const lists = readdirSync(folder).sort().flatMap((file) =>
-  JSON.parse(readFileSync(`${folder}/${file}`, 'utf8')).map((list) => ({ ...list, level: file.replace('.json', '') })));
 const nameHere = (subject) => (subject === 'gmrc' ? 'life-skills' : subject);
-
-// competencies.ts loads its files through Vite, which plain Node can't, so read the pairs as text.
-const pairs = readFileSync('src/curriculum/competencies.ts', 'utf8').split('lessonCompetencies')[1];
-const covered = new Set([...pairs.matchAll(/: '(g\d-[^']+)'/g)].map((m) => m[1]));
-
-const written = (p) => existsSync(`src/content/lessons/${p.level}/${p.subject}/${p.id}.md`);
+const covered = new Set(Object.values(pairs));
 
 for (const { id, name } of subjects) {
   const planned = plannedLessons.filter((p) => p.subject === id && !written(p));

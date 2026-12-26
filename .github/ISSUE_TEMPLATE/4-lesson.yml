@@ -1,0 +1,49 @@
+# /submit-lesson/ links here. scripts/submissions.mjs reads the answers by their labels: see src/submit/issue.ts.
+name: Submit a lesson
+description: For teachers. Send us a lesson and its practice exam that you wrote with your own AI assistant.
+title: "New lesson: "
+labels: [new lesson]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start at [Submit a lesson](https://openacademy.ian-09e.workers.dev/submit-lesson/). It gives you a message for ChatGPT, Claude, Gemini or any other AI assistant, which then helps you write the lesson. | Magsimula sa [Magpadala ng aralin](https://openacademy.ian-09e.workers.dev/fil/submit-lesson/). Bibigyan ka nito ng mensahe para sa ChatGPT, Claude, Gemini o iba pang AI assistant, na tutulong sa iyong sumulat ng aralin.
+
+        **Everyone can read what you write here and see your GitHub username.** Please leave out your school, phone number and email, and the names or photos of children.
+  - type: textarea
+    id: document
+    attributes:
+      label: The finished lesson
+      description: "Paste all of what your AI assistant gave you at the end. If it came in two parts, paste the second below the first. The grade, subject and competency are already inside. | I-paste ang buong ibinigay ng AI assistant mo sa dulo. Kung dalawang bahagi ito, i-paste ang ikalawa sa ilalim ng una."
+      render: markdown
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-use
+    attributes:
+      label: Who wrote it?
+      description: "The lesson page tells families this. | Sasabihin ito sa mga pamilya sa pahina ng aralin."
+      options:
+        - AI wrote the draft, and I checked and changed it
+        - I wrote it, and AI helped
+        - I wrote it without AI
+    validations:
+      required: true
+  - type: input
+    id: public-name
+    attributes:
+      label: The name to show as its writer
+      description: "It can be a pen name. People can still see your GitHub username on this page. | Puwedeng sagisag-panulat. Makikita pa rin ng iba ang GitHub username mo rito."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I read all of it, worked out the answers, and corrected what was wrong. | Binasa ko ang lahat, sinagutan ang mga tanong, at itinama ang mga mali.
+          required: true
+        - label: Nothing in it is copied from a textbook, a website or another person's work. | Walang kinopya rito mula sa teksbuk, website o gawa ng iba.
+          required: true
+        - label: I agree to share it for free under CC BY-NC-SA 4.0. Others may copy and change it with credit, but not sell it. | Sumasang-ayon akong ibahagi ito nang libre sa ilalim ng CC BY-NC-SA 4.0. Puwede itong kopyahin at baguhin ng iba kung kikilalanin ang sumulat, pero hindi puwedeng ibenta.
+          required: true

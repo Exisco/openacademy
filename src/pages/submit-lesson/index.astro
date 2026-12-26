@@ -1,0 +1,141 @@
+---
+/**
+ * Where a teacher starts a lesson: they choose a competency, copy a message for their own AI assistant, and
+ * paste what it gives them into a form on GitHub. GitHub's buttons stay in English in every language.
+ */
+import Base from '../../layouts/Base.astro';
+import { speak } from '../../config/language';
+import { subjects } from '../../curriculum/catalogue';
+import { levels } from '../../curriculum/levels';
+import { subjectIn } from '../../curriculum/names';
+import { formUrl } from '../../review/issues';
+
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'Submit a lesson', description: 'Teachers: write a free lesson with your own AI assistant, then send it to us on GitHub.',
+    lede: 'Write a lesson with the AI assistant you already use, such as ChatGPT, Claude, Gemini or Perplexity. You need a free GitHub account to send it. You don\'t need an account here or any code.',
+    choose: 'Choose what to teach', chooseText: 'These are DepEd competencies that are ready for a lesson.',
+    grade: 'Grade', subject: 'Subject', competency: 'Competency', chooseOne: 'Choose one', term: 'Term',
+    copy: 'Copy the message for your AI', copyText: 'Paste it into a new chat. Your AI asks about your pupils and your ideas, and you shape the lesson and its practice exam together. You can add your own lesson plan too.',
+    copyButton: 'Copy the message', see: 'Read the message', message: 'The message for your AI assistant', copied: 'Copied. Paste it into a new chat with your AI.', select: 'The message is selected. Copy it, then paste it into a new chat.',
+    check: 'Check every word', checkText: 'AI can sound sure and still be wrong. Work out each answer yourself, and change what doesn\'t suit your pupils. When you\'re happy, say "finish". Your AI then gives you the whole lesson in one block with a copy button.',
+    send: 'Send it to us', sendText: 'Open the form on GitHub, paste the lesson into the big box, and press the green "Create" button.', sendButton: 'Submit a lesson',
+    publicTitle: 'Your GitHub username will be public', public: [
+      'Anyone can see your GitHub username and what you send, and GitHub keeps both. You choose the name we show on the lesson, and it can be a pen name. People could still connect it to your username.',
+      'Leave out your school, phone number and email, and never name a child. We keep no other record of you. To take your name off the lesson later, tell us in the same place on GitHub.',
+    ],
+    licence: 'You agree that others may use and change the lesson for free, with credit to you, and may not sell it.',
+    next: 'What happens next',
+    nextSteps: ['An automatic check answers you on GitHub within a few minutes. If something is missing, it gives you a note to paste back to your AI.', 'Our AI assistants add the lesson and check every answer. If you are new to us, a person on our team reads it first.', 'We send you a preview. Once a person on our team publishes it, the lesson shows your name, and another teacher can review it.'],
+    more: 'New to GitHub?', guide: 'See how to create an account',
+    loading: 'Getting the competencies ready…', offline: 'Connect to the internet, then choose the grade again.', script: 'This page needs JavaScript to make the message.',
+  },
+  fil: {
+    title: 'Magpadala ng aralin', description: 'Mga guro: sumulat ng libreng aralin kasama ang sarili mong AI assistant, saka ipadala sa amin sa GitHub.',
+    lede: 'Sumulat ng aralin kasama ang AI assistant na ginagamit mo na, gaya ng ChatGPT, Claude, Gemini o Perplexity. Kailangan mo ng libreng GitHub account para maipadala ito. Hindi mo kailangan ng account dito o ng kaalaman sa code.',
+    choose: 'Piliin ang ituturo', chooseText: 'Ito ang mga kasanayan ng DepEd na handa nang gawan ng aralin.',
+    grade: 'Grade', subject: 'Asignatura', competency: 'Kasanayan', chooseOne: 'Pumili ng isa', term: 'Termino',
+    copy: 'Kopyahin ang mensahe para sa AI mo', copyText: 'I-paste ito sa bagong chat. Magtatanong ang AI tungkol sa mga mag-aaral mo at sa mga ideya mo, at sabay ninyong bubuuin ang aralin at ang pagsusulit nito. Puwede mo ring idagdag ang sarili mong lesson plan.',
+    copyButton: 'Kopyahin ang mensahe', see: 'Basahin ang mensahe', message: 'Ang mensahe para sa AI assistant mo', copied: 'Nakopya na. I-paste ito sa bagong chat sa AI mo.', select: 'Napili na ang mensahe. Kopyahin ito, saka i-paste sa bagong chat.',
+    check: 'Suriin ang bawat salita', checkText: 'Puwedeng siguradong-sigurado ang AI pero mali pa rin. Sagutan mo mismo ang bawat tanong, at baguhin ang hindi bagay sa mga mag-aaral mo. Kapag ayos na sa iyo, sabihin ang "finish". Ibibigay ng AI ang buong aralin sa isang kahon na may copy button.',
+    send: 'Ipadala sa amin', sendText: 'Buksan ang form sa GitHub, i-paste ang aralin sa malaking kahon, at pindutin ang berdeng "Create".', sendButton: 'Magpadala ng aralin',
+    publicTitle: 'Makikita ng lahat ang GitHub username mo', public: [
+      'Makikita ng kahit sino ang GitHub username mo at ang ipinapadala mo, at pareho itong itinatabi ng GitHub. Ikaw ang pipili ng pangalang ipapakita namin sa aralin, at puwede itong sagisag-panulat. Maaari pa rin itong maiugnay ng iba sa username mo.',
+      'Huwag ilagay ang iyong paaralan, numero ng telepono at email, at huwag kailanman banggitin ang pangalan ng bata. Wala kaming ibang itinatabing tala tungkol sa iyo. Kung gusto mong alisin ang pangalan mo sa aralin balang araw, sabihin sa amin sa parehong lugar sa GitHub.',
+    ],
+    licence: 'Pumapayag kang gamitin at baguhin ng iba ang aralin nang libre, nang may pagkilala sa iyo, at hindi nila ito puwedeng ibenta.',
+    next: 'Ang susunod na mangyayari',
+    nextSteps: ['Sasagot sa iyo sa GitHub ang isang awtomatikong pagsusuri sa loob ng ilang minuto. Kung may kulang, may ibibigay itong mensahe na ipi-paste mo pabalik sa AI mo.', 'Idaragdag ng aming mga AI assistant ang aralin at susuriin ang bawat sagot. Kung bago ka sa amin, babasahin muna ito ng isang tao sa aming team.', 'Magpapadala kami ng preview. Kapag nailathala na ito ng isang tao sa aming team, nakalagay sa aralin ang pangalan mo, at puwede na itong suriin ng ibang guro.'],
+    more: 'Bago ka ba sa GitHub?', guide: 'Tingnan kung paano gumawa ng account',
+    loading: 'Inihahanda ang mga kasanayan…', offline: 'Kumonekta sa internet, saka piliin ulit ang grade.', script: 'Kailangan ng JavaScript ng pahinang ito para magawa ang mensahe.',
+  },
+  ceb: {
+    title: 'Pagpadala og leksyon', description: 'Mga magtutudlo: pagsulat og libre nga leksyon uban sa imong kaugalingong AI assistant, dayon ipadala kanamo sa GitHub.',
+    lede: 'Pagsulat og leksyon uban sa AI assistant nga imo nang gigamit, sama sa ChatGPT, Claude, Gemini o Perplexity. Kinahanglan nimo og libre nga GitHub account aron mapadala kini. Dili kinahanglan og account dinhi o kahibalo sa code.',
+    choose: 'Pilia ang itudlo', chooseText: 'Kini ang mga kahanas sa DepEd nga andam na himoan og leksyon.',
+    grade: 'Grade', subject: 'Asignatura', competency: 'Kahanas', chooseOne: 'Pagpili og usa', term: 'Termino',
+    copy: 'Kopyaha ang mensahe para sa imong AI', copyText: 'I-paste kini sa bag-ong chat. Mangutana ang AI bahin sa imong mga estudyante ug sa imong mga ideya, ug mag-uban mo sa paghimo sa leksyon ug sa pasulit niini. Mahimo pud nimong idugang ang imong kaugalingong lesson plan.',
+    copyButton: 'Kopyaha ang mensahe', see: 'Basaha ang mensahe', message: 'Ang mensahe para sa imong AI assistant', copied: 'Nakopya na. I-paste kini sa bag-ong chat sa imong AI.', select: 'Napili na ang mensahe. Kopyaha kini, dayon i-paste sa bag-ong chat.',
+    check: 'Susiha ang matag pulong', checkText: 'Mahimong sigurado kaayo ang AI apan sayop gihapon. Tubaga mismo ang matag pangutana, ug usba ang dili haom sa imong mga estudyante. Kon okay na nimo, isulti ang "finish". Ihatag sa AI ang tibuok leksyon sa usa ka kahon nga adunay copy button.',
+    send: 'Ipadala kanamo', sendText: 'Ablihi ang form sa GitHub, i-paste ang leksyon sa dakong kahon, ug pislita ang berde nga "Create".', sendButton: 'Pagpadala og leksyon',
+    publicTitle: 'Makita sa tanan ang imong GitHub username', public: [
+      'Makita ni bisan kinsa ang imong GitHub username ug ang imong ipadala, ug pareho kining gitipigan sa GitHub. Ikaw ang mopili sa ngalan nga among ipakita sa leksyon, ug mahimo kining alyas. Mahimo gihapon kining madugtong sa uban sa imong username.',
+      'Ayaw ibutang ang imong eskwelahan, numero sa telepono ug email, ug ayaw gayod hinganli ang bata. Wala mi laing gitipigang talaan bahin kanimo. Kon gusto nimong tangtangon ang imong ngalan sa leksyon sa umaabot, sultihi mi sa samang dapit sa GitHub.',
+    ],
+    licence: 'Mouyon ka nga gamiton ug usbon sa uban ang leksyon nga libre, nga adunay pag-ila kanimo, ug dili nila kini mahimong ibaligya.',
+    next: 'Ang sunod nga mahitabo',
+    nextSteps: ['Motubag kanimo sa GitHub ang usa ka awtomatikong pagsusi sulod sa pipila ka minuto. Kon adunay kulang, aduna kini ihatag nga mensahe nga imong i-paste balik sa imong AI.', 'Idugang sa among mga AI assistant ang leksyon ug susihon ang matag tubag. Kon bag-o ka kanamo, basahon una kini sa usa ka tawo sa among team.', 'Magpadala mi og preview. Kon mapatik na kini sa usa ka tawo sa among team, naa sa leksyon ang imong ngalan, ug masusi na kini sa laing magtutudlo.'],
+    more: 'Bag-o ka ba sa GitHub?', guide: 'Tan-awa unsaon paghimo og account',
+    loading: 'Giandam ang mga kahanas…', offline: 'Pagkonek sa internet, unya pilia pag-usab ang grade.', script: 'Kinahanglan og JavaScript kining panid aron mahimo ang mensahe.',
+  },
+});
+const names = Object.fromEntries(subjects.map(({ id }) => [id, subjectIn(language, id).name]));
+const inPage = { loading: words.loading, offline: words.offline, choose: words.chooseOne, term: words.term, copied: words.copied, select: words.select };
+---
+<Base title={words.title} description={words.description}>
+  <div class="container-narrow py-10 md:py-14" id="submit-lesson" data-home={language === 'en' ? './' : '../../submit-lesson/'} data-subjects={JSON.stringify(names)} data-words={JSON.stringify(inPage)}>
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="mt-4 max-w-[60ch] text-lede">{words.lede}</p>
+    <p class="mt-4 text-body">{words.more} <a class="link" href={to('/help-review/#account')}>{words.guide}</a></p>
+    <noscript><p class="mt-4 text-body">{words.script}</p></noscript>
+
+    <section class="mt-10" id="choose">
+      <h2 class="text-section font-semibold">1. {words.choose}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.chooseText}</p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="field-label" for="submit-grade">{words.grade}</label>
+          <select class="select mt-2" id="submit-grade">
+            <option value="">{words.chooseOne}</option>
+            {levels.filter((l) => l.open).map(({ id, name }) => <option value={id}>{name}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="submit-subject">{words.subject}</label>
+          <select class="select mt-2" id="submit-subject" disabled><option value="">{words.chooseOne}</option></select>
+        </div>
+        <div class="min-w-0 sm:col-span-2">
+          <label class="field-label" for="submit-competency">{words.competency}</label>
+          <select class="select mt-2" id="submit-competency" disabled><option value="">{words.chooseOne}</option></select>
+          <p class="mt-2 text-body whitespace-pre-line" id="submit-whole" aria-live="polite"></p>
+          <p class="field-hint" id="submit-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10" id="copy">
+      <h2 class="text-section font-semibold">2. {words.copy}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.copyText}</p>
+      <p class="mt-4"><button type="button" class="btn" id="submit-copy" disabled>{words.copyButton}</button></p>
+      <p class="field-hint mt-2" id="submit-copied" role="status"></p>
+      <details class="mt-4" id="submit-see">
+        <summary class="link text-body">{words.see}</summary>
+        <textarea class="textarea mt-2 h-80" id="submit-message" aria-label={words.message} lang="en" readonly></textarea>
+      </details>
+    </section>
+
+    <section class="mt-10" id="check">
+      <h2 class="text-section font-semibold">3. {words.check}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.checkText}</p>
+    </section>
+
+    <section class="mt-10" id="send">
+      <h2 class="text-section font-semibold">4. {words.send}</h2>
+      <p class="mt-4 max-w-[65ch] text-body">{words.sendText}</p>
+      <div class="notice notice-info mt-4 max-w-[65ch]">
+        <div class="space-y-2"><p><strong>{words.publicTitle}</strong></p>{words.public.map((text) => <p>{text}</p>)}</div>
+      </div>
+      <p class="mt-4 max-w-[65ch] text-body">{words.licence}</p>
+      <p class="mt-4"><a class="btn" href={formUrl('lesson')} target="_blank" rel="noopener">{words.sendButton}</a></p>
+    </section>
+
+    <section class="mt-10" id="next">
+      <h2 class="text-section font-semibold">{words.next}</h2>
+      <ol class="mt-4 max-w-[65ch] list-decimal space-y-2 pl-6 text-body">{words.nextSteps.map((step) => <li>{step}</li>)}</ol>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../../submit/page';
+</script>

@@ -1,12 +1,13 @@
 name: Teacher approvals
 
 # Answers teachers' issues: it says when a correction is ready to read, and when a confirmed teacher approves a lesson,
-# it opens a pull request with their name. A person still merges. See "Handle reviews and reports" in docs/MAINTAINING.md.
+# it opens a pull request with their name. It also checks the lessons that teachers send, and tells them what is missing.
+# A person still merges. See "Handle reviews and reports" and "Lessons that teachers send" in docs/MAINTAINING.md.
 on:
   issues:
-    types: [opened]
+    types: [opened, edited]
   issue_comment:
-    types: [created]
+    types: [created, edited]
   # An approval may wait for a correction to be published, or for the teacher to be confirmed.
   push:
     branches: [main]
@@ -25,10 +26,13 @@ permissions:
 jobs:
   approvals:
     name: Teacher approvals
-    # Only the issue's own writer can approve, and only a confirmed teacher can clear a report with /fix. The script checks both.
+    # Only the issue's own writer can approve, and only a confirmed teacher can clear a report with /fix or a lesson with /add.
+    # The scripts check that. An edit counts only for a lesson, whose writer may correct it in place.
     if: >-
       !github.event.issue ||
-      ((contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'mistake')) && !github.event.issue.pull_request &&
+      (contains(github.event.issue.labels.*.name, 'new lesson') && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || github.event.comment.user.id == github.event.issue.user.id || contains(github.event.comment.body, '/add'))) ||
+      (github.event.action != 'edited' && (contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'mistake')) && !github.event.issue.pull_request &&
       (github.event_name == 'issues' || contains(github.event.comment.body, '/fix') ||
       (github.event.comment.user.id == github.event.issue.user.id && contains(github.event.comment.body, 'approve'))))
     runs-on: ubuntu-24.04
@@ -47,6 +51,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: node scripts/approvals.mjs $ISSUE
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+      - if: ${{ !cancelled() }}
+        run: node scripts/submissions.mjs answer $ISSUE
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
