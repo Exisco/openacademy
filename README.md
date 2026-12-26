@@ -315,7 +315,7 @@ Every lesson will always be free.
 
 To credit a lesson, give its title, its writer, the name of our site, its address and the licence, and say what you changed:
 
-> "Which has more?" by Mulat (AI helper), on Mulat, https://openacademy.ian-09e.workers.dev/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
+> "Which has more?" by Mulat (AI helper), on Mulat, https://mulat.ph/lessons/which-has-more/, CC BY-NC-SA 4.0. Translated into Ilocano.
 
 If you send us a lesson or a change, you agree to share it under the same licences.
 
@@ -324,7 +324,7 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **DepEd's competencies**, in `src/curriculum/competencies/` and wherever a page quotes them. Philippine law gives government works no copyright, but using them for profit needs the agency's approval first ([RA 8293, section 176](https://chanrobles.com/legal7copyright.htm)).
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
-- **Parts of the visual style** (the type scale, spacing grid, labels and working blue), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
+- **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.
 - **The name Mulat, our logo, and the pictures of Mulat the tarsier.** You may show them unchanged to give credit, or where a lesson you share already has them. Don't use them in a way that suggests we made or approved your version. If you run your own copy of the site, use your own name, logo and helper.

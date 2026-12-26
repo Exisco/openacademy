@@ -34,7 +34,8 @@ describe('the review form', () => {
     expect([field('lesson').label, field('lesson-result').label, field('exam-result').label, field('changes').label]).toEqual(Object.values(questions));
     expect(readForm(form())).toMatchObject({ plan, checked: ['lesson', 'exam'], approved: ['lesson', 'exam'], unclear: false });
     expect(readForm(form(sendBack, onlyLesson))).toMatchObject({ plan, checked: ['lesson'], approved: [], unclear: false });
-    expect(readForm(form(approve, approve, 'https://openacademy.ian-09e.workers.dev/fil/lessons/count-to-100/').replace(/\n/g, '\r\n')).plan).toBe(plan);
+    for (const site of ['https://mulat.ph', 'https://openacademy.ian-09e.workers.dev'])
+      expect(readForm(form(approve, approve, `${site}/fil/lessons/count-to-100/`).replace(/\n/g, '\r\n')).plan).toBe(plan);
     for (const { options } of [field('lesson-result'), field('exam-result')]) if (options) expect(options).toEqual(expect.arrayContaining([approve, sendBack]));
     expect(readForm(form(approve, approve, 'the one on counting')).plan).toBeUndefined();
   });
@@ -129,7 +130,7 @@ console.log(JSON.stringify(out));
   beforeEach(() => {
     rmSync(inRepo('.'), { recursive: true, force: true });
     mkdirSync(inRepo('src'), { recursive: true });
-    for (const path of ['package.json', 'scripts/approvals.mjs', 'scripts/github.mjs', 'scripts/writers.mjs', 'src/review', 'src/submit', 'src/contributors', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
+    for (const path of ['package.json', 'scripts/approvals.mjs', 'scripts/github.mjs', 'scripts/writers.mjs', 'src/config', 'src/review', 'src/submit', 'src/contributors', 'src/curriculum', 'src/lessons', 'src/exams', 'src/content/contributors', ...Object.values(paths)]) cpSync(path, inRepo(path), { recursive: true });
     symlinkSync(join(process.cwd(), 'node_modules'), inRepo('node_modules'));
     for (const path of Object.values(paths)) edit(path, (text) => text.replace(/^review:\n(?: .*\n)+/m, 'review:\n  status: pending\n'));
     writeFileSync(inRepo('src/content/contributors/ana.yaml'), 'name: Teacher Ana\n');

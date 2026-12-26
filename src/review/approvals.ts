@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
+import { siteAddress } from '../config/address.ts';
 import { plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { levels } from '../curriculum/levels.ts';
 import { textToRead } from './text.ts';
@@ -108,7 +109,7 @@ export function addReviewer(file: string, id: string, date: string): string {
   return file.replace(block, () => `review:\n  status: approved\n  reviewers:\n${list.map((r) => `    - id: ${r.id}\n      date: ${r.date}\n`).join('')}`);
 }
 
-const guide = 'https://openacademy.ian-09e.workers.dev/help-review/';
+const guide = `${siteAddress}/help-review/`;
 /** What we answer, in English and Filipino. `pull` is a pull request on GitHub. */
 export const replies: Record<Outcome, (pull?: number) => string> = {
   credit: (pull) => `Thank you! Your approval counts. Your name goes on the site once a person on our team has published #${pull}.\n\nSalamat! Tinanggap ang pag-apruba mo. Lalabas ang pangalan mo sa site kapag nailathala na ng aming team ang #${pull}.`,

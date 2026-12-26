@@ -64,7 +64,7 @@ const terms = [1, 2, 3].map((term) => ({ term, groups: underHeadings(list.compet
       </p>
       <ul class="mt-2 text-small">{list.sources.map((address) => <li><a class="link" href={address}>{words.open}{list.sources.length > 1 && ` ${list.sources.indexOf(address) + 1}`}</a></li>)}</ul>
       <ul class="no-print mt-5 flex flex-wrap gap-3">
-        {terms.map(({ term }) => <li><a class="btn btn-ghost bg-white!" href={`#term-${term}`}>{termIn(language, term)}</a></li>)}
+        {terms.map(({ term }) => <li><a class="btn btn-ghost" href={`#term-${term}`}>{termIn(language, term)}</a></li>)}
       </ul>
     </div>
   </div>

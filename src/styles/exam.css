@@ -4,11 +4,13 @@
   .exam-sheet { margin-top: 1.25rem; padding: 1.5rem clamp(1.125rem, 4vw, 2.25rem) 2rem; border-radius: var(--radius-card); background: var(--color-white); }
   .exam-choices { display: grid; gap: 0.75rem; margin-top: 1.25rem; max-width: 34rem; }
   .exam-choices label { display: flex; align-items: center; gap: 0.875rem; min-height: 3.25rem; padding: 0.5rem 1rem; border: 2px solid var(--color-ink-4); border-radius: var(--radius-control); background: var(--color-white); color: var(--color-ink); font: 400 var(--lesson-size)/1.4 var(--lesson-font); cursor: pointer; }
-  .exam-choices label:hover { border-color: var(--color-navy); }
-  .exam-choices label:has(:checked) { border-color: var(--color-navy); background: var(--color-navy-tint); box-shadow: inset 0 0 0 1px var(--color-navy); }
-  .exam-choices label:has(:focus-visible) { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+  .exam-choices label:hover { border-color: var(--color-leaf); }
+  .exam-choices label:has(:checked) { border-color: var(--color-ink); background: var(--color-pencil-tint); box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .exam-choices label:has(:focus-visible) { outline: 3px solid var(--color-beam-dark); outline-offset: 2px; }
   .exam-choices :focus-visible { outline: none; }
   .exam-choices .check { margin-top: 0; }
+  /* Yellow and ink for the child's choice, because green means the right answer. */
+  .exam-choices .check[type="radio"]:checked { border-color: var(--color-ink); box-shadow: inset 0 0 0 4px var(--color-ink); }
   .lesson[data-reading="early"] .exam-choices label { min-height: 4rem; font-weight: 700; }
   .exam-tick { display: none; margin-left: auto; color: var(--color-success); stroke-width: 3; }
 
@@ -36,7 +38,7 @@
   .exam-marks { border: 0.625rem solid var(--color-pencil); border-radius: var(--radius-card); background: var(--color-white); padding: 1.5rem; }
   .exam-marks > h2 { font: 700 1.5rem/1.35 var(--lesson-heading); }
   .exam-marks > h2:focus { outline: none; }
-  .exam-score { margin-top: 0.5rem; font: 700 var(--text-display)/1.15 var(--lesson-heading); color: var(--color-navy); }
+  .exam-score { margin-top: 0.5rem; font: 700 var(--text-display)/1.15 var(--lesson-heading); color: var(--color-ink); }
   .exam-tally { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1rem; color: var(--color-rule-strong); }
   .exam-tally .icon { width: 1.75rem; height: 1.75rem; }
   .exam-tally [data-earned] { color: var(--color-success); }
@@ -48,7 +50,7 @@
   .exam-topics li + li { border-top: 1px solid var(--color-rule); }
   .exam-topics [data-topic-marks] { font-weight: 700; }
   .exam-topics li { align-items: center; }
-  .exam .exam-more { height: auto; min-height: 2.75rem; padding-block: 0.375rem; font: 500 1rem/1.25 var(--lesson-font); }
+  .exam .exam-more { height: auto; min-height: 2.75rem; padding-block: 0.375rem 0.5625rem; white-space: normal; }
   .exam .exam-btn { height: auto; min-height: 3rem; font-size: 1rem; white-space: normal; }
   .exam[data-reading="early"] .exam-btn { min-height: 3.75rem; font: 700 1.375rem/1.2 var(--font-reading); }
 }

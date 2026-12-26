@@ -1,6 +1,8 @@
 /** Change the product name here and it changes everywhere. */
 export const site = {
   name: 'Mulat',
+  /** Whose project it is. It stands under the name, in every language. */
+  by: 'by BetterGov',
   tagline: 'Free lessons for every Filipino child',
   description:
     'Free lessons for Filipino children, by grade. No account needed. Read them on a phone or print them.',

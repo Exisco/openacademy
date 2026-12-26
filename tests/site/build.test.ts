@@ -11,7 +11,7 @@ it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
   // The addresses of the page in the other languages are links, not something the browser loads.
   // A video loads only its picture until someone plays it.
-  const loaded = [...html.matchAll(/<(?:script|link(?! rel="alternate")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  const loaded = [...html.matchAll(/<(?:script|link(?! rel="(?:alternate|canonical)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
   for (const [video] of html.matchAll(/<video[^>]*>/g)) expect(video).toContain('preload="none"');
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 

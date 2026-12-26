@@ -62,7 +62,7 @@ const reviewed = facts.review.status === 'approved';
     <p class="no-print text-ui"><a class="link" href={to(`/${level.id}/#${plan.subject}`)}>{level.name}, {subject.name}</a></p>
     <h1 class="lesson-title mt-4" lang={plan.language}>{plan.title}</h1>
     <p class="lesson-facts mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui">
-      <span class="hidden print:inline">{site.name}</span><span>{level.name}, {subject.name}</span><span>{languageIn(language, plan.language)}</span>
+      <span class="hidden print:inline">{site.name} {site.by}</span><span>{level.name}, {subject.name}</span><span>{languageIn(language, plan.language)}</span>
       <span>{facts.minutes} {page.minutes}</span><span lang={plan.language}>{facts.materials}</span>
     </p>
     {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="lesson" language={language === 'en' ? plan.language : language} />}
