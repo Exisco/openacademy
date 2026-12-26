@@ -78,7 +78,9 @@ Say it: 61, **62**, 63. The number is **62**.
 
 ### Example 5
 
-**We can count down too.**
+**We can count down too. Start at 20.**
+
+20, 19, 18, 17, 16, 15, 14, 13, 12, 11. What comes next? It is 10!
 
 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.
 

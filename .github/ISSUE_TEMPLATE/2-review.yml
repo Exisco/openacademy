@@ -12,7 +12,7 @@ body:
 
         Check the lesson and its exam with the [checklist](https://openacademy.ian-09e.workers.dev/review-checklist/) first. Write in English, Filipino or Cebuano. | Suriin muna ang aralin at ang pagsusulit gamit ang [checklist](https://openacademy.ian-09e.workers.dev/fil/review-checklist/).
 
-        **Everyone can read what you write here.** Please leave out phone numbers, emails, your school, and the names or photos of children.
+        **Everyone can read what you write here.** Please leave out phone numbers, emails, licence numbers, your school, and the names or photos of children.
   - type: input
     id: lesson
     attributes:

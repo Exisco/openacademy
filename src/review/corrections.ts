@@ -6,7 +6,7 @@
 import { parse, parseDocument } from 'yaml';
 import type { Helped } from '../contributors/format.ts';
 import type { PlannedLesson } from '../curriculum/catalogue.ts';
-import { pathOf, readForm, type Reviewer } from './approvals.ts';
+import { approvesInComment, pathOf, readForm, type Reviewer } from './approvals.ts';
 import { textToRead } from './text.ts';
 
 /** Each correction has a branch of its own, so the script finds the issue it belongs to. */
@@ -44,7 +44,7 @@ export function workFor({ issue, comments, reviewers, clearedAt, fix }: { issue:
   const known = coversPlan(reviewers, issue.user?.id, plan);
   if (!known && !(has('fix it') && clearedAt)) return 'waits for a go-ahead';
 
-  const heard = comments.filter((c) => !/^\s*\/(approve|fix)\b/i.test(c.body ?? '')
+  const heard = comments.filter((c) => !approvesInComment(c.body ?? '') && !/^\s*\/fix\b/i.test(c.body ?? '')
     && (coversPlan(reviewers, c.user?.id, plan) || (c.user?.id === issue.user?.id && (c.updated_at ?? c.created_at) <= clearedAt!)));
   const latest = [issue, ...heard].at(-1)!.created_at;
   if (fix && fix.at >= latest) return `already has a correction, #${fix.number}`;
