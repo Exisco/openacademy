@@ -1,8 +1,10 @@
 ---
+import '../styles/classroom.css';
 import Base from '../layouts/Base.astro';
 import ExamCard from '../components/ExamCard.astro';
 import ExamList from '../components/ExamList.astro';
 import Contribute from '../components/Contribute.astro';
+import GradeRoom from '../components/GradeRoom.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { speak } from '../config/language';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
@@ -48,8 +50,24 @@ const groups = subjectsFor(level.id).map((subject) => ({
     })
     .filter((t) => t.ready.length || t.waiting.length),
 }));
+/** Grades with a room of their own, and what its blackboard shows. The others keep the plain heading until theirs is drawn. */
+const boards: Record<string, { lesson: string; pictures: string[] }> = {
+  'grade-1': { lesson: 'which-has-more', pictures: ['count mango 5', 'count mango 3'] },
+};
+const board = boards[level.id];
+const boardLesson = board && lessons.find((l) => l.plan.id === board.lesson);
+if (board && !boardLesson) throw new Error(`The ${level.name} blackboard shows "${board.lesson}", which isn't one of its lessons`);
 ---
-<Base title={words.title} description={words.description}>
+<Base title={words.title} description={words.description} look="classroom">
+  {boardLesson ? (
+    <GradeRoom
+      level={level}
+      board={boardLesson}
+      pictures={board.pictures}
+      subjects={groups.map(({ subject }) => ({ id: subject.id, name: subject.name, count: lessons.filter((l) => l.plan.subject === subject.id).length }))}
+      hasExams={exams.length > 0}
+    />
+  ) : (
   <div class="masthead py-10!">
     <div class="container-page">
       <h1 class="masthead-title">{words.title}</h1>
@@ -61,6 +79,7 @@ const groups = subjectsFor(level.id).map((subject) => ({
       <p class="mt-5 text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p>
     </div>
   </div>
+  )}
   {groups.map(({ subject, parts }) => (
     <section id={subject.id} aria-labelledby={`${subject.id}-title`} class="border-t border-rule py-10 md:py-12">
       <div class="container-page">

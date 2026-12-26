@@ -378,6 +378,18 @@ The trust signature. A definition list between two rules: each row is a mono lab
 ### Specimen Frame (guide only)
 Rule-strong bordered white frame with a paper-2 caption bar in 10 px mono caps (what it shows, left; variant notes, right), body padded 24 px (32 px from 768 px). It frames examples in the design guide; it is not a product component. Two more guide-only parts share its look: the usage pair (a "Use it for" / "Not for" two-column list with check and cross icons, ruled rows, 15 px text) and the code block (paper-2, 1 px rule, 13 px mono, horizontal scroll).
 
+## The classroom
+
+Student pages are moving to a look of their own, chosen by Ian on 26 Dec 2026: the site is a school, and each page is a place in it. So far that is the home page (the corridor) and the Grade 1 page (its room). The pages of Grades 2 to 6 share the header, letters and rounded corners, and keep a plain heading until their rooms are drawn. Teacher pages, and every page without `look="classroom"`, keep the rules in the rest of this guide.
+
+- **Where it lives:** `src/styles/classroom.css`, loaded only by pages that set `look="classroom"` on `Base`. The colours are custom properties on `.classroom`, or sit beside the drawing they belong to. They stay out of the shared tokens.
+- **Things work:** a door, poster, book or blackboard is always a real link with its name and lesson count written on it. Decoration (the window, bell, gecko, plant and broom) is hidden from screen readers and never carries meaning.
+- **The corridor:** one door for each grade, taller from grade to grade. On phones and tablets the corridor becomes a building, with two or four doors on each floor. A door swings open under a mouse or keyboard focus, and stays still for people who ask for less motion.
+- **A room:** the blackboard shows one lesson and a Start button. Subjects hang on the wall or lie on the desk, and lead to their lessons further down the same page. The build stops if a subject has no place in the room.
+- **Growing up:** rooms for older grades get calmer, with fewer toys, the site's usual letters and more of a list.
+- **Type:** Grandstander 700 and 800 for headings and signs, and Andika for everything read. Grandstander is self-hosted and covers basic Latin only.
+- **Exceptions to the rules below:** round corners, more than one strong colour, and links that aren't navy are allowed inside a scene. Shadows and gradients that suggest depth still aren't. Text keeps a contrast of 4.5:1, or 3:1 when large.
+
 ## Do's and Don'ts
 
 ### Do:

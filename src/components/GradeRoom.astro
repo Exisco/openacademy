@@ -1,0 +1,78 @@
+---
+/** Top of a grade's page: its classroom. Each subject is a thing in the room that leads to its lessons below. */
+import ClassroomArt from './ClassroomArt.astro';
+import Icon from './Icon.astro';
+import { speak } from '../config/language';
+import type { Level } from '../curriculum/levels';
+import { agesIn, subjectIn } from '../curriculum/names';
+import { lessonUrl, type Lesson } from '../lessons/library';
+import { renderPicture } from '../lessons/pictures';
+
+interface Props {
+  level: Level;
+  /** The lesson on the blackboard, and the pictures drawn under its title. */
+  board: Lesson;
+  pictures: string[];
+  subjects: { id: string; name: string; count: number }[];
+  hasExams: boolean;
+}
+const { level, board, pictures, subjects, hasExams } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: { pick: 'Pick a lesson and start.', subjects: 'Subjects', count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`), minutes: 'minutes', start: 'Start', exams: 'Practice exams', marks: 'See your marks right away', competencies: `For teachers: every ${level.name} competency` },
+  fil: { pick: 'Pumili ng aralin at magsimula.', subjects: 'Mga asignatura', count: (n: number) => `${n} aralin`, minutes: 'minuto', start: 'Simulan', exams: 'Mga pagsusulit', marks: 'Tingnan agad ang marka mo', competencies: `Para sa mga guro: lahat ng kasanayan sa ${level.name}` },
+  ceb: { pick: 'Pagpili og leksyon ug sugdi.', subjects: 'Mga asignatura', count: (n: number) => `${n} ka leksyon`, minutes: 'ka minuto', start: 'Sugdi', exams: 'Mga pasulit', marks: 'Tan-awa dayon ang imong iskor', competencies: `Para sa mga magtutudlo: tanang kahanas sa ${level.name}` },
+});
+const flags = ['#d8352a', '#c85600', '#1b7f45', '#0c7690', '#2b56c9', '', '#5b3a9e'];
+/** Subjects on the wall. The others lie on the desk. */
+const posters = {
+  mathematics: { style: '--paper: #d8352a; --tilt: -2deg', light: false },
+  makabansa: { style: '--paper: #bfe8f7; --tilt: 2deg', light: true },
+  language: { style: '--paper: #0c7690; --tilt: 1.5deg', light: false },
+  'life-skills': { style: '--paper: #1b7f45; --tilt: -1.5deg', light: false },
+} as const;
+const books = ['reading-and-literacy', 'reading-and-literature'] as const;
+const find = (id: string) => {
+  const subject = subjects.find((s) => s.id === id);
+  if (!subject) throw new Error(`The ${level.name} room has a place for "${id}", which isn't one of its subjects`);
+  return subject;
+};
+const placed: string[] = [...Object.keys(posters), ...books];
+const missing = subjects.filter((s) => !placed.includes(s.id));
+if (missing.length) throw new Error(`The ${level.name} room has no place yet for: ${missing.map((s) => s.id).join(', ')}`);
+---
+<section class="scene" aria-labelledby="room-title">
+  <div class="room scene-side">
+    <div class="room-name">
+      <h1 id="room-title" aria-label={level.name}>{[...level.name].map((letter, i) => (letter === ' ' ? <span class="gap" aria-hidden="true" /> : <span aria-hidden="true" style={`--flag: ${flags[i % flags.length] || flags[0]}`}>{letter}</span>))}</h1>
+      <p>{agesIn(language, level)}. {words.pick}</p>
+    </div>
+    <div class="board">
+      <h2 lang={board.plan.language}>{board.plan.title}</h2>
+      <div class="board-pictures" aria-hidden="true">{pictures.map((picture) => <Fragment set:html={renderPicture(picture, board.plan.language)} />)}</div>
+      <div class="board-foot">
+        <span>{subjectIn(language, board.plan.subject).name}, {board.facts.minutes} {words.minutes}</span>
+        <a class="scene-button scene-button-start" href={to(lessonUrl(board.plan.id))} aria-label={`${words.start}: ${board.plan.title}`}>{words.start}<Icon name="arrow-right" /></a>
+      </div>
+    </div>
+    <ul class="posters" aria-label={words.subjects}>
+      {(Object.keys(posters) as (keyof typeof posters)[]).map((id) => (
+        <li>
+          <a class:list={['poster', { 'poster-light': posters[id].light }]} style={posters[id].style} href={`#${id}`}>
+            <span class="poster-art"><ClassroomArt name={id} /></span>
+            <span class="poster-name">{find(id).name}</span>
+            <span class="poster-count">{words.count(find(id).count)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="room-things"><ClassroomArt name="plant" /><ClassroomArt name="broom" /></div>
+    <ul class="desk">
+      {books.map((id) => (
+        <li><a href={`#${id}`}><span class="desk-art"><ClassroomArt name={id} /></span><span class="poster-name">{find(id).name}</span><span class="poster-count">{words.count(find(id).count)}</span></a></li>
+      ))}
+      {hasExams && <li><a href="#exams"><span class="desk-art"><ClassroomArt name="exams" /></span><span class="poster-name">{words.exams}</span><span class="poster-count">{words.marks}</span></a></li>}
+    </ul>
+  </div>
+  <div class="scene-floor scene-side"><p class="text-ui"><a class="link" href={to(`/competencies/#${level.id}`)}>{words.competencies}</a></p></div>
+</section>

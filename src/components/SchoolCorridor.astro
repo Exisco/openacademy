@@ -1,0 +1,76 @@
+---
+/** Top of the home page: a school corridor with a door for each grade. */
+import ClassroomArt from './ClassroomArt.astro';
+import { speak } from '../config/language';
+import { levels } from '../curriculum/levels';
+import { getLessons } from '../lessons/library';
+import { objectAlone } from '../lessons/pictures';
+
+const { to, say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'Free lessons for every Filipino child', lede: 'Open a door to start. No account needed, and every lesson will always be free.',
+    grades: 'Choose a grade', count: (n: number) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, later: 'Coming later', exam: 'Try a practice exam', teacher: "I'm a teacher",
+  },
+  fil: {
+    title: 'Libreng aralin para sa bawat batang Pilipino', lede: 'Magbukas ng pinto para magsimula. Hindi kailangan ng account, at mananatiling libre ang bawat aralin.',
+    grades: 'Pumili ng grade', count: (n: number) => `${n} aralin`, later: 'Sa susunod pa', exam: 'Subukan ang isang pagsusulit', teacher: 'Guro ako',
+  },
+  ceb: {
+    title: 'Libreng mga leksyon para sa matag batang Pilipino', lede: 'Ablihi ang usa ka pultahan aron magsugod. Dili kinahanglan og account, ug magpabiling libre ang matag leksyon.',
+    grades: 'Pagpili og grade', count: (n: number) => `${n} ka leksyon`, later: 'Sa umaabot pa', exam: 'Sulayi ang usa ka pasulit', teacher: 'Magtutudlo ko',
+  },
+});
+/** Each door's colour, and the thing in its window with a colour of its own. */
+const doors: Record<string, [door: string, thing: Parameters<typeof objectAlone>[0], fill: string]> = {
+  kinder: ['#e3c08c', 'star', '#ffffff'],
+  'grade-1': ['#d8352a', 'mango', '#ffd15c'],
+  'grade-2': ['#c85600', 'fish', '#8ed6f0'],
+  'grade-3': ['#1b7f45', 'sprout', '#9bdb6b'],
+  'grade-4': ['#0c7690', 'butterfly', '#ffb347'],
+  'grade-5': ['#2b56c9', 'sun', '#ffd15c'],
+  'grade-6': ['#5b3a9e', 'cloud', '#cfe6ff'],
+};
+const lessons = await getLessons();
+const all = levels.map((level, step) => {
+  const [colour, thing, fill] = doors[level.id];
+  const [, word, number] = level.name.match(/^(.*?)(?: (\d+))?$/)!;
+  return {
+    ...level, step, word, number, picture: objectAlone(thing),
+    style: `--door: ${colour}; --picture-fill: ${fill}`,
+    count: level.open ? words.count(lessons.filter((l) => l.plan.level === level.id).length) : words.later,
+  };
+});
+---
+<section class="scene" aria-labelledby="corridor-title">
+  <div class="scene-side">
+    <div class="corridor-top">
+      <h1 id="corridor-title">{words.title}</h1>
+      <p>{words.lede}</p>
+      <div class="corridor-things"><div class="mt-10"><ClassroomArt name="window" /></div><ClassroomArt name="bell" /><div class="mt-28 rotate-12"><ClassroomArt name="gecko" /></div></div>
+    </div>
+  </div>
+  <ul id="grades" class="doors scene-side" aria-label={words.grades}>
+    {all.map(({ id, open, step, word, number, picture, style, count }) => {
+      const Door = open ? 'a' : 'div';
+      return (
+        <li class:list={{ 'is-shut': !open }} style={`--step: ${step}`}>
+          <Door class:list={['door', { 'door-shut': !open }]} href={open ? to(`/${id}/`) : undefined} style={style}>
+            <span class="door-leaf">
+              <span class="door-window" set:html={picture} />
+              <span class="door-name">{word}{number && <>{' '}<span class="door-number">{number}</span></>}</span>
+              <span class="door-count">{count}</span>
+            </span>
+          </Door>
+        </li>
+      );
+    })}
+    <li class="is-exams"><a class="door-exams" href={to('/exams/')}><ClassroomArt name="exams" />{words.exam}</a></li>
+  </ul>
+  <div class="scene-floor corridor-floor scene-side">
+    <div class="scene-actions">
+      <a class="scene-button corridor-exam" href={to('/exams/')}>{words.exam}</a>
+      <a class="scene-button scene-button-dark" href={to('/help-review/')}>{words.teacher}</a>
+    </div>
+  </div>
+</section>
