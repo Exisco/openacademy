@@ -159,15 +159,9 @@ components:
     typography: "{typography.flag}"
     rounded: "{rounded.control}"
     padding: "3px 8px"
-  flag-navy:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.white}"
   flag-tint:
     backgroundColor: "{colors.navy-tint}"
     textColor: "{colors.navy-ink}"
-  flag-red:
-    backgroundColor: "{colors.red}"
-    textColor: "{colors.white}"
   flag-success:
     backgroundColor: "{colors.white}"
     textColor: "{colors.success}"
@@ -182,10 +176,6 @@ components:
   notice-warning:
     backgroundColor: "{colors.warning-tint}"
     textColor: "{colors.ink}"
-    padding: "16px"
-  notice-urgent:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.red-ink}"
     padding: "16px"
   masthead:
     backgroundColor: "{colors.chalkboard}"
@@ -334,7 +324,7 @@ Plain, solid, aligned to inputs.
 
 ### Labels and Flags
 - **Label:** JetBrains Mono 11 px caps, ink-3; navy and red variants for scheduling and moderation status.
-- **Flag:** small-radius tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: outline (transparent), navy (solid), tint (navy-tint / navy-ink), red (solid), success (white with green border and text, used for "Peer reviewed").
+- **Flag:** small-radius tag, 1 px rule-strong border on paper-2, 10 px mono caps, optional 12 px icon. Variants: tint (navy-tint / navy-ink), success (white with green border and text, used for "Peer reviewed").
 
 ### Inputs / Fields
 - **Style:** white fill, 1 px ink-4 border, 0 px radius, 44 px min height, 10 px by 14 px padding, Inter 16 px ink. Placeholders italic ink-3. Selects carry a drawn chevron; textareas start at 112 px.
@@ -366,7 +356,7 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
-- **Footer:** beam-dark band under a wooden skirting, three columns (1.4fr 1fr 1fr) from 768 px; a 32 px mark tile with the wordmark in Title at weight 700, column headings in Sub (for example "On this site"); states plainly that the project is independent and not a government website, and credits Lucide for the icons. The README credits the BETTERGOV.PH guidelines.
+- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The name on its yellow tile and one sentence that says the project is independent and not a government website; a chalk door for each open grade; links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Its last sentence credits Lucide for the icons. The README credits the BETTERGOV.PH guidelines.
 
 ### Section Header
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On navy bands the title goes white and the meta navy-soft.

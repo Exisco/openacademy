@@ -310,8 +310,6 @@
     text-transform: uppercase;
     color: var(--color-ink-3);
   }
-  .label-navy { color: var(--color-navy); }
-  .label-red { color: var(--color-red); }
 
   /* Flag: short status or category tag */
   .flag {
@@ -329,10 +327,7 @@
     max-width: 100%;
   }
   .flag .icon { width: 0.75rem; height: 0.75rem; }
-  .flag-outline { background: transparent; }
-  .flag-navy { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
   .flag-tint { background: var(--color-navy-tint); border-color: var(--color-navy-tint); color: var(--color-navy-ink); }
-  .flag-red { background: var(--color-red); border-color: var(--color-red); color: var(--color-white); }
   .flag-success { background: var(--color-white); border-color: var(--color-success); color: var(--color-success); }
 
   /* Form controls */
@@ -430,7 +425,6 @@
   /* Section header (molecule) */
   .section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1.5rem; }
   .section-header-title { font: 600 var(--text-section) / var(--text-section--line-height) var(--font-display); letter-spacing: var(--text-section--letter-spacing); color: var(--color-ink); }
-  .section-header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; font-size: var(--text-ui); line-height: var(--text-ui--line-height); color: var(--color-ink-3); }
 
   /* Notice (molecule) */
   .notice { display: flex; gap: 0.75rem; padding: 1rem; border: 1px solid; border-radius: var(--radius-control); font-size: var(--text-small); line-height: var(--text-small--line-height); }
@@ -439,8 +433,6 @@
   .notice-info { border-color: var(--color-navy); background: var(--color-navy-tint); color: var(--color-navy-ink); }
   .notice-info > .icon { color: var(--color-navy); }
   .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-ink); }
-  .notice-urgent { border-color: var(--color-red); background: var(--color-white); color: var(--color-red-ink); }
-  .notice-urgent > .icon { color: var(--color-red); }
 
   /* Mulat, who stands for the AI: beside the notice on a draft, and small beside a credit */
   .drafter { display: grid; grid-template-columns: clamp(5.5rem, 26vw, 7.5rem) 1fr; gap: 1rem; align-items: center; max-width: 40rem; padding: 0.75rem 1rem 0.75rem 0.75rem; border: 1px solid var(--color-navy); border-radius: var(--radius-card); background: var(--color-navy-tint); color: var(--color-navy-ink); font: 400 1.0625rem/1.5 var(--lesson-font, var(--font-sans)); break-inside: avoid; }
@@ -656,10 +648,29 @@
 .site-name { font: 700 var(--text-wordmark)/var(--text-wordmark--line-height) "Figtree", var(--font-sans); letter-spacing: -0.01em; }
 .site-nav a:hover { color: var(--color-pencil); }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-pencil); text-decoration-thickness: 3px; text-underline-offset: 0.45em; }
-.site-footer { border-top: 0.5rem solid var(--color-wood-dark); background: var(--color-beam-dark); color: var(--color-chalk-dust); }
-.site-footer strong { color: var(--color-white); }
-.site-footer .link, .site-footer .link:hover { color: var(--color-white); text-decoration-color: currentColor; }
-.site-footer :focus-visible { outline-color: var(--color-white); }
+/* The foot of the page: a chalk drawing of a school stands on its last line. */
+.site-footer {
+  overflow: hidden; border-top: 0.5rem solid var(--color-wood-dark); background: var(--color-beam-dark); font-size: var(--text-ui); line-height: 1.5; color: var(--color-chalk-dust);
+  strong { color: var(--color-white); }
+  :focus-visible { outline-color: var(--color-white); }
+  h2 { margin-bottom: 0.5rem; font: 700 1rem/1.5 "Figtree", var(--font-sans); color: var(--color-pencil); }
+  a { color: var(--color-white); }
+}
+.foot { display: grid; gap: 2.5rem; padding-top: 2.5rem; }
+.foot-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 2rem; }
+.foot-list a { display: block; padding-block: 0.625rem; }
+.foot-list a:hover { color: var(--color-pencil); text-decoration: underline; }
+.foot-doors { display: grid; grid-template-columns: repeat(3, 3rem); gap: 0.625rem; padding-top: 0.25rem; }
+.foot-doors a { display: grid; place-items: center; height: 3.5rem; border: 2px solid var(--color-chalk-dust); border-radius: 1.5rem 1.5rem 0 0; font: 700 1.25rem/1 "Figtree", var(--font-sans); }
+.foot-doors a:hover { border-color: var(--color-pencil); background: var(--color-pencil); color: var(--color-ink); }
+.foot-school { width: 100%; max-width: 22rem; fill: none; stroke: var(--color-chalk-dust); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .foot-school { justify-self: end; margin-top: -4.5rem; } }
+@media (min-width: 64rem) {
+  .foot { grid-template: "name links" auto "school links" 1fr "school icons" auto / 1fr 2.2fr; gap: 1.5rem 4rem; }
+  .foot-links { grid-area: links; }
+  .foot-icons { grid-area: icons; padding-bottom: 1.5rem; }
+  .foot-school { grid-area: school; align-self: end; }
+}
 /* Language switch: beside the name on a phone, after the menu on a computer. */
 .language-switch { display: flex; border-radius: var(--radius-control); background: var(--color-beam-dark); font: 500 var(--text-ui)/2.75rem var(--font-sans); overflow: hidden; }
 .language-switch a { display: block; padding-inline: 0.75rem; }

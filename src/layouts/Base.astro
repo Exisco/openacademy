@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { isTranslated, pathIn, speak } from '../config/language';
 import { site, siteCeb, siteFil } from '../config/site';
 import { siteLanguages, type ReadingStyle, type SiteLanguage } from '../curriculum/levels';
@@ -71,28 +72,7 @@ const nav = [
       </div>
     </header>
     <main id="main" class="flex-1"><slot /></main>
-    <footer class="no-print site-footer">
-      <div class="container-page grid gap-8 py-10 text-small md:grid-cols-[1.4fr_1fr]">
-        {language === 'en' && (
-          <>
-            <p class="max-w-[52ch]"><strong class="font-semibold">{site.name}</strong> is an independent, volunteer-built, non-profit project. It is not a government website. <a class="link" href="/contributors/">See who writes and reviews the lessons</a>, <a class="link" href="/review-checklist/">how they are checked</a>, <a class="link" href="/help-review/">how to help</a>, <a class="link" href="/what-we-count/">what we count</a>, and our <a class="link" rel="privacy-policy" href="/privacy/">privacy notice</a>.</p>
-            <p class="text-ui">Icons follow Lucide (ISC licence).</p>
-          </>
-        )}
-        {language === 'fil' && (
-          <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold">{site.name}</strong> ay malayang proyekto ng mga boluntaryo at hindi kumikita. Hindi ito website ng gobyerno. <a class="link" href={to('/contributors/')}>Tingnan kung sino ang sumusulat at sumusuri ng mga aralin</a>, <a class="link" href={to('/review-checklist/')}>kung paano sinusuri ang mga ito</a>, <a class="link" href={to('/help-review/')}>kung paano tumulong</a>, <a class="link" href={to('/what-we-count/')}>kung ano ang binibilang namin</a>, at ang aming <a class="link" rel="privacy-policy" href={to('/privacy/')}>abiso sa privacy (sa Ingles)</a>.</p>
-            <p class="text-ui">Batay sa Lucide (lisensiyang ISC) ang mga icon.</p>
-          </>
-        )}
-        {language === 'ceb' && (
-          <>
-            <p class="max-w-[52ch]">Ang <strong class="font-semibold">{site.name}</strong> usa ka independente nga proyekto sa mga boluntaryo ug dili kini negosyo. Dili kini website sa gobyerno. <a class="link" href={to('/contributors/')}>Tan-awa kinsa ang nagsulat ug nagsusi sa mga leksyon</a>, <a class="link" href={to('/review-checklist/')}>giunsa kini pagsusi</a>, <a class="link" href={to('/help-review/')}>giunsa pagtabang</a>, <a class="link" href={to('/what-we-count/')}>unsa ang among giihap</a>, ug ang among <a class="link" rel="privacy-policy" href={to('/privacy/')}>pahibalo sa privacy (sa Iningles)</a>.</p>
-            <p class="text-ui">Gibase sa Lucide (lisensya nga ISC) ang mga icon.</p>
-          </>
-        )}
-      </div>
-    </footer>
+    <SiteFooter />
     <script>
       import '../search/open';
     </script>

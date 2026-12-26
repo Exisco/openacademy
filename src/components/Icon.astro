@@ -9,4 +9,4 @@ interface Props {
 const { name, class: className, shared } = Astro.props;
 const icon = icons[name];
 ---
-<svg class:list={['icon', className]} viewBox={shared ? undefined : icon.viewBox} aria-hidden="true" set:html={shared ? `<use href="#icon-${name}"/>` : icon.body} />
+<svg class:list={['icon', className]} viewBox={shared ? undefined : icon.viewBox} aria-hidden="true" set:html={shared ? `<use href="#i-${name}"/>` : icon.body} />
