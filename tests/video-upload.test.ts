@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishLater, publishTime, readClient, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
 import { problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -133,6 +133,25 @@ describe('a scheduled video', () => {
   it('is not made public early', async () => {
     const answers = [json({ items: [{ status: { privacyStatus: 'private', publishAt: '2026-12-28T09:00:00Z' } }] })];
     await expect(setPrivacy('AbCdEfGh123', 'public', 'token', (async () => answers.shift()!) as unknown as typeof fetch)).rejects.toThrow('scheduled');
+  });
+  const move = async (...statuses: object[]) => {
+    const asked: RequestInit[] = [];
+    await reschedule('AbCdEfGh123', new Date('2026-12-30T09:00:00Z'), 'token', (async (_: string, init: RequestInit) => {
+      asked.push(init);
+      const status = statuses.shift()!;
+      return json(init.method === 'PUT' ? { status } : { items: [{ status }] });
+    }) as unknown as typeof fetch);
+    return asked;
+  };
+  const scheduled = { privacyStatus: 'private', publishAt: '2026-12-31T09:00:00Z', selfDeclaredMadeForKids: true, embeddable: true };
+  it('moves to another time and keeps its other settings', async () => {
+    const [, change] = await move(scheduled, { ...scheduled, publishAt: '2026-12-30T09:00:00Z' });
+    expect(JSON.parse(String(change.body))).toEqual({ id: 'AbCdEfGh123', status: { ...scheduled, publishAt: '2026-12-30T09:00:00.000Z' } });
+    expect(philippineTime(new Date('2026-12-30T09:00:00Z'))).toBe('Wed, 30 Dec 2026, 17:00');
+  });
+  it('is the only kind that can move, and YouTube has to confirm the time', async () => {
+    await expect(move({ privacyStatus: 'public', selfDeclaredMadeForKids: true })).rejects.toThrow("isn't scheduled");
+    await expect(move(scheduled, scheduled)).rejects.toThrow('should be scheduled for');
   });
 });
 

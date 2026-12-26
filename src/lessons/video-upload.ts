@@ -142,6 +142,10 @@ export function publishTime(given: string, now = new Date()): Date {
   return at;
 }
 
+/** A time as people in the Philippines write it, such as "Mon, 28 Dec 2026, 17:00". */
+export const philippineTime = (at: Date) =>
+  at.toLocaleString('en-GB', { timeZone: 'Asia/Manila', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
 const noChannel = 'This Google account has no YouTube channel yet. Create one at https://www.youtube.com/create_channel, then sign in again.';
 
 async function refusal(answer: Response): Promise<Stop> {
@@ -203,22 +207,44 @@ export async function setThumbnail(id: string, picture: Uint8Array<ArrayBuffer>,
   if (!answer.ok) throw await refusal(answer);
 }
 
-/** Lets everyone find a video, or only people with its link. Changes nothing else about it. */
-export async function setPrivacy(id: string, privacyStatus: 'public' | 'unlisted', token: string, get: Fetch = fetch): Promise<void> {
-  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' };
-  // YouTube resets some settings that a change leaves out, so send back the ones it has.
-  const found = await get(`${videosAddress}?part=status&id=${id}`, { headers });
+const jsonHeaders = (token: string) => ({ Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' });
+
+/** What YouTube says about a video now. */
+export async function findVideo(id: string, token: string, get: Fetch = fetch) {
+  const found = await get(`${videosAddress}?part=snippet,status&id=${id}`, { headers: jsonHeaders(token) });
   if (!found.ok) throw await refusal(found);
-  const status = (await found.json()).items?.[0]?.status;
-  if (!status) throw new Stop(`YouTube has no video ${id}.`);
-  if (status.publishAt && privacyStatus === 'public') throw new Stop(`https://youtu.be/${id} is scheduled for ${status.publishAt}, and YouTube makes it public by itself then.`);
+  const video = (await found.json()).items?.[0];
+  if (!video?.status) throw new Stop(`YouTube has no video ${id}.`);
+  return { title: video.snippet?.title as string | undefined, status: video.status };
+}
+
+/** Changes who can see a video, and when. `status` is what YouTube has now: it resets some settings that a change leaves out. */
+async function changeStatus(id: string, status: Record<string, unknown>, change: { privacyStatus: string; publishAt?: string }, token: string, get: Fetch) {
   const { embeddable, license, publicStatsViewable } = status;
-  const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, privacyStatus };
-  const answer = await get(`${videosAddress}?part=status`, { method: 'PUT', headers, body: JSON.stringify({ id, status: wanted }) });
+  const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, ...change };
+  const answer = await get(`${videosAddress}?part=status`, { method: 'PUT', headers: jsonHeaders(token), body: JSON.stringify({ id, status: wanted }) });
   if (!answer.ok) throw await refusal(answer);
   const now = (await answer.json()).status;
-  if (now?.privacyStatus !== privacyStatus || now.selfDeclaredMadeForKids !== true)
-    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be ${privacyStatus} and made for kids, but YouTube says "${now?.privacyStatus}" and made for kids "${now?.selfDeclaredMadeForKids}".`);
+  if (now?.privacyStatus !== change.privacyStatus || now.selfDeclaredMadeForKids !== true)
+    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be ${change.privacyStatus} and made for kids, but YouTube says "${now?.privacyStatus}" and made for kids "${now?.selfDeclaredMadeForKids}".`);
+  return now;
+}
+
+/** Lets everyone find a video, or only people with its link. Changes nothing else about it. */
+export async function setPrivacy(id: string, privacyStatus: 'public' | 'unlisted', token: string, get: Fetch = fetch): Promise<void> {
+  const { status } = await findVideo(id, token, get);
+  if (status.publishAt && privacyStatus === 'public') throw new Stop(`https://youtu.be/${id} is scheduled for ${status.publishAt}, and YouTube makes it public by itself then.`);
+  await changeStatus(id, status, { privacyStatus }, token, get);
+}
+
+/** Moves a scheduled video to another time. */
+export async function reschedule(id: string, at: Date, token: string, get: Fetch = fetch): Promise<void> {
+  const { status } = await findVideo(id, token, get);
+  // Anything else would become private, and take a video that people can watch away from them.
+  if (status.privacyStatus !== 'private' || !status.publishAt) throw new Stop(`https://youtu.be/${id} isn't scheduled: YouTube says "${status.privacyStatus}".`);
+  const now = await changeStatus(id, status, { privacyStatus: 'private', publishAt: at.toISOString() }, token, get);
+  if (new Date(now.publishAt ?? NaN).getTime() !== at.getTime())
+    throw new Stop(`Look at https://youtu.be/${id} in YouTube Studio. It should be scheduled for ${at.toISOString()}, but YouTube says "${now.publishAt}".`);
 }
 
 /** The id in a video's address, or the id itself. */

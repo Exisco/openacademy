@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishLater, publishTime, readClient, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, philippineTime, publishLater, publishTime, readClient, reschedule, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -26,6 +26,8 @@ const help = `npm run video -- <command>
   upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
   upload <lesson> <video> --at <time>  Upload one file as private, and have YouTube make it public at that Philippine time,
                              such as 2026-12-28T17:00
+  reschedule <video> <time>  Move a scheduled video to another Philippine time
+  status <video>...          Say whether each video is public, unlisted or private, and when a scheduled one goes public
   publish <lesson>           Make the lesson's video and Short public
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
@@ -269,6 +271,27 @@ const commands = {
       if (!inTime) console.log(`Check it in YouTube Studio: it should be scheduled for ${at.toISOString()}, but YouTube says "${video.publishAt}".`);
       if (video.privacy !== wanted || video.madeForKids !== true)
         console.log(`Check it in YouTube Studio: it should be ${wanted} and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+    }
+  },
+
+  async reschedule(video, time) {
+    if (!video || !time) throw new Stop('Name the video, by address or id, and its new time.');
+    const id = videoId(video);
+    const at = publishTime(time);
+    const access = await signedIn();
+    await checkChannel(access);
+    await reschedule(id, at, access);
+    console.log(`Moved: YouTube makes https://youtu.be/${id} public on ${philippineTime(at)}, Philippine time.`);
+  },
+
+  async status(...given) {
+    if (given.length === 0) throw new Stop('Name the videos, by address or id.');
+    const access = await signedIn();
+    await checkChannel(access);
+    for (const id of given.map(videoId)) {
+      const { title, status } = await findVideo(id, access);
+      const when = status.publishAt ? `, public on ${philippineTime(new Date(status.publishAt))}, Philippine time` : '';
+      console.log(`https://youtu.be/${id}  ${status.privacyStatus}${when}  ${title}`);
     }
   },
 
