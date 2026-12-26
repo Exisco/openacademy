@@ -87,9 +87,9 @@ export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/conten
 
 const settings = { selfDeclaredMadeForKids: true, embeddable: true };
 
-const words: Record<Language, { read: string; ai: string }> = {
-  en: { read: 'Read the full lesson and try the practice exam', ai: 'Made with Mulat, our AI helper.' },
-  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', ai: 'Ginawa sa tulong ni Mulat, ang aming AI helper.' },
+const words: Record<Language, { read: string; madeWith: string }> = {
+  en: { read: 'Read the full lesson and try the practice exam', madeWith: 'Made with Mulat.' },
+  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', madeWith: 'Ginawa sa tulong ni Mulat.' },
 };
 
 /** The lesson's video, or its Short: a puzzle about the same idea, upright for phones. Each is named on a line of the lesson's file. */
@@ -105,7 +105,7 @@ export function kindOf(width: number, height: number, seconds: number): Kind {
 /** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
 export function describeVideo(planId: string, objective: string, site: string, siteName: string, kind: Kind = 'youtube') {
   const plan = getPlannedLesson(planId);
-  const { read, ai } = words[plan.language];
+  const { read, madeWith } = words[plan.language];
   const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} ${kind === 'short' ? '#Shorts' : `| ${siteName}`}`;
   // YouTube refuses these two signs in both, and longer titles.
   const plain = (text: string) => text.replace(/[<>]/g, '');
@@ -113,7 +113,7 @@ export function describeVideo(planId: string, objective: string, site: string, s
   return {
     snippet: {
       title: plain(title),
-      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${ai}`),
+      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${madeWith}`),
       // Education
       categoryId: '27',
       defaultLanguage: plan.language,

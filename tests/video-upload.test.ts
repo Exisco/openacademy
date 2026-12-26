@@ -123,10 +123,10 @@ describe('the thumbnail', () => {
 
 describe('the Short', () => {
   const file = (path: string) => readFileSync(path, 'utf8');
-  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'OpenAcademy' };
+  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'Mulat' };
   const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
   it('has the lesson\'s name, and the colors of its thumbnail', () => {
-    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'OpenAcademy', siteSpoken: 'Open Academy' });
+    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'Mulat', siteSpoken: 'Moolaht' });
     expect(look('kinds-of-angles').back).toBe('#0c8577');
     expect(Buffer.from(look('which-has-more').mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
   });
