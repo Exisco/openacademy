@@ -86,6 +86,7 @@ export async function checkChannel(access: string, get: Fetch = fetch): Promise<
 export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/content/lessons/${level}/${subject}/${id}.md`;
 
 const settings = { selfDeclaredMadeForKids: true, embeddable: true };
+interface Status { selfDeclaredMadeForKids: boolean; embeddable: boolean; privacyStatus: 'unlisted' | 'private'; publishAt?: string }
 
 const words: Record<Language, { read: string; madeWith: string }> = {
   en: { read: 'Read the full lesson and try the practice exam', madeWith: 'Made with Mulat.' },
@@ -120,10 +121,26 @@ export function describeVideo(planId: string, objective: string, site: string, s
       defaultAudioLanguage: plan.language,
     },
     // Unlisted until a person has watched it: see setPrivacy. Without a privacy setting, YouTube would make it public.
-    status: { ...settings, privacyStatus: 'unlisted' },
+    status: { ...settings, privacyStatus: 'unlisted' } as Status,
   };
 }
 export type VideoDetails = ReturnType<typeof describeVideo>;
+
+/**
+ * Has YouTube make the video public by itself at that time. YouTube takes a time only for a private video that was never public:
+ * https://developers.google.com/youtube/v3/docs/videos#status.publishAt
+ */
+export const publishLater = ({ snippet, status }: VideoDetails, at: Date): VideoDetails =>
+  ({ snippet, status: { ...status, privacyStatus: 'private', publishAt: at.toISOString() } });
+
+/** Reads "2026-12-28T17:00" as a time in the Philippines, where our viewers are and clocks never change. */
+export function publishTime(given: string, now = new Date()): Date {
+  const at = new Date(/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(given) ? `${given}+08:00` : NaN);
+  if (Number.isNaN(at.getTime())) throw new Stop(`"${given}" isn't a time like 2026-12-28T17:00. It is read as Philippine time.`);
+  // YouTube would make it public at once.
+  if (at <= now) throw new Stop(`${given} in the Philippines has passed.`);
+  return at;
+}
 
 const noChannel = 'This Google account has no YouTube channel yet. Create one at https://www.youtube.com/create_channel, then sign in again.';
 
@@ -136,7 +153,7 @@ async function refusal(answer: Response): Promise<Stop> {
   return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
 }
 
-export interface Uploaded { id: string; channel?: string; privacy?: string; madeForKids?: boolean }
+export interface Uploaded { id: string; channel?: string; privacy?: string; publishAt?: string; madeForKids?: boolean }
 
 /** Sends the video. If the connection breaks, it asks YouTube how much arrived and goes on from there. */
 export async function uploadVideo(video: Uint8Array<ArrayBuffer>, details: VideoDetails, token: string, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<Uploaded> {
@@ -160,7 +177,7 @@ export async function uploadVideo(video: Uint8Array<ArrayBuffer>, details: Video
     }
     if (answer?.ok) {
       const { id, snippet, status } = await answer.json();
-      return { id, channel: snippet?.channelTitle, privacy: status?.privacyStatus, madeForKids: status?.selfDeclaredMadeForKids };
+      return { id, channel: snippet?.channelTitle, privacy: status?.privacyStatus, publishAt: status?.publishAt, madeForKids: status?.selfDeclaredMadeForKids };
     }
     if (answer?.status === 308) {
       // YouTube names the last byte it has, or nothing if none arrived.
@@ -194,6 +211,7 @@ export async function setPrivacy(id: string, privacyStatus: 'public' | 'unlisted
   if (!found.ok) throw await refusal(found);
   const status = (await found.json()).items?.[0]?.status;
   if (!status) throw new Stop(`YouTube has no video ${id}.`);
+  if (status.publishAt && privacyStatus === 'public') throw new Stop(`https://youtu.be/${id} is scheduled for ${status.publishAt}, and YouTube makes it public by itself then.`);
   const { embeddable, license, publicStatsViewable } = status;
   const wanted = { embeddable, license, publicStatsViewable, selfDeclaredMadeForKids: true, privacyStatus };
   const answer = await get(`${videosAddress}?part=status`, { method: 'PUT', headers, body: JSON.stringify({ id, status: wanted }) });

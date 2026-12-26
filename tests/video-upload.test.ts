@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, readClient, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, publishLater, publishTime, readClient, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
 import { problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -118,6 +118,21 @@ describe('the thumbnail', () => {
     expect(asked).toMatch(/thumbnails\/set\?videoId=AbCdEfGh123$/);
     await expect(setThumbnail('AbCdEfGh123', video, 'token', answer(403, { error: { message: 'Forbidden' } }))).rejects.toThrow('youtube.com/verify');
     await expect(setThumbnail('AbCdEfGh123', new Uint8Array(2_000_001), 'token', answer(200, {}))).rejects.toThrow('2 MB');
+  });
+});
+
+describe('a scheduled video', () => {
+  it('is private until its time, which is Philippine time', () => {
+    const at = publishTime('2026-12-28T17:00', new Date('2026-12-26T12:00:00Z'));
+    expect(publishLater(details, at)).toEqual({ ...details, status: { ...details.status, privacyStatus: 'private', publishAt: '2026-12-28T09:00:00.000Z' } });
+  });
+  it('needs a full time that has not passed', () => {
+    for (const given of ['', '2026-12-28', '2026-13-28T17:00', 'Monday']) expect(() => publishTime(given)).toThrow('Philippine time');
+    expect(() => publishTime('2026-12-28T17:00', new Date('2026-12-28T09:00:00Z'))).toThrow('has passed');
+  });
+  it('is not made public early', async () => {
+    const answers = [json({ items: [{ status: { privacyStatus: 'private', publishAt: '2026-12-28T09:00:00Z' } }] })];
+    await expect(setPrivacy('AbCdEfGh123', 'public', 'token', (async () => answers.shift()!) as unknown as typeof fetch)).rejects.toThrow('scheduled');
   });
 });
 
