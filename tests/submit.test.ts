@@ -128,6 +128,9 @@ describe('the message for an AI', () => {
     // A model that nobody filled in is never taken for a lesson.
     expect(documentProblems(found, slot).join()).toContain('...');
   });
+  it('says which drawing a name means where the name alone could mislead', () => {
+    expect(promptFor(one('mathematics'))).toContain('cap (a bottle cap)');
+  });
   it('only offers pictures that the site draws', async () => {
     const { renderPicture } = await import('../src/lessons/pictures');
     for (const subject of ['mathematics', 'science', 'filipino', 'english'])
