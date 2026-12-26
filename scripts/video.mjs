@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, readClient, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, publishLater, publishTime, readClient, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -24,6 +24,8 @@ const help = `npm run video -- <command>
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
   short <lesson> <js>        Make the lesson's Short from a puzzle: see scripts/short. Needs ffmpeg, and Khan Explainer in KHAN_EXPLAINER
   upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
+  upload <lesson> <video> --at <time>  Upload one file as private, and have YouTube make it public at that Philippine time,
+                             such as 2026-12-28T17:00
   publish <lesson>           Make the lesson's video and Short public
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
@@ -242,6 +244,9 @@ const commands = {
   },
 
   async upload(id, ...files) {
+    const flag = files.indexOf('--at');
+    const at = flag < 0 ? undefined : publishTime(files.splice(flag, 2)[1] ?? '');
+    if (at && files.length !== 1) throw new Stop('With --at, name one file, because the video and its Short go out on different days.');
     if (!id || files.length < 1 || files.length > 2) throw new Stop('Name the lesson, and the video, its Short or both.');
     const lesson = readLesson(id);
     const videos = files.map((file) => ({ file, kind: kindOfFile(file) }));
@@ -252,14 +257,18 @@ const commands = {
     const access = await signedIn();
     console.log(`Uploading to ${await checkChannel(access)}...`);
     for (const { file, kind } of videos) {
-      const video = await uploadVideo(new Uint8Array(readFileSync(file)), lesson.details(kind), access);
+      const video = await uploadVideo(new Uint8Array(readFileSync(file)), at ? publishLater(lesson.details(kind), at) : lesson.details(kind), access);
       // Said first, so the address isn't lost if the lesson can't be changed.
       console.log(`Uploaded the ${names[kind]}: https://youtu.be/${video.id}`);
       lesson.text = addVideo(lesson.text, video.id, kind);
       writeFileSync(lesson.path, lesson.text);
       console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
-      if (video.privacy !== 'unlisted' || video.madeForKids !== true)
-        console.log(`Check it in YouTube Studio: it should be unlisted and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+      const wanted = at ? 'private' : 'unlisted';
+      const inTime = !at || new Date(video.publishAt ?? NaN).getTime() === at.getTime();
+      if (at && inTime) console.log(`YouTube makes it public at ${at.toISOString()}.${kind === 'youtube' ? " Until then it won't play on the lesson's page, so merge its line after that." : ''}`);
+      if (!inTime) console.log(`Check it in YouTube Studio: it should be scheduled for ${at.toISOString()}, but YouTube says "${video.publishAt}".`);
+      if (video.privacy !== wanted || video.madeForKids !== true)
+        console.log(`Check it in YouTube Studio: it should be ${wanted} and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
     }
   },
 
