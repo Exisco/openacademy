@@ -652,7 +652,6 @@
 .site-header { background: var(--color-beam); color: var(--color-white); }
 .site-header :focus-visible { outline-color: var(--color-white); }
 .site-name { font: 700 var(--text-wordmark)/var(--text-wordmark--line-height) "Figtree", var(--font-sans); letter-spacing: -0.01em; }
-.site-name small { display: block; font: 500 0.75rem/1.3 var(--font-sans); letter-spacing: 0; white-space: nowrap; color: var(--color-chalk-dust); }
 .site-nav a:hover { color: var(--color-pencil); }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-pencil); text-decoration-thickness: 3px; text-underline-offset: 0.45em; }
 /* The foot of the page: a chalk drawing of a school stands on its last line. */
@@ -676,8 +675,8 @@
 .foot-social svg { fill: currentColor; }
 .foot-licences { display: grid; gap: 0.5rem; max-width: 75ch; }
 .foot-licences h2 { margin-bottom: 0; }
-.foot-licences a { text-decoration: underline; text-underline-offset: 0.2em; }
-.foot-licences a:hover { color: var(--color-pencil); }
+.foot-name p a, .foot-licences a { text-decoration: underline; text-underline-offset: 0.2em; }
+.foot-name p a:hover, .foot-licences a:hover { color: var(--color-pencil); }
 .foot-school { width: 100%; max-width: 22rem; fill: none; stroke: var(--color-chalk-dust); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
 @media (min-width: 40rem) and (max-width: 63.99rem) { .foot-school { justify-self: end; } }
 @media (min-width: 64rem) {
