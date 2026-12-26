@@ -1,6 +1,5 @@
 ---
 /** Foot of every page: the name, a number block for each open grade, and the links for teachers and about the project. */
-import Icon from './Icon.astro';
 import { speak } from '../config/language';
 import { site } from '../config/site';
 import { levels } from '../curriculum/levels';
@@ -40,7 +39,7 @@ const groups = [
   <div class="container-page foot">
     <div class="foot-name">
       <p class="flex items-center gap-3">
-        <span class="grid size-11 shrink-0 place-items-center rounded-small bg-pencil text-ink"><Icon name="mark" class="size-7" /></span>
+        <img src="/favicon.svg" width="44" height="44" alt="" />
         <strong class="site-name">{site.name}</strong>
       </p>
       <p class="mt-4 max-w-[38ch]">{language !== 'en' && 'Ang '}<strong class="font-semibold">{site.name}</strong> {words.who}</p>
