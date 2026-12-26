@@ -352,7 +352,7 @@ Bordered, round, icon-led, 16 px padding, 15 px text.
 Mulat is a tarsier with an antenna and a screen on its chest, and stands for the AI that drafts lessons (chosen by Ian, 22 Dec 2026). It is school green with pencil-yellow eyes (chosen by Ian, 26 Dec 2026). On the green boards it stands on white, because green on green hides its tail and feet. The drawings keep their colours in the files: `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` for videos. Beside a lesson or an exam it appears only where AI drafted the work: in full beside the words that say so, and as a face of 40 px or more beside the credit. The words always come with it, because the picture alone doesn't say "AI", and because the same face on a yellow tile is the site's logo (`favicon.svg`). Mulat never appears as a teacher or a reviewer, never holds a check mark, and never talks with children.
 
 ### Navigation
-- **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
+- **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones; "by BetterGov" stands under the name in small Inter, in English on every page in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
 - **Pre-launch strip:** navy-ink band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
@@ -423,4 +423,4 @@ Each page is a place in the school.
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present Mulat as BetterGov or as a government site, or use BetterGov's name or marks on the site.
+- **Don't** present Mulat as a government site, or use BetterGov's marks beyond the words "by BetterGov" under the name. BetterGov has agreed to the credit (Ian, 26 Dec 2026).
