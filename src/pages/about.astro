@@ -46,7 +46,7 @@ const words = say({
     nameStory: [
       "Mulat is a Tagalog word for eyes that are open. It also describes someone who is awake to the world: a person who has learned something, and now sees it clearly.",
       "That is what a good lesson does. A child looks again at something ordinary, such as a handful of beads or a rainy sky, and this time understands it. We want that moment for every Filipino child.",
-      "Our AI helper is called Mulat too. It is the blue tarsier with the big, open eyes. When you see the tarsier beside a lesson, AI wrote the draft, and reviewing it is a job for teachers.",
+      "Our AI helper is called Mulat too. It is the tarsier with the big, open eyes. When you see the tarsier beside a lesson, AI wrote the draft, and reviewing it is a job for teachers.",
     ],
     hold: 'What we hold to', promises: promisesEn,
     now: 'Where we are now', nowText: "We are just starting, with a few lessons in reading, language, mathematics and science for Grades 1 to 6. The first ones were drafted with AI and still need a teacher's review. Each one says so.",
@@ -68,7 +68,7 @@ const words = say({
     nameStory: [
       "Ang mulat ay salitang Tagalog para sa matang nakadilat. Tawag din ito sa taong gising ang isip: may natutuhan siya, at malinaw na niya itong nakikita.",
       "Iyan ang nagagawa ng mahusay na aralin. Muling tinitingnan ng bata ang isang karaniwang bagay, gaya ng isang dakot na butil o ng maulang langit, at ngayon ay nauunawaan na niya ito. Gusto naming maranasan iyan ng bawat batang Pilipino.",
-      "Mulat din ang pangalan ng aming AI helper. Siya ang asul na tarsier na may malalaki at dilat na mata. Kapag nakita mo ang tarsier sa tabi ng isang aralin, AI ang sumulat ng draft nito, at guro ang sumusuri nito.",
+      "Mulat din ang pangalan ng aming AI helper. Siya ang tarsier na may malalaki at dilat na mata. Kapag nakita mo ang tarsier sa tabi ng isang aralin, AI ang sumulat ng draft nito, at guro ang sumusuri nito.",
     ],
     hold: 'Ang pinaninindigan namin', promises: promisesFil,
     now: 'Kung nasaan na kami', nowText: 'Nagsisimula pa lang kami, na may ilang aralin sa pagbasa, wika, matematika at agham para sa Grade 1 hanggang 6. AI ang gumawa ng draft ng mga nauna at kailangan pang suriin ng guro ang mga ito. Sinasabi ito sa bawat aralin.',
@@ -90,7 +90,7 @@ const words = say({
     nameStory: [
       "Ang mulat usa ka pulong nga Tagalog para sa mga matang bukas. Mao sab kini ang tawag sa tawong nagmata ang hunahuna: nakakat-on siya, ug klaro na niya kining nakita.",
       "Mao kana ang mahimo sa maayong leksyon. Tan-awon pag-usab sa bata ang usa ka ordinaryong butang, sama sa usa ka kumkom nga lusok o sa ulanong langit, ug karon nasabtan na niya kini. Gusto namong masinati kana sa matag batang Pilipino.",
-      "Mulat sab ang ngalan sa among AI helper. Siya ang asul nga tarsier nga adunay dagko ug bukas nga mga mata. Kon makita nimo ang tarsier tapad sa usa ka leksyon, AI ang nagsulat sa draft niini, ug magtutudlo ang mosusi niini.",
+      "Mulat sab ang ngalan sa among AI helper. Siya ang tarsier nga adunay dagko ug bukas nga mga mata. Kon makita nimo ang tarsier tapad sa usa ka leksyon, AI ang nagsulat sa draft niini, ug magtutudlo ang mosusi niini.",
     ],
     hold: 'Ang among gibarogan', promises: promisesCeb,
     now: 'Asa na mi karon', nowText: 'Nagsugod pa lang mi, nga adunay pipila ka leksyon sa pagbasa, pinulongan, matematika ug siyensya para sa Grade 1 hangtod 6. AI ang naghimo sa draft sa mga una ug kinahanglan pa kining susihon sa magtutudlo. Gisulti kini sa matag leksyon.',
@@ -99,7 +99,7 @@ const words = say({
 });
 ---
 <Base title={words.title} description={words.description}>
-  <section class="masthead-hero on-navy">
+  <section class="masthead">
     <div class="container-page">
       <h1 class="masthead-title">{words.why}</h1>
       <p class="masthead-lede">{words.lede}</p>
@@ -119,11 +119,11 @@ const words = say({
     <div class="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 class="text-section font-semibold">{words.mission}</h2>
-        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">{words.missionText}</p>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-ink md:text-[1.75rem]">{words.missionText}</p>
       </div>
       <div>
         <h2 class="text-section font-semibold">{words.vision}</h2>
-        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-navy md:text-[1.75rem]">{words.visionText}</p>
+        <p class="mt-4 max-w-[32ch] font-display text-[1.5rem] leading-snug font-semibold text-ink md:text-[1.75rem]">{words.visionText}</p>
       </div>
     </div>
   </section>

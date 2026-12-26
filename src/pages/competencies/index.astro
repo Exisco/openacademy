@@ -33,12 +33,12 @@ const words = say({
 const grades = [...new Set(competencyLists.map((list) => list.level))].map((id) => ({ level: getLevel(id), lists: competencyLists.filter((list) => list.level === id) }));
 ---
 <Base title={words.title} description={words.description}>
-  <div class="masthead py-10!">
+  <div class="masthead">
     <div class="container-page">
       <h1 class="masthead-title">{words.title}</h1>
       <p class="masthead-lede">{words.lede}</p>
-      <p class="mt-4 max-w-[70ch] text-small text-ink-2">{words.source}</p>
-      <p class="mt-2 max-w-[70ch] text-small text-ink-2">{words.missing}</p>
+      <p class="mt-4 max-w-[70ch] text-small">{words.source}</p>
+      <p class="mt-2 max-w-[70ch] text-small">{words.missing}</p>
     </div>
   </div>
   {grades.map(({ level, lists }) => (

@@ -4,10 +4,12 @@ import Base from '../../layouts/Base.astro';
 import { passMark } from '../../usage/format';
 ---
 <Base title="Ang binibilang namin" description="Binibilang namin kung paano ginagamit ang mga aralin at pagsusulit at kung ano ang resulta, at hindi kung sino ang gumamit.">
-  <div class="container-narrow py-10 md:py-14">
+  <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">Ang binibilang namin</h1>
-    <p class="mt-4 max-w-[60ch] text-lede">Binibilang namin kung paano ginagamit ang mga aralin at pagsusulit at kung ano ang resulta para mapaganda pa ang mga ito. Wala kaming itinatala tungkol sa kung sino ang gumamit ng mga ito.</p>
-    <div class="prose-oa mt-10">
+    <p class="masthead-lede">Binibilang namin kung paano ginagamit ang mga aralin at pagsusulit at kung ano ang resulta para mapaganda pa ang mga ito. Wala kaming itinatala tungkol sa kung sino ang gumamit ng mga ito.</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12">
+    <div class="prose-oa">
       <h2>Ang itinatala namin</h2>
       <p>Sa bawat aralin, dalawang bilang: kung ilang beses itong sinimulan nang isa-isang hakbang, at kung ilang beses naabot ang huling hakbang.</p>
       <p>Sa bawat pagsusulit, tatlong bilang: kung ilang pagsubok ang nakakuha ng lahat ng tamang sagot, ilan sa iba pa ang nakakuha ng {passMark}% pataas, at ilan ang mas mababa roon.</p>

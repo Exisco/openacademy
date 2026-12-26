@@ -11,7 +11,7 @@ main { flex: 1; min-height: 0; display: flex; align-items: center; }
 footer { white-space: nowrap; }
 .upper footer { color: #b9c8e6; }
 #mulat svg { display: block; width: 100%; height: 100%; overflow: visible; }
-#mulat { position: absolute; right: 36px; bottom: 32px; width: var(--mulat); height: var(--mulat); padding: 2%; border-radius: 50%; border: 10px solid #fff; background: #e8efff; }
+#mulat { position: absolute; right: 36px; bottom: 32px; width: var(--mulat); height: var(--mulat); padding: 2%; border-radius: 50%; border: 10px solid #fff; background: #e6f6ea; }
 
 /* For pictures: white cards in a row or a column. */
 .cards { display: flex; gap: 22px; }

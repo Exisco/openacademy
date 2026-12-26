@@ -1,4 +1,5 @@
 ---
+import '../../styles/classroom.css';
 import Base from '../../layouts/Base.astro';
 import ExamCard from '../../components/ExamCard.astro';
 import ExamList from '../../components/ExamList.astro';
@@ -46,8 +47,8 @@ const groups = levels
   })
   .filter((g) => g.mixed.length || g.bySubject.length);
 ---
-<Base title={words.title} description={words.description}>
-  <div class="masthead py-10!">
+<Base title={words.title} description={words.description} look="children">
+  <div class="masthead">
     <div class="container-page">
       <h1 class="masthead-title">{words.title}</h1>
       <p class="masthead-lede">{words.about}</p>

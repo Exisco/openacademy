@@ -22,7 +22,6 @@ export const icons = {
   'star': { viewBox: '0 0 24 24', body: '<path d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500-5.900-3.200-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.9z"/>' },
   'chevron-down': { viewBox: '0 0 24 24', body: '<path d="m6 9 6 6 6-6"/>' },
   'menu': { viewBox: '0 0 24 24', body: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' },
-  'mark': { viewBox: '0 0 32 32', body: '<path d="M4 7h9a3 3 0 0 1 3 3v16a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M28 7h-9a3 3 0 0 0-3 3v16a2.5 2.5 0 0 1 2.5-2.5H28z"/>' },
 } as const;
 
 export type IconName = keyof typeof icons;
