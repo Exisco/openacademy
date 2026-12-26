@@ -53,7 +53,7 @@ const groups = levels
       <h1 class="masthead-title">{words.title}</h1>
       <p class="masthead-lede">{words.about}</p>
       <ul class="mt-5 flex flex-wrap gap-3">
-        {groups.map(({ level }) => <li><a class="btn btn-ghost bg-white!" href={`#${level.id}`}>{level.name}</a></li>)}
+        {groups.map(({ level }) => <li><a class="btn btn-ghost" href={`#${level.id}`}>{level.name}</a></li>)}
       </ul>
     </div>
   </div>
