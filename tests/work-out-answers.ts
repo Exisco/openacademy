@@ -319,7 +319,7 @@ const solvers: Record<string, Solver> = {
     const last = (word: string) => word.match(/[aeiou]/g)!.at(-1)!.replace('e', 'i').replace('u', 'o');
     const fits = (given: string[]) => pick(choices, (c) => rhyme(c) === rhyme(given[0]) || last(c) === last(given[0]));
     if (/larawan/.test(ask)) return fits([/aria-label="(.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1]]);
-    if (/Alin ang (?:puwedeng isama|kasunod)|bubuo|ipapalit|pipiliin|puwede pa/.test(ask)) return fits(wordsIn(boldWords(ask)[0]));
+    if (/Alin ang katugma|bubuo|ipapalit|pipiliin|puwede pa|Alin pa/.test(ask)) return fits(wordsIn(boldWords(ask)[0]));
     if (/Alin ang \*\*(?:dalawang|tatlong)/.test(ask)) return pick(choices, (c) => new Set(c.split(/ at |, /).map(rhyme)).size === 1);
     if (/magkatugmang dulo/.test(ask)) return pick(choices, (c) => new Set(c.split(' / ').map((line) => rhyme(wordsIn(line).at(-1)!))).size === 1);
     if (/Aling salita ang papalitan/.test(ask)) return pick(choices, (c) => choices.filter((other) => rhyme(other) === rhyme(c)).length === 1);

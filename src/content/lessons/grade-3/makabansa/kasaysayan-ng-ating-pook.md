@@ -34,7 +34,7 @@ Basahin ang kasaysayang ito mula sa Marikina, isang lungsod sa Metro Manila.
 >
 > Noong 1887, nakatira sa Marikina si Laureano Guevarra. Mas kilala siya bilang **Kapitan Moy**.
 >
-> Nasira ang suwelas ng kaniyang sapatos. Pinag-aralan niya kung paano ito gawin. Tinulungan siya ng mga kapitbahay niya hanggang makagawa sila ng sapatos.
+> Nasira ang suwelas ng kaniyang sapatos. Pinag-aralan niya kung paano gumawa ng sapatos. Tinulungan siya ng mga kapitbahay niya hanggang makagawa sila ng sapatos.
 >
 > Ginawa niyang pagawaan ang ibaba ng kaniyang bahay. Nagtrabaho roon ang mga magsasaka at mangingisda kapag hindi panahon ng anihan.
 >
@@ -120,7 +120,7 @@ Mas mabuti ito: "**Nagkaroon ng kuryente ang aming barangay noong 1985.**"
 ## Self-check
 
 1. Ano ang tatlong bagay na hinahanap sa kasaysayan ng isang pook?
-2. Magbigay ng dalawang mapagkukunan ng kasaysayan.
+2. Magbigay ng dalawang bagay o lugar kung saan makikita ang kasaysayan ng inyong pook.
 3. Punan tungkol sa inyong pook.
    - Mahalagang tao: ___
    - Mahalagang lugar: ___
@@ -129,7 +129,7 @@ Mas mabuti ito: "**Nagkaroon ng kuryente ang aming barangay noong 1985.**"
 
 ## Answer key
 
-**Ikaw naman!**
+**Pagsasanay**
 
 1. Siya ang nagsimula ng paggawa ng sapatos sa Marikina. Nagbigay ito ng hanapbuhay sa maraming tao.
 2. Isang sentrong pangkultura
@@ -137,7 +137,7 @@ Mas mabuti ito: "**Nagkaroon ng kuryente ang aming barangay noong 1985.**"
 4. Pangyayari
 5. Magkakaiba ang sagot. Halimbawa: Nagkaroon ng tulay noong 1978, kaya mas madali nang pumunta sa bayan.
 
-**Kaya mo na ba?**
+**Subukin ang sarili**
 
 1. Mahalagang tao, lugar at pangyayari
 2. Alinman sa dalawa: kuwento ng matatanda, lumang larawan at sulat, pananda, munisipyo, aklatan o museo

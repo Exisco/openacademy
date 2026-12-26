@@ -55,7 +55,7 @@ Itanong: **"Kaya ba itong gawin o mangyari sa totoong buhay?"**
 - Ang **bihira** ay hindi pantasya. Bihirang makahuli ng napakalaking isda, pero maaari itong mangyari.
 - Ang **imbentong tauhan** ay puwedeng gumawa ng mga bagay na maaaring mangyari. Imbento si Ligaya, pero realidad ang pag-aayos ng lambat.
 
-**Bakit may pantasya?** Pinasasaya nito ang kuwento. Madalas ding may itinuturo itong totoo. Sa mitong ito, mabuti ang magbahagi sa kapwa.
+**Bakit may pantasya?** Pinasasaya nito ang kuwento. Madalas ding may itinuturo itong totoo. Itinuturo ng mitong ito na mabuti ang magbahagi sa kapwa.
 
 ## Worked examples
 

@@ -163,7 +163,7 @@ If one is different, draw the boxes for it. Count the boxes with an X, then coun
 
 ## Note for the parent or facilitator
 
-Food helps here. Cut a slice of bread in half, then cut one half into 3 equal parts. Ask, "What part of the whole slice is one small piece?" Your child may say 1/3. Put the pieces back together to show that 6 of them make the whole slice.
+Food helps here. Cut a slice of bread in half, then cut one half into 3 equal parts. Ask, "What part of the whole slice is one small piece?" Your child may say 1/3. Now cut the other half into 3 equal parts too. Put all the pieces back together and count them. There are 6 equal pieces, so one small piece is 1/6 of the whole slice.
 
 A child who finds the answer by drawing is doing well. The rule comes after the drawing makes sense.
 

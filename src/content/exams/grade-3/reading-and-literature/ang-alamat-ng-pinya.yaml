@@ -8,21 +8,21 @@ review:
 concepts:
   - name: "Basahin nang may damdamin"
     questions:
-      - ask: "\"Naku, Pinang!\" sabi ni Aling Rosa nang hindi makita ang sandok. Ano ang damdamin niya?"
+      - ask: "\"Naku, Pinang!\" sabi ni Aling Rosa nang hindi makita ni Pinang ang sandok. Ano ang damdamin niya?"
         level: easy
         choices: ["nagmamayabang", "pagod at naiinis", "tuwang-tuwa"]
         answer: "pagod at naiinis"
         why: "Masakit ang ulo niya, at hindi pa nakikita ang sandok."
-      - ask: "\"Aray! Nasugatan ako!\" iyak ni Tina. Paano ito babasahin?"
+      - ask: "\"Nanay, nasaan po ang sandok?\" Kaninong boses ang gagamitin?"
         level: easy
-        choices: ["parang nasasaktan", "pabiro", "masaya"]
-        answer: "parang nasasaktan"
-        why: "Umiiyak siya dahil may sugat."
-      - ask: "\"Alam ko na po iyan, Nanay!\" lagi niyang sagot. Kaninong boses ang gagamitin?"
-        level: easy
-        choices: ["sa kapitbahay", "kay Aling Rosa", "kay Pinang"]
+        choices: ["kay Pinang", "kay Omar", "kay Aling Rosa"]
         answer: "kay Pinang"
-        why: "Si Pinang ang sumasagot sa nanay niya."
+        why: "Si Pinang ang nagtatanong sa nanay niya."
+      - ask: "\"Alam ko na po iyan, Nanay!\" lagi niyang sagot. Anong boses ang bagay?"
+        level: easy
+        choices: ["mabagal at inaantok", "mahina at malungkot", "mabilis at mayabang"]
+        answer: "mabilis at mayabang"
+        why: "Akala ni Pinang ay alam na niya ang lahat."
       - ask: "May sakit si Aling Rosa nang sabihin niya: \"Nariyan lang iyan, anak.\" Anong boses ang bagay?"
         level: easy
         choices: ["masaya at pakanta", "malakas at mabilis", "mahina at mabagal"]
@@ -47,7 +47,7 @@ concepts:
         level: hard
         choices: ["\"Yehey! Nanalo tayo!\"", "\"Takbo! May paparating na alon!\"", "\"Huwag kang maingay. Natutulog ang sanggol.\""]
         answer: "\"Huwag kang maingay. Natutulog ang sanggol.\""
-        why: "Ayaw magising ang sanggol, kaya mahina ang boses."
+        why: "Ayaw niyang magising ang sanggol, kaya mahina ang boses."
       - ask: "Dalawang beses tinawag ni Lolo si Ben. Sa ikalawa, nag-aalala na siya. Paano magbabago ang boses mo sa ikalawang tawag?"
         level: hard
         choices: ["mas malakas at may kaba", "pareho lang sa una", "mas inaantok"]
@@ -95,11 +95,11 @@ concepts:
         choices: ["Oo, dahil nagluto siya ng lugaw", "Hindi, dahil hinanap at iniyakan niya si Pinang", "Oo, dahil gumaling siya"]
         answer: "Hindi, dahil hinanap at iniyakan niya si Pinang"
         why: "Ipinakikita ng paghahanap at pag-iyak na mahal niya ang anak."
-      - ask: "Bakit **maraming mata** ang bunga sa alamat?"
+      - ask: "Nagkatotoo ang sinabi ni Aling Rosa, pero hindi iyon ang gusto niya. Ano ang **talagang** gusto niya nang sabihin niya iyon?"
         level: hard
-        choices: ["Dahil iyon ang nasabi ni Aling Rosa kay Pinang", "Dahil maraming kapatid si Pinang", "Dahil may sakit sa mata si Aling Rosa"]
-        answer: "Dahil iyon ang nasabi ni Aling Rosa kay Pinang"
-        why: "Sinabi niyang sana ay magkaroon si Pinang ng maraming mata."
+        choices: ["Hanaping mabuti ni Pinang ang sandok", "Maging halaman si Pinang", "Umalis si Pinang sa bahay"]
+        answer: "Hanaping mabuti ni Pinang ang sandok"
+        why: "Sinabi niya: \"para makita mo ang hinahanap mo.\" Pagod lang siya."
       - ask: "Alin ang aral na bagay sa kuwentong ito?"
         level: hard
         choices: ["Huwag kumain ng lugaw", "Huwag magtanim sa bakuran", "Makinig at subukang gawin ang itinuturo sa iyo"]
@@ -141,7 +141,7 @@ concepts:
         level: hard
         choices: ["nagkasakit ang nanay, hinanap ang sandok, nawala si Pinang", "nawala si Pinang, nagkasakit ang nanay, hinanap ang sandok", "hinanap ang sandok, nawala si Pinang, nagkasakit ang nanay"]
         answer: "nagkasakit ang nanay, hinanap ang sandok, nawala si Pinang"
-        why: "Nagluto si Pinang dahil may sakit ang nanay, kaya nauna ang pagkakasakit."
+        why: "Inutusang magluto si Pinang dahil may sakit ang nanay, kaya nauna ang pagkakasakit."
       - ask: "Ano ang nangyari **sa pagitan** ng pagkawala ni Pinang at ng pagkakita sa halaman?"
         level: hard
         choices: ["Gumaling si Aling Rosa", "Tinawag na pinya ang bunga", "Kinuha ni Pinang ang bigas"]

@@ -1,7 +1,7 @@
 ---
 plan: reversible-changes
 minutes: 30
-materials: "Scrap paper, a glass of water, a spoon of salt, pencil, and ice if you have it"
+materials: "Paper and pencil, a glass of water, a spoon of salt, a plate"
 author: mulat
 aiUse: drafted
 review:
@@ -54,7 +54,7 @@ Look for a new color, a new smell, bubbles of gas, or light and heat. One clue a
 
 *This is the rule that we use in Grade 6. In higher grades, you will learn that some chemical changes can be undone with other chemical changes, as in a rechargeable battery.*
 
-**Try it.** Stir a spoon of salt into a little water until you can't see it. Pour a thin layer on a plate and leave it in the sun. After a day or two, look at the plate. *Never taste things from an experiment.*
+**Try it.** Stir a spoon of salt into a little water until you can't see it. Pour a thin layer on a plate and leave it in the sun. Go on with the lesson while you wait. After a day or two, look at the plate. What was left behind? Is it a new material? *Never taste things from an experiment.*
 
 ## Worked examples
 
@@ -97,9 +97,9 @@ One event can have both kinds of change.
 
 Jomar says, "A broken clay pot can't become whole again, so breaking it is a chemical change."
 
-He looked only at whether it is easy to fix. Look at the material. Every piece is still clay. No new material was made.
+He looked only at whether it is easy to fix. Look at the material. Every piece is still the same baked clay as the pot. No new material was made.
 
-Breaking a pot is a **physical change**.
+Breaking a pot is a **physical change**. Here, *reversible* means that the material has not turned into something else. The pot is hard to fix, but the baked clay is still there, and the pieces can be glued together.
 
 ## Practice
 

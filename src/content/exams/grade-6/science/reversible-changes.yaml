@@ -100,10 +100,10 @@ concepts:
         choices: ["The spoon does not melt.", "The salt is left behind when the water evaporates.", "The water stays clear."]
         answer: "The salt is left behind when the water evaporates."
         why: "We get the same salt back, so no new material was made."
-      - ask: "Someone tears a letter into pieces and then burns the pieces. After which step is it no longer possible to get the paper back?"
+      - ask: "Someone tears a letter into pieces and then burns the pieces. Which step makes it impossible to get the paper back?"
         level: hard
-        choices: ["after the burning", "after both steps", "after the tearing"]
-        answer: "after the burning"
+        choices: ["only the burning", "each of the two steps", "only the tearing"]
+        answer: "only the burning"
         why: "Torn pieces are still paper. Burning turns them into new materials."
       - ask: "Which sentence explains **why** physical changes are reversible?"
         level: hard

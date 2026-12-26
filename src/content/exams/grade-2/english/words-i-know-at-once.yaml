@@ -52,7 +52,7 @@ concepts:
         level: hard
         choices: ["Ten men have two boats.", "I had one pen, but now I have two.", "One man is on the bus."]
         answer: "I had one pen, but now I have two."
-        why: "Look for each word. The other sentences have only one of the two."
+        why: "The sentence about boats has no **one**. The sentence about the bus has no **two**."
       - ask: |
           How many times is the word **are** in this?
 
@@ -107,7 +107,7 @@ concepts:
         why: "**Some** means a part of the mango. **Come** looks almost the same, but it does not fit."
       - ask: "\"I had 1 egg. Mama gave me 1 more. Now I have ___ eggs.\" Which word fits?"
         level: hard
-        choices: ["two", "some", "one"]
+        choices: ["two", "come", "one"]
         answer: "two"
         why: "1 and 1 more is 2. The word is **two**."
       - ask: "\"They ___ at the park now.\" Which word fits?"
@@ -144,7 +144,7 @@ concepts:
         why: "The word is **you**."
       - ask: "What letter is missing? **h a _ e**, as in \"I ___ a bag.\""
         level: easy
-        choices: ["t", "v", "r"]
+        choices: ["b", "v", "r"]
         answer: "v"
         why: "The word is **have**."
       - ask: "Mia wants to write **they**, but she writes **thay**. What must she do?"
@@ -152,11 +152,11 @@ concepts:
         choices: ["Change a to e", "Add one more letter", "Take away the letter y"]
         answer: "Change a to e"
         why: "The letters are t, h, e, y."
-      - ask: "Take away the first letter of **what**. What word is left?"
+      - ask: "Which word on our list has the word **hat** in it?"
         level: hard
-        choices: ["hot", "hat", "that"]
-        answer: "hat"
-        why: "**What** is w, h, a, t. Without w, it is **hat**."
+        choices: ["have", "what", "they"]
+        answer: "what"
+        why: "**What** is w, h, a, t. Its last three letters are h, a, t."
       - ask: "Change the first letter of **come** to make another word on our list. What is the word?"
         level: hard
         choices: ["some", "one", "are"]

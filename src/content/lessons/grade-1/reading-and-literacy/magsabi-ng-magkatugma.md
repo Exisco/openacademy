@@ -14,7 +14,7 @@ Magsasabi tayo ng dalawa o tatlong salitang magkatugma.
 
 ## Prior knowledge
 
-Alam mo na na magkatugma ang mga salitang pareho ang tunog sa dulo, tulad ng **araw** at **ilaw**.
+Alam mo nang magkatugma ang mga salitang pareho ang tunog sa dulo, tulad ng **araw** at **ilaw**.
 
 ## Explanation
 
@@ -28,7 +28,7 @@ Mag-isip ng ibang salitang may **od** sa dulo: **likod**!
 
 May isa pa: **tuhod**!
 
-**Pusod, likod, tuhod.** Tatlong salitang magkatugma!
+**Pusod, likod, tuhod.** Tatlong salitang magkakatugma!
 
 **Paano mag-isip ng katugma?**
 
@@ -91,7 +91,7 @@ May tugma na tayo!
 
 Sabi ni Lito: "**Pinto, bintana, dingding.** Magkatugma sila, dahil nasa bahay silang lahat."
 
-Magkakasama nga sila sa bahay. Pero pakinggan ang dulo: pin**to**, binta**na**, dingd**ing**. Magkakaiba!
+Magkakasama nga sila sa bahay. Pero pakinggan ang dulo: pint**o**, bintan**a**, dingd**ing**. Magkakaiba!
 
 Sa **tunog** tayo nakikinig. Ang katugma ng **dingding** ay **singsing**.
 
@@ -112,7 +112,7 @@ Sabihin nang malakas ang sagot.
 ## Self-check
 
 1. Magsabi ng **dalawang** salitang magkatugma.
-2. Magsabi ng **tatlong** salitang magkatugma.
+2. Magsabi ng **tatlong** salitang magkakatugma.
 3. Sabihin ang dalawang salita sa kasama mo. Hayaan siyang magdagdag ng isa pa.
 
 ## Answer key

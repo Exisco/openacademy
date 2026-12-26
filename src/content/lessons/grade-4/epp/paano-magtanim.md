@@ -38,6 +38,7 @@ Pinatutubo muna ang buto sa **punlaan**, tulad ng kahon o paso. Ang batang halam
 
 Hindi buto ang ginagamit. **Sanga, tangkay o talbos** ang itinatanim, at nagkakaugat ito.
 
+- Karaniwang kapareho ng halamang pinagkunan ang tutubo, tulad ng kulay ng bulaklak.
 - Halimbawa: kamote, kangkong, malunggay, kamoteng-kahoy, gumamela
 
 | Pamamaraan | Ano ang itinatanim | Inililipat ba? |
@@ -50,7 +51,7 @@ Hindi buto ang ginagamit. **Sanga, tangkay o talbos** ang itinatanim, at nagkaka
 
 1. Hintaying magkaroon ang punla ng tatlo hanggang apat na tunay na dahon.
 2. Diligan ang punlaan para lumambot ang lupa.
-3. Dahan-dahang kunin ang punla **kasama ang lupang nakakapit sa ugat**.
+3. Dahan-dahang kunin ang punla **kasama ang lupang nakakapit sa ugat**. Ang ugat ang sumisipsip ng tubig, kaya dapat itong ingatan.
 4. Ilagay ito sa hukay, tabunan ang ugat at diligan.
 
 Mabuting gawin ito sa **hapon o kapag makulimlim**, para hindi agad malanta ang punla sa init.
@@ -135,6 +136,6 @@ Hindi kailangang magtanim para matapos ang aralin. Kung gusto ninyong subukan sa
 
 Puwedeng magkaiba ang ginagawa ng mga magsasaka sa inyong lugar. May nagtatanim ng petsay nang tuwiran, at may nagpupunla ng kalabasa. Itanong sa kanila kung bakit.
 
-May iba pang pamamaraan, tulad ng marcotting at grafting. Pag-aaralan ito sa ibang aralin.
+May iba pang pamamaraan, tulad ng pagmamarkot (pagpapaugat sa sanga habang nakakabit pa sa puno) at paghuhugpong (pagdurugtong ng sanga sa ibang halaman). Pag-aaralan ito sa ibang aralin.
 
 Kathang-isip ang mga tao rito.

@@ -104,7 +104,7 @@ concepts:
         level: hard
         choices: ["umuwi nang mag-isa", "sabihin sa guro kung ano ang nawawala", "magtago sa sulok"]
         answer: "sabihin sa guro kung ano ang nawawala"
-        why: "Matutulungan siyang maghanap ng guro kapag alam nito ang problema."
+        why: "Matutulungan siya ng guro na hanapin ang bag kapag alam nito ang problema."
       - ask: "Tinulungan ni Lea si Ken. Ayaw na ni Ken ng tulong, dahil kaya na niya. Ano ang magalang niyang sasabihin?"
         level: hard
         choices: ["\"Umalis ka nga!\"", "\"Kaya ko na. Salamat!\"", "\"Hindi ko sinabing tumulong ka!\""]
@@ -117,14 +117,14 @@ concepts:
         choices: ["sasabay ng salita", "tatakpan ang tainga", "makikinig muna"]
         answer: "makikinig muna"
         why: "Ikaw naman ang magsasalita kapag tapos na siya."
-      - ask: "Tapos na si Tatay magkuwento. Gusto mo ring magkuwento. Ano ang gagawin mo?"
+      - ask: "Tapos nang magkuwento si Tatay. Gusto mo ring magkuwento. Ano ang gagawin mo?"
         level: easy
         choices: ["Matutulog ako.", "Magsasalita na ako.", "Aalis ako."]
         answer: "Magsasalita na ako."
         why: "Pagkakataon mo na ngayon."
       - ask: "Sa klase, gusto mong magsalita. Ano ang gagawin mo?"
         level: easy
-        choices: ["Itataas ko ang kamay ko.", "Papalo ako sa mesa.", "Sisigaw ako."]
+        choices: ["Itataas ko ang kamay ko.", "Hahampasin ko ang mesa.", "Sisigaw ako."]
         answer: "Itataas ko ang kamay ko."
         why: "Senyas ito na gusto mong magsalita."
       - ask: "Gusto mong umupo sa tabi ng kaibigan mo. Ano ang sasabihin mo?"

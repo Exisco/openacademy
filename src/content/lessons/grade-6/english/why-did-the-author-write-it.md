@@ -28,6 +28,10 @@ Every author writes for a reason. This reason is the **author's purpose**. When 
 
 **To inform** covers three jobs. An author may give facts, **explain** how or why something happens, or **describe** what something is like.
 
+- *Give facts:* Mayon Volcano is in Albay.
+- *Explain:* Steam rises because heat inside the volcano turns water into gas.
+- *Describe:* Its sides are smooth and steep, and clouds often hide its top.
+
 **How to find the purpose**
 
 1. **Read the whole text first.** One sentence can mislead you.

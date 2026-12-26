@@ -94,11 +94,11 @@ concepts:
         choices: ["palaisdaan", "sentrong pangkultura", "ospital"]
         answer: "sentrong pangkultura"
         why: "Nakatayo pa rin ito, at isa na itong sentrong pangkultura."
-      - ask: "Bakit mahalaga si Kapitan Moy sa kasaysayan ng Marikina?"
+      - ask: "Tinuruan ni Mang Ambo ang mga kapitbahay na maghabi ng banig, at naging hanapbuhay nila ito. Paano siya natutulad kay Kapitan Moy?"
         level: hard
-        choices: ["Nakatulong siya para magkaroon ng hanapbuhay ang marami", "Nasira ang sapatos niya", "Malaki ang bahay niya"]
-        answer: "Nakatulong siya para magkaroon ng hanapbuhay ang marami"
-        why: "Mahalaga ang tao dahil sa nagawa niya para sa iba."
+        choices: ["Pareho silang nakatulong sa hanapbuhay ng marami", "Pareho silang gumawa ng sapatos", "Pareho silang nakatira sa Marikina"]
+        answer: "Pareho silang nakatulong sa hanapbuhay ng marami"
+        why: "Magkaiba ang ginawa nila, pero pareho silang nakatulong sa hanapbuhay ng iba."
       - ask: "Ano ang nagsimula ng lahat sa kuwento ni Kapitan Moy?"
         level: hard
         choices: ["Naging sentrong pangkultura ang bahay", "Nakilala ang bayan", "Nasira ang suwelas ng sapatos niya"]
@@ -118,7 +118,7 @@ concepts:
         level: hard
         choices: ["Isang tao lang ang gumagawa nito", "Walang kinalaman dito ang karaniwang tao", "Binubuo ito ng maraming tao"]
         answer: "Binubuo ito ng maraming tao"
-        why: "Hindi magtatagumpay ang isang tao kung walang katulong."
+        why: "Tumulong ang mga kapitbahay kay Kapitan Moy, kaya bahagi rin sila ng kasaysayan ng Marikina."
   - name: "Alamin ang kasaysayan"
     questions:
       - ask: "Ano ang **kasaysayan**?"

@@ -109,11 +109,11 @@ concepts:
         choices: ["2 rows and 5 columns, with an X on 10 boxes", "3 rows and 6 columns, with an X on 10 boxes", "3 rows and 6 columns, with an X on 7 boxes"]
         answer: "3 rows and 6 columns, with an X on 10 boxes"
         why: "The denominators give 3 rows and 6 columns. The numerators give 2 × 5 = 10 boxes with an X."
-      - ask: "Which one is true about 3/4 × 5/9?"
+      - ask: "Ria says, \"3/4 × 5/9 must be bigger than 5/9, because multiplying makes numbers bigger.\" Why is she wrong?"
         level: hard
-        choices: ["It is smaller than 5/9.", "It is bigger than 5/9.", "It is equal to 5/9."]
-        answer: "It is smaller than 5/9."
-        why: "We take only a part of 5/9, so the product is smaller."
+        choices: ["We take only a part of 5/9, so the product is smaller.", "We add the two fractions, so the product is equal to 5/9.", "We take 5/9 many times, so the product is bigger than 1."]
+        answer: "We take only a part of 5/9, so the product is smaller."
+        why: "3/4 of 5/9 is less than the whole 5/9."
       - ask: "A drawing has 21 boxes in all, and 8 have an X. Which multiplication does it show?"
         level: hard
         choices: ["2/3 × 6/7", "4/3 × 4/18", "2/3 × 4/7"]
@@ -161,7 +161,7 @@ concepts:
         choices: ["6/36", "5/13", "1/6"]
         answer: "1/6"
         why: "2/9 × 3/4 = 6/36. Divide both numbers by 6 to get 1/6."
-      - ask: "A cake is 7/8 whole. The children eat 4/7 of what is there. What part of a whole cake do they eat, in simplest form?"
+      - ask: "There is 7/8 of a cake on a plate. The children eat 4/7 of that part. What part of a whole cake do they eat, in simplest form?"
         level: hard
         choices: ["11/15", "1/2", "28/56"]
         answer: "1/2"

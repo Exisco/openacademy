@@ -27,8 +27,8 @@ A fish raiser may need young fish, training, a safe place to sell, or help after
 
 | Agency | What it does for fisheries |
 | --- | --- |
-| **Department of Agriculture (DA)** | Leads the government's work on farming and fisheries. The three agencies below belong to it or are attached to it. |
-| **Bureau of Fisheries and Aquatic Resources (BFAR)** | Develops, manages and protects the country's fish and waters. It carries out fishery laws and helps local governments with training and advice. |
+| **Department of Agriculture (DA)** | Leads the government's work on farming and fisheries. BFAR, NFRDI and PFDA belong to it or are attached to it. |
+| **Bureau of Fisheries and Aquatic Resources (BFAR)** | Develops, manages and protects the country's fish and waters. It carries out fishery laws and helps local governments with training and advice. It also gives young fish to fish raisers, and helps them start again after a storm. |
 | **National Fisheries Research and Development Institute (NFRDI)** | Does research, and shares new knowledge and technology. |
 | **Philippine Fisheries Development Authority (PFDA)** | Builds and runs fish ports, where fish are landed, kept cold and sold. |
 | **Local government units (LGUs)** | The city or town. It manages the waters near its shore, makes local fishing rules and lists its fishers. |
@@ -78,6 +78,14 @@ He needs a **fish port**. The **PFDA** builds and runs fish ports.
 
 ### Example 4
 
+**Who can help?**
+
+> Aling Nena wants to raise tilapia for the first time. She needs young fish, and training on how to care for them.
+
+She can go first to the agriculture or fisheries office at the **municipal hall**. Its staff can contact **BFAR**, which helps fish raisers with young fish and training.
+
+### Example 5
+
 **Match the need to two groups.**
 
 > Fishers in a small town want to protect the place where fish breed. They need a local rule, and they need training.
@@ -87,7 +95,7 @@ He needs a **fish port**. The **PFDA** builds and runs fish ports.
 
 The two can work together.
 
-### Example 5
+### Example 6
 
 **Find the mistake.**
 
@@ -127,7 +135,7 @@ For numbers 1 to 3, write **government agency** or **NGO**.
 
 1. A government agency is part of the government. An NGO is a private group that works for a cause and not for profit.
 2. Example: BFAR manages and protects fish and waters. PFDA runs fish ports. Rare trains towns and fishers. WWF-Philippines helps protect the sea.
-3. Example: I would tell the municipal office and BFAR first, because BFAR gives advice and protects our waters. NFRDI does research that could help find the cause.
+3. Example: I would tell an adult, and we would not touch or eat the dead fish. Then we would tell the municipal office and BFAR, because BFAR gives advice and protects our waters. NFRDI does research that could help find the cause.
 
 ## Note for the parent or facilitator
 

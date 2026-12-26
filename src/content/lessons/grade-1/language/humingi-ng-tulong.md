@@ -95,12 +95,12 @@ Hindi alam ng iba kung ano ang kailangan niya. Puwede niyang sabihin: "**Ate, pa
 
 ## Practice
 
-Magkunwari kayo ng isang matanda. Sabihin nang malakas ang sagot mo.
+Magsanay kayo ng kasama mong matanda. Kunwari, nangyayari ito sa iyo. Sabihin nang malakas ang sagot mo.
 
 1. Gutom ka na. Ano ang sasabihin mo kay Lola?
 2. Hindi mo makita ang tsinelas mo. Paano ka hihingi ng tulong?
 3. Gusto mong hiramin ang krayola ng kaibigan mo. Ano ang sasabihin mo?
-4. Nagsasalita si Tatay sa kapitbahay. Gusto mong magkuwento. Ano ang gagawin mo?
+4. Kausap ni Tatay ang kapitbahay. Gusto mong magkuwento. Ano ang gagawin mo?
 5. May nakita kang batang nadapa at umiiyak. Kanino ka tatawag?
 
 ## Self-check
@@ -131,6 +131,6 @@ Kapag umiiyak o tumuturo lang ang bata, tulungan siyang sabihin ito: "Ano ang ka
 
 Kung hirap siyang magsalita, tanggapin ang senyas, larawan o pagturo. Paraan din ito ng pagsasabi ng kailangan.
 
-Ituro din na puwede siyang tumanggi at magsumbong kapag may humihiling ng bagay na nagpapakaba sa kaniya. Hindi kailangang maging magalang kapag nasa panganib.
+Ituro din na puwede siyang tumanggi at magsumbong agad sa matandang pinagkakatiwalaan niya kapag may humihiling ng bagay na nagpapakaba sa kaniya. Sabihin ding hindi niya ito kasalanan. Hindi kailangang maging magalang kapag nasa panganib.
 
 Puwede ninyong gawin ang aralin sa sariling wika ninyo. Kathang-isip ang mga bata rito.

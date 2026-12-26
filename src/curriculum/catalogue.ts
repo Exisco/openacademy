@@ -234,7 +234,7 @@ export const plannedLessons: PlannedLesson[] = [
   story(4, 'jose-goes-to-school-in-binan', 'José goes to school in Biñan', 'Explain how José Rizal felt when he left home to study, using clues from his memory of it.'),
   story(4, 'alice-down-the-rabbit-hole', 'Alice down the rabbit hole', 'Explain why Alice follows the White Rabbit, using clues from a scene by Lewis Carroll.'),
   story(4, 'alice-at-the-tea-party', 'Alice at the tea party', 'Explain what makes a scene by Lewis Carroll funny, and how Alice feels about it.'),
-  kuwento(5, 'lam-ang-1-ang-kanyang-paglaki', 'Biag ni Lam-ang 1: Ang kanyang paglaki', 'Follow the first part of an Ilocano epic, and describe its hero.'),
+  kuwento(5, 'lam-ang-1-ang-kanyang-paglaki', 'Biag ni Lam-ang 1: Ang kaniyang paglaki', 'Follow the first part of an Ilocano epic, and describe its hero.'),
   kuwento(5, 'lam-ang-2-ang-panliligaw', 'Biag ni Lam-ang 2: Ang panliligaw kay Ines', 'Follow the second part of an Ilocano epic, and explain what the characters want.'),
   kuwento(5, 'lam-ang-3-ang-pagbabalik', 'Biag ni Lam-ang 3: Ang pagbabalik', 'Follow the last part of an Ilocano epic, and tell how its hero changed.'),
   kuwento(5, 'ibong-adarna-1-ang-paghahanap', 'Ibong Adarna 1: Ang paghahanap', 'Compare three brothers in the first part of a long tale in verse.'),

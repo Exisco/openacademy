@@ -18,11 +18,11 @@ concepts:
         choices: ["pantasya", "realidad", "hindi masasabi"]
         answer: "pantasya"
         why: "Walang makakakain ng araw."
-      - ask: "\"Lumangoy ang mga bata sa ilog.\" Ano ito?"
+      - ask: "\"Lumangoy ang mga bata sa ilog kasama ang kanilang tatay.\" Ano ito?"
         level: easy
         choices: ["hindi masasabi", "realidad", "pantasya"]
         answer: "realidad"
-        why: "Kaya itong gawin ng mga bata."
+        why: "Maaari itong mangyari. Dapat laging may kasamang nakatatanda ang batang lumalangoy."
       - ask: "\"Naging bato ang binata dahil sa sumpa.\" Ano ito?"
         level: easy
         choices: ["pantasya", "realidad", "hindi masasabi"]
@@ -107,14 +107,14 @@ concepts:
         level: hard
         choices: ["Wala, dahil maaaring mangyari ang lahat", "Mayroon, dahil umulan sa disyerto", "Mayroon, dahil tatlong araw siyang naglakad"]
         answer: "Wala, dahil maaaring mangyari ang lahat"
-        why: "Mahirap at bihira ito, pero walang imposible."
+        why: "Mahirap at bihira ito, pero maaaring mangyari ang bawat pangyayari sa talata."
       - ask: |
           > Nagtanim si Ela ng buto. Kinabukasan, abot-langit na ang puno. Umakyat siya at pumitas ng mangga.
 
-          Aling bahagi ang ginawang pantasya ang kuwento?
+          Aling bahagi ng kuwento ang pantasya?
         level: hard
-        choices: ["ang pagtatanim ng buto", "ang pagpitas ng mangga", "ang pag-abot ng puno sa langit nang isang gabi"]
-        answer: "ang pag-abot ng puno sa langit nang isang gabi"
+        choices: ["ang pagtatanim ng buto", "ang pagpitas ng mangga", "ang pag-abot ng puno sa langit sa loob ng isang gabi"]
+        answer: "ang pag-abot ng puno sa langit sa loob ng isang gabi"
         why: "Taon ang kailangan ng puno para lumaki, at walang punong abot-langit."
       - ask: |
           > (1) Nagalit ang hari. (2) Isinara niya ang tarangkahan. (3) Bumuga siya ng apoy. (4) Tumakbo ang mga tao.
@@ -177,7 +177,7 @@ concepts:
         choices: ["May diyosang nakatira sa ulap", "Mabuti ang magtulungan", "Nauutusan ang ulan"]
         answer: "Mabuti ang magtulungan"
         why: "Puwedeng magturo ng totoong aral ang kuwentong may pantasya."
-      - ask: "Alin ang pagbabagong gagawing **realidad** ang pangungusap na \"Lumipad si Tonyo patungong Cebu gamit ang kaniyang mga pakpak\"?"
+      - ask: "Paano babaguhin ang pangungusap na \"Lumipad si Tonyo patungong Cebu gamit ang kaniyang mga pakpak\" para maging **realidad** ito?"
         level: hard
         choices: ["Lumipad si Tonyo patungong Cebu sakay ng eroplano.", "Lumipad si Tonyo patungong Cebu sakay ng walis.", "Lumipad si Tonyo patungong Cebu gamit ang mas malaking pakpak."]
         answer: "Lumipad si Tonyo patungong Cebu sakay ng eroplano."
@@ -189,6 +189,6 @@ concepts:
         why: "Lumilikas ang mga totoong pamilya. Walang higanteng humihihip ng bagyo."
       - ask: "Alin ang **maling** dahilan para tawaging pantasya ang isang pangyayari?"
         level: hard
-        choices: ["Hindi ito maaaring mangyari.", "Hindi ko pa ito naranasan.", "Walang taong makagagawa nito."]
+        choices: ["Hindi ito maaaring mangyari.", "Hindi ko pa ito naranasan.", "Imposible ito sa totoong buhay."]
         answer: "Hindi ko pa ito naranasan."
         why: "Maraming totoong bagay ang hindi mo pa nararanasan."

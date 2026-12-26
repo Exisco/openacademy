@@ -22,7 +22,7 @@ Ang **epiko** ay mahabang tulang nagkukuwento tungkol sa isang bayaning may kaka
 
 Ang **Biag ni Lam-ang** ay epiko ng mga Ilokano sa hilagang Luzon. Ang ibig sabihin ng pamagat ay "Buhay ni Lam-ang." Narito ang unang bahagi, sa sarili naming salita.
 
-**Biag ni Lam-ang: Ang kanyang paglaki**
+**Biag ni Lam-ang: Ang kaniyang paglaki**
 
 ```book
 day: house 30, woman 65
@@ -163,7 +163,7 @@ Mas tama ito: "**Mahal ni Lam-ang ang kaniyang ama, dahil labis siyang nalungkot
 
 Nasa araling ito ang buong unang bahagi, kaya hindi kailangan ng ibang libro. Basahin ito nang malakas, na parang nagkukuwento sa gabi.
 
-May labanan at pagkamatay ng ama sa kuwento. Kung may namatay sa pamilya ninyo, dahan-dahan ito at hayaang magtanong ang bata. Sabihin din na sa epiko lamang kaya ng bata ang makipaglaban at maglakbay nang mag-isa. Sa totoong buhay, humihingi siya ng tulong sa matanda.
+May labanan at pagkamatay ng ama sa kuwento. Kung may namatay sa pamilya ninyo, dahan-dahanin ang pagbasa at hayaang magtanong ang bata. Sabihin din na sa epiko lamang kaya ng bata ang makipaglaban at maglakbay nang mag-isa. Sa totoong buhay, humihingi siya ng tulong sa matanda.
 
 Sa matatandang bersiyon, mga Igorot ang nakalaban ni Don Juan at ni Lam-ang. Hindi namin ito isinama sa kuwento, dahil iisang panig lamang ang inilalahad ng epiko. Mga pangkat ng tao sa Cordillera ang mga Igorot. Mayaman ang kanilang kultura, at marapat silang igalang.
 

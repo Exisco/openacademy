@@ -38,16 +38,16 @@ concepts:
         choices: ["umalis si Don Juan, isinilang si Lam-ang, nanaginip si Lam-ang", "nanaginip si Lam-ang, umalis si Don Juan, isinilang si Lam-ang", "isinilang si Lam-ang, umalis si Don Juan, nanaginip si Lam-ang"]
         answer: "umalis si Don Juan, isinilang si Lam-ang, nanaginip si Lam-ang"
         why: "Nakaalis na ang ama nang isilang si Lam-ang. Nanaginip siya habang naghahanap."
-      - ask: "Bakit nagmadali si Lam-ang nang magising siya sa bundok?"
+      - ask: "Nagmadali si Lam-ang matapos ang kaniyang panaginip. Ano ang ipinakikita nito tungkol sa kaniya?"
         level: hard
-        choices: ["Napanaginipan niyang nasa panganib ang ama niya", "Nagugutom siya", "Tinatawag siya ni Namongan"]
-        answer: "Napanaginipan niyang nasa panganib ang ama niya"
-        why: "Dahil sa panaginip, gusto niyang makarating agad."
-      - ask: "Ano ang naging bunga ng pagpaligo ni Lam-ang?"
+        choices: ["Pinaniwalaan niya ang panaginip at nag-alala siya sa ama", "Hindi siya naniniwala sa mga panaginip", "Gusto na niyang umuwi sa kaniyang ina"]
+        answer: "Pinaniwalaan niya ang panaginip at nag-alala siya sa ama"
+        why: "Hindi siya magmamadali kung hindi niya pinaniwalaan ang panaginip."
+      - ask: "Namatay ang mga isda nang maligo si Lam-ang. Ano ang gustong ipakita ng nagkuwento?"
         level: hard
-        choices: ["Natuyo ang ilog", "Dumami ang mga isda", "Namatay ang mga isda dahil sa dumi"]
-        answer: "Namatay ang mga isda dahil sa dumi"
-        why: "Napakaraming putik at dumi ang napunta sa ilog."
+        choices: ["ayaw ni Lam-ang sa mga isda", "mababaw ang ilog", "napakahirap at napakarumi ng pinagdaanan niya"]
+        answer: "napakahirap at napakarumi ng pinagdaanan niya"
+        why: "Pinalaki ng nagkuwento ang pangyayari para ipakita ang laki ng laban."
       - ask: "Alin ang nangyari **pagkatapos** ng labanan at **bago** siya niyakap ng ina?"
         level: hard
         choices: ["Pinili niya ang kaniyang pangalan", "Naligo siya sa ilog", "Nagpaalam siya kay Namongan"]
@@ -127,7 +127,7 @@ concepts:
         choices: ["Bahay ni Lam-ang", "Awit ni Namongan", "Buhay ni Lam-ang"]
         answer: "Buhay ni Lam-ang"
         why: "\"Buhay\" ang ibig sabihin ng \"biag\" sa Ilokano."
-      - ask: "Paano ipinasa ang epiko noong unang panahon?"
+      - ask: "Paano ipinapasa ang epiko noong unang panahon?"
         level: easy
         choices: ["inaawit o binibigkas", "ipinalalabas sa telebisyon", "ipinadadala sa cellphone"]
         answer: "inaawit o binibigkas"

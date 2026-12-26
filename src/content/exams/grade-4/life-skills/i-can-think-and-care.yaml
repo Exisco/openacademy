@@ -48,7 +48,7 @@ concepts:
         choices: ["She must run to be special.", "She uses her ability to think and care.", "She needs high marks to be valuable."]
         answer: "She uses her ability to think and care."
         why: "This gift belongs to every person, whatever their body can do."
-      - ask: "Two pupils break a pot by accident. Nena says nothing. Paul thinks about it, tells the truth and helps to clean up. What did Paul use?"
+      - ask: "Two pupils spill paint by accident. Nena says nothing. Paul thinks about it, tells the teacher the truth and helps to clean up. What did Paul use?"
         level: hard
         choices: ["his strong arms only", "his good luck", "his ability to choose what is right"]
         answer: "his ability to choose what is right"

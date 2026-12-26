@@ -33,7 +33,7 @@ Tinuturuan ni Aling Rosa si Pinang ng mga gawaing-bahay.
 
 "Alam ko na po iyan, Nanay!" lagi niyang sagot. Pero hindi naman niya ito ginagawa.
 ---
-room: woman 35, child 78
+day: house 15, woman 45, child 80
 Isang araw, nagkasakit si Aling Rosa. Hindi siya makatayo.
 
 "Pinang, anak, magluto ka muna ng lugaw," mahina niyang sabi.
@@ -41,15 +41,15 @@ Isang araw, nagkasakit si Aling Rosa. Hindi siya makatayo.
 day: house 22, child 60
 Kinuha ni Pinang ang bigas at palayok. Pero nasaan ang sandok? Tumingin siya sandali. Hindi niya ito nakita.
 ---
-room: child 25, woman 72
+day: house 15, child 45, woman 80
 "Nanay, nasaan po ang sandok?" tanong niya.
 
 "Nariyan lang iyan, anak. Hanapin mong mabuti," sagot ni Aling Rosa.
 ---
-room: child 22, woman 72
+day: house 15, child 42, woman 80
 Maya-maya, bumalik si Pinang. "Nanay, wala po!"
 
-Pagod at masakit ang ulo ni Aling Rosa. "Naku, Pinang!" sabi niya. "Sana ay magkaroon ka ng maraming mata, para makita mo ang hinahanap mo!"
+Pagod si Aling Rosa at masakit ang ulo niya. "Naku, Pinang!" sabi niya. "Sana ay magkaroon ka ng maraming mata, para makita mo ang hinahanap mo!"
 ---
 day: house 22, child-sad 70
 Hindi na sumagot si Pinang. Lumabas siya para hanapin ang sandok sa bakuran.
@@ -80,6 +80,10 @@ Isipin kung ano ang nararamdaman ng nagsasalita. Iyon ang gawing boses.
 
 Tandaan ang apat na bahagi: **simula**, **problema**, **nangyari** at **wakas**. Gamitin ang sarili mong salita. Hindi kailangang kabisaduhin ang kuwento.
 
+**Ano ang aral?**
+
+Ang **aral** ay mabuting bagay na matututuhan natin sa kuwento. Itanong: "Ano sana ang ginawa ng tauhan para hindi siya nahirapan?" Hindi nakita ni Pinang ang sandok, dahil hindi niya ginagawa ang itinuturo sa kaniya.
+
 ## Worked examples
 
 ### Halimbawa 1
@@ -106,7 +110,7 @@ Inutusan si Pinang na magluto **dahil** may sakit ang nanay niya. Kaya nauna ang
 
 ### Halimbawa 4
 
-**Ikuwentong muli sa apat na pangungusap.**
+**Ikuwentong muli gamit ang apat na bahagi.**
 
 - **Simula:** May batang ayaw gumawa ng gawaing-bahay, si Pinang.
 - **Problema:** Nagkasakit ang nanay niya, at hindi niya makita ang sandok.
@@ -137,7 +141,7 @@ Baligtad ang ayos. **Nawala muna si Pinang, saka tumubo ang halaman.** Kung mauu
 
 ## Answer key
 
-**Ikaw naman!**
+**Pagsasanay**
 
 1. Tama kung magkaiba ang boses ng dalawa at naririnig ang damdamin.
 2. Nag-aalala siya. Bagay ang malakas at nanginginig na boses.
@@ -145,7 +149,7 @@ Baligtad ang ayos. **Nawala muna si Pinang, saka tumubo ang halaman.** Kung mauu
 4. Ang mga bilog-bilog na marka sa balat ng pinya
 5. Halimbawa: si Pinang at ang nanay niya, ang nanay na may sakit, si Pinang na naghahanap, ang pinya sa bakuran
 
-**Kaya mo na ba?**
+**Subukin ang sarili**
 
 1. Tama kung tama ang ayos ng apat na bahagi.
 2. Sinabi ni Aling Rosa na sana ay magkaroon siya ng maraming mata.

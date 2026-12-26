@@ -39,13 +39,13 @@ Read the story.
 >
 > He could buy both cups, as he had planned. He could buy one and walk away. Or he could share.
 >
-> "Two cups, please," he told the vendor. He gave one to Amira. "Do you want to sit with us?"
+> "Two cups, please," he told the vendor. He gave one to Amira. "Do you want to sit with me?"
 >
 > Amira nodded. "My lunch fell on the road," she said. "Thank you for noticing."
 >
 > Gelo had only one cup that day. It tasted better than two.
 
-What did Gelo do that only people can do? He **noticed** a feeling, he **thought** about his choices, and he **chose** to be kind.
+How did Gelo use his special abilities? He **noticed** a feeling and imagined being in Amira's place. He **thought** about what was right. Then he **chose** to be kind.
 
 **Stop, Think, Feel, Choose**
 
@@ -62,7 +62,7 @@ You will not always choose well. Nobody does. But you can think about it, say so
 
 **Which part shows thinking before acting?**
 
-> Nico found a ball on the road. He wanted to keep it. He asked himself, "Who might be looking for this?" Then he took it to the barangay hall.
+> Nico found a ball in the park. He wanted to keep it. He asked himself, "Who might be looking for this?" Then he took it to the barangay hall.
 
 He **asked himself a question** before he chose. He used his ability to think.
 
@@ -116,7 +116,7 @@ He can say, "I am disappointed. I will ask for help and try again."
 ## Self-check
 
 1. Name two abilities that make people special.
-2. Write about one time when you made a kind choice. How did it make you and the other person feel?
+2. Write about one time when you made a kind choice. How did it make you and the other person feel? How does it show that you value yourself?
 3. Finish this promise: "This week, I will stop and think before I ___."
 
 ## Answer key
@@ -124,7 +124,7 @@ He can say, "I am disappointed. I will ask for help and try again."
 **Practice**
 
 1. Her eyes were red, and her lunch box was empty.
-2. Buy both cups for himself, buy one and walk away, or share
+2. He could buy both cups for himself, buy one and walk away, or share.
 3. "What if I had nothing to eat?"
 4. Example: Stop. I can laugh, do nothing or help. They may feel embarrassed. I will help pick up the books.
 5. Example: When I am angry with my brother, I can wait before I speak. Then I won't say something that hurts him.
@@ -132,7 +132,7 @@ He can say, "I am disappointed. I will ask for help and try again."
 **Check yourself**
 
 1. We can think and choose what is right. We can understand how others feel.
-2. Example: I let my cousin go first in the game. She smiled, and I felt happy.
+2. Example: I let my cousin go first in the game. She smiled, and I felt happy. I used my ability to think and care, and that is part of what makes me special.
 3. Example: ... answer back when I am upset.
 
 ## Note for the parent or facilitator
