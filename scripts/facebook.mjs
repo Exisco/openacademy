@@ -12,6 +12,7 @@ import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/vi
 
 const help = `npm run facebook -- <command>
 
+  copy-for-github            Copy the saved sign-in for GitHub's secret FACEBOOK_SIGN_IN. For a Mac
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
@@ -32,6 +33,8 @@ function save(file, data) {
 }
 
 function signedIn() {
+  // GitHub gives the sign-in as a secret.
+  if (process.env.FACEBOOK_SIGN_IN) return JSON.parse(process.env.FACEBOOK_SIGN_IN);
   if (!existsSync(saved)) throw new Stop('Sign in first: npm run facebook -- login');
   return JSON.parse(readFileSync(saved, 'utf8'));
 }
@@ -82,6 +85,12 @@ const commands = {
     const page = await signInToPage({ id, secret }, token);
     save(saved, page);
     console.log(`Signed in to the Page "${page.name}". This is kept in ${saved}, which only you can read.`);
+  },
+
+  ['copy-for-github']() {
+    const copied = spawnSync('pbcopy', { input: JSON.stringify(signedIn()) });
+    if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac.');
+    console.log('The sign-in is on your clipboard. Paste it as the secret FACEBOOK_SIGN_IN on GitHub, then copy something else.');
   },
 
   async post(id, ...files) {

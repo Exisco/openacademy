@@ -9,6 +9,8 @@ type Fetch = typeof fetch;
 
 /** A problem to tell the person in plain words, without a stack trace. */
 export class Stop extends Error {}
+/** YouTube takes no more videos today. */
+export class LimitReached extends Stop {}
 
 /** Our channel, where every lesson video goes. YouTube Studio shows this id under Settings > Channel > Advanced settings. */
 export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
@@ -18,6 +20,11 @@ export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
  * for that last one. It would also let us delete videos, which nothing here does.
  */
 export const scope = 'https://www.googleapis.com/auth/youtube.force-ssl';
+/**
+ * For the sign-in that GitHub keeps: it can add videos, thumbnails and a time to go public, and look at the channel.
+ * It can't change or delete a video that is already there.
+ */
+export const uploadScope = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
 const tokenAddress = 'https://oauth2.googleapis.com/token';
 const thumbnailAddress = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set';
@@ -41,12 +48,12 @@ export function readClient(json: string): Client {
   return { id: installed.client_id, secret: installed.client_secret };
 }
 
-export const signInUrl = (client: Client, redirect: string, state: string, challenge: string) =>
+export const signInUrl = (client: Client, redirect: string, state: string, challenge: string, wanted = scope) =>
   `${signInAddress}?${new URLSearchParams({
     client_id: client.id,
     redirect_uri: redirect,
     response_type: 'code',
-    scope,
+    scope: wanted,
     state,
     code_challenge: challenge,
     code_challenge_method: 'S256',
@@ -64,9 +71,10 @@ async function askForToken(client: Client, more: Record<string, string>, get: Fe
 }
 
 /** The lasting token. Keep it as private as a password. */
-export async function finishSignIn(client: Client, code: string, verifier: string, redirect: string, get: Fetch = fetch): Promise<string> {
+export async function finishSignIn(client: Client, code: string, verifier: string, redirect: string, get: Fetch = fetch, wanted = scope): Promise<string> {
   const reply = await askForToken(client, { grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirect }, get);
-  if (!reply.scope?.split(' ').includes(scope)) throw new Stop('Google gave no permission to manage the channel\'s videos. Sign in again, and tick the box if there is one.');
+  const given = reply.scope?.split(' ') ?? [];
+  if (!wanted.split(' ').every((one) => given.includes(one))) throw new Stop('Google gave no permission to manage the channel\'s videos. Sign in again, and tick every box.');
   if (!reply.refresh_token) throw new Stop('Google gave no lasting sign-in. Try again.');
   return reply.refresh_token;
 }
@@ -156,6 +164,7 @@ async function refusal(answer: Response): Promise<Stop> {
   if (reason === 'youtubeSignupRequired') return new Stop(noChannel);
   if (reason === 'insufficientPermissions') return new Stop('The saved sign-in is too old for this. Run: npm run video -- login');
   if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
+  if (reason === 'uploadLimitExceeded' || reason === 'quotaExceeded' || reason === 'rateLimitExceeded') return new LimitReached(`YouTube takes no more videos today: ${error.message}`);
   return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
 }
 
@@ -261,6 +270,15 @@ async function listAll(address: string, token: string, get: Fetch) {
     page = reply.nextPageToken ?? '';
   } while (page);
   return items;
+}
+
+export interface OnChannel { id: string; privacy: string }
+
+/** Every video on our channel by its title, private ones too. The newest wins if two have the same title. */
+export async function channelVideos(token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> {
+  // YouTube keeps all of a channel's uploads in a list with the channel's own id, newest first.
+  const items = await listAll(`${playlistItemsAddress}?part=snippet,status&playlistId=UU${channelId.slice(2)}`, token, get);
+  return new Map(items.reverse().map(({ snippet, status }) => [snippet.title, { id: snippet.resourceId.videoId, privacy: status.privacyStatus }]));
 }
 
 async function create(address: string, body: object, token: string, get: Fetch) {

@@ -1,0 +1,63 @@
+name: Post lesson videos
+
+# Uploads the videos of merged lessons to YouTube, and the Shorts of those with a date to Facebook too. A person watches
+# them before the merge, and these are the same files. See "Let GitHub make and post the videos" in docs/MAINTAINING.md.
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/full/**', 'scripts/short/**', 'scripts/thumbnail/**', 'scripts/video-dates.json']
+  # Goes on after YouTube's daily limit, and sees which scheduled videos are public now. 5:23 PM in the Philippines.
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: post-lesson-videos
+
+jobs:
+  post:
+    name: Post lesson videos
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Holds the two sign-ins. Its settings give them only to runs of main.
+    environment:
+      name: lesson-videos
+      deployment: false
+    steps:
+      # Exact versions, and no npm packages: nobody else's code runs beside the sign-ins.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ^22.23.4
+          package-manager-cache: false
+      - id: setup
+        env:
+          YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_SIGN_IN }}
+          FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
+        run: |
+          if [ -n "$YOUTUBE_SIGN_IN" ] && [ -n "$FACEBOOK_SIGN_IN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
+          else echo '::warning::Nothing was posted, because a sign-in is missing. See "Let GitHub make and post the videos" in docs/MAINTAINING.md.'; fi
+      - if: steps.setup.outputs.ready
+        run: command -v ffprobe || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
+      - if: steps.setup.outputs.ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_SIGN_IN }}
+          FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
+        run: node scripts/video.mjs post
+      # Main takes changes only by pull request, so the lines that show the videos wait on a branch for the next one.
+      - if: ${{ !cancelled() && steps.setup.outputs.ready }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/content/lessons; then echo 'No lesson needs a new video line.'; exit; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Show new videos on their lesson pages' -- src/content/lessons
+          git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/videos/links

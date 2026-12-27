@@ -1,17 +1,18 @@
 name: Lesson video
 
-# Makes a lesson's video, Short and thumbnail, and keeps them with the run for someone to watch. It uploads nothing to YouTube or Facebook.
+# Makes the video, Short and thumbnail of each lesson whose scripts a pull request adds or changes, and keeps them with
+# the run for a person to watch. It has no sign-in and uploads nothing: "Post lesson videos" does that after the merge.
 on:
+  pull_request:
+    paths: ['scripts/full/**', 'scripts/short/**', 'scripts/thumbnail/**']
   workflow_dispatch:
     inputs:
       lesson:
         description: The last part of the lesson's address, such as shapes-around-us
         required: true
-  # So that a change to this file is tried before it's merged.
-  pull_request:
-    paths: ['.github/workflows/lesson-video.yml']
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -19,13 +20,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Files that were made from the same scripts are kept, so a push makes only what changed.
+  pick:
+    name: Pick the lessons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      lessons: ${{ steps.pick.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+      - id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LESSON: ${{ inputs.lesson }}
+        run: |
+          lessons=$(node scripts/video.mjs waiting ${LESSON:+"$LESSON"})
+          echo "$lessons"
+          echo "lessons=$lessons" >> "$GITHUB_OUTPUT"
+
   make:
-    name: Make the video
+    name: Make ${{ matrix.lesson }}
+    needs: pick
+    if: needs.pick.outputs.lessons != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.pick.outputs.lessons) }}
     # The board is written in Bradley Hand, which comes with macOS and may not be copied to another system.
     runs-on: macos-26
     timeout-minutes: 20
     env:
-      LESSON: ${{ inputs.lesson || 'shapes-around-us' }}
+      LESSON: ${{ matrix.lesson }}
       KHAN_EXPLAINER: ${{ github.workspace }}/.khan-explainer
       KHAN_EXPLAINER_COMMIT: 7fbdc016f6afaefda23cf7a96f2391bd0387317a
       PHONON_PY: ${{ github.workspace }}/.phonon/bin/python
@@ -36,13 +67,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ^22.23.4
-          cache: npm
       # Without the font, the board would quietly be written in another one.
       - name: Check the handwriting font
-        run: |
-          sw_vers
-          ls -l "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"
-      - run: npm ci --ignore-scripts
+        run: ls "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"
       - name: Install ffmpeg
         run: command -v ffmpeg || brew install --quiet ffmpeg
       - name: Install Khan Explainer
@@ -60,15 +87,23 @@ jobs:
           /usr/bin/python3 -m venv .phonon
           "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
       - name: Make the video, Short and thumbnail
-        run: npm run -s video -- make "$LESSON"
-      # Also after a failed check, because the pictures show what to fix.
-      - if: ${{ !cancelled() }}
+        run: node scripts/video.mjs make "$LESSON"
+      # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            ${{ matrix.lesson }}-video.mp4
+            ${{ matrix.lesson }}-short.mp4
+            ${{ matrix.lesson }}-thumbnail.png
+            ${{ matrix.lesson }}-check-*.jpg
+          if-no-files-found: error
+          retention-days: 90
+      # After a failed check, the pictures show what to fix.
+      - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.LESSON }}
-          path: |
-            *-video.mp4
-            *-short.mp4
-            *-thumbnail.png
-            *-check-*.jpg
-          retention-days: 14
+          name: ${{ matrix.lesson }}-to-fix
+          path: ${{ matrix.lesson }}-*
+          overwrite: true
+          retention-days: 7
