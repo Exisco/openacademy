@@ -1,22 +1,29 @@
 // Posts a lesson's Short on our Facebook Page as a Reel. docs/MAINTAINING.md has the setup, under "Post Shorts on Facebook".
 // The sign-in is kept outside this repository, in a file that only you can read.
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { checkPage, checkReel, checkReelTime, describeReel, missingPermissions, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { addLink, justPosted, linkComment, movePost, readPost, schedulePost } from '../src/lessons/lesson-post.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
 
+  copy-for-github            Copy the saved sign-in for GitHub's secret FACEBOOK_SIGN_IN. For a Mac
+  check                      Say which Page the sign-in is for, if it still works and has every permission. Posts nothing
+  link-comments              Comment the lesson's address under each lesson post of the last day, once
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
   reword <lesson>...         Give Reels that Facebook already has the words that show prints
   status [<lesson>...]       Say what Facebook has now for the Reels posted from this computer
+  ready <lesson>             Succeed only if Facebook has finished working on its Reel
+  schedule <lesson>...       Have Facebook post the pictures and captions in scripts/posts at their times
+  move <lesson>...           Move posts that Facebook holds to the times in scripts/posts
   show <lesson>              Show the words that the Reel would get. Posts nothing`;
 
 const folder = join(homedir(), '.config', 'openacademy');
@@ -32,6 +39,8 @@ function save(file, data) {
 }
 
 function signedIn() {
+  // GitHub gives the sign-in as a secret.
+  if (process.env.FACEBOOK_SIGN_IN) return JSON.parse(process.env.FACEBOOK_SIGN_IN);
   if (!existsSync(saved)) throw new Stop('Sign in first: npm run facebook -- login');
   return JSON.parse(readFileSync(saved, 'utf8'));
 }
@@ -71,7 +80,55 @@ function askFor(question, secret) {
   });
 }
 
+const postsFolder = new URL('posts/', import.meta.url);
+const lessonPost = (id) => {
+  const file = new URL(`${id}.md`, postsFolder);
+  if (!existsSync(file)) throw new Stop(`There is no post at scripts/posts/${id}.md.`);
+  return readPost(id, readFileSync(file, 'utf8'));
+};
+
+/** Does one thing with each post, and says at the end which ones went wrong. */
+async function eachPost(ids, act) {
+  if (!ids.length) throw new Stop('Name the lessons.');
+  const page = signedIn();
+  const problems = [];
+  for (const id of ids) {
+    try {
+      console.log(`${id}: ${await act(lessonPost(id), page)}`);
+    } catch (error) {
+      if (!(error instanceof Stop)) throw error;
+      problems.push(`${id}: ${error.message}`);
+    }
+  }
+  if (problems.length) throw new Stop(problems.join('\n'));
+}
+
 const commands = {
+  async schedule(...ids) {
+    await eachPost(ids, async (post, page) => {
+      const sent = await schedulePost(post, new Uint8Array(readFileSync(new URL(`${post.id}.png`, postsFolder))), page);
+      return sent ? `Facebook posts it on ${philippineTime(post.at)}, Philippine time.` : 'Facebook already has it, so nothing was sent.';
+    });
+  },
+
+  async move(...ids) {
+    await eachPost(ids, async (post, page) => ({
+      moved: `moved to ${philippineTime(post.at)}, Philippine time.`,
+      there: 'Facebook has it at the right time already.',
+      'no post': 'Facebook holds no such post, so nothing was moved.',
+    }[await movePost(post, page)]));
+  },
+
+  async ['link-comments']() {
+    const due = justPosted(readdirSync(postsFolder).filter((name) => name.endsWith('.md') && name !== 'README.md').map((name) => lessonPost(name.slice(0, -3))));
+    if (!due.length) return console.log('No lesson post went public in the last day.');
+    const page = signedIn();
+    for (const post of due) {
+      const result = await addLink(post, page);
+      console.log(`${post.id}: ${{ added: `commented "${linkComment(post.id)}"`, there: 'its link is there already.', 'no post': 'the Page has no such post, so there is nothing to comment on.' }[result]}`);
+    }
+  },
+
   async login() {
     if (!process.stdin.isTTY) throw new Stop('Run this in a terminal yourself, because it asks for a secret.');
     console.log(`The token needs ${permissions.join(', ')}. What you paste for the last two isn't shown.`);
@@ -82,6 +139,20 @@ const commands = {
     const page = await signInToPage({ id, secret }, token);
     save(saved, page);
     console.log(`Signed in to the Page "${page.name}". This is kept in ${saved}, which only you can read.`);
+  },
+
+  ['copy-for-github']() {
+    const copied = spawnSync('pbcopy', { input: JSON.stringify(signedIn()) });
+    if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac.');
+    console.log('The sign-in is on your clipboard. Paste it as the secret FACEBOOK_SIGN_IN on GitHub, then copy something else.');
+  },
+
+  async check() {
+    const page = signedIn();
+    console.log(`Page: ${await checkPage(page)}`);
+    const missing = await missingPermissions(page);
+    if (missing.length) throw new Stop(`The sign-in lacks ${missing.join(' and ')}. Make a new token with every permission: npm run facebook -- login`);
+    console.log('It has every permission.');
   },
 
   async post(id, ...files) {
@@ -120,6 +191,11 @@ const commands = {
     if (!wanted.length) throw new Stop('No Reel was posted from this computer yet.');
     const page = signedIn();
     for (const id of wanted) console.log(`${id}  ${reels[id] ? await reelStatus(reels[id].id, page) : 'has no Reel from this computer'}`);
+  },
+
+  async ready(id) {
+    const reel = readReels()[id];
+    if (!reel || !(await reelReady(reel.id, signedIn()))) throw new Stop('Not finished yet.');
   },
 
   show(id) {

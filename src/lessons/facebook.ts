@@ -12,19 +12,19 @@ type Fetch = typeof fetch;
 export const pageName = 'mulatacademy';
 export const pageAddress = `https://www.facebook.com/${pageName}/`;
 
-/** What the sign-in must allow: see our Pages, read them, and post on them. */
-export const permissions = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'];
+/** What the sign-in must allow: see our Pages, read them, post on them, and comment on our own posts after reading which comments are there. */
+export const permissions = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'pages_manage_engagement', 'pages_read_user_content'];
 
 const graph = 'https://graph.facebook.com/v26.0';
 const uploads = 'https://rupload.facebook.com/video-upload/v26.0';
 
 export interface Page { id: string; name: string; token: string }
 
-async function ask(get: Fetch, path: string, token: string, body?: Record<string, string>) {
+export async function ask(get: Fetch, path: string, token: string, body?: Record<string, string> | FormData) {
   const answer = await get(path.startsWith('https:') ? path : `${graph}/${path}`, {
     method: body ? 'POST' : 'GET',
     headers: token ? { Authorization: `Bearer ${token}` } : {},
-    body: body && new URLSearchParams(body),
+    body: body instanceof FormData ? body : body && new URLSearchParams(body),
   });
   const reply = await answer.json().catch(() => ({}));
   if (answer.ok && !reply.error) return reply;
@@ -107,6 +107,24 @@ export async function postReel(video: Uint8Array<ArrayBuffer>, description: stri
 export async function rewordReel(id: string, description: string, page: Page, get: Fetch = fetch): Promise<void> {
   const { success } = await ask(get, id, page.token, { description });
   if (success !== true) throw new Stop('Facebook didn\'t confirm the new words. Look at the Reel before you try again.');
+}
+
+/** Makes sure that the sign-in still works, and gives the Page's name. */
+export async function checkPage(page: Page, get: Fetch = fetch): Promise<string> {
+  return (await ask(get, `${page.id}?fields=name`, page.token)).name;
+}
+
+/** The permissions that the sign-in lacks. */
+export async function missingPermissions(page: Page, get: Fetch = fetch): Promise<string[]> {
+  const { data } = await ask(get, 'debug_token', page.token, { input_token: page.token, method: 'get' });
+  if (!data?.scopes) throw new Stop("Facebook didn't say what the sign-in allows.");
+  return permissions.filter((name) => !data.scopes.includes(name));
+}
+
+/** Whether Facebook has the whole Reel and has finished working on it. */
+export async function reelReady(id: string, page: Page, get: Fetch = fetch): Promise<boolean> {
+  const { status } = await ask(get, `${id}?fields=status`, page.token);
+  return status?.uploading_phase?.status === 'complete' && status?.processing_phase?.status === 'complete';
 }
 
 /** What Facebook says about a Reel now, in one line. */

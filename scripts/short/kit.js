@@ -32,6 +32,13 @@ function face(x, y, r) {
   if (mulat.complete) g.drawImage(mulat, x - r * .95, y - r * .95, r * 1.9, r * 1.9);
 }
 
+/** An SVG path with a dark outline and a fill. */
+const inked = (d, color, width = 7) => { const path = new Path2D(d); g.fillStyle = color; g.fill(path); g.lineWidth = width; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(path); };
+/** An SVG path as a line. `dash` makes it dashed. */
+const sketch = (d, color = INK, width = 8, dash = []) => { g.lineWidth = width; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = color; g.setLineDash(dash); g.stroke(new Path2D(d)); g.setLineDash([]); };
+/** Draws at x and y, bigger or smaller. `flip` mirrors it. */
+const placed = (x, y, size, draw, flip = false) => { if (size <= 0) return; g.save(); g.translate(x, y); g.scale(flip ? -size : size, size); draw(); g.restore(); };
+
 /** One card, with its letter. A puzzle draws inside x 160..590 and y 10..274, and may use the space under the letter, around x 100 and y 240. */
 function choice(letter, y, draw, color, { look = 0, told = 0, win = 0, fade = 0 }) {
   g.save(); g.globalAlpha = 1 - .5 * fade;
@@ -84,7 +91,8 @@ function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remem
       { say: why[1], draw: (p) => board({ told: 1 }, { told: p }, thinking) },
       { say: reply, draw: (p) => board(...done(seg(p, 0, .3), p), reply, GREEN) },
       { say: tip, draw: () => board(...done(1, 1), remember) },
-      { say: `Find the full lesson on ${LOOK.siteSpoken}.`, draw: (p) => {
+      // Facebook calls it follow, and YouTube calls it subscribe. YouTube's bell is off for videos made for kids.
+      { say: `Find the full lesson on ${LOOK.siteSpoken}. Grown-ups, follow or subscribe for more!`, draw: (p) => {
         g.fillStyle = LOOK.back; g.fillRect(0, 0, 720, 1280);
         face(MIDDLE, 330, 132 * pop(seg(p, 0, .2)));
         const words = LOOK.title.split(' '), half = Math.ceil(words.length / 2);
@@ -92,6 +100,8 @@ function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remem
         else { text(words.slice(0, half).join(' '), MIDDLE, 522, 58, LOOK.text); text(words.slice(half).join(' '), MIDDLE, 584, 58, LOOK.text); }
         text(LOOK.lesson, MIDDLE, 648, 38, LOOK.text);
         card(MIDDLE - WIDEST / 2, 700, WIDEST, 112, 56, SITE_GREEN); text(LOOK.site, MIDDLE, 775, 58, '#fff', 420);
+        const more = pop(seg(p, .4, .5));
+        if (more > 0) text('Follow or subscribe for more!', MIDDLE, 868, 44 * more, LOOK.text);
       } },
     ],
   });

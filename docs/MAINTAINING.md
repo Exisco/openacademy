@@ -12,7 +12,9 @@
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
 | [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
+| [Let GitHub make and post the videos](#let-github-make-and-post-the-videos) | Both sign-ins, and admin rights on the GitHub repository |
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
+| [Invite parents with lesson posts](#invite-parents-with-lesson-posts) | The same sign-in, as a secret on GitHub |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 
 ## Run your own copy
@@ -262,19 +264,21 @@ npm run video -- publish shapes-around-us      # once the lesson's pull request 
 
 It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`.
 
+**The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
+
 For a video made another way, `watermark <video>` adds Mulat, and `short` and `thumbnail` make one part alone.
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day, but may stop a new channel after far fewer.
 
 To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged, `unlist` takes the old one off the channel's page. Its links still work.
 
-**The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, and the lesson's name. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
+**The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, the lesson's name, and the end. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
 You can upload a video or a Short alone: `upload` tells them apart by their shape.
 
 **To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. `reschedule` moves it to another time, and `status` says what YouTube has now. Videos go out on Mondays, Wednesdays and Fridays at 5 PM Philippine time, and each one's Short the day after: at 5 PM, or at 10 AM on a Saturday.
 
-**Playlists:** each subject has one on the channel, in the order to learn its lessons. Once a video is public and its `youtube:` line is merged, `playlist <lesson>` adds it, and makes the playlist if it is the subject's first. Shorts stay out.
+**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public and its `youtube:` line is merged, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. Shorts stay out.
 
 **The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
@@ -290,6 +294,38 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+## Let GitHub make and post the videos
+
+Two workflows do this, so no computer of ours has to be on:
+
+1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
+2. A person watches them. `npm run video -- watch <folder> <lesson>...` joins the files of several lessons into one video.
+3. **Merging the pull request approves its videos.** **Post lesson videos** then uploads those same files, and refuses if the scripts have changed since. Each video is unlisted, so it plays on its lesson's page but isn't on the channel's page.
+4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
+5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
+6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
+
+It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
+
+Unlisted videos can't be made public from GitHub, because its sign-in may only add videos. Use `publish` on your own computer.
+
+**The sign-ins** are secrets of the environment `lesson-videos`, which gives them only to runs of `main`. No npm package runs beside them, and GitHub's own actions there are pinned to exact versions. Anyone who can merge into `main` could still use them, so keep that list short.
+
+| Secret | What it can do | To take it back |
+| --- | --- | --- |
+| `YOUTUBE_SIGN_IN` | Add videos and thumbnails, and see the channel with its private videos. It can't change or delete a video | Remove the app from your [Google account](https://myaccount.google.com/connections). That ends the sign-in on your computer too |
+| `FACEBOOK_SIGN_IN` | Post and comment on the Mulat Page, read its comments, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
+
+Set it up once, on the Mac that has the sign-ins:
+
+1. In the repository, open **Settings > Environments**, choose **New environment** and name it `lesson-videos`. If it is there already, open it.
+2. Under **Deployment branches and tags**, pick the option for selected branches, and add a rule for the branch `main`. Do this before you add a secret.
+3. Run `npm run video -- login --for-github`. Pick the account and the channel, and tick every box. This copies a new sign-in, smaller than the one on your computer. Under **Environment secrets**, add it as `YOUTUBE_SIGN_IN`.
+4. Run `npm run facebook -- copy-for-github`, and add what it copies as `FACEBOOK_SIGN_IN`.
+5. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
+
+Until both are there, the workflow posts nothing and says so.
 
 ## Post Shorts on Facebook
 
@@ -309,12 +345,25 @@ Reels carry Facebook's "AI info" label, because Meta asks for it when a computer
 
 **Set it up once**, on your own computer, with the Facebook account that has full control of the Page:
 
-1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. It needs no App Review, because it posts only on your own Page.
+1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement` and `pages_read_user_content`. The last two are for the comments with links under [lesson posts](#invite-parents-with-lesson-posts). It needs no App Review, because it posts only on your own Page. To add a permission later, open the app's **Use cases > Customize > Permissions and features**. The Graph API Explorer lists only what the app has.
 2. Under **App settings > Basic**, put `https://mulat.ph/privacy/` as the privacy policy, and save. Then publish the app. Until you do, only people with a role in the app see what it posts.
-3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same three permissions and choose **Generate Access Token**. Tick only the Mulat Page.
+3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same five permissions and choose **Generate Access Token**. Tick only the Mulat Page.
 4. Run `npm run facebook -- login` in a terminal. Paste the app's ID, its secret (from **App settings > Basic**) and the token.
 
 The sign-in is saved in `~/.config/openacademy/facebook.json`, and the app's secret isn't kept. Whoever has that file can post on the Page, so keep it out of this repository, chat and email. It ends if you change your Facebook password. To take it back, remove the app under **Settings > Business integrations** on Facebook.
+
+## Invite parents with lesson posts
+
+Twice a week, a picture and a caption on our Facebook Page invite parents to help their child with a new lesson. [scripts/posts/README.md](../scripts/posts/README.md) says how to write and review one.
+
+1. A pull request adds the post's three files to `scripts/posts/`. **Merging it approves the post.**
+2. The workflow **Lesson posts** hands each new post to Facebook, which makes it public at its time. Facebook takes times from 15 minutes to 29 days ahead.
+3. After 7 PM on Mondays and Fridays, the workflow comments the lesson's address under that day's post. GitHub can be late, so this can take up to an hour or more. It never adds a second one.
+
+To move a scheduled post, change its `at:` in a pull request, and the merge moves it. To cancel one or change its words, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner), because other changes to the files don't reach Facebook. If a run failed, fix the cause and run the workflow by hand with the lesson's name. Run by hand without a name, it checks that the sign-in works and has every permission.
+
+- **Links:** the caption has none. The comment counts toward the same [8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792), which two posts a week just fill. In a month with nine Mondays and Fridays, leave one out.
+- **@followers:** Meta's API can only [mention people who commented or posted](https://developers.facebook.com/documentation/pages-api/comments-mentions), so a person has to type it on Facebook as the Page. `@everyone` is for groups.
 
 ## Record the Kindergarten voice
 
