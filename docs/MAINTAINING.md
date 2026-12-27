@@ -339,7 +339,7 @@ npm run facebook -- status                     # what Facebook has now
 
 The time is Philippine time. Facebook posts the Reel then by itself, so the computer can be off. It takes times from 15 minutes to 29 days ahead. Without `--at`, the Reel is public at once. To move or cancel one, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). The command posts each lesson once, and keeps the list in `~/.config/openacademy/facebook-reels.json`.
 
-The words under a Reel hold no link, because a Page without a paid plan [may get only 8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792). If a lesson's title or objective changes, `npm run facebook -- reword <lesson>` updates its Reel.
+The words under a Reel hold no link, because a Page without a paid plan [may get only a few posts and comments with links a month](https://www.facebook.com/help/1929252614431792). If a lesson's title or objective changes, `npm run facebook -- reword <lesson>` updates its Reel.
 
 Reels carry Facebook's "AI info" label, because Meta asks for it when a computer's voice sounds real.
 
@@ -354,15 +354,15 @@ The sign-in is saved in `~/.config/openacademy/facebook.json`, and the app's sec
 
 ## Invite parents with lesson posts
 
-Twice a week, a picture and a caption on our Facebook Page invite parents to help their child with a new lesson. [scripts/posts/README.md](../scripts/posts/README.md) says how to write and review one.
+Three times a week, a picture and a caption on our Facebook Page invite parents to help their child with a new lesson. [scripts/posts/README.md](../scripts/posts/README.md) says how to write and review one.
 
 1. A pull request adds the post's three files to `scripts/posts/`. **Merging it approves the post.**
 2. The workflow **Lesson posts** hands each new post to Facebook, which makes it public at its time. Facebook takes times from 15 minutes to 29 days ahead.
-3. After 7 PM on Mondays and Fridays, the workflow comments the lesson's address under that day's post. GitHub can be late, so this can take up to an hour or more. It never adds a second one.
+3. After 7 PM on Mondays, Wednesdays and Fridays, the workflow comments the lesson's address under that day's post. GitHub can be late, so this can take up to an hour or more. It never adds a second one.
 
 To move a scheduled post, change its `at:` in a pull request, and the merge moves it. To cancel one or change its words, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner), because other changes to the files don't reach Facebook. If a run failed, fix the cause and run the workflow by hand with the lesson's name. Run by hand without a name, it checks that the sign-in works and has every permission.
 
-- **Links:** the caption has none. The comment counts toward the same [8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792), which two posts a week just fill. In a month with nine Mondays and Fridays, leave one out.
+- **Links:** the caption has none. Every post gets the comment. Facebook [limits posts and comments with links](https://www.facebook.com/help/1929252614431792) on some Pages without a paid plan, reported as [2 a month](https://www.switcherstudio.com/whats-new/facebooks-2-link-limit), and may not limit ours. Past the limit, [people report](https://www.meridian-agency.com/guides/facebook-link-post-limit-pages) that a link shows as plain text that can't be tapped. The address is in the picture too.
 - **@followers:** Meta's API can only [mention people who commented or posted](https://developers.facebook.com/documentation/pages-api/comments-mentions), so a person has to type it on Facebook as the Page. `@everyone` is for groups.
 
 ## Record the Kindergarten voice

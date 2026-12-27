@@ -8,8 +8,8 @@ on:
     paths: ['scripts/posts/*.md']
   # Posts go public at 7 PM in the Philippines. GitHub can start late, and running again adds no second comment.
   schedule:
-    - cron: '7,37 11 * * 1,5'
-    - cron: '22 12,14 * * 1,5'
+    - cron: '7,37 11 * * 1,3,5'
+    - cron: '22 12,14 * * 1,3,5'
   workflow_dispatch:
     inputs:
       lesson:
