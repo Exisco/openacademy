@@ -1,0 +1,164 @@
+plan: sabihin-ang-nasa-isip
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sabihin ang nararamdaman"
+    questions:
+      - ask: "Nawala ang laruan ni Lea. Umiiyak siya. Ano ang sasabihin niya?"
+        level: easy
+        choices: ["Malungkot ako.", "Masaya ako.", "Busog ako."]
+        answer: "Malungkot ako."
+        why: "Umiiyak siya dahil nawala ang laruan."
+      - ask: "Nanalo si Ben sa laro. Tumatalon siya sa tuwa. Ano ang sasabihin niya?"
+        level: easy
+        choices: ["Natatakot ako!", "Masaya ako!", "Inaantok ako!"]
+        answer: "Masaya ako!"
+        why: "Tumatalon siya sa tuwa."
+      - ask: "Malakas ang kulog. Nagtago si Mila sa kumot. Ano ang sasabihin niya?"
+        level: easy
+        choices: ["Nauuhaw ako.", "Nagugutom ako.", "Natatakot ako."]
+        answer: "Natatakot ako."
+        why: "Nagtago siya dahil sa kulog."
+      - ask: "Kinuha ng kalaro ang laruan ni Paolo nang walang paalam. Nakakunot ang noo niya. Ano ang sasabihin niya?"
+        level: easy
+        choices: ["Naiinis ako.", "Masaya ako.", "Inaantok ako."]
+        answer: "Naiinis ako."
+        why: "Nakakunot ang noo niya dahil kinuha ang laruan."
+      - ask: "Aling salita ang nagsasabi ng **nararamdaman**?"
+        level: easy
+        choices: ["takbo", "mesa", "masaya"]
+        answer: "masaya"
+        why: "Damdamin ang masaya."
+      - ask: "Aling pangungusap ang nagsasabi ng damdamin **at kung bakit**?"
+        level: hard
+        choices: ["Masaya ako ngayon.", "Masaya ako dahil kasama ko si Lolo.", "Si Lolo ay nasa bahay."]
+        answer: "Masaya ako dahil kasama ko si Lolo."
+        why: "Sinasabi ng dahil kung bakit."
+      - ask: "\"Malungkot ako dahil ___.\" Lumipat ng bahay ang kaibigan ni Omar. Ano ang idadagdag niya?"
+        level: hard
+        choices: ["may bago akong sapatos", "wala na rito ang kaibigan ko", "paborito ko ang mangga"]
+        answer: "wala na rito ang kaibigan ko"
+        why: "Malungkot siya dahil malayo na ang kaibigan niya."
+      - ask: "Kinakabahan si Lea bago magsalita sa klase. Ano ang mabuting gawin niya?"
+        level: hard
+        choices: ["sumigaw nang malakas", "umuwi agad", "huminga nang malalim, saka magsalita"]
+        answer: "huminga nang malalim, saka magsalita"
+        why: "Nakakatulong ang malalim na paghinga."
+      - ask: "May lihim na nagpapalungkot kay Abdul. Ano ang mabuting gawin niya?"
+        level: hard
+        choices: ["sabihin sa matandang pinagkakatiwalaan", "magalit sa sarili", "itago ito habambuhay"]
+        answer: "sabihin sa matandang pinagkakatiwalaan"
+        why: "Makakatulong ang matandang pinagkakatiwalaan. Walang kasalanan si Abdul."
+      - ask: "Galit si Dino. Aling sagot ang nagsasabi ng damdamin nang **hindi nananakit**?"
+        level: hard
+        choices: ["Itinulak niya ang kaklase.", "\"Ang pangit mo!\"", "\"Galit ako dahil sinira mo ang guhit ko.\""]
+        answer: "\"Galit ako dahil sinira mo ang guhit ko.\""
+        why: "Sinabi niya ang damdamin at kung bakit."
+  - name: "Sabihin ang gusto at kailangan"
+    questions:
+      - ask: "Nauuhaw ka. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Kailangan ko po ng bola.", "Kailangan ko po ng krayola.", "Kailangan ko po ng tubig."]
+        answer: "Kailangan ko po ng tubig."
+        why: "Tubig ang kailangan ng nauuhaw."
+      - ask: "Hindi ka makasulat dahil wala kang lapis. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Kailangan ko po ng tsinelas.", "Kailangan ko po ng lapis.", "Kailangan ko po ng payong."]
+        answer: "Kailangan ko po ng lapis."
+        why: "Lapis ang gamit sa pagsulat."
+      - ask: "Tanong ni Tita: \"Bayabas o mangga?\" Mangga ang gusto mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Mas gusto ko po ang mangga.", "Ayaw ko po ng mangga.", "Mas gusto ko po ang bayabas."]
+        answer: "Mas gusto ko po ang mangga."
+        why: "Sinasabi nito ang gusto mo."
+      - ask: "Alin ang nagsasabi ng **gusto**?"
+        level: easy
+        choices: ["Dalawa ang aso.", "Gusto kong gumuhit.", "Umuulan sa labas."]
+        answer: "Gusto kong gumuhit."
+        why: "May salitang gusto."
+      - ask: "Basang-basa ka ng ulan. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["Kailangan ko po ng libro.", "Kailangan ko po ng lapis.", "Kailangan ko po ng tuwalya."]
+        answer: "Kailangan ko po ng tuwalya."
+        why: "Pampatuyo ang tuwalya."
+      - ask: "Gutom si Mila, pero sumimangot lang siya. Ano ang mas mabuti?"
+        level: hard
+        choices: ["sabihin niya, \"Nay, gutom na po ako.\"", "matulog na lang siya", "sumimangot pa siya"]
+        answer: "sabihin niya, \"Nay, gutom na po ako.\""
+        why: "Malalaman ni Nanay kapag sinabi niya."
+      - ask: "Gusto ni Ben ang pula. Gusto ni Lea ang asul. Ano ang magandang sabihin ni Ben?"
+        level: hard
+        choices: ["\"Mali ang gusto mo.\"", "\"Ayos lang na magkaiba tayo ng gusto.\"", "\"Hindi na tayo magkaibigan.\""]
+        answer: "\"Ayos lang na magkaiba tayo ng gusto.\""
+        why: "Puwedeng magkaiba ang gusto ng magkaibigan."
+      - ask: "\"Mas gusto kong maglaro sa labas **kaysa sa** loob ng bahay.\" Saan niya gustong maglaro?"
+        level: hard
+        choices: ["sa labas", "sa loob ng bahay", "kahit saan"]
+        answer: "sa labas"
+        why: "Ang nasa unahan ng kaysa ang mas gusto niya."
+      - ask: "Aling pangungusap ang nagsasabi ng **kailangan** at hindi gusto lang?"
+        level: hard
+        choices: ["Mas gusto ko ang dilaw na lobo.", "Gusto ko ng isa pang kendi.", "Masakit ang sugat ko. Kailangan ko po ng gamot."]
+        answer: "Masakit ang sugat ko. Kailangan ko po ng gamot."
+        why: "Dapat gamutin ang masakit na sugat."
+      - ask: "Tahimik si Paolo. Ano ang magandang itanong para malaman ang gusto niya?"
+        level: hard
+        choices: ["\"Bakit ang bagal mo?\"", "\"Ano ang gusto mong laruin?\"", "\"Nasaan ang bola ko?\""]
+        answer: "\"Ano ang gusto mong laruin?\""
+        why: "Malalaman natin ang gusto niya kapag nagtanong tayo."
+  - name: "Magbahagi ng ideya"
+    questions:
+      - ask: "Paano magsisimula kapag may ideya ka?"
+        level: easy
+        choices: ["Sa tingin ko, ...", "Salamat, ...", "Paalam, ..."]
+        answer: "Sa tingin ko, ..."
+        why: "Sinasabi ng \"Sa tingin ko\" na may ideya ka."
+      - ask: "Magsasalita ka sa klase. Anong boses ang gagamitin mo?"
+        level: easy
+        choices: ["pabulong", "malinaw", "pasigaw"]
+        answer: "malinaw"
+        why: "Maririnig at maiintindihan ng lahat ang malinaw na boses."
+      - ask: "Saan ka titingin kapag nagsasalita ka sa kaibigan mo?"
+        level: easy
+        choices: ["sa likod mo", "sa sahig", "sa kaniya"]
+        answer: "sa kaniya"
+        why: "Humaharap tayo sa kausap."
+      - ask: "May sinasabing ideya ang kaklase mo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["makikinig", "sisigaw", "tatakbo"]
+        answer: "makikinig"
+        why: "Nakikinig tayo kapag iba ang nagsasalita."
+      - ask: "Alin ang isang **ideya**?"
+        level: easy
+        choices: ["Magandang umaga po!", "Aray!", "Sa tingin ko, puwede tayong magtanim."]
+        answer: "Sa tingin ko, puwede tayong magtanim."
+        why: "May naiisip siyang puwedeng gawin."
+      - ask: "Marumi ang silid. Aling ideya ang makakatulong?"
+        level: hard
+        choices: ["\"Sa tingin ko, lumabas na lang tayo.\"", "\"Sa tingin ko, magwalis tayo nang sama-sama.\"", "\"Sa tingin ko, bukas na tayo kumain.\""]
+        answer: "\"Sa tingin ko, magwalis tayo nang sama-sama.\""
+        why: "Lilinis ang silid kapag nagwalis."
+      - ask: "Iba ang ideya ni Lea sa ideya mo. Ano ang sasabihin mo?"
+        level: hard
+        choices: ["\"Ako lang ang tama.\"", "\"Huwag ka nang magsalita.\"", "\"Pakinggan natin ang ideya mo at ang ideya ko.\""]
+        answer: "\"Pakinggan natin ang ideya mo at ang ideya ko.\""
+        why: "Mahalaga ang ideya ng bawat isa."
+      - ask: "\"Sa tingin ko, magdala tayo ng payong ___.\" Aling dugtong ang nagsasabi kung bakit?"
+        level: hard
+        choices: ["sa Lunes ng umaga", "dahil madilim ang ulap", "at bola"]
+        answer: "dahil madilim ang ulap"
+        why: "Baka umulan kapag madilim ang ulap."
+      - ask: "Mahina ang boses ni Omar. Hindi siya narinig ng guro. Ano ang gagawin niya?"
+        level: hard
+        choices: ["uulitin niya nang mas malinaw", "magagalit siya sa guro", "hindi na siya magsasalita kailanman"]
+        answer: "uulitin niya nang mas malinaw"
+        why: "Puwedeng ulitin nang mas malinaw."
+      - ask: "Aling bata ang nagsasalita nang **may tiwala sa sarili**?"
+        level: hard
+        choices: ["Nagtago si Ben sa likod ng pinto.", "Sumigaw si Dino habang nagsasalita ang iba.", "Humarap si Mila at malinaw na nagsalita."]
+        answer: "Humarap si Mila at malinaw na nagsalita."
+        why: "Nakaharap siya at malinaw ang boses."

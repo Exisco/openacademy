@@ -1,0 +1,182 @@
+plan: inventions-around-us
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the invention"
+    questions:
+      - ask: "Which one is a science invention?"
+        level: easy
+        choices: ["rainbow", "radio", "river"]
+        answer: "radio"
+        why: "People made the radio. Rivers and rainbows are part of nature."
+      - ask: "Which one is **not** an invention?"
+        level: easy
+        choices: ["an electric bulb", "a bicycle", "the moon"]
+        answer: "the moon"
+        why: "Nobody made the moon."
+      - ask: "What makes something an invention?"
+        level: easy
+        choices: ["People made it to solve a problem.", "It grows from a seed.", "It falls from the sky."]
+        answer: "People made it to solve a problem."
+        why: "Inventions are made by people for a purpose."
+      - ask: "Which invention uses electricity to move air?"
+        level: easy
+        choices: ["pail", "umbrella", "electric fan"]
+        answer: "electric fan"
+        why: "The motor of the fan turns the blades, and the blades move the air."
+      - ask: "Which invention helps us see in the dark?"
+        level: easy
+        choices: ["soap", "flashlight", "pencil"]
+        answer: "flashlight"
+        why: "A flashlight gives light."
+      - ask: |
+          > Every night, Tatay checks the fish pond. A small panel in the sun charges his lamp all day, so he needs no wires.
+
+          Which invention is in the story?
+        level: hard
+        choices: ["a solar lamp", "a kerosene lamp", "a candle"]
+        answer: "a solar lamp"
+        why: "A panel in the sun charges the lamp."
+      - ask: |
+          > Aling Sita ties the net between two coconut trees. The wind blows from the sea, and she rests there after lunch.
+
+          Which one did people **make**?
+        level: hard
+        choices: ["the wind", "the sea", "the net"]
+        answer: "the net"
+        why: "The wind and the sea are part of nature."
+      - ask: "Dan says, \"A calamansi is an invention because it is useful.\" What is the best answer?"
+        level: hard
+        choices: ["No, because it is small.", "It is useful, but it grows in nature. People didn't invent it.", "Yes, everything useful is an invention."]
+        answer: "It is useful, but it grows in nature. People didn't invent it."
+        why: "An invention must be made by people. Being useful isn't enough."
+      - ask: |
+          > In our barangay, a siren sounds when the river is too high. A tool in the water measures how deep it is.
+
+          Which invention warns the people?
+        level: hard
+        choices: ["the siren", "the river", "the barangay"]
+        answer: "the siren"
+        why: "The siren makes the loud sound that people hear."
+      - ask: "Which list has **only** inventions?"
+        level: hard
+        choices: ["mirror, soap, radio", "soap, cloud, tree", "mirror, stone, rain"]
+        answer: "mirror, soap, radio"
+        why: "Stones, rain, clouds and trees are part of nature."
+  - name: "Use information near you"
+    questions:
+      - ask: "You want to know what life was like before your family had a refrigerator. Whom should you ask?"
+        level: easy
+        choices: ["a baby", "your lola", "your classmate's cat"]
+        answer: "your lola"
+        why: "An older person can remember life before it."
+      - ask: "Where can you read how to use an electric iron safely?"
+        level: easy
+        choices: ["on a calendar", "in a song book", "in its manual"]
+        answer: "in its manual"
+        why: "A manual tells how to use the thing safely."
+      - ask: "You want to know what a water pump does. What can you do safely?"
+        level: easy
+        choices: ["watch while a grown-up uses it", "open it by yourself", "pull its wires"]
+        answer: "watch while a grown-up uses it"
+        why: "Watching with a grown-up is safe, and it gives information."
+      - ask: "Who can best explain how the lights in a house get electricity?"
+        level: easy
+        choices: ["a dancer", "a baker", "an electrician"]
+        answer: "an electrician"
+        why: "An electrician works with electricity."
+      - ask: "Ana wants to study an invention at home. What should she do first?"
+        level: easy
+        choices: ["choose one thing and look at what it does", "write the answer without looking", "throw it away"]
+        answer: "choose one thing and look at what it does"
+        why: "Good information starts with looking closely."
+      - ask: |
+          > Lolo says, "We cooked rice with firewood and watched the fire. Now the rice cooker turns to 'warm' by itself."
+
+          What did you learn from Lolo?
+        level: hard
+        choices: ["how much the rice cooker costs", "what people did before the rice cooker", "who invented the rice cooker"]
+        answer: "what people did before the rice cooker"
+        why: "He tells how they cooked before and what is different now."
+      - ask: "Ben asks one friend, \"Is this pump good?\" The friend guesses. What can Ben do to get better information?"
+        level: hard
+        choices: ["write down the guess as a fact", "ask the friend to guess again", "ask the farmer who uses the pump every day"]
+        answer: "ask the farmer who uses the pump every day"
+        why: "Someone who uses the pump knows more than someone who guesses."
+      - ask: "A label says, \"Keep away from water.\" What does this tell you about the hair dryer?"
+        level: hard
+        choices: ["what people used before it", "how to use it safely", "who invented it"]
+        answer: "how to use it safely"
+        why: "The label gives a safety warning."
+      - ask: "Mia wants to know **both** how a sewing machine works and what people did before it. Whom should she ask?"
+        level: hard
+        choices: ["an old tailor who has sewn for many years", "a driver of a jeepney", "a child who likes clothes"]
+        answer: "an old tailor who has sewn for many years"
+        why: "An old tailor knows the machine and remembers earlier ways."
+      - ask: "Leo's grandmother and the manual say different things about the washing machine. What is a good next step?"
+        level: hard
+        choices: ["ask or read one more good source", "stop using all sources", "choose the shorter answer"]
+        answer: "ask or read one more good source"
+        why: "Another good source helps you decide."
+  - name: "Explain the impact"
+    questions:
+      - ask: "What does **impact** mean?"
+        level: easy
+        choices: ["the price of something", "the change that something makes", "the color of something"]
+        answer: "the change that something makes"
+        why: "Impact tells what is different because of the invention."
+      - ask: "Which sentence tells the impact of a **cellphone**?"
+        level: easy
+        choices: ["We can talk to family who live far away.", "It has a button on its side.", "It is black and flat."]
+        answer: "We can talk to family who live far away."
+        why: "It tells what changes for people."
+      - ask: "Which sentence tells the impact of **soap**?"
+        level: easy
+        choices: ["It is white.", "It smells like flowers.", "It washes away dirt and germs, so fewer people get sick."]
+        answer: "It washes away dirt and germs, so fewer people get sick."
+        why: "It tells how soap changes people's health."
+      - ask: "What problem does an **umbrella** solve?"
+        level: easy
+        choices: ["food that spoils", "rooms that are too dark", "getting wet in the rain"]
+        answer: "getting wet in the rain"
+        why: "An umbrella keeps us dry."
+      - ask: "What problem does a **refrigerator** solve?"
+        level: easy
+        choices: ["roads that are muddy", "food that spoils quickly", "clothes that are dirty"]
+        answer: "food that spoils quickly"
+        why: "Cold keeps food fresh longer."
+      - ask: |
+          > Before, farmers spent days taking rice grains off the stalks by hand. Now a machine called a thresher does it in hours.
+
+          What is the impact?
+        level: hard
+        choices: ["Farmers finish the work much sooner.", "Rice grains become bigger.", "Farmers must plant more trees."]
+        answer: "Farmers finish the work much sooner."
+        why: "Work that took days now takes hours."
+      - ask: "Which sentence tells a **new problem** that motorcycles bring?"
+        level: hard
+        choices: ["People can reach the hospital faster.", "Their smoke can make the air dirty.", "They can go on narrow roads."]
+        answer: "Their smoke can make the air dirty."
+        why: "Dirty air is a harmful change. The other two are helpful."
+      - ask: |
+          > The bridge in our town opened last year. Children used to cross the river by raft. Now they walk to school, even after rain.
+
+          Which sentence explains the impact best?
+        level: hard
+        choices: ["Children can now reach school more safely.", "The bridge is in our town.", "Rafts are made of bamboo."]
+        answer: "Children can now reach school more safely."
+        why: "It tells what changed for the children."
+      - ask: "Rosa writes, \"The impact of the bulb is that it is round.\" How can she fix it?"
+        level: hard
+        choices: ["tell how many letters are in \"bulb\"", "tell how round the bulb is", "tell how people can work or read at night"]
+        answer: "tell how people can work or read at night"
+        why: "Impact is about the change for people, not the shape."
+      - ask: "Which answer tells a helpful change **and** a new problem?"
+        level: hard
+        choices: ["The electric fan has blades and a cord.", "The electric fan cools us and helps us sleep.", "The electric fan cools us, but it adds to the electric bill."]
+        answer: "The electric fan cools us, but it adds to the electric bill."
+        why: "Cooling is helpful, and the cost is a new problem."

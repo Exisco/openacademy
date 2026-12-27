@@ -1,0 +1,164 @@
+plan: ako-at-ang-aking-bansa
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga salita tungkol sa sarili"
+    questions:
+      - ask: "\"___ si Nena.\" Si Nena ang nagsasalita. Alin ang tama?"
+        level: easy
+        choices: ["Akin", "Ko", "Ako"]
+        answer: "Ako"
+        why: "Ako ang ginagamit ng nagsasalita kapag nagpapakilala."
+      - ask: "\"Ito ang lapis ___.\" Ikaw ang may-ari. Alin ang tama?"
+        level: easy
+        choices: ["ko", "tayo", "ako"]
+        answer: "ko"
+        why: "Kasunod ng bagay na sa iyo ang ko."
+      - ask: "\"Sa ___ ang asul na bag.\" Ikaw ang may-ari. Alin ang tama?"
+        level: easy
+        choices: ["ko", "akin", "ako"]
+        answer: "akin"
+        why: "Akin ang kasunod ng \"sa\" para sa bagay na iyo."
+      - ask: "\"Mahal ko ang ___ pamilya.\" Alin ang tama?"
+        level: easy
+        choices: ["kami", "ako", "aking"]
+        answer: "aking"
+        why: "Aking ang ginagamit bago ang pangalan ng bagay o tao."
+      - ask: "\"Magandang umaga po! ___ po ang bagong kaklase ninyo.\" Alin ang tama?"
+        level: easy
+        choices: ["Aking", "Ako", "Ko"]
+        answer: "Ako"
+        why: "Ang nagsasalita ang tinutukoy."
+      - ask: "Sabi ni Ben kay Omar: \"Halika, maglaro ___ sa plasa!\" Alin ang tama?"
+        level: hard
+        choices: ["tayo", "kami", "namin"]
+        answer: "tayo"
+        why: "Kasama ang kausap na si Omar."
+      - ask: "Sabi ni Lea sa guro: \"Uuwi na po ___ ng kapatid ko. Paalam po!\" Alin ang tama?"
+        level: hard
+        choices: ["natin", "tayo", "kami"]
+        answer: "kami"
+        why: "Hindi kasama ang guro sa pag-uwi."
+      - ask: "Sabi ni Tatay sa buong pamilya: \"Linisin natin ang bahay ___.\" Bahay ito ng lahat ng kausap niya. Alin ang tama?"
+        level: hard
+        choices: ["kami", "natin", "namin"]
+        answer: "natin"
+        why: "Kasama ang kausap sa may-ari ng bahay."
+      - ask: "Aling pangungusap ang tama?"
+        level: hard
+        choices: ["Ako ang naghugas ng plato ko.", "Ko ang naghugas ng plato ako.", "Akin ang naghugas ng plato ako."]
+        answer: "Ako ang naghugas ng plato ko."
+        why: "Ako ang gumawa, at sa kaniya ang plato."
+      - ask: "Sabi ni Mia kay Jun: \"Nanalo **kami** sa laro!\" Sino ang nanalo?"
+        level: hard
+        choices: ["si Mia at ang mga kasama niya, hindi si Jun", "si Jun lang", "si Mia at si Jun"]
+        answer: "si Mia at ang mga kasama niya, hindi si Jun"
+        why: "Hindi kasama ang kausap sa kami."
+  - name: "Mga salita tungkol sa bansa"
+    questions:
+      - ask: "Ano ang pangalan ng ating bansa?"
+        level: easy
+        choices: ["Filipino", "Pilipino", "Pilipinas"]
+        answer: "Pilipinas"
+        why: "Pilipinas ang pangalan ng bansa."
+      - ask: "Ano ang tawag sa pambansang wika natin?"
+        level: easy
+        choices: ["Pilipinas", "Filipino", "Pilipino"]
+        answer: "Filipino"
+        why: "Filipino ang wika."
+      - ask: "\"May araw at tatlong bituin ang ating ___.\" Alin ang tama?"
+        level: easy
+        choices: ["watawat", "wika", "balita"]
+        answer: "watawat"
+        why: "Nasa watawat ng Pilipinas ang araw at tatlong bituin."
+      - ask: "Ano ang tawag sa mga taong kabilang sa isang bansa?"
+        level: easy
+        choices: ["mamamayan", "wika", "watawat"]
+        answer: "mamamayan"
+        why: "Mga mamamayan ang bumubuo sa bansa."
+      - ask: "\"Pilipinas ang aking ___.\" Alin ang tama?"
+        level: easy
+        choices: ["wika", "bagyo", "bansa"]
+        answer: "bansa"
+        why: "Isang bansa ang Pilipinas."
+      - ask: "\"Ipinanganak si Lolo sa Cebu. ___ siya.\" Alin ang tama?"
+        level: hard
+        choices: ["Pilipinas", "Pilipino", "Filipino"]
+        answer: "Pilipino"
+        why: "Tao ang tinutukoy, kaya Pilipino."
+      - ask: "\"Marunong siyang magsalita ng ___ at Bisaya.\" Alin ang tama?"
+        level: hard
+        choices: ["Filipino", "mamamayan", "Pilipino"]
+        answer: "Filipino"
+        why: "Wika ang tinutukoy, kaya Filipino."
+      - ask: "Aling pangungusap ang **mali** ang gamit ng makapal na salita?"
+        level: hard
+        choices: ["Itinaas nila ang **watawat**.", "Nagsasalita ako ng **Pilipinas**.", "Mahal ko ang **bansa** natin."]
+        answer: "Nagsasalita ako ng **Pilipinas**."
+        why: "Bansa ang Pilipinas. Filipino ang wika."
+      - ask: "Aling pangungusap ang nagpapakita ng ibig sabihin ng **mamamayan**?"
+        level: hard
+        choices: ["Kumakain ng mamamayan ang mga ibon.", "Mataas ang mamamayan sa tabi ng ilog.", "Sumusunod sa batas ang mga mamamayan ng bansa."]
+        answer: "Sumusunod sa batas ang mga mamamayan ng bansa."
+        why: "Mga tao sa bansa ang mamamayan."
+      - ask: "\"Ang ___ ay may pula, asul, puti at dilaw. Itinataas ito sa paaralan.\" Alin ang tama?"
+        level: hard
+        choices: ["wika", "mamamayan", "watawat"]
+        answer: "watawat"
+        why: "Itinataas ang watawat, at ito ang mga kulay nito."
+  - name: "Gamitin sa tamang pangyayari"
+    questions:
+      - ask: "\"Malakas ang hangin at ulan. May ___.\" Alin ang tama?"
+        level: easy
+        choices: ["watawat", "wika", "bagyo"]
+        answer: "bagyo"
+        why: "May malakas na hangin at ulan ang bagyo."
+      - ask: "\"Nagbigay sila ng ___ na pagkain sa mga nasalanta.\" Alin ang tama?"
+        level: easy
+        choices: ["bansa", "tulong", "bagyo"]
+        answer: "tulong"
+        why: "Tulong ang ibinibigay sa nangangailangan."
+      - ask: "\"Nakinig kami sa ___ para malaman kung may pasok.\" Alin ang tama?"
+        level: easy
+        choices: ["balita", "tulong", "bansa"]
+        answer: "balita"
+        why: "Sa balita nalalaman ang mga nangyayari."
+      - ask: "\"Umalis sila bago bumaha, kaya ___ ang lahat.\" Alin ang tama?"
+        level: easy
+        choices: ["wika", "balita", "ligtas"]
+        answer: "ligtas"
+        why: "Walang nasaktan, kaya ligtas sila."
+      - ask: "Ano ang ibig sabihin ng **lumikas**?"
+        level: easy
+        choices: ["umuwi galing sa paaralan", "umalis sa mapanganib na lugar", "umakyat sa puno"]
+        answer: "umalis sa mapanganib na lugar"
+        why: "Lumilikas ang mga tao para maging ligtas."
+      - ask: "\"Tumaas ang tubig sa ilog, kaya ___ ang mga pamilya papunta sa paaralan.\" Alin ang tama?"
+        level: hard
+        choices: ["lumikas", "nagsulat ng balita", "nagtaas ng watawat"]
+        answer: "lumikas"
+        why: "Umalis sila sa lugar na maaaring bahain."
+      - ask: "Bagyo, tulong, ligtas. Alin ang **ayos** ng mga salita sa kuwentong ito? \"Dumaan ang ___. Dumating ang ___. Ngayon, ___ na ang lahat.\""
+        level: hard
+        choices: ["tulong, ligtas, bagyo", "ligtas, bagyo, tulong", "bagyo, tulong, ligtas"]
+        answer: "bagyo, tulong, ligtas"
+        why: "Nauna ang bagyo, saka dumating ang tulong."
+      - ask: "Aling pangungusap ang bagay sa balita tungkol sa bagyo?"
+        level: hard
+        choices: ["Walo ang paa ng gagamba.", "Pinayuhan ang mga nasa tabing-dagat na lumikas.", "Paborito ni Ana ang kulay asul."]
+        answer: "Pinayuhan ang mga nasa tabing-dagat na lumikas."
+        why: "Lumilikas ang mga nasa mapanganib na lugar kapag may bagyo."
+      - ask: "\"Nagtulungan ang mga ___ ng aming bayan. Naglinis sila ng kalsada pagkatapos ng ___.\" Aling dalawa ang bagay?"
+        level: hard
+        choices: ["mamamayan, bagyo", "watawat, wika", "balita, ligtas"]
+        answer: "mamamayan, bagyo"
+        why: "Mga tao ang nagtulungan, at naglinis sila pagkatapos ng bagyo."
+      - ask: "Gamit ang **bansa** at **tulong**, alin ang malinaw na pangungusap?"
+        level: hard
+        choices: ["Tulong bansa ang ibang nagpadala.", "Bansa tulong ng nagpadala.", "Nagpadala ng tulong ang ibang bansa."]
+        answer: "Nagpadala ng tulong ang ibang bansa."
+        why: "Maayos ang pagkakasunod ng mga salita, kaya malinaw ang ibig sabihin."

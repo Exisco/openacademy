@@ -1,0 +1,164 @@
+plan: a-good-home-for-fish
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "The place"
+    questions:
+      - ask: "Which soil holds pond water best?"
+        level: easy
+        choices: ["sand", "clay", "gravel"]
+        answer: "clay"
+        why: "Water leaks through sand and gravel more easily."
+      - ask: "What does **topography** mean?"
+        level: easy
+        choices: ["the shape of the land", "the price of feed", "the kind of fish"]
+        answer: "the shape of the land"
+        why: "Topography tells if land is flat, sloping or steep."
+      - ask: "Which land is best for an earth pond?"
+        level: easy
+        choices: ["a steep hill", "a very low spot that floods", "a gentle slope"]
+        answer: "a gentle slope"
+        why: "Water can flow in and drain out on a gentle slope."
+      - ask: "Why does a pond need **drainage**?"
+        level: easy
+        choices: ["so more rain falls", "so the soil turns to sand", "so it can be emptied for harvest and cleaning"]
+        answer: "so it can be emptied for harvest and cleaning"
+        why: "The farmer empties the pond through the drain."
+      - ask: "In the ball test, the ball of soil falls apart when caught. What is there too much of?"
+        level: easy
+        choices: ["sand", "water plants", "clay"]
+        answer: "sand"
+        why: "Sandy soil doesn't stick together well."
+      - ask: "In a hole test, the hole was full at night. By morning, only a little water had gone. What does this mean?"
+        level: hard
+        choices: ["The soil is mostly gravel.", "The soil holds water.", "The hole is too deep for fish."]
+        answer: "The soil holds water."
+        why: "Most of the water stayed, so the soil is good for a pond."
+      - ask: "The ball test worked, but the hole test failed. What should the farmer do?"
+        level: hard
+        choices: ["Put in the fish first.", "Dig the pond there anyway.", "Test another spot."]
+        answer: "Test another spot."
+        why: "The hole test tells more, and it shows that the water leaks."
+      - ask: "Place A has clay soil and floods each year. Place B has clay soil and a gentle slope above the flood. Which is better, and why?"
+        level: hard
+        choices: ["Both are the same, because the soil is the same", "B, because the fish won't be washed away", "A, because floods bring free fish"]
+        answer: "B, because the fish won't be washed away"
+        why: "The soil is equal, so the flood decides."
+      - ask: "Where should the drain of a pond on a slope be?"
+        level: hard
+        choices: ["on the low side", "in the middle of the top edge", "on the high side"]
+        answer: "on the low side"
+        why: "Water flows down, so it leaves from the low side."
+      - ask: "A site has clay soil, clean water and a gentle slope, but no way to empty the pond. Which problem will come up at harvest?"
+        level: hard
+        choices: ["The soil will turn salty.", "The fish will be the wrong kind.", "It will be hard to catch all the fish."]
+        answer: "It will be hard to catch all the fish."
+        why: "Farmers drain the pond to collect the fish."
+  - name: "The water and the fish"
+    questions:
+      - ask: "What is **salinity**?"
+        level: easy
+        choices: ["how much salt is in water", "how warm the water is", "how deep the water is"]
+        answer: "how much salt is in water"
+        why: "Salinity tells about salt."
+      - ask: "Which water supply is best for a fish pond?"
+        level: easy
+        choices: ["rain that stops for months", "dirty water from a factory", "a clean spring that flows all year"]
+        answer: "a clean spring that flows all year"
+        why: "Fish need clean water in every season."
+      - ask: "What do fish breathe that is mixed in water?"
+        level: easy
+        choices: ["soil", "oxygen", "salt"]
+        answer: "oxygen"
+        why: "Fish take in oxygen from the water."
+      - ask: "What does **stocking density** tell you?"
+        level: easy
+        choices: ["how many fish there are for each square meter", "how heavy each fish is", "how much a fish costs"]
+        answer: "how many fish there are for each square meter"
+        why: "It is the number of fish divided by the pond's area."
+      - ask: "What tiny living things grow in a pond and feed fish?"
+        level: easy
+        choices: ["pebbles", "plankton", "nets"]
+        answer: "plankton"
+        why: "Plankton is natural fish food."
+      - ask: "A pond is 100 square meters and has 500 fish. What is the stocking density?"
+        level: hard
+        choices: ["50 fish for each square meter", "400 fish for each square meter", "5 fish for each square meter"]
+        answer: "5 fish for each square meter"
+        why: "500 ÷ 100 = 5."
+      - ask: "An expert says 3 fish for each square meter. The pond is 30 m long and 10 m wide. How many fish go in?"
+        level: hard
+        choices: ["120", "900", "300"]
+        answer: "900"
+        why: "The area is 300 square meters, and 3 × 300 = 900."
+      - ask: "Pond A: 200 fish in 100 square meters. Pond B: 300 fish in 300 square meters. Which is more crowded?"
+        level: hard
+        choices: ["They are the same.", "Pond B", "Pond A"]
+        answer: "Pond A"
+        why: "Pond A has 2 fish for each square meter, and Pond B has 1."
+      - ask: "The fish gasp at the surface before sunrise, and the pond is crowded. What is the most likely cause?"
+        level: hard
+        choices: ["too little oxygen", "too much clay", "too much sunlight"]
+        answer: "too little oxygen"
+        why: "Many fish share the oxygen, so it can run low."
+      - ask: "A site by the sea has warm, salty water. Which plan fits best?"
+        level: hard
+        choices: ["raise a fish that lives only in fresh water", "raise a fish that lives only in cold rivers", "raise *bangus*"]
+        answer: "raise *bangus*"
+        why: "*Bangus* can live in warm, salty water."
+  - name: "Ready to start?"
+    questions:
+      - ask: "Which office teaches people about raising fish?"
+        level: easy
+        choices: ["BFAR", "the fire station", "the post office"]
+        answer: "BFAR"
+        why: "BFAR is the Bureau of Fisheries and Aquatic Resources."
+      - ask: "What should a farmer do **first**?"
+        level: easy
+        choices: ["buy many fish", "sell the fish", "check the soil and water"]
+        answer: "check the soil and water"
+        why: "The place must be right before the fish come."
+      - ask: "Which skill does a fish farmer need?"
+        level: easy
+        choices: ["painting walls", "watching the water and the fish", "flying a kite"]
+        answer: "watching the water and the fish"
+        why: "Changes in the water or fish can show a problem early."
+      - ask: "Why do farmers keep records?"
+        level: easy
+        choices: ["to remember feeding, costs and harvest", "to make the water clean", "to make the soil hold water"]
+        answer: "to remember feeding, costs and harvest"
+        why: "Records help farmers plan better."
+      - ask: "Who should dig the hole for a hole test?"
+        level: easy
+        choices: ["a toddler", "an adult", "a child alone"]
+        answer: "an adult"
+        why: "Digging and open holes can be dangerous."
+      - ask: "A farmer has good land and clean water but doesn't know how to feed fish. What is the best next step?"
+        level: hard
+        choices: ["put in twice as many fish", "dig a second pond", "get training from the agriculture office"]
+        answer: "get training from the agriculture office"
+        why: "The missing need is knowledge."
+      - ask: "Lina's land has clay soil, a gentle slope and only rain for water. Which need is missing?"
+        level: hard
+        choices: ["soil that holds water", "the right topography", "a year-round water supply"]
+        answer: "a year-round water supply"
+        why: "Rain can stop for months."
+      - ask: "Why is it a mistake to put in as many fish as will fit?"
+        level: hard
+        choices: ["They make the pond larger.", "They use up oxygen and make the water dirty.", "They turn clay into sand."]
+        answer: "They use up oxygen and make the water dirty."
+        why: "Crowded fish may get sick or die."
+      - ask: "Put these in order: 1) add the fish, 2) test the soil, 3) dig the pond, 4) harvest."
+        level: hard
+        choices: ["2, 3, 1, 4", "3, 1, 4, 2", "1, 2, 3, 4"]
+        answer: "2, 3, 1, 4"
+        why: "Test, dig, add the fish, and then harvest."
+      - ask: "Ramil has 50 pesos of feed left for the week, and a day's feed costs 10 pesos. For how many days will it last?"
+        level: hard
+        choices: ["40", "5", "7"]
+        answer: "5"
+        why: "50 ÷ 10 = 5 days, so he must buy more before day 6."

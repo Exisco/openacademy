@@ -1,0 +1,164 @@
+plan: magtanim-kahit-walang-bakuran
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga lalagyan at ayos"
+    questions:
+      - ask: "Nasa mga lata na may lupa ang mga halaman ni Lea. Anong paraan ito?"
+        level: easy
+        choices: ["hydroponics", "container gardening", "aeroponics"]
+        answer: "container gardening"
+        why: "Nasa lalagyan na may lupa ang mga halaman."
+      - ask: "Paitaas ang ayos ng mga halaman sa pader. Anong paraan ito?"
+        level: easy
+        choices: ["aquaponics", "dish gardening", "vertical gardening"]
+        answer: "vertical gardening"
+        why: "Paitaas ang ayos sa vertical gardening."
+      - ask: "Maliliit na halaman ang magkakasama sa isang mababaw na lalagyan. Anong paraan ito?"
+        level: easy
+        choices: ["dish gardening", "hydroponics", "aeroponics"]
+        answer: "dish gardening"
+        why: "Parang munting tanawin sa mababaw na lalagyan ang dish garden."
+      - ask: "Ano ang tawag sa paghahalaman sa lungsod?"
+        level: easy
+        choices: ["urban gardening", "aeroponics", "dish gardening"]
+        answer: "urban gardening"
+        why: "Sa lungsod ginagawa ang urban gardening."
+      - ask: "Alin ang magagamit na lalagyan sa container gardening?"
+        level: easy
+        choices: ["bukas na payong", "basang papel", "malinis na timba"]
+        answer: "malinis na timba"
+        why: "Kayang hawakan ng timba ang lupa at halaman."
+      - ask: "May sampung boteng may lupa at petsay na magkakapatong ang hilera sa pader. Aling dalawang paraan ang magkasama rito?"
+        level: hard
+        choices: ["aquaponics at dish", "container at vertical", "aeroponics at container"]
+        answer: "container at vertical"
+        why: "Nasa bote ang halaman, at paitaas ang ayos."
+      - ask: "Makitid ang sahig ni Ana, pero may matibay siyang pader na maaraw. Alin ang pinakabagay?"
+        level: hard
+        choices: ["malaking taniman sa lupa", "tangke ng isda sa sahig", "vertical gardening"]
+        answer: "vertical gardening"
+        why: "Tinitipid ng paitaas na ayos ang sahig."
+      - ask: "Paano naiiba ang dish garden sa isang pasong may iisang sibuyas?"
+        level: hard
+        choices: ["Magkakasama ang maliliit na halaman na parang munting tanawin.", "Walang halaman ang dish garden.", "Laging may isda ang dish garden."]
+        answer: "Magkakasama ang maliliit na halaman na parang munting tanawin."
+        why: "Isang munting tanawin ng ilang halaman ang dish garden."
+      - ask: "Nagtanim ang magkakapitbahay sa mga kahon sa bubong ng gusali sa Maynila. Alin ang totoo?"
+        level: hard
+        choices: ["Aquaponics ito, dahil mataas.", "Urban gardening ito, dahil nasa lungsod.", "Hindi ito paghahalaman, dahil nasa bubong."]
+        answer: "Urban gardening ito, dahil nasa lungsod."
+        why: "Ang lugar na lungsod ang batayan ng urban gardening."
+      - ask: "Lilipat ng bahay ang pamilya ni Ramon sa susunod na buwan. Gusto nilang madala ang mga gulay. Alin ang bagay?"
+        level: hard
+        choices: ["magtanim sa lupa ng bakuran", "magtanim sa gilid ng kalsada", "magtanim sa magagaan na lalagyan"]
+        answer: "magtanim sa magagaan na lalagyan"
+        why: "Madadala ang halamang nasa magaang lalagyan."
+  - name: "Walang lupa"
+    questions:
+      - ask: "Nasa tubig na may sustansiya ang mga ugat, at walang isda. Anong paraan ito?"
+        level: easy
+        choices: ["dish gardening", "aquaponics", "hydroponics"]
+        answer: "hydroponics"
+        why: "Tubig na may sustansiya ang gamit sa hydroponics."
+      - ask: "Magkasama ang isda at halaman, at iisa ang tubig nila. Anong paraan ito?"
+        level: easy
+        choices: ["container gardening", "aquaponics", "aeroponics"]
+        answer: "aquaponics"
+        why: "May isda sa aquaponics."
+      - ask: "Nakabitin sa hangin ang mga ugat at iniisprayan. Anong paraan ito?"
+        level: easy
+        choices: ["aeroponics", "dish gardening", "hydroponics"]
+        answer: "aeroponics"
+        why: "Nasa hangin ang mga ugat sa aeroponics."
+      - ask: "Sa aquaponics, saan galing ang sustansiya ng halaman?"
+        level: easy
+        choices: ["sa dumi ng isda", "sa buhangin", "sa mga dahon"]
+        answer: "sa dumi ng isda"
+        why: "Ginagawang sustansiya ng maliliit na buhay sa tubig ang dumi ng isda."
+      - ask: "Tungkol saan ang salitang **aero**?"
+        level: easy
+        choices: ["lupa", "hangin", "tubig"]
+        answer: "hangin"
+        why: "Hangin ang ibig sabihin ng aero."
+      - ask: "Ano ang pagkakatulad ng hydroponics, aquaponics at aeroponics?"
+        level: hard
+        choices: ["Laging may isda.", "Hindi kailangan ng tubig.", "Hindi kailangan ng lupa."]
+        answer: "Hindi kailangan ng lupa."
+        why: "Tubig ang nagdadala ng sustansiya sa tatlo."
+      - ask: "Inalis ni Mang Tino ang mga isda sa aquaponics niya. Ano ang kailangan niyang idagdag sa tubig?"
+        level: hard
+        choices: ["pagkain ng isda", "sustansiya para sa halaman", "mas maraming bato"]
+        answer: "sustansiya para sa halaman"
+        why: "Wala nang isdang pinanggagalingan ng sustansiya."
+      - ask: "Nasira ang pang-ispray ng isang aeroponics. Ano ang unang magiging problema?"
+        level: hard
+        choices: ["Matutuyo ang mga ugat.", "Mamamatay ang mga isda.", "Matatapon ang lupa."]
+        answer: "Matutuyo ang mga ugat."
+        why: "Nasa hangin ang mga ugat, kaya ispray lang ang nagbibigay ng tubig."
+      - ask: "Aling tanong ang makapagsasabi kung aquaponics o hydroponics ang nakikita mo?"
+        level: hard
+        choices: ["Berde ba ang mga dahon?", "Umaga ba ngayon?", "May isda ba sa sistema?"]
+        answer: "May isda ba sa sistema?"
+        why: "Aquaponics lang ang may isda."
+      - ask: "Nakikita mo ang mga ugat na nakabitin. Walang lupa, walang isda, at basa ang mga ugat dahil sa ispray. Alin ang **mali**?"
+        level: hard
+        choices: ["Nasa hangin ang mga ugat.", "Aquaponics ito.", "Walang lupa rito."]
+        answer: "Aquaponics ito."
+        why: "Walang isda, kaya hindi ito aquaponics. Aeroponics ito."
+  - name: "Piliin ang bagay"
+    questions:
+      - ask: "Baguhan si Joy, at may lupa at lumang paso siya. Alin ang pinakamadaling simulan?"
+        level: easy
+        choices: ["container gardening", "aquaponics", "aeroponics"]
+        answer: "container gardening"
+        why: "Nasa kaniya na ang paso at lupa."
+      - ask: "Gusto ng pamilya ng gulay **at** isda. Aling paraan ang bagay?"
+        level: easy
+        choices: ["hydroponics", "dish gardening", "aquaponics"]
+        answer: "aquaponics"
+        why: "May halaman at isda sa aquaponics."
+      - ask: "Saan mabuting ilagay ang lalagyan ng petsay?"
+        level: easy
+        choices: ["sa loob ng madilim na kabinet", "sa lugar na nasisikatan ng araw", "sa ilalim ng kama"]
+        answer: "sa lugar na nasisikatan ng araw"
+        why: "Kailangan ng petsay ang liwanag."
+      - ask: "Sino ang dapat magbutas ng lalagyan?"
+        level: easy
+        choices: ["kahit sinong bata", "matanda", "sanggol"]
+        answer: "matanda"
+        why: "Matalim ang pambutas, kaya matanda ang gagawa."
+      - ask: "Aling lalagyan ang ligtas sa gulay?"
+        level: easy
+        choices: ["malinis na timbang ginamit sa tubig", "lata ng pintura", "lalagyan ng kemikal"]
+        answer: "malinis na timbang ginamit sa tubig"
+        why: "Puwedeng mapunta sa gulay ang natirang pintura o kemikal."
+      - ask: "Laging nawawalan ng kuryente sa lugar ni Ben. Aling paraan ang mas bagay kaysa sa aquaponics na may bomba?"
+        level: hard
+        choices: ["aeroponics na may de-kuryenteng ispray", "hydroponics na may bomba", "container gardening na may lupa"]
+        answer: "container gardening na may lupa"
+        why: "Hindi umaasa sa kuryente ang pasong may lupa."
+      - ask: "May tubig na naiipon sa sapin ng mga paso ni Lola. Bakit ito itinatapon?"
+        level: hard
+        choices: ["Baka pamugaran ito ng lamok.", "Nagiging isda ito.", "Sumisipsip ito ng araw."]
+        answer: "Baka pamugaran ito ng lamok."
+        why: "Nangingitlog ang lamok sa naiipong tubig."
+      - ask: "Mahina ang pader sa bahay ni Carla, pero may maaraw na sahig. Alin ang bagay?"
+        level: hard
+        choices: ["mabibigat na pasong nakasabit sa pader", "mga lalagyan sa sahig", "tangke ng isda na nakakabit sa pader"]
+        answer: "mga lalagyan sa sahig"
+        why: "Baka hindi kayanin ng mahinang pader ang bigat."
+      - ask: "Pumili si Leo ng vertical garden dahil \"mura ang petsay\". Aling dahilan ang mas angkop sa pagpili ng vertical?"
+        level: hard
+        choices: ["Berde ang petsay.", "Masarap ang gulay.", "Kaunti ang espasyo sa sahig."]
+        answer: "Kaunti ang espasyo sa sahig."
+        why: "Pagtitipid ng espasyo ang tulong ng vertical gardening."
+      - ask: "May malaking tangke, bomba, laging may kuryente, at marunong mag-alaga ng tilapia ang pamilya. Gusto rin nila ng gulay. Alin ang pinakabagay?"
+        level: hard
+        choices: ["aquaponics", "pagtatanim nang walang tubig", "dish gardening"]
+        answer: "aquaponics"
+        why: "Magagamit nila ang tangke, bomba at kaalaman sa tilapia."

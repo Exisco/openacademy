@@ -1,0 +1,234 @@
+plan: tell-the-time
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "The hour and the half hour"
+    questions:
+      - ask: |
+          ```picture
+          clock 4:00
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["12:00", "4:00", "5:00"]
+        answer: "4:00"
+        why: "The long hand is on 12, and the short hand is on 4."
+      - ask: |
+          ```picture
+          clock 9:00
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["9:00", "12:00", "10:00"]
+        answer: "9:00"
+        why: "The short hand is on 9."
+      - ask: |
+          ```picture
+          clock 1:00
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["12:00", "2:00", "1:00"]
+        answer: "1:00"
+        why: "The short hand is on 1."
+      - ask: |
+          ```picture
+          clock 7:30
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["7:00", "6:30", "7:30"]
+        answer: "7:30"
+        why: "The long hand is on 6, and the short hand has passed 7."
+      - ask: |
+          ```picture
+          clock 2:30
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["2:30", "2:00", "6:30"]
+        answer: "2:30"
+        why: "The long hand is on 6, and the short hand has passed 2."
+      - ask: |
+          ```picture
+          clock 11:30
+          ```
+
+          What time is it?
+        level: hard
+        choices: ["6:00", "11:30", "12:30"]
+        answer: "11:30"
+        why: "The short hand has passed 11. It isn't on 12 yet."
+      - ask: |
+          ```picture
+          clock 12:30
+          ```
+
+          What time is it?
+        level: hard
+        choices: ["6:00", "1:30", "12:30"]
+        answer: "12:30"
+        why: "The short hand has passed 12. It isn't on 1 yet."
+      - ask: "The long hand is on 6. The short hand is halfway between 4 and 5. What time is it?"
+        level: hard
+        choices: ["5:30", "4:30", "6:00"]
+        answer: "4:30"
+        why: "The short hand has passed 4, and 30 minutes have passed."
+      - ask: "The long hand is on 12. The short hand is on 6. What time is it?"
+        level: hard
+        choices: ["6:00", "12:00", "12:30"]
+        answer: "6:00"
+        why: "The short hand tells the hour."
+      - ask: |
+          ```picture
+          clock 5:30
+          ```
+
+          Lito says it is 6:30. What time is it?
+        level: hard
+        choices: ["5:30", "6:30", "6:00"]
+        answer: "5:30"
+        why: "The short hand has passed 5. It isn't on 6 yet."
+  - name: "The quarter hours"
+    questions:
+      - ask: |
+          ```picture
+          clock 8:15
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["8:15", "8:00", "3:15"]
+        answer: "8:15"
+        why: "The long hand is on 3, and the short hand has just passed 8."
+      - ask: |
+          ```picture
+          clock 1:15
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["3:15", "1:15", "1:30"]
+        answer: "1:15"
+        why: "The long hand is on 3, and the short hand has just passed 1."
+      - ask: |
+          ```picture
+          clock 6:15
+          ```
+
+          What time is it?
+        level: easy
+        choices: ["6:45", "3:15", "6:15"]
+        answer: "6:15"
+        why: "The long hand is on 3, so 15 minutes have passed."
+      - ask: "The long hand is on 3. How many minutes have passed?"
+        level: easy
+        choices: ["3", "30", "15"]
+        answer: "15"
+        why: "On 3, it is quarter past. That is 15 minutes."
+      - ask: "The long hand is on 9. How many minutes have passed?"
+        level: easy
+        choices: ["45", "15", "9"]
+        answer: "45"
+        why: "On 9, 45 minutes have passed."
+      - ask: |
+          ```picture
+          clock 2:45
+          ```
+
+          What time is it?
+        level: hard
+        choices: ["3:45", "2:45", "9:15"]
+        answer: "2:45"
+        why: "The short hand is close to 3, but the hour is still 2."
+      - ask: |
+          ```picture
+          clock 10:45
+          ```
+
+          What time is it?
+        level: hard
+        choices: ["10:45", "11:45", "9:45"]
+        answer: "10:45"
+        why: "The short hand is close to 11, but the hour is still 10."
+      - ask: |
+          ```picture
+          clock 7:45
+          ```
+
+          Ella says it is 8:45. What time is it?
+        level: hard
+        choices: ["8:45", "7:45", "9:45"]
+        answer: "7:45"
+        why: "The short hand has not reached 8 yet."
+      - ask: "The long hand is on 9. The short hand is almost on 5. What time is it?"
+        level: hard
+        choices: ["5:15", "5:45", "4:45"]
+        answer: "4:45"
+        why: "The short hand has not reached 5, so the hour is still 4."
+      - ask: "The long hand is on 3. The short hand has just passed 11. What time is it?"
+        level: hard
+        choices: ["3:15", "11:45", "11:15"]
+        answer: "11:15"
+        why: "The hour is 11, and 15 minutes have passed."
+  - name: "Write the time"
+    questions:
+      - ask: "How do we write **10 o'clock**?"
+        level: easy
+        choices: ["1:00", "10:30", "10:00"]
+        answer: "10:00"
+        why: "O'clock means no minutes have passed."
+      - ask: "How do we write **half past 3**?"
+        level: easy
+        choices: ["3:15", "3:30", "3:00"]
+        answer: "3:30"
+        why: "Half past means 30 minutes."
+      - ask: "How do we write **quarter past 9**?"
+        level: easy
+        choices: ["9:15", "9:30", "9:45"]
+        answer: "9:15"
+        why: "Quarter past means 15 minutes."
+      - ask: "How do we write **half past 12**?"
+        level: easy
+        choices: ["12:15", "12:30", "12:00"]
+        answer: "12:30"
+        why: "Half past means 30 minutes."
+      - ask: "How do we write **quarter past 5**?"
+        level: easy
+        choices: ["5:15", "5:30", "5:45"]
+        answer: "5:15"
+        why: "Quarter past means 15 minutes."
+      - ask: "How do we write **quarter to 6**?"
+        level: hard
+        choices: ["6:15", "6:45", "5:45"]
+        answer: "5:45"
+        why: "It is almost 6, so the hour is still 5."
+      - ask: "How do we write **quarter to 10**?"
+        level: hard
+        choices: ["10:15", "10:45", "9:45"]
+        answer: "9:45"
+        why: "It is almost 10, so the hour is still 9."
+      - ask: "Lola says, \"It is **half past 8**.\" Where is the long hand?"
+        level: hard
+        choices: ["on 6", "on 8", "on 12"]
+        answer: "on 6"
+        why: "At half past, the long hand is on 6."
+      - ask: "The clock says 1:15. Ben wants to tell Nanay the time. What does he say?"
+        level: hard
+        choices: ["quarter to 1", "quarter past 1", "half past 1"]
+        answer: "quarter past 1"
+        why: "15 minutes after 1 is quarter past 1."
+      - ask: "Which two mean the **same** time?"
+        level: hard
+        choices: ["7:45 and quarter past 7", "7:15 and quarter to 7", "7:30 and half past 7"]
+        answer: "7:30 and half past 7"
+        why: "Half past 7 is 30 minutes after 7."
