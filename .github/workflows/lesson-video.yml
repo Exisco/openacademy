@@ -1,0 +1,74 @@
+name: Lesson video
+
+# Makes a lesson's video, Short and thumbnail, and keeps them with the run for someone to watch. It uploads nothing to YouTube or Facebook.
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: The last part of the lesson's address, such as shapes-around-us
+        required: true
+  # So that a change to this file is tried before it's merged.
+  pull_request:
+    paths: ['.github/workflows/lesson-video.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lesson-video-${{ inputs.lesson || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  make:
+    name: Make the video
+    # The board is written in Bradley Hand, which comes with macOS and may not be copied to another system.
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      LESSON: ${{ inputs.lesson || 'shapes-around-us' }}
+      KHAN_EXPLAINER: ${{ github.workspace }}/.khan-explainer
+      KHAN_EXPLAINER_COMMIT: 7fbdc016f6afaefda23cf7a96f2391bd0387317a
+      PHONON_PY: ${{ github.workspace }}/.phonon/bin/python
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      # Without the font, the board would quietly be written in another one.
+      - name: Check the handwriting font
+        run: |
+          sw_vers
+          ls -l "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"
+      - run: npm ci --ignore-scripts
+      - name: Install ffmpeg
+        run: command -v ffmpeg || brew install --quiet ffmpeg
+      - name: Install Khan Explainer
+        run: |
+          git init --quiet "$KHAN_EXPLAINER"
+          cd "$KHAN_EXPLAINER"
+          git fetch --quiet --depth 1 https://github.com/haiderfarooq3/khan-explainer "$KHAN_EXPLAINER_COMMIT"
+          git checkout --quiet FETCH_HEAD
+          cd scripts
+          npm ci
+          npx playwright install chromium-headless-shell
+      # Apple's own Python, and the versions that Ian's Mac has, so the voice reads the same.
+      - name: Install the voice
+        run: |
+          /usr/bin/python3 -m venv .phonon
+          "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
+      - name: Make the video, Short and thumbnail
+        run: npm run -s video -- make "$LESSON"
+      # Also after a failed check, because the pictures show what to fix.
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.LESSON }}
+          path: |
+            *-video.mp4
+            *-short.mp4
+            *-thumbnail.png
+            *-check-*.jpg
+          retention-days: 14
