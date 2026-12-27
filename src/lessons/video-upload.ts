@@ -294,8 +294,9 @@ export const gradeOrder = (level: string) =>
 /**
  * Puts a lesson's video in its grade's public playlist, between the lessons before and after it. Makes the playlist if it's missing.
  * `videos` gives the video of each lesson that has one.
+ * Right after a playlist is made, YouTube can refuse its first video with 409, "already exists". So look inside, and add the video if it isn't there.
  */
-export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, get: Fetch = fetch): Promise<{ title: string; id: string; added: boolean }> {
+export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<{ title: string; id: string; added: boolean }> {
   const { level } = getPlannedLesson(planId);
   const video = videos.get(planId);
   if (!video) throw new Stop('This lesson has no video yet.');
@@ -305,13 +306,21 @@ export async function addToPlaylist(planId: string, videos: Map<string, string>,
   const title = `${getLevel(level).name} lessons | ${siteName}`;
   const found = (await listAll(`${playlistsAddress}?part=snippet&mine=true`, token, get)).find((list) => list.snippet.title === title);
   const { id } = found ?? await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get);
-  const inside: string[] = found ? (await listAll(`${playlistItemsAddress}?part=snippet&playlistId=${id}`, token, get)).map((item) => item.snippet.resourceId.videoId) : [];
+  const look = async (): Promise<string[]> => (await listAll(`${playlistItemsAddress}?part=snippet&playlistId=${id}`, token, get)).map((item) => item.snippet.resourceId.videoId);
+  let inside = found ? await look() : [];
   if (inside.includes(video)) return { title, id, added: false };
   const order = gradeOrder(level);
   const later = new Set(order.slice(order.indexOf(planId) + 1).map((other) => videos.get(other)));
-  const next = inside.findIndex((other) => later.has(other));
-  await create(`${playlistItemsAddress}?part=snippet`, { snippet: { playlistId: id, position: next < 0 ? inside.length : next, resourceId: { kind: 'youtube#video', videoId: video } } }, token, get);
-  return { title, id, added: true };
+  for (let tries = 1; ; tries++) {
+    const next = inside.findIndex((other) => later.has(other));
+    const answer = await get(`${playlistItemsAddress}?part=snippet`, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify({ snippet: { playlistId: id, position: next < 0 ? inside.length : next, resourceId: { kind: 'youtube#video', videoId: video } } }) });
+    if (answer.ok) return { title, id, added: true };
+    const { message } = await refusal(answer);
+    if (answer.status !== 409 || tries === 4) throw new Stop(`${message}. The playlist "${title}" is there, but https://youtu.be/${video} isn't in it yet.`);
+    await wait(5000 * tries);
+    inside = await look();
+    if (inside.includes(video)) return { title, id, added: true };
+  }
 }
 
 /** The id in a video's address, or the id itself. */

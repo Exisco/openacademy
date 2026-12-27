@@ -162,8 +162,9 @@ describe('a grade\'s playlist', () => {
     const asked: { url: string; method?: string; body: any }[] = [];
     const result = await addToPlaylist(planId, videos, 'Mulat', 'token', (async (url: string, init: RequestInit) => {
       asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
-      return json(answers.shift()!);
-    }) as unknown as typeof fetch);
+      const answer = answers.shift()!;
+      return answer instanceof Response ? answer : json(answer);
+    }) as unknown as typeof fetch, async () => {});
     return { result, made: asked.filter(({ method }) => method === 'POST') };
   };
   const isPublic = { items: [{ status: { privacyStatus: 'public' } }] };
@@ -187,6 +188,16 @@ describe('a grade\'s playlist', () => {
     const { made } = await run(second, isPublic, { items: [], nextPageToken: 'more' }, { items: [list] }, inside('video-of-1-', 'video-of-3-'), {});
     expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
     expect((await run(third, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet.position).toBe(1);
+  });
+  it('tries again when a new playlist refuses its first video, but never adds it twice', async () => {
+    const refused = () => new Response(JSON.stringify({ error: { message: 'Requested entity already exists' } }), { status: 409 });
+    const again = await run(first, isPublic, { items: [] }, list, refused(), inside(), {});
+    expect(again.result.added).toBe(true);
+    expect(again.made).toHaveLength(3);
+    const there = await run(first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect(there.result.added).toBe(true);
+    expect(there.made).toHaveLength(2);
+    await expect(run(first, isPublic, { items: [list] }, inside(), refused(), inside(), refused(), inside(), refused(), inside(), refused())).rejects.toThrow("isn't in it yet");
   });
   it('takes a video once, and only a public one', async () => {
     const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));
