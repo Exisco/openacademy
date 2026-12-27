@@ -12,19 +12,19 @@ type Fetch = typeof fetch;
 export const pageName = 'mulatacademy';
 export const pageAddress = `https://www.facebook.com/${pageName}/`;
 
-/** What the sign-in must allow: see our Pages, read them, and post on them. */
-export const permissions = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'];
+/** What the sign-in must allow: see our Pages, read them, post on them, and comment on our own posts after reading which comments are there. */
+export const permissions = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'pages_manage_engagement', 'pages_read_user_content'];
 
 const graph = 'https://graph.facebook.com/v26.0';
 const uploads = 'https://rupload.facebook.com/video-upload/v26.0';
 
 export interface Page { id: string; name: string; token: string }
 
-async function ask(get: Fetch, path: string, token: string, body?: Record<string, string>) {
+export async function ask(get: Fetch, path: string, token: string, body?: Record<string, string> | FormData) {
   const answer = await get(path.startsWith('https:') ? path : `${graph}/${path}`, {
     method: body ? 'POST' : 'GET',
     headers: token ? { Authorization: `Bearer ${token}` } : {},
-    body: body && new URLSearchParams(body),
+    body: body instanceof FormData ? body : body && new URLSearchParams(body),
   });
   const reply = await answer.json().catch(() => ({}));
   if (answer.ok && !reply.error) return reply;
