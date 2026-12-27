@@ -345,7 +345,7 @@ Reels carry Facebook's "AI info" label, because Meta asks for it when a computer
 
 **Set it up once**, on your own computer, with the Facebook account that has full control of the Page:
 
-1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement` and `pages_read_user_content`. The last two are for the comments with links under [lesson posts](#invite-parents-with-lesson-posts). It needs no App Review, because it posts only on your own Page.
+1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement` and `pages_read_user_content`. The last two are for the comments with links under [lesson posts](#invite-parents-with-lesson-posts). It needs no App Review, because it posts only on your own Page. To add a permission later, open the app's **Use cases > Customize > Permissions and features**. The Graph API Explorer lists only what the app has.
 2. Under **App settings > Basic**, put `https://mulat.ph/privacy/` as the privacy policy, and save. Then publish the app. Until you do, only people with a role in the app see what it posts.
 3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same five permissions and choose **Generate Access Token**. Tick only the Mulat Page.
 4. Run `npm run facebook -- login` in a terminal. Paste the app's ID, its secret (from **App settings > Basic**) and the token.
