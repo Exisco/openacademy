@@ -305,7 +305,7 @@ Two workflows do this, so no computer of ours has to be on:
 5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
 6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
 
-It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
+It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
 
 Unlisted videos can't be made public from GitHub, because its sign-in may only add videos. Use `publish` on your own computer.
 

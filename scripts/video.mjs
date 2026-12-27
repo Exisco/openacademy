@@ -300,9 +300,15 @@ const commands = {
     const dryRun = flag === '--dry-run';
     const dates = readDates(read('scripts/video-dates.json'));
     const lessons = waiting(dates);
-    if (!lessons.length) return console.log('No video is waiting.');
+    // Also on a day without videos, so that a sign-in that stopped working shows before it's needed.
     const access = dryRun ? undefined : await signedIn();
-    if (access) console.log(`Channel: ${await checkChannel(access)}`);
+    if (access) {
+      console.log(`Channel: ${await checkChannel(access)}`);
+      const page = spawnSync('node', ['scripts/facebook.mjs', 'check'], { encoding: 'utf8' });
+      if (page.status !== 0) throw new Stop(`Facebook's sign-in doesn't work: ${page.stderr}`);
+      console.log(page.stdout.trim());
+    }
+    if (!lessons.length) return console.log('No video is waiting.');
     const there = access ? await channelVideos(access) : new Map();
     const problems = [], uploaded = [];
     let full = false;
