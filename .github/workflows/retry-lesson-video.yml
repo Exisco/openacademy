@@ -1,0 +1,32 @@
+name: Retry lesson video
+
+# GitHub sometimes has no free Mac, and cancels a job that has waited 15 minutes for one. This queues such jobs again,
+# for about two and a half hours. It checks out no code, and a video that failed its checks alone isn't made again.
+on:
+  workflow_run:
+    workflows: [Lesson video]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    name: Queue again
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+    steps:
+      - run: |
+          for job in $(gh api "$RUN/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "cancelled" and .steps == []) | .id'); do
+            # A newer push also cancels jobs that wait, and those must stay cancelled.
+            if gh api "repos/$GITHUB_REPOSITORY/check-runs/$job/annotations" --jq '.[].message' | grep -q 'not acquired by Runner'; then
+              gh api -X POST "$RUN/rerun-failed-jobs"
+              exit
+            fi
+          done
+          echo 'Every job got a Mac.'
