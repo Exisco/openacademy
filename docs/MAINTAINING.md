@@ -14,6 +14,7 @@
 | [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
 | [Let GitHub make and post the videos](#let-github-make-and-post-the-videos) | Both sign-ins, and admin rights on the GitHub repository |
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
+| [Invite parents with lesson posts](#invite-parents-with-lesson-posts) | The same sign-in, as a secret on GitHub |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 
 ## Run your own copy
@@ -314,7 +315,7 @@ Unlisted videos can't be made public from GitHub, because its sign-in may only a
 | Secret | What it can do | To take it back |
 | --- | --- | --- |
 | `YOUTUBE_SIGN_IN` | Add videos and thumbnails, and see the channel with its private videos. It can't change or delete a video | Remove the app from your [Google account](https://myaccount.google.com/connections). That ends the sign-in on your computer too |
-| `FACEBOOK_SIGN_IN` | Post on the Mulat Page, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
+| `FACEBOOK_SIGN_IN` | Post and comment on the Mulat Page, read its comments, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
 
 Set it up once, on the Mac that has the sign-ins:
 
@@ -344,12 +345,25 @@ Reels carry Facebook's "AI info" label, because Meta asks for it when a computer
 
 **Set it up once**, on your own computer, with the Facebook account that has full control of the Page:
 
-1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`. It needs no App Review, because it posts only on your own Page.
+1. In [Meta for Developers](https://developers.facebook.com/apps/), create an app, such as "Mulat Reels". Pick the use case for managing a Page, and add the permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement` and `pages_read_user_content`. The last two are for the comments with links under [lesson posts](#invite-parents-with-lesson-posts). It needs no App Review, because it posts only on your own Page. To add a permission later, open the app's **Use cases > Customize > Permissions and features**. The Graph API Explorer lists only what the app has.
 2. Under **App settings > Basic**, put `https://mulat.ph/privacy/` as the privacy policy, and save. Then publish the app. Until you do, only people with a role in the app see what it posts.
-3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same three permissions and choose **Generate Access Token**. Tick only the Mulat Page.
+3. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), pick the app, add the same five permissions and choose **Generate Access Token**. Tick only the Mulat Page.
 4. Run `npm run facebook -- login` in a terminal. Paste the app's ID, its secret (from **App settings > Basic**) and the token.
 
 The sign-in is saved in `~/.config/openacademy/facebook.json`, and the app's secret isn't kept. Whoever has that file can post on the Page, so keep it out of this repository, chat and email. It ends if you change your Facebook password. To take it back, remove the app under **Settings > Business integrations** on Facebook.
+
+## Invite parents with lesson posts
+
+Twice a week, a picture and a caption on our Facebook Page invite parents to help their child with a new lesson. [scripts/posts/README.md](../scripts/posts/README.md) says how to write and review one.
+
+1. A pull request adds the post's three files to `scripts/posts/`. **Merging it approves the post.**
+2. The workflow **Lesson posts** hands each new post to Facebook, which makes it public at its time. Facebook takes times from 15 minutes to 29 days ahead.
+3. After 5 PM on Mondays and Fridays, the workflow comments the lesson's address under that day's post. GitHub can be late, so this can take up to an hour or more. It never adds a second one.
+
+To change, move or cancel a scheduled post, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). A later change to the files doesn't reach Facebook. If a run failed, fix the cause and run the workflow by hand with the lesson's name. Run by hand without a name, it checks that the sign-in works and has every permission.
+
+- **Links:** the caption has none. The comment counts toward the same [8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792), which two posts a week just fill. In a month with nine Mondays and Fridays, leave one out.
+- **@followers:** Meta's API can only [mention people who commented or posted](https://developers.facebook.com/documentation/pages-api/comments-mentions), so a person has to type it on Facebook as the Page. `@everyone` is for groups.
 
 ## Record the Kindergarten voice
 

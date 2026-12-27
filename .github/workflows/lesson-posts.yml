@@ -1,0 +1,55 @@
+name: Lesson posts
+
+# Schedules the picture posts for parents that a merged pull request adds, and comments the lesson's address once each is
+# public. The merge is the approval. See "Invite parents with lesson posts" in docs/MAINTAINING.md.
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/posts/*.md']
+  # Posts go public at 5 PM in the Philippines. GitHub can start late, and running again adds no second comment.
+  schedule:
+    - cron: '7,37 9 * * 1,5'
+    - cron: '22 10,12 * * 1,5'
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: Schedule the post of this lesson, after a run that failed. Leave it empty to check the sign-in and add the comments that are due
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  posts:
+    name: Schedule posts or add links
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Holds the sign-in. Its settings give it only to runs of main.
+    environment:
+      name: lesson-videos
+      deployment: false
+    steps:
+      # Exact versions, and no npm packages: nobody else's code runs beside the sign-in.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ^22.23.4
+          package-manager-cache: false
+      # Only posts that are new in this push. Facebook keeps a post as it was scheduled, so a later change to its file
+      # does nothing, and a post that someone cancelled in Meta Business Suite stays cancelled.
+      - env:
+          FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
+          BEFORE: ${{ github.event.before }}
+          LESSON: ${{ inputs.lesson }}
+        run: |
+          if [ -n "$LESSON" ]; then node scripts/facebook.mjs schedule "$LESSON"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then node scripts/facebook.mjs check && node scripts/facebook.mjs link-comments
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then node scripts/facebook.mjs link-comments
+          else
+            new=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'scripts/posts/*.md' ':!scripts/posts/README.md' | xargs -r -n1 basename -s .md)
+            if [ -z "$new" ]; then echo 'No new post.'; else node scripts/facebook.mjs schedule $new; fi
+          fi
