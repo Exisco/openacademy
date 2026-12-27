@@ -7,16 +7,19 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { checkPage, checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
 
+  copy-for-github            Copy the saved sign-in for GitHub's secret FACEBOOK_SIGN_IN. For a Mac
+  check                      Say which Page the sign-in is for, if it still works. Posts nothing
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
   reword <lesson>...         Give Reels that Facebook already has the words that show prints
   status [<lesson>...]       Say what Facebook has now for the Reels posted from this computer
+  ready <lesson>             Succeed only if Facebook has finished working on its Reel
   show <lesson>              Show the words that the Reel would get. Posts nothing`;
 
 const folder = join(homedir(), '.config', 'openacademy');
@@ -32,6 +35,8 @@ function save(file, data) {
 }
 
 function signedIn() {
+  // GitHub gives the sign-in as a secret.
+  if (process.env.FACEBOOK_SIGN_IN) return JSON.parse(process.env.FACEBOOK_SIGN_IN);
   if (!existsSync(saved)) throw new Stop('Sign in first: npm run facebook -- login');
   return JSON.parse(readFileSync(saved, 'utf8'));
 }
@@ -84,6 +89,16 @@ const commands = {
     console.log(`Signed in to the Page "${page.name}". This is kept in ${saved}, which only you can read.`);
   },
 
+  ['copy-for-github']() {
+    const copied = spawnSync('pbcopy', { input: JSON.stringify(signedIn()) });
+    if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac.');
+    console.log('The sign-in is on your clipboard. Paste it as the secret FACEBOOK_SIGN_IN on GitHub, then copy something else.');
+  },
+
+  async check() {
+    console.log(`Page: ${await checkPage(signedIn())}`);
+  },
+
   async post(id, ...files) {
     const flag = files.indexOf('--at');
     const at = flag < 0 ? undefined : publishTime(files.splice(flag, 2)[1] ?? '');
@@ -120,6 +135,11 @@ const commands = {
     if (!wanted.length) throw new Stop('No Reel was posted from this computer yet.');
     const page = signedIn();
     for (const id of wanted) console.log(`${id}  ${reels[id] ? await reelStatus(reels[id].id, page) : 'has no Reel from this computer'}`);
+  },
+
+  async ready(id) {
+    const reel = readReels()[id];
+    if (!reel || !(await reelReady(reel.id, signedIn()))) throw new Stop('Not finished yet.');
   },
 
   show(id) {

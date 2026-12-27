@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, subjectOrder, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
 import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -155,25 +155,32 @@ describe('a scheduled video', () => {
   });
 });
 
-describe('a subject\'s playlist', () => {
-  const [first, second, third] = subjectOrder('mathematics');
+describe('a grade\'s playlist', () => {
+  const [first, second, third] = gradeOrder('grade-1');
   const videos = new Map([[first, 'video-of-1-'], [second, 'video-of-2-'], [third, 'video-of-3-']]);
   const run = async (planId: string, ...answers: object[]) => {
     const asked: { url: string; method?: string; body: any }[] = [];
     const result = await addToPlaylist(planId, videos, 'Mulat', 'token', (async (url: string, init: RequestInit) => {
       asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
-      return json(answers.shift()!);
-    }) as unknown as typeof fetch);
+      const answer = answers.shift()!;
+      return answer instanceof Response ? answer : json(answer);
+    }) as unknown as typeof fetch, async () => {});
     return { result, made: asked.filter(({ method }) => method === 'POST') };
   };
   const isPublic = { items: [{ status: { privacyStatus: 'public' } }] };
-  const list = { id: 'list', snippet: { title: 'Mathematics | Mulat' } };
+  const list = { id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } };
   const inside = (...ids: string[]) => ({ items: ids.map((videoId) => ({ snippet: { resourceId: { videoId } } })) });
+  it('holds every lesson of the grade, one subject after another', () => {
+    const order = gradeOrder('grade-1').map((id) => plannedLessons.find((plan) => plan.id === id)!);
+    expect(order).toHaveLength(plannedLessons.filter((plan) => plan.level === 'grade-1').length);
+    const changes = order.filter((plan, i) => plan.subject !== order[i - 1]?.subject);
+    expect(changes).toHaveLength(new Set(order.map((plan) => plan.subject)).size);
+  });
   it('is made for the first video', async () => {
     const { result, made } = await run(first, isPublic, { items: [] }, list, {});
-    expect(result).toEqual({ title: 'Mathematics | Mulat', id: 'list', added: true });
+    expect(result).toEqual({ title: 'Grade 1 lessons | Mulat', id: 'list', added: true });
     expect(made.map(({ body }) => body)).toEqual([
-      { snippet: { title: 'Mathematics | Mulat' }, status: { privacyStatus: 'public' } },
+      { snippet: { title: 'Grade 1 lessons | Mulat' }, status: { privacyStatus: 'public' } },
       { snippet: { playlistId: 'list', position: 0, resourceId: { kind: 'youtube#video', videoId: 'video-of-1-' } } },
     ]);
   });
@@ -181,6 +188,16 @@ describe('a subject\'s playlist', () => {
     const { made } = await run(second, isPublic, { items: [], nextPageToken: 'more' }, { items: [list] }, inside('video-of-1-', 'video-of-3-'), {});
     expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
     expect((await run(third, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet.position).toBe(1);
+  });
+  it('tries again when a new playlist refuses its first video, but never adds it twice', async () => {
+    const refused = () => new Response(JSON.stringify({ error: { message: 'Requested entity already exists' } }), { status: 409 });
+    const again = await run(first, isPublic, { items: [] }, list, refused(), inside(), {});
+    expect(again.result.added).toBe(true);
+    expect(again.made).toHaveLength(3);
+    const there = await run(first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect(there.result.added).toBe(true);
+    expect(there.made).toHaveLength(2);
+    await expect(run(first, isPublic, { items: [list] }, inside(), refused(), inside(), refused(), inside(), refused(), inside(), refused())).rejects.toThrow("isn't in it yet");
   });
   it('takes a video once, and only a public one', async () => {
     const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));

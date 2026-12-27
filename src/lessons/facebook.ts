@@ -109,6 +109,17 @@ export async function rewordReel(id: string, description: string, page: Page, ge
   if (success !== true) throw new Stop('Facebook didn\'t confirm the new words. Look at the Reel before you try again.');
 }
 
+/** Makes sure that the sign-in still works, and gives the Page's name. */
+export async function checkPage(page: Page, get: Fetch = fetch): Promise<string> {
+  return (await ask(get, `${page.id}?fields=name`, page.token)).name;
+}
+
+/** Whether Facebook has the whole Reel and has finished working on it. */
+export async function reelReady(id: string, page: Page, get: Fetch = fetch): Promise<boolean> {
+  const { status } = await ask(get, `${id}?fields=status`, page.token);
+  return status?.uploading_phase?.status === 'complete' && status?.processing_phase?.status === 'complete';
+}
+
 /** What Facebook says about a Reel now, in one line. */
 export async function reelStatus(id: string, page: Page, get: Fetch = fetch): Promise<string> {
   const { status, permalink_url: link } = await ask(get, `${id}?fields=status,permalink_url`, page.token);
