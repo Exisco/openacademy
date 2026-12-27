@@ -38,7 +38,7 @@ describe('the posts in scripts/posts', () => {
 it('refuses a caption with a link or a mention, a wrong day and missing parts', () => {
   expect(() => readPost('ang-bibe-ni-abe', text(undefined, 'mulat.ph'))).toThrow('web address');
   expect(() => readPost('ang-bibe-ni-abe', text(undefined, 'Hi @followers'))).toThrow('followers');
-  expect(() => readPost('ang-bibe-ni-abe', text('2027-01-05T17:00'))).toThrow('Monday or Friday');
+  expect(() => readPost('ang-bibe-ni-abe', text('2027-01-05T17:00'))).toThrow('Monday, Wednesday or Friday');
   expect(() => readPost('ang-bibe-ni-abe', 'Nasaan si Bibo?')).toThrow('needs');
   expect(() => readPost('no-such-lesson', text())).toThrow();
 });

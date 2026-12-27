@@ -21,15 +21,15 @@ export function readPost(id: string, text: string): LessonPost {
   const alt = field('alt');
   if (!given || !alt || !caption.trim()) throw new Stop(`The post for ${id} needs "at:" and "alt:" between lines of ---, and then a caption.`);
   const at = publishTime(given, new Date(0));
-  if (![1, 5].includes(new Date(`${given.slice(0, 10)}T00:00:00Z`).getUTCDay())) throw new Stop(`The post for ${id} isn't on a Monday or Friday.`);
-  // Facebook limits how many posts and comments with links a Page gets each month, so only the comment has one.
+  if (![1, 3, 5].includes(new Date(`${given.slice(0, 10)}T00:00:00Z`).getUTCDay())) throw new Stop(`The post for ${id} isn't on a Monday, Wednesday or Friday.`);
+  // Facebook may limit how many posts and comments with links a Page gets each month, so only the comment has one.
   if (/https?:|www\.|\.ph\b/i.test(caption)) throw new Stop(`The caption for ${id} holds a web address. The picture and the comment have it.`);
   // It can't be sent as a mention, and would show as plain letters.
   if (/@(followers|everyone|highlight)/i.test(caption)) throw new Stop(`The caption for ${id} mentions followers, which only a person can do on Facebook.`);
   return { id, at, alt, caption: caption.trim() };
 }
 
-export const linkComment = (id: string) => `Narito ang buong aralin, libre at walang account na kailangan: ${siteAddress}/lessons/${getPlannedLesson(id).id}/`;
+export const linkComment = (id: string) => `Ready to try it with your child? 💚 Here's the full lesson, free and with no account needed: ${siteAddress}/lessons/${getPlannedLesson(id).id}/`;
 
 const minute = 60_000;
 const plain = (text = '') => text.replace(/\s+/g, ' ').trim();
