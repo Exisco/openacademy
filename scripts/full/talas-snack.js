@@ -74,3 +74,4 @@ lesson({
     ['to find out what comes next!', during(0, .7, label('Read the story!', 930, 250, 'yellow', 50))],
   ],
 });
+// Trial
