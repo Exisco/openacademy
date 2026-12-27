@@ -30,7 +30,7 @@ Mang Isko wants to raise tilapia behind his house. He has land and a shovel. Is 
 
 **2. The water**
 
-- **A clean supply all year**, such as a spring or a clean stream. Rain alone can stop for months.
+- **A clean supply all year**, such as a spring or a clean stream. Rain alone isn't enough, because it can stop for months.
 - **Enough oxygen.** Fish that gasp at the surface in the early morning may need more oxygen.
 - **The right temperature and salinity.** *Salinity* is how much salt is in the water. Tilapia like warm fresh water. *Bangus*, or milkfish, can live in salty water.
 
@@ -47,7 +47,7 @@ Too many fish use up the oxygen and make the water dirty.
 
 **4. The farmer**
 
-The farmer needs to know how to feed the fish, watch the water, keep records, and ask for help. The city or municipal agriculture office and the Bureau of Fisheries and Aquatic Resources (BFAR) teach farmers.
+The farmer needs to know how to feed the fish, watch the water, and ask for help. Records of feeding, costs and harvest help the farmer plan better. The city or municipal agriculture office and the Bureau of Fisheries and Aquatic Resources (BFAR) teach farmers.
 
 **Two easy soil tests**
 

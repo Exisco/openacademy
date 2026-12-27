@@ -30,7 +30,7 @@ Put 20 bottle caps in a line. Each cap is one child in the jeepney line. Choose 
 2. Touch the next one. Say "second".
 3. Go on until the last cap. Say "twentieth".
 
-Now turn over the 5th cap. How many caps are before it? Count them. There are 4.
+Now push the 5th cap a little out of the line. How many caps are before it? Count them. There are 4.
 
 ### 2. Draw it
 
@@ -149,7 +149,7 @@ If every answer is right, go on to the next lesson. If one is different, go back
 **Your turn!**
 
 1. 5 caps
-2. The second shape from the left has color.
+2. The second shape from the left is colored.
 3. 9th, 2nd, 20th
 4. fifth, twelfth, eighteenth
 5. 16th
@@ -162,7 +162,7 @@ If every answer is right, go on to the next lesson. If one is different, go back
 
 ## Note for the parent or facilitator
 
-Use ordinal numbers during the day: "You are 1st to wash your hands." "Get the 3rd plate." Always agree on where the line starts.
+Use ordinal numbers during the day: "You are the 1st to wash your hands." "Get the 3rd plate." Always agree on where the line starts.
 
 Children often mix up "4 stones" and "the 4th stone". Ask, "How many? Or which one?" The spelling of twelfth, eighth and ninth is hard, so help with it.
 

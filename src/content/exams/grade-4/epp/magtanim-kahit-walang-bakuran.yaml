@@ -33,7 +33,7 @@ concepts:
         choices: ["bukas na payong", "basang papel", "malinis na timba"]
         answer: "malinis na timba"
         why: "Kasya sa timba ang lupa at halaman."
-      - ask: "May sampung boteng may lupa at petsay na magkakapatong ang hilera sa pader. Aling dalawang paraan ang magkasama rito?"
+      - ask: "Sampung bote ang nakakabit sa pader, mula ibaba hanggang itaas. May lupa at petsay ang bawat bote. Aling dalawang paraan ang magkasama rito?"
         level: hard
         choices: ["aquaponics at dish", "container at vertical", "aeroponics at container"]
         answer: "container at vertical"
@@ -142,10 +142,10 @@ concepts:
         choices: ["aeroponics na may de-kuryenteng ispray", "hydroponics na may bomba", "container gardening na may lupa"]
         answer: "container gardening na may lupa"
         why: "Hindi umaasa sa kuryente ang pasong may lupa."
-      - ask: "May tubig na naiipon sa sapin ng mga paso ni Lola. Bakit ito itinatapon?"
+      - ask: "Dumami ang lamok sa balkonahe ni Lola mula nang maglagay siya ng mga pasong may sapin. Ano ang una niyang dapat tingnan?"
         level: hard
-        choices: ["Baka pamugaran ito ng lamok.", "Nagiging isda ito.", "Sumisipsip ito ng araw."]
-        answer: "Baka pamugaran ito ng lamok."
+        choices: ["kung may naipong tubig sa mga sapin", "kung mabigat ang mga paso", "kung berde ang mga dahon"]
+        answer: "kung may naipong tubig sa mga sapin"
         why: "Nangingitlog ang lamok sa naiipong tubig."
       - ask: "Mahina ang pader sa bahay ni Carla, pero may maaraw na sahig. Alin ang bagay?"
         level: hard

@@ -75,7 +75,7 @@ concepts:
         choices: ["watawat", "wika", "balita"]
         answer: "watawat"
         why: "Nasa watawat ng Pilipinas ang araw at tatlong bituin."
-      - ask: "Ano ang tawag sa mga taong kabilang sa isang bansa?"
+      - ask: "Ano ang tawag sa taong kabilang sa isang bansa?"
         level: easy
         choices: ["mamamayan", "wika", "watawat"]
         answer: "mamamayan"

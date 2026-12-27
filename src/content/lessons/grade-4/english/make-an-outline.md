@@ -163,7 +163,7 @@ Read the text. Then make an outline.
 
 Ask your child to tell you about the text without looking at it, using only the outline. If they can do it, the outline works.
 
-Many children copy whole sentences. Say, "Use only four or five words." It is fine to talk about the text in the language you use at home.
+Many children copy whole sentences. Say, "Use only a few words. Keep who or what it is about, and what happens." It is fine to talk about the text in the language you use at home.
 
 This lesson teaches one part of a wide competency: making an outline of a text that ends with its main idea. Other lessons cover the author's purpose, conclusions and summaries.
 

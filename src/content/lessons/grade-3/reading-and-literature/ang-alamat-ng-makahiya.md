@@ -90,7 +90,7 @@ Isipin kung sino ang nagsasalita at kung ano ang nangyayari.
 
 **Paano babasahin ang "Huwag kang gagalaw"?**
 
-Gabi na, at nagtatago sila. Ayaw ni Nanay na may makarinig.
+Gabi na, at itinatago ni Nanay si Maria. Ayaw niyang may makarinig.
 
 Basahin ito nang **pabulong at seryoso**.
 

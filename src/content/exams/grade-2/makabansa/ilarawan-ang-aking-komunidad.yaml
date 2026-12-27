@@ -38,7 +38,7 @@ concepts:
         choices: ["palengke", "paaralan", "ilog"]
         answer: "ilog"
         why: "Nasa isang gilid ang ilog, at nasa kabila ang bundok."
-      - ask: "Bangka lang ang masasakyan papunta sa komunidad ni Lito. Nasaan ito, malamang?"
+      - ask: "Bangka lang ang masasakyan papunta sa komunidad ni Lito. Saan kaya ito matatagpuan?"
         level: hard
         choices: ["sa gitna ng malaking lungsod", "sa tuktok ng gusali", "sa isang pulo"]
         answer: "sa isang pulo"
@@ -48,7 +48,7 @@ concepts:
         choices: ["Nasa bayan ng San Isidro ito, katabi ng ilog.", "Doon lang iyon sa amin.", "Maganda roon."]
         answer: "Nasa bayan ng San Isidro ito, katabi ng ilog."
         why: "Sinabi nito ang bayan at ang katabi."
-      - ask: "\"Nasa hilera ang tatlong barangay: Uno, Dos, Tres.\" Aling barangay ang nasa gitna?"
+      - ask: "\"Magkakahilera ang tatlong barangay: Uno, Dos, Tres.\" Aling barangay ang nasa gitna?"
         level: hard
         choices: ["Uno", "Dos", "Tres"]
         answer: "Dos"
@@ -157,8 +157,8 @@ concepts:
         choices: ["Mas mataas ang lawa kaysa sa bundok.", "Napaliligiran ng lupa ang lawa, at umaagos ang ilog.", "Lupa ang lawa, at tubig ang ilog."]
         answer: "Napaliligiran ng lupa ang lawa, at umaagos ang ilog."
         why: "Mahaba at umaagos ang ilog. Nasa isang lugar ang tubig ng lawa."
-      - ask: "\"Nasa tabi kami ng dagat. Maliit ang barangay namin. May burol sa likod.\" Aling bahagi ang nagsasabi ng **laki**?"
+      - ask: "\"Nasa tabi kami ng dagat. Maliit ang barangay namin. May burol sa likod.\" Ano ang anyong tubig at anyong lupa sa paglalarawang ito?"
         level: hard
-        choices: ["Maliit ang barangay namin.", "Nasa tabi kami ng dagat.", "May burol sa likod."]
-        answer: "Maliit ang barangay namin."
-        why: "Sinasabi ng maliit kung gaano kalaki ang lugar."
+        choices: ["dagat at burol", "barangay at burol", "dagat at barangay"]
+        answer: "dagat at burol"
+        why: "Anyong tubig ang dagat, at anyong lupa ang burol."

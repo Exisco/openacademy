@@ -80,7 +80,7 @@ Join it to something she already does:
 
 **After I wash the dishes at night, I will draw for 10 minutes.**
 
-Now she knows when, what and how long.
+Now she knows when, what and how long. If she misses a day, she can start again the next day.
 
 ### Example 3
 
@@ -128,7 +128,7 @@ The contest judged **one song on one day**. It didn't judge her worth as a perso
 2. The plan should say when, what and how long.
 3. Example: "I'm done. Would anyone like some help?"
 4. Example: "What do people often ask you to help with?"
-5. Answers differ. It should help or bring joy, and your child should feel ready for it.
+5. Answers differ. It should help someone or bring joy, and you should feel ready for it.
 
 **Check yourself**
 

@@ -150,11 +150,11 @@ concepts:
         choices: ["11th", "11st", "13rd"]
         answer: "11th"
         why: "From 4th to 20th, every short form ends in th."
-      - ask: "The prize is for the **eighteenth** child. Which card does the child hold?"
+      - ask: "The prize is for the child just before the **nineteenth** child. Which card does that child hold?"
         level: hard
-        choices: ["8th", "80th", "18th"]
+        choices: ["20th", "19th", "18th"]
         answer: "18th"
-        why: "Eighteenth is 18 with th."
+        why: "Nineteenth is 19th, and the place before it is 18th."
       - ask: "Which one tells the **place** of a child, and not how many children?"
         level: hard
         choices: ["17 children", "7 children", "the 7th child"]

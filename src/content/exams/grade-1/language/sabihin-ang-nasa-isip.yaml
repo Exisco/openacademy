@@ -89,7 +89,7 @@ concepts:
         level: hard
         choices: ["gamot", "pareho lang", "kendi"]
         answer: "gamot"
-        why: "Kailangan ang gamot kapag may lagnat. Gusto lang ang kendi."
+        why: "Kailangan ang gamot kapag may sakit, at nakatatanda lang ang nagbibigay nito. Gusto lang ang kendi."
       - ask: "Gusto ni Ben ang pula. Gusto ni Lea ang asul. Ano ang magandang sabihin ni Ben?"
         level: hard
         choices: ["\"Mali ang gusto mo.\"", "\"Ayos lang na magkaiba tayo ng gusto.\"", "\"Hindi na tayo magkaibigan.\""]

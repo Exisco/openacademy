@@ -222,11 +222,11 @@ concepts:
         choices: ["7:45", "8:15", "8:45"]
         answer: "7:45"
         why: "Quarter to 8 is before 8, so the hour is still 7."
-      - ask: "The clock says 1:15. Ben wants to tell Nanay the time. What does he say?"
+      - ask: "The clock says 1:45. Ben wants to tell Nanay the time. What does he say?"
         level: hard
-        choices: ["quarter to 1", "quarter past 1", "half past 1"]
-        answer: "quarter past 1"
-        why: "15 minutes after 1 is quarter past 1."
+        choices: ["quarter to 1", "quarter to 2", "quarter past 1"]
+        answer: "quarter to 2"
+        why: "At 1:45, there are 15 more minutes until 2 o'clock."
       - ask: "Which two mean the **same** time?"
         level: hard
         choices: ["7:45 and quarter past 7", "7:15 and quarter to 7", "7:30 and half past 7"]

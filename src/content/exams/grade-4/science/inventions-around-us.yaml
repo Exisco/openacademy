@@ -44,11 +44,11 @@ concepts:
       - ask: |
           > Aling Sita ties a hammock (duyan) between two coconut trees. The wind blows from the sea, and she rests in the hammock after lunch.
 
-          Which one did people **make**?
+          Which one did people make, and what problem does it solve?
         level: hard
-        choices: ["the wind", "the sea", "the hammock"]
-        answer: "the hammock"
-        why: "The wind and the sea are part of nature."
+        choices: ["the wind, because it keeps her cool", "the sea, because it is near her home", "the hammock, because it gives her a place to rest"]
+        answer: "the hammock, because it gives her a place to rest"
+        why: "People make hammocks. The wind and the sea are part of nature."
       - ask: "Dan says, \"A calamansi is an invention because it is useful.\" What is the best answer?"
         level: hard
         choices: ["No, because it is small.", "It is useful, but it grows in nature. People didn't invent it.", "Yes, everything useful is an invention."]

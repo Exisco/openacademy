@@ -37,7 +37,7 @@ Try three more sounds with a grown-up: /f/ as in **fan**, /v/ as in **van**, and
 **Two words to know by sight**
 
 - **the**: put your tongue softly between your teeth to start. Listen to a grown-up or the Listen button say **the**. Then say it too.
-- **a**: say it short, as in *a hat*.
+- **a**: say it quickly and softly, like "uh", as in *a hat*. It doesn't sound like the a in *cat*.
 
 You are ready! Point to each word as you read.
 

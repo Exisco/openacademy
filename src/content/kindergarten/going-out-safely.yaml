@@ -4,7 +4,7 @@ materials:
   fil: Apat na tsinelas o aklat, at lugar na malalakaran sa loob ng bahay
 about:
   en: Hold hands, stop, look and listen, then cross a pretend road at home.
-  fil: Humawak ng kamay, huminto, tumingin at makinig, saka tumawid sa kunwaring kalsada sa bahay.
+  fil: Maghawak-kamay, huminto, tumingin at makinig, saka tumawid sa kunwaring kalsada sa bahay.
 screens:
   - kind: cover
     scene: "road: crossing 50, hand-in-hand 50 2"
@@ -53,8 +53,8 @@ screens:
       - "*Makikinig* tayo."
       - Bip, bip! Maghihintay tayo.
     tip:
-      en: "Close your eyes for a moment. Ask: “What can you hear?”"
-      fil: "Pumikit sandali. Itanong: “Ano ang naririnig mo?”"
+      en: "Keep your eyes open and be very quiet. Ask: “What can you hear?”"
+      fil: "Manatiling nakadilat at tumahimik sandali. Itanong: “Ano ang naririnig mo?”"
   - kind: look
     scene: "road: crossing 50, hand-in-hand 50 2"
     en:

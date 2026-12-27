@@ -33,8 +33,10 @@ Basahin ang sulat ni Karlo. Pansinin ang mga salitang makapal ang sulat.
 | ako | kapag ikaw ang nagsasalita | **Ako** si Karlo. |
 | ko | para sa bagay na iyo, kasunod ng pangalan nito | lapis **ko** |
 | akin, aking | para sa bagay na iyo: **aking** kung kasunod agad ang pangalan ng bagay, **akin** kung hindi | Sa **akin** ito. Ito ang **aking** lapis. |
-| kami, namin | ako at ang iba, **hindi** kasama ang kausap | Aalis na **kami**. Paalam! |
-| tayo, natin | ako, ang iba, at **kasama** ang kausap | Halika, maglaro **tayo**! |
+| kami, namin | ako at ang iba, **hindi** kasama ang kausap | Aalis na **kami**. Ito ang bahay **namin**. |
+| tayo, natin | ako, ang iba, at **kasama** ang kausap | Halika, maglaro **tayo**! Mahal natin ang bansa **natin**. |
+
+Gamitin ang **namin** at **natin** kasunod ng pangalan ng bagay na pag-aari, tulad ng **ko**.
 
 **Mga salita tungkol sa bansa**
 
@@ -45,7 +47,7 @@ Basahin ang sulat ni Karlo. Pansinin ang mga salitang makapal ang sulat.
 | Pilipino | tawag sa tao |
 | Filipino | tawag sa wika |
 | watawat | sagisag ng bansa, may araw at tatlong bituin |
-| mamamayan | mga taong kabilang sa bansa |
+| mamamayan | taong kabilang sa isang bansa; **mga mamamayan** kung marami |
 
 **Mga salita kapag may nangyayari sa bansa**
 
@@ -91,7 +93,7 @@ Sa balita natin nalalaman ang nangyayari. Ang sagot ay **balita**.
 
 **Gamitin ang salitang *mamamayan* sa pangungusap.**
 
-Isipin: mga taong kabilang sa bansa. Ano ang ginagawa nila?
+Isipin: taong kabilang sa bansa. Ano ang ginagawa niya?
 
 "Tumutulong ang mga **mamamayan** sa paglilinis ng ilog."
 

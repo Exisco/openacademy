@@ -104,8 +104,8 @@ const shortHair = (color: string) => `<path d="M-13-69C-16-88 16-88 13-69 9-77-6
 const friar = (look: string) =>
   `<path d="M-12-56H12L20 0h-40z" fill="${DARK_BROWN}"/>${limb('M-11-52l-6 18', DARK_BROWN, 6)}${limb('M11-52l9 14', DARK_BROWN, 6)}${line('M-14-30h28M4-30v20', 2.4)}<path d="M-13-58q13 9 26 0l-3 9h-20z" fill="${BROWN}"/><circle cx="0" cy="-69" r="13" fill="${SKIN}"/><path d="M-13-68c-2-4-1-8 2-10l2 6zM13-68c2-4 1-8-2-10l-2 6z" fill="${GRAY}"/>${dots([-4, -68], [5, -68])}${look}`;
 /** A woman and a child who hold hands. The first line is the child's free arm. */
-const handInHand = (arm: string, look = smile) =>
-  `${move(-17, 0, `${womanBody}${limb('M-9-50l-7 18', SKIN, 4)}${womanHead}`)}${move(17, 0, child(limb(arm, SKIN, 4), look))}${limb('M-8-50L0-33 8-33', SKIN, 4)}`;
+const handInHand = (arm: string) =>
+  `${move(-17, 0, `${womanBody}${limb('M-9-50l-7 18', SKIN, 4)}${womanHead}`)}${move(17, 0, child(limb(arm, SKIN, 4), smile))}${limb('M-8-50L0-33 8-33', SKIN, 4)}`;
 
 /** Each one stands on 0, 0 and faces right. Names are for screen readers. */
 const cast = {
@@ -218,7 +218,7 @@ const cast = {
   'makahiya-closed': { en: 'a makahiya plant with folded leaves', fil: 'isang makahiya na nakatiklop ang mga dahon', art: makahiya(false) },
   'hand-in-hand': { en: 'a grown-up and a child holding hands', fil: 'isang nakatatanda at isang batang magkahawak-kamay', art: handInHand('M9-33l7 13') },
   'hand-in-hand-looking': { en: 'a child holding a grown-up’s hand and looking far away', fil: 'isang batang nakahawak sa kamay ng nakatatanda at tumatanaw sa malayo', art: handInHand('M9-33l12-8-8-9') },
-  'hand-in-hand-listening': { en: 'a child holding a grown-up’s hand, with the other hand to one ear', fil: 'isang batang nakahawak sa kamay ng nakatatanda, nasa tainga ang isang kamay', art: handInHand('M9-33l13-3-5-11', calm) },
+  'hand-in-hand-listening': { en: 'a child holding a grown-up’s hand, with the other hand to one ear', fil: 'isang batang nakahawak sa kamay ng nakatatanda, nasa tainga ang isang kamay', art: handInHand('M9-33l13-3-5-11') },
   crossing: { en: 'a pedestrian lane', fil: 'isang tawiran', art: `<g fill="#fff" stroke="none">${[-50, -30, -10, 10, 30].map((x) => `<path d="M${x}-15h12l3 30h-12z"/>`).join('')}</g>` },
 } as const;
 

@@ -182,7 +182,7 @@ concepts:
         choices: ["Topic: Kangkong. Main idea: Kangkong is easy to grow.", "Topic: Stems. Main idea: It needs only a little space.", "Topic: Space. Main idea: Kangkong grows quickly."]
         answer: "Topic: Kangkong. Main idea: Kangkong is easy to grow."
         why: "All the details explain why kangkong is easy to grow."
-      - ask: "Ben's outline has a topic and a main idea, but no details. What is missing?"
+      - ask: "Ben's outline has a topic and a main idea, and he says it is done. The text also has four facts. What must he add?"
         level: hard
         choices: ["the name of the text's writer", "a longer topic", "the facts that support the main idea"]
         answer: "the facts that support the main idea"

@@ -52,7 +52,7 @@ Ang **alternatibong paraan ng paghahalaman** ay pagtatanim na iba sa karaniwang 
 - Makitid ang lugar pero may matibay na pader? Bagay ang **vertical gardening**.
 - Gusto mo ng gulay at isda, at may malaking lalagyan at laging may kuryente para sa bomba ng tubig (makinang nagpapaakyat ng tubig)? Bagay ang **aquaponics**.
 
-**Para ligtas:** Matanda ang magbubutas at magkakabit ng mga lalagyan. Gumamit ng lalagyang ginamit sa pagkain o tubig, hindi sa pintura o kemikal. Itapon ang tubig na naiipon sa sapin, dahil pinamumugaran ito ng lamok.
+**Para ligtas:** Matanda ang magbubutas at magkakabit ng mga lalagyan. Huwag hawakan ang matalas na gilid ng lata. Maghugas ng kamay gamit ang sabon pagkatapos humawak ng lupa. Gumamit ng lalagyang ginamit sa pagkain o tubig, hindi sa pintura o kemikal. Itapon ang tubig na naiipon sa sapin, dahil pinamumugaran ito ng lamok.
 
 Puwedeng magsama ang dalawang paraan. Kapag nakasabit sa pader ang mga boteng may lupa at halaman, container ito at vertical din.
 
@@ -134,6 +134,6 @@ Tingnan ang ugat. Sa **aeroponics**, nasa **hangin** ang mga ugat at iniisprayan
 
 Puwedeng gawin sa dalawang araw ang aralin. Hindi kailangang bumili ng gamit. Puwedeng magtanim ng kangkong, sibuyas o petsay sa lumang lalagyang **ginamit sa pagkain o tubig**. Huwag gamitin ang lalagyan ng kemikal, pintura o langis ng makina.
 
-Matanda ang magbubutas ng lalagyan at magkakabit ng anumang isasabit. Hindi dapat umakyat o dumungaw ang bata sa rehas. Magtapon ng tubig na naiipon sa mga sapin at lalagyan para hindi pamugaran ng lamok. Takpan ang mga timba o tangke at ilayo sa maliliit na bata. Matanda rin ang hahawak ng bombang de-kuryente. Maghugas ng kamay pagkatapos humawak ng lupa.
+Matanda ang magbubutas ng lalagyan at magkakabit ng anumang isasabit. Hindi dapat umakyat o dumungaw ang bata sa rehas. Itapon ang tubig na naiipon sa mga sapin at lalagyan para hindi ito pamugaran ng lamok. Takpan ang mga timba o tangke at ilayo sa maliliit na bata. Matanda rin ang hahawak ng bombang de-kuryente. Maghugas ng kamay pagkatapos humawak ng lupa.
 
 Kathang-isip ang mga tauhan. Ang mga paraan dito ay nasa gabay ng DepEd para sa Grade 4 EPP.

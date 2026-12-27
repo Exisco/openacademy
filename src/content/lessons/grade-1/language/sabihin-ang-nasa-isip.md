@@ -18,7 +18,7 @@ Marunong ka nang bumati. Ano ang sinasabi mo kapag masaya ka?
 
 ## Explanation
 
-May nasa isip at puso ang bawat tao. Hindi ito nakikita ng iba. **Malalaman nila kapag sinabi natin.**
+May nasa isip at puso ang bawat tao. Hindi ito laging nakikita ng iba. **Malalaman nila kapag sinabi natin.**
 
 Tingnan si Mila. May apat siyang sinabi.
 
@@ -34,7 +34,7 @@ Tingnan si Mila. May apat siyang sinabi.
 
 "**Kailangan ko po ng** tubig."
 
-Ang **kailangan** ay dapat mayroon tayo, tulad ng tubig at gamot. Ang **gusto** ay nagpapasaya sa atin, pero puwedeng wala.
+Ang **kailangan** ay bagay na dapat mayroon tayo, tulad ng tubig at pagkain. Ang **gusto** ay bagay na nagpapasaya sa atin, pero ayos lang kahit wala.
 
 **4. Ang ideya ko**
 
@@ -115,7 +115,7 @@ Sabihin nang malakas sa kasama mo.
 
 ## Self-check
 
-1. Ano ang idadagdag mo para malaman nila kung bakit: "Natatakot ako ___ ..."?
+1. Anong salita ang ilalagay sa patlang para masabi kung bakit? "Natatakot ako ___ madilim."
 2. Ayaw ng kaibigan mo sa larong gusto mo. Ano ang puwede mong sabihin?
 3. Tumayo ka at sabihin sa kasama mo ang isang gusto mo at isang nararamdaman mo.
 

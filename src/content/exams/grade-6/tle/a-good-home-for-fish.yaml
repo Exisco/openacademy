@@ -50,8 +50,8 @@ concepts:
         why: "The soil is equal, so the flood decides."
       - ask: "Mang Isko put the drain on the high side of the slope. What will happen when he empties the pond?"
         level: hard
-        choices: ["Much of the water and fish will stay in the low side.", "The soil will turn salty.", "All the water will leave quickly."]
-        answer: "Much of the water and fish will stay in the low side."
+        choices: ["Much of the water and fish will stay on the low side.", "The soil will turn salty.", "All the water will leave quickly."]
+        answer: "Much of the water and fish will stay on the low side."
         why: "Water flows down, so the drain belongs on the low side."
       - ask: "A site has clay soil, clean water and a gentle slope, but no way to empty the pond. Which problem will come up at harvest?"
         level: hard

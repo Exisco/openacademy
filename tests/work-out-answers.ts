@@ -535,6 +535,7 @@ const solvers: Record<string, Solver> = {
       if (/In what place/.test(ask)) return short(row.indexOf(bold) + 1);
       return row[number - (/just \*\*after/.test(ask) ? 0 : 1)];
     }
+    if (/just before the \*\*/.test(ask)) return short(inOrder.indexOf(bold) - 1);
     if (/How do we read his place/.test(ask)) return inOrder[number + 1];
     if (inOrder.includes(bold)) return short(inOrder.indexOf(bold));
     if (/How do we read/.test(ask)) return inOrder[number];
@@ -585,6 +586,7 @@ const solvers: Record<string, Solver> = {
   'sam-and-the-cat': (ask, choices) => {
     const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
     const [word] = boldWords(ask);
+    if (/\*\*rhymes\*\* with it/.test(ask)) return pick(choices, (c) => c.slice(1) === sounds.slice(1).join(''));
     if (/Put the sounds together|has the sounds/.test(ask)) return sounds.join('');
     if (/same \*\*middle/.test(ask)) return pick(choices, (c) => c[1] === boldWords(ask)[1][1]);
     if (/does \*\*not\*\* have the short a/.test(ask)) return pick(choices, (c) => !c.includes('a'));

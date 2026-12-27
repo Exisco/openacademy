@@ -75,7 +75,7 @@ People made the **flashlight**, using what they know about electricity and light
 
 > Mang Tino, a neighbor, says, "Our well is deep. We pulled up water with a pail and a rope. It took all morning. With the pump, the water comes up fast."
 
-What was hard before? Pulling up water took a long time and much strength.
+What was hard before? Pulling up water took a long time and a lot of strength.
 
 The pump solves this problem: **getting water from deep underground is hard work.**
 

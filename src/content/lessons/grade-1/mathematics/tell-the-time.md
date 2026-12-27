@@ -172,6 +172,14 @@ clock 4:30
 clock 12:15
 ```
 
+6.
+
+```picture
+clock 8:45
+```
+
+7. Write the time: quarter to 3.
+
 ## Self-check
 
 1. Which hand tells the hour?
@@ -193,6 +201,8 @@ If every answer is right, go on to the next lesson. If one is different, make th
 3. Long stick on 3, short stick a little past 7
 4. 4:30
 5. 12:15
+6. 8:45
+7. 2:45
 
 **Can you do it?**
 
@@ -202,7 +212,7 @@ If every answer is right, go on to the next lesson. If one is different, make th
 
 ## Note for the parent or facilitator
 
-**Plan for two days.** On day 1, make the clock and learn the hour and half hour. On day 2, learn the quarter hours. Read the lesson aloud with your child. Point to a real clock with hands if you have one: "It is half past 6. Time to eat!" If you don't, the paper clock is enough.
+**Plan for two days, about 25 minutes each day.** On day 1, make the clock and learn the hour and half hour. On day 2, learn the quarter hours. Read the lesson aloud with your child. Point to a real clock with hands if you have one: "It is half past 6. Time to eat!" If you don't, the paper clock is enough.
 
 Most mistakes come from mixing up the hands, or from saying the next hour at 45 minutes. Ask, "Which number did the short hand pass?"
 

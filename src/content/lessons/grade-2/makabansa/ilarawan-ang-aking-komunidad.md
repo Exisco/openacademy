@@ -103,7 +103,7 @@ Gawa ng tao ang palengke. Ang palatandaang heograpikal ay **anyong lupa o anyong
 1. Isulat kung **lokasyon**, **laki** o **palatandaan**: "Malapit sa lungsod ang barangay namin."
 2. Isulat kung **lokasyon**, **laki** o **palatandaan**: "May ilog at burol sa amin."
 3. Ano ang tawag sa lupang napaliligiran ng tubig?
-4. Alin ang gawa ng tao: lawa, tulay, burol?
+4. Isang oras lakarin ang Barangay Uno. Sampung minuto lang lakarin ang Barangay Dos. Alin ang mas malawak?
 5. Tapusin: "Nakatira ako sa ___. Malapit ito sa ___. ___ (Malawak o Maliit) ang lugar namin. May ___ dito."
 
 ## Self-check
@@ -119,7 +119,7 @@ Gawa ng tao ang palengke. Ang palatandaang heograpikal ay **anyong lupa o anyong
 1. Lokasyon
 2. Palatandaan
 3. Pulo
-4. Tulay
+4. Barangay Uno
 5. Halimbawa: Nakatira ako sa Barangay Pag-asa. Malapit ito sa palengke. Maliit ang lugar namin. May ilog dito.
 
 **Kaya mo na ba?**

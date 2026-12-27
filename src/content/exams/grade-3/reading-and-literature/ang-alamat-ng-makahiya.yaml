@@ -84,12 +84,12 @@ concepts:
         level: easy
         choices: ["isang maliit na halaman", "isang bagong bisita", "isang malaking bahay"]
         answer: "isang maliit na halaman"
-        why: "Nasa lugar ito na pinagtaguan ni Maria."
-      - ask: "Ano kaya ang naramdaman ni Nanay nang walang sumagot sa tawag niya?"
+        why: "Nakita nila ito sa lugar na pinagtaguan ni Maria."
+      - ask: "Kung ikaw si Nanay, aling kilos ang nagpapakita na naaalala mo si Maria tuwing nakikita ang halaman?"
         level: hard
-        choices: ["natuwa", "nag-alala", "nainip"]
-        answer: "nag-alala"
-        why: "Hinahanap niya si Maria, pero tahimik ang hardin."
+        choices: ["Iniiwasan ito araw-araw.", "Dinidiligan at marahang hinahawakan ang dahon nito.", "Binubunot ito agad."]
+        answer: "Dinidiligan at marahang hinahawakan ang dahon nito."
+        why: "Mahal ni Nanay si Maria, kaya inaalagaan niya ang halaman."
       - ask: "Alin ang nangyari **bago** dumating ang mga magnanakaw?"
         level: hard
         choices: ["Dinala si Maria sa hardin.", "Napaluha si Nanay.", "Tumiklop ang mga dahon."]

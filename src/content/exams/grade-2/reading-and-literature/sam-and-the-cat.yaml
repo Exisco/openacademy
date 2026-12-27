@@ -33,11 +33,11 @@ concepts:
         choices: ["sad", "mad", "sat"]
         answer: "sad"
         why: "The sounds make sad."
-      - ask: "Which word has the sounds /t/ /a/ /p/, in this order?"
+      - ask: "Put the sounds together: /t/ /a/ /p/. Which word **rhymes** with it?"
         level: hard
-        choices: ["pat", "tan", "tap"]
-        answer: "tap"
-        why: "Tap starts with /t/ and ends with /p/."
+        choices: ["tan", "pat", "map"]
+        answer: "map"
+        why: "The sounds make tap. Tap and map have the same ending."
       - ask: "Which word has the sounds /n/ /a/ /p/, in this order?"
         level: hard
         choices: ["pan", "nab", "nap"]
@@ -114,8 +114,8 @@ concepts:
     questions:
       - ask: "Read: \"Sam ran.\" What did Sam do?"
         level: easy
-        choices: ["He ate.", "He ran fast on his feet.", "He slept."]
-        answer: "He ran fast on his feet."
+        choices: ["He ate.", "He moved fast on his feet.", "He slept."]
+        answer: "He moved fast on his feet."
         why: "Ran tells about moving fast on your feet."
       - ask: "Read: \"The cat sat.\" Who sat?"
         level: easy
