@@ -1,0 +1,165 @@
+minutes: 10
+materials:
+  en: Four slippers or books, and room to walk indoors
+  fil: Apat na tsinelas o aklat, at lugar na malalakaran sa loob ng bahay
+about:
+  en: Hold hands, stop, look and listen, then cross a pretend road at home.
+  fil: Maghawak-kamay, huminto, tumingin at makinig, saka tumawid sa kunwaring kalsada sa bahay.
+screens:
+  - kind: cover
+    scene: "road: crossing 50, hand-in-hand 50 2"
+    tip:
+      en: Sit together. You need four slippers or books, and room to walk indoors. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng apat na tsinelas o aklat, at lugar na malalakaran sa loob ng bahay. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: house 20, hand-in-hand 62"
+    en:
+      - We are going out.
+      - We *hold hands*.
+    fil:
+      - Lalabas tayo.
+      - "*Maghawak-kamay* tayo."
+    tip:
+      en: "Hold hands now. Say: “Near a road, we hold hands all the way.”"
+      fil: "Maghawak-kamay kayo ngayon. Sabihin: “Kapag malapit sa kalsada, hindi tayo bibitiw.”"
+  - kind: look
+    scene: "road: jeep 80 5 flip, hand-in-hand 24 14"
+    en:
+      - Here is the road.
+      - We *stop* at the side.
+    fil:
+      - Narito ang kalsada.
+      - "*Hihinto* tayo sa tabi."
+    tip:
+      en: "Stand up, take two steps and say: “Stop!” Stand still together."
+      fil: "Tumayo, humakbang nang dalawang beses, at sabihin: “Hinto!” Sabay kayong tumigil."
+  - kind: look
+    scene: "road: hand-in-hand-looking 28 14, jeep 82 5 flip"
+    en:
+      - We *look* one way.
+      - We look the other way.
+    fil:
+      - "*Titingin* tayo sa isang panig."
+      - Titingin din tayo sa kabila.
+    tip:
+      en: Turn your heads slowly together, to one side and then to the other. Then look one more time.
+      fil: Sabay na ibaling ang ulo nang dahan-dahan sa isang panig, saka sa kabila. Tumingin ulit nang isa pang beses.
+  - kind: look
+    scene: "road: hand-in-hand-listening 28 14, tricycle 82 5 flip"
+    en:
+      - We *listen*.
+      - Beep, beep! We wait.
+    fil:
+      - "*Makikinig* tayo."
+      - Bip, bip! Maghihintay tayo.
+    tip:
+      en: "Keep your eyes open and be very quiet. Ask: “What can you hear?”"
+      fil: "Manatiling nakadilat at tumahimik sandali. Itanong: “Ano ang naririnig mo?”"
+  - kind: look
+    scene: "road: crossing 50, hand-in-hand 50 2"
+    en:
+      - Nothing is coming.
+      - We *walk* across, hand in hand.
+    fil:
+      - Wala nang paparating na sasakyan.
+      - "*Lalakad* tayo patawid, magkahawak-kamay."
+    tip:
+      en: The white lines show people where to cross. The grown-up says when it is time to go. We walk, and we keep looking.
+      fil: Ang mga puting guhit ay tawiran ng mga tao. Ang nakatatanda ang magsasabi kung kailan tatawid. Lumakad, at patuloy na tumingin.
+  - kind: play
+    scenes:
+      - "home: shoe 22 10, shoe 22, shoe 78 10, shoe 78"
+      - "home: hand-in-hand-looking 50"
+      - "home: hand-in-hand 50"
+    en:
+      - Now you!
+      - Make a pretend road at home.
+      - Stop, look and listen.
+      - Hold hands and walk across.
+    fil:
+      - Ikaw naman!
+      - Gumawa ng kunwaring kalsada sa bahay.
+      - Huminto, tumingin at makinig.
+      - Maghawak-kamay at lumakad patawid.
+    tip:
+      en: "Put the screen down and play indoors. The slippers or books are the two sides of the road. When you say “Beep, beep!”, everyone waits at the side. When it is quiet, look again and walk across together. Then your child says “Beep, beep!”"
+      fil: "Ibaba ang screen at maglaro sa loob ng bahay. Ang mga tsinelas o aklat ang magkabilang gilid ng kalsada. Kapag sinabi mong “Bip, bip!”, maghihintay ang lahat sa tabi. Kapag tahimik na, tumingin ulit at sabay na tumawid. Pagkatapos, ang bata naman ang magsasabi ng “Bip, bip!”"
+  - kind: tap
+    ask:
+      en: Who is holding hands?
+      fil: Sino ang magkahawak-kamay?
+    right: 0
+    pictures:
+      - scene: "day: hand-in-hand 50"
+        en: They are holding hands.
+        fil: Magkahawak-kamay sila.
+      - scene: "day: woman 26, child 76"
+        en: They are standing apart.
+        fil: Magkalayo sila.
+  - kind: tap
+    ask:
+      en: A jeep is coming. Where do we wait?
+      fil: May paparating na jeep. Saan tayo maghihintay?
+    right: 1
+    pictures:
+      - scene: "road: crossing 50"
+        en: On the road.
+        fil: Sa gitna ng kalsada.
+      - scene: "road: jeep 78 5 flip, hand-in-hand 26 14"
+        en: At the side, with a grown-up.
+        fil: Sa tabi, kasama ang nakatatanda.
+  - kind: tap
+    ask:
+      en: Which road has nothing coming?
+      fil: Aling kalsada ang walang paparating na sasakyan?
+    right: 2
+    pictures:
+      - scene: "road: jeep 50 5"
+        en: A jeep is coming.
+        fil: May paparating na jeep.
+      - scene: "road: tricycle 50 5"
+        en: A tricycle is coming.
+        fil: May paparating na traysikel.
+      - scene: "road: crossing 50"
+        en: Nothing is coming.
+        fil: Walang paparating na sasakyan.
+  - kind: say
+    scene: "road: jeep 80 5 flip, hand-in-hand 24 14"
+    en:
+      - Beep, beep! A jeep is coming.
+      - What do we do?
+    fil:
+      - Bip, bip! May paparating na jeep.
+      - Ano ang gagawin natin?
+    then:
+      en: We *stop* and wait at the side.
+      fil: "*Hihinto* tayo at maghihintay sa tabi."
+    tip:
+      en: Wait, and count to five in your head. Holding up a hand for “stop” is a good answer too. Say the sentence together.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot din ang pagtaas ng kamay para sa “hinto”. Sabay ninyong sabihin ang pangungusap.
+  - kind: done
+    scene: "day: house 20, hand-in-hand 58, heart 86 40"
+    en:
+      - You know how to go out safely!
+      - Hold hands. Stop, look and listen.
+      - Then walk with your grown-up.
+    fil:
+      - Alam mo na kung paano lumabas nang ligtas!
+      - Maghawak-kamay. Huminto, tumingin at makinig.
+      - Saka lumakad kasama ang nakatatanda.
+signs:
+  en:
+    - Holds your hand without being asked twice
+    - Stops when you say “Beep, beep!”
+    - Looks both ways before the pretend road
+  fil:
+    - Humahawak sa kamay mo sa unang sabi
+    - Humihinto kapag sinabi mong “Bip, bip!”
+    - Tumitingin sa magkabilang panig bago tumawid sa kunwaring kalsada
+after:
+  en: If two of these come easily, go on to a new lesson. If not, play again tomorrow. Children this age still need a grown-up's hand at every real road. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, maglaro ulit bukas. Sa edad na ito, kailangan pa rin ng bata ang kamay ng nakatatanda sa bawat tunay na kalsada. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

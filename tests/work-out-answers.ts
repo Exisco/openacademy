@@ -524,6 +524,78 @@ const solvers: Record<string, Solver> = {
     if (/Palitan/.test(ask)) return word.replace(sounds[1], sounds[0]);
     return /Ilang salita/.test(ask) ? wordsIn(/"(.+)"/.exec(ask)![1]).length : undefined;
   },
+  'ordinal-numbers': (ask, choices) => {
+    const inOrder = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
+    const short = (n: number) => `${n}${(n > 10 && n < 14 ? undefined : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10]) ?? 'th'}`;
+    const [, ...row] = picture(ask);
+    const [number] = wholeNumbers(ask);
+    const bold = boldWords(ask).at(-1) ?? '';
+    if (row.length) {
+      if (/at the \*\*right/.test(ask)) row.reverse();
+      if (/In what place/.test(ask)) return short(row.indexOf(bold) + 1);
+      return row[number - (/just \*\*after/.test(ask) ? 0 : 1)];
+    }
+    if (/just before the \*\*/.test(ask)) return short(inOrder.indexOf(bold) - 1);
+    if (/How do we read his place/.test(ask)) return inOrder[number + 1];
+    if (inOrder.includes(bold)) return short(inOrder.indexOf(bold));
+    if (/How do we read/.test(ask)) return inOrder[number];
+    if (/written the right way/.test(ask)) return pick(choices, (c) => c === short(parseInt(c)));
+    if (/tells the \*\*place/.test(ask)) return pick(choices, (c) => /\d(st|nd|rd|th)\b/.test(c));
+    if (/just (after|before)/.test(ask)) return short(number + (/after/.test(ask) ? 1 : -1));
+    if (/How many children are in front/.test(ask)) return number - 1;
+    if (/2 places after/.test(ask)) return short(number + 2);
+    if (/Two children in front of him go home/.test(ask)) return short(number - 2);
+    return /behind her/.test(ask) ? number - wholeNumbers(ask)[1] : undefined;
+  },
+  'tell-the-time': (ask, choices) => {
+    const parts: Record<string, number> = { half: 30, quarter: 15 };
+    const said = (text: string) => {
+      const [, part, way, hour] = /(half|quarter) (past|to) (\d+)/.exec(text) ?? [];
+      return part && (way === 'past' ? `${hour}:${parts[part]}` : `${Number(hour) - 1}:${60 - parts[part]}`);
+    };
+    const long = Number(/long hand is on (\d+)/.exec(ask)?.[1]);
+    if (picture(ask).length) return picture(ask)[1];
+    if (/How many minutes/.test(ask)) return long * 5;
+    if (/What time is it/.test(ask)) {
+      const hour = Number(/(?:between|just passed|hand is on|almost on) (\d+)(?!.*(?:between|just passed|hand is on|almost on) \d)/.exec(ask)![1]);
+      return `${/almost/.test(ask) ? hour - 1 : hour}:${String((long * 5) % 60).padStart(2, '0')}`;
+    }
+    if (/o'clock/.test(ask)) return `${wholeNumbers(ask)[0]}:00`;
+    if (/How do we write/.test(ask)) return said(ask);
+    if (/The clock says/.test(ask)) return pick(choices, (c) => ask.includes(`says ${said(c)}.`));
+    if (/\*\*same\*\* time/.test(ask)) return pick(choices, (c) => said(c) === c.split(' ')[0]);
+    return /Which clock time/.test(ask) ? said(ask) : undefined;
+  },
+  'kilalanin-ang-mga-letra': (ask, choices) => {
+    const [bold, other] = boldWords(ask);
+    if (/may maliit na alon/.test(ask)) return { n: 'ñ' }[bold];
+    if (/^Alin ang letrang \*\*/.test(ask)) return bold;
+    if (/nagsisimula/.test(ask)) return pick(choices, (c) => c.startsWith(bold.toLowerCase()));
+    if (/maliit na letra/.test(ask)) return bold.toLowerCase();
+    if (/malaking letra/i.test(ask)) return bold[0].toUpperCase();
+    if (/magkapares/.test(ask)) return pick(choices, (c) => (new Set(c.toLowerCase().split(' at ')).size === 1) !== /hindi/.test(ask));
+    if (/ang naiiba/.test(ask)) return pick(choices, (c) => bold.split(' ').filter((letter) => letter === c).length === 1);
+    if (/Aling pangalan/.test(ask)) return pick(choices, (c) => /^\p{Lu}\p{Ll}+$/u.test(c));
+    if (/unang letra/.test(ask)) return bold[0];
+    if (/huling letra/.test(ask)) return bold.at(-1);
+    if (/may letrang \*\*ng/.test(ask)) return pick(choices, (c) => c.includes('ng'));
+    if (/nagtatapos/.test(ask)) return pick(choices, (c) => c.endsWith(bold));
+    if (/Ilang letrang/.test(ask)) return other.split(bold).length - 1;
+    return /makikita rin/.test(ask) ? pick(choices, (c) => boldWords(ask).every((word) => word.includes(c))) : undefined;
+  },
+  'sam-and-the-cat': (ask, choices) => {
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const [word] = boldWords(ask);
+    if (/\*\*rhymes\*\* with it/.test(ask)) return pick(choices, (c) => c.slice(1) === sounds.slice(1).join(''));
+    if (/Put the sounds together|has the sounds/.test(ask)) return sounds.join('');
+    if (/same \*\*middle/.test(ask)) return pick(choices, (c) => c[1] === boldWords(ask)[1][1]);
+    if (/does \*\*not\*\* have the short a/.test(ask)) return pick(choices, (c) => !c.includes('a'));
+    if (/Which sounds do you hear/.test(ask)) return [...word].map((letter) => `/${letter}/`).join(' ');
+    if (/^Change the first sound/.test(ask)) return sounds[0] + (sounds[1] ? word[1] + sounds[1] : word.slice(1));
+    if (/^Change the last sound/.test(ask)) return word.slice(0, -1) + sounds[0];
+    if (/Which sound do you change/.test(ask)) return `the ${['first', 'middle', 'last'][[...word].findIndex((letter, i) => letter !== boldWords(ask)[1][i])]} sound`;
+    return /rhyme/.test(ask) ? pick(choices, (c) => new Set(c.split(' and ').map((w) => w.slice(1))).size === 1) : undefined;
+  },
 };
 
 export function workOut(plan: string, ask: string, choices: string[]): string | undefined {

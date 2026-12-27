@@ -1,0 +1,214 @@
+plan: ordinal-numbers
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the place"
+    questions:
+      - ask: |
+          ```picture
+          words sun fish house egg
+          ```
+
+          Start at the left. What is **2nd**?
+        level: easy
+        choices: ["sun", "house", "fish"]
+        answer: "fish"
+        why: "Sun is 1st, so fish is 2nd."
+      - ask: |
+          ```picture
+          words ball tree star cap hand
+          ```
+
+          Start at the left. What is **4th**?
+        level: easy
+        choices: ["hand", "cap", "star"]
+        answer: "cap"
+        why: "Count from the left: ball, tree, star, cap."
+      - ask: |
+          ```picture
+          words mango cloud eye seed
+          ```
+
+          Start at the left. What is **1st**?
+        level: easy
+        choices: ["mango", "seed", "cloud"]
+        answer: "mango"
+        why: "The line starts at the left, with the mango."
+      - ask: |
+          ```picture
+          words house ear sun fish ball
+          ```
+
+          Start at the left. What is **5th**?
+        level: easy
+        choices: ["house", "fish", "ball"]
+        answer: "ball"
+        why: "The ball is in the fifth place."
+      - ask: |
+          ```picture
+          words star egg umbrella nose
+          ```
+
+          Start at the left. What is **3rd**?
+        level: easy
+        choices: ["egg", "umbrella", "nose"]
+        answer: "umbrella"
+        why: "Count from the left: star, egg, umbrella."
+      - ask: |
+          ```picture
+          words tree cap fish sun mango
+          ```
+
+          Start at the **right**. What is **2nd**?
+        level: hard
+        choices: ["sun", "cap", "mango"]
+        answer: "sun"
+        why: "From the right, mango is 1st and sun is 2nd."
+      - ask: |
+          ```picture
+          words egg hand cloud house star fish sun ball cap tree mango seed
+          ```
+
+          Start at the left. What is **11th**?
+        level: hard
+        choices: ["seed", "mango", "tree"]
+        answer: "mango"
+        why: "Count each one from the left. The mango is 11th."
+      - ask: |
+          ```picture
+          words fish star house ball hand egg cap tree sun mango cloud eye
+          ```
+
+          Start at the left. In what place is the **sun**?
+        level: hard
+        choices: ["9th", "10th", "8th"]
+        answer: "9th"
+        why: "Count each one from the left. The sun is the 9th."
+      - ask: |
+          ```picture
+          words nose mango cap egg cloud ball ear seed tree hand
+          ```
+
+          Start at the **right**. In what place is the **cap**?
+        level: hard
+        choices: ["7th", "3rd", "8th"]
+        answer: "8th"
+        why: "Start with the hand and count to the left. The cap is 8th."
+      - ask: |
+          ```picture
+          words fish star house ball hand
+          ```
+
+          Start at the left. What is just **after** the 3rd one?
+        level: hard
+        choices: ["ball", "house", "star"]
+        answer: "ball"
+        why: "The house is 3rd, and the ball comes after it."
+  - name: "Say and write it"
+    questions:
+      - ask: "How do we write **sixth** in the short way?"
+        level: easy
+        choices: ["6rd", "16th", "6th"]
+        answer: "6th"
+        why: "Sixth is 6 with th."
+      - ask: "How do we write **second** in the short way?"
+        level: easy
+        choices: ["2nd", "2th", "2rd"]
+        answer: "2nd"
+        why: "Second ends in nd."
+      - ask: "How do we write **fourteenth** in the short way?"
+        level: easy
+        choices: ["4th", "14th", "40th"]
+        answer: "14th"
+        why: "Fourteenth is 14 with th."
+      - ask: "How do we read **9th**?"
+        level: easy
+        choices: ["nineteenth", "nine", "ninth"]
+        answer: "ninth"
+        why: "9th is the ninth place."
+      - ask: "How do we read **20th**?"
+        level: easy
+        choices: ["twenty", "twentieth", "twelfth"]
+        answer: "twentieth"
+        why: "20th is the twentieth place."
+      - ask: "Lito is just after the **11th** child. How do we read his place?"
+        level: hard
+        choices: ["twelfth", "twentieth", "tenth"]
+        answer: "twelfth"
+        why: "After 11th comes 12th, and we read it as twelfth."
+      - ask: "Mia writes **first** as 1th. What should she write?"
+        level: hard
+        choices: ["1nd", "1st", "11th"]
+        answer: "1st"
+        why: "First ends in st."
+      - ask: "Which one is written the right way?"
+        level: hard
+        choices: ["11th", "11st", "13rd"]
+        answer: "11th"
+        why: "From 4th to 20th, every short form ends in th."
+      - ask: "The prize is for the child just before the **nineteenth** child. Which card does that child hold?"
+        level: hard
+        choices: ["20th", "19th", "18th"]
+        answer: "18th"
+        why: "Nineteenth is 19th, and the place before it is 18th."
+      - ask: "Which one tells the **place** of a child, and not how many children?"
+        level: hard
+        choices: ["17 children", "7 children", "the 7th child"]
+        answer: "the 7th child"
+        why: "7th is one place in the line."
+  - name: "Before, after and how many"
+    questions:
+      - ask: "Which place comes just after **6th**?"
+        level: easy
+        choices: ["7th", "5th", "16th"]
+        answer: "7th"
+        why: "After 6 comes 7, so after 6th comes 7th."
+      - ask: "Which place comes just before **10th**?"
+        level: easy
+        choices: ["1st", "11th", "9th"]
+        answer: "9th"
+        why: "Before 10 comes 9."
+      - ask: "Which place comes just after **14th**?"
+        level: easy
+        choices: ["13th", "15th", "5th"]
+        answer: "15th"
+        why: "After 14 comes 15."
+      - ask: "Which place comes just before **20th**?"
+        level: easy
+        choices: ["19th", "18th", "12th"]
+        answer: "19th"
+        why: "Before 20 comes 19."
+      - ask: "Which place comes just after **11th**?"
+        level: easy
+        choices: ["10th", "12th", "20th"]
+        answer: "12th"
+        why: "After 11 comes 12."
+      - ask: "Tomas is **9th** in line. How many children are in front of him?"
+        level: hard
+        choices: ["9", "10", "8"]
+        answer: "8"
+        why: "The children in front are 1st to 8th."
+      - ask: "Ana is **16th** in line. How many children are in front of her?"
+        level: hard
+        choices: ["15", "17", "16"]
+        answer: "15"
+        why: "The children in front are 1st to 15th."
+      - ask: "Leo is **7th** in line. Mia is 2 places after him. In what place is Mia?"
+        level: hard
+        choices: ["8th", "9th", "5th"]
+        answer: "9th"
+        why: "The next places are 8th and 9th."
+      - ask: "Sam is **13th** in line. Two children in front of him go home. In what place is Sam now?"
+        level: hard
+        choices: ["12th", "15th", "11th"]
+        answer: "11th"
+        why: "Two fewer children are in front, so he moves up 2 places."
+      - ask: "There are 20 children in line. Rosa is **18th**. How many children are behind her?"
+        level: hard
+        choices: ["2", "3", "18"]
+        answer: "2"
+        why: "Only the 19th and the 20th child are behind her."

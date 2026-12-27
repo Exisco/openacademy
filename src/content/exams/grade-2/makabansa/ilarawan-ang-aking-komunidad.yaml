@@ -1,0 +1,164 @@
+plan: ilarawan-ang-aking-komunidad
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Lokasyon"
+    questions:
+      - ask: "Aling pangungusap ang nagsasabi kung **nasaan** ang komunidad?"
+        level: easy
+        choices: ["Masaya ang mga tao.", "Nasa tabi ito ng dagat.", "Marami ang aso."]
+        answer: "Nasa tabi ito ng dagat."
+        why: "Lokasyon ang sinasabi ng \"nasa tabi ng dagat\"."
+      - ask: "Ano ang ibig sabihin ng **lokasyon**?"
+        level: easy
+        choices: ["kung nasaan ang lugar", "kung ano ang pagkain", "kung ilan ang tao"]
+        answer: "kung nasaan ang lugar"
+        why: "Sinasabi ng lokasyon kung nasaan ang isang lugar."
+      - ask: "\"Katabi ng Barangay Uno ang Barangay Dos.\" Nasaan ang Barangay Dos?"
+        level: easy
+        choices: ["sa ilalim ng dagat", "sa ibang bansa", "sa tabi ng Barangay Uno"]
+        answer: "sa tabi ng Barangay Uno"
+        why: "Ang ibig sabihin ng katabi ay nasa tabi."
+      - ask: "\"Malapit sa palengke ang barangay namin.\" Ano ang malapit sa barangay?"
+        level: easy
+        choices: ["dagat", "palengke", "bundok"]
+        answer: "palengke"
+        why: "Palengke ang sinabi sa pangungusap."
+      - ask: "Aling salita ang ginagamit sa pagsasabi ng lokasyon?"
+        level: easy
+        choices: ["malapit", "matamis", "mabait"]
+        answer: "malapit"
+        why: "Sinasabi ng malapit kung nasaan ang isang bagay."
+      - ask: "\"Nasa **pagitan** ng ilog at bundok ang barangay.\" Ano ang nasa isang gilid nito?"
+        level: hard
+        choices: ["palengke", "paaralan", "ilog"]
+        answer: "ilog"
+        why: "Nasa isang gilid ang ilog, at nasa kabila ang bundok."
+      - ask: "Bangka lang ang masasakyan papunta sa komunidad ni Lito. Saan kaya ito matatagpuan?"
+        level: hard
+        choices: ["sa gitna ng malaking lungsod", "sa tuktok ng gusali", "sa isang pulo"]
+        answer: "sa isang pulo"
+        why: "Napaliligiran ng tubig ang pulo, kaya bangka ang sinasakyan."
+      - ask: "Aling paglalarawan ang **pinakamalinaw** sa pagsasabi ng lokasyon?"
+        level: hard
+        choices: ["Nasa bayan ng San Isidro ito, katabi ng ilog.", "Doon lang iyon sa amin.", "Maganda roon."]
+        answer: "Nasa bayan ng San Isidro ito, katabi ng ilog."
+        why: "Sinabi nito ang bayan at ang katabi."
+      - ask: "\"Magkakahilera ang tatlong barangay: Uno, Dos, Tres.\" Aling barangay ang nasa gitna?"
+        level: hard
+        choices: ["Uno", "Dos", "Tres"]
+        answer: "Dos"
+        why: "Nasa pagitan ng Uno at Tres ang Dos."
+      - ask: "Tanong ni Ana: \"Nasaan ang komunidad mo?\" Aling sagot ang **hindi** nagsasabi ng lokasyon?"
+        level: hard
+        choices: ["Malapit kami sa lungsod.", "Nasa tabi kami ng lawa.", "Marami kaming magkakaibigan."]
+        answer: "Marami kaming magkakaibigan."
+        why: "Hindi nito sinasabi kung nasaan ang lugar."
+  - name: "Laki"
+    questions:
+      - ask: "Dalawang oras lakarin ang isang barangay. Ano ito?"
+        level: easy
+        choices: ["malawak", "makitid", "maliit"]
+        answer: "malawak"
+        why: "Matagal lakarin ang malawak na lugar."
+      - ask: "Limang minuto lang lakarin ang isang komunidad. Ano ito?"
+        level: easy
+        choices: ["mataas", "maliit", "malawak"]
+        answer: "maliit"
+        why: "Sandali lang lakarin ang maliit na lugar."
+      - ask: "Aling pangungusap ang nagsasabi ng **laki** ng komunidad?"
+        level: easy
+        choices: ["May talon sa amin.", "Katabi namin ang lungsod.", "Malawak ang barangay namin."]
+        answer: "Malawak ang barangay namin."
+        why: "Sinasabi ng malawak kung gaano kalaki."
+      - ask: "Limang minuto lakarin ang Sitio A. Isang oras lakarin ang Sitio B. Alin ang mas malawak?"
+        level: easy
+        choices: ["pareho", "Sitio B", "Sitio A"]
+        answer: "Sitio B"
+        why: "Mas matagal lakarin ang Sitio B."
+      - ask: "Ano ang kabaligtaran ng **malawak**?"
+        level: easy
+        choices: ["maliit", "malakas", "mahaba"]
+        answer: "maliit"
+        why: "Malaki ang sakop ng malawak, at kaunti ang sakop ng maliit."
+      - ask: "Uno: 30 minutong lakad. Dos: 10 minutong lakad. Tres: 50 minutong lakad. Pare-pareho ang bilis ng lakad. Alin ang **pinakamalawak**?"
+        level: hard
+        choices: ["Dos", "Uno", "Tres"]
+        answer: "Tres"
+        why: "Pinakamatagal lakarin ang Tres."
+      - ask: "Malawak ang bukid, pero limang bahay lang ang naroon. Alin ang totoo?"
+        level: hard
+        choices: ["Maliit ito dahil limang bahay lang.", "Marami ang nakatira dahil malawak ito.", "Malawak ito, pero kaunti ang nakatira."]
+        answer: "Malawak ito, pero kaunti ang nakatira."
+        why: "Magkaiba ang lawak ng lugar at ang dami ng tao."
+      - ask: "Paano malalaman ni Mina kung alin sa dalawang barangay ang mas malawak?"
+        level: hard
+        choices: ["Orasan ang paglakad mula dulo hanggang dulo.", "Tingnan ang kulay ng mga bahay.", "Bilangin ang mga pusa."]
+        answer: "Orasan ang paglakad mula dulo hanggang dulo."
+        why: "Mas matagal lakarin ang mas malawak."
+      - ask: "\"Maliit ang sitio namin, pero siksikan ang mga bahay.\" Ano ang ibig sabihin nito?"
+        level: hard
+        choices: ["Kaunting bahay sa malawak na lugar.", "Maraming bahay sa maliit na lugar.", "Walang bahay sa sitio."]
+        answer: "Maraming bahay sa maliit na lugar."
+        why: "Magkakadikit ang mga bahay sa siksikan."
+      - ask: "Dumami ang mga bagong bahay sa Barangay Uno, pero hindi nagbago ang hangganan nito. Ano ang nagbago?"
+        level: hard
+        choices: ["dami ng bahay", "lawak ng barangay", "pangalan ng barangay"]
+        answer: "dami ng bahay"
+        why: "Pareho ang lupa, pero mas marami na ang bahay."
+  - name: "Palatandaang heograpikal"
+    questions:
+      - ask: "Ano ang tawag sa napakataas na anyong lupa?"
+        level: easy
+        choices: ["lawa", "ilog", "bundok"]
+        answer: "bundok"
+        why: "Bundok ang napakataas na lupa."
+      - ask: "Ano ang tawag sa mahaba at umaagos na tubig?"
+        level: easy
+        choices: ["burol", "ilog", "pulo"]
+        answer: "ilog"
+        why: "Umaagos ang tubig sa ilog."
+      - ask: "Alin ang anyong **tubig**?"
+        level: easy
+        choices: ["dagat", "bundok", "kapatagan"]
+        answer: "dagat"
+        why: "Malawak at maalat na tubig ang dagat."
+      - ask: "Alin ang anyong **lupa**?"
+        level: easy
+        choices: ["talon", "burol", "lawa"]
+        answer: "burol"
+        why: "Lupang mas mababa sa bundok ang burol."
+      - ask: "Ano ang tawag sa lupang napaliligiran ng tubig?"
+        level: easy
+        choices: ["pulo", "ilog", "kapatagan"]
+        answer: "pulo"
+        why: "Pulo ang lupang nasa gitna ng tubig."
+      - ask: "May simbahan, tulay, talon at burol sa isang barangay. Alin sa mga ito ang mga **palatandaang heograpikal**?"
+        level: hard
+        choices: ["tulay at talon", "simbahan at tulay", "talon at burol"]
+        answer: "talon at burol"
+        why: "Likha ng kalikasan ang talon at burol. Gawa ng tao ang simbahan at tulay."
+      - ask: "Patag at malawak ang lupa sa komunidad ni Rosa, at maraming palayan. Ano ang anyong lupa rito?"
+        level: hard
+        choices: ["kapatagan", "pulo", "talon"]
+        answer: "kapatagan"
+        why: "Patag at malawak ang kapatagan."
+      - ask: "Alin ang may isang anyong lupa **at** isang anyong tubig?"
+        level: hard
+        choices: ["bundok at kapatagan", "ilog at dagat", "burol at lawa"]
+        answer: "burol at lawa"
+        why: "Lupa ang burol, at tubig ang lawa."
+      - ask: "Pareho silang anyong tubig. Paano naiiba ang **lawa** sa **ilog**?"
+        level: hard
+        choices: ["Mas mataas ang lawa kaysa sa bundok.", "Napaliligiran ng lupa ang lawa, at umaagos ang ilog.", "Lupa ang lawa, at tubig ang ilog."]
+        answer: "Napaliligiran ng lupa ang lawa, at umaagos ang ilog."
+        why: "Mahaba at umaagos ang ilog. Nasa isang lugar ang tubig ng lawa."
+      - ask: "\"Nasa tabi kami ng dagat. Maliit ang barangay namin. May burol sa likod.\" Ano ang anyong tubig at anyong lupa sa paglalarawang ito?"
+        level: hard
+        choices: ["dagat at burol", "barangay at burol", "dagat at barangay"]
+        answer: "dagat at burol"
+        why: "Anyong tubig ang dagat, at anyong lupa ang burol."

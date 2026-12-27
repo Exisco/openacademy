@@ -90,9 +90,22 @@ const drop = (x: number, y: number) => `<path d="M${x} ${y}c4 6 4 9 0 9s-4-3 0-9
 const dog = `${limb('M-19-22c-10-3-13-11-9-17', BROWN, 4)}${limb('M-14-12V-2', BROWN)}${limb('M8-12V-2', BROWN)}<ellipse cx="-3" cy="-19" rx="18" ry="11" fill="${BROWN}"/><circle cx="16" cy="-34" r="12" fill="${BROWN}"/><path d="M8-44c-8 0-9 12-5 18 5-2 8-9 5-18zM22-44c8 1 9 12 5 17-5-2-8-9-5-17z" fill="${DARK_BROWN}"/><ellipse cx="18" cy="-29" rx="6.500" ry="5" fill="#fff"/>${dots([12, -37], [21, -37])}<ellipse cx="18" cy="-32" rx="2.500" ry="1.800" fill="${INK}"/>${line('M15-28q3 3 6 0')}`;
 
 const GRAY = '#b9bcc4';
+/** One frond of a makahiya, along the x axis: leaflets in pairs, open or folded up against the stalk. */
+const frond = (open: boolean) =>
+  `${line('M0 0h34', 2)}${[6, 12, 18, 24, 30].map((x) => (open
+    ? `<ellipse cx="${x}" cy="-6" rx="2.600" ry="6" fill="${LEAFY}" stroke-width="1.2"/><ellipse cx="${x}" cy="6" rx="2.600" ry="6" fill="${LEAFY}" stroke-width="1.2"/>`
+    : `<path d="M${x - 4} 0l9-3.500v7z" fill="${LEAFY}" stroke-width="1.2"/>`)).join('')}`;
+const makahiya = (open: boolean) => {
+  const turns: [number, number][] = open ? [[-165, -10], [-125, -18], [-55, -18], [-15, -10]] : [[165, -14], [-160, -22], [-20, -22], [15, -14]];
+  const puff = (x: number, y: number) => `${line(`M0-12Q${x * 0.4} ${y * 0.7} ${x} ${y}`, 2)}<circle cx="${x}" cy="${y}" r="7" fill="#f3a6c8"/>${line(`M${x - 10} ${y}h4M${x + 6} ${y}h4M${x} ${y - 10}v4M${x - 7} ${y - 7}l3 3M${x + 7} ${y - 7}l-3 3`, 1.4)}`;
+  return `${limb('M0 0V-14', '#8a5c36', 2)}${puff(-14, -50)}${puff(20, -44)}${turns.map(([turn, y]) => `<g transform="translate(0 ${y}) rotate(${turn})">${frond(open)}</g>`).join('')}`;
+};
 const shortHair = (color: string) => `<path d="M-13-69C-16-88 16-88 13-69 9-77-6-79-13-69z" fill="${color}"/>`;
 const friar = (look: string) =>
   `<path d="M-12-56H12L20 0h-40z" fill="${DARK_BROWN}"/>${limb('M-11-52l-6 18', DARK_BROWN, 6)}${limb('M11-52l9 14', DARK_BROWN, 6)}${line('M-14-30h28M4-30v20', 2.4)}<path d="M-13-58q13 9 26 0l-3 9h-20z" fill="${BROWN}"/><circle cx="0" cy="-69" r="13" fill="${SKIN}"/><path d="M-13-68c-2-4-1-8 2-10l2 6zM13-68c2-4 1-8-2-10l-2 6z" fill="${GRAY}"/>${dots([-4, -68], [5, -68])}${look}`;
+/** A woman and a child who hold hands. The first line is the child's free arm. */
+const handInHand = (arm: string) =>
+  `${move(-17, 0, `${womanBody}${limb('M-9-50l-7 18', SKIN, 4)}${womanHead}`)}${move(17, 0, child(limb(arm, SKIN, 4), smile))}${limb('M-8-50L0-33 8-33', SKIN, 4)}`;
 
 /** Each one stands on 0, 0 and faces right. Names are for screen readers. */
 const cast = {
@@ -195,6 +208,18 @@ const cast = {
   'dinner-table': { en: 'a table set for dinner', fil: 'isang mesang may hapunan', art: `<path d="M-52-40h8V0h-8zM44-40h8V0h-8z" fill="${BROWN}"/><path d="M-60-46H60l4 20H-64z" fill="#fff"/><g transform="translate(-34 -44) scale(.7)">${bowl(YELLOW)}</g><g transform="translate(0 -44)">${bowl(YELLOW)}</g><g transform="translate(34 -44) scale(.7)">${bowl(YELLOW)}</g>${line('M-8-68q-4-5 0-10M4-68q-4-5 0-10', 1.6)}` },
   duck: { en: 'a duck', fil: 'isang bibe', art: `${line('M-6-6V0M5-6V0M-10 0h7M1 0h7', 2.4)}<path d="M-26-24C-24-2 18-2 20-20 22-28 12-32 8-28-2-22-16-22-26-24z" fill="#fff"/><circle cx="14" cy="-40" r="9" fill="#fff"/><path d="M8-34L8-22 18-22 19-33z" fill="#fff" stroke="none"/>${line('M7-35V-26M20-34V-22')}<path d="M22-42h12q2 5-4 6h-8z" fill="#f08a3c"/>${dots([17, -42])}${line('M-14-18q8 8 18 0')}` },
   duckling: { en: 'a duckling', fil: 'isang inakay na bibe', art: `${line('M-3-4V0M3-4V0', 2)}<ellipse cx="0" cy="-9" rx="10" ry="7" fill="${YELLOW}"/><circle cx="7" cy="-18" r="6" fill="${YELLOW}"/><path d="M13-19h6q0 4-6 4z" fill="#f08a3c"/>${dots([9, -19])}` },
+  // For the tiny book about Sam's hat, the legend of the makahiya, and going out safely.
+  'child-running': { en: 'a child running', fil: 'isang batang tumatakbo', art: `${childMoving(limb('M-5-15l-9 6-8-3') + limb('M5-15l8 6-2 7'), limb('M-9-33l-11 5-4-7', SKIN, 4) + limb('M9-33l10 6 6-6', SKIN, 4))}${line('M-34-40h-12M-32-28h-16M-34-16h-10', 2)}` },
+  hat: { en: 'a sun hat', fil: 'isang sombrero', art: `<path d="M-11-4C-11-19 11-19 11-4z" fill="${STEM}"/><path d="M-23-2q23-8 46 0-23 5-46 0z" fill="${STEM}"/>` },
+  bag: { en: 'a bag', fil: 'isang bag', art: `${line('M-9-32c0-16 18-16 18 0', 4)}<path d="M-20-32h40l4 32h-48z" fill="${RED}"/><path d="M-9-20H9v11H-9z" fill="${YELLOW}"/>` },
+  pan: { en: 'a pan', fil: 'isang kawali', art: `<path d="M16-16l32-7 1 6-32 8z" fill="${BROWN}"/><path d="M-26-18h46C18-4 10 0-3 0s-21-4-23-18z" fill="#59626f"/>` },
+  mat: { en: 'a mat', fil: 'isang banig', art: `<path d="M-32-8h64l12 14h-88z" fill="${WATER}"/>${line('M-36-3h72M-40 2h80')}` },
+  makahiya: { en: 'a makahiya plant with open leaves', fil: 'isang makahiya na nakabuka ang mga dahon', art: makahiya(true) },
+  'makahiya-closed': { en: 'a makahiya plant with folded leaves', fil: 'isang makahiya na nakatiklop ang mga dahon', art: makahiya(false) },
+  'hand-in-hand': { en: 'a grown-up and a child holding hands', fil: 'isang nakatatanda at isang batang magkahawak-kamay', art: handInHand('M9-33l7 13') },
+  'hand-in-hand-looking': { en: 'a child holding a grown-up’s hand and looking far away', fil: 'isang batang nakahawak sa kamay ng nakatatanda at tumatanaw sa malayo', art: handInHand('M9-33l12-8-8-9') },
+  'hand-in-hand-listening': { en: 'a child holding a grown-up’s hand, with the other hand to one ear', fil: 'isang batang nakahawak sa kamay ng nakatatanda, nasa tainga ang isang kamay', art: handInHand('M9-33l13-3-5-11') },
+  crossing: { en: 'a pedestrian lane', fil: 'isang tawiran', art: `<g fill="#fff" stroke="none">${[-50, -30, -10, 10, 30].map((x) => `<path d="M${x}-15h12l3 30h-12z"/>`).join('')}</g>` },
 } as const;
 
 const window = `<path d="M96 20h48v44H96z" fill="#5a6f9e"/><circle cx="131" cy="34" r="7" fill="${YELLOW}" stroke="none"/>${line('M120 20v44M96 42h48')}`;

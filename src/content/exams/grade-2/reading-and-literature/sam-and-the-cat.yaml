@@ -1,0 +1,164 @@
+plan: sam-and-the-cat
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Put the sounds together"
+    questions:
+      - ask: "Put the sounds together: /m/ /a/ /t/. What is the word?"
+        level: easy
+        choices: ["sat", "man", "mat"]
+        answer: "mat"
+        why: "The sounds make mat."
+      - ask: "Put the sounds together: /h/ /a/ /t/. What is the word?"
+        level: easy
+        choices: ["cat", "hat", "had"]
+        answer: "hat"
+        why: "The sounds make hat."
+      - ask: "Put the sounds together: /b/ /a/ /g/. What is the word?"
+        level: easy
+        choices: ["bag", "bad", "tag"]
+        answer: "bag"
+        why: "The sounds make bag."
+      - ask: "Put the sounds together: /f/ /a/ /n/. What is the word?"
+        level: easy
+        choices: ["fat", "fan", "can"]
+        answer: "fan"
+        why: "The sounds make fan."
+      - ask: "Put the sounds together: /s/ /a/ /d/. What is the word?"
+        level: easy
+        choices: ["sad", "mad", "sat"]
+        answer: "sad"
+        why: "The sounds make sad."
+      - ask: "Put the sounds together: /t/ /a/ /p/. Which word **rhymes** with it?"
+        level: hard
+        choices: ["tan", "pat", "map"]
+        answer: "map"
+        why: "The sounds make tap. Tap and map have the same ending."
+      - ask: "Which word has the sounds /n/ /a/ /p/, in this order?"
+        level: hard
+        choices: ["pan", "nab", "nap"]
+        answer: "nap"
+        why: "Nap starts with /n/ and ends with /p/."
+      - ask: "Which word has the same **middle** sound as **cat**?"
+        level: hard
+        choices: ["jam", "pen", "cup"]
+        answer: "jam"
+        why: "Cat and jam both have the short a sound in the middle."
+      - ask: "Which word does **not** have the short a sound?"
+        level: hard
+        choices: ["bad", "bed", "ran"]
+        answer: "bed"
+        why: "Bed has a different sound in the middle."
+      - ask: "Read the word: **van**. Which sounds do you hear?"
+        level: hard
+        choices: ["/v/ /a/ /n/", "/v/ /a/ /m/", "/b/ /a/ /n/"]
+        answer: "/v/ /a/ /n/"
+        why: "Van starts with /v/ and ends with /n/."
+  - name: "Change a sound"
+    questions:
+      - ask: "Change the first sound in **cat** to /s/. What is the new word?"
+        level: easy
+        choices: ["cap", "sat", "sad"]
+        answer: "sat"
+        why: "Only the first sound changes: sat."
+      - ask: "Change the first sound in **ran** to /p/. What is the new word?"
+        level: easy
+        choices: ["pan", "rap", "pat"]
+        answer: "pan"
+        why: "Only the first sound changes: pan."
+      - ask: "Change the first sound in **bad** to /h/. What is the new word?"
+        level: easy
+        choices: ["hat", "bag", "had"]
+        answer: "had"
+        why: "Only the first sound changes: had."
+      - ask: "Change the last sound in **map** to /n/. What is the new word?"
+        level: easy
+        choices: ["mat", "nap", "man"]
+        answer: "man"
+        why: "Only the last sound changes: man."
+      - ask: "Change the last sound in **cat** to /p/. What is the new word?"
+        level: easy
+        choices: ["can", "cap", "tap"]
+        answer: "cap"
+        why: "Only the last sound changes: cap."
+      - ask: "Change the first sound in **jam** to /h/. Then change the last sound to /d/. What is the new word?"
+        level: hard
+        choices: ["had", "ham", "jab"]
+        answer: "had"
+        why: "Jam becomes ham, and ham becomes had."
+      - ask: "Change the first sound in **tag** to /b/. Then change the last sound to /t/. What is the new word?"
+        level: hard
+        choices: ["bat", "bag", "tab"]
+        answer: "bat"
+        why: "Tag becomes bag, and bag becomes bat."
+      - ask: "Which sound do you change to turn **pan** into **pad**?"
+        level: hard
+        choices: ["the middle sound", "the last sound", "the first sound"]
+        answer: "the last sound"
+        why: "Pan and pad start the same, but /n/ becomes /d/."
+      - ask: "Which sound do you change to turn **van** into **fan**?"
+        level: hard
+        choices: ["the middle sound", "the last sound", "the first sound"]
+        answer: "the first sound"
+        why: "/v/ becomes /f/, and the rest stays the same."
+      - ask: "Which two words **rhyme**?"
+        level: hard
+        choices: ["jam and jab", "ham and hat", "ham and jam"]
+        answer: "ham and jam"
+        why: "Ham and jam have the same ending."
+  - name: "Read and understand"
+    questions:
+      - ask: "Read: \"Sam ran.\" What did Sam do?"
+        level: easy
+        choices: ["He ate.", "He moved fast on his feet.", "He slept."]
+        answer: "He moved fast on his feet."
+        why: "Ran tells about moving fast on your feet."
+      - ask: "Read: \"The cat sat.\" Who sat?"
+        level: easy
+        choices: ["the dog", "Sam", "the cat"]
+        answer: "the cat"
+        why: "The sentence says the cat."
+      - ask: "Read: \"Dan had a bag.\" What did Dan have?"
+        level: easy
+        choices: ["a bag", "a hat", "a map"]
+        answer: "a bag"
+        why: "The sentence says a bag."
+      - ask: "Read: \"Sad Sam.\" How did Sam feel?"
+        level: easy
+        choices: ["not happy", "hungry", "sleepy"]
+        answer: "not happy"
+        why: "Sad means not happy."
+      - ask: "In the story, who had the hat at the end?"
+        level: easy
+        choices: ["the pan", "the cat", "the bag"]
+        answer: "the cat"
+        why: "The cat had the hat at home."
+      - ask: "In the story, why did Sam run?"
+        level: hard
+        choices: ["to have a nap", "to find a pan", "to catch the hat"]
+        answer: "to catch the hat"
+        why: "The wind took the hat, so Sam ran after it."
+      - ask: "Read: \"Pam had a tan hat. Dan had a tan bag.\" Who had the bag?"
+        level: hard
+        choices: ["Pam", "Dan", "the cat"]
+        answer: "Dan"
+        why: "The second sentence says Dan had the bag."
+      - ask: "Read: \"The man sat. The cat ran.\" What was moving?"
+        level: hard
+        choices: ["the cat", "the man", "the mat"]
+        answer: "the cat"
+        why: "The man sat, and the cat ran."
+      - ask: "In the story, what came **first**?"
+        level: hard
+        choices: ["Sam looked at the bag and the pan.", "Sam saw the cat with the hat.", "The wind took the hat."]
+        answer: "The wind took the hat."
+        why: "Sam looked for the hat only after the wind took it."
+      - ask: "Read: \"Nan had jam and ham.\" How many things did Nan have?"
+        level: hard
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "Jam is one, and ham is two."

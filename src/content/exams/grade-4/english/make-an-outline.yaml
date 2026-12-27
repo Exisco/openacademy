@@ -1,0 +1,197 @@
+plan: make-an-outline
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Topic, detail or main idea"
+    questions:
+      - ask: |
+          > Ants live in groups. Some ants look for food. Some ants care for the young. Ants work as a team.
+
+          What is the **topic**?
+        level: easy
+        choices: ["teams in school", "food", "ants"]
+        answer: "ants"
+        why: "Every sentence is about ants."
+      - ask: |
+          > Ants live in groups. Some ants look for food. Some ants care for the young. Ants work as a team.
+
+          What is the **main idea**?
+        level: easy
+        choices: ["Ants work as a team.", "Some ants care for the young.", "Some ants look for food."]
+        answer: "Ants work as a team."
+        why: "It covers all the other facts."
+      - ask: "Which part of an outline tells what the text is about in a few words?"
+        level: easy
+        choices: ["the details", "the topic", "the main idea"]
+        answer: "the topic"
+        why: "The topic is a word or a short phrase."
+      - ask: "Which part of an outline gives facts that explain the main idea?"
+        level: easy
+        choices: ["the topic", "the details", "the title of the book"]
+        answer: "the details"
+        why: "Supporting details tell more about the main idea."
+      - ask: |
+          > Rain fills our rivers. Rain waters the rice fields. Rain fills the wells. We need rain.
+
+          Which sentence is a **detail**?
+        level: easy
+        choices: ["We need rain.", "Rain is the topic.", "Rain fills the wells."]
+        answer: "Rain fills the wells."
+        why: "It is one fact that supports \"We need rain.\""
+      - ask: |
+          > A tricycle can go into narrow streets. It can carry a family and their bags. It uses less fuel than a bus. A tricycle is handy for short trips.
+
+          Which sentence covers **all** the facts?
+        level: hard
+        choices: ["A tricycle is handy for short trips.", "It uses less fuel than a bus.", "It can carry a family and their bags."]
+        answer: "A tricycle is handy for short trips."
+        why: "The narrow streets, the bags and the fuel all explain why it is handy."
+      - ask: |
+          > Salt keeps fish from spoiling. Salt gives taste to soup. Our bodies need a little salt. Salt is useful in daily life.
+
+          Rina wrote the topic "Salt keeps fish from spoiling". What should she change?
+        level: hard
+        choices: ["Write \"Fish\", because fish comes first.", "Write only \"Salt\", because the topic covers every sentence.", "Nothing, because it is a fact in the text."]
+        answer: "Write only \"Salt\", because the topic covers every sentence."
+        why: "Rina wrote one detail. The topic is a few words that fit the whole text."
+      - ask: |
+          > The lagundi leaf is boiled to make a drink for cough. The sambong leaf is made into tea. The ampalaya leaf is cooked with munggo. People use many kinds of leaves.
+
+          Leo says the main idea is, "Sambong is made into tea." What is wrong?
+        level: hard
+        choices: ["It is only one detail.", "It is the topic.", "It isn't in the text."]
+        answer: "It is only one detail."
+        why: "The main idea must cover the other leaves too."
+      - ask: "A text has these details: gives shade, holds the soil, gives fruit. Which main idea fits **all** of them?"
+        level: hard
+        choices: ["Fruit is good to eat.", "Soil can be wet or dry.", "Trees help us in many ways."]
+        answer: "Trees help us in many ways."
+        why: "Shade, soil and fruit are all ways that trees help."
+      - ask: |
+          > Tita Belen's stall opens at five. She arranges the vegetables by color. She greets every buyer by name. Tita Belen takes good care of her stall and her buyers.
+
+          Which sentence is **not** a detail?
+        level: hard
+        choices: ["Tita Belen takes good care of her stall and her buyers.", "She greets every buyer by name.", "She arranges the vegetables by color."]
+        answer: "Tita Belen takes good care of her stall and her buyers."
+        why: "It is the main idea. It covers all the other sentences."
+  - name: "The pyramid"
+    questions:
+      - ask: "In a pyramid (inductive) text, where is the main idea?"
+        level: easy
+        choices: ["only in the title", "at the end", "at the start"]
+        answer: "at the end"
+        why: "The details come first, and the main idea comes last."
+      - ask: "In a pyramid (inductive) text, what comes first?"
+        level: easy
+        choices: ["the main idea", "the author's name", "the details"]
+        answer: "the details"
+        why: "The text starts with facts and builds up to the main idea."
+      - ask: "Which part of the pyramid stands for the main idea?"
+        level: easy
+        choices: ["the wide bottom", "the small top", "the space outside"]
+        answer: "the wide bottom"
+        why: "The main idea holds all the details, like a wide bottom."
+      - ask: |
+          > Frogs eat mosquitoes. Frogs eat flies. Frogs help keep insects under control.
+
+          What comes first in this text?
+        level: easy
+        choices: ["a detail", "the main idea", "a question"]
+        answer: "a detail"
+        why: "\"Frogs eat mosquitoes\" is a detail."
+      - ask: |
+          > Frogs eat mosquitoes. Frogs eat flies. Frogs help keep insects under control.
+
+          Which sentence goes at the wide bottom of the pyramid?
+        level: easy
+        choices: ["Frogs eat flies.", "Frogs eat mosquitoes.", "Frogs help keep insects under control."]
+        answer: "Frogs help keep insects under control."
+        why: "It covers both of the details."
+      - ask: "Which text is in **pyramid** (inductive) order?"
+        level: hard
+        choices: ["Dogs help us in many ways. Dogs guard houses. That is how they help.", "Dogs guard houses. Dogs find lost people. Dogs help us in many ways.", "Dogs help us in many ways. Dogs guard houses. Dogs find lost people."]
+        answer: "Dogs guard houses. Dogs find lost people. Dogs help us in many ways."
+        why: "The details come first, and the main idea is last."
+      - ask: "A text says, \"Exercise keeps us healthy. It makes the heart strong. It helps us sleep.\" Is it in pyramid (inductive) order?"
+        level: hard
+        choices: ["Yes, because it has three sentences.", "No, because the main idea comes first.", "Yes, because the main idea comes last."]
+        answer: "No, because the main idea comes first."
+        why: "\"Exercise keeps us healthy\" covers the other two, and it comes first."
+      - ask: "Put these in **pyramid** (inductive) order: (1) Coconuts are useful. (2) The water is a drink. (3) The husk becomes rope."
+        level: hard
+        choices: ["1, 3, 2", "1, 2, 3", "2, 3, 1"]
+        answer: "2, 3, 1"
+        why: "The two details come first, and \"Coconuts are useful\" comes last."
+      - ask: "A pyramid (inductive) text begins, \"The leaves feed the goats. The trunk becomes firewood.\" Which last sentence fits?"
+        level: hard
+        choices: ["Every part of the tree is used.", "The trunk is brown.", "Goats have four legs."]
+        answer: "Every part of the tree is used."
+        why: "It covers both the leaves and the trunk."
+      - ask: "Mia moves the main idea of a pyramid (inductive) text to the start. What changes?"
+        level: hard
+        choices: ["the topic of the text", "the order of the text", "the facts in the text"]
+        answer: "the order of the text"
+        why: "The facts stay the same, but the text is no longer inductive."
+  - name: "Make the outline"
+    questions:
+      - ask: "Which is the best short note for \"The fisherfolk of the village mend their torn nets in the afternoon\"?"
+        level: easy
+        choices: ["they are very tired", "the village in the", "fisherfolk mend nets"]
+        answer: "fisherfolk mend nets"
+        why: "It keeps who does it and what they do."
+      - ask: "Topic: Wind. Details: A. dries clothes. B. moves boats. Which detail can be **C**?"
+        level: easy
+        choices: ["has four legs", "turns windmills", "tastes sweet"]
+        answer: "turns windmills"
+        why: "Turning windmills is something that wind does."
+      - ask: "Topic: Bananas. Which note belongs in the outline?"
+        level: easy
+        choices: ["gives us energy", "a car has wheels", "rain falls at night"]
+        answer: "gives us energy"
+        why: "The note must be about bananas."
+      - ask: "What do we leave out of an outline?"
+        level: easy
+        choices: ["the topic", "small extra words", "the main idea"]
+        answer: "small extra words"
+        why: "An outline keeps only the important parts."
+      - ask: "How do we write details in an outline?"
+        level: easy
+        choices: ["as a list of names only", "as a long story", "as short notes"]
+        answer: "as short notes"
+        why: "Short notes are quick to read and remember."
+      - ask: "Topic: Rice. Notes: A. cooked as food. B. made into flour for cakes. C. my cousin sings well. D. straw feeds animals. Which note should you take out?"
+        level: hard
+        choices: ["C", "D", "A"]
+        answer: "C"
+        why: "Notes A, B and D tell how rice is used. Note C isn't about rice."
+      - ask: "An outline says: A. brings books to far villages. B. reads stories to children. C. lets families borrow for free. Which main idea fits?"
+        level: hard
+        choices: ["Children like to play.", "A mobile library helps people read.", "Villages are far away."]
+        answer: "A mobile library helps people read."
+        why: "Bringing, reading and lending all help people read."
+      - ask: |
+          > Kangkong grows quickly. It needs only a little space. Its young stems can be planted again. Kangkong is easy to grow.
+
+          Which outline is right?
+        level: hard
+        choices: ["Topic: Kangkong. Main idea: Kangkong is easy to grow.", "Topic: Stems. Main idea: It needs only a little space.", "Topic: Space. Main idea: Kangkong grows quickly."]
+        answer: "Topic: Kangkong. Main idea: Kangkong is easy to grow."
+        why: "All the details explain why kangkong is easy to grow."
+      - ask: "Ben's outline has a topic and a main idea, and he says it is done. The text also has four facts. What must he add?"
+        level: hard
+        choices: ["the name of the text's writer", "a longer topic", "the facts that support the main idea"]
+        answer: "the facts that support the main idea"
+        why: "Details are the facts that explain the main idea."
+      - ask: |
+          > Paper can be used again. Glass jars can hold sugar or salt. Old shirts can become rags. Many old things can be used again.
+
+          Which note is the best **detail B**, after "A. paper used again"?
+        level: hard
+        choices: ["jars hold sugar or salt", "many old things used again", "sugar is sweet"]
+        answer: "jars hold sugar or salt"
+        why: "It is the next fact in the text, written as a short note."

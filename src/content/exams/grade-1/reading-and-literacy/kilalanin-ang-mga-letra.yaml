@@ -1,0 +1,164 @@
+plan: kilalanin-ang-mga-letra
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Hanapin ang letra"
+    questions:
+      - ask: "Alin ang letrang **s**?"
+        level: easy
+        choices: ["s", "z", "c"]
+        answer: "s"
+        why: "Ang s ay parang ahas na nakabaluktot."
+      - ask: "Alin ang letrang **k**?"
+        level: easy
+        choices: ["h", "t", "k"]
+        answer: "k"
+        why: "May mataas na guhit at dalawang sanga ang k."
+      - ask: "Alin ang letrang **o**?"
+        level: easy
+        choices: ["a", "o", "e"]
+        answer: "o"
+        why: "Buong bilog ang o."
+      - ask: "Alin ang letrang **m**?"
+        level: easy
+        choices: ["m", "w", "n"]
+        answer: "m"
+        why: "Dalawa ang alon ng m."
+      - ask: "Alin ang letrang **t**?"
+        level: easy
+        choices: ["i", "t", "l"]
+        answer: "t"
+        why: "May maliit na guhit na pahalang ang t."
+      - ask: "Alin ang letrang may mataas na guhit sa **kaliwa** at bilog sa kanan?"
+        level: hard
+        choices: ["d", "p", "b"]
+        answer: "b"
+        why: "Sa b, nasa kaliwa ang mataas na guhit."
+      - ask: "Alin ang letrang may mataas na guhit sa **kanan** at bilog sa kaliwa?"
+        level: hard
+        choices: ["b", "q", "d"]
+        answer: "d"
+        why: "Sa d, nasa kanan ang mataas na guhit."
+      - ask: "Alin ang letrang **n** na may maliit na alon sa ibabaw?"
+        level: hard
+        choices: ["ñ", "n", "h"]
+        answer: "ñ"
+        why: "Ang ñ ay n na may maliit na alon sa ibabaw."
+      - ask: "Tingnan: **p b p p**. Aling letra ang naiiba?"
+        level: hard
+        choices: ["b", "p"]
+        answer: "b"
+        why: "Isa lang ang b, at tatlo ang p."
+      - ask: "Tingnan: **m n n n**. Aling letra ang naiiba?"
+        level: hard
+        choices: ["n", "m"]
+        answer: "m"
+        why: "Isa lang ang m, at tatlo ang n."
+  - name: "Malaki at maliit"
+    questions:
+      - ask: "Alin ang maliit na letra ng **M**?"
+        level: easy
+        choices: ["m", "n", "w"]
+        answer: "m"
+        why: "Magkapares ang M at m."
+      - ask: "Alin ang maliit na letra ng **S**?"
+        level: easy
+        choices: ["c", "z", "s"]
+        answer: "s"
+        why: "Magkapares ang S at s."
+      - ask: "Alin ang malaking letra ng **k**?"
+        level: easy
+        choices: ["X", "K", "H"]
+        answer: "K"
+        why: "Magkapares ang K at k."
+      - ask: "Alin ang malaking letra ng **o**?"
+        level: easy
+        choices: ["D", "O", "C"]
+        answer: "O"
+        why: "Magkapares ang O at o."
+      - ask: "Alin ang maliit na letra ng **T**?"
+        level: easy
+        choices: ["t", "l", "f"]
+        answer: "t"
+        why: "Magkapares ang T at t."
+      - ask: "Aling salita ang nagsisimula sa maliit na letra ng **B**?"
+        level: hard
+        choices: ["dahon", "pusa", "bola"]
+        answer: "bola"
+        why: "Nasa kaliwa ang mataas na guhit ng b."
+      - ask: "Isusulat ni Mila ang pangalang **gina** nang tama. Aling malaking letra ang gagamitin niya sa simula?"
+        level: hard
+        choices: ["G", "O", "C"]
+        answer: "G"
+        why: "Magkapares ang G at g, at malaking letra ang simula ng pangalan."
+      - ask: "Aling dalawa ang **magkapares**?"
+        level: hard
+        choices: ["B at d", "R at n", "R at r"]
+        answer: "R at r"
+        why: "Malaki at maliit na letra ng iisang letra ang R at r."
+      - ask: "Aling dalawa ang **hindi** magkapares?"
+        level: hard
+        choices: ["A at a", "D at b", "E at e"]
+        answer: "D at b"
+        why: "Ang maliit na D ay d."
+      - ask: "Aling pangalan ang tama ang pagkakasulat?"
+        level: hard
+        choices: ["Ana", "anA", "ana"]
+        answer: "Ana"
+        why: "Malaking letra ang simula ng pangalan ng tao."
+  - name: "Letra sa salita"
+    questions:
+      - ask: "Ano ang unang letra ng **bola**?"
+        level: easy
+        choices: ["b", "o", "a"]
+        answer: "b"
+        why: "Nasa kaliwa ang unang letra."
+      - ask: "Ano ang unang letra ng **isda**?"
+        level: easy
+        choices: ["d", "i", "s"]
+        answer: "i"
+        why: "Nagsisimula sa i ang isda."
+      - ask: "Ano ang huling letra ng **araw**?"
+        level: easy
+        choices: ["a", "r", "w"]
+        answer: "w"
+        why: "Nasa dulo ang huling letra."
+      - ask: "Ano ang unang letra ng **lapis**?"
+        level: easy
+        choices: ["s", "p", "l"]
+        answer: "l"
+        why: "Nagsisimula sa l ang lapis."
+      - ask: "Ano ang huling letra ng **ulan**?"
+        level: easy
+        choices: ["l", "n", "u"]
+        answer: "n"
+        why: "Nasa dulo ng ulan ang n."
+      - ask: "Aling salita ang may letrang **ng**?"
+        level: hard
+        choices: ["bunga", "kuna", "gana"]
+        answer: "bunga"
+        why: "Magkatabi ang n at g sa bunga."
+      - ask: "Aling salita ang nagsisimula sa **d**?"
+        level: hard
+        choices: ["pato", "dahon", "bahay"]
+        answer: "dahon"
+        why: "Tingnan ang guhit: nasa kanan ito sa d."
+      - ask: "Aling letra ang makikita sa **mata** at makikita rin sa **tubo**?"
+        level: hard
+        choices: ["t", "m", "b"]
+        answer: "t"
+        why: "May t ang mata at ang tubo."
+      - ask: "Aling salita ang nagtatapos sa letrang **a**?"
+        level: hard
+        choices: ["baso", "puti", "mesa"]
+        answer: "mesa"
+        why: "Nasa dulo ng mesa ang a."
+      - ask: "Ilang letrang **a** ang nasa salitang **mata**?"
+        level: hard
+        choices: ["3", "2", "1"]
+        answer: "2"
+        why: "May isang a sa gitna at isang a sa dulo."

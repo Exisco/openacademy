@@ -1,0 +1,164 @@
+plan: ang-alamat-ng-makahiya
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Basahin nang may damdamin"
+    questions:
+      - ask: "\"Nahihiya po ako, Nanay,\" bulong ni Maria. Anong boses ang bagay?"
+        level: easy
+        choices: ["mabilis at pasigaw", "malakas at mayabang", "mahina at mabagal"]
+        answer: "mahina at mabagal"
+        why: "Bumubulong siya dahil nahihiya."
+      - ask: "\"Papunta na sila rito!\" sabi ni Tatay. Ano ang damdamin niya?"
+        level: easy
+        choices: ["nagmamayabang", "kinakabahan", "inaantok"]
+        answer: "kinakabahan"
+        why: "May paparating na mga magnanakaw."
+      - ask: "\"Magtago ka rito, anak.\" Kaninong boses ang gagamitin?"
+        level: easy
+        choices: ["kay Nanay", "sa magnanakaw", "kay Maria"]
+        answer: "kay Nanay"
+        why: "Si Nanay ang nagdala kay Maria sa hardin."
+      - ask: "\"Maria! Lumabas ka na!\" pero walang sumagot. Anong boses ang bagay?"
+        level: easy
+        choices: ["tuwang-tuwa", "inaantok", "nag-aalala"]
+        answer: "nag-aalala"
+        why: "Hindi nila makita si Maria."
+      - ask: "\"Ikaw ba iyan, anak?\" Ano ang gagawin sa boses sa dulo ng tanong?"
+        level: easy
+        choices: ["isisigaw nang galit", "itataas", "puputulin sa gitna"]
+        answer: "itataas"
+        why: "Karaniwang tumataas ang boses sa dulo ng tanong na oo o hindi."
+      - ask: "Basahin: \"Dahan-dahan,\" sabi ni Lina. \"Baka magising ang mga sisiw.\" Anong boses ang bagay?"
+        level: hard
+        choices: ["pabulong at maingat", "paiyak", "pasigaw at mabilis"]
+        answer: "pabulong at maingat"
+        why: "Ayaw niyang magising ang mga sisiw."
+      - ask: "Basahin: \"Nahanap ko na ang tuta!\" sigaw ni Ben. Umiiyak siya kanina, bago niya nahanap ang tuta. Ano ang nagbago sa boses niya?"
+        level: hard
+        choices: ["Naging inaantok ito.", "Naging masaya at magaan ito.", "Lalo itong lumungkot."]
+        answer: "Naging masaya at magaan ito."
+        why: "Nahanap na niya ang tuta, kaya masaya na siya."
+      - ask: "Alin ang babasahin nang mabilis at kinakabahan?"
+        level: hard
+        choices: ["\"Bilis! Tumataas na ang tubig!\"", "\"Tulog na, mahal kong anak.\"", "\"Kay sarap ng simoy ng hangin.\""]
+        answer: "\"Bilis! Tumataas na ang tubig!\""
+        why: "May panganib, kaya mabilis ang boses."
+      - ask: "Tatlong beses tinawag ni Lola ang apo, at lalo siyang nag-aalala. Paano babasahin ang tatlong tawag?"
+        level: hard
+        choices: ["pahina nang pahina at masaya", "pare-pareho at inaantok", "palakas nang palakas at may kaba"]
+        answer: "palakas nang palakas at may kaba"
+        why: "Lumalaki ang pag-aalala, kaya nagbabago ang boses."
+      - ask: "Binasa ni Rey nang masaya ang bahaging napaluha si Nanay. Ano ang mabuting ipayo?"
+        level: hard
+        choices: ["bilisan pa ang pagbasa", "laktawan ang bahaging iyon", "gawing malumanay at malungkot ang boses"]
+        answer: "gawing malumanay at malungkot ang boses"
+        why: "Dapat tugma ang boses sa damdamin ng tauhan."
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Ano ang ugali ni Maria?"
+        level: easy
+        choices: ["madaldal", "mahiyain", "mayabang"]
+        answer: "mahiyain"
+        why: "Nagtatago siya kapag may bisita."
+      - ask: "Ano ang gustong gawin ni Maria?"
+        level: easy
+        choices: ["makipag-usap sa mga bisita", "maglakbay sa bayan", "mag-alaga ng halaman"]
+        answer: "mag-alaga ng halaman"
+        why: "Mas gusto niyang mag-alaga ng mga halaman."
+      - ask: "Saan nagtago si Maria?"
+        level: easy
+        choices: ["sa hardin", "sa palengke", "sa bubong"]
+        answer: "sa hardin"
+        why: "Dinala siya ni Nanay sa hardin."
+      - ask: "Ano ang kinuha ng mga magnanakaw?"
+        level: easy
+        choices: ["mga libro", "mga halaman", "pera at mga alahas"]
+        answer: "pera at mga alahas"
+        why: "Kinuha nila ang pera at mga alahas, saka umalis."
+      - ask: "Ano ang nakita nila kinaumagahan?"
+        level: easy
+        choices: ["isang maliit na halaman", "isang bagong bisita", "isang malaking bahay"]
+        answer: "isang maliit na halaman"
+        why: "Nakita nila ito sa lugar na pinagtaguan ni Maria."
+      - ask: "Kung ikaw si Nanay, aling kilos ang nagpapakita na naaalala mo si Maria tuwing nakikita ang halaman?"
+        level: hard
+        choices: ["Iniiwasan ito araw-araw.", "Dinidiligan at marahang hinahawakan ang dahon nito.", "Binubunot ito agad."]
+        answer: "Dinidiligan at marahang hinahawakan ang dahon nito."
+        why: "Mahal ni Nanay si Maria, kaya inaalagaan niya ang halaman."
+      - ask: "Alin ang nangyari **bago** dumating ang mga magnanakaw?"
+        level: hard
+        choices: ["Dinala si Maria sa hardin.", "Napaluha si Nanay.", "Tumiklop ang mga dahon."]
+        answer: "Dinala si Maria sa hardin."
+        why: "Itinago muna si Maria bago sila dumating."
+      - ask: "Bakit naisip ni Nanay na si Maria ang halaman?"
+        level: hard
+        choices: ["Nagsalita ito.", "Mataas ito kaysa sa bahay.", "Tumiklop ito na parang nahihiya."]
+        answer: "Tumiklop ito na parang nahihiya."
+        why: "Ganoon si Maria kapag nahihiya."
+      - ask: "Alin ang nagpapakita na mahal ng mag-asawa si Maria?"
+        level: hard
+        choices: ["Umalis sila sa bahay.", "Inalagaan nila ang halaman nang buong pagmamahal.", "Ibinigay nila ang mga alahas."]
+        answer: "Inalagaan nila ang halaman nang buong pagmamahal."
+        why: "Inalagaan nila ito dahil naniwala silang anak nila ito."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["nakita ang halaman, nagtago si Maria, dumating ang mga magnanakaw", "nagtago si Maria, dumating ang mga magnanakaw, nakita ang halaman", "dumating ang mga magnanakaw, nakita ang halaman, nagtago si Maria"]
+        answer: "nagtago si Maria, dumating ang mga magnanakaw, nakita ang halaman"
+        why: "Nagtago muna si Maria. Kinaumagahan na nakita ang halaman."
+  - name: "Ano ang ipinaliliwanag?"
+    questions:
+      - ask: "Ano ang ipinaliliwanag ng alamat na ito?"
+        level: easy
+        choices: ["kung bakit umuulan", "kung bakit tumitiklop ang makahiya", "kung paano magluto ng gulay"]
+        answer: "kung bakit tumitiklop ang makahiya"
+        why: "Tungkol ito sa pinagmulan ng makahiya."
+      - ask: "Ano ang nangyayari sa dahon ng makahiya kapag hinawakan?"
+        level: easy
+        choices: ["nahuhulog agad", "nagiging pula", "tumitiklop"]
+        answer: "tumitiklop"
+        why: "Tumitiklop ang mga dahon nito."
+      - ask: "Bakit makahiya ang pangalan nito, ayon sa alamat?"
+        level: easy
+        choices: ["parang nahihiya ito", "matamis ito", "mabango ito"]
+        answer: "parang nahihiya ito"
+        why: "Tumitiklop ito na parang nahihiya."
+      - ask: "Ano ang nangyayari sa mga nakatiklop na dahon pagkalipas ng ilang minuto?"
+        level: easy
+        choices: ["bumubuka ulit", "nagiging bunga", "lumilipad"]
+        answer: "bumubuka ulit"
+        why: "Bumubuka ulit ang mga dahon."
+      - ask: "Ano ang alamat?"
+        level: easy
+        choices: ["listahan ng bibilhin", "lumang kuwento tungkol sa pinagmulan ng isang bagay", "balita tungkol sa nangyari kahapon"]
+        answer: "lumang kuwento tungkol sa pinagmulan ng isang bagay"
+        why: "Ipinaliliwanag ng alamat kung saan nagmula ang isang bagay."
+      - ask: "May nagsabi: \"Totoong bata noon ang bawat makahiya.\" Ano ang mabuting isagot?"
+        level: hard
+        choices: ["\"Mali, dahil walang makahiya.\"", "\"Tama, dahil nasa kuwento iyon.\"", "\"Bahagi iyon ng alamat. Halaman ito na tumutubo mula sa buto.\""]
+        answer: "\"Bahagi iyon ng alamat. Halaman ito na tumutubo mula sa buto.\""
+        why: "Paliwanag ng alamat iyon, at hindi nangyayari sa tunay na buhay."
+      - ask: "May kambing na lumapit sa makahiya. Dumikit ang nguso nito sa mga dahon. Ano ang susunod na mangyayari, at paano ito nakatutulong sa halaman?"
+        level: hard
+        choices: ["Titiklop ang mga dahon, kaya baka hindi ito kainin.", "Tatakbo ang halaman palayo.", "Lalaki ang mga dahon, kaya mas masarap ito."]
+        answer: "Titiklop ang mga dahon, kaya baka hindi ito kainin."
+        why: "Tumitiklop ang dahon kapag may dumikit, at proteksiyon iyon ng halaman."
+      - ask: "Alin sa mga ginagawa o ugali ni Maria ang katulad ng pagtiklop ng dahon?"
+        level: hard
+        choices: ["ang pagiging masunurin niya", "ang pagdidilig niya ng halaman", "ang pagtatago niya kapag nahihiya"]
+        answer: "ang pagtatago niya kapag nahihiya"
+        why: "Pareho silang parang nagtatago."
+      - ask: "Aling pamagat ang isang **alamat**?"
+        level: hard
+        choices: ["Paano Magdilig ng Gulay", "Bakit Maraming Mata ang Pinya", "Ang Panahon Bukas"]
+        answer: "Bakit Maraming Mata ang Pinya"
+        why: "Ipinaliliwanag nito ang pinagmulan ng isang bagay."
+      - ask: "May alamat na nagsasabing nagmula sa luha ng isang higante ang isang lawa. Ano ang ipinaliliwanag nito?"
+        level: hard
+        choices: ["kung gaano kalamig ang tubig", "kung paano lumangoy", "kung saan nagmula ang lawa"]
+        answer: "kung saan nagmula ang lawa"
+        why: "Sinasabi nito ang pinagmulan ng lawa."
