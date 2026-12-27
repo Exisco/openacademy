@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
@@ -18,6 +18,7 @@ const help = `npm run facebook -- <command>
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
   reword <lesson>...         Give Reels that Facebook already has the words that show prints
   status [<lesson>...]       Say what Facebook has now for the Reels posted from this computer
+  ready <lesson>             Succeed only if Facebook has finished working on its Reel
   show <lesson>              Show the words that the Reel would get. Posts nothing`;
 
 const folder = join(homedir(), '.config', 'openacademy');
@@ -129,6 +130,11 @@ const commands = {
     if (!wanted.length) throw new Stop('No Reel was posted from this computer yet.');
     const page = signedIn();
     for (const id of wanted) console.log(`${id}  ${reels[id] ? await reelStatus(reels[id].id, page) : 'has no Reel from this computer'}`);
+  },
+
+  async ready(id) {
+    const reel = readReels()[id];
+    if (!reel || !(await reelReady(reel.id, signedIn()))) throw new Stop('Not finished yet.');
   },
 
   show(id) {

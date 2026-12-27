@@ -12,7 +12,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
+  # Reads the finished files, and deletes them after the upload.
+  actions: write
   contents: write
 
 concurrency:

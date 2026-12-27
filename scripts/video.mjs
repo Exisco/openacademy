@@ -23,7 +23,8 @@ const help = `npm run video -- <command>
   next [<how many>]          List the lessons that should get a video next
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
-  waiting [<lesson>]         Print the lessons whose video GitHub should still make, or the one named, as JSON. For the workflow "Lesson video"
+  waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
+  waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
   post [--dry-run]           Upload the finished videos of merged lessons, once each. For the workflow "Post lesson videos"
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
@@ -256,13 +257,20 @@ const commands = {
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
   },
 
-  waiting(id) {
+  waiting(id, main) {
+    if (id === '--since') {
+      // Videos of merged lessons may be on YouTube already, and wait there for their day.
+      const changed = spawnSync('git', ['diff', '--name-only', main, 'HEAD', '--', 'scripts/full', 'scripts/short', 'scripts/thumbnail'], { encoding: 'utf8' });
+      if (changed.status !== 0) throw new Stop(`git couldn't compare with ${main}: ${changed.stderr}`);
+      const files = changed.stdout.split('\n');
+      const lessons = waiting(readDates(read('scripts/video-dates.json'))).filter((plan) => scripts(plan.id).some((file) => files.includes(file)));
+      return console.log(JSON.stringify(lessons.map((plan) => ({ lesson: plan.id, name: madeAs(plan.id) })).filter(({ name }) => !findMade(name))));
+    }
     if (id) {
       readLesson(id);
       return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
     }
-    const dates = readDates(read('scripts/video-dates.json'));
-    console.log(JSON.stringify(waiting(dates).map(({ id }) => ({ lesson: id, name: madeAs(id) })).filter(({ name }) => !findMade(name))));
+    throw new Stop('Name a lesson, or --since and a commit.');
   },
 
   watch(folder, ...ids) {
@@ -296,7 +304,7 @@ const commands = {
     const access = dryRun ? undefined : await signedIn();
     if (access) console.log(`Channel: ${await checkChannel(access)}`);
     const there = access ? await channelVideos(access) : new Map();
-    const problems = [];
+    const problems = [], uploaded = [];
     let full = false;
     for (const { id } of lessons) {
       const step = stepFor(dates.get(id));
@@ -330,6 +338,7 @@ const commands = {
             if (posted.status !== 0) throw new Stop(`the Short is on YouTube, but not on Facebook: ${posted.stderr}`);
           }
         }
+        if (!dryRun) uploaded.push({ id, made, videos: ['youtube', ...(dates.has(id) ? ['short'] : [])].map((kind) => there.get(details[kind].snippet.title).id), reel: missing.includes('short') });
       } catch (error) {
         if (error instanceof LimitReached) {
           full = true;
@@ -342,6 +351,18 @@ const commands = {
         const video = there.get(details.youtube.snippet.title);
         if (video && ['public', 'unlisted'].includes(video.privacy)) writeFileSync(lesson.path, addVideo(lesson.text, video.id));
       }
+    }
+    // The files go only once YouTube and Facebook have finished with them. If that takes too long, GitHub deletes them after 90 days.
+    const finished = async ({ id, videos, reel }) => {
+      for (const video of videos) if ((await findVideo(video, access)).status.uploadStatus !== 'processed') return false;
+      return !reel || spawnSync('node', ['scripts/facebook.mjs', 'ready', id]).status === 0;
+    };
+    const until = Date.now() + 10 * 60_000;
+    for (const upload of uploaded) {
+      let done;
+      while (!(done = await finished(upload)) && Date.now() < until) await new Promise((next) => setTimeout(next, 20_000));
+      if (done) gh('-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/actions/artifacts/${upload.made.id}`);
+      console.log(done ? `${upload.id}: every upload is complete, so its finished files are deleted.` : `${upload.id}: an upload isn't complete yet, so its finished files stay.`);
     }
     if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
   },

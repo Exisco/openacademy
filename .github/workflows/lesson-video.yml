@@ -28,9 +28,11 @@ jobs:
     outputs:
       lessons: ${{ steps.pick.outputs.lessons }}
     steps:
+      # HEAD is this pull request merged into main, and HEAD^1 is main.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v7
         with:
           node-version: ^22.23.4
@@ -39,7 +41,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LESSON: ${{ inputs.lesson }}
         run: |
-          lessons=$(node scripts/video.mjs waiting ${LESSON:+"$LESSON"})
+          if [ -n "$LESSON" ]; then lessons=$(node scripts/video.mjs waiting "$LESSON")
+          else lessons=$(node scripts/video.mjs waiting --since HEAD^1); fi
           echo "$lessons"
           echo "lessons=$lessons" >> "$GITHUB_OUTPUT"
 
