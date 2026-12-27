@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReel, checkReelTime, describeReel, pageAddress, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
+import { checkPage, checkReel, checkReelTime, describeReel, pageAddress, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
 
 const page = { id: '42', name: 'Mulat', token: 'page-token' };
 const video = new Uint8Array([1, 2, 3]);
@@ -78,4 +78,11 @@ describe('posting a Reel', () => {
 it('calls a Reel ready only once Facebook has all of it and has worked on it', async () => {
   const ready = (uploading: string, processing: string) => reelReady('7', page, facebook(json({ status: { uploading_phase: { status: uploading }, processing_phase: { status: processing } } })).get);
   expect(await Promise.all([ready('complete', 'complete'), ready('complete', 'in_progress'), ready('in_progress', 'not_started')])).toEqual([true, false, false]);
+});
+
+it('names the Page while the sign-in works, and says so when it has ended', async () => {
+  const { asked, get } = facebook(json({ name: 'Mulat' }), json({ error: { code: 190 } }, 400));
+  expect(await checkPage(page, get)).toBe('Mulat');
+  expect(asked[0].url).toContain('/42?fields=name');
+  await expect(checkPage(page, get)).rejects.toThrow('no longer accepts');
 });

@@ -44,8 +44,11 @@ jobs:
           YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_SIGN_IN }}
           FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
         run: |
-          if [ -n "$YOUTUBE_SIGN_IN" ] && [ -n "$FACEBOOK_SIGN_IN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
-          else echo '::warning::Nothing was posted, because a sign-in is missing. See "Let GitHub make and post the videos" in docs/MAINTAINING.md.'; fi
+          missing=
+          [ -n "$YOUTUBE_SIGN_IN" ] || missing="$missing YOUTUBE_SIGN_IN"
+          [ -n "$FACEBOOK_SIGN_IN" ] || missing="$missing FACEBOOK_SIGN_IN"
+          if [ -z "$missing" ]; then echo ready=true >> "$GITHUB_OUTPUT"
+          else echo "::warning::Nothing was posted, because the environment lesson-videos has no$missing. See docs/MAINTAINING.md, Let GitHub make and post the videos."; fi
       - if: steps.setup.outputs.ready
         run: command -v ffprobe || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg)
       - if: steps.setup.outputs.ready

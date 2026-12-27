@@ -7,12 +7,13 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { checkPage, checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
 
   copy-for-github            Copy the saved sign-in for GitHub's secret FACEBOOK_SIGN_IN. For a Mac
+  check                      Say which Page the sign-in is for, if it still works. Posts nothing
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
   post <lesson> <short> --at <time>  Have Facebook post it at that Philippine time, such as 2026-12-29T17:00
@@ -92,6 +93,10 @@ const commands = {
     const copied = spawnSync('pbcopy', { input: JSON.stringify(signedIn()) });
     if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac.');
     console.log('The sign-in is on your clipboard. Paste it as the secret FACEBOOK_SIGN_IN on GitHub, then copy something else.');
+  },
+
+  async check() {
+    console.log(`Page: ${await checkPage(signedIn())}`);
   },
 
   async post(id, ...files) {
