@@ -7,14 +7,14 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { checkPage, checkReel, checkReelTime, describeReel, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
+import { checkPage, checkReel, checkReelTime, describeReel, missingPermissions, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
 import { addLink, justPosted, linkComment, readPost, schedulePost } from '../src/lessons/lesson-post.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
 
   copy-for-github            Copy the saved sign-in for GitHub's secret FACEBOOK_SIGN_IN. For a Mac
-  check                      Say which Page the sign-in is for, if it still works. Posts nothing
+  check                      Say which Page the sign-in is for, if it still works and has every permission. Posts nothing
   link-comments              Comment the lesson's address under each lesson post of the last day, once
   login                      Sign in to the Page, once. It asks for three things: see docs/MAINTAINING.md
   post <lesson> <short>      Post a lesson's Short on ${pageAddress} as a Reel, now
@@ -133,7 +133,11 @@ const commands = {
   },
 
   async check() {
-    console.log(`Page: ${await checkPage(signedIn())}`);
+    const page = signedIn();
+    console.log(`Page: ${await checkPage(page)}`);
+    const missing = await missingPermissions(page);
+    if (missing.length) throw new Stop(`The sign-in lacks ${missing.join(' and ')}. Make a new token with every permission: npm run facebook -- login`);
+    console.log('It has every permission.');
   },
 
   async post(id, ...files) {

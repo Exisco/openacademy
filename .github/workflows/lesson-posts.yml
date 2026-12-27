@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       lesson:
-        description: Schedule the post of this lesson, after a run that failed. Leave it empty to add the comments that are due
+        description: Schedule the post of this lesson, after a run that failed. Leave it empty to check the sign-in and add the comments that are due
         required: false
 
 permissions:
@@ -47,7 +47,8 @@ jobs:
           LESSON: ${{ inputs.lesson }}
         run: |
           if [ -n "$LESSON" ]; then node scripts/facebook.mjs schedule "$LESSON"
-          elif [ "$GITHUB_EVENT_NAME" != push ]; then node scripts/facebook.mjs link-comments
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then node scripts/facebook.mjs check && node scripts/facebook.mjs link-comments
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then node scripts/facebook.mjs link-comments
           else
             new=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'scripts/posts/*.md' ':!scripts/posts/README.md' | xargs -r -n1 basename -s .md)
             if [ -z "$new" ]; then echo 'No new post.'; else node scripts/facebook.mjs schedule $new; fi

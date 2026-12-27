@@ -114,6 +114,13 @@ export async function checkPage(page: Page, get: Fetch = fetch): Promise<string>
   return (await ask(get, `${page.id}?fields=name`, page.token)).name;
 }
 
+/** The permissions that the sign-in lacks. */
+export async function missingPermissions(page: Page, get: Fetch = fetch): Promise<string[]> {
+  const { data } = await ask(get, 'debug_token', page.token, { input_token: page.token, method: 'get' });
+  if (!data?.scopes) throw new Stop("Facebook didn't say what the sign-in allows.");
+  return permissions.filter((name) => !data.scopes.includes(name));
+}
+
 /** Whether Facebook has the whole Reel and has finished working on it. */
 export async function reelReady(id: string, page: Page, get: Fetch = fetch): Promise<boolean> {
   const { status } = await ask(get, `${id}?fields=status`, page.token);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkPage, checkReel, checkReelTime, describeReel, pageAddress, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
+import { checkPage, checkReel, checkReelTime, describeReel, missingPermissions, pageAddress, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
 
 const page = { id: '42', name: 'Mulat', token: 'page-token' };
 const video = new Uint8Array([1, 2, 3]);
@@ -85,4 +85,11 @@ it('names the Page while the sign-in works, and says so when it has ended', asyn
   expect(await checkPage(page, get)).toBe('Mulat');
   expect(asked[0].url).toContain('/42?fields=name');
   await expect(checkPage(page, get)).rejects.toThrow('no longer accepts');
+});
+
+it('names the permissions that a sign-in lacks, and keeps the token out of the address', async () => {
+  const { asked, get } = facebook(json({ data: { scopes: ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'] } }), json({ data: {} }));
+  expect(await missingPermissions(page, get)).toEqual(['pages_manage_engagement', 'pages_read_user_content']);
+  expect(asked[0].url).not.toContain('page-token');
+  await expect(missingPermissions(page, get)).rejects.toThrow('what the sign-in allows');
 });

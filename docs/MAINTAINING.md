@@ -360,7 +360,7 @@ Twice a week, a picture and a caption on our Facebook Page invite parents to hel
 2. The workflow **Lesson posts** hands each new post to Facebook, which makes it public at its time. Facebook takes times from 15 minutes to 29 days ahead.
 3. After 5 PM on Mondays and Fridays, the workflow comments the lesson's address under that day's post. GitHub can be late, so this can take up to an hour or more. It never adds a second one.
 
-To change, move or cancel a scheduled post, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). A later change to the files doesn't reach Facebook. If a run failed, fix the cause and run the workflow by hand with the lesson's name.
+To change, move or cancel a scheduled post, use the Planner in [Meta Business Suite](https://business.facebook.com/latest/planner). A later change to the files doesn't reach Facebook. If a run failed, fix the cause and run the workflow by hand with the lesson's name. Run by hand without a name, it checks that the sign-in works and has every permission.
 
 - **Links:** the caption has none. The comment counts toward the same [8 posts, reels and comments with links a month](https://www.facebook.com/help/1929252614431792), which two posts a week just fill. In a month with nine Mondays and Fridays, leave one out.
 - **@followers:** Meta's API can only [mention people who commented or posted](https://developers.facebook.com/documentation/pages-api/comments-mentions), so a person has to type it on Facebook as the Page. `@everyone` is for groups.
