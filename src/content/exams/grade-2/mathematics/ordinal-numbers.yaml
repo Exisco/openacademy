@@ -70,34 +70,34 @@ concepts:
         why: "From the right, mango is 1st and sun is 2nd."
       - ask: |
           ```picture
-          words egg hand cloud house star
+          words egg hand cloud house star fish sun ball cap tree mango seed
           ```
 
-          Start at the **right**. What is **4th**?
+          Start at the left. What is **11th**?
         level: hard
-        choices: ["egg", "hand", "house"]
-        answer: "hand"
-        why: "From the right: star, house, cloud, hand."
+        choices: ["seed", "mango", "tree"]
+        answer: "mango"
+        why: "Count each one from the left. The mango is 11th."
       - ask: |
           ```picture
-          words ball ear seed tree eye
+          words fish star house ball hand egg cap tree sun mango cloud eye
           ```
 
-          Start at the left. In what place is the **tree**?
+          Start at the left. In what place is the **sun**?
         level: hard
-        choices: ["4th", "5th", "2nd"]
-        answer: "4th"
-        why: "Ball, ear, seed, tree. The tree is 4th."
+        choices: ["9th", "10th", "8th"]
+        answer: "9th"
+        why: "Count each one from the left. The sun is the 9th."
       - ask: |
           ```picture
-          words nose mango cap egg cloud
+          words nose mango cap egg cloud ball ear seed tree hand
           ```
 
-          Start at the **right**. In what place is the **mango**?
+          Start at the **right**. In what place is the **cap**?
         level: hard
-        choices: ["3rd", "2nd", "4th"]
-        answer: "4th"
-        why: "From the right: cloud, egg, cap, mango."
+        choices: ["7th", "3rd", "8th"]
+        answer: "8th"
+        why: "Start with the hand and count to the left. The cap is 8th."
       - ask: |
           ```picture
           words fish star house ball hand
@@ -135,11 +135,11 @@ concepts:
         choices: ["twenty", "twentieth", "twelfth"]
         answer: "twentieth"
         why: "20th is the twentieth place."
-      - ask: "How do we read **12th**?"
+      - ask: "Lito is just after the **11th** child. How do we read his place?"
         level: hard
-        choices: ["twelfth", "twentieth", "second"]
+        choices: ["twelfth", "twentieth", "tenth"]
         answer: "twelfth"
-        why: "12th is the twelfth place."
+        why: "After 11th comes 12th, and we read it as twelfth."
       - ask: "Mia writes **first** as 1th. What should she write?"
         level: hard
         choices: ["1nd", "1st", "11th"]

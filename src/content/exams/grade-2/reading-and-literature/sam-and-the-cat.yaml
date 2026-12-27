@@ -142,16 +142,16 @@ concepts:
         choices: ["to have a nap", "to find a pan", "to catch the hat"]
         answer: "to catch the hat"
         why: "The wind took the hat, so Sam ran after it."
-      - ask: "Read: \"Pam had a tan hat. Dan had a red hat.\" Who had the red hat?"
+      - ask: "Read: \"Pam had a tan hat. Dan had a tan bag.\" Who had the bag?"
         level: hard
         choices: ["Pam", "Dan", "the cat"]
         answer: "Dan"
-        why: "The second sentence says Dan had the red hat."
-      - ask: "Read: \"The man sat. The fan ran.\" What was moving?"
+        why: "The second sentence says Dan had the bag."
+      - ask: "Read: \"The man sat. The cat ran.\" What was moving?"
         level: hard
-        choices: ["the fan", "the man", "the mat"]
-        answer: "the fan"
-        why: "The man sat, and the fan ran."
+        choices: ["the cat", "the man", "the mat"]
+        answer: "the cat"
+        why: "The man sat, and the cat ran."
       - ask: "In the story, what came **first**?"
         level: hard
         choices: ["Sam looked at the bag and the pan.", "Sam saw the cat with the hat.", "The wind took the hat."]

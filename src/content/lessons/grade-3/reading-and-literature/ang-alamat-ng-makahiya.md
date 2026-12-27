@@ -18,7 +18,9 @@ Ang alamat ay lumang kuwento tungkol sa pinagmulan ng isang bagay. Nakahawak ka 
 
 ## Explanation
 
-Ang **makahiya** ay maliit na halamang gumagapang sa lupa. Kapag hinawakan mo ang mga dahon nito, tumitiklop ang mga ito, na parang nahihiya. Paano kaya ito ipinaliwanag ng mga tao noong unang panahon?
+Ang **makahiya** ay maliit na halamang gumagapang sa lupa. Kapag hinawakan mo ang mga dahon nito, tumitiklop ang mga ito, na parang nahihiya. **Mag-ingat:** may maliliit na tinik ang tangkay nito. Magpasama sa nakatatanda, at dulo lang ng dahon ang hawakan.
+
+Paano kaya ito ipinaliwanag ng mga tao noong unang panahon?
 
 Basahin muna ang kuwento nang tahimik. Pagkatapos, basahin ito nang malakas.
 
@@ -51,7 +53,7 @@ night: woman 30, man 56, bush 86
 Tahimik ang hardin. Walang sumagot.
 ---
 day: man 24, makahiya 56, woman 84 flip
-Kinaumagahan, may nakita silang maliit na halaman sa lugar na pinagtaguan ni Maria. Ngayon lang nila ito nakita.
+Kinaumagahan, may nakita silang maliit na halaman sa lugar na pinagtaguan ni Maria. Noon lang nila ito nakita.
 ---
 day: woman 26, makahiya-closed 62 big
 Hinawakan ito ni Nanay. Biglang tumiklop ang mga dahon!

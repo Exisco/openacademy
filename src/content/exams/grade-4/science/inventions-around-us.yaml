@@ -42,12 +42,12 @@ concepts:
         answer: "a solar lamp"
         why: "A panel in the sun charges the lamp."
       - ask: |
-          > Aling Sita ties the net between two coconut trees. The wind blows from the sea, and she rests there after lunch.
+          > Aling Sita ties a hammock (duyan) between two coconut trees. The wind blows from the sea, and she rests in the hammock after lunch.
 
           Which one did people **make**?
         level: hard
-        choices: ["the wind", "the sea", "the net"]
-        answer: "the net"
+        choices: ["the wind", "the sea", "the hammock"]
+        answer: "the hammock"
         why: "The wind and the sea are part of nature."
       - ask: "Dan says, \"A calamansi is an invention because it is useful.\" What is the best answer?"
         level: hard
@@ -114,7 +114,7 @@ concepts:
         why: "The label gives a safety warning."
       - ask: "Mia wants to know **both** how a sewing machine works and what people did before it. Whom should she ask?"
         level: hard
-        choices: ["an old tailor who has sewn for many years", "a driver of a jeepney", "a child who likes clothes"]
+        choices: ["an old tailor who has sewn for many years", "a jeepney driver", "a child who likes clothes"]
         answer: "an old tailor who has sewn for many years"
         why: "An old tailor knows the machine and remembers earlier ways."
       - ask: "Leo's grandmother and the manual say different things about the washing machine. What is a good next step?"

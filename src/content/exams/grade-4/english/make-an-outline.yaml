@@ -53,11 +53,11 @@ concepts:
       - ask: |
           > Salt keeps fish from spoiling. Salt gives taste to soup. Our bodies need a little salt. Salt is useful in daily life.
 
-          Which topic fits best?
+          Rina wrote the topic "Salt keeps fish from spoiling". What should she change?
         level: hard
-        choices: ["Fish", "Salt", "Soup"]
-        answer: "Salt"
-        why: "Fish and soup are each in only one sentence. Salt is in all of them."
+        choices: ["Write \"Fish\", because fish comes first.", "Write only \"Salt\", because the topic covers every sentence.", "Nothing, because it is a fact in the text."]
+        answer: "Write only \"Salt\", because the topic covers every sentence."
+        why: "Rina wrote one detail. The topic is a few words that fit the whole text."
       - ask: |
           > The lagundi leaf is boiled to make a drink for cough. The sambong leaf is made into tea. The ampalaya leaf is cooked with munggo. People use many kinds of leaves.
 

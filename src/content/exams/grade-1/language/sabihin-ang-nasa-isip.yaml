@@ -37,22 +37,22 @@ concepts:
         level: hard
         choices: ["Masaya ako ngayon.", "Masaya ako dahil kasama ko si Lolo.", "Si Lolo ay nasa bahay."]
         answer: "Masaya ako dahil kasama ko si Lolo."
-        why: "Sinasabi ng dahil kung bakit."
+        why: "Sinasabi ng salitang \"dahil\" kung bakit."
       - ask: "\"Malungkot ako dahil ___.\" Lumipat ng bahay ang kaibigan ni Omar. Ano ang idadagdag niya?"
         level: hard
         choices: ["may bago akong sapatos", "wala na rito ang kaibigan ko", "paborito ko ang mangga"]
         answer: "wala na rito ang kaibigan ko"
         why: "Malungkot siya dahil malayo na ang kaibigan niya."
-      - ask: "Kinakabahan si Lea bago magsalita sa klase. Ano ang mabuting gawin niya?"
+      - ask: "Nanginginig ang boses ni Lea sa harap ng klase. Sabi niya, \"Kinakabahan ako dahil ___.\" Aling dugtong ang bagay?"
         level: hard
-        choices: ["sumigaw nang malakas", "umuwi agad", "huminga nang malalim, saka magsalita"]
-        answer: "huminga nang malalim, saka magsalita"
-        why: "Nakakatulong ang malalim na paghinga."
-      - ask: "May lihim na nagpapalungkot kay Abdul. Ano ang mabuting gawin niya?"
+        choices: ["natapos ko na ang almusal ko", "asul ang bag ko", "ngayon lang ako magsasalita rito"]
+        answer: "ngayon lang ako magsasalita rito"
+        why: "Sinasabi nito kung bakit siya kinakabahan."
+      - ask: "Nakangiti si Abdul pero sabi niya, \"Malungkot ako.\" Paano mo malalaman kung bakit?"
         level: hard
-        choices: ["sabihin sa matandang pinagkakatiwalaan", "magalit sa sarili", "itago ito habambuhay"]
-        answer: "sabihin sa matandang pinagkakatiwalaan"
-        why: "Makakatulong ang matandang pinagkakatiwalaan. Walang kasalanan si Abdul."
+        choices: ["Tatanungin ko siya at makikinig ako.", "Sasabihin kong masaya siya.", "Huhulaan ko na lang."]
+        answer: "Tatanungin ko siya at makikinig ako."
+        why: "Hindi laging nakikita sa mukha ang nararamdaman, kaya magtanong at makinig."
       - ask: "Galit si Dino. Aling sagot ang nagsasabi ng damdamin nang **hindi nananakit**?"
         level: hard
         choices: ["Itinulak niya ang kaklase.", "\"Ang pangit mo!\"", "\"Galit ako dahil sinira mo ang guhit ko.\""]
@@ -85,11 +85,11 @@ concepts:
         choices: ["Kailangan ko po ng libro.", "Kailangan ko po ng lapis.", "Kailangan ko po ng tuwalya."]
         answer: "Kailangan ko po ng tuwalya."
         why: "Pampatuyo ang tuwalya."
-      - ask: "Gutom si Mila, pero sumimangot lang siya. Ano ang mas mabuti?"
+      - ask: "Sabi ni Mila, \"Gusto ko ng kendi. Kailangan ko ng gamot dahil may lagnat ako.\" Alin ang dapat unahin?"
         level: hard
-        choices: ["sabihin niya, \"Nay, gutom na po ako.\"", "matulog na lang siya", "sumimangot pa siya"]
-        answer: "sabihin niya, \"Nay, gutom na po ako.\""
-        why: "Malalaman ni Nanay kapag sinabi niya."
+        choices: ["gamot", "pareho lang", "kendi"]
+        answer: "gamot"
+        why: "Kailangan ang gamot kapag may lagnat. Gusto lang ang kendi."
       - ask: "Gusto ni Ben ang pula. Gusto ni Lea ang asul. Ano ang magandang sabihin ni Ben?"
         level: hard
         choices: ["\"Mali ang gusto mo.\"", "\"Ayos lang na magkaiba tayo ng gusto.\"", "\"Hindi na tayo magkaibigan.\""]
@@ -112,7 +112,7 @@ concepts:
         why: "Malalaman natin ang gusto niya kapag nagtanong tayo."
   - name: "Magbahagi ng ideya"
     questions:
-      - ask: "Paano magsisimula kapag may ideya ka?"
+      - ask: "May ideya ka. Paano mo sisimulan ang sasabihin mo?"
         level: easy
         choices: ["Sa tingin ko, ...", "Salamat, ...", "Paalam, ..."]
         answer: "Sa tingin ko, ..."

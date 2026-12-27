@@ -34,6 +34,8 @@ Tingnan si Mila. May apat siyang sinabi.
 
 "**Kailangan ko po ng** tubig."
 
+Ang **kailangan** ay dapat mayroon tayo, tulad ng tubig at gamot. Ang **gusto** ay nagpapasaya sa atin, pero puwedeng wala.
+
 **4. Ang ideya ko**
 
 "**Sa tingin ko,** maganda kung magtanim tayo ng bulaklak."
@@ -49,7 +51,7 @@ Sabihin ang **dahil** para malaman nila kung bakit.
 
 Puwedeng magkaiba ang gusto ninyo ng kaibigan mo. **Ayos lang iyon.** Makinig ka rin sa kaniya.
 
-Kapag may masakit, may nakakatakot o may lihim na nagpapalungkot sa iyo, **sabihin agad sa matandang pinagkakatiwalaan mo.** Hindi ka magkakamali kapag nagsabi ka.
+Kapag may masakit, may nakakatakot o may lihim na nagpapalungkot sa iyo, **sabihin agad sa matandang pinagkakatiwalaan mo.** Walang masama sa pagsasabi. Hindi mo kasalanan ang nangyari.
 
 ## Worked examples
 
@@ -114,7 +116,7 @@ Sabihin nang malakas sa kasama mo.
 ## Self-check
 
 1. Ano ang idadagdag mo para malaman nila kung bakit: "Natatakot ako ___ ..."?
-2. Ayaw ng kaibigan mo ang gusto mong laro. Ano ang puwede mong sabihin?
+2. Ayaw ng kaibigan mo sa larong gusto mo. Ano ang puwede mong sabihin?
 3. Tumayo ka at sabihin sa kasama mo ang isang gusto mo at isang nararamdaman mo.
 
 ## Answer key

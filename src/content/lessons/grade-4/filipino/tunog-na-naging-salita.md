@@ -18,7 +18,7 @@ Alam mo na ang tunog ng mga bagay sa paligid. Ano ang tunog ng orasan? Ng aso? N
 
 ## Explanation
 
-Ang **tayutay** ay malikhaing paraan ng pagsasabi. Isa rito ang **onomatopeya**: paggamit ng salitang **ginagaya ang tunog** ng bagay, hayop, tao o pangyayari.
+Ang **tayutay** ay malikhaing paraan ng pagsasabi. Isa rito ang **onomatopeya**: paggamit ng salitang **gumagaya sa tunog** ng bagay, hayop, tao o pangyayari.
 
 Basahin nang malakas:
 
@@ -49,13 +49,13 @@ Basahin nang malakas:
 
 Hindi lang tunog ang ibinibigay ng onomatopeya. Tinutulungan nito tayong malaman **kung ano ang nangyayari**, kahit hindi ito direktang sinabi.
 
-1. **Hanapin** ang salitang ginagaya ang tunog.
+1. **Hanapin** ang salitang gumagaya sa tunog.
 2. **Itanong:** Ano ang gumagawa ng ganitong tunog? Malakas ba o mahina?
 3. **Tingnan** ang ibang salita sa pangungusap. Ano ang nangyayari?
 
 Halimbawa: "**Lagaslas** ang sumalubong sa amin pagkatapos ng mahabang paglalakad." Tunog ito ng umaagos na tubig. Ang ibig sabihin: **nakarating na sila sa ilog o talon.**
 
-**Mag-ingat:** Hindi lahat ng salita tungkol sa tunog ay onomatopeya. Sa "Maingay ang silid," inilalarawan ng *maingay* ang silid, pero hindi nito ginagaya ang tunog.
+**Mag-ingat:** Hindi lahat ng salitang tungkol sa tunog ay onomatopeya. Sa "Maingay ang silid," inilalarawan ng *maingay* ang silid, pero hindi nito ginagaya ang tunog.
 
 ## Worked examples
 
@@ -143,7 +143,7 @@ Walang onomatopeya sa pangungusap. Halimbawa ng mayroon: "**Aw! Aw!** tahol ng a
 
 **Subukin ang sarili**
 
-1. Salitang ginagaya ang tunog ng bagay, hayop, tao o pangyayari
+1. Salitang gumagaya sa tunog ng bagay, hayop, tao o pangyayari
 2. Maaaring may nahulog na kaldero o iba pang gamit na metal.
 3. Hindi. Inilalarawan nito ang isang lugar na walang ingay, pero hindi nito ginagaya ang anumang tunog.
 
@@ -153,6 +153,6 @@ Gawin ninyong laro ito. Pipikit ang bata. Gumawa ka ng tunog: kalansing ng susi,
 
 Itanong lagi: "Ano ang nangyayari kapag ganiyan ang tunog?" Ito ang puso ng aralin.
 
-Kung gagamit kayo ng kaldero at sandok, palayuin sa tainga ang tunog at gawing maikli. Ang torotot at kaldero ay ligtas na pamalit sa paputok. Huwag hayaang humawak o mamulot ng paputok ang bata.
+Kung gagamit kayo ng kaldero at sandok, ilayo ang mga ito sa tainga at sandali lang patunugin. Ang torotot at kaldero ay ligtas na pamalit sa paputok. Huwag hayaang humawak o mamulot ng paputok ang bata.
 
-Bago ang kuwento at kathang-isip ang mga tao rito.
+Isinulat ang kuwento para sa araling ito, at kathang-isip ang mga tauhan.

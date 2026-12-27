@@ -37,7 +37,7 @@ concepts:
         level: hard
         choices: ["saying \"Please stop\" and inviting her to join you", "telling her to stop talking", "laughing, but quietly"]
         answer: "saying \"Please stop\" and inviting her to join you"
-        why: "It protects her and includes her."
+        why: "It protects her and includes her. If the teasing goes on, or you don't feel safe speaking up, tell an adult you trust."
       - ask: "Kuya says, \"I didn't finish school, so I don't matter.\" Which answer fits what dignity means?"
         level: hard
         choices: ["\"You matter only if you win something.\"", "\"You will matter when you earn more.\"", "\"You matter because you are a person.\""]
@@ -152,7 +152,7 @@ concepts:
         choices: ["Let your friend decide.", "Post them online for your friend.", "Read them aloud as a surprise."]
         answer: "Let your friend decide."
         why: "The poems belong to your friend."
-      - ask: "Paulo wants to post a dance video online. What should he do **first**?"
+      - ask: "Paolo wants to post a dance video online. What should he do **first**?"
         level: hard
         choices: ["Send it to strangers.", "Add his school and address.", "Talk about it with a parent or guardian."]
         answer: "Talk about it with a parent or guardian."

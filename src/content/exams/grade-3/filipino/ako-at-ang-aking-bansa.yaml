@@ -43,7 +43,7 @@ concepts:
         choices: ["natin", "tayo", "kami"]
         answer: "kami"
         why: "Hindi kasama ang guro sa pag-uwi."
-      - ask: "Sabi ni Tatay sa buong pamilya: \"Linisin natin ang bahay ___.\" Bahay ito ng lahat ng kausap niya. Alin ang tama?"
+      - ask: "Sabi ni Tatay sa buong pamilya: \"Malinis na ang bahay ___.\" Bahay ito ng lahat ng kausap niya. Alin ang tama?"
         level: hard
         choices: ["kami", "natin", "namin"]
         answer: "natin"
@@ -52,7 +52,7 @@ concepts:
         level: hard
         choices: ["Ako ang naghugas ng plato ko.", "Ko ang naghugas ng plato ako.", "Akin ang naghugas ng plato ako."]
         answer: "Ako ang naghugas ng plato ko."
-        why: "Ako ang gumawa, at sa kaniya ang plato."
+        why: "Ang nagsasalita ang naghugas, kaya ako. Siya rin ang may-ari ng plato, kaya ko ang kasunod ng plato."
       - ask: "Sabi ni Mia kay Jun: \"Nanalo **kami** sa laro!\" Sino ang nanalo?"
         level: hard
         choices: ["si Mia at ang mga kasama niya, hindi si Jun", "si Jun lang", "si Mia at si Jun"]
@@ -142,7 +142,7 @@ concepts:
         choices: ["lumikas", "nagsulat ng balita", "nagtaas ng watawat"]
         answer: "lumikas"
         why: "Umalis sila sa lugar na maaaring bahain."
-      - ask: "Bagyo, tulong, ligtas. Alin ang **ayos** ng mga salita sa kuwentong ito? \"Dumaan ang ___. Dumating ang ___. Ngayon, ___ na ang lahat.\""
+      - ask: "Ligtas, tulong, bagyo. Alin ang tamang **ayos** ng mga salita sa kuwentong ito? \"Dumaan ang ___. Dumating ang ___. Ngayon, ___ na ang lahat.\""
         level: hard
         choices: ["tulong, ligtas, bagyo", "ligtas, bagyo, tulong", "bagyo, tulong, ligtas"]
         answer: "bagyo, tulong, ligtas"

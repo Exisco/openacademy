@@ -10,11 +10,11 @@ review:
 
 ## Objective
 
-Makikilala natin ang iba't ibang alternatibong paraan ng paghahalaman, at mapipili natin ang bagay sa isang lugar.
+Makikilala natin ang iba't ibang alternatibong paraan ng paghahalaman, at mapipili natin ang paraang bagay sa isang lugar.
 
 ## Prior knowledge
 
-Kailangan ng halaman ang tubig, liwanag, hangin at sustansiya. Karaniwang sa lupa ng hardin tayo nagtatanim. Paano kung walang bakuran?
+Kailangan ng halaman ang tubig, liwanag, hangin at sustansiya. Karaniwan tayong nagtatanim sa lupa ng hardin. Paano kung walang bakuran?
 
 ## Explanation
 
@@ -42,15 +42,17 @@ Ang **alternatibong paraan ng paghahalaman** ay pagtatanim na iba sa karaniwang 
 
 **Tandaan ang mga salita**
 
-- *Hydro* ay tungkol sa **tubig**.
-- *Aqua* ay tubig din, pero sa aquaponics, isipin ang **aquarium na may isda**.
-- *Aero* ay tungkol sa **hangin**.
+- Ang *hydro* ay tungkol sa **tubig**.
+- Ang *aqua* ay tubig din, pero sa aquaponics, isipin ang **aquarium na may isda**.
+- Ang *aero* ay tungkol sa **hangin**.
 
 **Paano pumili?**
 
 - Kaunti ang gamit at baguhan ka? Subukan ang **container gardening**.
 - Makitid ang lugar pero may matibay na pader? Bagay ang **vertical gardening**.
-- Gusto mo ng gulay at isda, at may malaking lalagyan at laging may kuryente para sa bomba? Bagay ang **aquaponics**.
+- Gusto mo ng gulay at isda, at may malaking lalagyan at laging may kuryente para sa bomba ng tubig (makinang nagpapaakyat ng tubig)? Bagay ang **aquaponics**.
+
+**Para ligtas:** Matanda ang magbubutas at magkakabit ng mga lalagyan. Gumamit ng lalagyang ginamit sa pagkain o tubig, hindi sa pintura o kemikal. Itapon ang tubig na naiipon sa sapin, dahil pinamumugaran ito ng lamok.
 
 Puwedeng magsama ang dalawang paraan. Kapag nakasabit sa pader ang mga boteng may lupa at halaman, container ito at vertical din.
 
@@ -88,7 +90,7 @@ Makitid ang balkonahe niya, may matibay na rehas na nakakabit sa pader, at maara
 
 - Kailangan ng bomba ang aquaponics. Hindi ito bagay.
 - Makitid ang sahig, kaya tipirin ito.
-- Paitaas ang bagay: **vertical gardening**, gamit ang magagaan na lalagyan. Magpapatulong siya sa matanda sa pagkabit.
+- Paitaas ang bagay: **vertical gardening**, gamit ang magagaan na lalagyan. **Matanda ang magkakabit** ng mga ito, sa loob ng rehas at mahigpit ang tali, para walang mahulog sa ibaba. Hindi aakyat o dudungaw si Tess sa rehas.
 
 ### Halimbawa 5
 

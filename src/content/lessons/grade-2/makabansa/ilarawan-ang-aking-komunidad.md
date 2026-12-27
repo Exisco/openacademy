@@ -84,10 +84,10 @@ Mas matagal lakarin ang Barangay Uno. Ito ang **mas malawak**.
 
 **Ilarawan ang komunidad ni Abdul.**
 
-> Nasa pulo ang komunidad ni Abdul. Bangka ang sinasakyan papunta sa bayan. Kaunti ang mga bahay.
+> Nasa pulo ang komunidad ni Abdul. Bangka ang sinasakyan papunta sa bayan. Maliit ang pulo. Dalawampung minuto lang itong lakarin.
 
 - **Lokasyon:** nasa pulo, at bangka ang sinasakyan papunta sa bayan
-- **Laki:** kaunti ang mga bahay
+- **Laki:** maliit, dalawampung minutong lakad
 - **Palatandaan:** pulo, na napaliligiran ng dagat
 
 ### Halimbawa 5
@@ -101,10 +101,10 @@ Gawa ng tao ang palengke. Ang palatandaang heograpikal ay **anyong lupa o anyong
 ## Practice
 
 1. Isulat kung **lokasyon**, **laki** o **palatandaan**: "Malapit sa lungsod ang barangay namin."
-2. Isulat kung **lokasyon**, **laki** o **palatandaan**: "Malawak na kapatagan ang nasa amin."
+2. Isulat kung **lokasyon**, **laki** o **palatandaan**: "May ilog at burol sa amin."
 3. Ano ang tawag sa lupang napaliligiran ng tubig?
 4. Alin ang gawa ng tao: lawa, tulay, burol?
-5. Tapusin: "Nakatira ako sa ___. Malapit ito sa ___. May ___ dito."
+5. Tapusin: "Nakatira ako sa ___. Malapit ito sa ___. ___ (Malawak o Maliit) ang lugar namin. May ___ dito."
 
 ## Self-check
 
@@ -117,10 +117,10 @@ Gawa ng tao ang palengke. Ang palatandaang heograpikal ay **anyong lupa o anyong
 **Ikaw naman!**
 
 1. Lokasyon
-2. Palatandaan ang kapatagan. Sinasabi rin ng "malawak" ang laki.
+2. Palatandaan
 3. Pulo
 4. Tulay
-5. Halimbawa: Nakatira ako sa Barangay Pag-asa. Malapit ito sa palengke. May ilog dito.
+5. Halimbawa: Nakatira ako sa Barangay Pag-asa. Malapit ito sa palengke. Maliit ang lugar namin. May ilog dito.
 
 **Kaya mo na ba?**
 

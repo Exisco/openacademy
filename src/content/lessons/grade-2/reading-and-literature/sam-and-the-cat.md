@@ -14,7 +14,7 @@ We will read a tiny English book. Its words have the short **a** sound, as in **
 
 ## Prior knowledge
 
-You can read many Filipino words by saying each sound. You know the sounds of m, s, t, b, p and n.
+You can read many Filipino words by saying each sound. You know the sounds of m, s, t, b, p, n, h, d, r and g.
 
 ## Explanation
 
@@ -32,9 +32,11 @@ Now put the sounds together.
 
 In English, the letter **c** in *cat* says /k/.
 
+Try three more sounds with a grown-up: /f/ as in **fan**, /v/ as in **van**, and /j/ as in **jam**.
+
 **Two words to know by sight**
 
-- **the**: put your tongue softly between your teeth.
+- **the**: put your tongue softly between your teeth to start. Listen to a grown-up or the Listen button say **the**. Then say it too.
 - **a**: say it short, as in *a hat*.
 
 You are ready! Point to each word as you read.
@@ -73,7 +75,7 @@ Sam and the cat and the hat!
 
 **You read a whole English book!**
 
-**Had** means it was with Sam. **Pan** is what we cook in. A **mat** is a small rug on the floor. **Pat** means to touch softly with your hand.
+**Sam had a hat** means the hat was with Sam. **The cat had the hat** means the hat was with the cat. **Pan** is what we cook in. A **mat** is a small rug on the floor. **Pat** means to touch softly with your hand.
 
 ## Worked examples
 
@@ -136,7 +138,7 @@ Look at the last letter. It is **n**. Its sound is /n/.
 
 1. Read aloud: **fan**, **bag**, **tap**.
 2. What did the wind take from Sam?
-3. Where was the hat?
+3. Where was the hat at the end of the story?
 4. What part of the story made you smile? Why?
 
 ## Answer key
@@ -161,6 +163,8 @@ Read the instructions to your child, and let your child read the book. The book 
 
 Say the sounds, not the letter names: "mmm", not "em". Keep /b/, /t/ and /p/ short. The short a in *cat* isn't in Filipino, so it takes time. If you aren't sure how a word sounds, press the Listen button and say it together. Any English accent is fine.
 
-The whole story is in this lesson, so you need no other book. You can print it too. Read it again tomorrow. Children who meet a cat should ask its owner before they touch it, and wash their hands after.
+The whole story is in this lesson, so you need no other book. You can print it too. Read it again tomorrow. 
+
+Children should ask you and the cat's owner before they touch a cat, and wash their hands after. They stay away from stray cats. **If a cat bites or scratches your child, wash the wound with soap and running water for 15 minutes and go to a health center or animal bite center right away**, because cats can carry rabies.
 
 This is a new story. Sam, Dan and Mia are made up.

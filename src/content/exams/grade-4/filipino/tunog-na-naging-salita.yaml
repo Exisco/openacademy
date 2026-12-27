@@ -27,7 +27,7 @@ concepts:
         level: easy
         choices: ["sinasabi ang kulay", "ginagaya ang tunog", "binibilang ang bagay"]
         answer: "ginagaya ang tunog"
-        why: "Salitang ginagaya ang tunog ang onomatopeya."
+        why: "Ang onomatopeya ay salitang gumagaya sa tunog."
       - ask: "\"Kalabog! Nahulog ang sako ng bigas.\" Alin ang onomatopeya?"
         level: easy
         choices: ["bigas", "sako", "kalabog"]
@@ -43,21 +43,21 @@ concepts:
         choices: ["Kumalampag ang yero sa hangin.", "Tik-tak ng orasan ang kasama ko.", "Maingay ang mga tao sa palengke."]
         answer: "Maingay ang mga tao sa palengke."
         why: "Naglalarawan ang maingay. Hindi nito ginagaya ang tunog."
-      - ask: "\"Mabigat ang ulan. Dumagundong ang langit, at nagtago ang pusa.\" Alin ang galing sa onomatopeya?"
+      - ask: "\"Malakas ang ulan. Dumagundong ang langit, at nagtago ang pusa.\" Alin ang galing sa onomatopeya?"
         level: hard
-        choices: ["dumagundong", "mabigat", "nagtago"]
+        choices: ["dumagundong", "malakas", "nagtago"]
         answer: "dumagundong"
         why: "Galing ito sa dagundong, na ginagaya ang malakas na tunog."
       - ask: "Sabi ni Lea: \"Onomatopeya ang *malakas* dahil tungkol ito sa tunog.\" Ano ang isasagot mo?"
         level: hard
-        choices: ["Oo, dahil lahat ng salita tungkol sa tunog ay onomatopeya.", "Hindi, dahil inilalarawan nito ang tunog pero hindi ginagaya.", "Oo, dahil mahaba ang salita."]
+        choices: ["Oo, dahil lahat ng salitang tungkol sa tunog ay onomatopeya.", "Hindi, dahil inilalarawan nito ang tunog pero hindi ginagaya.", "Oo, dahil mahaba ang salita."]
         answer: "Hindi, dahil inilalarawan nito ang tunog pero hindi ginagaya."
         why: "Dapat ginagaya ng salita ang mismong tunog."
       - ask: "Aling dalawang salita ang **parehong** onomatopeya?"
         level: hard
         choices: ["ngiyaw at kaluskos", "pusa at dahon", "tahimik at maingay"]
         answer: "ngiyaw at kaluskos"
-        why: "Ginagaya ng ngiyaw ang pusa, at ng kaluskos ang gumagalaw na dahon."
+        why: "Ginagaya ng ngiyaw ang tunog ng pusa, at ginagaya ng kaluskos ang tunog ng gumagalaw na dahon."
   - name: "Ano ang gumagawa ng tunog?"
     questions:
       - ask: "Ano ang gumagawa ng tunog na **tik-tak**?"
@@ -85,11 +85,11 @@ concepts:
         choices: ["tandang", "baka", "pusa"]
         answer: "pusa"
         why: "Ngiyaw ang tunog ng pusa."
-      - ask: "\"___ ng mga barya sa alkansiya ang nagpangiti kay Tina.\" Alin ang bagay sa patlang?"
+      - ask: "\"___ sa bulsa ni Tina habang tumatakbo siya. Naroon pa pala ang sukli niya.\" Alin ang bagay sa patlang?"
         level: hard
         choices: ["Kalansing", "Lagaslas", "Tilaok"]
         answer: "Kalansing"
-        why: "Kalansing ang tunog ng mga barya."
+        why: "Barya ang sukli, at kalansing ang tunog ng mga barya."
       - ask: "\"May ___ ng papel sa likod ko. Binubuksan pala ni Omar ang regalo.\" Alin ang bagay sa patlang?"
         level: hard
         choices: ["kaluskos", "tahol", "dagundong"]
@@ -100,7 +100,7 @@ concepts:
         choices: ["kaluskos", "dagundong", "ngiyaw"]
         answer: "dagundong"
         why: "Malakas at malalim na tunog ang dagundong."
-      - ask: "Ayaw magising ni Ben ang sanggol. Aling tunog ang **pinakamahina**?"
+      - ask: "Ayaw ni Ben na magising ang sanggol. Aling tunog ang **pinakamahina**?"
         level: hard
         choices: ["kalampag ng kaldero", "kalabog ng pinto", "kaluskos ng papel"]
         answer: "kaluskos ng papel"

@@ -33,6 +33,10 @@ A tree isn't an invention, because nobody made it. A river isn't one either. An 
 | **Older people** | what life was like before it |
 | **Workers**, such as an electrician or a farmer | how it works and how it helps them |
 
+Go with a grown-up you trust when you talk to a worker. Stay away from the tools, wires and machines.
+
+Sometimes two sources say different things. Then ask or read one more good source.
+
 **Explain the impact**
 
 **Impact** means the change that something makes. Use four questions.
@@ -115,13 +119,13 @@ Better: "The electric fan moves air, so **people can feel cooler and sleep bette
 
 ## Practice
 
+You may choose any invention. If it uses electricity, just look at it. Don't open it, and don't touch plugs or wires.
+
 1. Write **invention** or **not an invention**: radio, rain, soap, stone, umbrella.
 2. Read what Aling Nora says: "Before, I washed clothes by hand for three hours. Now the machine washes while I cook." What is the invention? What is its impact?
 3. Look around your home. Choose one invention. What problem does it solve?
 4. Ask an older person, "What did you use before we had this?" Write the answer.
 5. Write two sentences about the impact of your invention. Use **before** and **now**.
-
-Only look at electrical things. Don't open them, and don't touch plugs or wires.
 
 ## Self-check
 

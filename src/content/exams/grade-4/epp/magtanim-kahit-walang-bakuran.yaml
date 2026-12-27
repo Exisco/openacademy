@@ -32,7 +32,7 @@ concepts:
         level: easy
         choices: ["bukas na payong", "basang papel", "malinis na timba"]
         answer: "malinis na timba"
-        why: "Kayang hawakan ng timba ang lupa at halaman."
+        why: "Kasya sa timba ang lupa at halaman."
       - ask: "May sampung boteng may lupa at petsay na magkakapatong ang hilera sa pader. Aling dalawang paraan ang magkasama rito?"
         level: hard
         choices: ["aquaponics at dish", "container at vertical", "aeroponics at container"]
@@ -85,11 +85,11 @@ concepts:
         choices: ["lupa", "hangin", "tubig"]
         answer: "hangin"
         why: "Hangin ang ibig sabihin ng aero."
-      - ask: "Ano ang pagkakatulad ng hydroponics, aquaponics at aeroponics?"
+      - ask: "Naubusan ng lupa ang tindahan. Aling dalawang paraan ang magagawa pa rin ni Kuya Jun, kung may tubig na may sustansiya siya?"
         level: hard
-        choices: ["Laging may isda.", "Hindi kailangan ng tubig.", "Hindi kailangan ng lupa."]
-        answer: "Hindi kailangan ng lupa."
-        why: "Tubig ang nagdadala ng sustansiya sa tatlo."
+        choices: ["container at dish gardening", "dish gardening at hydroponics", "hydroponics at aeroponics"]
+        answer: "hydroponics at aeroponics"
+        why: "Parehong walang lupa ang hydroponics at aeroponics."
       - ask: "Inalis ni Mang Tino ang mga isda sa aquaponics niya. Ano ang kailangan niyang idagdag sa tubig?"
         level: hard
         choices: ["pagkain ng isda", "sustansiya para sa halaman", "mas maraming bato"]
@@ -110,7 +110,7 @@ concepts:
         choices: ["Nasa hangin ang mga ugat.", "Aquaponics ito.", "Walang lupa rito."]
         answer: "Aquaponics ito."
         why: "Walang isda, kaya hindi ito aquaponics. Aeroponics ito."
-  - name: "Piliin ang bagay"
+  - name: "Piliin ang bagay na paraan"
     questions:
       - ask: "Baguhan si Joy, at may lupa at lumang paso siya. Alin ang pinakamadaling simulan?"
         level: easy
@@ -127,15 +127,15 @@ concepts:
         choices: ["sa loob ng madilim na kabinet", "sa lugar na nasisikatan ng araw", "sa ilalim ng kama"]
         answer: "sa lugar na nasisikatan ng araw"
         why: "Kailangan ng petsay ang liwanag."
-      - ask: "Sino ang dapat magbutas ng lalagyan?"
+      - ask: "Gusto ni Nena ng munting tanawin ng maliliit na halaman sa mesa. Aling paraan ang bagay?"
         level: easy
-        choices: ["kahit sinong bata", "matanda", "sanggol"]
-        answer: "matanda"
-        why: "Matalim ang pambutas, kaya matanda ang gagawa."
+        choices: ["aeroponics", "dish gardening", "aquaponics"]
+        answer: "dish gardening"
+        why: "Magkakasama ang maliliit na halaman sa isang mababaw na lalagyan."
       - ask: "Aling lalagyan ang ligtas sa gulay?"
         level: easy
-        choices: ["malinis na timbang ginamit sa tubig", "lata ng pintura", "lalagyan ng kemikal"]
-        answer: "malinis na timbang ginamit sa tubig"
+        choices: ["malinis na timba na ginamit sa tubig", "lata ng pintura", "lalagyan ng kemikal"]
+        answer: "malinis na timba na ginamit sa tubig"
         why: "Puwedeng mapunta sa gulay ang natirang pintura o kemikal."
       - ask: "Laging nawawalan ng kuryente sa lugar ni Ben. Aling paraan ang mas bagay kaysa sa aquaponics na may bomba?"
         level: hard

@@ -47,7 +47,7 @@ A **talent** is something you can do well, or can learn to do well with practice
 
 > After I ___, I will ___ for ___ minutes.
 
-3. **Share it.** Use it to help or bring joy. Start with one person. You choose what to share and with whom.
+3. **Share it.** Use it to help or bring joy. Start with one person. You choose what to share and with whom. Before you share anything online, talk with a parent or guardian.
 
 **Sharing is different from showing off**
 
@@ -96,7 +96,7 @@ She can start with one person. She draws a birthday card for her grandmother. Th
 
 Paolo dances. A classmate laughs and says, "Boys don't dance."
 
-Paolo can say, "I like dancing, and I practice hard. Please don't laugh at me." He respects himself, and he doesn't insult back. If it goes on, he can tell a teacher.
+Paolo can say, "I like dancing, and I practice hard. Please don't laugh at me." He respects himself, and he doesn't insult back. If it goes on, or he doesn't feel safe, he can tell a teacher.
 
 ### Example 5
 
@@ -118,7 +118,7 @@ The contest judged **one song on one day**. It didn't judge her worth as a perso
 
 1. Explain dignity in your own words.
 2. How do you know if someone is sharing or showing off?
-3. Follow your habit plan for three days. Then ask: What worked? What small thing will I change?
+3. After this lesson, follow your habit plan for three days. Then come back and ask: What worked? What small thing will I change?
 
 ## Answer key
 

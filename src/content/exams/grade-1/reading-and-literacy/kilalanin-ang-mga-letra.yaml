@@ -43,11 +43,11 @@ concepts:
         choices: ["b", "q", "d"]
         answer: "d"
         why: "Sa d, nasa kanan ang mataas na guhit."
-      - ask: "Alin ang letrang may alon sa itaas?"
+      - ask: "Alin ang letrang **n** na may maliit na alon sa ibabaw?"
         level: hard
-        choices: ["ñ", "n", "m"]
+        choices: ["ñ", "n", "h"]
         answer: "ñ"
-        why: "May alon sa itaas ang ñ."
+        why: "Ang ñ ay n na may maliit na alon sa ibabaw."
       - ask: "Tingnan: **p b p p**. Aling letra ang naiiba?"
         level: hard
         choices: ["b", "p"]
@@ -85,16 +85,16 @@ concepts:
         choices: ["t", "l", "f"]
         answer: "t"
         why: "Magkapares ang T at t."
-      - ask: "Alin ang maliit na letra ng **B**?"
+      - ask: "Aling salita ang nagsisimula sa maliit na letra ng **B**?"
         level: hard
-        choices: ["d", "p", "b"]
-        answer: "b"
+        choices: ["dahon", "pusa", "bola"]
+        answer: "bola"
         why: "Nasa kaliwa ang mataas na guhit ng b."
-      - ask: "Alin ang malaking letra ng **g**?"
+      - ask: "Isusulat ni Mila ang pangalang **gina** nang tama. Aling malaking letra ang gagamitin niya sa simula?"
         level: hard
         choices: ["G", "O", "C"]
         answer: "G"
-        why: "Magkaiba ang hugis ng G at g, pero magkapares sila."
+        why: "Magkapares ang G at g, at malaking letra ang simula ng pangalan."
       - ask: "Aling dalawa ang **magkapares**?"
         level: hard
         choices: ["B at d", "R at n", "R at r"]
@@ -147,7 +147,7 @@ concepts:
         choices: ["pato", "dahon", "bahay"]
         answer: "dahon"
         why: "Tingnan ang guhit: nasa kanan ito sa d."
-      - ask: "Aling letra ang **nasa parehong** salita: **mata** at **tubo**?"
+      - ask: "Aling letra ang makikita sa **mata** at makikita rin sa **tubo**?"
         level: hard
         choices: ["t", "m", "b"]
         answer: "t"

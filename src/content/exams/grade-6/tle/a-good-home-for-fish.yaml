@@ -38,7 +38,7 @@ concepts:
         choices: ["The soil is mostly gravel.", "The soil holds water.", "The hole is too deep for fish."]
         answer: "The soil holds water."
         why: "Most of the water stayed, so the soil is good for a pond."
-      - ask: "The ball test worked, but the hole test failed. What should the farmer do?"
+      - ask: "The ball of soil held together, but the water in the hole was gone by morning. What should the farmer do?"
         level: hard
         choices: ["Put in the fish first.", "Dig the pond there anyway.", "Test another spot."]
         answer: "Test another spot."
@@ -48,11 +48,11 @@ concepts:
         choices: ["Both are the same, because the soil is the same", "B, because the fish won't be washed away", "A, because floods bring free fish"]
         answer: "B, because the fish won't be washed away"
         why: "The soil is equal, so the flood decides."
-      - ask: "Where should the drain of a pond on a slope be?"
+      - ask: "Mang Isko put the drain on the high side of the slope. What will happen when he empties the pond?"
         level: hard
-        choices: ["on the low side", "in the middle of the top edge", "on the high side"]
-        answer: "on the low side"
-        why: "Water flows down, so it leaves from the low side."
+        choices: ["Much of the water and fish will stay in the low side.", "The soil will turn salty.", "All the water will leave quickly."]
+        answer: "Much of the water and fish will stay in the low side."
+        why: "Water flows down, so the drain belongs on the low side."
       - ask: "A site has clay soil, clean water and a gentle slope, but no way to empty the pond. Which problem will come up at harvest?"
         level: hard
         choices: ["The soil will turn salty.", "The fish will be the wrong kind.", "It will be hard to catch all the fish."]
@@ -85,11 +85,11 @@ concepts:
         choices: ["pebbles", "plankton", "nets"]
         answer: "plankton"
         why: "Plankton is natural fish food."
-      - ask: "A pond is 100 square meters and has 500 fish. What is the stocking density?"
+      - ask: "A pond is 20 m long and 5 m wide, and has 500 fish. What is the stocking density?"
         level: hard
-        choices: ["50 fish for each square meter", "400 fish for each square meter", "5 fish for each square meter"]
+        choices: ["25 fish for each square meter", "100 fish for each square meter", "5 fish for each square meter"]
         answer: "5 fish for each square meter"
-        why: "500 ÷ 100 = 5."
+        why: "The area is 100 square meters, and 500 ÷ 100 = 5."
       - ask: "An expert says 3 fish for each square meter. The pond is 30 m long and 10 m wide. How many fish go in?"
         level: hard
         choices: ["120", "900", "300"]
@@ -147,18 +147,18 @@ concepts:
         choices: ["soil that holds water", "the right topography", "a year-round water supply"]
         answer: "a year-round water supply"
         why: "Rain can stop for months."
-      - ask: "Why is it a mistake to put in as many fish as will fit?"
+      - ask: "Two ponds are the same size and have the same clean water. After a month, only the fish in Pond B gasp at the surface. What should the farmer check first?"
         level: hard
-        choices: ["They make the pond larger.", "They use up oxygen and make the water dirty.", "They turn clay into sand."]
-        answer: "They use up oxygen and make the water dirty."
-        why: "Crowded fish may get sick or die."
+        choices: ["if Pond B has a prettier fence", "if Pond B has more fish", "if Pond B is closer to the road"]
+        answer: "if Pond B has more fish"
+        why: "More fish in the same water use up more oxygen."
       - ask: "Put these in order: 1) add the fish, 2) test the soil, 3) dig the pond, 4) harvest."
         level: hard
         choices: ["2, 3, 1, 4", "3, 1, 4, 2", "1, 2, 3, 4"]
         answer: "2, 3, 1, 4"
         why: "Test, dig, add the fish, and then harvest."
-      - ask: "Ramil has 50 pesos of feed left for the week, and a day's feed costs 10 pesos. For how many days will it last?"
+      - ask: "Ramil's fish gasp at the surface each morning, and he doesn't know why. He has clean water and few fish. What should he do first?"
         level: hard
-        choices: ["40", "5", "7"]
-        answer: "5"
-        why: "50 ÷ 10 = 5 days, so he must buy more before day 6."
+        choices: ["wait until harvest", "ask the agriculture office or BFAR for help", "add more fish"]
+        answer: "ask the agriculture office or BFAR for help"
+        why: "The farmer needs to know what is wrong before he can fix it."

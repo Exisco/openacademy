@@ -32,7 +32,7 @@ Basahin ang sulat ni Karlo. Pansinin ang mga salitang makapal ang sulat.
 | --- | --- | --- |
 | ako | kapag ikaw ang nagsasalita | **Ako** si Karlo. |
 | ko | para sa bagay na iyo, kasunod ng pangalan nito | lapis **ko** |
-| akin, aking | para sa bagay na iyo | Sa **akin** ito. Ito ang **aking** lapis. |
+| akin, aking | para sa bagay na iyo: **aking** kung kasunod agad ang pangalan ng bagay, **akin** kung hindi | Sa **akin** ito. Ito ang **aking** lapis. |
 | kami, namin | ako at ang iba, **hindi** kasama ang kausap | Aalis na **kami**. Paalam! |
 | tayo, natin | ako, ang iba, at **kasama** ang kausap | Halika, maglaro **tayo**! |
 

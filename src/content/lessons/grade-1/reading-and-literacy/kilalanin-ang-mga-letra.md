@@ -1,7 +1,7 @@
 ---
 plan: kilalanin-ang-mga-letra
 minutes: 20
-materials: "Papel, lapis at krayola"
+materials: "Papel at lapis"
 author: mulat
 aiUse: drafted
 review:
@@ -53,6 +53,8 @@ Iisang letra pa rin sila. Magkapareho ang pangalan at tunog.
 - May alon o tulis: **m**, **w**, **S**
 
 **Mag-ingat sa magkakahawig!**
+
+Itaas ang kaliwang kamay mo. Itaas ang kanang kamay mo. Magpatulong sa kasama mo kung hindi ka sigurado.
 
 - **b**: nasa kaliwa ang mataas na guhit.
 - **d**: nasa kanan ang mataas na guhit.
@@ -158,7 +160,7 @@ C   G   O
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang mga panuto, tanong at pagpipilian. Hindi kailangang makabisado ang 28 letra sa isang araw. Magsimula sa mga letra ng pangalan ng bata, dahil iyon ang pinakamahalaga sa kaniya. Magdagdag ng dalawa o tatlo bawat araw.
+Basahin nang malakas ang mga panuto, tanong at pagpipilian. Hindi kailangang makabisado ang 28 letra sa isang araw. Magsimula sa mga letra ng pangalan ng bata, dahil iyon ang pinakamahalaga sa kaniya. Magdagdag ng dalawa o tatlo bawat araw. Ang basa sa Ñ ay "enye", at ang basa sa NG ay "en-dyi". Kung hindi sigurado sa pangalan ng ibang letra, magtanong sa guro.
 
 Maghanap ng letra sa karton ng gatas, karatula o lumang diyaryo: "Nasaan ang letrang K?"
 

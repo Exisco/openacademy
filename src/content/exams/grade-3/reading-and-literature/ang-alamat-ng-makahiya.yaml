@@ -38,7 +38,7 @@ concepts:
         choices: ["pabulong at maingat", "paiyak", "pasigaw at mabilis"]
         answer: "pabulong at maingat"
         why: "Ayaw niyang magising ang mga sisiw."
-      - ask: "Basahin: \"Nahanap ko na ang tuta!\" sigaw ni Ben. Kanina pa siya umiiyak. Ano ang nagbago sa boses niya?"
+      - ask: "Basahin: \"Nahanap ko na ang tuta!\" sigaw ni Ben. Umiiyak siya kanina, bago niya nahanap ang tuta. Ano ang nagbago sa boses niya?"
         level: hard
         choices: ["Naging inaantok ito.", "Naging masaya at magaan ito.", "Lalo itong lumungkot."]
         answer: "Naging masaya at magaan ito."
@@ -85,11 +85,11 @@ concepts:
         choices: ["isang maliit na halaman", "isang bagong bisita", "isang malaking bahay"]
         answer: "isang maliit na halaman"
         why: "Nasa lugar ito na pinagtaguan ni Maria."
-      - ask: "Bakit dinala ni Nanay si Maria sa hardin?"
+      - ask: "Ano kaya ang naramdaman ni Nanay nang walang sumagot sa tawag niya?"
         level: hard
-        choices: ["para makipaglaro sa kaibigan", "para maging ligtas siya", "para magdilig ng halaman"]
-        answer: "para maging ligtas siya"
-        why: "May paparating na mga magnanakaw."
+        choices: ["natuwa", "nag-alala", "nainip"]
+        answer: "nag-alala"
+        why: "Hinahanap niya si Maria, pero tahimik ang hardin."
       - ask: "Alin ang nangyari **bago** dumating ang mga magnanakaw?"
         level: hard
         choices: ["Dinala si Maria sa hardin.", "Napaluha si Nanay.", "Tumiklop ang mga dahon."]
@@ -137,17 +137,17 @@ concepts:
         choices: ["listahan ng bibilhin", "lumang kuwento tungkol sa pinagmulan ng isang bagay", "balita tungkol sa nangyari kahapon"]
         answer: "lumang kuwento tungkol sa pinagmulan ng isang bagay"
         why: "Ipinaliliwanag ng alamat kung saan nagmula ang isang bagay."
-      - ask: "Alin ang **hindi** mangyayari sa tunay na buhay?"
+      - ask: "May nagsabi: \"Totoong bata noon ang bawat makahiya.\" Ano ang mabuting isagot?"
         level: hard
-        choices: ["Inalagaan ng mag-asawa ang halaman.", "Nahihiya ang bata sa bisita.", "Naging halaman ang isang bata."]
-        answer: "Naging halaman ang isang bata."
-        why: "Sa alamat lang nagiging halaman ang tao."
-      - ask: "Ayon sa agham, paano nakatutulong ang pagtiklop sa makahiya?"
+        choices: ["\"Mali, dahil walang makahiya.\"", "\"Tama, dahil nasa kuwento iyon.\"", "\"Bahagi iyon ng alamat. Halaman ito na tumutubo mula sa buto.\""]
+        answer: "\"Bahagi iyon ng alamat. Halaman ito na tumutubo mula sa buto.\""
+        why: "Paliwanag ng alamat iyon, at hindi nangyayari sa tunay na buhay."
+      - ask: "May kambing na lumapit sa makahiya. Dumikit ang nguso nito sa mga dahon. Ano ang susunod na mangyayari, at paano ito nakatutulong sa halaman?"
         level: hard
-        choices: ["Nakaiiwas itong kainin ng hayop.", "Nagiging bata ito.", "Nagiging mas matamis ito."]
-        answer: "Nakaiiwas itong kainin ng hayop."
-        why: "Ang biglang pagtiklop ay proteksiyon ng halaman."
-      - ask: "Aling bahagi ni Maria ang katulad ng pagtiklop ng dahon?"
+        choices: ["Titiklop ang mga dahon, kaya baka hindi ito kainin.", "Tatakbo ang halaman palayo.", "Lalaki ang mga dahon, kaya mas masarap ito."]
+        answer: "Titiklop ang mga dahon, kaya baka hindi ito kainin."
+        why: "Tumitiklop ang dahon kapag may dumikit, at proteksiyon iyon ng halaman."
+      - ask: "Alin sa mga ginagawa o ugali ni Maria ang katulad ng pagtiklop ng dahon?"
         level: hard
         choices: ["ang pagiging masunurin niya", "ang pagdidilig niya ng halaman", "ang pagtatago niya kapag nahihiya"]
         answer: "ang pagtatago niya kapag nahihiya"

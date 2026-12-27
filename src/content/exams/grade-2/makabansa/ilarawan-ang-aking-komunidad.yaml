@@ -75,11 +75,11 @@ concepts:
         choices: ["May talon sa amin.", "Katabi namin ang lungsod.", "Malawak ang barangay namin."]
         answer: "Malawak ang barangay namin."
         why: "Sinasabi ng malawak kung gaano kalaki."
-      - ask: "May 10 bahay sa Sitio A. May 100 bahay sa Sitio B. Alin ang may mas maraming bahay?"
+      - ask: "Limang minuto lakarin ang Sitio A. Isang oras lakarin ang Sitio B. Alin ang mas malawak?"
         level: easy
         choices: ["pareho", "Sitio B", "Sitio A"]
         answer: "Sitio B"
-        why: "Mas marami ang 100 kaysa sa 10."
+        why: "Mas matagal lakarin ang Sitio B."
       - ask: "Ano ang kabaligtaran ng **malawak**?"
         level: easy
         choices: ["maliit", "malakas", "mahaba"]
@@ -137,11 +137,11 @@ concepts:
         choices: ["pulo", "ilog", "kapatagan"]
         answer: "pulo"
         why: "Pulo ang lupang nasa gitna ng tubig."
-      - ask: "Alin ang palatandaang **likha ng kalikasan**?"
+      - ask: "May simbahan, tulay, talon at burol sa isang barangay. Alin sa mga ito ang mga **palatandaang heograpikal**?"
         level: hard
-        choices: ["simbahan", "tulay", "talon"]
-        answer: "talon"
-        why: "Gawa ng tao ang tulay at simbahan."
+        choices: ["tulay at talon", "simbahan at tulay", "talon at burol"]
+        answer: "talon at burol"
+        why: "Likha ng kalikasan ang talon at burol. Gawa ng tao ang simbahan at tulay."
       - ask: "Patag at malawak ang lupa sa komunidad ni Rosa, at maraming palayan. Ano ang anyong lupa rito?"
         level: hard
         choices: ["kapatagan", "pulo", "talon"]

@@ -72,7 +72,7 @@ Leave out the small extra words. You don't need to copy everything.
 
 Every sentence is about bees. The topic is **bees**.
 
-"Flowers" is too narrow, because the text is about what bees do.
+"Flowers" isn't the topic. The text names flowers, but it is about what bees do.
 
 ### Example 2
 
@@ -92,7 +92,7 @@ The main idea is **"Bees are important to our food."**
 
 Who? Street sweepers. What do they do? They sweep up leaves and trash.
 
-A short note: **sweepers clean leaves and trash**.
+A short note: **sweepers sweep up leaves and trash**.
 
 ### Example 4
 
@@ -102,7 +102,7 @@ A short note: **sweepers clean leaves and trash**.
 
 - **Topic:** Bamboo
 - **Details:**
-  - A. builds houses and bridges
+  - A. used for houses and bridges
   - B. strips become baskets
   - C. shoots can be food
 - **Main idea:** Bamboo is a very useful plant.
@@ -111,7 +111,7 @@ A short note: **sweepers clean leaves and trash**.
 
 **Which note doesn't belong in the outline?**
 
-Topic: Bamboo. Notes: A. builds houses. B. strips become baskets. C. my uncle has a blue hat.
+Topic: Bamboo. Notes: A. used for houses. B. strips become baskets. C. my uncle has a blue hat.
 
 Notes A and B tell how bamboo is useful. **Note C** isn't about bamboo, so leave it out.
 
@@ -141,7 +141,7 @@ Read the text. Then make an outline.
 
 1. In inductive order, what comes first: the details or the main idea?
 2. How do you check if a sentence is the main idea?
-3. Read again the text about carabaos. A friend writes, "Main idea: Carabaos carry loads." What will you say?
+3. Read the text about carabaos again. A friend writes, "Main idea: Carabaos carry loads." What will you say?
 
 ## Answer key
 

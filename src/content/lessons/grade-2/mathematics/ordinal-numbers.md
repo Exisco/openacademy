@@ -24,7 +24,7 @@ Twenty children line up for the jeepney to the zoo. Everyone wants to know, "Whe
 
 ### 1. Do it
 
-Put 20 bottle caps in a line. Choose a side to start from. This side is the front.
+Put 20 bottle caps in a line. Each cap is one child in the jeepney line. Choose a side to start from. This side is the front.
 
 1. Touch the cap at the front. Say "first".
 2. Touch the next one. Say "second".
@@ -34,7 +34,9 @@ Now turn over the 5th cap. How many caps are before it? Count them. There are 4.
 
 ### 2. Draw it
 
-Draw the line. An arrow shows where it starts. Here are the first five things in a line that starts at the **left**.
+Draw 20 small circles in a line, one for each child. Draw an arrow at the front. Write **1st** under the first circle and **20th** under the last.
+
+Any line works the same way. The five things below start at the **left**.
 
 ```picture
 words sun house tree ball star
@@ -46,7 +48,7 @@ What if we start at the **right**? Then the star is 1st, and the sun is 5th. Alw
 
 ### 3. Write it
 
-Write the number with the last two letters of the word.
+Now write the place of each child in the jeepney line. Write the number with the last two letters of the word.
 
 | 1st to 10th | 11th to 20th |
 | --- | --- |
@@ -93,7 +95,7 @@ The **ear** is 2nd.
 
 ### Example 3
 
-**Ben is 8th in line. Who is just before him, and who is just after him?**
+**Ben is 8th in line. What place is just before him, and what place is just after him?**
 
 The place before 8th is **7th**. The place after 8th is **9th**.
 

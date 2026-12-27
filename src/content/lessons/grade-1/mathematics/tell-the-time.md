@@ -18,7 +18,7 @@ You can read the numbers from 1 to 12. You can count by 5s: 5, 10, 15.
 
 ## Explanation
 
-Miso the dog eats at 6:00. How does Lena know when it is time? She looks at the clock!
+Miso the dog eats at 3:00. How does Lena know when it is time? She looks at the clock!
 
 A clock has two hands. The **short hand** tells the **hour**. The **long hand** tells the **minutes**.
 
@@ -28,7 +28,7 @@ Make a clock. Draw a big circle on paper. Write 12 at the top, 6 at the bottom, 
 
 Use the two sticks as hands.
 
-1. Put the long stick on 12. Put the short stick on 3. It is **3 o'clock**.
+1. Put the long stick on 12. Put the short stick on 3. It is **3 o'clock**. Miso eats!
 2. Move the long stick to 3. Move the short stick a little past 3. It is **quarter past 3**.
 3. Move the long stick to 6. Move the short stick halfway between 3 and 4. It is **half past 3**.
 4. Move the long stick to 9. Move the short stick close to 4. It is almost 4 o'clock!
@@ -57,7 +57,7 @@ clock 3:15
 clock 3:30
 ```
 
-**The long hand is on 9.** It is three quarters past 3. We also say **quarter to 4**.
+**The long hand is on 9.** It is **quarter to 4**. That means 15 more minutes until 4 o'clock.
 
 ```picture
 clock 3:45
@@ -65,7 +65,9 @@ clock 3:45
 
 ### 3. Write it
 
-Write the hour first. Then write two dots and the minutes.
+Touch 12 on your clock. Count by 5s as you touch each number: 1 is **5**, 2 is **10**, 3 is **15**. So when the long hand is on 3, it is 15 minutes. Go on to 6 and to 9.
+
+Now write. Write the hour first. Then write two dots and the minutes. Miso's 3 o'clock is **3:00**.
 
 | Long hand | Minutes | We write |
 | --- | --- | --- |
@@ -74,7 +76,7 @@ Write the hour first. Then write two dots and the minutes.
 | on 6 | 30 | 3:30 |
 | on 9 | 45 | 3:45 |
 
-**Which hour?** The hour is the number that the short hand has just **passed**. At 3:45, the short hand is close to 4, but it isn't there yet. The hour is still 3.
+**Which hour?** At 3 o'clock, the short hand is **on** 3. At other times, the hour is the last number that the short hand **passed**. At 3:45, the short hand is close to 4, but it isn't there yet. The hour is still 3.
 
 ## Worked examples
 
@@ -200,8 +202,8 @@ If every answer is right, go on to the next lesson. If one is different, make th
 
 ## Note for the parent or facilitator
 
-Read the lesson aloud with your child. Point to a real clock with hands if you have one: "It is half past 6. Time to eat!" If you don't, the paper clock is enough.
+**Plan for two days.** On day 1, make the clock and learn the hour and half hour. On day 2, learn the quarter hours. Read the lesson aloud with your child. Point to a real clock with hands if you have one: "It is half past 6. Time to eat!" If you don't, the paper clock is enough.
 
 Most mistakes come from mixing up the hands, or from saying the next hour at 45 minutes. Ask, "Which number did the short hand pass?"
 
-It is fine to use two days: the hour and half hour first, then the quarter hours. Keep the sticks away from babies and toddlers. Lena, Miso and Dino are made up.
+Keep the sticks away from babies and toddlers. Lena, Miso and Dino are made up.

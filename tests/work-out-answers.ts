@@ -535,6 +535,7 @@ const solvers: Record<string, Solver> = {
       if (/In what place/.test(ask)) return short(row.indexOf(bold) + 1);
       return row[number - (/just \*\*after/.test(ask) ? 0 : 1)];
     }
+    if (/How do we read his place/.test(ask)) return inOrder[number + 1];
     if (inOrder.includes(bold)) return short(inOrder.indexOf(bold));
     if (/How do we read/.test(ask)) return inOrder[number];
     if (/written the right way/.test(ask)) return pick(choices, (c) => c === short(parseInt(c)));
@@ -562,23 +563,24 @@ const solvers: Record<string, Solver> = {
     if (/How do we write/.test(ask)) return said(ask);
     if (/The clock says/.test(ask)) return pick(choices, (c) => ask.includes(`says ${said(c)}.`));
     if (/\*\*same\*\* time/.test(ask)) return pick(choices, (c) => said(c) === c.split(' ')[0]);
-    return /half past/.test(ask) ? 'on 6' : undefined;
+    return /Which clock time/.test(ask) ? said(ask) : undefined;
   },
   'kilalanin-ang-mga-letra': (ask, choices) => {
     const [bold, other] = boldWords(ask);
+    if (/may maliit na alon/.test(ask)) return { n: 'ñ' }[bold];
     if (/^Alin ang letrang \*\*/.test(ask)) return bold;
+    if (/nagsisimula/.test(ask)) return pick(choices, (c) => c.startsWith(bold.toLowerCase()));
     if (/maliit na letra/.test(ask)) return bold.toLowerCase();
-    if (/malaking letra/.test(ask)) return bold.toUpperCase();
+    if (/malaking letra/i.test(ask)) return bold[0].toUpperCase();
     if (/magkapares/.test(ask)) return pick(choices, (c) => (new Set(c.toLowerCase().split(' at ')).size === 1) !== /hindi/.test(ask));
     if (/ang naiiba/.test(ask)) return pick(choices, (c) => bold.split(' ').filter((letter) => letter === c).length === 1);
     if (/Aling pangalan/.test(ask)) return pick(choices, (c) => /^\p{Lu}\p{Ll}+$/u.test(c));
     if (/unang letra/.test(ask)) return bold[0];
     if (/huling letra/.test(ask)) return bold.at(-1);
     if (/may letrang \*\*ng/.test(ask)) return pick(choices, (c) => c.includes('ng'));
-    if (/nagsisimula/.test(ask)) return pick(choices, (c) => c.startsWith(bold));
     if (/nagtatapos/.test(ask)) return pick(choices, (c) => c.endsWith(bold));
     if (/Ilang letrang/.test(ask)) return other.split(bold).length - 1;
-    return /salita/.test(ask) ? pick(choices, (c) => boldWords(ask).slice(1).every((word) => word.includes(c))) : undefined;
+    return /makikita rin/.test(ask) ? pick(choices, (c) => boldWords(ask).every((word) => word.includes(c))) : undefined;
   },
   'sam-and-the-cat': (ask, choices) => {
     const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
