@@ -11,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, philippineTime, publishLater, publishTime, readClient, reschedule, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
@@ -194,7 +194,7 @@ const commands = {
     if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', `${read('scripts/full/kit.js')}\n${read(files.full)}`);
+    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName }));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
     const shortPrinted = commands.short(id, files.short);

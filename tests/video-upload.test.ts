@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, subjectOrder, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
-import { problemsOf, videoQueue } from '../src/lessons/video-full';
+import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -226,6 +226,13 @@ describe('the Short', () => {
 });
 
 describe('the full video', () => {
+  it('gets the site\'s name for the board, how to say it, and Mulat\'s face', () => {
+    const parts = { kit: 'kit', lesson: 'lesson', mulat: readFileSync('public/mulat-face.svg', 'utf8'), siteName: 'Mulat' };
+    const site = JSON.parse(fullScene('which-has-more', parts).match(/^const SITE = (.*);\nkit\nlesson$/)![1]);
+    expect(site).toMatchObject({ name: 'Mulat', spoken: 'Moolaht' });
+    expect(Buffer.from(site.mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
+    expect(() => fullScene(plannedLessons.find((p) => p.language === 'fil')!.id, parts)).toThrow('only English');
+  });
   const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
   const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
   it('passes when the size, length, voice and warnings are fine', () => {
