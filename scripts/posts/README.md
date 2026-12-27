@@ -12,7 +12,7 @@ Posts for [our Facebook Page](https://www.facebook.com/mulatacademy/) that invit
 
 ## Write one
 
-- **Time:** Mondays and Fridays at 5 PM, one post each. Other days have Reels. Take the grades in turn, and give a lesson that needs a weekend a Friday.
+- **Time:** Mondays and Fridays at 7 PM, one post each, when parents and children are more likely to be home together. Other days have Reels. Take the grades in turn, and give a lesson that needs a weekend a Friday.
 - **Lesson:** a new one that a parent and child can enjoy together at home with things they have. Its page must be on the site before the post is public.
 - **Picture:** one question that the child can answer, one line to the parent, and a drawing of what they will do. It must not answer its own question.
 - **Caption:** everyday Filipino with a little English, the way one parent talks to another.

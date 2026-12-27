@@ -8,7 +8,7 @@ import { createInterface } from 'node:readline';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { checkPage, checkReel, checkReelTime, describeReel, missingPermissions, pageAddress, permissions, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook.ts';
-import { addLink, justPosted, linkComment, readPost, schedulePost } from '../src/lessons/lesson-post.ts';
+import { addLink, justPosted, linkComment, movePost, readPost, schedulePost } from '../src/lessons/lesson-post.ts';
 import { lessonFile, philippineTime, publishTime, Stop } from '../src/lessons/video-upload.ts';
 
 const help = `npm run facebook -- <command>
@@ -23,6 +23,7 @@ const help = `npm run facebook -- <command>
   status [<lesson>...]       Say what Facebook has now for the Reels posted from this computer
   ready <lesson>             Succeed only if Facebook has finished working on its Reel
   schedule <lesson>...       Have Facebook post the pictures and captions in scripts/posts at their times
+  move <lesson>...           Move posts that Facebook holds to the times in scripts/posts
   show <lesson>              Show the words that the Reel would get. Posts nothing`;
 
 const folder = join(homedir(), '.config', 'openacademy');
@@ -86,22 +87,36 @@ const lessonPost = (id) => {
   return readPost(id, readFileSync(file, 'utf8'));
 };
 
+/** Does one thing with each post, and says at the end which ones went wrong. */
+async function eachPost(ids, act) {
+  if (!ids.length) throw new Stop('Name the lessons.');
+  const page = signedIn();
+  const problems = [];
+  for (const id of ids) {
+    try {
+      console.log(`${id}: ${await act(lessonPost(id), page)}`);
+    } catch (error) {
+      if (!(error instanceof Stop)) throw error;
+      problems.push(`${id}: ${error.message}`);
+    }
+  }
+  if (problems.length) throw new Stop(problems.join('\n'));
+}
+
 const commands = {
   async schedule(...ids) {
-    if (!ids.length) throw new Stop('Name the lessons.');
-    const page = signedIn();
-    const problems = [];
-    for (const id of ids) {
-      try {
-        const post = lessonPost(id);
-        const sent = await schedulePost(post, new Uint8Array(readFileSync(new URL(`${id}.png`, postsFolder))), page);
-        console.log(sent ? `${id}: Facebook posts it on ${philippineTime(post.at)}, Philippine time.` : `${id}: Facebook already has it, so nothing was sent. To change it, use Meta Business Suite.`);
-      } catch (error) {
-        if (!(error instanceof Stop)) throw error;
-        problems.push(`${id}: ${error.message}`);
-      }
-    }
-    if (problems.length) throw new Stop(problems.join('\n'));
+    await eachPost(ids, async (post, page) => {
+      const sent = await schedulePost(post, new Uint8Array(readFileSync(new URL(`${post.id}.png`, postsFolder))), page);
+      return sent ? `Facebook posts it on ${philippineTime(post.at)}, Philippine time.` : 'Facebook already has it, so nothing was sent.';
+    });
+  },
+
+  async move(...ids) {
+    await eachPost(ids, async (post, page) => ({
+      moved: `moved to ${philippineTime(post.at)}, Philippine time.`,
+      there: 'Facebook has it at the right time already.',
+      'no post': 'Facebook holds no such post, so nothing was moved.',
+    }[await movePost(post, page)]));
   },
 
   async ['link-comments']() {

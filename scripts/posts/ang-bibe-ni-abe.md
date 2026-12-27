@@ -1,5 +1,5 @@
 ---
-at: 2027-01-04T17:00
+at: 2027-01-04T19:00
 alt: Drawing of a mother and child pointing at a duck that peeks out from behind a bush. Text: Nasaan si Bibo? Anak mo naman ang magbabasa! Grade 1 Pagbasa. Ang bibe ni Abe. mulat.ph/lessons/ang-bibe-ni-abe
 ---
 

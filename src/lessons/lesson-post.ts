@@ -39,11 +39,15 @@ interface Found { id: string; message?: string; created_time?: string; scheduled
 const isPost = (found: Found, post: LessonPost) =>
   plain(found.message) === plain(post.caption) || Math.abs(timeOf(found.scheduled_publish_time ?? found.created_time ?? '') - post.at.getTime()) < minute;
 
-/** Has Facebook post the picture at its time. Answers false, and sends nothing, if Facebook already holds that post. */
-export async function schedulePost(post: LessonPost, picture: Uint8Array<ArrayBuffer>, page: Page, get: Fetch = fetch, now = new Date()): Promise<boolean> {
+function checkTime(post: LessonPost, now: Date): void {
   const ahead = (post.at.getTime() - now.getTime()) / minute;
   if (ahead < 15) throw new Stop('its time has passed, or is less than 15 minutes away. Give it a later one.');
   if (ahead > 29 * 24 * 60) throw new Stop('its time is more than 29 days away, and Facebook holds a post for 30 at most. Schedule it nearer its time.');
+}
+
+/** Has Facebook post the picture at its time. Answers false, and sends nothing, if Facebook already holds that post. */
+export async function schedulePost(post: LessonPost, picture: Uint8Array<ArrayBuffer>, page: Page, get: Fetch = fetch, now = new Date()): Promise<boolean> {
+  checkTime(post, now);
   const { data = [] } = await ask(get, `${page.id}/scheduled_posts?fields=id,message,scheduled_publish_time&limit=100`, page.token);
   if (data.some((found: Found) => isPost(found, post))) return false;
   const body = new FormData();
@@ -62,6 +66,20 @@ export async function schedulePost(post: LessonPost, picture: Uint8Array<ArrayBu
   // Trying again blindly could post it twice.
   if (!id) throw new Stop('Facebook didn\'t confirm the post. Look at the scheduled posts in Meta Business Suite before you try again.');
   return true;
+}
+
+/** Moves a post that Facebook holds to the time in its file. It never makes a post, so one that someone cancelled stays cancelled. */
+export async function movePost(post: LessonPost, page: Page, get: Fetch = fetch, now = new Date()): Promise<'moved' | 'there' | 'no post'> {
+  const { data = [] } = await ask(get, `${page.id}/scheduled_posts?fields=id,message,scheduled_publish_time&limit=100`, page.token);
+  const found = data.find((one: Found) => isPost(one, post));
+  if (!found) return 'no post';
+  const onTime = (one: Found) => Math.abs(timeOf(one.scheduled_publish_time ?? '') - post.at.getTime()) < minute;
+  if (onTime(found)) return 'there';
+  checkTime(post, now);
+  await ask(get, found.id, page.token, { scheduled_publish_time: String(post.at.getTime() / 1000) });
+  // Facebook can answer yes without changing the time, so look.
+  if (!onTime(await ask(get, `${found.id}?fields=scheduled_publish_time`, page.token))) throw new Stop('Facebook kept the old time. Move it in Meta Business Suite.');
+  return 'moved';
 }
 
 /** Posts that went public in the last day. Their comment is due. */

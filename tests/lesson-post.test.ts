@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { getPlannedLesson } from '../src/curriculum/catalogue';
-import { addLink, justPosted, linkComment, readPost, schedulePost } from '../src/lessons/lesson-post';
+import { addLink, justPosted, linkComment, movePost, readPost, schedulePost } from '../src/lessons/lesson-post';
 import { lessonFile } from '../src/lessons/video-upload';
 
 const page = { id: '42', name: 'Mulat', token: 'page-token' };
@@ -62,6 +62,23 @@ describe('scheduling a post', () => {
     await expect(schedulePost(post, picture, page, facebook().get, new Date('2027-01-04T08:50:00Z'))).rejects.toThrow('passed');
     await expect(schedulePost(post, picture, page, facebook().get, new Date('2026-11-01T00:00:00Z'))).rejects.toThrow('29 days');
     await expect(schedulePost(post, picture, page, facebook({ data: [] }, {}).get, now)).rejects.toThrow('confirm');
+  });
+});
+
+describe('moving a post', () => {
+  const held = { data: [{ id: '42_7', message: 'Nasaan si Bibo?', scheduled_publish_time: 1799053200 - 7200 }] };
+  it('gives Facebook the new time, and checks that it took it', async () => {
+    const { asked, get } = facebook(held, { success: true }, { scheduled_publish_time: 1799053200 });
+    expect(await movePost(post, page, get, now)).toBe('moved');
+    expect(asked[1]).toEqual({ url: 'https://graph.facebook.com/v26.0/42_7', body: { scheduled_publish_time: '1799053200' } });
+    await expect(movePost(post, page, facebook(held, { success: true }, { scheduled_publish_time: 1799046000 }).get, now)).rejects.toThrow('old time');
+  });
+  it('sends nothing for a post that is on time or was cancelled', async () => {
+    const onTime = facebook({ data: [{ id: '42_7', message: 'Nasaan si Bibo?', scheduled_publish_time: 1799053200 }] });
+    expect(await movePost(post, page, onTime.get, now)).toBe('there');
+    const cancelled = facebook({ data: [] });
+    expect(await movePost(post, page, cancelled.get, now)).toBe('no post');
+    expect([onTime.asked.length, cancelled.asked.length]).toEqual([1, 1]);
   });
 });
 
