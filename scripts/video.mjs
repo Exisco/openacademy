@@ -29,7 +29,7 @@ const help = `npm run video -- <command>
   reschedule <video> <time>  Move a scheduled video to another Philippine time
   status <video>...          Say whether each video is public, unlisted or private, and when a scheduled one goes public
   publish <lesson>           Make the lesson's video and Short public
-  playlist <lesson>...       Put public lesson videos in their subject's playlist, in the order to learn them
+  playlist <lesson>...       Put public lesson videos in their grade's playlist, subject by subject
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
