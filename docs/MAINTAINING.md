@@ -12,6 +12,7 @@
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
 | [Upload lesson videos](#upload-a-lesson-video) | A Google Cloud project, and a sign-in to the OpenAcademy YouTube channel |
+| [Let GitHub make and post the videos](#let-github-make-and-post-the-videos) | Both sign-ins, and admin rights on the GitHub repository |
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 
@@ -292,6 +293,38 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 Videos go only to the channel whose id is `channelId` in `src/lessons/video-upload.ts`. If you're signed in to another one, the command stops before it uploads anything. Run `npm run video -- login` again and pick the right channel.
 
 The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script upload videos and make them public. YouTube has no smaller permission for that, so whoever has the file could also change or delete videos. Keep that file and the JSON file out of this repository, chat and email. To take the permission back, remove the app from your [Google account](https://myaccount.google.com/connections).
+
+## Let GitHub make and post the videos
+
+Two workflows do this, so no computer of ours has to be on:
+
+1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
+2. A person watches them. `npm run video -- watch <folder> <lesson>...` joins the files of several lessons into one video.
+3. **Merging the pull request approves its videos.** **Post lesson videos** then uploads those same files, and refuses if the scripts have changed since. Each video is unlisted, so it plays on its lesson's page but isn't on the channel's page.
+4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
+5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
+6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
+
+It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
+
+Unlisted videos can't be made public from GitHub, because its sign-in may only add videos. Use `publish` on your own computer.
+
+**The sign-ins** are secrets of the environment `lesson-videos`, which gives them only to runs of `main`. No npm package runs beside them, and GitHub's own actions there are pinned to exact versions. Anyone who can merge into `main` could still use them, so keep that list short.
+
+| Secret | What it can do | To take it back |
+| --- | --- | --- |
+| `YOUTUBE_SIGN_IN` | Add videos and thumbnails, and see the channel with its private videos. It can't change or delete a video | Remove the app from your [Google account](https://myaccount.google.com/connections). That ends the sign-in on your computer too |
+| `FACEBOOK_SIGN_IN` | Post on the Mulat Page, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
+
+Set it up once, on the Mac that has the sign-ins:
+
+1. In the repository, open **Settings > Environments**, choose **New environment** and name it `lesson-videos`. If it is there already, open it.
+2. Under **Deployment branches and tags**, pick the option for selected branches, and add a rule for the branch `main`. Do this before you add a secret.
+3. Run `npm run video -- login --for-github`. Pick the account and the channel, and tick every box. This copies a new sign-in, smaller than the one on your computer. Under **Environment secrets**, add it as `YOUTUBE_SIGN_IN`.
+4. Run `npm run facebook -- copy-for-github`, and add what it copies as `FACEBOOK_SIGN_IN`.
+5. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
+
+Until both are there, the workflow posts nothing and says so.
 
 ## Post Shorts on Facebook
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReel, checkReelTime, describeReel, pageAddress, postReel, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
+import { checkReel, checkReelTime, describeReel, pageAddress, postReel, reelReady, reelStatus, rewordReel, signInToPage } from '../src/lessons/facebook';
 
 const page = { id: '42', name: 'Mulat', token: 'page-token' };
 const video = new Uint8Array([1, 2, 3]);
@@ -73,4 +73,9 @@ describe('posting a Reel', () => {
     const status = { video_status: 'ready', publishing_phase: { publish_status: 'scheduled', publish_time: 1798534800 } };
     expect(await reelStatus('7', page, facebook(json({ status, permalink_url: '/reel/7/' })).get)).toBe('scheduled for Tue, 29 Dec 2026, 17:00, Philippine time  https://www.facebook.com/reel/7/');
   });
+});
+
+it('calls a Reel ready only once Facebook has all of it and has worked on it', async () => {
+  const ready = (uploading: string, processing: string) => reelReady('7', page, facebook(json({ status: { uploading_phase: { status: uploading }, processing_phase: { status: processing } } })).get);
+  expect(await Promise.all([ready('complete', 'complete'), ready('complete', 'in_progress'), ready('in_progress', 'not_started')])).toEqual([true, false, false]);
 });
