@@ -1,5 +1,5 @@
 // The board of a lesson's full video, 1280 by 720. `npm run video -- make` joins this and a scene from this folder, and Khan Explainer renders it.
-// `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
+// `SITE` has the site's name and Mulat's face. `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
 //
 // Everything below that draws gives back "ink": a function that draws more as its line is spoken. Colors are names: yellow, blue, orange, pink, green,
 // red, purple and white. x runs 60..1220 and y 60..690. The lower right corner, from x 1170 and y 585, belongs to Mulat's watermark.
@@ -70,9 +70,26 @@ const boxes = (n, x, y, color = 'white') => inTurn(...Array.from({ length: n }, 
 /** Colors in a row of `n` boxes, one by one. */
 const fillBoxes = (n, x, y, color) => inTurn(...Array.from({ length: n }, (_, i) => (p) => { if (p > 0) box1(x + i * STEP, y, color, 1, p); }));
 
+const mulat = new Image();
+mulat.src = `data:image/svg+xml;base64,${SITE.mulat}`;
+/** Mulat's face, which grows into place. */
+const face = (x, y, r) => (p) => {
+  const size = r * (1 - (1 - p) ** 3);
+  if (size <= 0) return;
+  for (const [wide, color] of [[1, '#fff'], [.93, '#e6f6ea']]) { g.fillStyle = color; g.beginPath(); g.arc(x, y, size * wide, 0, 7); g.fill(); }
+  if (mulat.complete) g.drawImage(mulat, x - size * .95, y - size * .95, size * 1.9, size * 1.9);
+};
+/** The end of every video. YouTube's own end screens and notification bell are off for videos made for kids, so this is drawn and spoken, without a bell. */
+const OUTRO = [
+  [`Follow ${SITE.spoken} for more free lessons!`, during(0, .3, face(640, 220, 140)), during(.1, .8, label(`Follow ${SITE.name} for more free lessons!`, 640, 470, 'white', 60))],
+  ['Grown-ups, please subscribe!', during(0, .7, label('Grown-ups, please subscribe!', 640, 580, 'yellow', 60))],
+  1.5,
+];
+
 /**
  * boards   one or two of them, each { title, lines }. A new board wipes the last one
  * turn     the lines after "Your turn!", which the kit says and writes at the top. Ask one thing, and leave room to think
+ *          The kit adds the end, which asks to follow and subscribe
  *
  * A line is ['What the voice says.', ...ink]. A number on its own is a silence in seconds.
  * The voice makes each line's drawing as long as the line, so nothing here needs a time. Split long sentences at commas.
@@ -89,7 +106,7 @@ function lesson({ boards, turn }) {
   };
   scene({
     phonon: 'Juniper', rate: 150, gap: .35,
-    beats: [...boards.flatMap(board), { ...beat(['Your turn!', label('Your turn!', 640, 130, 'yellow', 80)]), clear: true }, ...turn.map(beat), { dur: 1.5 }],
+    beats: [...boards.flatMap(board), { ...beat(['Your turn!', label('Your turn!', 640, 130, 'yellow', 80)]), clear: true }, ...turn.map(beat), { dur: 1.5 }, ...OUTRO.map((line, i) => ({ ...beat(line), clear: i === 0 }))],
   });
 }
 
