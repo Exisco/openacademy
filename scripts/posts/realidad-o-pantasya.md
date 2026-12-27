@@ -13,6 +13,6 @@ Isang gabi, bumaba ang Buwan mula sa langit at naupo sa bangka ni Ligaya. 🌙 A
 
 Pagkatapos, subukan ninyo ang tanong na iyan sa paborito niyang palabas.
 
-Mga 30 minuto ito, at papel at lapis ang kailangan. Libre ito, at mabubuksan agad kahit walang account. Nasa larawan at nasa comments ang address ng aralin. 💚
+Mga 30 minuto ito, at papel at lapis ang kailangan. Libre ito, at mabubuksan agad kahit walang account. Nasa larawan ang address ng aralin. 💚
 
 Anong kuwentong pantasya ang paborito ng anak mo?

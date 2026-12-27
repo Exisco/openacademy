@@ -20,7 +20,7 @@ Posts for [our Facebook Page](https://www.facebook.com/mulatacademy/) that invit
   2. What the lesson is about, as a small mystery or challenge.
   3. Three steps that work as written, for someone who hasn't opened the lesson.
   4. The lesson's safety advice, how many minutes it takes, what to prepare, and that it is free.
-  5. "Nasa larawan at nasa comments ang address ng aralin."
+  5. "Nasa larawan ang address ng aralin." Don't mention the comment with the link, because it comes later and can fail.
   6. A question that parents would like to answer.
 - Use positive words. Say "anak mo", because the grade is on the picture's board. Don't say that a teacher reviewed a lesson whose file says `pending`.
 

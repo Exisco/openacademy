@@ -15,6 +15,6 @@ Habang hinihintay, itanong mo: "May bagong materyal ba sa tubig, o pareho pa rin
 
 Init ng araw lang ang kailangan, hindi kalan o apoy. Huwag tikman ang tubig-asin o ang asin na maiiwan sa plato, at itapon ang mga ito pagkatapos.
 
-Mga 30 minuto ang aralin, bukod sa paghihintay. Maghanda ng papel, lapis, baso, tubig, asin, kutsarita at plato. English ang aralin, at puwede ninyong pag-usapan sa wikang gamit ninyo sa bahay. Libre ito. Nasa larawan at nasa comments ang address ng aralin. 💚
+Mga 30 minuto ang aralin, bukod sa paghihintay. Maghanda ng papel, lapis, baso, tubig, asin, kutsarita at plato. English ang aralin, at puwede ninyong pag-usapan sa wikang gamit ninyo sa bahay. Libre ito. Nasa larawan ang address ng aralin. 💚
 
 Ano ang hula ng anak mo? I-comment ninyo!

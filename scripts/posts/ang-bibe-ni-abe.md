@@ -13,6 +13,6 @@ Para ito sa batang alam na ang tunog ng m, s, a, i at o. Maiikli ang mga salita,
 2️⃣ Buksan ang aralin, at magsanay sa tunog ng b at e. Saka hayaan siyang magbasa ng munting aklat, kahit dahan-dahan.
 3️⃣ Itanong: "Ano ang nakikita mo sa larawan?"
 
-Mga 20 minuto lang, at papel at lapis ang kailangan. Libre ito, at mabubuksan agad kahit walang account. Nasa larawan at nasa comments ang address ng aralin. 💚
+Mga 20 minuto lang, at papel at lapis ang kailangan. Libre ito, at mabubuksan agad kahit walang account. Nasa larawan ang address ng aralin. 💚
 
 Ano ang unang salitang nabasa ng anak mo?

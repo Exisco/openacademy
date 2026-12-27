@@ -15,6 +15,6 @@ May mas mabilis na paraan kaysa sa isa-isang pagbilang, at kaya niya itong tukla
 
 Secret muna ang rule! 😉 Nasa aralin ang paliwanag, at mas madaling tandaan kapag ang bata mismo ang nakatuklas.
 
-Mga 30 minuto ito, at papel, gunting at lapis lang ang kailangan. Samahan siya habang gumugupit, at ilayo ang maliliit na papel sa mga sanggol at maliliit na bata. English ang aralin, at puwede ninyong pag-usapan sa wikang gamit ninyo sa bahay. Libre ito. Nasa larawan at nasa comments ang address ng aralin. 💚
+Mga 30 minuto ito, at papel, gunting at lapis lang ang kailangan. Samahan siya habang gumugupit, at ilayo ang maliliit na papel sa mga sanggol at maliliit na bata. English ang aralin, at puwede ninyong pag-usapan sa wikang gamit ninyo sa bahay. Libre ito. Nasa larawan ang address ng aralin. 💚
 
 Sino ang mas mabilis sa inyo, ikaw o ang anak mo? I-comment ninyo!
