@@ -1,6 +1,6 @@
 ---
 /** One step of a game: its scene, its words and what the child does. The data attributes are what src/games/engine looks for. */
-import type { AgeGroup } from '../config/voice';
+import type { AgeGroup } from '../games/voice';
 import { drawings, drawn } from '../games/drawings-7-to-10';
 import { voiceFile, type GameFile, type GameStep, type GameThing } from '../games/format';
 interface Props { delivery: AgeGroup; step: GameStep | (GameFile['finish'] & { play?: undefined }); number: number; count: number }

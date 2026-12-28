@@ -5,18 +5,16 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { delivery as settings, voiceFor, voiceModel } from '../src/config/voice.ts';
+import { delivery as settings, gameVoice, voiceModel } from '../src/games/voice.ts';
 
 /** `lines` is a list of { file, line, delivery }. Each one is paid for. */
 export async function record(folder, lines) {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error('Set ELEVENLABS_API_KEY');
-  // Every game is in English so far.
-  const voice = voiceFor('en', process.env);
   mkdirSync(folder, { recursive: true });
   // One at a time, because ElevenLabs limits how many it reads at once.
   for (const { file, line, delivery } of lines) {
-    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${gameVoice}?output_format=mp3_44100_128`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'content-type': 'application/json' },
       body: JSON.stringify({ text: line, model_id: voiceModel, voice_settings: settings[delivery] }),

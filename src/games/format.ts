@@ -1,7 +1,7 @@
 /** What a game's file in src/content/games holds. */
 import { createHash } from 'node:crypto';
 import { z } from 'astro/zod';
-import type { AgeGroup } from '../config/voice.ts';
+import type { AgeGroup } from './voice.ts';
 import { credits } from '../lessons/credits.ts';
 import { drawings, places } from './drawings-7-to-10.ts';
 import { soundNames } from './sounds.ts';
@@ -80,7 +80,7 @@ export type GameThing = GameStep['things'][number];
 export const spokenLines = ({ steps, finish }: Pick<GameFile, 'steps' | 'finish'>) =>
   [...new Set([...steps.flatMap((s) => [s.say, ...s.things.flatMap((t) => t.reply ?? []), s.done, s.why]), finish.say, finish.mission])];
 
-/** Which way of speaking in src/config/voice.ts suits a game, by the youngest age it is for. */
+/** Which way of speaking in src/games/voice.ts suits a game, by the youngest age it is for. */
 export const deliveryOf = ({ ages: [youngest] }: Pick<GameFile, 'ages'>): AgeGroup => (youngest < 7 ? 'young' : youngest < 10 ? 'middle' : 'older');
 
 /** The recording's name comes from its words and how they are said, so a change to either can't keep an old voice. */

@@ -378,7 +378,7 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 
 ## Record the voice of a game
 
-Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words and the way they are said. The voice comes from ElevenLabs. `src/config/voice.ts` names the one for English, which every game is in so far, and sets how it speaks to each age. After a change of voice, delete all the recordings, so that they are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
+Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words and the way they are said. The voice comes from ElevenLabs. `src/games/voice.ts` names it, for the games only, and sets how it speaks to each age. After a change of voice, delete all the recordings, so that they are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
 
 1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`.
 2. Download them, listen to them, and put them in `public/voice/games/`. **Lessons and exams** and **Browser** stay red until then.
