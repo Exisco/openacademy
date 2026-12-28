@@ -23,6 +23,7 @@ Parang tren ang salita. May **unahan** at may **dulo**.
 Maglatag ng tatlong tansan: isa para sa unahan, isa para sa gitna, at isa para sa dulo. Dahan-dahang sabihin: **itim**.
 
 - Hawakan ang unang tansan. Ano ang una mong narinig? **/i/**
+- Laktawan muna ang tansan sa gitna. Una at huling tunog lang ang hahanapin natin.
 - Hawakan ang huling tansan. Ano ang huli mong narinig? **/m/**
 
 Subukin natin ang nasa larawan. Sabihin: **ulap**.
@@ -128,7 +129,7 @@ Sabihin nang mabagal ang bawat salita. Sagutin nang malakas.
    ```picture
    words ball
    ```
-2. Ano ang huling tunog?
+2. Ano ang huling tunog ng **tansan**?
    ```picture
    words cap
    ```
@@ -160,7 +161,7 @@ Sabihin nang mabagal ang bawat salita. Sagutin nang malakas.
 
 ## Note for the parent or facilitator
 
-Sabihin ang **tunog**, hindi ang pangalan ng letra. Ang tunog ng m ay "mmm", hindi "em" o "ma". Sa dulo, iwasang dagdagan ng "a": /p/, hindi "pa".
+Sabihin ang **tunog**, hindi ang pangalan ng letra. Kapag may guhit sa magkabila ng letra, tulad ng /m/, tunog ang ibig sabihin nito. Ang tunog ng m ay "mmm", hindi "em" o "ma". Sa dulo, iwasang dagdagan ng "a": /p/, hindi "pa".
 
 Mas mahirap marinig ang huling tunog kaysa sa una. Kung nahihirapan ang bata, bagalan ang salita at ulitin ang dulo. Puwede ring maglaro habang nagliligpit: "Kunin mo ang bagay na nagtatapos sa /s/."
 

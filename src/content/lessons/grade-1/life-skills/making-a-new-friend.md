@@ -115,7 +115,7 @@ Try these with someone at home. Take turns.
 1. Pretend that you meet for the first time. Smile, say hello, and ask each other's name.
 2. Ask for a crayon. Use *please* and *thank you*.
 3. Tell one thing that you both like. Then tell one thing that only you like.
-4. You bumped into a friend. What do you say?
+4. You bump a friend's arm by accident. What do you say?
 5. A friend says, "I don't want to play now." What do you say?
 
 ## Self-check

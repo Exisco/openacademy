@@ -87,7 +87,7 @@ Sino ang gumagamit ng silid-aralan? Mga mag-aaral.
 - Nakatutulong: malapit na ang bilihan, at may bagong trabaho.
 - Dapat bantayan: mas marami ang basura at sasakyan.
 
-**May dalawang uri** ng epekto ito.
+**May dalawang uri** ito ng epekto.
 
 ### Halimbawa 5
 

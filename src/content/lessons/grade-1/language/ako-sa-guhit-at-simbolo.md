@@ -18,7 +18,7 @@ Kaya mo nang sabihin ang gusto mo at ang nararamdaman mo. Ngayon, sasabihin mo i
 
 ## Explanation
 
-Hindi pa marunong magsulat ng mahaba si Aya. Pero may ginawa siyang papel tungkol sa sarili niya.
+Hindi pa marunong magsulat nang mahaba si Aya. Pero may ginawa siyang papel tungkol sa sarili niya.
 
 ```picture
 count fish 1
@@ -26,11 +26,11 @@ count fish 1
 
 "Mahilig ka sa isda!" sabi ni Ben. Naintindihan niya agad!
 
-Puwedeng magsabi ng ideya ang **guhit** at **simbolo**.
+Puwede mong sabihin ang nasa isip mo sa pamamagitan ng **guhit** at **simbolo**.
 
 **1. Guhit**
 
-Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola.
+Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola. Puwede ring iguhit ang kaya mong gawin. Kaya ni Aya na magwalis, kaya iginuhit niya ang sarili niya na may hawak na walis.
 
 ```picture
 count ball 1
@@ -110,7 +110,7 @@ Dilim ang kinatatakutan niya, kaya kukulayan niya ng **itim** ang tabi nito.
 count umbrella 1
 ```
 
-Gusto ang sabi ng puso. Payong ang nasa guhit.
+Ang ibig sabihin ng puso ay "gusto ko". Payong ang nasa guhit.
 
 **"Gusto ko ang payong ko."**
 
@@ -134,7 +134,7 @@ Dapat gumuhit si Mina ng **😢**.
 
 ## Self-check
 
-1. Gumawa ng papel tungkol sa iyo. Iguhit ang **mukha mo**, ang **gusto mo** at ang **kaya mong gawin**.
+1. Kumuha ng isang papel para sa mga guhit tungkol sa sarili mo. Iguhit ang **mukha mo**, ang **gusto mo** at ang **kaya mong gawin**.
 2. Ipakita ito sa kasama mo. Huwag munang magsalita. Ano ang hula niya?
 3. Sabihin kung tama ang hula niya. Sabihin din kung ano ang ibig sabihin ng bawat guhit.
 

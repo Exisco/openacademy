@@ -53,7 +53,7 @@ concepts:
         choices: ["ang bagong lipat na kapitbahay", "ang lola na doon na lumaki", "ang sanggol na kapatid"]
         answer: "ang lola na doon na lumaki"
         why: "Nakita ng lola ang lugar noon."
-      - ask: "Alin ang nagpapakita ng **parehong** noon at ngayon?"
+      - ask: "Aling pangungusap ang nagsasabi kung ano ang daan **noon** at kung ano na ito **ngayon**?"
         level: hard
         choices: ["Mahaba ang daan.", "Malinis ang daan.", "Dating sapa ang daan. Sementado na ito."]
         answer: "Dating sapa ang daan. Sementado na ito."
@@ -64,7 +64,7 @@ concepts:
         level: easy
         choices: ["mga kalesa", "mga silid-aralan", "mga gasera"]
         answer: "mga silid-aralan"
-        why: "Kailangan ng mas maraming bata ang mas maraming silid."
+        why: "Dumami ang mga bata, kaya kailangan ng mas maraming silid."
       - ask: "Nasira ng malakas na bagyo ang lumang tulay, kaya nagtayo ng bago. Ano ang dahilan ng pagbabago?"
         level: easy
         choices: ["bagong laruan", "pista", "nangyari sa kalikasan"]
@@ -122,11 +122,11 @@ concepts:
         choices: ["mas maraming kaibigan", "mas maraming basura", "mas maraming kalaro"]
         answer: "mas maraming basura"
         why: "Mas maraming tao, mas maraming itinatapon."
-      - ask: "Pinutol ang mga puno para sa mga bahay. Ano ang maaaring epekto?"
+      - ask: "Tinayuan ng mga bahay ang palayan. Ano ang epekto nito?"
         level: easy
-        choices: ["Mas marami ang ibon.", "Mas mainit ang lugar.", "Mas malilim ang daan."]
-        answer: "Mas mainit ang lugar."
-        why: "Nagbibigay ng lilim ang mga puno."
+        choices: ["Lumawak ang palayan.", "Nabawasan ang palayan.", "Dumami ang palay."]
+        answer: "Nabawasan ang palayan."
+        why: "Mga bahay na ang nakatayo sa dating taniman."
       - ask: "May bagong aklatan sa bayan. Sino ang natutulungan?"
         level: easy
         choices: ["mga isda sa ilog", "mga gustong magbasa at matuto", "wala"]

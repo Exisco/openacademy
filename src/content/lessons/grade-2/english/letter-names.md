@@ -161,7 +161,7 @@ He should say, **"jee, ay, tee, ee"**.
 
 ## Note for the parent or facilitator
 
-Plan for two days if your child wants. Learn A to M on the first day, and N to Z on the second.
+Plan for two days if your child wants. On the first day, read the names from A to M. On the second day, read N to Z, make the letter cards, and do the examples and "Your turn!".
 
 Read the names in the table aloud with your child, or use the Listen button. The spellings in the last column only show how the names sound. Your child doesn't need to learn to write them.
 

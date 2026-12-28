@@ -119,7 +119,7 @@ Make a verb from each word. Use -en, -ify, -ize or -ate.
 1. short
 2. memory
 3. class (put into groups)
-4. wide
+4. origin (begin)
 
 Write what the verb in bold means.
 
@@ -149,7 +149,7 @@ Write two sentences with *brighten*.
 1. shorten
 2. memorize
 3. classify
-4. widen
+4. originate
 5. make strong
 6. make beautiful
 7. Literal

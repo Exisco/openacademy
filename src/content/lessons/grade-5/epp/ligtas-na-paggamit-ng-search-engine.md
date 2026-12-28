@@ -96,7 +96,7 @@ Mas mapagkakatiwalaan ang **website ng PAGASA**.
 
 ### Halimbawa 4
 
-**May lumabas na: "Nanalo ka ng cellphone! Ilagay ang pangalan at address mo." Ano ang gagawin?**
+**May lumabas na: "Nanalo ka ng cellphone! Ilagay ang pangalan at tirahan mo." Ano ang gagawin?**
 
 Hindi ka naman sumali sa kahit ano. Humihingi ito ng pribadong impormasyon.
 

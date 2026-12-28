@@ -102,7 +102,7 @@ It is **just after midnight**, when most people are asleep.
 
 ### Example 5
 
-**How many hours does each clock count before it starts again?**
+**How many times does each clock go around in one day?**
 
 The 12-hour clock starts again after 12 hours, so it goes around 24 ÷ 12 = **2 times** a day.
 

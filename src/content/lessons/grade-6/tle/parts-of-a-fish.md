@@ -28,15 +28,15 @@ count fish 1
 
 Imagine the fish swimming to the left. Start at the head and move to the tail.
 
-| Part | What it does |
-| --- | --- |
-| **Mouth** | takes in food and water |
-| **Nostrils** (nares) | smell, but don't breathe |
-| **Eyes** | see food and danger |
-| **Operculum** (gill cover) | protects the gills and helps move water over them |
-| **Scales** | protect the body |
-| **Lateral line** | a line along each side that feels movement in the water |
-| **Vent** (anus) | lets waste out |
+| Part | Where | What it does |
+| --- | --- | --- |
+| **Mouth** | at the front of the head | takes in food and water |
+| **Nostrils** (nares) | on the head, in front of the eyes | smell, but don't breathe |
+| **Eyes** | one on each side of the head | see food and danger |
+| **Operculum** (gill cover) | on each side of the head, behind the eye | protects the gills and helps move water over them |
+| **Scales** | over most of the body | protect the body |
+| **Lateral line** | along each side, from the operculum to the tail | feels movement in the water |
+| **Vent** (anus) | under the body, just in front of the anal fin | lets waste out |
 
 **The fins**
 
@@ -146,7 +146,7 @@ The pectoral fins are on the **sides**, behind the gill cover. The fin on the ba
 
 **Practice**
 
-1. It is right if each part is in its place in the table. The dorsal fin is on the back, the pectoral fin behind the operculum, the pelvic fin on the belly, the anal fin near the tail, and the caudal fin at the end.
+1. It is right if each part is in its place in the table. The mouth is at the front, the eye is on the head, the operculum is just behind the eye, and the lateral line runs along the side to the tail. The dorsal fin is on the back, the pectoral fin behind the operculum, the pelvic fin on the belly, the anal fin near the tail, and the caudal fin at the end.
 2. The gills
 3. Water enters the mouth, passes over the gills, and leaves under the operculum.
 4. It feels movement in the water, so the fish can notice food or danger without seeing it.

@@ -85,11 +85,11 @@ concepts:
         choices: ["Air has a color.", "The rubber grows by itself.", "Air takes up space."]
         answer: "Air takes up space."
         why: "The air inside needs space."
-      - ask: "Water is at 150 mL. After a stone is added, it is at 190 mL. How much space does the stone take up?"
+      - ask: "Water is at 150 mL. Two stones of the same size are added, and it is at 190 mL. How much space does **one** stone take up?"
         level: hard
-        choices: ["40 mL", "190 mL", "340 mL"]
-        answer: "40 mL"
-        why: "190 − 150 = 40"
+        choices: ["20 mL", "40 mL", "190 mL"]
+        answer: "20 mL"
+        why: "190 − 150 = 40, and 40 ÷ 2 = 20"
       - ask: "Water is at 220 mL. A toy that takes up 60 mL of space is pushed under the water. Where is the water now?"
         level: hard
         choices: ["60 mL", "160 mL", "280 mL"]
@@ -157,8 +157,8 @@ concepts:
         choices: ["100 g", "more than 100 g", "less than 100 g"]
         answer: "100 g"
         why: "The shape changed, but it is still the same amount of clay."
-      - ask: "Ben says, \"This bottle has nothing in it.\" What is the best answer?"
+      - ask: "Gina opens a bag of chips. It is half chips and half \"nothing\". What really fills the other half?"
         level: hard
-        choices: ["\"It has light in it, and light is matter.\"", "\"It has air in it, and air has mass and takes up space.\"", "\"You are right, because I can't see anything.\""]
-        answer: "\"It has air in it, and air has mass and takes up space.\""
-        why: "The bottle looks empty, but it is full of air."
+        choices: ["nothing at all", "a gas, which has mass and takes up space", "light, which has mass"]
+        answer: "a gas, which has mass and takes up space"
+        why: "The bag was puffed up, so something took up the space. A gas such as air is matter."

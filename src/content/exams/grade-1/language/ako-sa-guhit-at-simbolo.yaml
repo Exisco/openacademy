@@ -127,8 +127,8 @@ concepts:
         why: "Mas madaling maintindihan ang guhit kapag dinagdagan."
       - ask: "Gustong ipakita ni Mina na **kaya niyang** magdilig ng halaman. Aling guhit ang pinakamalinaw?"
         level: hard
-        choices: ["isang halaman lang", "siya na may hawak na pandilig sa tabi ng halaman", "siya na natutulog"]
-        answer: "siya na may hawak na pandilig sa tabi ng halaman"
+        choices: ["isang halaman lang", "si Mina na may hawak na pandilig sa tabi ng halaman", "si Mina na natutulog"]
+        answer: "si Mina na may hawak na pandilig sa tabi ng halaman"
         why: "Makikita sa guhit kung sino siya at kung ano ang ginagawa niya."
   - name: "Mga simbolo"
     questions:

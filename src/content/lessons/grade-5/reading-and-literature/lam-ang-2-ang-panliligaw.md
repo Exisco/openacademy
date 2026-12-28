@@ -14,6 +14,8 @@ Susundan natin ang ikalawang bahagi ng epiko, at ipaliliwanag natin kung ano ang
 
 ## Prior knowledge
 
+Ang Biag ni Lam-ang ay epiko ng mga Ilokano. Ang **epiko** ay mahabang kuwento tungkol sa isang bayaning may pambihirang lakas o kapangyarihan.
+
 Sa unang bahagi, nakilala natin si Lam-ang. Nakapagsalita siya pagkasilang, malakas siya, at hinanap niya ang kaniyang ama. Hindi mo pa nababasa iyon? Ayos lang. Maiintindihan mo pa rin ang bahaging ito.
 
 ## Explanation
@@ -144,7 +146,7 @@ Mas tama ito: "**Gusto nilang matiyak na magiging maayos ang buhay ni Ines.**"
 
 ## Practice
 
-1. Saan nakatira si Ines Kannoyan?
+1. Ano ang gusto ng ina ni Ines nang humingi siya ng handog? Magbigay ng patunay mula sa sinabi niya.
 2. Sino ang mga kasama ni Lam-ang sa paglalakbay?
 3. Ano ang nangyari nang tumilaok ang tandang? Nang tumahol ang aso?
 4. Ano ang gusto ni Sumarang? Magbigay ng patunay.
@@ -161,7 +163,7 @@ Mas tama ito: "**Gusto nilang matiyak na magiging maayos ang buhay ni Ines.**"
 
 **Pagsasanay**
 
-1. Sa Kalanutian
+1. Gusto niyang matiyak na maaalagaan si Ines. Patunay: sinabi niya kay Lam-ang na ipakita nito na kaya nitong mag-alaga ng pamilya.
 2. Ang kaniyang tandang at aso
 3. Natumba ang isang munting kubo. Tumayo itong muli.
 4. Gusto niyang mawala ang karibal niya. Patunay: sinabi niya, "Umuwi ka na!"

@@ -38,11 +38,11 @@ concepts:
         choices: ["dumating ang mga barko, hinarang siya ni Sumarang, natumba ang kubo", "natumba ang kubo, dumating ang mga barko, hinarang siya ni Sumarang", "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"]
         answer: "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"
         why: "Nasa daan pa siya nang harangin. Dumating ang mga barko bago ang kasal."
-      - ask: "Bakit napansin si Lam-ang kahit napakaraming tao sa bakuran?"
+      - ask: "Ano kaya ang mangyayari kung hindi tumilaok ang tandang?"
         level: hard
-        choices: ["dahil siya ang pinakamatangkad", "dahil sa ginawa ng tandang at ng aso", "dahil tinawag siya ni Sumarang"]
-        answer: "dahil sa ginawa ng tandang at ng aso"
-        why: "Napalingon ang lahat nang matumba ang kubo. Namangha sina Ines nang tumayo itong muli."
+        choices: ["Malamang na natumba rin ang kubo.", "Malamang na hindi agad napansin si Lam-ang.", "Malamang na umalis si Ines sa bayan."]
+        answer: "Malamang na hindi agad napansin si Lam-ang."
+        why: "Punong-puno ng manliligaw ang bakuran. Napalingon lang ang lahat nang matumba ang kubo."
       - ask: "Bakit umuwi muna si Lam-ang pagkatapos nilang mag-usap ng mga magulang ni Ines?"
         level: hard
         choices: ["dahil tinanggihan siya ni Ines", "dahil natalo siya ni Sumarang", "para ihanda ang handog"]

@@ -76,7 +76,7 @@ Matibay ang haligi, at ito ang sumusuporta sa bahay. Ibig sabihin, **maaasahan s
 
 **Anong tayutay ito? "Gumising ang araw."**
 
-Tao o hayop ang gumigising. Hindi ito kaya ng araw.
+Hindi tao ang araw, pero gumising ito na parang tao.
 
 **Pagsasatao** ito. Ibig sabihin, **sumikat na ang araw**.
 

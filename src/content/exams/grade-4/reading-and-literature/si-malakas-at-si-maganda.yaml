@@ -53,11 +53,11 @@ concepts:
         choices: ["ang paglipad niya", "ang pag-aaway ng langit at dagat", "ang pagkakaroon ng langit"]
         answer: "ang pag-aaway ng langit at dagat"
         why: "Pinag-away niya ang dalawa dahil pagod na siya at walang madapuan."
-      - ask: "Alin ang nagpapakita na may ibang tao na sa mga pulo sa dulo ng kuwento?"
+      - ask: "Bakit kaya sinabi sa mito na nanirahan ang mga anak sa iba't ibang pulo?"
         level: hard
-        choices: ["Nanirahan ang mga anak sa iba't ibang pulo.", "Yumuko si Malakas bilang pagbati.", "Kumalma ang dagat."]
-        answer: "Nanirahan ang mga anak sa iba't ibang pulo."
-        why: "Dumami ang mga tao dahil nagkaanak sina Malakas at Maganda."
+        choices: ["para ipaliwanag kung bakit may mga tao sa maraming pulo", "para ituro kung paano gumawa ng bangka", "para sabihing iisa ang pulo ng bansa"]
+        answer: "para ipaliwanag kung bakit may mga tao sa maraming pulo"
+        why: "Sinasagot ng mito ang tanong kung saan nagmula ang mga tao sa buong bansa."
   - name: "Anong tanong ang sinasagot?"
     questions:
       - ask: "Ano ang **mito**?"
@@ -107,7 +107,7 @@ concepts:
         why: "Ang mga luha ay naging mga bituin."
       - ask: "Bakit kaya gumawa ng mito tungkol sa mga pulo ang mga tao noon?"
         level: hard
-        choices: ["Gusto nilang magbenta ng mga pulo.", "Hindi pa sila nakakita ng dagat.", "Nakatira sila sa mga pulo at gusto nilang malaman ang pinagmulan nito."]
+        choices: ["Gusto nilang magbenta ng mga pulo.", "Hindi pa sila nakakakita ng dagat.", "Nakatira sila sa mga pulo at gusto nilang malaman ang pinagmulan nito."]
         answer: "Nakatira sila sa mga pulo at gusto nilang malaman ang pinagmulan nito."
         why: "Ipinaliliwanag ng mito ang mga bagay na nakikita ng mga tao sa paligid."
   - name: "Ano ang gustong sabihin?"
@@ -149,8 +149,8 @@ concepts:
         why: "Magkasama na sila mula sa simula."
       - ask: "Sa ibang mito, unang lumabas ang hari at pinaglingkuran siya ng lahat. Ano ang kaibhan nito sa mito nina Malakas at Maganda?"
         level: hard
-        choices: ["Hari si Malakas at alipin si Maganda.", "Walang tao sa mito nina Malakas at Maganda.", "Sabay lumabas ang dalawa, kaya walang mas mataas."]
-        answer: "Sabay lumabas ang dalawa, kaya walang mas mataas."
+        choices: ["Hari si Malakas at alipin si Maganda.", "Walang tao sa mito nina Malakas at Maganda.", "Sabay na lumabas ang dalawa, kaya walang mas mataas."]
+        answer: "Sabay na lumabas ang dalawa, kaya walang mas mataas."
         why: "Magkasabay at magkasama ang dalawa sa ating mito."
       - ask: "\"Gustong sabihin ng mito na dapat igalang ang isa't isa.\" Alin ang pinakamagandang patunay?"
         level: hard

@@ -57,7 +57,7 @@ concepts:
         level: hard
         choices: ["ang address ng bawat isa", "ang haba ng pamagat", "ang puwesto nito sa pahina"]
         answer: "ang address ng bawat isa"
-        why: "Nasa address ang pangalan ng website, at .gov.ph ang dulo ng sa pamahalaan ng Pilipinas."
+        why: "Nasa address ang pangalan ng website. Nagtatapos sa .gov.ph ang address ng mga website ng pamahalaan ng Pilipinas."
       - ask: "Una sa listahan ang isang resulta. Tiyak bang ito ang pinakamabuting sagot?"
         level: hard
         choices: ["Oo, lalo na kung may nakasulat na Ad.", "Hindi. Basahin muna ang pamagat, address at paglalarawan.", "Oo. Laging tama ang una."]
@@ -131,7 +131,7 @@ concepts:
         level: easy
         choices: ["Ibigay ang tirahan.", "Pindutin agad.", "Huwag pindutin."]
         answer: "Huwag pindutin."
-        why: "Madalas na panloloko ang ganitong mensahe."
+        why: "Madalas na panloloko ang ganitong mensahe. Isara ito at sabihin sa nakatatandang pinagkakatiwalaan mo."
       - ask: "Paano isusulat ang nakuhang impormasyon sa takdang-aralin?"
         level: easy
         choices: ["kopyahin ang buong pahina", "burahin ang pangalan ng sumulat", "sa sariling salita, at binabanggit ang pinagkunan"]

@@ -52,12 +52,12 @@ Ang mga bato at lupa ay naging mga pulo. Kaya raw napakaraming pulo sa ating ban
 
 Sa wakas, nakadapo ang ibon!
 ---
-day: bamboo 60, bird-standing 28
+sea: bamboo-lying 64 8, bird-standing 22 8
 Isang araw, nagpapahinga ang ibon sa dalampasigan. May tumama sa kaniyang paa. Isang malaking kawayan na inanod ng alon!
 
 "Aray!" sabi ng ibon.
 ---
-day: bamboo 60, bird 36 25
+sea: bamboo-lying 64 8, bird-standing 30 8
 Tok! Tok! Tok! Tinuka ng ibon ang kawayan.
 
 "May tao rito sa loob!" sabi ng isang tinig. "Lakasan mo pa!" sabi ng isa pa.

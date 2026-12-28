@@ -179,7 +179,7 @@ If every answer is right, go on to the next lesson. If one is different, sort yo
 
 ## Note for the parent or facilitator
 
-**Plan for two days, about 15 minutes each day.** On day 1, make the play money and learn the coins. On day 2, learn the bills and the peso sign. Read the lesson aloud with your child.
+**Plan for two days, about 15 minutes each day.** On day 1, do "Do it" and "Draw it". On day 2, start from "Write it" and finish the lesson. Read the lesson aloud with your child.
 
 If you have real coins, let your child look at them and find the numbers. Old and new ones may look different. Many newer ₱5 coins have nine sides, and newer ₱50 and ₱100 bills show an animal or a bird in front, not a person. That is why the lesson says to look for the number.
 

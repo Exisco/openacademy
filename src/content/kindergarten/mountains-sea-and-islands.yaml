@@ -43,7 +43,7 @@ screens:
       - Malawak ito, at may mga alon.
     tip:
       en: "Open your arms wide. Make the sound of waves together: “Shhh, shhh.” At a real beach, a grown-up stays right beside the child."
-      fil: "Ibuka nang malapad ang mga braso. Sabay na gayahin ang tunog ng alon: “Syy, syy.” Sa tunay na dagat, laging nasa tabi ng bata ang nakatatanda."
+      fil: "Idipa ang mga braso. Sabay na gayahin ang tunog ng alon: “Syy, syy.” Sa tunay na dagat, laging nasa tabi ng bata ang nakatatanda."
   - kind: look
     scene: "sea: island 50"
     en:
@@ -71,8 +71,8 @@ screens:
       - Ilatag ang kumot sa paligid nito. Ito ang dagat!
       - May pulo ka na.
     tip:
-      en: "Put the screen down and play on the floor. Shake the blanket gently to make waves. Let the toy sail to the island and climb the mountain. Fold the blanket into a long, thin strip to make a river. Point to the pillow, then the blanket. Ask: “What is this?” Then ask: “Where is your toy now?” Keep the pillow and blanket away from faces, and put them away after."
-      fil: "Ibaba ang screen at maglaro sa sahig. Dahan-dahang igalaw ang kumot para magkaroon ng alon. Palayagin ang laruan papunta sa pulo at paakyatin sa bundok. Itupi ang kumot nang mahaba at makitid para maging ilog. Ituro ang unan, saka ang kumot. Itanong: “Ano ito?” Itanong din: “Nasaan na ang laruan mo?” Ilayo ang unan at kumot sa mukha, at iligpit pagkatapos."
+      en: "Put the screen down and play on the floor. Shake the blanket gently to make waves. Let the toy sail to the island and climb the mountain. Point to the pillow, then the blanket. Ask: “What is this?” Then ask: “Where is your toy now?” After that, fold the blanket into a long, thin strip. Say: “Now it is a river!” Keep the pillow and blanket away from faces, and put them away after."
+      fil: "Ibaba ang screen at maglaro sa sahig. Dahan-dahang igalaw ang kumot para magkaroon ng alon. Palayagin ang laruan papunta sa pulo at paakyatin sa bundok. Ituro ang unan, saka ang kumot. Itanong: “Ano ito?” Itanong din: “Nasaan na ang laruan mo?” Pagkatapos, itupi ang kumot nang mahaba at makitid. Sabihin: “Ilog na ito ngayon!” Ilayo ang unan at kumot sa mukha, at iligpit pagkatapos."
   - kind: tap
     ask:
       en: Where is the mountain?
@@ -136,7 +136,7 @@ screens:
       - Next time you go out, look for one with your grown-up.
     fil:
       - Alam mo na kung ano ang bundok, ilog, dagat at pulo!
-      - Sa susunod na lumabas kayo, maghanap kayo ng bundok, ilog, dagat o pulo.
+      - Sa susunod na lumabas kayo ng nakatatanda, maghanap ng bundok, ilog, dagat o pulo.
 signs:
   en:
     - Names a mountain or the sea without help

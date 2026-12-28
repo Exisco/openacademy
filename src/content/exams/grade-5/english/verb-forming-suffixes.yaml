@@ -50,9 +50,9 @@ concepts:
         why: "Summary drops its y before -ize."
       - ask: "Which sentence uses the right verb?"
         level: hard
-        choices: ["\"I will memoryate the poem.\"", "\"I will memorize the poem.\"", "\"I will memorify the poem.\""]
-        answer: "\"I will memorize the poem.\""
-        why: "Memory drops its y and takes -ize."
+        choices: ["\"The artist will visualify the finished house.\"", "\"The artist will visualize the finished house.\"", "\"The artist will visualen the finished house.\""]
+        answer: "\"The artist will visualize the finished house.\""
+        why: "Visual takes -ize. Visualize means \"make a picture in the mind\"."
       - ask: "\"Please ___ these leaves by shape.\" Which verb, made from **class**, fits?"
         level: hard
         choices: ["classen", "classy", "classify"]
@@ -105,7 +105,7 @@ concepts:
         choices: ["kitchen", "seven", "loosen"]
         answer: "loosen"
         why: "Loosen means \"make loose\". Kitchen and seven have no smaller base word."
-      - ask: "\"The town will **solidify** the dirt road with cement.\" Which word could replace **solidify**?"
+      - ask: "\"The melted wax will **solidify** as it cools.\" Which word could replace **solidify**?"
         level: hard
         choices: ["soften", "darken", "harden"]
         answer: "harden"
@@ -152,11 +152,11 @@ concepts:
         choices: ["Night came early.", "The lights went out.", "People became sad or worried."]
         answer: "People became sad or worried."
         why: "A mood has no light, so the meaning is implied."
-      - ask: "\"The seller added a free bag to **sweeten** the offer.\" Why did the seller do it?"
+      - ask: "\"Ana's jokes **lightened** the mood after the long wait.\" What did the jokes do?"
         level: hard
-        choices: ["to make the bag taste better", "to make the offer more attractive", "to end the sale"]
-        answer: "to make the offer more attractive"
-        why: "An offer has no taste. The free bag makes people want it more."
+        choices: ["They turned on the lights.", "They made people feel more cheerful.", "They made the bags easier to carry."]
+        answer: "They made people feel more cheerful."
+        why: "A mood has no weight. Lightened means that people worried less."
       - ask: "Which pair shows the **literal** meaning first, then the **implied** one?"
         level: hard
         choices: ["\"widen the road\", \"widen your knowledge\"", "\"widen your knowledge\", \"widen the road\"", "\"widen the road\", \"widen the door\""]

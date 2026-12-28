@@ -1,7 +1,7 @@
 ---
 plan: what-is-matter
 minutes: 30
-materials: "A clear glass or jar, water, a few clean stones, a dry piece of paper, a deep bowl, and an empty plastic bottle"
+materials: "A clear glass or jar, water, a few clean stones, a dry piece of paper, a dry cloth, a deep bowl, and an empty plastic bottle"
 author: mulat
 aiUse: drafted
 review:
@@ -38,7 +38,9 @@ The water didn't grow. The stones took up space, so the water had to move.
 
 **Try it: air takes up space too**
 
-1. Push a dry, crumpled piece of paper into the bottom of an empty glass, so that it stays there.
+Do this with an adult close by too.
+
+1. Take out the stones, pour out the water, and dry the inside of the glass well. Push a dry, crumpled piece of paper into the bottom, so that it stays there.
 2. Turn the glass upside down. Push it straight down into a deep bowl of water.
 3. Lift it straight up. Touch the paper. It is still dry!
 

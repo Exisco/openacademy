@@ -127,9 +127,9 @@ concepts:
         choices: ["how they look", "telling each other the truth", "being kind to each other"]
         answer: "how they look"
         why: "Friends may look different. Kindness and truth are for all friends."
-      - ask: "You and Omar both like mangoes. Is this a way that you are the same or different?"
+      - ask: "You and Omar both like mangoes. Is this the same or different about you?"
         level: easy
-        choices: ["both", "different", "the same"]
+        choices: ["I can't tell", "different", "the same"]
         answer: "the same"
         why: "You both like it, so it is the same."
       - ask: "Who can be a friend?"
@@ -137,10 +137,10 @@ concepts:
         choices: ["only a child who looks like you", "any child who is kind to you", "only a child with new toys"]
         answer: "any child who is kind to you"
         why: "Being kind is what matters."
-      - ask: "Paolo uses a wheelchair. The children want to play with him. Which is the best game?"
+      - ask: "Mina hurt her foot and can't run today. Which is the best game?"
         level: hard
-        choices: ["no game at all", "a game that leaves Paolo out", "a game of catch that Paolo can play too"]
-        answer: "a game of catch that Paolo can play too"
+        choices: ["no game with Mina", "a race that Mina only watches", "a drawing game that Mina can play too"]
+        answer: "a drawing game that Mina can play too"
         why: "Friends find a game that everyone can play."
       - ask: "Abdul doesn't eat pork. It is lunchtime, and Ben wants to share. What can Ben do?"
         level: hard
@@ -156,7 +156,7 @@ concepts:
         level: hard
         choices: ["They can never do anything together.", "They can make a song with pictures together.", "One of them must change."]
         answer: "They can make a song with pictures together."
-        why: "Each one adds something that the other can learn."
+        why: "Nico can sing and Ella can draw. Together they make something new."
       - ask: "Mina and Aya want to play different games. What can they do to stay friends?"
         level: hard
         choices: ["Let only Mina choose every day.", "Stop being friends.", "Play one game first, then the other."]

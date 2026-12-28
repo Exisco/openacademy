@@ -48,11 +48,11 @@ concepts:
         choices: ["Naglakad ang oras nang dahan-dahan.", "Pagong si Ben kapag umaga.", "Naglakad si Ben patungo sa paaralan."]
         answer: "Naglakad si Ben patungo sa paaralan."
         why: "Tao si Ben, at literal ang paglalakad niya."
-      - ask: "\"Tulad ng bato ang kaniyang puso.\" Paano ito gagawing **pagwawangis**?"
+      - ask: "Alin ang **pagwawangis** na may kaparehong ibig sabihin ng \"Napakabilis tumakbo ni Ana\"?"
         level: hard
-        choices: ["Parang bato ang kaniyang puso.", "Bato ang kaniyang puso.", "Umiiyak ang kaniyang puso."]
-        answer: "Bato ang kaniyang puso."
-        why: "Inaalis ang \"tulad ng\" para maging tuwiran ang paghahambing."
+        choices: ["Parang kidlat si Ana sa takbuhan.", "Kidlat si Ana sa takbuhan.", "Bato si Ana sa takbuhan."]
+        answer: "Kidlat si Ana sa takbuhan."
+        why: "Mabilis ang kidlat, at walang \"parang\" sa paghahambing."
       - ask: "\"Ina ng mga ilog ang bundok, at inaawitan niya ang mga ito.\" Aling bahagi ang **pagsasatao**?"
         level: hard
         choices: ["inaawitan niya ang mga ito", "ng mga ilog", "ang bundok"]
@@ -67,8 +67,8 @@ concepts:
         why: "Matigas ang bato, kaya matigas ang loob ng hari."
       - ask: "\"Ilaw ng tahanan si Nanay.\" Ano ang ibig sabihin nito?"
         level: easy
-        choices: ["May hawak siyang bombilya.", "Matipid siya sa kuryente.", "Gabay at saya siya ng pamilya."]
-        answer: "Gabay at saya siya ng pamilya."
+        choices: ["May hawak siyang bombilya.", "Matipid siya sa kuryente.", "Siya ang gumagabay at nagpapasaya sa pamilya."]
+        answer: "Siya ang gumagabay at nagpapasaya sa pamilya."
         why: "Nagbibigay ng liwanag ang ilaw, tulad ng gabay niya."
       - ask: "\"Pagong si Tomas kapag naliligo.\" Ano ang ibig sabihin nito?"
         level: easy
@@ -127,7 +127,7 @@ concepts:
         choices: ["May sayawan sa bukid.", "Gumagalaw ang mga palay sa ihip ng hangin.", "Inaani na ang mga palay."]
         answer: "Gumagalaw ang mga palay sa ihip ng hangin."
         why: "Umiindayog ang mga palay, parang sumasayaw."
-      - ask: "\"Kumakalam at nagrereklamo na ang tiyan ko.\" Ano ang ibig sabihin nito?"
+      - ask: "\"Nagrereklamo na ang tiyan ko.\" Ano ang ibig sabihin nito?"
         level: easy
         choices: ["Busog na ako.", "May kausap ako.", "Gutom na ako."]
         answer: "Gutom na ako."

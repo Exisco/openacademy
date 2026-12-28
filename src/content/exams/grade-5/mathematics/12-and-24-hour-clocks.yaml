@@ -157,8 +157,8 @@ concepts:
         choices: ["The 12-hour clock starts its day at noon.", "The 24-hour clock counts a day once, and the 12-hour clock counts it in two halves.", "The 24-hour clock has longer hours."]
         answer: "The 24-hour clock counts a day once, and the 12-hour clock counts it in two halves."
         why: "An hour is 60 minutes on both clocks. Only the way of counting is different."
-      - ask: "It is one minute before midnight. What do a 12-hour clock and a 24-hour clock show?"
+      - ask: "It is ten minutes before midnight. What do a 12-hour clock and a 24-hour clock show?"
         level: hard
-        choices: ["12:59 p.m. and 24:59", "11:59 p.m. and 23:59", "11:59 a.m. and 11:59"]
-        answer: "11:59 p.m. and 23:59"
-        why: "The last minute of the day is 11:59 p.m., or 23:59."
+        choices: ["12:50 p.m. and 24:50", "11:50 p.m. and 23:50", "11:50 a.m. and 11:50"]
+        answer: "11:50 p.m. and 23:50"
+        why: "Ten minutes before midnight is 11:50 p.m., or 23:50."
