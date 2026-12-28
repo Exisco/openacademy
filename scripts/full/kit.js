@@ -1,5 +1,5 @@
 // The board of a lesson's full video, 1280 by 720. `npm run video -- make` joins this and a scene from this folder, and Khan Explainer renders it.
-// `SITE` has the site's name and Mulat's face. `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
+// `SITE` has the site's name, Mulat's face and the voice. `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
 //
 // Everything below that draws gives back "ink": a function that draws more as its line is spoken. Colors are names: yellow, blue, orange, pink, green,
 // red, purple and white. x runs 60..1220 and y 60..690. The lower right corner, from x 1170 and y 585, belongs to Mulat's watermark.
@@ -152,7 +152,7 @@ function lesson({ boards, turn }) {
     return [{ ...beat([say, ink.length ? during(0, .4, heading) : heading, ...ink]), clear: i > 0 }, ...rest.map(beat)];
   };
   scene({
-    phonon: 'Juniper', rate: 150, gap: .35,
+    ...SITE.voice, rate: 150, gap: .35,
     beats: [...boards.flatMap(board), { ...beat(['Your turn!', label('Your turn!', 640, 130, 'yellow', 80)]), clear: true }, ...turn.map(beat), { dur: 1.5 }, ...OUTRO.map((line, i) => ({ ...beat(line), clear: i === 0 }))],
   });
 }
