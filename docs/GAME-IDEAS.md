@@ -133,10 +133,10 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops, then walk to the open area. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
 - **Why it matters:** A child who has practised knows what to do without having to think.
 - **At home:** Find the strong table and agree on a meeting place outside.
-- **Care:** Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
+- **Care:** An adult decides when it is safe to go out, and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
 
 ### Before Signal No. 1
 
@@ -193,11 +193,11 @@ A good idea fits all of these:
 2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
 3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps or keys as another way to do every drag. If it works just as well as a quiz, it belongs in a lesson.
 4. **An adult's part** that needs nothing a family doesn't already have, and makes the child want to do the real thing that day.
-5. **Safe to copy.** Say what only an adult does. Leave out ideas that could hurt a child who tries them alone.
+5. **Safe to copy.** Say what only an adult does. Leave out ideas that stay unsafe even with an adult's part.
 6. **At home in the Philippines,** with things, places and habits that children here know.
 7. **A fun title** for its age group, with the skill in plain words beside it.
 8. **New to this list,** the ones marked "Not now" included.
 
 The games follow [how Mulat teaches](TEACHING-PRINCIPLES.md): no timer that adds pressure, no ranking, and as many tries as the child likes.
 
-Add a row to the list and a short section with the same headings. Look for the closest competency in `src/curriculum/competencies/`, and write "None found" if there isn't one.
+Add a row to the list and a short section with the same headings: Skill, Play, Why it matters, At home and Care. Care is required whenever an adult must do or watch something to keep the child safe, and can be left out only when there is nothing to be careful about. Look for the closest competency in `src/curriculum/competencies/`, and write "None found" if there isn't one.
