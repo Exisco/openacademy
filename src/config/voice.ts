@@ -19,7 +19,7 @@ export const voiceModel = 'eleven_multilingual_v2';
  * These suit `voiceModel`. ElevenLabs' v3 has no speed, and takes a stability of only 0, 0.5 or 1.
  */
 export const delivery: Record<AgeGroup, { speed: number; stability?: number }> = {
-  young: { speed: 0.95, stability: 0.45 },
+  young: { speed: 0.9, stability: 0.45 },
   middle: { speed: 1.05 },
   older: { speed: 1.05, stability: 0.7 },
 };
