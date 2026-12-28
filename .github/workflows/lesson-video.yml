@@ -99,7 +99,7 @@ jobs:
           path: voice/
           if-no-files-found: error
           overwrite: true
-          retention-days: 7
+          retention-days: 30
 
   # Paid for each time. Queuing "Make" again uses the same recordings.
   speak:
@@ -131,7 +131,7 @@ jobs:
           path: voice/*.json
           if-no-files-found: error
           overwrite: true
-          retention-days: 7
+          retention-days: 30
 
   make:
     name: Make ${{ matrix.lesson }}
@@ -205,4 +205,4 @@ jobs:
           name: ${{ matrix.lesson }}-to-fix
           path: ${{ matrix.lesson }}-*
           overwrite: true
-          retention-days: 7
+          retention-days: 30
