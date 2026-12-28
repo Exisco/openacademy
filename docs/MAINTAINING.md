@@ -262,19 +262,17 @@ npm run video -- publish shapes-around-us      # once the lesson's pull request 
 | `scripts/short/<lesson>.js` | A puzzle for the Short |
 | `scripts/thumbnail/<lesson>.html` | The picture on the thumbnail |
 
-It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in `KHAN_EXPLAINER`.
+It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`.
 
-**The voice** comes from [ElevenLabs](https://elevenlabs.io), which is paid, if `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`, the female voice, are set. `npm run video` also reads them from `.env`, which git ignores. Without them, Khan Explainer's free Phonon voice speaks. ElevenLabs reads the whole script in one go, so changing one word pays for all of it again. It reads at another pace each time, so `make` has it read again, up to three times, if the video is too long or too short. A change to a drawing alone is free on the same computer, and GitHub pays each time it makes a video.
+**The voice** is Juniper, which comes with Khan Explainer and is free. It speaks only English, so lessons in Filipino have no videos yet. If we make some, they get the female [ElevenLabs](https://elevenlabs.io) voice of "Things I love to do". That was made while videos used ElevenLabs, and pull request 134 shows how.
 
-**Write for the ear.** English lessons have the male voice and Filipino ones the female voice, and each speaks to every age in its own way. `make` picks the voice from the lesson's language, and the pace and the feeling from its grade, with the settings in `src/config/voice.ts`. The words are up to you:
+**Write for the ear.** Juniper reads to every age alike, so the words make the difference:
 
-| Grades | How it sounds | How to write the lines |
-| --- | --- | --- |
-| 1 (ages 6 to 7) | Slower and warmer | Very short sentences, of about 8 words at most, with one idea in each. Everyday words. Speak to the child: "Look!", "Can you see it?" |
-| 2 to 4 (ages 7 to 10) | Normal pace, friendly | Short sentences, of about 12 words at most. Explain a new word right away |
-| 5 and 6 (ages 10 to 12) | Plainer, to the point | Full sentences that also say why. No baby talk, no cheering, and few exclamation marks |
-
-This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 90 and 40. Kindergarten's picture books can't have videos yet.
+| Grades | How to write the lines |
+| --- | --- |
+| 1 (ages 6 to 7) | Very short sentences, of about 8 words at most, with one idea in each. Everyday words. Speak to the child: "Look!", "Can you see it?" |
+| 2 to 4 (ages 7 to 10) | Short, friendly sentences, of about 12 words at most. Explain a new word right away |
+| 5 and 6 (ages 10 to 12) | Full sentences that also say why. No baby talk, no cheering, and few exclamation marks |
 
 **The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
 
@@ -311,7 +309,7 @@ The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script
 
 Two workflows do this, so no computer of ours has to be on:
 
-1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. It speaks with ElevenLabs, and stops if the repository doesn't have the secrets `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`, under **Settings > Secrets and variables > Actions > Repository secrets**. The environment `lesson-videos` can't hold them, because it gives its secrets only to runs of `main`. A copy of the repository without them uses the free voice. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
+1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
 2. A person watches them. `npm run video -- watch <folder> <lesson>...` joins the files of several lessons into one video.
 3. **Merging the pull request approves its videos.** **Post lesson videos** then uploads those same files, and refuses if the scripts have changed since. Each video is unlisted, so it plays on its lesson's page but isn't on the channel's page.
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
