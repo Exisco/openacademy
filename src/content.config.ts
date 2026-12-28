@@ -23,22 +23,6 @@ const lessons = defineCollection({
     .strict(),
 });
 
-const lessonId = z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts');
-
-const goFurther = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/go-further' }),
-  schema: z
-    .object({
-      lesson: lessonId,
-      title: z.string().min(1),
-      minutes: z.number().int().min(5).max(20),
-      /** A published lesson that takes the idea on, also from another grade or subject. */
-      next: lessonId,
-      ...credits,
-    })
-    .strict(),
-});
-
 const exams = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/exams' }),
   schema: examSchema,
@@ -54,4 +38,4 @@ const kindergarten = defineCollection({
   schema: pictureBookSchema,
 });
 
-export const collections = { lessons, goFurther, exams, contributors, kindergarten };
+export const collections = { lessons, exams, contributors, kindergarten };

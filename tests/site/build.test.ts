@@ -27,6 +27,14 @@ it.each(pages)('%s has no script written into the page, which the security polic
   expect(readFileSync(join('dist', page), 'utf8').replaceAll('<script type="application/ld+json">', '')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
 
+it('keeps a bonus question out of the marked questions', () => {
+  const read = (file: string) => readFileSync(join('dist/exams', file), 'utf8');
+  const name = 'grade-5-english-fact-or-opinion';
+  const html = read(`${name}/index.html`);
+  expect(html.match(/<section[^>]*id="bonus"/)![0]).not.toContain('exam-question');
+  expect(read(`${name}/key.json`)).not.toContain('AI helper');
+});
+
 it('has no sample people, who belong only in the preview', () => {
   expect(pages.length).toBeGreaterThan(0);
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
@@ -63,11 +71,4 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s 
   const html = readFileSync(join('dist', page), 'utf8');
   const id = teacherVideos['submit-lesson'];
   expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
-});
-
-it('shows "Go further" after the lesson, only where a lesson has one', () => {
-  const html = readFileSync('dist/lessons/fact-or-opinion/index.html', 'utf8');
-  expect(html.indexOf('id="go-further"')).toBeGreaterThan(html.indexOf('id="step-done"'));
-  expect(html).toContain('href="/lessons/spot-a-scam/"');
-  expect(readFileSync('dist/lessons/spot-a-scam/index.html', 'utf8')).not.toContain('go-further');
 });
