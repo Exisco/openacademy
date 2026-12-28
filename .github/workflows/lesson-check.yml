@@ -96,11 +96,15 @@ jobs:
             post "$event"
           fi
           # A comment doesn't lift an earlier "changes requested" or approval, which would go on showing on the pull request.
+          # So a comment lifts both, although the pull request's own code says what it found. New lessons change the plan and never get
+          # more than a comment, and would stay blocked. It also lets nobody in: whoever can push a branch here may lift a review by hand.
           if [ "$event" != REQUEST_CHANGES ]; then
-            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT != "APPROVE" and .state == "APPROVED"))) | "\(.id) \(.state)"' |
-              while read -r id state; do
-                message='A later AI check found nothing that must be fixed.'
-                if [ "$state" = APPROVED ]; then message='A later AI check did not approve this pull request.'; fi
-                gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message="$message" --silent
-              done
+            # Not in a pipe: if GitHub can't list the reviews, this step must fail.
+            reviews=$(EVENT="$event" gh api --paginate "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT != "APPROVE" and .state == "APPROVED"))) | "\(.id) \(.state)"')
+            while read -r id state; do
+              [ -n "$id" ] || continue
+              message='A later AI check found nothing that must be fixed.'
+              if [ "$state" = APPROVED ]; then message='A later AI check did not approve this pull request.'; fi
+              gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message="$message" --silent
+            done <<< "$reviews"
           fi

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -51,6 +51,25 @@ describe('the check of an outside pull request', () => {
       expect(status).toBe(1);
       expect(stderr).toContain('Claude answered no question');
       expect(readdirSync(join(place, '.outside-check'))).toEqual(['pull.json']);
+    } finally {
+      rmSync(place, { recursive: true, force: true });
+    }
+  }, 20_000);
+  it('still checks the lessons when the general reading gets no answer', () => {
+    const place = mkdtempSync(join(tmpdir(), 'outside-'));
+    try {
+      mkdirSync(join(place, '.outside-check'));
+      for (const part of ['src', 'scripts', 'REVIEW.md']) symlinkSync(resolve(part), join(place, part));
+      const path = 'src/content/kindergarten/count-to-3.yaml';
+      const parts = [{ path, diff: '+x' }, { path: 'b.png', diff: '', binary: true }];
+      writeFileSync(join(place, '.outside-check/pull.json'), JSON.stringify({ pull, parts, lessons: [{ path, text: readFileSync(path, 'utf8') }], unusual: [] }));
+      const answer = JSON.stringify({ structured_output: { findings: [] } });
+      writeFileSync(join(place, 'claude'), `#!/bin/sh\nif grep -q '<theirs-'; then echo '{}'; else echo '${answer}'; fi\n`, { mode: 0o755 });
+      const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/check-outside.mjs'), 'read'], { cwd: place, encoding: 'utf8', env: { ...process.env, PATH: `${place}:${process.env.PATH}` } });
+      expect(status, stderr).toBe(0);
+      const { outcome, body } = JSON.parse(readFileSync(join(place, '.outside-check/result.json'), 'utf8'));
+      expect(outcome).toBe('look');
+      for (const part of ['Three AI checkers read 1 lesson', `No answer about these\n\n- \`${path}\``, 'b.png']) expect(body).toContain(part);
     } finally {
       rmSync(place, { recursive: true, force: true });
     }

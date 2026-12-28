@@ -126,8 +126,6 @@ async function read() {
       }
     }
   }
-  // Without a result, `post` says that the check didn't finish.
-  if (groups.length && !answers) throw new Error('Claude answered no question');
   let checked;
   try {
     checked = checkLessons(lessons);
@@ -136,6 +134,8 @@ async function read() {
     console.error(error);
     checked = { lessons: 'unfinished', withoutPlan: changedIds(lessons) };
   }
+  // With neither a reading nor a lesson report there is no result, and `post` says that the check didn't finish.
+  if (groups.length && !answers && !checked.lessons?.report) throw new Error('Claude answered no question');
   const result = { pull, reading, unread, unanswered, ...checked, withoutPlan: [...checked.withoutPlan, ...unusual] };
   keep('result', { number: pull.number, outcome: outcomeOf(result), body: outsideReport(result) });
 }
