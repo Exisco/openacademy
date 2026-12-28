@@ -129,33 +129,39 @@ for (const game of games) {
       await expect(page).toHaveURL(new RegExp(`/games/${game}/$`));
     });
 
-    // The parts of the screen that Safari leaves to a page, and phones.
-    for (const [width, height] of [[1180, 734], [820, 1094], [1024, 682], [744, 1047], [390, 664], [360, 560], [740, 340]]) {
-      test(`is one screen at ${width} by ${height}, with the rest in sheets over it`, async ({ page }) => {
-        await page.setViewportSize({ width, height });
-        await page.clock.install();
-        await page.goto(`/games/${game}/`);
-        const beyond = () => page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
-        expect(await beyond()).toEqual([0, 0]);
-        await expect(part(page, 'start')).toBeInViewport({ ratio: 1 });
-        for (const button of await page.locator('[data-opens]').all()) {
-          await expect(button).toBeInViewport({ ratio: 1 });
-          await button.click();
-          const sheet = page.locator('dialog[open]');
-          await expect(sheet).toHaveCount(1);
-          expect(await sheet.evaluate((each) => each.scrollWidth <= each.clientWidth)).toBe(true);
-          await page.mouse.click(2, height - 2);
-          await expect(sheet).toHaveCount(0);
-        }
-        // While playing, no step scrolls either.
-        await part(page, 'start').click();
-        await page.locator('[data-layer=voice]').click();
-        for (let i = await page.locator('[data-step]').count(); i > 0; i--) {
-          expect(await part(page, 'stage').evaluate((stage) => stage.scrollHeight - stage.clientHeight)).toBe(0);
-          if (i > 1) await finish(page, tap);
-        }
-      });
-    }
+    test.describe('on every screen', () => {
+      // As sharp as an iPad. The phones' own setting would draw an iPad's screen at more than twice the points.
+      test.use({ deviceScaleFactor: 2 });
+      // The parts of the screen that Safari leaves to a page, and phones.
+      for (const [width, height] of [[1180, 734], [820, 1094], [1024, 682], [744, 1047], [390, 664], [360, 560], [740, 340]]) {
+        test(`is one screen at ${width} by ${height}, with the rest in sheets over it`, async ({ page }) => {
+          // It plays the whole game, and GitHub's machines draw it without a graphics card.
+          test.slow();
+          await page.setViewportSize({ width, height });
+          await page.clock.install();
+          await page.goto(`/games/${game}/`);
+          const beyond = () => page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
+          expect(await beyond()).toEqual([0, 0]);
+          await expect(part(page, 'start')).toBeInViewport({ ratio: 1 });
+          for (const button of await page.locator('[data-opens]').all()) {
+            await expect(button).toBeInViewport({ ratio: 1 });
+            await button.click();
+            const sheet = page.locator('dialog[open]');
+            await expect(sheet).toHaveCount(1);
+            expect(await sheet.evaluate((each) => each.scrollWidth <= each.clientWidth)).toBe(true);
+            await page.mouse.click(2, height - 2);
+            await expect(sheet).toHaveCount(0);
+          }
+          // While playing, no step scrolls either.
+          await part(page, 'start').click();
+          await page.locator('[data-layer=voice]').click();
+          for (let i = await page.locator('[data-step]').count(); i > 0; i--) {
+            expect(await part(page, 'stage').evaluate((stage) => stage.scrollHeight - stage.clientHeight)).toBe(0);
+            if (i > 1) await finish(page, tap);
+          }
+        });
+      }
+    });
 
     test('says each step aloud, with a switch for each kind of sound', async ({ page }) => {
       await page.goto(`/games/${game}/`);
