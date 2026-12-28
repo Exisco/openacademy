@@ -25,6 +25,7 @@ console.log(`${lines.size} lines, ${missing.length} without a recording (${lette
 if (process.argv.includes('--check')) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `missing=${JSON.stringify(missing)}\n`);
 } else {
-  for (const file of unused) rmSync(`${voices}/${file}`);
   if (missing.length) await record(voices, missing);
+  // Only now, because recording can fail. It may have used up a half file that was left here.
+  for (const file of unused) rmSync(`${voices}/${file}`, { force: true });
 }

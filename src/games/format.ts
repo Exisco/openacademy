@@ -12,6 +12,7 @@ const art = z.string().refine((name) => Object.hasOwn(drawings, name), { error: 
 const ids = z.array(id).min(1).refine((names) => new Set(names).size === names.length, 'Name each thing once');
 const place = z.enum(Object.keys(places) as [keyof typeof places]);
 const sound = z.enum(soundNames);
+const age = z.number().int().min(5).max(12);
 
 const thing = z.object({
   id,
@@ -43,7 +44,9 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
     play.order.forEach(find);
     // The first one is only ever tapped at the right time.
     for (const t of things) if (play.order[0] !== t.id && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
+    for (const t of things) if (t.becomes) problem(`"${t.id}" can't become anything, because picking changes no drawing`);
   } else {
+    for (const t of things) if (t.reply) problem(`"${t.id}" can't have a reply, because only a step with "pick" says it`);
     const target = play.kind === 'carry' ? play.to : play.thing;
     if (play.kind === 'carry') {
       play.things.forEach(find);
@@ -62,7 +65,7 @@ export const gameSchema = z.object({
   /** What is behind the game, in src/styles/games.css. It suits the game's age group and what the game is about. */
   background: z.enum(['suds']),
   minutes: z.number().int().min(2).max(15),
-  ages: z.tuple([z.number().int(), z.number().int()]),
+  ages: z.tuple([age, age]).refine(([from, to]) => from < to, 'Write the youngest age first, and then the oldest'),
   /** One sentence, for its card and for search engines. */
   about: text,
   learn: z.array(text).min(1),

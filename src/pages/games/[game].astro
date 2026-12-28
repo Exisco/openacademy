@@ -18,7 +18,7 @@ import { getContributors } from '../../contributors/library';
 import { deliveryOf } from '../../games/format';
 import { sheet } from '../../games/drawings-7-to-10';
 import { agesOf, gameUrl, getGames, type Game } from '../../games/library';
-import { always } from '../../games/sounds';
+import { always, makers, musicCredits } from '../../games/sounds';
 import Base from '../../layouts/Base.astro';
 import { aiLabel } from '../../lessons/library';
 import { formUrl } from '../../review/issues';
@@ -35,7 +35,9 @@ const page = say({
   ceb: { all: 'Tanang dula', keeps: 'Walay gitipigan mahitungod sa bata, ug walay puntos.', print: 'I-print ang mga lakang', about: 'Mahitungod niining dulaa', ai: 'Paggamit sa AI', sound: 'Tingog', mistake: 'Isulti ang sayop', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
 });
 const files = import.meta.glob<string>('../../games/sounds/*.mp3', { eager: true, query: '?url', import: 'default' });
-const used = new Set<string>([...always, ...facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]))]);
+const heard = facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]));
+const used = new Set<string>([...always, ...heard]);
+const recordedBy = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(new Set(heard.map((name) => makers[name])));
 const delivery = deliveryOf(facts);
 const fileOf = (name: string) => files[`../../games/sounds/${name}.mp3`];
 const sounds = { ...Object.fromEntries([...used].map((name) => [name, fileOf(name)])), music: fileOf(`music-${delivery}`) };
@@ -111,7 +113,7 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
         <CreditRows {...named} />
         <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(game, named.author, language)}.</dd></div>
         <div class="record-row"><dt class="label">What it teaches</dt><dd lang="en">{facts.learn.join(' ')}</dd></div>
-        <div class="record-row"><dt class="label">{page.sound}</dt><dd lang="en">A computer made the voice, with ElevenLabs. The kitchen sounds are recordings by Kenney, Ohrwurm, lucaslara and arseniiv. The music was written for Mulat, and Frank Wen’s Fluid R3 instruments play it.</dd></div>
+        <div class="record-row"><dt class="label">{page.sound}</dt><dd lang="en">A computer made the voice, with ElevenLabs. The sounds of things are recordings by {recordedBy}. {musicCredits[delivery]}</dd></div>
       </dl>
       {!isDemo && <button class="no-print btn btn-ghost mt-5" type="button" id="print"><Icon name="printer" />{page.print}</button>}
       <p class="game-report no-print mt-5 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3"><a class="link" href={formUrl('mistake', { title: `Mistake: ${facts.title}`, lesson: `${facts.title} (/games/${id}/)` })}>{page.mistake}</a><span>{page.account}</span></p>

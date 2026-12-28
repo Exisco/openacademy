@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { drawings } from '../src/games/drawings-7-to-10';
 import { Coverage, judgePick } from '../src/games/engine/rules';
 import { deliveryOf, gameSchema, spokenLines, voiceFile } from '../src/games/format';
-import { always, soundNames } from '../src/games/sounds';
+import { always, makers, musicCredits, soundNames } from '../src/games/sounds';
 
 const games = readdirSync('src/content/games').map((name) => ({ name, facts: gameSchema.parse(parse(readFileSync(`src/content/games/${name}`, 'utf8'))) }));
 
@@ -46,8 +46,9 @@ describe.each(games)('$name', ({ facts }) => {
   it('keeps what a child hears short', () => {
     for (const line of spokenLines(facts)) for (const sentence of line.split(/(?<=[.!?]) /)) expect(sentence.split(' ').length, sentence).toBeLessThanOrEqual(18);
   });
-  it('has music for its age', () => {
+  it('has music for its age, and says who made it', () => {
     expect(existsSync(`src/games/sounds/music-${deliveryOf(facts)}.mp3`)).toBe(true);
+    expect(musicCredits[deliveryOf(facts)]).toBeDefined();
   });
   it('has a background that is drawn', () => {
     expect(readFileSync('src/styles/games.css', 'utf8')).toContain(`[data-background="${facts.background}"]`);
@@ -67,6 +68,24 @@ it('refuses steps that a child could never finish', () => {
   expect(accepted({ kind: 'carry', things: [carry.to] })).toBe(false);
 });
 
+it('refuses words and drawings that a step never uses', () => {
+  const [{ facts }] = games;
+  const accepted = (kind: string, more: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === kind ? { ...step, things: step.things.map((thing) => ({ ...thing, ...more })) } : step)) }).success;
+  expect(accepted('pick', { reply: 'Look again.' })).toBe(true);
+  expect(accepted('pick', { becomes: 'cup' })).toBe(false);
+  for (const kind of ['carry', 'rub']) {
+    expect(accepted(kind, {}), kind).toBe(true);
+    expect(accepted(kind, { reply: 'Look again.' }), kind).toBe(false);
+  }
+});
+
+it('takes ages from 5 to 12, the youngest first', () => {
+  const [{ facts }] = games;
+  const accepted = (...ages: number[]) => gameSchema.safeParse({ ...facts, ages }).success;
+  expect(accepted(5, 12)).toBe(true);
+  for (const [from, to] of [[10, 7], [7, 7], [4, 7], [10, 13]]) expect(accepted(from, to), `${from} to ${to}`).toBe(false);
+});
+
 it('has a recording for every line, said for its age, and no others', () => {
   const lines = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile(line, deliveryOf(facts))));
   const folder = 'public/voice/games';
@@ -82,4 +101,5 @@ it('says where every sound comes from', () => {
   expect(files.filter((name) => !/^music-(young|middle|older)$/.test(name)).sort()).toEqual([...soundNames, ...always].sort());
   const sources = readFileSync('src/games/sounds/README.md', 'utf8');
   for (const name of files) expect(sources, name).toContain(`\`${name}\``);
+  for (const [name, maker] of Object.entries(makers)) expect(sources.split('\n').find((row) => row.startsWith('|') && row.includes(`\`${name}\``)), name).toContain(`by ${maker}`);
 });

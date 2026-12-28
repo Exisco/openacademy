@@ -15,4 +15,4 @@ The clips by Ohrwurm, lucaslara and arseniiv were taken from [ESC-50](https://gi
 
 Each age group has its own music. A game takes the file for its age by itself: `music-young` from 5, `music-middle` from 7 and `music-older` from 10. Make one before the first game for that age.
 
-To add a sound, put it here, add its name to `src/games/sounds.ts` and its source to this table. Use only what is free to share in a public repository.
+To add a sound, put it here, add its name and its maker to `src/games/sounds.ts` and its source to this table. The page of each game that uses it names the maker. Music gets its credit in the same file. Use only what is free to share in a public repository.

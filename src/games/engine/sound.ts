@@ -108,12 +108,15 @@ export class Sound {
   async rub(address: string) {
     if (!this.on.sounds) return;
     clearTimeout(this.stopRubbing);
+    const asked = this.rubbed === address;
     this.rubbed = address;
     this.stopRubbing = window.setTimeout(() => {
       this.rubbed = undefined;
       this.rubbing?.gain.gain.setTargetAtTime(0, this.context!.currentTime, 0.05);
     }, 160);
     if (this.rubbing?.address !== address) {
+      // Each move of the finger comes here, and a file that can't be fetched is asked for only once until it stops.
+      if (asked) return;
       this.rubbing?.source.stop();
       this.rubbing = undefined;
       const buffer = await this.load(address);

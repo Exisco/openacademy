@@ -19,7 +19,7 @@ export type Action = (step: HTMLElement, report: Report) => () => void;
 
 const things = (step: HTMLElement, kind: string) => [...step.querySelectorAll<HTMLButtonElement>(`[data-${kind}]`)];
 
-/** The click that ends a drag follows at once, if it comes. A later one is a new press. */
+/** The click that ends a drag follows at once, if it comes. A later one is a new press, which clears this timer. */
 const afterClick = (forget: () => void) => window.setTimeout(forget, 100);
 
 const pick: Action = (step, report) => {
@@ -70,6 +70,7 @@ const carry: Action = (step, report) => {
     /** Only the finger that took the thing moves it. */
     let from: { x: number; y: number; finger: number } | undefined;
     let dragged = false;
+    let forgetting = 0;
     const free = () => {
       from = undefined;
       load.style.translate = '';
@@ -83,7 +84,7 @@ const carry: Action = (step, report) => {
       if (from?.finger !== event.pointerId) return;
       free();
       if (!dragged) return;
-      afterClick(() => (dragged = false));
+      forgetting = afterClick(() => (dragged = false));
       // A little room around the place, because small fingers let go early.
       const box = place.getBoundingClientRect();
       const room = box.width * 0.15;
@@ -93,6 +94,7 @@ const carry: Action = (step, report) => {
     };
     load.addEventListener('pointerdown', (event) => {
       if (event.button || load.disabled || from) return;
+      clearTimeout(forgetting);
       from = { x: event.clientX, y: event.clientY, finger: event.pointerId };
       dragged = false;
       load.setPointerCapture(event.pointerId);
@@ -142,6 +144,7 @@ const rub: Action = (step, report) => {
   /** Only the finger that began to rub goes on. */
   let finger: number | undefined;
   let fresh = false;
+  let forgetting = 0;
   let done = false;
 
   const rubTo = (x: number, y: number) => {
@@ -149,9 +152,9 @@ const rub: Action = (step, report) => {
     fresh = covered.rub(from.x, from.y, x, y) || fresh;
     const point = (p: { x: number; y: number }) => `${(p.x * unit).toFixed(1)} ${(p.y * unit).toFixed(1)}`;
     wiped.setAttribute('d', `${wiped.getAttribute('d') ?? ''}M${point(from)}L${point({ x: x + 0.01, y })}`);
-    // The tool lies in the scene, beside the thing.
-    const scene = tool.parentElement!.getBoundingClientRect(), box = thing.getBoundingClientRect();
-    const across = (box.left + (x / 100) * box.width - scene.left) / scene.width, down = (box.top + (y / 100) * box.width - scene.top) / scene.height;
+    // The tool lies in the scene, beside the thing. Its place counts from inside the scene's border.
+    const scene = tool.parentElement!, edge = scene.getBoundingClientRect(), box = thing.getBoundingClientRect();
+    const across = (box.left + (x / 100) * box.width - edge.left - scene.clientLeft) / scene.clientWidth, down = (box.top + (y / 100) * box.width - edge.top - scene.clientTop) / scene.clientHeight;
     tool.style.left = `${across * 100}%`;
     tool.style.top = `${down * 100}%`;
     report.rubbing(across, down);
@@ -168,6 +171,7 @@ const rub: Action = (step, report) => {
   };
   thing.addEventListener('pointerdown', (event) => {
     if (event.button || done || thing.disabled || at) return;
+    clearTimeout(forgetting);
     finger = event.pointerId;
     thing.setPointerCapture(event.pointerId);
     const [x, y] = place(event);
@@ -185,7 +189,7 @@ const rub: Action = (step, report) => {
     thing.addEventListener(end, (event) => {
       if (!at || event.pointerId !== finger) return;
       at = undefined;
-      afterClick(() => (fresh = false));
+      forgetting = afterClick(() => (fresh = false));
     });
   }
   thing.addEventListener('click', (event) => {

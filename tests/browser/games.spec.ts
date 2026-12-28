@@ -399,7 +399,73 @@ test('a rubbing sound that loads after the last rub stays silent', async ({ page
   await expect.poll(loops).toBe(before + 1);
 });
 
-test('a thing that is let go anywhere else goes back', async ({ page }) => {
+test('a rubbing sound that can\'t be loaded is not asked for with every move', async ({ page }) => {
+  let asked = 0;
+  // Not a sound, so it fails without a message from the browser.
+  await page.route(/\/scrub[^/]*\.mp3$/, (route) => {
+    asked++;
+    return route.fulfill({ body: 'x' });
+  });
+  await open(page, 'washing-the-dishes');
+  while ((await step(page).getAttribute('data-step')) !== 'rub') await finish(page, tap);
+  await step(page).locator('[data-rub]').evaluate(async (thing) => {
+    const { x, y, width, height } = thing.getBoundingClientRect();
+    thing.setPointerCapture = () => {};
+    const send = (type: string) => thing.dispatchEvent(new PointerEvent(type, { pointerId: 1, clientX: x + width / 2, clientY: y + height / 2, bubbles: true }));
+    send('pointerdown');
+    for (let i = 0; i < 40; i++) {
+      await new Promise((go) => setTimeout(go, 20));
+      send('pointermove');
+    }
+    send('pointerup');
+  });
+  expect(asked).toBeGreaterThan(0);
+  expect(asked).toBeLessThan(6);
+});
+
+test('the sound of a finished step is loaded before the step is done', async ({ page }) => {
+  const asked = page.waitForRequest(/\/done[^/]*\.mp3$/);
+  await open(page, 'washing-the-dishes');
+  await asked;
+  await expect(step(page).locator('[data-words=done]')).toBeHidden();
+});
+
+test('the tool is under the finger, also near the edge of the scene', async ({ page }) => {
+  // It plays the whole game, and GitHub's machines draw it without a graphics card.
+  test.slow();
+  await open(page, 'washing-the-dishes');
+  while (!(await step(page).locator('[data-rub=box]').count())) await finish(page, tap);
+  const away = await step(page).locator('[data-rub]').evaluate((thing) => {
+    const { x, y, width, height } = thing.getBoundingClientRect();
+    const tool = thing.parentElement!.querySelector<HTMLElement>('[data-tool]')!;
+    const scene = tool.parentElement!;
+    thing.setPointerCapture = () => {};
+    return [0.02, 0.98].map((across) => {
+      const clientX = x + width * across;
+      for (const type of ['pointerdown', 'pointerup']) thing.dispatchEvent(new PointerEvent(type, { pointerId: 1, clientX, clientY: y + height / 2, bubbles: true }));
+      return Math.abs(scene.getBoundingClientRect().left + scene.clientLeft + tool.offsetLeft - clientX);
+    });
+  });
+  for (const pixels of away) expect(pixels).toBeLessThan(2);
+});
+
+test('a thing that is grabbed again at once can still be dropped on its place', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  const rice = page.getByRole('button', { name: 'Rice' });
+  const send = (types: string[], onPlace: boolean) => rice.evaluate((each, { types, onPlace }) => {
+    each.setPointerCapture = () => {};
+    const box = (onPlace ? document.querySelector('[data-step][data-now] [data-place]')! : each).getBoundingClientRect();
+    const by = onPlace ? 0 : 30;
+    for (const type of types) each.dispatchEvent(new PointerEvent(type, { pointerId: 5, clientX: box.x + box.width / 2 + (type === 'pointerdown' ? 0 : by), clientY: box.y + box.height / 2, bubbles: true }));
+  }, { types, onPlace });
+  await send(['pointerdown', 'pointermove', 'pointerup', 'pointerdown', 'pointermove'], false);
+  await page.clock.runFor(200);
+  await send(['pointerup'], true);
+  await expect(rice).toBeHidden();
+});
+
+test('a thing that is let go anywhere else goes back',async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
   const rice = page.getByRole('button', { name: 'Rice' });

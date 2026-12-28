@@ -108,7 +108,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   async function getReady(step: HTMLElement, index: number) {
     if (sound.on.voice) await Promise.all(linesOf(step, 'say').map((line) => sound.load(line)));
     if (at !== index || !isOpen()) return;
-    for (const name of [step.dataset.sound, step.dataset.rubbing]) if (name && sound.on.sounds) sound.load(sounds[name]);
+    for (const name of [step.dataset.sound, step.dataset.rubbing, 'done']) if (name && sound.on.sounds) sound.load(sounds[name]);
     if (sound.on.voice) for (const line of [...linesOf(step, 'done'), ...linesOf(steps[index + 1], 'say')]) sound.load(line);
     sound.playMusic();
   }
