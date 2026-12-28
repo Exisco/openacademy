@@ -8,7 +8,7 @@ export function checkVoice(planId: string): void {
   if (getPlannedLesson(planId).language !== 'en') throw new Stop('The voice speaks only English, and this lesson is in another language.');
 }
 
-/** Who reads our videos: Khan Explainer's free Phonon voice, as each kit.js asks for it. It speaks only English. */
+/** Who reads our videos: Khan Explainer's free Phonon voice. `fullScene` and `shortScene` pass it to each kit.js. It speaks only English. */
 export const narrator = 'Juniper';
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
