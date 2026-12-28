@@ -305,6 +305,11 @@ describe('the full video', () => {
     expect(await ask(later, cutOff, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000] });
     // Each may have been paid for.
     await expect(ask(later, broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
+    // Node keeps the reason in the cause, sometimes only as a code.
+    for (const cause of [new Error('getaddrinfo ENOTFOUND'), Object.assign(new Error(''), { code: 'ENOTFOUND' })]) {
+      const lost = Object.assign(new Error('fetch failed'), { cause });
+      await expect(ask(later, lost, lost)).rejects.toThrow(/didn't answer: fetch failed \(.*ENOTFOUND\)/);
+    }
     // An answer that it is busy costs nothing, so it doesn't count as one of them.
     expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
     await expect(ask(later, json({}, 429), broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
@@ -398,9 +403,11 @@ describe('the full video', () => {
         say('a'.repeat(2001)),
         () => { crash(); throw new Error('browser has been closed'); },
         () => { globalThis.window = { sceneMeta: () => circel }; },
+        () => { say('Video.')(); report(new Error('squar is not defined')); },
         say('Video.'), say('Short.'),
       ];
-      const page = { on() {}, goto: async () => {}, addScriptTag: async () => pages.shift()(), evaluate: async (run) => run(), close: async () => {} };
+      let report;
+      const page = { on: (_, run) => { report = run; }, goto: async () => {}, addScriptTag: async () => pages.shift()(), evaluate: async (run) => run(), close: async () => {} };
       let crash;
       // A browser that crashed opens no more pages.
       exports.chromium = { launch: async () => {
@@ -415,20 +422,27 @@ describe('the full video', () => {
       mkdirSync(tool, { recursive: true });
       writeFileSync(join(tool, 'index.js'), fake);
       for (const name of ['render.js', 'board.html']) writeFileSync(join(folder, 'scripts', name), '');
-      const ids = ['tell-the-time', 'talas-snack', 'ordinal-numbers', 'roots-and-shoots', 'shapes-around-us'];
+      const ids = ['tell-the-time', 'talas-snack', 'ordinal-numbers', 'roots-and-shoots', 'which-has-more', 'my-family-and-me', 'shapes-around-us'];
       const collected = run({ KHAN_EXPLAINER: folder }, 'words', join(folder, 'voice'), ...ids);
       expect(collected.stderr).toContain('tell-the-time: The video of "tell-the-time" didn\'t load within 20 seconds');
       expect(collected.status).toBe(0);
-      const [endless, long, closed, mistake, good] = ids.map((id) => JSON.parse(readFileSync(join(folder, 'voice', `${id}.request`), 'utf8')));
+      const [endless, long, closed, mistake, unwritten, late, good] = ids.map((id) => JSON.parse(readFileSync(join(folder, 'voice', `${id}.request`), 'utf8')));
       expect(endless.problem).toContain('a loop that never ends');
       expect(long.problem).toContain('2000 characters');
       expect(closed.problem).toContain('browser has been closed\nTo record it again');
       expect(mistake.problem).toContain('circel is not defined');
-      for (const { problem } of [endless, long, mistake]) expect(problem).not.toContain('Re-run all jobs');
+      expect(unwritten.problem).toContain('Write these first: scripts/full/which-has-more.js.');
+      expect(late.problem).toContain('squar is not defined');
+      for (const { problem } of [endless, long, mistake, unwritten, late]) expect(problem).not.toContain('Re-run all jobs');
       expect([good.youtube.text, good.short.text]).toEqual(['Video.', 'Short.']);
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
+  }, 20_000);
+  it('names the files that are missing before GitHub starts on a lesson', () => {
+    const asked = run({}, 'waiting', 'which-has-more');
+    expect(asked.status).toBe(1);
+    expect(asked.stderr).toMatch(/^Write these first: scripts\/full\/which-has-more\.js\./);
   }, 20_000);
   it('keeps the key from Khan Explainer when there are recordings', () => {
     const folder = mkdtempSync(join(tmpdir(), 'make-'));

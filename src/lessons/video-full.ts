@@ -58,7 +58,12 @@ export async function record(voice: string, key: string, body: string, until: nu
       take = await reply.text();
     } catch (error) {
       // A broken connection often works the next time. ElevenLabs may have read the text and counted it, so ask only once more.
-      if (++broken === 2 || tries === most) throw new Stop(`ElevenLabs didn't answer: ${(error as Error).message}`);
+      if (++broken === 2 || tries === most) {
+        // Node says only "fetch failed", and keeps the reason in the cause. Its message is empty when several addresses failed.
+        const { message, cause } = error as { message: string; cause?: { message?: string; code?: string } };
+        const reason = cause?.message || cause?.code;
+        throw new Stop(`ElevenLabs didn't answer: ${message}${reason ? ` (${reason})` : ''}`);
+      }
       await wait(tries * 5000);
       continue;
     }

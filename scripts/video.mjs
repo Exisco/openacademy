@@ -161,7 +161,8 @@ async function readScene(openBrowser, name, scene) {
     });
     const { meta, mistake } = await Promise.race([load(), late]);
     if (mistake) mistakes.push(mistake);
-    if (!meta) throw new Stop(`${name} has a mistake in its script. ${mistakes.join(' ')}`.trim());
+    // Also with an answer, because a line after the scene may have failed.
+    if (!meta || mistakes.length) throw new Stop(`${name} has a mistake in its script. ${mistakes.join(' ')}`.trim());
     return meta;
   } catch (error) {
     // Anything else is trouble with the browser, which often passes.
@@ -205,6 +206,14 @@ function show({ snippet }) {
 }
 
 const scripts = (id) => [`scripts/full/${id}.js`, `scripts/short/${id}.js`, `scripts/thumbnail/${id}.html`];
+
+/** Stops for a lesson whose video can't be made yet. */
+function checkScripts(id) {
+  readLesson(id);
+  checkVoice(id);
+  const missing = scripts(id).filter((file) => !existsSync(file));
+  if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
+}
 
 /** The lessons whose video is written, and isn't on the lesson's page yet. */
 function waiting(dates) {
@@ -304,18 +313,15 @@ const commands = {
 
   make(id) {
     if (!id) throw new Stop('Name the lesson.');
-    readLesson(id);
-    checkVoice(id);
-    const files = { full: `scripts/full/${id}.js`, short: `scripts/short/${id}.js`, thumbnail: `scripts/thumbnail/${id}.html` };
-    const missing = Object.values(files).filter((file) => !existsSync(file));
-    if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
+    checkScripts(id);
+    const [, puzzle, picture] = scripts(id);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
     const full = render(id, 'full', fullSceneOf(id));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
-    const shortPrinted = commands.short(id, files.short);
-    commands.thumbnail(id, files.thumbnail);
+    const shortPrinted = commands.short(id, puzzle);
+    commands.thumbnail(id, picture);
 
     // Khan Explainer keeps a picture of the board after each line, beside its sheet.
     const boards = (printed) => join(dirname(printed.match(/^sheet (.*)$/m)[1]), 'b%03d.jpg');
@@ -351,7 +357,7 @@ const commands = {
         let request = {};
         // A mistake in one lesson is kept for its own `make`, so the others still get their videos.
         try {
-          readLesson(id);
+          checkScripts(id);
           for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
             request[kind] = voiceRequest(await readScene(openBrowser, `The ${names[kind]} of "${id}"`, scene));
             // Here, because recording it again wouldn't help.
@@ -438,7 +444,7 @@ const commands = {
       return console.log(JSON.stringify(lessons.map((plan) => ({ lesson: plan.id, name: madeAs(plan.id) })).filter(({ name }) => !findMade(name))));
     }
     if (id) {
-      readLesson(id);
+      checkScripts(id);
       return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
     }
     throw new Stop('Name a lesson, or --since and a commit.');
