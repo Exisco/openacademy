@@ -89,13 +89,17 @@ jobs:
         run: |
           /usr/bin/python3 -m venv .phonon
           "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
-      # Without the two secrets, the free voice speaks. A pull request from a copy of the repository never gets them.
+      # Our videos all have the same voice, so this stops without it. A copy of the repository may use the free voice.
       - name: Make the video, Short and thumbnail
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          FORK: ${{ github.event.repository.fork }}
         run: |
-          [ -n "$ELEVENLABS_API_KEY" ] || echo "::warning::The free voice speaks, because this repository has no secret ELEVENLABS_API_KEY."
+          if [ -z "$ELEVENLABS_API_KEY" ] && [ "$FORK" != true ]; then
+            echo "::error::Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as repository secrets, not in an environment. See docs/MAINTAINING.md."
+            exit 1
+          fi
           node scripts/video.mjs make "$LESSON"
       # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
       - uses: actions/upload-artifact@v7
