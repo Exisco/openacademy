@@ -7,7 +7,7 @@
 type Stop = [at: number, colour: string, opacity?: number];
 const stops = (list: Stop[]) => list.map(([at, colour, opacity]) => `<stop offset="${at}" stop-color="${colour}"${opacity === undefined ? '' : ` stop-opacity="${opacity}"`}/>`).join('');
 /** From top to bottom, unless it is turned. */
-const linear = (id: string, list: Stop[], turn = 90) => `<linearGradient id="${id}" gradientTransform="rotate(${turn} .5 .5)">${stops(list)}</linearGradient>`;
+const linear = (id: string, list: Stop[], turn = 90) => `<linearGradient id="${id}"${turn === 90 ? ' x2="0" y2="1"' : turn ? ` gradientTransform="rotate(${turn} .5 .5)"` : ''}>${stops(list)}</linearGradient>`;
 /** From a light spot outward. */
 const radial = (id: string, list: Stop[], x = 0.5, y = 0.5, r = 0.5) => `<radialGradient id="${id}" cx="${x}" cy="${y}" r="${r}">${stops(list)}</radialGradient>`;
 
@@ -192,5 +192,5 @@ export function sheet(names: string[]): string {
   const wanted = new Set([...names, ...thrown]);
   // A set goes on to what is added while it is read.
   for (const name of wanted) for (const [, part] of artOf(name).matchAll(/#d-([a-z-]+)/g)) wanted.add(part);
-  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${paints}${[...wanted].map((name) => `<g id="d-${name}">${slim(artOf(name))}</g>`).join('')}</defs></svg>`;
+  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${slim(paints)}${[...wanted].map((name) => `<g id="d-${name}">${slim(artOf(name))}</g>`).join('')}</defs></svg>`;
 }

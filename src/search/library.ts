@@ -4,7 +4,7 @@ import { getLevel, siteLanguages, type SiteLanguage } from '../curriculum/levels
 import { areaIn, groupIn, scienceIdeaIn, subjectIn, termIn } from '../curriculum/names';
 import { topics } from '../curriculum/topics';
 import { examUrl, getExams } from '../exams/library';
-import { agesIn, gameUrl, getGames } from '../games/library';
+import { agesIn, gameUrl, getGames, gradesFor } from '../games/library';
 import { getPictureBooks } from '../kindergarten/library';
 import { getLessons, lessonUrl } from '../lessons/library';
 import type { Item } from './match';
@@ -71,6 +71,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
     title: facts.title,
     language: 'en',
     about: facts.about,
+    grades: gradesFor(facts.ages),
     gradeName: agesIn(language, facts.ages),
     subject: subjectIn(language, 'life-skills').name,
     isGame: true,

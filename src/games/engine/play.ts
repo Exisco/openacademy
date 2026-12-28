@@ -42,8 +42,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     clearTimeout(goingOn);
   }
 
-  /** Shows one part of a step's words, and says it. After the words of a finished step, the next step comes. */
-  async function tell(step: HTMLElement, what: string, wait = 0) {
+  /** Shows one part of a step's words, and says it, unless they were heard already. After the words of a finished step, the next step comes. */
+  async function tell(step: HTMLElement, what: string, wait = 0, aloud = true) {
     stay();
     const mine = told;
     const began = performance.now();
@@ -55,6 +55,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       if (now) lines.push(...words.querySelectorAll<HTMLElement>('[data-voice]'));
     }
     for (const line of stage.querySelectorAll('[data-saying]')) line.removeAttribute('data-saying');
+    if (!aloud) return sound.hush();
     const heard = await sound.say(lines.map((line) => line.dataset.voice!), (i) => lines.forEach((line, n) => line.toggleAttribute('data-saying', n === i)), wait);
     if (mine !== told || what !== 'done') return;
     // Without the voice, there is time to read, at a child's two words a second.
@@ -63,7 +64,11 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   }
 
   const resets = steps.map((step) => actions[step.dataset.step!]?.(step, {
-    right: () => sound.play(sounds[step.dataset.sound!]),
+    right: () => {
+      sound.play(sounds[step.dataset.sound!]);
+      // An answer to another thing no longer fits.
+      if (step.dataset.shows !== 'say') tell(step, 'say', 0, false);
+    },
     other: (id) => tell(step, id),
     rubbing: (x, y) => {
       sound.rub(sounds[step.dataset.rubbing!]);
@@ -84,6 +89,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     const step = steps[at];
     for (const each of steps) each.toggleAttribute('data-now', each === step);
     resets[at]?.();
+    // Bits that were hidden on their way would fly again.
+    for (const bit of stage.querySelectorAll('[data-bit]')) bit.remove();
     game.dataset.at = at === last ? 'last' : 'middle';
     part<HTMLProgressElement>('bar').value = at + 1;
     stage.scrollTop = 0;
@@ -93,10 +100,17 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       throwBits(sceneOf(step), game.dataset.cheers!, 0.5, 0.6, 14);
     }
     tell(step, 'say', at === last ? 700 : 0);
-    // What this step and the start of the next one need is ready before the child is.
+    getReady(step, index);
+  }
+
+  const linesOf = (step: HTMLElement | undefined, what: string) => [...(step?.querySelectorAll<HTMLElement>(`[data-words="${what}"] [data-voice]`) ?? [])].map((line) => line.dataset.voice!);
+  /** Fetches what this step and the start of the next one need, before the child gets there. On a slow connection, the words that are said now come first. */
+  async function getReady(step: HTMLElement, index: number) {
+    if (sound.on.voice) await Promise.all(linesOf(step, 'say').map((line) => sound.load(line)));
+    if (at !== index || !isOpen()) return;
     for (const name of [step.dataset.sound, step.dataset.rubbing]) if (name && sound.on.sounds) sound.load(sounds[name]);
-    const soon = [...step.querySelectorAll<HTMLElement>('[data-words="done"] [data-voice]'), ...(steps[at + 1]?.querySelectorAll<HTMLElement>('[data-words="say"] [data-voice]') ?? [])];
-    if (sound.on.voice) for (const line of soon) sound.load(line.dataset.voice!);
+    if (sound.on.voice) for (const line of [...linesOf(step, 'done'), ...linesOf(steps[index + 1], 'say')]) sound.load(line);
+    sound.playMusic();
   }
 
   function setOpen(opening: boolean) {
@@ -108,7 +122,6 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       player.setAttribute('role', 'dialog');
       player.setAttribute('aria-modal', 'true');
       open(at === last ? 0 : at);
-      sound.playMusic();
     } else {
       stay();
       sound.sleep();
@@ -119,10 +132,15 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       start.focus({ preventScroll: true });
     }
   }
+  /** The browser goes back a moment after it is asked to, and the game may be open again by then. */
+  let goingBack = false;
   function close() {
     setOpen(false);
-    if (history.state?.game) history.back();
+    if (goingBack || !history.state?.game) return;
+    goingBack = true;
+    history.back();
   }
+  const addEntry = () => history.pushState({ game: true }, '');
 
   start.hidden = false;
   // A page that was loaded again during a game keeps the entry of that game, but the game is closed.
@@ -132,11 +150,16 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     // Its own history entry, so a phone's Back button closes the game and stays on the page.
     // Closing the game leaves the page where it is, and not where the browser remembers it.
     history.scrollRestoration = 'manual';
-    history.pushState({ game: true }, '');
+    if (!goingBack) addEntry();
     setOpen(true);
   });
   // The browser's Forward button brings the entry back without a tap, so sound may have to wait for one.
   addEventListener('popstate', () => {
+    if (goingBack) {
+      goingBack = false;
+      if (isOpen()) addEntry();
+      return;
+    }
     if (history.state?.game && !isOpen()) sound.wake();
     setOpen(!!history.state?.game);
   });

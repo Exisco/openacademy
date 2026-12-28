@@ -19,6 +19,9 @@ export type Action = (step: HTMLElement, report: Report) => () => void;
 
 const things = (step: HTMLElement, kind: string) => [...step.querySelectorAll<HTMLButtonElement>(`[data-${kind}]`)];
 
+/** The click that ends a drag follows at once, if it comes. A later one is a new press. */
+const afterClick = (forget: () => void) => window.setTimeout(forget, 100);
+
 const pick: Action = (step, report) => {
   const order = step.dataset.order!.split(' ');
   const buttons = things(step, 'choice');
@@ -30,13 +33,17 @@ const pick: Action = (step, report) => {
       if (judged === 'other') return report.other(button.dataset.choice!);
       found++;
       button.dataset.found = order.length > 1 ? String(found) : '✓';
+      button.setAttribute('aria-pressed', 'true');
       report.right();
       if (found === order.length) report.done();
     });
   }
   return () => {
     found = 0;
-    for (const button of buttons) delete button.dataset.found;
+    for (const button of buttons) {
+      delete button.dataset.found;
+      button.setAttribute('aria-pressed', 'false');
+    }
   };
 };
 
@@ -60,7 +67,8 @@ const carry: Action = (step, report) => {
   };
   const letGo: (() => void)[] = [];
   for (const load of loads) {
-    let from: { x: number; y: number } | undefined;
+    /** Only the finger that took the thing moves it. */
+    let from: { x: number; y: number; finger: number } | undefined;
     let dragged = false;
     const free = () => {
       from = undefined;
@@ -72,9 +80,10 @@ const carry: Action = (step, report) => {
       dragged = false;
     });
     const drop = (event: PointerEvent, cancelled: boolean) => {
-      if (!from) return;
+      if (from?.finger !== event.pointerId) return;
       free();
       if (!dragged) return;
+      afterClick(() => (dragged = false));
       // A little room around the place, because small fingers let go early.
       const box = place.getBoundingClientRect();
       const room = box.width * 0.15;
@@ -83,13 +92,13 @@ const carry: Action = (step, report) => {
       if (inside && !cancelled) put(load);
     };
     load.addEventListener('pointerdown', (event) => {
-      if (event.button || load.disabled) return;
-      from = { x: event.clientX, y: event.clientY };
+      if (event.button || load.disabled || from) return;
+      from = { x: event.clientX, y: event.clientY, finger: event.pointerId };
       dragged = false;
       load.setPointerCapture(event.pointerId);
     });
     load.addEventListener('pointermove', (event) => {
-      if (!from) return;
+      if (from?.finger !== event.pointerId) return;
       const x = event.clientX - from.x, y = event.clientY - from.y;
       if (!dragged && Math.hypot(x, y) < 6) return;
       if (!dragged) hold(load);
@@ -98,10 +107,10 @@ const carry: Action = (step, report) => {
       load.style.translate = `${x}px ${y}px`;
     });
     load.addEventListener('pointerup', (event) => drop(event, false));
-    load.addEventListener('pointercancel', (event) => drop(event, true));
+    for (const end of ['pointercancel', 'lostpointercapture'] as const) load.addEventListener(end, (event) => drop(event, true));
     load.addEventListener('click', (event) => {
-      // The browser also sends a click at the end of a drag.
-      if (dragged) return void (dragged = false);
+      // The browser also sends a click at the end of a drag. One from the keyboard has no detail.
+      if (dragged && event.detail) return void (dragged = false);
       hold(isHeld(load) ? undefined : load);
       if (isHeld(load) && event.detail === 0) place.focus({ preventScroll: true });
     });
@@ -122,12 +131,16 @@ const carry: Action = (step, report) => {
 const rub: Action = (step, report) => {
   const [thing] = things(step, 'rub');
   const tool = step.querySelector<HTMLElement>('[data-tool]')!;
+  /** Where the tool lies until a finger comes. */
+  const waits = tool.style.cssText;
   const wiped = thing.querySelector<SVGPathElement>('[data-wiped]')!;
   const [, , wide, high] = thing.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
   const unit = wide / 100;
   const brush = Number(wiped.getAttribute('stroke-width')) / 2 / unit;
   const covered = new Coverage((high / wide) * 100, thing.dataset.rub === 'round', brush, 0.9);
   let at: { x: number; y: number } | undefined;
+  /** Only the finger that began to rub goes on. */
+  let finger: number | undefined;
   let fresh = false;
   let done = false;
 
@@ -154,7 +167,8 @@ const rub: Action = (step, report) => {
     return [((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.width) * 100] as const;
   };
   thing.addEventListener('pointerdown', (event) => {
-    if (event.button || done || thing.disabled) return;
+    if (event.button || done || thing.disabled || at) return;
+    finger = event.pointerId;
     thing.setPointerCapture(event.pointerId);
     const [x, y] = place(event);
     fresh = false;
@@ -162,15 +176,21 @@ const rub: Action = (step, report) => {
     rubTo(x, y);
   });
   thing.addEventListener('pointermove', (event) => {
-    if (!at) return;
+    if (!at || event.pointerId !== finger) return;
     const [x, y] = place(event);
     rubTo(x, y);
     if (!done) at = { x, y };
   });
-  for (const end of ['pointerup', 'pointercancel']) thing.addEventListener(end, () => (at = undefined));
-  thing.addEventListener('click', () => {
+  for (const end of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+    thing.addEventListener(end, (event) => {
+      if (!at || event.pointerId !== finger) return;
+      at = undefined;
+      afterClick(() => (fresh = false));
+    });
+  }
+  thing.addEventListener('click', (event) => {
     // A key press, a screen reader, or a tap on a spot that is clean already.
-    const next = !done && !fresh && covered.next();
+    const next = !done && !(fresh && event.detail) && covered.next();
     fresh = false;
     if (next) rubTo(next.x + brush * 0.7, next.y + brush * 0.7);
   });
@@ -179,7 +199,7 @@ const rub: Action = (step, report) => {
     done = false;
     at = undefined;
     wiped.removeAttribute('d');
-    tool.style.cssText = tool.dataset.tool!;
+    tool.style.cssText = waits;
     delete step.dataset.changed;
   };
 };

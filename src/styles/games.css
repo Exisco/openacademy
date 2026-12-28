@@ -150,7 +150,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     .game[data-open] [data-step="finish"] { .game-tip { display: none; } .game-scene { min-width: 9rem; } .game-words { font-size: 1.125rem; } }
   }
   /* A computer or a tablet on its side: a larger picture on the left, the words on the right. */
-  @media (min-width: 60rem) and (min-height: 32.01rem) and (orientation: landscape) {
+  @media (min-width: 40rem) and (min-height: 32.01rem) and (orientation: landscape) {
     .game[data-open] {
       .game-top, .game-step { max-width: 80rem; padding-inline: 2rem; }
       .game-step[data-now] { flex-direction: row; align-items: center; gap: 2.5rem; }
@@ -159,6 +159,16 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
       [data-step="finish"] .game-scene { width: min(62%, calc((100dvh - 12rem) * 4 / 3)); }
       .game-side { flex: 1; gap: 1.5rem; }
       .game-words { min-height: 7em; display: grid; align-items: center; text-align: left; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+    }
+  }
+  /* A small tablet on its side */
+  @media (min-width: 40rem) and (max-width: 59.99rem) and (min-height: 32.01rem) and (orientation: landscape) {
+    .game[data-open] {
+      .game-step[data-now] { gap: 1rem; padding-inline: 1rem; }
+      .game-scene, [data-step="finish"] .game-scene { width: 50%; }
+      .game-words { font-size: 1.375rem; }
+      [data-step="finish"] .game-words { font-size: 1.125rem; }
+      [data-step="finish"] .game-tip { display: none; }
     }
   }
   /* A phone on its side: the same, but smaller. */
@@ -219,7 +229,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     .game-start { max-width: none; }
     .game-note { width: min(52rem, 100% - 1.5rem); }
   }
-  @media (max-width: 40rem), (max-height: 32rem) {
+  @media (max-width: 40rem), (max-height: 36rem) {
     .game-welcome h1 { font-size: 2.125rem; }
     .game-welcome .game-skill { margin-top: 0.125rem; font-size: 1.125rem; }
     .game-facts { gap: 0.125rem 0.875rem; font-size: 0.9375rem; }
@@ -235,7 +245,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     .game-welcome { gap: 0.375rem; margin-block: 0.375rem; padding: 0.5rem 0.75rem; }
     .game-more button { min-height: 4rem; }
   }
-  @media (max-height: 32rem) and (orientation: landscape) {
+  @media (max-height: 36rem) and (orientation: landscape) {
     .game-welcome { gap: 0.375rem; margin-block: 0.375rem; padding-block: 0.5rem; }
     .game-welcome h1 { font-size: 1.5rem; }
     .game-about { display: none; }

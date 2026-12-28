@@ -10,8 +10,9 @@ export interface Item {
   /** The language of the title and the description, for screen readers. */
   language: string;
   about?: string;
-  /** 0 for Kindergarten. A game has none, and its ages stand in `gradeName`. */
+  /** 0 for Kindergarten. A game has ages instead, in `gradeName`, and the `grades` that they fit. */
   grade?: number;
+  grades?: number[];
   gradeName: string;
   /** Missing for our own topics, which belong to no term. */
   term?: number;
@@ -84,7 +85,7 @@ export function searchIn(items: Item[]) {
     const wanted = [...new Set(useful.length || grade || term ? useful : typed)];
     if (!wanted.length && !grade && !term) return { items: [], close: false };
 
-    const here = all.filter(({ item }) => (!grade || item.grade === grade) && (!term || item.term === term));
+    const here = all.filter(({ item }) => (!grade || item.grade === grade || item.grades?.includes(grade)) && (!term || item.term === term));
     const scores = here.map(() => ({ words: 0, points: 0 }));
     for (const word of wanted) {
       const test = all.some(({ fields }) => fields.some((field) => field.some((w) => fit(word, w)))) ? fit : nearly;

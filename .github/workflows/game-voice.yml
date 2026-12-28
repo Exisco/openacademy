@@ -34,7 +34,7 @@ jobs:
       - id: check
         run: node scripts/game-voice.mjs --check
 
-  # The key is here, so this job installs no npm packages.
+  # The key is here, so this job installs no npm packages and runs only main's script. The lines are data.
   record:
     name: Record them
     needs: list
@@ -45,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:

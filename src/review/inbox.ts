@@ -285,7 +285,7 @@ async function start() {
   try {
     const response = await fetch(new URL('search.json', home));
     if (!response.ok) throw new Error(`${response.status}`);
-    lessons = ((await response.json()) as Item[]).filter((item) => !item.isExam);
+    lessons = ((await response.json()) as Item[]).filter((item) => !item.isExam && !item.isGame);
   } catch {
     status.textContent = words.offline;
     return;

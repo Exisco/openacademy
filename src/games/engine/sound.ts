@@ -106,6 +106,7 @@ export class Sound {
 
   /** Goes on for as long as it is called again and again. */
   async rub(address: string) {
+    if (!this.on.sounds) return;
     clearTimeout(this.stopRubbing);
     this.rubbed = address;
     this.stopRubbing = window.setTimeout(() => {

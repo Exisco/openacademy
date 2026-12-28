@@ -135,7 +135,7 @@ for (const game of games) {
       // As sharp as an iPad. The phones' own setting would draw an iPad's screen at more than twice the points.
       test.use({ deviceScaleFactor: 2 });
       // The parts of the screen that Safari leaves to a page, and phones.
-      for (const [width, height] of [[1180, 734], [820, 1094], [1024, 682], [744, 1047], [390, 664], [360, 560], [740, 340]]) {
+      for (const [width, height] of [[1180, 734], [820, 1094], [1024, 682], [744, 1047], [390, 664], [360, 560], [740, 340], [853, 533], [700, 560]]) {
         test(`is one screen at ${width} by ${height}, with the rest in sheets over it`, async ({ page }) => {
           // It plays the whole game, and GitHub's machines draw it without a graphics card.
           test.slow();
@@ -259,6 +259,68 @@ test('a different answer gets its own words, and the step goes on', async ({ pag
   await expect(step(page).locator('[data-words=done]')).toBeHidden();
   await page.getByRole('button', { name: 'Knife' }).click();
   await expect(step(page).getByText('Yes, the knife!')).toBeVisible();
+});
+
+test('an answer goes away once it no longer fits, and what is found says so', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  for (let i = 0; i < 3; i++) await finish(page, tap);
+  const now = step(page);
+  await now.getByRole('button', { name: 'Plate' }).click();
+  await expect(now.getByText('Look for one that is even cleaner.')).toBeVisible();
+  const glass = now.getByRole('button', { name: 'Glass' });
+  await expect(glass).toHaveAttribute('aria-pressed', 'false');
+  await glass.click();
+  await expect(glass).toHaveAttribute('aria-pressed', 'true');
+  await expect(now.getByText('Look for one that is even cleaner.')).toBeHidden();
+  await expect(now.getByText('Which one do we wash first?')).toBeVisible();
+});
+
+test('a key press after a drag that missed picks the thing up', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  const rice = page.getByRole('button', { name: 'Rice' });
+  await page.waitForTimeout(500);
+  // A finger that moved sends no click.
+  await rice.evaluate((each) => {
+    const { x, y } = each.getBoundingClientRect();
+    each.setPointerCapture = () => {};
+    for (const [type, by] of [['pointerdown', 0], ['pointermove', 30], ['pointerup', 30]] as const) each.dispatchEvent(new PointerEvent(type, { pointerId: 5, clientX: x + by, clientY: y - by, bubbles: true }));
+  });
+  await rice.press('Enter');
+  await expect(rice).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a second finger rubs nothing', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  while ((await step(page).getAttribute('data-step')) !== 'rub') await finish(page, tap);
+  const lines = await step(page).locator('[data-rub]').evaluate((thing) => {
+    const { x, y, width, height } = thing.getBoundingClientRect();
+    thing.setPointerCapture = () => {};
+    const send = (type: string, pointerId: number, across: number) => thing.dispatchEvent(new PointerEvent(type, { pointerId, clientX: x + width * across, clientY: y + height / 2, bubbles: true }));
+    const wiped = () => thing.querySelector('[data-wiped]')!.getAttribute('d')!.split('M').length - 1;
+    send('pointerdown', 1, 0.2);
+    const first = wiped();
+    send('pointerdown', 2, 0.8);
+    send('pointermove', 2, 0.7);
+    send('pointerup', 2, 0.7);
+    const second = wiped();
+    send('pointermove', 1, 0.3);
+    return [first, second, wiped()];
+  });
+  expect(lines).toEqual([1, 1, 2]);
+});
+
+test('a game that is closed and opened again quickly stays open, and Back still closes it', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('[data-part=close]')!.click();
+    document.querySelector<HTMLElement>('[data-part=start]')!.click();
+  });
+  await page.waitForTimeout(300);
+  await expect(page.locator('.game')).toHaveAttribute('data-open');
+  await page.goBack();
+  await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+  await expect(page).toHaveURL(/\/games\/washing-the-dishes\/$/);
 });
 
 test('a thing that is held while the game closes goes back', async ({ page }) => {
