@@ -301,7 +301,7 @@ console.log(JSON.stringify(out));
       s.pulls = [{ number: 40, state: 'open', head: { ref: 'claude/lesson-1', sha: 'abcdef123' } }];
       s.files = ['src/content/lessons/grade-1/mathematics/numbers-all-around.md', 'src/content/exams/grade-1/mathematics/numbers-all-around.yaml', 'package.json'];
       s.runs = ['All checks', 'AI lesson check'].map((name) => ({ name, conclusion: 'success' }));
-      s.reviews = [{ user: { login: 'github-actions[bot]' }, state: 'CHANGES_REQUESTED', commit_id: 'abcdef123' }];
+      s.reviews = [{ user: { login: 'github-actions[bot]' }, state: 'CHANGES_REQUESTED', body: '## AI check: 1 thing to fix', commit_id: 'abcdef123' }];
       s.pullComments = [{ user: { login: 'cloudflare-workers-and-pages[bot]' }, body: '<a href="https://abc-openacademy.example.workers.dev">Preview</a></td><td>abcdef1</td>' }];
     });
     expect(run()).toContain('already has a pull request');

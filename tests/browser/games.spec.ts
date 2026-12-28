@@ -1,8 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const games = readdirSync('src/content/games').map((name) => name.replace('.yaml', ''));
-const policy = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)![1];
 const part = (page: Page, name: string) => page.locator(`[data-part=${name}]`);
 const step = (page: Page) => page.locator('[data-step][data-now]');
 const middle = async (thing: Locator) => {
@@ -12,18 +11,13 @@ const middle = async (thing: Locator) => {
 
 /** Every problem that a page reports, whatever the test is about. */
 let problems: string[];
-test.beforeEach(async ({ page, baseURL }) => {
+test.beforeEach(({ page, baseURL }) => {
   problems = [];
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
   page.on('request', (request) => {
     if (!request.url().startsWith(baseURL!) && !/^(data|blob):/.test(request.url())) problems.push(`Asked another site: ${request.url()}`);
     if (request.method() !== 'GET') problems.push(`Sent something: ${request.method()} ${request.url()}`);
-  });
-  // The preview server doesn't send the rules that Cloudflare sends.
-  await page.route('**/games/**/', async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy } });
   });
 });
 test.afterEach(() => expect(problems).toEqual([]));
