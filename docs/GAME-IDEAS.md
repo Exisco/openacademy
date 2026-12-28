@@ -20,7 +20,7 @@ This is a list to choose from, not a promise to build.
 | [Turtle Under the Table](#turtle-under-the-table) | Drop, cover and hold in an earthquake | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
 | [Before Signal No. 1](#before-signal-no-1) | Packing a typhoon go bag | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
 | [Basura Squad](#basura-squad) | Sorting the rubbish | 2 to 4 (7 to 10) | Sort | `g1-gmrc-t2-06` | Idea | Dec 2026 |
-| [Tipid Detectives](#tipid-detectives) | Saving water and power | 2 to 4 (7 to 10) | Find, tap, turn | `g6-gmrc-t1-06` | Idea | Dec 2026 |
+| [Tipid Detectives](#tipid-detectives) | Saving water and power | 2 to 4 (7 to 10) | Find, tap, turn | `g2-gmrc-t1-05` | Idea | Dec 2026 |
 | [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Dig, pour, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
 | [Sukli Superstar](#sukli-superstar) | Counting change | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
 | [Baon Boss](#baon-boss) | Planning a week's baon | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
@@ -49,6 +49,8 @@ A game has one look, with no switch for other ages. What suits younger children 
 
 Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps or keys.
 
+Like every public page, a game comes in English and Filipino, the voice included, and stays under 300 KB, not counting optional images. The [product limits](PRODUCT.md#capabilities-and-constraints) say more.
+
 ## A title that children want to tap
 
 The title is for the child, and the skill stands beside it in plain words so that parents know what the game teaches. The titles can still change before a game is built.
@@ -72,9 +74,9 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 ### Goodbye, Germs!
 
 - **Skill:** Washing your hands.
-- **Play:** Wet your hands and add soap. Find the spots that people often miss, such as between the fingers and around the thumbs, and scrub until the song ends. Bubbles fill the screen as it plays, so the child can also see when to stop. Then rinse off the soap and dry your hands.
+- **Play:** Wet your hands and add soap. Find the spots that people often miss, such as between the fingers and around the thumbs, and scrub until the song ends, after at least 20 seconds. Bubbles fill the screen as it plays, so the child can also see when to stop. Then rinse off the soap and dry your hands.
 - **Why it matters:** Germs are too small to see, so hands can look clean and still carry them.
-- **At home:** Pick a family handwashing song.
+- **At home:** Pick a family handwashing song that lasts at least 20 seconds.
 
 ### Pack, Zip, Go!
 
@@ -123,7 +125,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 ### Stop, Look, Tawid!
 
 - **Skill:** Crossing the road safely.
-- **Play:** Choose the safest place to cross, look left, right and left again, and say when it is safe. Tricycles, jeepneys and parked cars hide what is coming.
+- **Play:** Choose the safest place to cross, look left, right and left again, listen, and say when it is safe. Then walk across with an adult, and keep looking both ways until the far side. Tricycles, jeepneys and parked cars hide what is coming.
 - **Why it matters:** Drivers may not see a child, so the child learns to stop and check.
 - **At home:** Let the child say when it is safe, while you hold their hand and decide.
 - **Care:** The game never says that a child is ready to cross alone. [Most aren't before they are at least 10](https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx).
@@ -166,7 +168,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** Fill a can with soil, plant a munggo seed, give it enough water and sunlight, and watch the days go by. Too much water is a mistake that the child can fix.
 - **Why it matters:** Living things need care every day, not all at once.
 - **At home:** Grow munggo on wet cotton or in a can, and draw it each day.
-- **Care:** A cut can has a sharp rim. An adult prepares the can and covers the rim, or use a plastic cup.
+- **Care:** A cut can has a sharp rim. An adult prepares the can and covers the rim, or uses a plastic cup, and makes small holes in the bottom of whichever will hold soil. An adult stays close and keeps the seeds away from the child's mouth, nose and ears. Everyone washes their hands after touching soil.
 
 ### Sukli Superstar
 
