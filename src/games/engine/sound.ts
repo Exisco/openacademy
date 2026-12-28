@@ -7,6 +7,8 @@ export type Layer = 'voice' | 'sounds' | 'music';
 
 const loudness: Record<Layer, number> = { voice: 1, sounds: 0.55, music: 0.13 };
 const underVoice = 0.045;
+/** In milliseconds. A connection can hang without failing, and nothing may wait for it for long. */
+const patience = { fetch: 30_000, voice: 4000, sounds: 1000 };
 
 export class Sound {
   readonly on: Record<Layer, boolean> = { voice: true, sounds: true, music: true };
@@ -16,6 +18,8 @@ export class Sound {
   private speaking?: AudioBufferSourceNode;
   private rubbing?: { address: string; gain: GainNode; source: AudioBufferSourceNode };
   private playing?: AudioBufferSourceNode;
+  /** The sound that rubbing asks for, until it stops. Its file may still be on the way then. */
+  private rubbed?: string;
   private stopRubbing = 0;
   private asleep = true;
   /** Hears which recording is being said. */
@@ -48,6 +52,7 @@ export class Sound {
     this.playing = undefined;
     this.rubbing?.source.stop();
     this.rubbing = undefined;
+    this.rubbed = undefined;
     this.context?.suspend();
   }
 
@@ -57,7 +62,7 @@ export class Sound {
   load(address: string): Promise<AudioBuffer | undefined> {
     let file = this.files.get(address);
     if (!file) {
-      file = fetch(address)
+      file = fetch(address, { signal: AbortSignal.timeout(patience.fetch) })
         .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(`${response.status}`))))
         .then((data) => this.context!.decodeAudioData(data))
         .catch(() => void this.files.delete(address));
@@ -93,21 +98,28 @@ export class Sound {
 
   async play(address: string) {
     if (!this.on.sounds) return;
+    const asked = performance.now();
     const buffer = await this.load(address);
-    if (buffer) this.start(buffer, this.volume.sounds);
+    // A sound that comes late fits nothing on the screen any more.
+    if (buffer && !this.asleep && performance.now() - asked < patience.sounds) this.start(buffer, this.volume.sounds);
   }
 
   /** Goes on for as long as it is called again and again. */
   async rub(address: string) {
     clearTimeout(this.stopRubbing);
-    this.stopRubbing = window.setTimeout(() => this.rubbing?.gain.gain.setTargetAtTime(0, this.context!.currentTime, 0.05), 160);
+    this.rubbed = address;
+    this.stopRubbing = window.setTimeout(() => {
+      this.rubbed = undefined;
+      this.rubbing?.gain.gain.setTargetAtTime(0, this.context!.currentTime, 0.05);
+    }, 160);
     if (this.rubbing?.address !== address) {
       this.rubbing?.source.stop();
+      this.rubbing = undefined;
+      const buffer = await this.load(address);
+      if (!buffer || this.rubbed !== address || this.rubbing) return;
       const gain = this.context!.createGain();
       gain.gain.value = 0;
       gain.connect(this.volume.sounds);
-      const buffer = await this.load(address);
-      if (!buffer || this.rubbing?.address === address) return;
       this.rubbing = { address, gain, source: this.start(buffer, gain, true) };
     }
     this.rubbing.gain.gain.setTargetAtTime(1, this.context!.currentTime, 0.03);
@@ -131,7 +143,7 @@ export class Sound {
     this.telling = each;
     if (wait) await new Promise((go) => setTimeout(go, wait));
     for (const [i, address] of addresses.entries()) {
-      const buffer = await this.load(address);
+      const buffer = await Promise.race([this.load(address), new Promise<undefined>((go) => setTimeout(go, patience.voice))]);
       if (mine !== this.turn) return false;
       if (!buffer) {
         heard = false;

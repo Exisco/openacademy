@@ -1,7 +1,7 @@
 /** What a game's file in src/content/games holds. */
 import { createHash } from 'node:crypto';
 import { z } from 'astro/zod';
-import type { AgeGroup } from './voice.ts';
+import { delivery, gameVoice, voiceModel, type AgeGroup } from './voice.ts';
 import { credits } from '../lessons/credits.ts';
 import { drawings, places } from './drawings-7-to-10.ts';
 import { soundNames } from './sounds.ts';
@@ -9,6 +9,7 @@ import { soundNames } from './sounds.ts';
 const text = z.string().trim().min(1);
 const id = z.string().regex(/^[a-z][a-z-]*$/).refine((name) => !['say', 'done'].includes(name), 'Choose another id: the player uses this word');
 const art = z.string().refine((name) => Object.hasOwn(drawings, name), { error: ({ input }) => `src/games/drawings-7-to-10.ts has no "${input}"` });
+const ids = z.array(id).min(1).refine((names) => new Set(names).size === names.length, 'Name each thing once');
 const place = z.enum(Object.keys(places) as [keyof typeof places]);
 const sound = z.enum(soundNames);
 
@@ -27,9 +28,9 @@ const thing = z.object({
 
 const play = z.discriminatedUnion('kind', [
   /** Tap the right things, in this order. */
-  z.object({ kind: z.literal('pick'), order: z.array(id).min(1), sound }).strict(),
+  z.object({ kind: z.literal('pick'), order: ids, sound }).strict(),
   /** Bring things to a place. */
-  z.object({ kind: z.literal('carry'), things: z.array(id).min(1), to: id, sound }).strict(),
+  z.object({ kind: z.literal('carry'), things: ids, to: id, sound }).strict(),
   /** Rub all over a thing, until what is under it shows. Small bubbles or drops fly off. */
   z.object({ kind: z.literal('rub'), thing: id, with: art, shape: z.enum(['round', 'box']), sound, rubbing: sound, throws: z.enum(['bubble', 'drop']) }).strict(),
 ]);
@@ -40,11 +41,14 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
   if (new Set(things.map((t) => t.id)).size < things.length) problem('Two things have the same id');
   if (play.kind === 'pick') {
     play.order.forEach(find);
-    // The last one is only ever tapped at the right time.
+    // The first one is only ever tapped at the right time.
     for (const t of things) if (play.order[0] !== t.id && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
   } else {
     const target = play.kind === 'carry' ? play.to : play.thing;
-    if (play.kind === 'carry') play.things.forEach(find);
+    if (play.kind === 'carry') {
+      play.things.forEach(find);
+      if (play.things.includes(play.to)) problem(`"${play.to}" can't be brought to itself`);
+    }
     const found = find(target);
     if (found && !found.becomes) problem(`Say what "${target}" becomes`);
   }
@@ -83,5 +87,5 @@ export const spokenLines = ({ steps, finish }: Pick<GameFile, 'steps' | 'finish'
 /** Which way of speaking in src/games/voice.ts suits a game, by the youngest age it is for. */
 export const deliveryOf = ({ ages: [youngest] }: Pick<GameFile, 'ages'>): AgeGroup => (youngest < 7 ? 'young' : youngest < 10 ? 'middle' : 'older');
 
-/** The recording's name comes from its words and how they are said, so a change to either can't keep an old voice. */
-export const voiceFile = (line: string, said: AgeGroup) => `${createHash('sha256').update(`${said}: ${line}`).digest('hex').slice(0, 12)}.mp3`;
+/** The recording's name comes from its words, the voice and how it speaks. After a change to any of them, nobody hears an old recording. */
+export const voiceFile = (line: string, said: AgeGroup) => `${createHash('sha256').update(JSON.stringify([gameVoice, voiceModel, delivery[said], line])).digest('hex').slice(0, 12)}.mp3`;

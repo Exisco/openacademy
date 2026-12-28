@@ -69,7 +69,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: npm ci
-      # Lessons don't change how the site works, so they skip the browser.
+      # Lessons don't change how the site works, so they skip the browser. Games are played in it, so they don't.
       - id: scope
         if: matrix.codeOnly
         run: |

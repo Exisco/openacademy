@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, owner, personReasons, readFindings, readNumstat, report, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, owner, personReasons, readFindings, readNumstat, report, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -13,6 +13,10 @@ describe('which files the code review reads', () => {
   it('leaves lessons, recordings, videos and posts alone, but not the code that makes them', () => {
     const code = ['src/lessons/scenes.ts', 'scripts/full/kit.js', 'scripts/thumbnail/look.css', 'scripts/posts/kit.mjs', 'README.md'];
     expect(codeIn(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3', 'src/curriculum/catalogue.ts', 'scripts/full/talas-snack.js', 'scripts/posts/ang-bibe-ni-abe.md', 'scripts/video-dates.json', ...code])).toEqual(code);
+  });
+  it('has a new game played in a browser, but not a new lesson', () => {
+    expect(needsBrowser(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3'])).toBe(false);
+    for (const path of ['src/content/games/new-game.yaml', 'public/voice/games/1.mp3', 'src/games/engine/play.ts']) expect(needsBrowser([path]), path).toBe(true);
   });
   it('starts the workflow for the same files', () => {
     const { paths } = parse(readFileSync('.github/workflows/code-review.yml', 'utf8')).on.pull_request as { paths: string[] };

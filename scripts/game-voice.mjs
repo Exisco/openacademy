@@ -5,13 +5,13 @@
  */
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { parse } from 'yaml';
-import { deliveryOf, spokenLines, voiceFile } from '../src/games/format.ts';
+import { deliveryOf, gameSchema, spokenLines, voiceFile } from '../src/games/format.ts';
 import { record } from './record-voice.mjs';
 
 const games = 'src/content/games';
 const voices = 'public/voice/games';
 const lines = new Map(readdirSync(games).flatMap((name) => {
-  const game = parse(readFileSync(`${games}/${name}`, 'utf8'));
+  const game = gameSchema.parse(parse(readFileSync(`${games}/${name}`, 'utf8')));
   const delivery = deliveryOf(game);
   return spokenLines(game).map((line) => [voiceFile(line, delivery), { line, delivery }]);
 }));

@@ -20,10 +20,10 @@ def save(name,y,rms=None,peak=.7,rate='64k',out=SR):
 def onset(y): 
     e=np.convolve(abs(y),np.ones(200)/200,'same'); return max(0,int(np.argmax(e>.08*e.max()))/SR-.01)
 def hit(p,sec): y=read(p); a=onset(y); return cut(y,a,min(len(y)/SR,a+sec),.002,.08)
-save('metal',hit('impactMetal_light.ogg',.5),peak=.45)
-save('glass',hit('impactGlass_light.ogg',.5),peak=.5)
-save('plate',hit('impactPlate_light.ogg',.5),peak=.55)
-save('soft',hit('impactSoft_medium.ogg',.4),peak=.6)
+save('metal',hit('impactMetal_light_000.ogg',.5),peak=.45)
+save('glass',hit('impactGlass_light_000.ogg',.5),peak=.5)
+save('plate',hit('impactPlate_light_000.ogg',.5),peak=.55)
+save('soft',hit('impactSoft_medium_000.ogg',.4),peak=.6)
 # Drops of water, for the soap
 d=read('a/5-257349-A-15.wav'); save('bubbles',cut(band(d,200,9000),.3,1.7,.01,.3),peak=.6)
 s=read('a/2-96904-A-27.wav'); save('scrub',loop(cut(band(s,350,8000),1.8,3.8,.001,.001)),rms=.12)

@@ -127,7 +127,8 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
   @keyframes game-bit { from { scale: 0.2; opacity: 1; } 60% { opacity: 1; } to { translate: calc(-50% + var(--bit-x)) calc(-50% + var(--bit-y)); scale: var(--bit-size); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     :is(.game-home, .game-player)::before { animation: none !important; }
-    .game[data-open] :is([data-load], .game-thing > svg, progress) { transition: none; animation: none; }
+    .game[data-open] :is([data-load], .game-thing > svg) { transition: none !important; animation: none !important; }
+    .game[data-open] .game-top progress::-webkit-progress-value { transition: none; }
   }
   @media (max-width: 40rem) {
     .game[data-open] {
@@ -251,6 +252,8 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
   .game-scene { print-color-adjust: exact; }
   .game-words { margin-top: 2mm; padding: 0; font-size: 11pt; }
   .game-words .game-why { font-size: 9pt; }
+  /* Also while the game is open. */
+  .game-words > :not([data-words="say"], [data-words="done"]), .game-yes { display: none; }
   .game-note { margin-top: 6mm; break-inside: avoid; }
   .game-note-inside { padding: 0; }
 }

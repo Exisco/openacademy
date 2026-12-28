@@ -2,6 +2,7 @@
 /** One contributor's page: what they wrote, what they reviewed, and what they helped improve. */
 import { byOneTeacher, countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
 import { speak } from '../config/language';
+import { agesIn } from '../games/library';
 import { getLevel } from '../curriculum/levels';
 import { areaIn } from '../curriculum/names';
 interface Props { profile: Profile; all: string }
@@ -9,7 +10,7 @@ const { profile: { person, wrote, reviewed, helped }, all } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    exam: ', practice exam', assisted: 'Written with AI assistance. ', draftedByAi: 'Drafted by AI. ',
+    exam: ', practice exam', game: 'Game', assisted: 'Written with AI assistance. ', draftedByAi: 'Drafted by AI. ',
     drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed', helped: 'Helped improve',
     all: 'All contributors',
     picture: 'Mulat, a green tarsier with big yellow eyes, an antenna, a screen on its chest and a pencil',
@@ -22,7 +23,7 @@ const words = say({
     },
   },
   fil: {
-    exam: ', pagsusulit', assisted: 'Isinulat sa tulong ng AI. ', draftedByAi: 'AI ang gumawa ng draft. ',
+    exam: ', pagsusulit', game: 'Laro', assisted: 'Isinulat sa tulong ng AI. ', draftedByAi: 'AI ang gumawa ng draft. ',
     drafted: 'Mga ginawang draft', wrote: 'Mga isinulat', reviewed: 'Mga sinuri', helped: 'Mga tinulungang mapahusay',
     all: 'Lahat ng kontribyutor',
     picture: 'Si Mulat, isang berdeng tarsier na may malalaking dilaw na mata, antena, screen sa dibdib at lapis',
@@ -35,7 +36,7 @@ const words = say({
     },
   },
   ceb: {
-    exam: ', pasulit', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
+    exam: ', pasulit', game: 'Dula', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
     drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', helped: 'Mga gitabangan nga mapaayo',
     all: 'Tanang kontribyutor',
     picture: 'Si Mulat, usa ka berde nga tarsier nga adunay dagkong dalag nga mga mata, antena, screen sa dughan ug lapis',
@@ -48,7 +49,7 @@ const words = say({
     },
   },
 });
-const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${areaIn(language, work.level, work.subject)}${work.kind === 'exam' ? words.exam : ''}`;
+const place = (work: CreditedWork) => !work.level ? [words.game, work.ages && agesIn(language, work.ages)].filter(Boolean).join(' · ') : `${getLevel(work.level).name}, ${areaIn(language, work.level, work.subject)}${work.kind === 'exam' ? words.exam : ''}`;
 const aiUse = { none: '', assisted: words.assisted, drafted: words.draftedByAi };
 const sections = [
   {

@@ -72,9 +72,14 @@ describe('profiles', () => {
     expect(() => helper([{ lesson: 'gone', part: 'exam', did: 'asked-for-changes', date: day(1) }])).toThrow("isn't published");
   });
   it('order written work by grade', () => expect(profiles[2].wrote.map((w) => w.title)).toEqual(['Earlier', 'Later']));
-  it('count lessons and exams', () => {
+  it('list a game after the lessons', () => {
+    const game: Work = { kind: 'game', title: 'Game', language: 'en', ages: [7, 10], subject: 'life-skills', href: '/', credits: { author: 'team', aiUse: 'none', review: { status: 'pending' } } };
+    expect(profilesFrom([game, work('Lesson', 'grade-6', 'team')], people)[0].wrote.map((w) => w.title)).toEqual(['Lesson', 'Game']);
+  });
+  it('count lessons, exams and games', () => {
     expect(countWorks([{ kind: 'lesson' }, { kind: 'lesson' }, { kind: 'exam' }])).toBe('2 lessons and 1 exam');
     expect(countWorks([{ kind: 'lesson' }, { kind: 'exam' }], 'ceb')).toBe('1 ka leksyon ug 1 ka pasulit');
+    expect(countWorks([{ kind: 'lesson' }, { kind: 'exam' }, { kind: 'game' }])).toBe('1 lesson, 1 exam and 1 game');
     expect(countWorks([])).toBe('');
   });
 });

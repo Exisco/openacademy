@@ -112,6 +112,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     } else {
       stay();
       sound.sleep();
+      // The page can be printed, so every step looks new again. This also lets go of what was being dragged.
+      for (const reset of resets) reset?.();
       player.setAttribute('role', 'group');
       player.removeAttribute('aria-modal');
       start.focus({ preventScroll: true });
@@ -123,6 +125,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   }
 
   start.hidden = false;
+  // A page that was loaded again during a game keeps the entry of that game, but the game is closed.
+  if (history.state?.game) history.replaceState(null, '');
   start.addEventListener('click', () => {
     sound.wake();
     // Its own history entry, so a phone's Back button closes the game and stays on the page.

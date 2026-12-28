@@ -199,6 +199,21 @@ for (const game of games) {
       await open(page, game);
       await drag(page, step(page), (await step(page).getAttribute('data-step'))!);
       await expect(page.locator('[data-bit]')).toHaveCount(0);
+      const moving = () => page.evaluate(() => document.getAnimations().map((each) => (each as CSSAnimation).animationName ?? (each as CSSTransition).transitionProperty));
+      expect(await moving()).toEqual([]);
+      await finish(page, tap);
+      expect(await moving()).toEqual([]);
+    });
+
+    test('closes at once after the page was loaded again', async ({ page }) => {
+      await open(page, game);
+      await page.reload();
+      await part(page, 'start').click();
+      await part(page, 'close').click();
+      await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+      // Going back in the history comes a moment later, and must not open it again.
+      await page.waitForTimeout(300);
+      await expect(page.locator('.game')).not.toHaveAttribute('data-open');
     });
   });
 }
@@ -246,6 +261,82 @@ test('a different answer gets its own words, and the step goes on', async ({ pag
   await expect(step(page).getByText('Yes, the knife!')).toBeVisible();
 });
 
+test('a thing that is held while the game closes goes back', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  const rice = page.getByRole('button', { name: 'Rice' });
+  await rice.hover();
+  await page.mouse.down();
+  await page.mouse.move(200, 300, { steps: 4 });
+  await expect(rice).toHaveAttribute('data-moving');
+  await page.keyboard.press('Escape');
+  // The Play button has the keyboard, and the finger is still down.
+  await page.keyboard.press('Enter');
+  await expect(rice).toBeVisible();
+  await expect(rice).not.toHaveAttribute('data-moving');
+  await page.mouse.move(250, 350, { steps: 4 });
+  expect(await rice.evaluate((each) => each.style.translate)).toBe('');
+});
+
+test('a game that was played prints as if it were new', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  await finish(page, tap);
+  await page.emulateMedia({ media: 'print' });
+  // Also while it is open, the replies to other answers stay off the paper.
+  await expect(page.getByText('A cup is safe for you to wash.')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await part(page, 'close').click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('[data-changed], [data-found], [data-load][hidden]')).toHaveCount(0);
+  await expect(page.getByText('Put the food scraps in the pail.')).toBeVisible();
+});
+
+test('a step goes on when a recording never comes', async ({ page }) => {
+  let silent = true;
+  await page.route('**/voice/games/*.mp3', (route) => (silent ? undefined : route.abort()));
+  await page.clock.install();
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  await expect(step(page).locator('[data-words=done]')).toBeVisible();
+  await page.clock.runFor(20_000);
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
+  silent = false;
+});
+
+test('a rubbing sound that loads after the last rub stays silent', async ({ page }) => {
+  await page.addInitScript(() => {
+    const loops: number[] = ((window as unknown as { loops: number[] }).loops = []);
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...when) {
+      if (this.loop) loops.push(this.buffer!.duration);
+      start.apply(this, when);
+    };
+  });
+  const loops = () => page.evaluate(() => (window as unknown as { loops: number[] }).loops.length);
+  let send = () => {};
+  const held = new Promise<void>((go) => (send = go));
+  await page.route(/\/scrub[^/]*\.mp3$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await open(page, 'washing-the-dishes');
+  await page.locator('[data-layer=music]').click();
+  while ((await step(page).getAttribute('data-step')) !== 'rub') await finish(page, tap);
+  const before = await loops();
+  await step(page).locator('[data-rub]').click();
+  await page.clock.runFor(500);
+  const came = page.waitForResponse(/\/scrub[^/]*\.mp3$/);
+  send();
+  await (await came).finished();
+  await page.waitForTimeout(300);
+  expect(await loops()).toBe(before);
+  // The next rub is heard.
+  await step(page).locator('[data-rub]').click();
+  await expect.poll(loops).toBe(before + 1);
+});
+
 test('a thing that is let go anywhere else goes back', async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
@@ -275,6 +366,10 @@ test.describe('without a script', () => {
 
 test('the games are easy to find', async ({ page }) => {
   await page.goto('/subjects/life-skills/');
+  const card = page.locator('.game-card');
+  // Every part of the card has a row of its own.
+  const rows = await card.locator('> *').evaluateAll((parts) => parts.map((each) => each.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]));
+  for (const [i, [top]] of rows.entries()) if (i) expect(top).toBeGreaterThanOrEqual(rows[i - 1][1]);
   await page.getByRole('link', { name: 'Make It Squeak!' }).click();
   await expect(page).toHaveURL(/\/games\/washing-the-dishes\/$/);
   await page.getByRole('link', { name: 'All games' }).click();

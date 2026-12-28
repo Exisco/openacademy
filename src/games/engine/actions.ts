@@ -58,14 +58,22 @@ const carry: Action = (step, report) => {
     step.dataset.changed = '';
     report.done();
   };
+  const letGo: (() => void)[] = [];
   for (const load of loads) {
     let from: { x: number; y: number } | undefined;
     let dragged = false;
-    const drop = (event: PointerEvent, cancelled: boolean) => {
-      if (!from) return;
+    const free = () => {
       from = undefined;
       load.style.translate = '';
       delete load.dataset.moving;
+    };
+    letGo.push(() => {
+      free();
+      dragged = false;
+    });
+    const drop = (event: PointerEvent, cancelled: boolean) => {
+      if (!from) return;
+      free();
       if (!dragged) return;
       // A little room around the place, because small fingers let go early.
       const box = place.getBoundingClientRect();
@@ -104,6 +112,7 @@ const carry: Action = (step, report) => {
   });
   return () => {
     hold();
+    for (const free of letGo) free();
     for (const load of loads) load.hidden = false;
     delete step.dataset.changed;
   };

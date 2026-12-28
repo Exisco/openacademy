@@ -15,6 +15,8 @@ const published = [
 ];
 export const isLessonWork = (path: string) => published.some((p) => p.test(path));
 export const codeIn = (paths: string[]) => paths.filter((path) => !isLessonWork(path));
+/** Whether a change has to be tried in a browser. Every game is played there from start to end, so a new one counts too. */
+export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonWork(path) || /^(src\/content|public\/voice)\/games\//.test(path));
 
 /** Chosen by the owner on 28 December 2026: these changes always wait for a person. */
 const personRules: [reason: string, path: RegExp][] = [

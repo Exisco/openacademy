@@ -4,14 +4,15 @@ name: Game voice
 # A person or Claude puts them in public/voice/games/ of the same pull request. It changes nothing in the repository itself.
 on:
   pull_request:
-    paths: ['src/content/games/**', 'src/games/voice.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs', '.github/workflows/game-voice.yml']
+    paths: ['src/content/games/**', 'src/games/voice.ts', 'src/games/format.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs', '.github/workflows/game-voice.yml']
 
 permissions:
   contents: read
 
 concurrency:
   group: game-voice-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  # Recordings are paid for, so a run ends before the next one starts from what it made.
+  cancel-in-progress: false
 
 jobs:
   # Packages run here, so this job gets no key.
@@ -49,11 +50,24 @@ jobs:
         with:
           node-version: ^22.23.4
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      # Lines that an earlier push of this pull request recorded aren't paid for again.
+      - uses: actions/cache/restore@v6
+        with:
+          path: recordings
+          key: game-voice-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: game-voice-${{ github.event.pull_request.number }}-
       - run: node scripts/record-voice.mjs recordings
         env:
           LINES: ${{ needs.list.outputs.missing }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      - uses: actions/upload-artifact@v7
+      # Also after a failure, because what was recorded until then is paid for.
+      - if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: recordings
+          key: game-voice-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: always()
+        uses: actions/upload-artifact@v7
         with:
           name: game-voice
           path: recordings

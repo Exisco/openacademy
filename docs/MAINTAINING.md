@@ -378,12 +378,12 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 
 ## Record the voice of a game
 
-Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words and the way they are said. The voice comes from ElevenLabs. `src/games/voice.ts` names it, for the games only, and sets how it speaks to each age. After a change of voice, delete all the recordings, so that they are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
+Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words, the voice and the way it speaks. The voice comes from ElevenLabs. `src/games/voice.ts` names it, for the games only, and sets how it speaks to each age. A change of voice gives every recording a new name, so all of them are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
 
 1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`.
-2. Download them, listen to them, and put them in `public/voice/games/`. **Lessons and exams** and **Browser** stay red until then.
+2. Download them, listen to them, and put them in `public/voice/games/`. **Lessons and exams** stays red until then.
 
-On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again.
+On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again, but only before it is on the site: browsers keep a recording for a year.
 
 ## The videos for teachers
 

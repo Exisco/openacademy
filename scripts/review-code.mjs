@@ -1,7 +1,7 @@
 // Has AI review the code that a pull request changes, fix what it finds, and merge what needs no person.
 // GitHub runs it. See "The code review" in README.md.
 //
-//   node scripts/review-code.mjs scope <base>            "code" or "lessons": what differs from the base
+//   node scripts/review-code.mjs scope <base>            "code", or "lessons" if the change needs no browser test
 //   node scripts/review-code.mjs run                     review and fix the current branch against origin/main
 //   node scripts/review-code.mjs publish                 push the fixes, post the review and start what comes next
 //   node scripts/review-code.mjs merge <number> <sha>    merge that commit if the rules allow it
@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -104,7 +104,7 @@ function failedChecks(base) {
     cpSync('.', copy, { recursive: true, verbatimSymlinks: true });
     execFileSync('docker', ['run', '--detach', '--init', '--name', box, '--user', user, '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--shm-size', '1g',
       '--env', 'CI=true', '--env', 'HOME=/tmp', '--env', 'ASTRO_TELEMETRY_DISABLED=1', '--volume', `${copy}:/work`, '--workdir', '/work', image, 'sleep', 'infinity'], { stdio: 'inherit', timeout: Math.min(15 * 60_000, timeLeft()) });
-    for (const command of ['npm ci', 'npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install chromium', 'npm run test:browser']) {
+    for (const command of ['npm ci', 'npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install chromium webkit', 'npm run test:browser']) {
       const { status, stdout, stderr } = spawnSync('docker', ['exec', box, 'sh', '-c', command], { ...big, timeout: Math.min(15 * 60_000, timeLeft()) });
       if (status !== 0) {
         // A check that was cut short says nothing about the fixes.
@@ -317,7 +317,7 @@ async function merge(number, sha) {
 }
 
 const [command, ...args] = process.argv.slice(2);
-if (command === 'scope') console.log(codeIn(changedSince(args[0]).map((c) => c.path)).length ? 'code' : 'lessons');
+if (command === 'scope') console.log(needsBrowser(changedSince(args[0]).map((c) => c.path)) ? 'code' : 'lessons');
 else if (command === 'run') await run();
 else if (command === 'publish' && existsSync(`${folder}/event`)) await publish();
 else if (command === 'merge' && /^\d+$/.test(args[0]) && /^[0-9a-f]{40}$/.test(args[1])) await merge(args[0], args[1]);

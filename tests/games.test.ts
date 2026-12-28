@@ -57,6 +57,16 @@ describe.each(games)('$name', ({ facts }) => {
   });
 });
 
+it('refuses steps that a child could never finish', () => {
+  const [{ facts }] = games;
+  const accepted = (play: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === (play as { kind: string }).kind ? { ...step, play: { ...step.play, ...play } } : step)) }).success;
+  const carry = facts.steps.flatMap(({ play }) => (play.kind === 'carry' ? play : []))[0];
+  const pick = facts.steps.flatMap(({ play }) => (play.kind === 'pick' ? play : []))[0];
+  expect(accepted({ kind: 'pick' })).toBe(true);
+  expect(accepted({ kind: 'pick', order: [...pick.order, pick.order[0]] })).toBe(false);
+  expect(accepted({ kind: 'carry', things: [carry.to] })).toBe(false);
+});
+
 it('has a recording for every line, said for its age, and no others', () => {
   const lines = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile(line, deliveryOf(facts))));
   const folder = 'public/voice/games';
