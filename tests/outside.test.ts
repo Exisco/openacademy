@@ -76,6 +76,13 @@ describe('the check of an outside pull request', () => {
     const [usual, unusual] = ['src/content/lessons/grade-1/mathematics/count-to-5.md', 'src/content/lessons/grade-1/mathematics/Count_to_5.md'];
     expect(lessonFiles([usual, unusual, 'src/content/contributors/mulat.yaml', 'README.md'])).toEqual({ usual: [usual], unusual: [unusual] });
   });
+  it('leaves no trace on an issue, and lets no code for a letter through', () => {
+    const why = 'See someorg/somerepo#1, #12, GH-34, x/y/issues/5 and &#64;name &commat;name &#35;6';
+    for (const text of [outsideReport({ ...nothing, reading: { problems: [], dangers: [{ file: 'a', why }] } }), outsideReport({ ...nothing, lessons: { event: 'APPROVE', report: `## AI check: approved\n\n- ${why}\n` } })]) {
+      for (const bad of [/#\d/, /GH-\d/, /issues\/\d/, /&(?!lt;|amp;)/]) expect(text).not.toMatch(bad);
+      expect(text).toContain('someorg/somerepo#\u200b1');
+    }
+  });
   it('has a command that starts', () => {
     expect(spawnSync(process.execPath, ['scripts/check-outside.mjs'], { encoding: 'utf8' }).stderr).toContain('Say fetch');
     expect(spawnSync(process.execPath, ['scripts/check-outside.mjs', 'fetch', '1; ls'], { encoding: 'utf8' }).stderr).toContain('Give the number');
@@ -96,10 +103,21 @@ describe('the key to Claude', () => {
     /** How often a part of a workflow asks for the key, under any name. */
     const uses = (part: unknown) => JSON.stringify(part).match(/secrets\W+CLAUDE_CODE_OAUTH_TOKEN/gi)?.length ?? 0;
     const beside = workflows.flatMap(({ text }) => Object.values(parse(text).jobs as Record<string, { steps?: Step[] }>).flatMap((job) => job.steps ?? [])).filter((step) => uses(step));
-    // The two that start by themselves first look whether there is a key at all.
+    // Each workflow first looks whether there is a key at all.
     const look = 'if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"';
-    expect(beside.map((step) => step.run?.split('\n')[0]).sort()).toEqual([look, look, 'node ../main/scripts/review-code.mjs run', 'node main/scripts/check-lessons-apart.mjs pull HEAD^1', 'node scripts/check-outside.mjs read']);
+    expect(beside.map((step) => step.run?.split('\n')[0]).sort()).toEqual([look, look, look, 'node ../main/scripts/review-code.mjs run', 'node main/scripts/check-lessons-apart.mjs pull HEAD^1', 'node scripts/check-outside.mjs read']);
     // Once in each of those steps, and nowhere else, such as in the `env` of a job or a whole workflow.
     expect(workflows.reduce((sum, { text }) => sum + uses(parse(text)), 0)).toBe(beside.length);
+  });
+  it('is never handed over without its name', () => {
+    /** Asks for all secrets, or for one whose name can't be seen here. */
+    const unnamed = (part: unknown): boolean => {
+      if (typeof part === 'string') return [...part.matchAll(/\$\{\{([\s\S]*?)\}\}/g)].some(([, code]) => /\bsecrets\b(?!\s*\.\s*[a-z_]|\s*\[\s*'[a-z_][a-z0-9_]*'\s*\])/i.test(code));
+      if (!part || typeof part !== 'object') return false;
+      return Object.entries(part).some(([key, value]) => (key === 'secrets' && value === 'inherit') || unnamed(value));
+    };
+    for (const bad of ['x: ${{ toJSON(secrets) }}', 'secrets: inherit', 'x: ${{ secrets[inputs.name] }}', "x: ${{ secrets[format('A{0}', 1)] }}", 'x: ${{ join(secrets.*) }}']) expect(unnamed(parse(bad)), bad).toBe(true);
+    for (const good of ['x: ${{ secrets.SOME_KEY }}', "x: ${{ secrets['SOME_KEY'] }}", 'x: The secrets are safe']) expect(unnamed(parse(good)), good).toBe(false);
+    for (const { name, text } of workflows) expect(unnamed(parse(text)), name).toBe(false);
   });
 });

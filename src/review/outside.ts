@@ -91,8 +91,9 @@ export function outcomeOf({ reading, unread, lessons }: OutsideResult): 'clear' 
   return reading.dangers.length || reading.problems.some((p) => p.important) || unread.length || lessons === 'unfinished' || (lessons && lessons.event !== 'APPROVE' && lessons.event !== 'COMMENT') ? 'look' : 'clear';
 }
 
-// The AI writes free text about a stranger's text. Nothing in it may call anyone, make a link or a picture, or start a comment that hides.
-const unlinked = (text: string) => text.replace(/[\\[\]!]/g, '\\$&').replace(/:\/\//g, ':\u200b//').replace(/www(?=\.)/gi, '$&\u200b');
+// The AI writes free text about a stranger's text. Nothing in it may call anyone, make a link or a picture, leave a trace on an issue, or start
+// a comment that hides. An "&" could write any of that in another way, so only the "&lt;" that we put in ourselves stays.
+const unlinked = (text: string) => text.replace(/&(?!lt;)/g, '&amp;').replace(/#(?=\d)|\bGH-(?=\d)|\/(?:issues|pull|discussions)\/(?=\d)/gi, '$&\u200b').replace(/[\\[\]!]/g, '\\$&').replace(/:\/\//g, ':\u200b//').replace(/www(?=\.)/gi, '$&\u200b');
 const plain = (text: string) => unlinked(String(text).replace(/\s+/g, ' ').trim().replaceAll('@', '@\u200b').replaceAll('<', '&lt;')).replaceAll('`', '\\`').slice(0, 1500);
 const file = (path: string) => `\`${String(path).replace(/[`\s]+/g, ' ').slice(0, 300)}\``;
 
