@@ -315,7 +315,7 @@ Anyone can be thanked for a correction, also someone we haven't confirmed as a t
 
 Lessons and exams refer to people by file name, without `.yaml`. Each person's page at `/contributors/` then lists what they wrote, reviewed and helped improve. Someone with no published work yet isn't listed.
 
-**Mulat** (`mulat.yaml`, `ai: true`) is the tarsier that stands for the AI. Anything the AI drafts has `author: mulat` and `aiUse: drafted`, and its page then says that Mulat is an AI helper and whether a teacher has checked the work. Mulat can't be listed as a reviewer. The pictures are `public/mulat.svg` and `public/mulat-face.svg`.
+**Mulat** (`mulat.yaml`, `ai: true`) is the tarsier that stands for the AI. Anything the AI drafts has `author: mulat` and `aiUse: drafted`, and its page then says that Mulat is an AI helper and whether a teacher has checked the work. Mulat drafts too much for one page, so its page lists the grades, and each grade has a page such as `/contributors/mulat/grade-1/`. Mulat can't be listed as a reviewer. The pictures are `public/mulat.svg` and `public/mulat-face.svg`.
 
 The preview has made-up people at `/samples/contributors/`, from `src/contributors/samples.ts`. The real site never includes them.
 

@@ -10,7 +10,7 @@ export const voiceModel = 'eleven_multilingual_v2';
 
 /**
  * ElevenLabs' `voice_settings`. Speed goes from 0.7 to 1.2. A lower stability gives the voice more feeling, and a higher one makes it plainer.
- * 1.05 is the normal pace, which Ian called perfect for ages 7 to 10. What isn't set here stays as ElevenLabs has it.
+ * 1.05 is the normal pace, chosen by ear for ages 7 to 10. What isn't set here stays as ElevenLabs has it.
  * These suit `voiceModel`. ElevenLabs' v3 has no speed, and takes a stability of only 0, 0.5 or 1.
  */
 export const delivery: Record<AgeGroup, { speed: number; stability?: number }> = {

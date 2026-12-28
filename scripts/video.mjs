@@ -11,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, lastsWell, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -24,7 +24,7 @@ const help = `npm run video -- <command>
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
-  waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
+  waiting <lesson>           Print that lesson the same way, or stop if GitHub still keeps its finished files. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
   post [--dry-run]           Upload the finished videos of merged lessons, once each. For the workflow "Post lesson videos"
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
@@ -61,9 +61,6 @@ function readLesson(id) {
   return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, siteAddress, siteName, kind) };
 }
 
-/** Used by both the video and its Short, so they sound the same. */
-const voice = () => videoVoice(process.env);
-
 const names = { youtube: 'video', short: 'Short' };
 
 /** Whether a file is a lesson's video or its Short, from its shape. */
@@ -84,27 +81,21 @@ function ffmpeg(problem, ...options) {
   if (made.status !== 0) throw new Stop(`ffmpeg ${problem}: ${made.stderr}`);
 }
 
-/** ElevenLabs reads the same words at another pace each time, once at 90 seconds in place of 66. Each reading is paid for, so it gets this many. */
-const READINGS = 3;
+/** What Khan Explainer and its packages must never get from us, because others write them. Node leaves out a variable that is undefined. */
+const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined, GITHUB_TOKEN: undefined, CLAUDE_CODE_OAUTH_TOKEN: undefined };
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
-function render(id, name, scene, readings = READINGS) {
+function render(id, name, scene) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
   if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
-  const work = join(tmpdir(), 'openacademy-videos', id, name);
+  const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env: { ...process.env, ...secrets } });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
-  const video = join(work, `${name}.mp4`), { seconds } = measure(video);
-  if (readings > 1 && voice().name === 'ElevenLabs' && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
-    console.log(`This reading lasts ${Math.round(seconds)} seconds, so ElevenLabs reads it again.`);
-    rmSync(join(work, '.voice'), { recursive: true, force: true });
-    return render(id, name, scene, readings - 1);
-  }
-  return { video, printed: made.stdout };
+  return { video: join(work, `${name}.mp4`), printed: made.stdout };
 }
 
 /** Puts Mulat in the corner. Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar. */
@@ -216,7 +207,7 @@ const commands = {
     const short = resolve(`${id}-short.mp4`);
     const { video, printed } = render(id, 'short', shortScene(id, {
       kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
-      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
+      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName,
     }));
     const { ticks, chime } = soundTimes(printed);
     const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
@@ -248,7 +239,7 @@ const commands = {
     if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName, voice: voice() }));
+    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName }));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
     const shortPrinted = commands.short(id, files.short);
@@ -262,8 +253,8 @@ const commands = {
       '[0]scale=240:-1,tile=8x1[short];[1]split[a][b];[a]scale=1152:-1[big];[b]scale=168:-1,pad=768:648:300:276[small];[big][small]hstack[thumb];[short][thumb]vstack', '-frames:v', '1', resolve(`${id}-check-short.jpg`));
 
     const problems = [
-      ...problemsOf('youtube', full.printed, measure(video), voice().name).map((problem) => `Video: ${problem}`),
-      ...problemsOf('short', shortPrinted, measure(short), voice().name).map((problem) => `Short: ${problem}`),
+      ...problemsOf('youtube', full.printed, measure(video)).map((problem) => `Video: ${problem}`),
+      ...problemsOf('short', shortPrinted, measure(short)).map((problem) => `Short: ${problem}`),
     ];
     if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
@@ -280,7 +271,10 @@ const commands = {
     }
     if (id) {
       readLesson(id);
-      return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
+      const name = madeAs(id);
+      // A person may have approved those files, and new ones would get the same name.
+      if (findMade(name)) throw new Stop(`GitHub still keeps finished files for ${id}, named ${name}. To make them again, delete those first.`);
+      return console.log(JSON.stringify([{ lesson: id, name }]));
     }
     throw new Stop('Name a lesson, or --since and a commit.');
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countWorks, nameCredits, profilesFrom, type Contributor, type Work } from '../src/contributors/credits';
+import { byGrade, byReview, countWorks, nameCredits, profilesFrom, type Contributor, type Work } from '../src/contributors/credits';
 import { contributorSchema } from '../src/contributors/format';
 import { credits } from '../src/lessons/credits';
 
@@ -81,5 +81,34 @@ describe('profiles', () => {
     expect(countWorks([{ kind: 'lesson' }, { kind: 'exam' }], 'ceb')).toBe('1 ka leksyon ug 1 ka pasulit');
     expect(countWorks([{ kind: 'lesson' }, { kind: 'exam' }, { kind: 'game' }])).toBe('1 lesson, 1 exam and 1 game');
     expect(countWorks([])).toBe('');
+  });
+});
+
+describe("the AI's drafts", () => {
+  const drafted = (title: string, level: string, review?: Work['credits']['review'], kind?: Work['kind'], lesson = title): Work => {
+    const draft = work(title, level, 'robot', review, kind);
+    return { ...draft, lesson, credits: { ...draft.credits, aiUse: 'drafted' } };
+  };
+  const wrote = (...works: Work[]) => profilesFrom(works, people).find((p) => p.person.ai)!.wrote;
+
+  it('are split by grade, youngest first, without empty grades', () =>
+    expect(byGrade(wrote(drafted('B', 'grade-6'), drafted('A', 'kinder'))).map((g) => [g.level.id, g.works.length])).toEqual([['kinder', 1], ['grade-6', 1]]));
+  it('share a row with their exam only if the same people reviewed both', () => {
+    const parts = byReview(wrote(
+      drafted('Both', 'grade-1'), drafted('Both', 'grade-1', undefined, 'exam'),
+      drafted('Half', 'grade-1', approved('ben', 'ana')), drafted('Half', 'grade-1', undefined, 'exam'),
+      drafted('Swapped', 'grade-1', approved('ana', 'ben')),
+      { ...drafted('Mixed', 'grade-1', undefined, 'exam'), lesson: undefined },
+    ));
+    expect(parts.map(({ reviewers, rows }) => [reviewers.map((r) => r.id), rows.map(({ work, exam }) => [work.title, work.kind, !!exam])])).toEqual([
+      [[], [['Both', 'lesson', true], ['Half', 'exam', false], ['Mixed', 'exam', false]]],
+      [['ana', 'ben'], [['Half', 'lesson', false], ['Swapped', 'lesson', false]]],
+    ]);
+  });
+  it('stay together if two reviewers share a name', () => {
+    const namesakes = [person('robot', false, true), { ...person('ana'), name: 'Ana' }, { ...person('ana-2'), name: 'Ana' }];
+    const works = [drafted('Both', 'grade-1', approved('ana', 'ana-2')), drafted('Both', 'grade-1', approved('ana-2', 'ana'), 'exam')];
+    const parts = byReview(profilesFrom(works, namesakes).find((p) => p.person.ai)!.wrote);
+    expect(parts.map(({ reviewers, rows }) => [reviewers.map((r) => r.id), rows.map(({ exam }) => !!exam)])).toEqual([[['ana', 'ana-2'], [true]]]);
   });
 });
