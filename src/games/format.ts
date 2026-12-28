@@ -51,6 +51,7 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
     if (play.kind === 'carry') {
       play.things.forEach(find);
       if (play.things.includes(play.to)) problem(`"${play.to}" can't be brought to itself`);
+      for (const t of things) if (t.becomes && play.things.includes(t.id)) problem(`"${t.id}" can't become anything, because it is hidden once it is brought to "${play.to}"`);
     }
     if (play.kind === 'rub') for (const t of things) if (t.becomes && t.id !== target) problem(`"${t.id}" can't become anything, because only "${target}" is rubbed`);
     const found = find(target);

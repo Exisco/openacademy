@@ -337,6 +337,24 @@ test('the Forward button closes an open sheet and opens the game', async ({ page
   await expect(page.locator('.game')).not.toHaveAttribute('data-open');
 });
 
+test('a game that the Forward button opened goes on after a tap, though sound waits until the finger lifts', async ({ page }) => {
+  // As on a phone, where a finger that comes down doesn't allow sound yet.
+  await page.addInitScript(() => {
+    const resume = AudioContext.prototype.resume;
+    AudioContext.prototype.resume = function () {
+      return ['pointerup', 'click'].includes(window.event?.type ?? '') ? resume.call(this) : this.suspend();
+    };
+  });
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await part(page, 'close').click();
+  // Going back in the history comes a moment later.
+  await page.waitForTimeout(300);
+  await page.goForward();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /, { timeout: 20_000 });
+});
+
 test('a thing that is held while the game closes goes back',async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);

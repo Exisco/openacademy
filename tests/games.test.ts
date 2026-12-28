@@ -73,6 +73,7 @@ it('refuses words and drawings that a step never uses', () => {
   const accepted = (kind: string, more: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === kind ? { ...step, things: step.things.map((thing) => ({ ...thing, ...more })) } : step)) }).success;
   expect(accepted('pick', { reply: 'Look again.' })).toBe(true);
   expect(accepted('pick', { becomes: 'cup' })).toBe(false);
+  expect(accepted('carry', { becomes: 'cup' })).toBe(false);
   for (const kind of ['carry', 'rub']) {
     expect(accepted(kind, {}), kind).toBe(true);
     expect(accepted(kind, { reply: 'Look again.' }), kind).toBe(false);
