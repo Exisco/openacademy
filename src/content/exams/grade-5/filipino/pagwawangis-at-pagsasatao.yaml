@@ -1,0 +1,164 @@
+plan: pagwawangis-at-pagsasatao
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Anong tayutay ito?"
+    questions:
+      - ask: "\"Gulong ang buhay.\" Anong tayutay ito?"
+        level: easy
+        choices: ["pagtutulad", "pagsasatao", "pagwawangis"]
+        answer: "pagwawangis"
+        why: "Tuwirang inihambing ang buhay sa gulong."
+      - ask: "\"Tumatawa ang mga bulaklak sa hardin.\" Anong tayutay ito?"
+        level: easy
+        choices: ["pagtutulad", "pagwawangis", "pagsasatao"]
+        answer: "pagsasatao"
+        why: "Tao ang tumatawa, pero ibinigay ang kilos sa mga bulaklak."
+      - ask: "\"Perlas ang mga ngipin ni Ana.\" Anong tayutay ito?"
+        level: easy
+        choices: ["pagwawangis", "pagsasatao", "pagtutulad"]
+        answer: "pagwawangis"
+        why: "Tuwirang inihambing ang ngipin sa perlas."
+      - ask: "\"Nagagalit ang bulkan.\" Anong tayutay ito?"
+        level: easy
+        choices: ["pagtutulad", "pagsasatao", "pagwawangis"]
+        answer: "pagsasatao"
+        why: "Damdamin ng tao ang galit. Hindi tao ang bulkan."
+      - ask: "Ano ang ginagawa sa **pagsasatao**?"
+        level: easy
+        choices: ["Binibigyan ng kilos o damdamin ng tao ang hindi tao.", "Inihahambing ang dalawang tao gamit ang \"parang\".", "Inuulit ang unang tunog ng mga salita."]
+        answer: "Binibigyan ng kilos o damdamin ng tao ang hindi tao."
+        why: "Parang tao ang bagay, hayop o kalikasan."
+      - ask: "Alin ang **pagwawangis**?"
+        level: hard
+        choices: ["Parang apoy ang kaniyang mga salita.", "Mainit ang apoy sa kalan.", "Apoy ang kaniyang mga salita."]
+        answer: "Apoy ang kaniyang mga salita."
+        why: "Tuwiran ang paghahambing at walang \"parang\". Literal naman ang apoy sa kalan."
+      - ask: "Alin ang **pagsasatao**?"
+        level: hard
+        choices: ["Maraming bituin ngayong gabi.", "Kinindatan ako ng mga bituin.", "Kinindatan ako ni Tatay."]
+        answer: "Kinindatan ako ng mga bituin."
+        why: "Hindi tao ang mga bituin, pero kumindat sila."
+      - ask: "Alin ang **walang** tayutay?"
+        level: hard
+        choices: ["Naglakad ang oras nang dahan-dahan.", "Pagong si Ben kapag umaga.", "Naglakad si Ben patungo sa paaralan."]
+        answer: "Naglakad si Ben patungo sa paaralan."
+        why: "Tao si Ben, at literal ang paglalakad niya."
+      - ask: "\"Tulad ng bato ang kaniyang puso.\" Paano ito gagawing **pagwawangis**?"
+        level: hard
+        choices: ["Kasingtigas ng bato ang kaniyang puso.", "Bato ang kaniyang puso.", "Umiiyak ang kaniyang puso."]
+        answer: "Bato ang kaniyang puso."
+        why: "Inaalis ang \"tulad ng\" para maging tuwiran ang paghahambing."
+      - ask: "\"Ina ng mga ilog ang bundok, at inaawitan niya ang mga ito.\" Aling bahagi ang **pagsasatao**?"
+        level: hard
+        choices: ["inaawitan niya ang mga ito", "ng mga ilog", "ang bundok"]
+        answer: "inaawitan niya ang mga ito"
+        why: "Kilos ng tao ang pag-awit. Ang \"Ina ng mga ilog ang bundok\" naman ay paghahambing."
+  - name: "Kahulugan ng pagwawangis"
+    questions:
+      - ask: "\"Bato ang puso ng hari.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Mabigat ang timbang niya.", "Hindi siya naaawa.", "Mahilig siya sa bato."]
+        answer: "Hindi siya naaawa."
+        why: "Matigas ang bato, kaya matigas ang loob ng hari."
+      - ask: "\"Ilaw ng tahanan si Nanay.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["May hawak siyang bombilya.", "Matipid siya sa kuryente.", "Gabay at saya siya ng pamilya."]
+        answer: "Gabay at saya siya ng pamilya."
+        why: "Nagbibigay ng liwanag ang ilaw, tulad ng gabay niya."
+      - ask: "\"Pagong si Tomas kapag naliligo.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Napakabagal niya.", "Takot siya sa tubig.", "May bahay siya sa likod."]
+        answer: "Napakabagal niya."
+        why: "Kilalang mabagal ang pagong."
+      - ask: "\"Kalabaw sa bukid si Mang Ador.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Napakasipag at malakas siya.", "Damo ang kinakain niya.", "May sungay siya."]
+        answer: "Napakasipag at malakas siya."
+        why: "Kilala ang kalabaw sa sipag at lakas sa bukid."
+      - ask: "\"Pugon ang silid-aralan tuwing tanghali.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Madilim dito.", "Dito nagluluto ng tinapay.", "Napakainit dito."]
+        answer: "Napakainit dito."
+        why: "Napakainit ng pugon."
+      - ask: "\"Kayamanan ko ang aking mga kaibigan.\" Ano ang inihahambing, at ano ang ibig sabihin?"
+        level: hard
+        choices: ["ang mga kaibigan; mayayaman sila", "ang mga kaibigan; napakahalaga nila", "ang pera; marami akong ipon"]
+        answer: "ang mga kaibigan; napakahalaga nila"
+        why: "Mahalaga ang kayamanan, kaya mahalaga ang mga kaibigan."
+      - ask: "\"Tinik sa daan ni Mara ang takot niyang magsalita.\" Ano ang ibig sabihin nito?"
+        level: hard
+        choices: ["Nasugatan ang paa niya.", "Hadlang sa kaniya ang takot niya.", "May matinik na halaman sa kalye."]
+        answer: "Hadlang sa kaniya ang takot niya."
+        why: "Pinahihirapan ng tinik ang paglalakad, gaya ng takot na humahadlang sa kaniya."
+      - ask: "Napagod ang lahat, pero hindi tumigil si Lito. \"Makina ka talaga!\" sabi ng guro. Ano ang ibig niyang sabihin?"
+        level: hard
+        choices: ["Tuloy-tuloy gumawa si Lito nang hindi napapagod.", "Maingay si Lito.", "Kailangan ni Lito ng gasolina."]
+        answer: "Tuloy-tuloy gumawa si Lito nang hindi napapagod."
+        why: "Tuloy-tuloy ang takbo ng makina."
+      - ask: "Aling pagwawangis ang bagay sa batang **maraming alam**?"
+        level: hard
+        choices: ["Bakanteng kahon ang isip niya.", "Aklatan ang isip niya.", "Ulap ang isip niya."]
+        answer: "Aklatan ang isip niya."
+        why: "Puno ng kaalaman ang aklatan."
+      - ask: "\"Tulay si Lola sa nag-aaway na magkapatid.\" Ano ang ginawa ni Lola?"
+        level: hard
+        choices: ["Tinulungan niya silang magkasundo.", "Gumawa siya ng tulay sa ilog.", "Pinaglayo niya sila."]
+        answer: "Tinulungan niya silang magkasundo."
+        why: "Pinagdurugtong ng tulay ang dalawang panig."
+  - name: "Kahulugan ng pagsasatao"
+    questions:
+      - ask: "\"Natutulog na ang buong baryo.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Tahimik na ang lugar.", "Maraming ginagawa ang mga tao.", "Nawala ang mga bahay."]
+        answer: "Tahimik na ang lugar."
+        why: "Tahimik kapag may natutulog."
+      - ask: "\"Yumakap sa akin ang lamig ng gabi.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Mainit ang gabi.", "May taong yumakap sa akin.", "Naramdaman ko ang lamig sa buong katawan."]
+        answer: "Naramdaman ko ang lamig sa buong katawan."
+        why: "Bumabalot ang yakap, tulad ng lamig."
+      - ask: "\"Sumasayaw ang mga palay.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["May sayawan sa bukid.", "Gumagalaw ang mga palay sa ihip ng hangin.", "Inaani na ang mga palay."]
+        answer: "Gumagalaw ang mga palay sa ihip ng hangin."
+        why: "Umiindayog ang mga palay, parang sumasayaw."
+      - ask: "\"Kumakalam at nagrereklamo na ang tiyan ko.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Busog na ako.", "May kausap ako.", "Gutom na ako."]
+        answer: "Gutom na ako."
+        why: "Tumutunog ang tiyan kapag gutom."
+      - ask: "\"Nagalit ang dagat.\" Ano ang ibig sabihin nito?"
+        level: easy
+        choices: ["Payapa ang tubig.", "Kaunti ang isda.", "Malalaki at malalakas ang alon."]
+        answer: "Malalaki at malalakas ang alon."
+        why: "Marahas ang kilos ng galit, tulad ng malalakas na alon."
+      - ask: "\"Ayaw akong bitiwan ng aking higaan.\" Ano ang ibig sabihin nito?"
+        level: hard
+        choices: ["May pandikit ang higaan.", "Tinatamad pa akong bumangon.", "Sira ang higaan."]
+        answer: "Tinatamad pa akong bumangon."
+        why: "Gusto pang matulog ng nagsasalita."
+      - ask: "\"Nagmamadali ang mga araw.\" Ano ang nararamdaman ng nagsasalita?"
+        level: hard
+        choices: ["Parang ang bilis lumipas ng panahon.", "Parang ang bagal ng panahon.", "Mas maikli na ang mga oras."]
+        answer: "Parang ang bilis lumipas ng panahon."
+        why: "Mabilis kumilos ang nagmamadali."
+      - ask: "Umuwi si Rey pagkatapos ng isang taon. \"Ngumiti sa akin ang lumang bahay,\" sabi niya. Ano ang naramdaman niya?"
+        level: hard
+        choices: ["Masaya siya, at parang malugod siyang tinanggap.", "Gusto na niyang umalis.", "Natakot siya sa bahay."]
+        answer: "Masaya siya, at parang malugod siyang tinanggap."
+        why: "Ang ngiti ay tanda ng saya at pagtanggap."
+      - ask: "Aling pagsasatao ang bagay sa **napakalakas** na hangin?"
+        level: hard
+        choices: ["Humaplos ang hangin sa aking pisngi.", "Humiyaw ang hangin buong gabi.", "Humuni ang hangin sa mga dahon."]
+        answer: "Humiyaw ang hangin buong gabi."
+        why: "Malakas ang hiyaw. Banayad ang huni at haplos."
+      - ask: "\"Nalungkot ang plasa pagkatapos ng pista.\" Ano ang ibig sabihin nito?"
+        level: hard
+        choices: ["Mas marami nang tao rito.", "Umulan sa plasa.", "Umuwi na ang mga tao, at tumahimik na ito."]
+        answer: "Umuwi na ang mga tao, at tumahimik na ito."
+        why: "Wala na ang saya at ingay ng pista."

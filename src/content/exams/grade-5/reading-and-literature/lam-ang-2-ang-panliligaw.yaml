@@ -1,0 +1,164 @@
+plan: lam-ang-2-ang-panliligaw
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Sino ang gustong ligawan ni Lam-ang?"
+        level: easy
+        choices: ["si Ines Kannoyan", "si Namongan", "si Sumarang"]
+        answer: "si Ines Kannoyan"
+        why: "Si Ines, na taga-Kalanutian, ang gusto niyang ligawan."
+      - ask: "Sino ang humarang kay Lam-ang sa daan?"
+        level: easy
+        choices: ["ang ama ni Ines", "si Sumarang", "ang kaniyang aso"]
+        answer: "si Sumarang"
+        why: "Isa ring manliligaw ni Ines si Sumarang."
+      - ask: "Ano ang nangyari sa kubo nang tumilaok ang tandang?"
+        level: easy
+        choices: ["natumba ito", "lumipad ito sa dagat", "nasunog ito"]
+        answer: "natumba ito"
+        why: "Natumba ang munting kubo sa bakuran."
+      - ask: "Ano ang nangyari nang tumahol ang aso?"
+        level: easy
+        choices: ["umalis si Ines", "umulan nang malakas", "tumayo muli ang kubo"]
+        answer: "tumayo muli ang kubo"
+        why: "Bumalik sa dati ang kubo."
+      - ask: "Ano ang laman ng dalawang barko ni Lam-ang?"
+        level: easy
+        choices: ["ginto", "mga isda", "mga bato"]
+        answer: "ginto"
+        why: "Ginto ang handog niya."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["dumating ang mga barko, hinarang siya ni Sumarang, natumba ang kubo", "natumba ang kubo, dumating ang mga barko, hinarang siya ni Sumarang", "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"]
+        answer: "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"
+        why: "Nasa daan pa siya nang harangin. Dumating ang mga barko bago ang kasal."
+      - ask: "Bakit napansin si Lam-ang kahit napakaraming tao sa bakuran?"
+        level: hard
+        choices: ["dahil siya ang pinakamatangkad", "dahil sa ginawa ng tandang at ng aso", "dahil tinawag siya ni Sumarang"]
+        answer: "dahil sa ginawa ng tandang at ng aso"
+        why: "Natumba at tumayo muli ang kubo, kaya napalingon ang lahat."
+      - ask: "Bakit umuwi muna si Lam-ang pagkatapos nilang mag-usap ng mga magulang ni Ines?"
+        level: hard
+        choices: ["dahil tinanggihan siya ni Ines", "dahil natalo siya ni Sumarang", "para ihanda ang handog"]
+        answer: "para ihanda ang handog"
+        why: "Humingi sila ng handog, kaya naghanda siya at bumalik na may ginto."
+      - ask: "Alin ang nangyari **pagkatapos** sabihin ni Ines na gusto niyang makilala si Lam-ang?"
+        level: hard
+        choices: ["Nagpaalam si Lam-ang kay Namongan.", "Humingi ng handog ang kaniyang ina.", "Naglaban sina Lam-ang at Sumarang."]
+        answer: "Humingi ng handog ang kaniyang ina."
+        why: "Sumagot muna si Ines, saka nagsalita ang kaniyang ina."
+      - ask: "Ano ang magkaiba sa pag-alis at sa pagbalik ni Lam-ang sa Kalanutian?"
+        level: hard
+        choices: ["Barko ang sinakyan niya noong una. Naglakad siya sa pagbalik.", "Kasama niya si Sumarang noong una. Mag-isa siya sa pagbalik.", "Dalawang hayop ang kasama niya noong una. Buong bayan ang kasama niya sa pagbalik."]
+        answer: "Dalawang hayop ang kasama niya noong una. Buong bayan ang kasama niya sa pagbalik."
+        why: "Tandang at aso lamang ang kasama niya noong una. Kasama na si Namongan at ang buong Nalbuan sa pagbalik."
+  - name: "Ano ang gusto ng tauhan?"
+    questions:
+      - ask: "Ano ang gusto ni Lam-ang?"
+        level: easy
+        choices: ["maging mangingisda", "mapangasawa si Ines", "iwan ang kaniyang ina magpakailanman"]
+        answer: "mapangasawa si Ines"
+        why: "Naglakbay siya para ligawan si Ines."
+      - ask: "Ano ang gusto ni Namongan para sa kaniyang anak?"
+        level: easy
+        choices: ["hindi ito masaktan", "mawala ang aso nito", "maging mayabang ito"]
+        answer: "hindi ito masaktan"
+        why: "Sinabi niya, \"Baka masaktan ka lang.\""
+      - ask: "Ano ang gusto ni Sumarang na gawin ni Lam-ang?"
+        level: easy
+        choices: ["kumain", "umuwi", "umawit"]
+        answer: "umuwi"
+        why: "Sinabi niya, \"Umuwi ka na!\""
+      - ask: "Ano ang gusto ng tandang at ng aso?"
+        level: easy
+        choices: ["tulungan si Lam-ang", "umuwi agad", "takutin si Namongan"]
+        answer: "tulungan si Lam-ang"
+        why: "Ginamit nila ang kapangyarihan nila para mapansin siya."
+      - ask: "Ano ang gusto ng mga magulang ni Ines?"
+        level: easy
+        choices: ["makabili ng aso", "matiyak na maaalagaan ang anak nila", "mapaalis ang lahat ng tao"]
+        answer: "matiyak na maaalagaan ang anak nila"
+        why: "Gusto nilang makita kung kaya ni Lam-ang mag-alaga ng pamilya."
+      - ask: "Alin ang pinakamagandang patunay na **desidido** si Lam-ang?"
+        level: hard
+        choices: ["Tumuloy siya kahit pinigilan ng ina at hinarang ni Sumarang.", "May aso siya.", "Taga-Nalbuan siya."]
+        answer: "Tumuloy siya kahit pinigilan ng ina at hinarang ni Sumarang."
+        why: "Hindi siya umatras kahit dalawang beses siyang pinigilan."
+      - ask: "Tinanong ng mga magulang si Ines bago sila nagpasiya. Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["Ayaw nila kay Ines.", "Mahalaga sa kanila ang gusto ni Ines.", "Hindi nila kilala si Ines."]
+        answer: "Mahalaga sa kanila ang gusto ni Ines."
+        why: "Siya ang ikakasal, kaya hinintay nila ang sagot niya."
+      - ask: "Bakit kaya mapang-uyam ang salita ni Sumarang kay Lam-ang?"
+        level: hard
+        choices: ["Gusto niyang maging kaibigan nito.", "Nag-aalala siya sa kalusugan nito.", "Natatakot siyang maagawan."]
+        answer: "Natatakot siyang maagawan."
+        why: "Pareho silang manliligaw, kaya gusto niyang umatras si Lam-ang."
+      - ask: "Kung gusto lang ni Lam-ang ng ginto, alin ang **hindi** niya gagawin?"
+        level: hard
+        choices: ["bilangin ito", "itago ito sa bahay", "ipamigay ito bilang handog"]
+        answer: "ipamigay ito bilang handog"
+        why: "Ibinigay niya ang ginto, kaya mas mahalaga sa kaniya si Ines."
+      - ask: "Basahin: \"Itinago ni Lea ang sirang plorera. Nang dumating si Nanay, iniba niya ang usapan.\" Ano ang gusto ni Lea?"
+        level: hard
+        choices: ["ipakita kay Nanay ang plorera", "hindi malaman ni Nanay ang nangyari", "matulog nang maaga"]
+        answer: "hindi malaman ni Nanay ang nangyari"
+        why: "Itinago niya ito at iniba ang usapan, kaya ayaw niyang malaman ito ni Nanay."
+  - name: "Tunggalian at patunay"
+    questions:
+      - ask: "Kailan nagkakaroon ng tunggalian?"
+        level: easy
+        choices: ["kapag tapos na ang kuwento", "kapag masaya ang lahat", "kapag magkasalungat ang gusto ng mga tauhan"]
+        answer: "kapag magkasalungat ang gusto ng mga tauhan"
+        why: "Nagkakaproblema kapag hindi magkatugma ang gusto nila."
+      - ask: "Bakit magkasalungat ang gusto nina Lam-ang at Sumarang?"
+        level: easy
+        choices: ["Iisang dalaga ang nililigawan nila.", "Pareho silang ayaw maglakbay.", "Iisa ang kanilang ina."]
+        answer: "Iisang dalaga ang nililigawan nila."
+        why: "Parehong si Ines ang gusto nila."
+      - ask: "Aling pahayag ang nagpapakita ng **pag-aalala**?"
+        level: easy
+        choices: ["\"Umuwi ka na!\"", "\"Baka masaktan ka lang.\"", "\"Tiktilaok!\""]
+        answer: "\"Baka masaktan ka lang.\""
+        why: "Sinabi ito ni Namongan dahil mahal niya ang anak."
+      - ask: "Aling **ginawa** ni Lam-ang ang nagpapakita na seryoso siya kay Ines?"
+        level: easy
+        choices: ["Naghanda siya ng handog at bumalik.", "Umuwi siya at natulog.", "Nakipagbiruan siya sa mga manliligaw."]
+        answer: "Naghanda siya ng handog at bumalik."
+        why: "Tinupad niya ang hiniling ng mga magulang."
+      - ask: "Bakit mahalaga ang patunay kapag inilalarawan ang gusto ng tauhan?"
+        level: easy
+        choices: ["Pinahahaba nito ang pangalan ng tauhan.", "Binabago nito ang wakas.", "Ipinakikita nito na galing sa kuwento ang sagot."]
+        answer: "Ipinakikita nito na galing sa kuwento ang sagot."
+        why: "Nasa sinabi at ginawa ng tauhan ang patunay."
+      - ask: "Gusto ni Tatay na magpahinga. Gusto ni Bunso na maglaro ng tambol. Ano ang tunggalian?"
+        level: hard
+        choices: ["Kailangan ng isa ang katahimikan, at gagawa ng ingay ang isa.", "Pareho silang gustong matulog.", "Pareho silang mahilig sa tambol."]
+        answer: "Kailangan ng isa ang katahimikan, at gagawa ng ingay ang isa."
+        why: "Hindi puwedeng sabay na mangyari ang gusto nila."
+      - ask: "Alin ang mabuting paraan para malutas ang tunggalian nina Lam-ang at Sumarang nang walang laban?"
+        level: hard
+        choices: ["Igalang nila ang magiging pasiya ni Ines.", "Sirain nila ang bahay.", "Itago nila si Ines."]
+        answer: "Igalang nila ang magiging pasiya ni Ines."
+        why: "Si Ines ang may karapatang pumili."
+      - ask: "Alin ang may gusto **at** patunay?"
+        level: hard
+        choices: ["Makulay ang tandang.", "May tandang sa kuwento.", "Gusto ng tandang na mapansin ang amo niya, kaya tumilaok ito nang malakas."]
+        answer: "Gusto ng tandang na mapansin ang amo niya, kaya tumilaok ito nang malakas."
+        why: "Sinabi ang gusto ng tandang at ang ginawa nito."
+      - ask: "\"Hindi ko malalaman kung hindi ako pupunta.\" Ano ang ipinakikita nito tungkol kay Lam-ang?"
+        level: hard
+        choices: ["Ayaw na niyang umalis.", "Handa siyang sumubok kahit hindi tiyak ang mangyayari.", "Alam na niya ang sagot ni Ines."]
+        answer: "Handa siyang sumubok kahit hindi tiyak ang mangyayari."
+        why: "Hindi niya alam kung tatanggapin siya, pero pupunta pa rin siya."
+      - ask: "Magkaiba ba ang gusto nina Namongan at Lam-ang sa dulo ng kuwento?"
+        level: hard
+        choices: ["Oo. Pinauwi niya si Lam-ang.", "Oo. Kinampihan niya si Sumarang.", "Hindi na. Kasama na siya ni Lam-ang sa pagbalik kay Ines."]
+        answer: "Hindi na. Kasama na siya ni Lam-ang sa pagbalik kay Ines."
+        why: "Sumama siya sa barko, kaya sinusuportahan na niya ang anak."

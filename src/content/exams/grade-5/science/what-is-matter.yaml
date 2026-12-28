@@ -1,0 +1,164 @@
+plan: what-is-matter
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "What makes something matter"
+    questions:
+      - ask: "What is matter?"
+        level: easy
+        choices: ["anything that we can hear", "anything that has mass and takes up space", "only things that are hard"]
+        answer: "anything that has mass and takes up space"
+        why: "Matter must have mass and take up space."
+      - ask: "Which one is matter?"
+        level: easy
+        choices: ["a song", "a spoon", "a shadow"]
+        answer: "a spoon"
+        why: "A spoon has mass and takes up space."
+      - ask: "Which one is **not** matter?"
+        level: easy
+        choices: ["a leaf", "sunlight", "orange juice"]
+        answer: "sunlight"
+        why: "Light has no mass and takes up no space."
+      - ask: "What does **mass** tell us?"
+        level: easy
+        choices: ["how much matter an object has", "what color an object is", "how loud an object is"]
+        answer: "how much matter an object has"
+        why: "We measure mass in grams or kilograms."
+      - ask: "Which tool measures mass?"
+        level: easy
+        choices: ["a balance", "a clock", "a ruler"]
+        answer: "a balance"
+        why: "A balance or a scale measures mass."
+      - ask: "A drummer plays a drum on a stage with bright lights. Which list has **only** matter?"
+        level: hard
+        choices: ["the drum, the drummer, the air", "the air, the sound, the drummer", "the drum, the sound, the light"]
+        answer: "the drum, the drummer, the air"
+        why: "The sound and the light aren't matter."
+      - ask: "Ana says, \"Heat isn't matter, because I can't see it.\" Her answer is right, but her reason isn't. What is a better reason?"
+        level: hard
+        choices: ["Heat has no mass and takes up no space.", "Heat is only in summer.", "Heat makes no sound."]
+        answer: "Heat has no mass and takes up no space."
+        why: "Air can't be seen either, but it is matter. Mass and space decide."
+      - ask: "Which pair has one thing that is matter and one that isn't?"
+        level: hard
+        choices: ["a cup and its water", "a ball and the air in it", "a radio and its music"]
+        answer: "a radio and its music"
+        why: "The radio is matter. Its music is sound, which isn't."
+      - ask: "Which question helps you decide if something is matter?"
+        level: hard
+        choices: ["Can it be weighed, and does it fill some space?", "Is it bright, and is it pretty?", "Is it old, and is it useful?"]
+        answer: "Can it be weighed, and does it fill some space?"
+        why: "Weighing shows mass, and filling space is the other part."
+      - ask: "A scale shows 0 before and after a flashlight shines on it. What does this show about light?"
+        level: hard
+        choices: ["It is heavier than the scale.", "It takes up the space of the scale.", "It has no mass that the scale can measure."]
+        answer: "It has no mass that the scale can measure."
+        why: "The number doesn't change, so the light adds no mass."
+  - name: "Matter takes up space"
+    questions:
+      - ask: "What happens to the water in a glass when you add stones?"
+        level: easy
+        choices: ["It goes down.", "It disappears.", "It goes up."]
+        answer: "It goes up."
+        why: "The stones take up space, so the water moves up."
+      - ask: "What is the amount of space that an object takes up?"
+        level: easy
+        choices: ["volume", "color", "sound"]
+        answer: "volume"
+        why: "Volume is the amount of space."
+      - ask: "Which one takes up the **most** space?"
+        level: easy
+        choices: ["a pencil", "a chair", "a house"]
+        answer: "a house"
+        why: "A house is the largest."
+      - ask: "Why can't two books be in exactly the same place at the same time?"
+        level: easy
+        choices: ["Each one is light.", "Each one takes up space.", "Each one has pages."]
+        answer: "Each one takes up space."
+        why: "Matter takes up space, so one book must move."
+      - ask: "A balloon gets bigger when you blow air into it. Why?"
+        level: easy
+        choices: ["Air has a color.", "The rubber grows by itself.", "Air takes up space."]
+        answer: "Air takes up space."
+        why: "The air inside needs space."
+      - ask: "Water is at 150 mL. After a stone is added, it is at 190 mL. How much space does the stone take up?"
+        level: hard
+        choices: ["40 mL", "190 mL", "340 mL"]
+        answer: "40 mL"
+        why: "190 − 150 = 40"
+      - ask: "Water is at 220 mL. A toy that takes up 60 mL of space is pushed under the water. Where is the water now?"
+        level: hard
+        choices: ["60 mL", "160 mL", "280 mL"]
+        answer: "280 mL"
+        why: "220 + 60 = 280"
+      - ask: "Two stones go into the same glass, one after the other. The water goes from 100 mL to 130 mL, then to 180 mL. Which stone takes up more space?"
+        level: hard
+        choices: ["They take up the same space.", "the second stone", "the first stone"]
+        answer: "the second stone"
+        why: "First: 130 − 100 = 30. Second: 180 − 130 = 50."
+      - ask: "Paper is stuck inside a glass. The glass is pushed straight down into water, upside down. The paper stays dry. Why?"
+        level: hard
+        choices: ["Paper can't get wet.", "Air in the glass keeps the water out.", "The water has no mass."]
+        answer: "Air in the glass keeps the water out."
+        why: "Air takes up the space inside the glass."
+      - ask: "A glass is full to the top with water. You slowly put in a stone. What happens, and why?"
+        level: hard
+        choices: ["The water goes down, because the stone drinks it.", "Water spills, because the stone takes up space.", "Nothing changes, because the stone sinks."]
+        answer: "Water spills, because the stone takes up space."
+        why: "The stone needs space, so some water must leave the glass."
+  - name: "Matter has mass"
+    questions:
+      - ask: "Which has more mass?"
+        level: easy
+        choices: ["a sack of rice", "a cup of rice", "a spoon of rice"]
+        answer: "a sack of rice"
+        why: "The sack has the most rice, so it has the most mass."
+      - ask: "Which unit do we use for mass?"
+        level: easy
+        choices: ["meter", "kilogram", "hour"]
+        answer: "kilogram"
+        why: "We measure mass in grams and kilograms."
+      - ask: "Does air have mass?"
+        level: easy
+        choices: ["No, it is nothing", "Only when it is cold", "Yes, a little"]
+        answer: "Yes, a little"
+        why: "Air is matter, so it has mass."
+      - ask: "Which one has **no** mass?"
+        level: easy
+        choices: ["the light of a lamp", "a drop of water", "a lamp"]
+        answer: "the light of a lamp"
+        why: "Light isn't matter."
+      - ask: "On a balance, the side with the stone goes down, and the side with the leaf goes up. Which has more mass?"
+        level: easy
+        choices: ["the leaf", "the stone", "They have the same mass."]
+        answer: "the stone"
+        why: "The side with more mass goes down."
+      - ask: "A pillow is bigger than a hammer, but the hammer feels much heavier. Which sentence is true?"
+        level: hard
+        choices: ["The pillow has more mass and takes up more space.", "The hammer takes up more space, and the pillow has more mass.", "The pillow takes up more space, and the hammer has more mass."]
+        answer: "The pillow takes up more space, and the hammer has more mass."
+        why: "Size tells about space. The balance tells about mass."
+      - ask: "A flat ball is weighed. Then it is pumped full of air and weighed again on a very good balance. What will the balance show?"
+        level: hard
+        choices: ["no mass at all", "a little less mass", "a little more mass"]
+        answer: "a little more mass"
+        why: "Air was added, and air has mass."
+      - ask: "An empty jar is 200 g. With water, it is 550 g. What is the mass of the water?"
+        level: hard
+        choices: ["750 g", "550 g", "350 g"]
+        answer: "350 g"
+        why: "550 − 200 = 350"
+      - ask: "A 100 g ball of clay is pressed flat. No clay is lost. What is its mass now?"
+        level: hard
+        choices: ["100 g", "more than 100 g", "less than 100 g"]
+        answer: "100 g"
+        why: "The shape changed, but it is still the same amount of clay."
+      - ask: "Ben says, \"This bottle has nothing in it.\" What is the best answer?"
+        level: hard
+        choices: ["\"It has light in it, and light is matter.\"", "\"It has air in it, and air has mass and takes up space.\"", "\"You are right, because I can't see anything.\""]
+        answer: "\"It has air in it, and air has mass and takes up space.\""
+        why: "The bottle looks empty, but it is full of air."

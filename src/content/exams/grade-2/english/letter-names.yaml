@@ -1,0 +1,164 @@
+plan: letter-names
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the letter"
+    questions:
+      - ask: "Which letter has the name that sounds like **\"jay\"**?"
+        level: easy
+        choices: ["K", "J", "G"]
+        answer: "J"
+        why: "J is \"jay\"."
+      - ask: "Which letter has the name that sounds like **\"em\"**?"
+        level: easy
+        choices: ["W", "M", "N"]
+        answer: "M"
+        why: "M is \"em\"."
+      - ask: "Which letter has the name that sounds like **\"why\"**?"
+        level: easy
+        choices: ["Y", "W", "U"]
+        answer: "Y"
+        why: "Y is \"why\"."
+      - ask: "Which letter has the name that sounds like **\"eks\"**?"
+        level: easy
+        choices: ["S", "X", "K"]
+        answer: "X"
+        why: "X is \"eks\"."
+      - ask: "Which letter has the name that sounds like **\"aych\"**?"
+        level: easy
+        choices: ["A", "H", "J"]
+        answer: "H"
+        why: "H is \"aych\"."
+      - ask: "What does the name of the letter **G** sound like?"
+        level: hard
+        choices: ["\"jee\"", "\"jay\"", "\"guh\""]
+        answer: "\"jee\""
+        why: "G is \"jee\". Its sound can be \"guh\", but that isn't its name."
+      - ask: "Which letter name ends with **\"ee\"**?"
+        level: hard
+        choices: ["K", "F", "V"]
+        answer: "V"
+        why: "V is \"vee\". F is \"ef\", and K is \"kay\"."
+      - ask: "Which letter name does **not** end with \"ee\"?"
+        level: hard
+        choices: ["S", "P", "T"]
+        answer: "S"
+        why: "S is \"es\". T is \"tee\", and P is \"pee\"."
+      - ask: "Which one is the letter's **name**, not its sound?"
+        level: hard
+        choices: ["M is \"mmm\"", "S is \"es\"", "S is \"sss\""]
+        answer: "S is \"es\""
+        why: "\"Sss\" and \"mmm\" are sounds. \"Es\" is a name."
+      - ask: "You say the names in order: Q, R, S. Which name comes **next**?"
+        level: hard
+        choices: ["\"pee\"", "\"you\"", "\"tee\""]
+        answer: "\"tee\""
+        why: "After S comes T, and its name is \"tee\"."
+  - name: "Big and small letters"
+    questions:
+      - ask: "Which small letter goes with **G**?"
+        level: easy
+        choices: ["j", "g", "q"]
+        answer: "g"
+        why: "G and g have the same name, \"jee\"."
+      - ask: "Which small letter goes with **R**?"
+        level: easy
+        choices: ["p", "n", "r"]
+        answer: "r"
+        why: "R and r have the same name, \"ar\"."
+      - ask: "Which small letter goes with **Q**?"
+        level: easy
+        choices: ["g", "q", "p"]
+        answer: "q"
+        why: "Q and q have the same name, \"kyoo\"."
+      - ask: "Which big letter goes with **a**?"
+        level: easy
+        choices: ["O", "E", "A"]
+        answer: "A"
+        why: "A and a have the same name, \"ay\"."
+      - ask: "Which big letter goes with **h**?"
+        level: easy
+        choices: ["H", "K", "N"]
+        answer: "H"
+        why: "H and h have the same name, \"aych\"."
+      - ask: "Which letter has its round part **before** its stick, and the stick goes **up**?"
+        level: hard
+        choices: ["d", "b", "q"]
+        answer: "d"
+        why: "In \"d\", the round part comes before the stick, and the stick goes up."
+      - ask: "Which letter has a stick that goes **down** and a round part on the **right**?"
+        level: hard
+        choices: ["p", "q", "b"]
+        answer: "p"
+        why: "The letter p has its stick down and its round part on the right."
+      - ask: "Which pair is the **same** letter, big and small?"
+        level: hard
+        choices: ["D and d", "B and d", "P and q"]
+        answer: "D and d"
+        why: "D and d are both \"dee\"."
+      - ask: "Which pair is **not** the same letter?"
+        level: hard
+        choices: ["E and e", "L and l", "N and m"]
+        answer: "N and m"
+        why: "N is \"en\", and m is \"em\"."
+      - ask: "Lia sees the small letter **b** and says \"dee\". What should she say?"
+        level: hard
+        choices: ["\"bee\"", "\"kyoo\"", "\"pee\""]
+        answer: "\"bee\""
+        why: "The stick goes up and the round part is on the right, so it is b, \"bee\"."
+  - name: "Spell with letter names"
+    questions:
+      - ask: "Which word is this? **\"See, ay, tee\"**"
+        level: easy
+        choices: ["sat", "cat", "cap"]
+        answer: "cat"
+        why: "\"See\" is c, \"ay\" is a, and \"tee\" is t."
+      - ask: "Which word is this? **\"Es, you, en\"**"
+        level: easy
+        choices: ["son", "sum", "sun"]
+        answer: "sun"
+        why: "\"Es\" is s, \"you\" is u, and \"en\" is n."
+      - ask: "Which word is this? **\"Aych, ay, tee\"**"
+        level: easy
+        choices: ["hat", "hit", "ham"]
+        answer: "hat"
+        why: "\"Aych\" is h, \"ay\" is a, and \"tee\" is t."
+      - ask: "How do you spell **pen** with letter names?"
+        level: easy
+        choices: ["\"pee, ay, en\"", "\"bee, ee, en\"", "\"pee, ee, en\""]
+        answer: "\"pee, ee, en\""
+        why: "The letters are p, e and n."
+      - ask: "How do you spell **bus** with letter names?"
+        level: easy
+        choices: ["\"dee, you, es\"", "\"bee, oh, es\"", "\"bee, you, es\""]
+        answer: "\"bee, you, es\""
+        why: "The letters are b, u and s."
+      - ask: "Which word is this? **\"Jay, ee, ee, pee\"**"
+        level: hard
+        choices: ["geep", "deep", "jeep"]
+        answer: "jeep"
+        why: "\"Jay\" is j. Then come e, e and p."
+      - ask: "How do you spell **egg** with letter names?"
+        level: hard
+        choices: ["\"ee, jay, jay\"", "\"ay, jee, jee\"", "\"ee, jee, jee\""]
+        answer: "\"ee, jee, jee\""
+        why: "The letters are e, g and g. G is \"jee\"."
+      - ask: "Nico spells *van* as \"bee, ay, en\". Which name should he change?"
+        level: hard
+        choices: ["\"en\" to \"em\"", "\"bee\" to \"vee\"", "\"ay\" to \"ee\""]
+        answer: "\"bee\" to \"vee\""
+        why: "The first letter of van is v, and its name is \"vee\"."
+      - ask: "Which word has the letter with the name **\"kyoo\"**?"
+        level: hard
+        choices: ["kite", "quiz", "cute"]
+        answer: "quiz"
+        why: "\"Kyoo\" is q, and only quiz has a q."
+      - ask: "In which word do **all** the letter names end with \"ee\"?"
+        level: hard
+        choices: ["bed", "ham", "sun"]
+        answer: "bed"
+        why: "In bed, b is \"bee\", e is \"ee\" and d is \"dee\"."

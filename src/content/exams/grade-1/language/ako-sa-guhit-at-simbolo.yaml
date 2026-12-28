@@ -1,0 +1,184 @@
+plan: ako-sa-guhit-at-simbolo
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mukha at nararamdaman"
+    questions:
+      - ask: "Ano ang sinasabi ng 😢?"
+        level: easy
+        choices: ["Masaya ako.", "Malungkot ako.", "Inaantok ako."]
+        answer: "Malungkot ako."
+        why: "May luha ang mukha."
+      - ask: "Ano ang sinasabi ng 😡?"
+        level: easy
+        choices: ["Inaantok ako.", "Galit ako.", "Masaya ako."]
+        answer: "Galit ako."
+        why: "Nakakunot ang noo at nakasimangot ang bibig."
+      - ask: "Aling mukha ang **masaya**?"
+        level: easy
+        choices: ["😢", "😡", "😀"]
+        answer: "😀"
+        why: "Nakangiti ang masayang mukha."
+      - ask: "Aling mukha ang **inaantok**?"
+        level: easy
+        choices: ["😴", "😨", "😀"]
+        answer: "😴"
+        why: "Nakapikit ang inaantok na mukha."
+      - ask: "Aling mukha ang **takot**?"
+        level: easy
+        choices: ["😀", "😨", "😴"]
+        answer: "😨"
+        why: "Malaki ang mata ng takot na mukha."
+      - ask: "Dumating ang lola ni Aya, at napatalon siya sa tuwa. Aling mukha ang iguguhit niya?"
+        level: hard
+        choices: ["😀", "😴", "😢"]
+        answer: "😀"
+        why: "Masaya si Aya dahil dumating ang lola niya."
+      - ask: "Nawala ang laruan ni Ben, at umiyak siya. Aling mukha ang iguguhit niya?"
+        level: hard
+        choices: ["😴", "😀", "😢"]
+        answer: "😢"
+        why: "Malungkot si Ben dahil nawala ang laruan niya."
+      - ask: "Naghihikab si Omar, at gusto na niyang mahiga. Aling mukha ang iguguhit niya?"
+        level: hard
+        choices: ["😡", "😨", "😴"]
+        answer: "😴"
+        why: "Inaantok na si Omar."
+      - ask: "Kanina, umiiyak si Lea. Ngayon, tumatawa na siya. Alin ang tamang pagkakasunod?"
+        level: hard
+        choices: ["😢 at saka 😀", "😴 at saka 😡", "😀 at saka 😢"]
+        answer: "😢 at saka 😀"
+        why: "Malungkot muna siya, saka naging masaya."
+      - ask: "Gumuhit si Mina ng 😀, pero sabi niya, \"Natatakot ako sa kulog.\" Ano ang dapat niyang iguhit?"
+        level: hard
+        choices: ["😴", "😨", "😀"]
+        answer: "😨"
+        why: "Takot ang nararamdaman niya, hindi saya."
+  - name: "Guhit at gusto"
+    questions:
+      - ask: |
+          ```picture
+          count ball 1
+          ```
+
+          Ito ang iginuhit ni Omar. Ano ang gusto niya?
+        level: easy
+        choices: ["isda", "payong", "bola"]
+        answer: "bola"
+        why: "Bola ang nasa guhit."
+      - ask: |
+          ```picture
+          count star 1
+          ```
+
+          Ito ang iginuhit ni Lea. Ano ang gusto niya?
+        level: easy
+        choices: ["mangga", "bituin", "bahay"]
+        answer: "bituin"
+        why: "Bituin ang nasa guhit."
+      - ask: "Gusto ni Ben ng saging. Ano ang iguguhit niya?"
+        level: easy
+        choices: ["sapatos", "saging", "ulap"]
+        answer: "saging"
+        why: "Iguguhit niya ang gusto niya."
+      - ask: "Mahilig kumanta si Aya. Ano ang magandang iguhit niya?"
+        level: easy
+        choices: ["batang natutulog", "batang kumakain", "batang kumakanta"]
+        answer: "batang kumakanta"
+        why: "Ipinakikita nito ang hilig niya."
+      - ask: "Gustong ipakita ni Mina ang pamilya niya. Ano ang iguguhit niya?"
+        level: easy
+        choices: ["ang mga kasama niya sa bahay", "isang bato", "isang ulap"]
+        answer: "ang mga kasama niya sa bahay"
+        why: "Ang mga kasama niya sa bahay ang pamilya niya."
+      - ask: |
+          ```picture
+          words fish sun
+          ```
+
+          Ito ang iginuhit ni Omar tungkol sa sarili niya. Alin ang malamang na gusto niya?
+        level: hard
+        choices: ["mangisda kapag maaraw", "magbasa kapag umuulan", "matulog kapag gabi"]
+        answer: "mangisda kapag maaraw"
+        why: "May isda at may araw sa guhit."
+      - ask: |
+          ```picture
+          words tree mango
+          ```
+
+          Ito ang iginuhit ni Lea. Alin ang malamang na sinasabi niya?
+        level: hard
+        choices: ["May puno kami ng mangga.", "May alaga kaming pusa.", "May bago akong bola."]
+        answer: "May puno kami ng mangga."
+        why: "May puno at may mangga sa guhit."
+      - ask: "Gustong sabihin ni Ben: \"Mahilig ako sa bola, at masaya ako.\" Ano ang iguguhit niya?"
+        level: hard
+        choices: ["isda at 😀", "bola at 😢", "bola at 😀"]
+        answer: "bola at 😀"
+        why: "Bola ang hilig niya, at 😀 ang masaya."
+      - ask: "Hinulaan ni Aya na ulan ang guhit ni Omar. Pero buhangin pala! Ano ang magandang gawin ni Omar?"
+        level: hard
+        choices: ["huwag nang gumuhit", "dagdagan ang guhit para mas malinaw", "punitin ang papel ni Aya"]
+        answer: "dagdagan ang guhit para mas malinaw"
+        why: "Mas madaling maintindihan ang guhit kapag dinagdagan."
+      - ask: "Gustong ipakita ni Mina na **kaya niyang** magdilig ng halaman. Aling guhit ang pinakamalinaw?"
+        level: hard
+        choices: ["isang halaman lang", "siya na may hawak na pandilig sa tabi ng halaman", "siya na natutulog"]
+        answer: "siya na may hawak na pandilig sa tabi ng halaman"
+        why: "Makikita sa guhit kung sino siya at kung ano ang ginagawa niya."
+  - name: "Mga simbolo"
+    questions:
+      - ask: "Ano ang ibig sabihin ng ❤️?"
+        level: easy
+        choices: ["ayaw ko", "inaantok ako", "gustong-gusto ko"]
+        answer: "gustong-gusto ko"
+        why: "Ang puso ay tanda ng pagmamahal."
+      - ask: "Ano ang ibig sabihin ng ❌?"
+        level: easy
+        choices: ["salamat", "hindi", "oo"]
+        answer: "hindi"
+        why: "Ang ekis ay tanda ng hindi o ayaw."
+      - ask: "Ano ang ibig sabihin ng ✔️?"
+        level: easy
+        choices: ["oo, o tama", "hindi", "takot ako"]
+        answer: "oo, o tama"
+        why: "Ang tsek ay tanda ng oo o tama."
+      - ask: "Gustong sabihin ni Lea na mahal niya ang nanay niya. Aling simbolo ang bagay?"
+        level: easy
+        choices: ["😴", "❌", "❤️"]
+        answer: "❤️"
+        why: "Puso ang tanda ng pagmamahal."
+      - ask: "Ayaw ni Omar ng ampalaya. Aling simbolo ang ilalagay niya sa tabi nito?"
+        level: easy
+        choices: ["✔️", "❤️", "❌"]
+        answer: "❌"
+        why: "Ekis ang tanda ng ayaw."
+      - ask: "❤️ at guhit ng aso. Ano ang sinasabi nito?"
+        level: hard
+        choices: ["Tulog ang aso.", "Mahal ko ang aso ko.", "Ayaw ko ng aso."]
+        answer: "Mahal ko ang aso ko."
+        why: "Puso ang tanda ng pagmamahal, at aso ang nasa guhit."
+      - ask: "❌ at guhit ng gatas. ❤️ at guhit ng tubig. Ano ang gustong inumin ng bata?"
+        level: hard
+        choices: ["tubig", "gatas", "tubig at gatas"]
+        answer: "tubig"
+        why: "May puso ang tubig. May ekis ang gatas."
+      - ask: "Gumuhit si Ben ng tatlong tuldok sa ilalim ng ulap. Ano ang malamang na ibig sabihin nito?"
+        level: hard
+        choices: ["gabi na", "mainit ang araw", "umuulan"]
+        answer: "umuulan"
+        why: "Parang patak ng ulan ang mga tuldok sa ilalim ng ulap."
+      - ask: "Gumawa si Aya ng sariling simbolo. Hindi ito maintindihan ni Omar. Ano ang magandang gawin ni Aya?"
+        level: hard
+        choices: ["sabihin kung ano ang ibig sabihin nito", "magalit kay Omar", "itago ang papel"]
+        answer: "sabihin kung ano ang ibig sabihin nito"
+        why: "Siya ang gumawa ng simbolo, kaya siya ang makapagsasabi."
+      - ask: "Tanong: \"Marunong ka bang lumangoy?\" Sagot ni Lea: ❌. \"Gusto mo bang matuto?\" Sagot niya: ✔️. Ano ang totoo kay Lea?"
+        level: hard
+        choices: ["Gusto niyang matutong lumangoy.", "Ayaw niyang matuto.", "Marunong na siyang lumangoy."]
+        answer: "Gusto niyang matutong lumangoy."
+        why: "Hindi pa siya marunong, pero oo, gusto niyang matuto."

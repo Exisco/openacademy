@@ -1,0 +1,164 @@
+plan: 12-and-24-hour-clocks
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "The 12-hour clock"
+    questions:
+      - ask: "How many times a day does each hour come on the 12-hour clock?"
+        level: easy
+        choices: ["1", "12", "2"]
+        answer: "2"
+        why: "The 12-hour clock goes around 2 times a day."
+      - ask: "What do we write after a time in the **morning** on the 12-hour clock?"
+        level: easy
+        choices: ["00", "p.m.", "a.m."]
+        answer: "a.m."
+        why: "The hours from midnight until just before noon are a.m."
+      - ask: "What is the largest hour on the 12-hour clock?"
+        level: easy
+        choices: ["11", "23", "12"]
+        answer: "12"
+        why: "After 12, the 12-hour clock goes on to 1."
+      - ask: "Which part of the day is **p.m.**?"
+        level: easy
+        choices: ["only the night", "from midnight until just before noon", "from noon until just before midnight"]
+        answer: "from noon until just before midnight"
+        why: "The second 12 hours of the day are p.m."
+      - ask: "How many hours are in the a.m. part of a day?"
+        level: easy
+        choices: ["12", "24", "6"]
+        answer: "12"
+        why: "24 ÷ 2 = 12"
+      - ask: "\"The show starts at 7:00.\" What is missing from this 12-hour time?"
+        level: hard
+        choices: ["a zero in front", "the seconds", "a.m. or p.m."]
+        answer: "a.m. or p.m."
+        why: "7:00 comes twice a day, so we need to know which one it is."
+      - ask: "It is 11:59 a.m. One minute later, what is true?"
+        level: hard
+        choices: ["It is still a.m.", "It is midnight, and a.m. begins.", "It is noon, and p.m. begins."]
+        answer: "It is noon, and p.m. begins."
+        why: "Noon comes after 11:59 a.m., and the p.m. hours begin at noon."
+      - ask: "From midnight, a 12-hour clock with hands goes around once. What time is it then?"
+        level: hard
+        choices: ["noon", "midnight again", "6:00 in the evening"]
+        answer: "noon"
+        why: "One time around is 12 hours, and 12 hours after midnight is noon."
+      - ask: "How many times does the hour hand go around in **3 days**?"
+        level: hard
+        choices: ["6", "72", "3"]
+        answer: "6"
+        why: "It goes around 2 times a day. 2 × 3 = 6"
+      - ask: "Which of these comes **last** in the same day?"
+        level: hard
+        choices: ["12:00 noon", "11:00 a.m.", "9:00 p.m."]
+        answer: "9:00 p.m."
+        why: "The p.m. hours after noon come last. 9:00 p.m. is 9 hours after noon."
+  - name: "The 24-hour clock"
+    questions:
+      - ask: "What is midnight, the start of the day, on the 24-hour clock?"
+        level: easy
+        choices: ["00:00", "01:00", "12:00"]
+        answer: "00:00"
+        why: "The 24-hour clock starts counting from 00:00."
+      - ask: "How many times a day does each hour come on the 24-hour clock?"
+        level: easy
+        choices: ["24", "1", "2"]
+        answer: "1"
+        why: "It counts every hour of the day once."
+      - ask: "What is the largest hour on the 24-hour clock?"
+        level: easy
+        choices: ["12", "23", "59"]
+        answer: "23"
+        why: "The hours go from 00 to 23."
+      - ask: "What is **noon** on the 24-hour clock?"
+        level: easy
+        choices: ["00:00", "12:00", "24:12"]
+        answer: "12:00"
+        why: "12 hours have passed since midnight."
+      - ask: "How many digits do we write for the hour on the 24-hour clock?"
+        level: easy
+        choices: ["1", "2", "4"]
+        answer: "2"
+        why: "We write two digits, as in 07:05."
+      - ask: "One minute after 23:59, what does the 24-hour clock show?"
+        level: hard
+        choices: ["00:00", "12:00", "24:01"]
+        answer: "00:00"
+        why: "A new day begins, so the count goes back to 00:00."
+      - ask: "Which one **can't** be a time on the 24-hour clock?"
+        level: hard
+        choices: ["25:10", "00:30", "20:59"]
+        answer: "25:10"
+        why: "The hours stop at 23."
+      - ask: "Which one **can't** be a time on the 24-hour clock?"
+        level: hard
+        choices: ["16:75", "23:05", "09:59"]
+        answer: "16:75"
+        why: "The minutes stop at 59."
+      - ask: "A clock shows 05:00. How many hours have passed since the day began?"
+        level: hard
+        choices: ["12", "5", "17"]
+        answer: "5"
+        why: "The day begins at 00:00, and 5 hours later it is 05:00."
+      - ask: "Put these in order, from the start of the day: 13:20, 00:50, 09:05."
+        level: hard
+        choices: ["00:50, 09:05, 13:20", "09:05, 13:20, 00:50", "13:20, 09:05, 00:50"]
+        answer: "00:50, 09:05, 13:20"
+        why: "Compare the hours: 00, 09, 13."
+  - name: "Compare the two clocks"
+    questions:
+      - ask: "Which time uses the **24-hour** clock?"
+        level: easy
+        choices: ["8:30 a.m.", "18:30", "6:30 p.m."]
+        answer: "18:30"
+        why: "The hour 18 is more than 12, and there is no a.m. or p.m."
+      - ask: "Which time uses the **12-hour** clock?"
+        level: easy
+        choices: ["22:15", "10:15 p.m.", "00:15"]
+        answer: "10:15 p.m."
+        why: "It has p.m. after it."
+      - ask: "Which clock needs a.m. or p.m.?"
+        level: easy
+        choices: ["the 12-hour clock", "both clocks", "the 24-hour clock"]
+        answer: "the 12-hour clock"
+        why: "Its hours come twice a day, so we must say which one."
+      - ask: "What is the **same** on both clocks?"
+        level: easy
+        choices: ["the way we write midnight", "the largest hour", "the minutes, from 00 to 59"]
+        answer: "the minutes, from 00 to 59"
+        why: "Minutes work the same way on both clocks."
+      - ask: "Why do many hospitals use the 24-hour clock?"
+        level: easy
+        choices: ["Its days are longer.", "It has no minutes.", "Nobody mixes up morning and evening."]
+        answer: "Nobody mixes up morning and evening."
+        why: "Each hour comes only once a day."
+      - ask: "A nurse reads \"Give the medicine at 08:00\" on a 24-hour chart. When is that?"
+        level: hard
+        choices: ["only in the evening", "only in the morning", "in the morning and in the evening"]
+        answer: "only in the morning"
+        why: "On the 24-hour clock, 08 comes once, in the morning."
+      - ask: "Sam writes \"19:00 p.m.\" on a poster. What should he fix?"
+        level: hard
+        choices: ["Take away \"p.m.\"", "Change \"p.m.\" to \"a.m.\"", "Add another zero"]
+        answer: "Take away \"p.m.\""
+        why: "19:00 is a 24-hour time, so it needs no a.m. or p.m."
+      - ask: "Three signs say 14:00, 2:00 p.m. and 2:00. Which one is **not** clear?"
+        level: hard
+        choices: ["2:00 p.m.", "14:00", "2:00"]
+        answer: "2:00"
+        why: "2:00 alone can be in the morning or in the afternoon."
+      - ask: "Which sentence is true?"
+        level: hard
+        choices: ["The 12-hour clock starts its day at noon.", "The 24-hour clock counts a day once, and the 12-hour clock counts it in two halves.", "The 24-hour clock has longer hours."]
+        answer: "The 24-hour clock counts a day once, and the 12-hour clock counts it in two halves."
+        why: "An hour is 60 minutes on both clocks. Only the way of counting is different."
+      - ask: "It is one minute before midnight. What do a 12-hour clock and a 24-hour clock show?"
+        level: hard
+        choices: ["12:59 p.m. and 24:59", "11:59 p.m. and 23:59", "11:59 a.m. and 11:59"]
+        answer: "11:59 p.m. and 23:59"
+        why: "The last minute of the day is 11:59 p.m., or 23:59."

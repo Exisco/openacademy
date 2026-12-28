@@ -1,0 +1,169 @@
+plan: ligtas-na-paggamit-ng-search-engine
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+bonus:
+  ask: "Nagbigay ang AI ng sagot tungkol sa mga ibon. Ano ang mabuting gawin bago ito gamitin sa takdang-aralin?"
+  choices: ["Huwag pansinin, dahil laging mali ang AI.", "Suriin ito sa aklat o sa mapagkakatiwalaang website.", "Gamitin agad, dahil hindi nagkakamali ang AI."]
+  answer: "Suriin ito sa aklat o sa mapagkakatiwalaang website."
+  why: "Puwedeng tama o mali ang AI, kaya sinusuri ito tulad ng ibang sagot."
+concepts:
+  - name: "Maghanap nang malinaw"
+    questions:
+      - ask: "Ano ang **keyword**?"
+        level: easy
+        choices: ["lihim na password", "pangalan ng computer", "mahalagang salita tungkol sa hinahanap"]
+        answer: "mahalagang salita tungkol sa hinahanap"
+        why: "Ito ang tina-type sa search box para makita ang impormasyon."
+      - ask: "Gustong malaman ni Mia kung paano magtanim ng pechay. Alin ang pinakamalinaw na keyword?"
+        level: easy
+        choices: ["paano magtanim ng pechay", "gulay", "berde"]
+        answer: "paano magtanim ng pechay"
+        why: "Tiyak ito sa gusto niyang malaman."
+      - ask: "Ano ang dapat gawin bago gumamit ng search engine?"
+        level: easy
+        choices: ["isara ang mga bintana", "magpaalam sa nakatatanda", "ibigay ang password sa kaibigan"]
+        answer: "magpaalam sa nakatatanda"
+        why: "Mas ligtas kapag may gabay."
+      - ask: "Ano ang makikita sa **pamagat** ng resulta?"
+        level: easy
+        choices: ["kung gaano kabilis ang internet", "kung tungkol saan ang pahina", "kung sino ang kapitbahay mo"]
+        answer: "kung tungkol saan ang pahina"
+        why: "Sinasabi ng pamagat ang paksa."
+      - ask: "Ano ang ibig sabihin ng **Sponsored** sa resulta?"
+        level: easy
+        choices: ["pinakatamang sagot", "gawa ng guro", "bayad na patalastas"]
+        answer: "bayad na patalastas"
+        why: "May nagbayad para lumabas ito."
+      - ask: "Naghanap si Omar ng \"Rizal\". Lumabas ang lalawigan, ang bayani at isang parke. Gusto niyang malaman ang kabataan ng bayani. Ano ang idadagdag niya?"
+        level: hard
+        choices: ["magandang parke", "José Rizal noong bata", "Rizal Rizal"]
+        answer: "José Rizal noong bata"
+        why: "Tinutukoy nito kung aling Rizal at kung anong bahagi ng buhay niya."
+      - ask: "Alin ang bubuksan mo para sa ulat tungkol sa **mga planeta**?"
+        level: hard
+        choices: ["\"Ang Walong Planeta: Gabay sa Agham\"", "\"Planeta Karaoke, Bukas Gabi-gabi\"", "\"Sponsored: Bumili ng Laruang Planeta\""]
+        answer: "\"Ang Walong Planeta: Gabay sa Agham\""
+        why: "Tungkol ito sa paksa, at hindi ito nagbebenta."
+      - ask: "Walang lumabas na bagay na resulta kay Lea. Ano ang mabuting **susunod** na hakbang?"
+        level: hard
+        choices: ["Buksan ang lahat ng patalastas.", "Baguhin ang keyword at gawing mas tiyak.", "I-type ang kaniyang tirahan."]
+        answer: "Baguhin ang keyword at gawing mas tiyak."
+        why: "Mas mahusay na keyword ang nagbibigay ng mas bagay na resulta."
+      - ask: "Alin ang makatutulong para malaman kung **kaninong** website ang isang resulta?"
+        level: hard
+        choices: ["ang address nito", "ang kulay ng letra", "ang puwesto nito sa pahina"]
+        answer: "ang address nito"
+        why: "Makikita sa address ang pangalan ng website, tulad ng nagtatapos sa .gov.ph."
+      - ask: "Una sa listahan ang isang resulta. Tiyak bang ito ang pinakamabuting sagot?"
+        level: hard
+        choices: ["Oo, lalo na kung may nakasulat na Ad.", "Hindi. Basahin muna ang pamagat, address at paglalarawan.", "Oo. Laging tama ang una."]
+        answer: "Hindi. Basahin muna ang pamagat, address at paglalarawan."
+        why: "Puwedeng patalastas o hindi bagay ang nasa unahan."
+  - name: "Suriin ang impormasyon"
+    questions:
+      - ask: "Totoo ba ang lahat ng nasa internet?"
+        level: easy
+        choices: ["Oo, kung may larawan.", "Oo, dahil nakasulat ito.", "Hindi, kaya kailangan itong suriin."]
+        answer: "Hindi, kaya kailangan itong suriin."
+        why: "Kahit sino ay puwedeng maglagay ng impormasyon."
+      - ask: "Alin ang pinakamapagkakatiwalaan tungkol sa **bagyo**?"
+        level: easy
+        choices: ["post ng hindi kilala", "PAGASA", "tindahan ng payong"]
+        answer: "PAGASA"
+        why: "PAGASA ang ahensiyang nagbabantay sa panahon."
+      - ask: "Ano ang mabuting itanong tungkol sa sumulat?"
+        level: easy
+        choices: ["\"Maganda ba ang buhok niya?\"", "\"Mabilis ba siyang tumakbo?\"", "\"Eksperto ba siya sa paksa?\""]
+        answer: "\"Eksperto ba siya sa paksa?\""
+        why: "Mas maaasahan ang may alam sa paksa."
+      - ask: "Bakit tinitingnan ang **petsa** ng pahina?"
+        level: easy
+        choices: ["para malaman ang kaarawan ng kaibigan", "para mabilang ang mga letra", "para malaman kung bago pa ang impormasyon"]
+        answer: "para malaman kung bago pa ang impormasyon"
+        why: "May mga impormasyong nagbabago sa paglipas ng panahon."
+      - ask: "Ilang mapagkakatiwalaang sanggunian ang mabuting paghambingin?"
+        level: easy
+        choices: ["wala", "isa lang, kahit alin", "dalawa o higit pa"]
+        answer: "dalawa o higit pa"
+        why: "Mas nakatitiyak tayo kapag magkakatugma ang mga ito."
+      - ask: "Sabi ng isang website, 5 ang pulo sa isang lugar. Sabi ng isa pa, 8. Ano ang gagawin mo?"
+        level: hard
+        choices: ["Pagsamahin ang 5 at 8.", "Tumingin sa ikatlong mapagkakatiwalaang sanggunian.", "Piliin ang mas maliit na bilang."]
+        answer: "Tumingin sa ikatlong mapagkakatiwalaang sanggunian."
+        why: "Kailangan pang suriin kapag magkaiba ang sagot."
+      - ask: "Kailangan ni Jun ang bilang ng tao sa Pilipinas **ngayon**. Alin ang pinakamabuti?"
+        level: hard
+        choices: ["pinakahuling ulat ng ahensiya ng pamahalaan", "ulat na isinulat 30 taon na ang nakalipas", "hula ng isang blogger"]
+        answer: "pinakahuling ulat ng ahensiya ng pamahalaan"
+        why: "Nagbabago ang bilang ng tao, kaya kailangan ang bago at mapagkakatiwalaan."
+      - ask: "\"Nakagagamot ng lahat ng sakit ang tsaang ito!\" sabi ng website na nagtitinda ng tsaa. Bakit dapat magduda?"
+        level: hard
+        choices: ["Mainit ang tsaa.", "Masyadong maikli ang pangungusap.", "Gusto nitong magbenta, at walang gamot sa lahat ng sakit."]
+        answer: "Gusto nitong magbenta, at walang gamot sa lahat ng sakit."
+        why: "Tingnan kung ano ang gusto ng gumawa ng website."
+      - ask: "Aling dalawang sanggunian ang magandang paghambingin tungkol sa **agila**?"
+        level: hard
+        choices: ["post ng hindi kilala at isang biro", "dalawang patalastas ng laruan", "website ng museo at aklat sa agham"]
+        answer: "website ng museo at aklat sa agham"
+        why: "Parehong mapagkakatiwalaan ang museo at ang aklat sa agham."
+      - ask: "Ipinasa ng kaibigan ni Mia ang isang nakagugulat na balita. Ano ang mabuting gawin **bago** ito ibahagi?"
+        level: hard
+        choices: ["Dagdagan ito para mas nakagugulat.", "Hanapin kung may ganito ring ulat sa mapagkakatiwalaang website.", "Ibahagi agad para mauna."]
+        answer: "Hanapin kung may ganito ring ulat sa mapagkakatiwalaang website."
+        why: "Sinusuri muna ang balita para hindi kumalat ang mali."
+  - name: "Ligtas at responsable"
+    questions:
+      - ask: "Alin ang **hindi** dapat i-type sa search box?"
+        level: easy
+        choices: ["paano magtupi ng papel", "password", "pangalan ng isang planeta"]
+        answer: "password"
+        why: "Lihim ang password."
+      - ask: "May lumabas na nakakatakot na larawan. Ano ang gagawin?"
+        level: easy
+        choices: ["Isara ito at sabihin sa nakatatanda.", "Itago ito at huwag magsabi.", "Ipasa ito sa mga kaibigan."]
+        answer: "Isara ito at sabihin sa nakatatanda."
+        why: "Matutulungan ka ng nakatatanda, at hindi mo ito kasalanan."
+      - ask: "\"Nanalo ka ng cellphone! Pindutin dito!\" Ano ang gagawin?"
+        level: easy
+        choices: ["Ibigay ang tirahan.", "Pindutin agad.", "Huwag pindutin."]
+        answer: "Huwag pindutin."
+        why: "Madalas na panloloko ang ganitong mensahe."
+      - ask: "Paano isusulat ang nakuhang impormasyon sa takdang-aralin?"
+        level: easy
+        choices: ["kopyahin ang buong pahina", "burahin ang pangalan ng sumulat", "sa sariling salita, at binabanggit ang pinagkunan"]
+        answer: "sa sariling salita, at binabanggit ang pinagkunan"
+        why: "Iginagalang nito ang gawa ng iba."
+      - ask: "Sino ang mabuting kasama kapag naghahanap sa internet?"
+        level: easy
+        choices: ["nakatatandang pinagkakatiwalaan", "wala, dapat lihim", "taong nakilala lang sa internet"]
+        answer: "nakatatandang pinagkakatiwalaan"
+        why: "Makagagabay siya kung may problema."
+      - ask: "Humihingi ang isang website ng pangalan, paaralan at tirahan ni Lea bago ipakita ang sagot. Ano ang gagawin niya?"
+        level: hard
+        choices: ["Umalis sa website at sabihin sa nakatatanda.", "Ibigay ang impormasyon ng kaibigan niya.", "Ibigay lang ang paaralan."]
+        answer: "Umalis sa website at sabihin sa nakatatanda."
+        why: "Pribado ang mga ito, at pribado rin ang impormasyon ng kaibigan."
+      - ask: "Alin ang **responsableng** paggamit?"
+        level: hard
+        choices: ["\"Ayon sa PAGASA, may paparating na bagyo.\"", "\"Totoo ito, dahil nabasa ko lang sa kung saan.\"", "\"Ako ang gumawa nito,\" kahit kinopya."]
+        answer: "\"Ayon sa PAGASA, may paparating na bagyo.\""
+        why: "Binabanggit nito kung saan galing ang impormasyon."
+      - ask: "Gumamit si Jun ng larawan mula sa internet sa kaniyang ulat. Ano ang dapat niyang isama?"
+        level: hard
+        choices: ["kung saan niya nakuha ang larawan", "ang password niya", "pangalan niya bilang kumuha ng larawan"]
+        answer: "kung saan niya nakuha ang larawan"
+        why: "Kinikilala nito ang tunay na gumawa."
+      - ask: "Napindot ni Omar ang isang patalastas, at may nagsimulang ma-download. Ano ang **unang** mabuting gawin?"
+        level: hard
+        choices: ["Tumigil at tawagin agad ang nakatatanda.", "Itago ang nangyari.", "Buksan ang na-download para makita."]
+        answer: "Tumigil at tawagin agad ang nakatatanda."
+        why: "Huwag buksan ang file. Matutulungan siya ng nakatatanda."
+      - ask: "Aling hanay ng mga hakbang ang ligtas at responsable?"
+        level: hard
+        choices: ["ibigay ang tirahan, maghanap, kopyahin", "magpaalam, maghanap, suriin, banggitin ang pinagkunan", "maghanap nang lihim, kopyahin, ipasa"]
+        answer: "magpaalam, maghanap, suriin, banggitin ang pinagkunan"
+        why: "May pahintulot, pagsusuri at pagkilala sa pinagkunan ang ligtas na paraan."

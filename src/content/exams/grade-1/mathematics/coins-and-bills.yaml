@@ -1,0 +1,239 @@
+plan: coins-and-bills
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the coin"
+    questions:
+      - ask: |
+          ```picture
+          coins 1
+          ```
+
+          Which coin is this?
+        level: easy
+        choices: ["5 pesos", "10 pesos", "1 peso"]
+        answer: "1 peso"
+        why: "The number on the coin is 1."
+      - ask: |
+          ```picture
+          coins 5
+          ```
+
+          Which coin is this?
+        level: easy
+        choices: ["1 peso", "20 pesos", "5 pesos"]
+        answer: "5 pesos"
+        why: "The number on the coin is 5."
+      - ask: |
+          ```picture
+          coins 10
+          ```
+
+          Which coin is this?
+        level: easy
+        choices: ["10 pesos", "1 peso", "5 pesos"]
+        answer: "10 pesos"
+        why: "The number on the coin is 10."
+      - ask: |
+          ```picture
+          coins 20
+          ```
+
+          Which coin is this?
+        level: easy
+        choices: ["20 pesos", "10 pesos", "5 pesos"]
+        answer: "20 pesos"
+        why: "The number on the coin is 20."
+      - ask: "What do you look for to know how much a coin is?"
+        level: easy
+        choices: ["the number", "the sound", "the dirt on it"]
+        answer: "the number"
+        why: "The number tells how much it is."
+      - ask: |
+          ```picture
+          coins 5 1 10
+          ```
+
+          Which coin is in the **middle**?
+        level: hard
+        choices: ["10 pesos", "1 peso", "5 pesos"]
+        answer: "1 peso"
+        why: "The coins are 5, 1 and 10. The 1 is in the middle."
+      - ask: |
+          ```picture
+          coins 20 5 10 1
+          ```
+
+          Which coin is **not** here?
+        level: hard
+        choices: ["50 pesos", "20 pesos", "5 pesos"]
+        answer: "50 pesos"
+        why: "The coins are 20, 5, 10 and 1. Also, 50 pesos is a bill."
+      - ask: |
+          ```picture
+          coins 10 1 10
+          ```
+
+          How many **10-peso** coins are there?
+        level: hard
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "The first and the last coins are 10 pesos."
+      - ask: |
+          ```picture
+          coins 5 20 1
+          ```
+
+          Omar takes the coin with the **biggest** number. Which one is it?
+        level: hard
+        choices: ["1 peso", "5 pesos", "20 pesos"]
+        answer: "20 pesos"
+        why: "20 is bigger than 5 and 1."
+      - ask: |
+          ```picture
+          coins 1 10 5
+          ```
+
+          Mila takes the coin with the **smallest** number. Which one is it?
+        level: hard
+        choices: ["10 pesos", "1 peso", "5 pesos"]
+        answer: "1 peso"
+        why: "1 is smaller than 5 and 10."
+  - name: "Name the bill"
+    questions:
+      - ask: |
+          ```picture
+          boxes ₱20
+          ```
+
+          Which bill is this?
+        level: easy
+        choices: ["100 pesos", "20 pesos", "50 pesos"]
+        answer: "20 pesos"
+        why: "The number on the bill is 20."
+      - ask: |
+          ```picture
+          boxes ₱100
+          ```
+
+          Which bill is this?
+        level: easy
+        choices: ["100 pesos", "20 pesos", "50 pesos"]
+        answer: "100 pesos"
+        why: "The number on the bill is 100."
+      - ask: "Which bill is **red**?"
+        level: easy
+        choices: ["the 20-peso bill", "the 50-peso bill", "the 100-peso bill"]
+        answer: "the 50-peso bill"
+        why: "The 50-peso bill is red."
+      - ask: "Which bill is **violet**?"
+        level: easy
+        choices: ["the 100-peso bill", "the 50-peso bill", "the 20-peso bill"]
+        answer: "the 100-peso bill"
+        why: "The 100-peso bill is violet."
+      - ask: "What shape is a bill?"
+        level: easy
+        choices: ["a triangle", "a circle", "a rectangle"]
+        answer: "a rectangle"
+        why: "A bill has 4 sides, 2 long and 2 short."
+      - ask: |
+          ```picture
+          boxes ₱100-₱20-₱50
+          ```
+
+          Which bill is **first**?
+        level: hard
+        choices: ["20 pesos", "50 pesos", "100 pesos"]
+        answer: "100 pesos"
+        why: "The bills are 100, 20 and 50. The 100 is first."
+      - ask: |
+          ```picture
+          boxes ₱50-₱100-₱50
+          ```
+
+          How many **50-peso** bills are there?
+        level: hard
+        choices: ["1", "2", "3"]
+        answer: "2"
+        why: "The first and the last bills are 50 pesos."
+      - ask: "Which money can be a coin **or** a bill?"
+        level: hard
+        choices: ["5 pesos", "20 pesos", "100 pesos"]
+        answer: "20 pesos"
+        why: "There is a 20-peso coin and a 20-peso bill."
+      - ask: "Nanay has an orange bill and a red bill. Which bills does she have?"
+        level: hard
+        choices: ["50 pesos and 100 pesos", "20 pesos and 50 pesos", "20 pesos and 100 pesos"]
+        answer: "20 pesos and 50 pesos"
+        why: "The orange one is 20. The red one is 50."
+      - ask: "Which group has **only** money that comes as bills?"
+        level: hard
+        choices: ["₱1 and ₱100", "₱50 and ₱100", "₱5 and ₱50"]
+        answer: "₱50 and ₱100"
+        why: "₱1 and ₱5 are coins."
+  - name: "Write it with ₱"
+    questions:
+      - ask: "How do we write **five pesos**?"
+        level: easy
+        choices: ["₱1", "₱50", "₱5"]
+        answer: "₱5"
+        why: "Write ₱, then 5."
+      - ask: "How do we write **fifty pesos**?"
+        level: easy
+        choices: ["₱50", "₱5", "₱20"]
+        answer: "₱50"
+        why: "Write ₱, then 50."
+      - ask: "How do we write **twenty pesos**?"
+        level: easy
+        choices: ["₱50", "₱10", "₱20"]
+        answer: "₱20"
+        why: "Write ₱, then 20."
+      - ask: "How do we read **₱10**?"
+        level: easy
+        choices: ["ten pesos", "one hundred pesos", "one peso"]
+        answer: "ten pesos"
+        why: "The number is 10."
+      - ask: "How do we read **₱100**?"
+        level: easy
+        choices: ["one peso", "one hundred pesos", "ten pesos"]
+        answer: "one hundred pesos"
+        why: "The number is 100."
+      - ask: "Which one is written the right way?"
+        level: hard
+        choices: ["2₱0", "20₱", "₱20"]
+        answer: "₱20"
+        why: "The ₱ goes before the whole number."
+      - ask: |
+          ```picture
+          coins 1
+          ```
+
+          Ben writes **₱10** for this coin. What should he write?
+        level: hard
+        choices: ["₱1", "₱5", "₱11"]
+        answer: "₱1"
+        why: "The number on the coin is 1, with no 0."
+      - ask: |
+          ```picture
+          boxes ₱100
+          ```
+
+          Tala writes **₱10** for this bill. What should she write?
+        level: hard
+        choices: ["₱100", "₱1", "₱50"]
+        answer: "₱100"
+        why: "The number has a 1 and two 0s. It is one hundred."
+      - ask: "Which two mean the **same**?"
+        level: hard
+        choices: ["₱5 and fifty pesos", "₱20 and ten pesos", "₱50 and fifty pesos"]
+        answer: "₱50 and fifty pesos"
+        why: "The number 50 is read as fifty."
+      - ask: "Which pair **matches**?"
+        level: hard
+        choices: ["₱100 and ten pesos", "₱1 and one peso", "₱10 and one hundred pesos"]
+        answer: "₱1 and one peso"
+        why: "1 is read as one, and we say \"peso\" for one."

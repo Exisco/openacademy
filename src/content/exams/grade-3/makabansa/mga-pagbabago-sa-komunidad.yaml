@@ -1,0 +1,164 @@
+plan: mga-pagbabago-sa-komunidad
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Noon at ngayon"
+    questions:
+      - ask: "Alin ang mas karaniwang ilaw **noon**, bago nagkaroon ng kuryente?"
+        level: easy
+        choices: ["gasera", "bombilya", "flashlight"]
+        answer: "gasera"
+        why: "Kailangan ng bombilya ang kuryente. Langis o gaas ang gamit sa gasera."
+      - ask: "Ayon kay Lolo Doy, ano ang daan nila **noon**?"
+        level: easy
+        choices: ["bakal", "lupa at maputik", "sementado"]
+        answer: "lupa at maputik"
+        why: "Sinabi niyang maputik ito kapag umuulan."
+      - ask: "Alin ang mas karaniwan **ngayon** kapag may sasabihin sa malayong kamag-anak?"
+        level: easy
+        choices: ["pagpapadala ng kalapati", "paghihintay ng liham nang ilang linggo", "pagtawag sa cellphone"]
+        answer: "pagtawag sa cellphone"
+        why: "Mabilis nang makausap ang nasa malayo."
+      - ask: "\"Balon ang kunan ng tubig noon. Gripo na ngayon.\" Ano ang nagbago?"
+        level: easy
+        choices: ["ang pangalan ng lugar", "ang mga pista", "ang pinagkukunan ng tubig"]
+        answer: "ang pinagkukunan ng tubig"
+        why: "Balon noon, gripo ngayon."
+      - ask: "Ano ang ibig sabihin ng **pagbabago**?"
+        level: easy
+        choices: ["Naiba ang isang bagay sa dati.", "Pareho pa rin ang lahat.", "Nawala ang buong komunidad."]
+        answer: "Naiba ang isang bagay sa dati."
+        why: "Nagbago ito kung iba na ito kaysa dati."
+      - ask: "\"Lumang simbahan, bagong tulay, pista tuwing Mayo.\" Alin dito ang **pagbabago** sa komunidad?"
+        level: hard
+        choices: ["bagong tulay", "pista tuwing Mayo", "lumang simbahan"]
+        answer: "bagong tulay"
+        why: "Nananatili ang simbahan at pista. Wala noon ang tulay."
+      - ask: "Alin ang tamang pagkakasunod mula **noon** hanggang **ngayon**?"
+        level: hard
+        choices: ["jeep, kalesa, naglalakad", "naglalakad, kalesa, jeep", "kalesa, jeep, naglalakad"]
+        answer: "naglalakad, kalesa, jeep"
+        why: "Una ang paglalakad. Sumunod ang kalesa, bago pa nagkaroon ng jeep."
+      - ask: "Sa lumang larawan, may 5 bahay at malawak na bukid. Sa bagong larawan, may 50 bahay at maliit na bukid. Ano ang masasabi mo?"
+        level: hard
+        choices: ["Lumawak ang bukid.", "Dumami ang bahay at lumiit ang bukid.", "Umalis ang lahat ng tao."]
+        answer: "Dumami ang bahay at lumiit ang bukid."
+        why: "Mula 5, naging 50 ang mga bahay."
+      - ask: "Gusto ni Mina na malaman ang hitsura ng kanilang lugar 50 taon na ang nakalipas. Sino ang pinakamabuting tanungin?"
+        level: hard
+        choices: ["ang bagong lipat na kapitbahay", "ang lola na doon na lumaki", "ang sanggol na kapatid"]
+        answer: "ang lola na doon na lumaki"
+        why: "Nakita ng lola ang lugar noon."
+      - ask: "Alin ang nagpapakita ng **parehong** noon at ngayon?"
+        level: hard
+        choices: ["Mahaba ang daan.", "Malinis ang daan.", "Dating sapa ang daan. Sementado na ito."]
+        answer: "Dating sapa ang daan. Sementado na ito."
+        why: "Sinasabi nito ang dati at ang kasalukuyan."
+  - name: "Bakit nagbago?"
+    questions:
+      - ask: "Dumami ang mga bata sa barangay. Ano ang malamang na idagdag?"
+        level: easy
+        choices: ["mga kalesa", "mga silid-aralan", "mga gasera"]
+        answer: "mga silid-aralan"
+        why: "Kailangan ng mas maraming bata ang mas maraming silid."
+      - ask: "Nasira ng malakas na bagyo ang lumang tulay, kaya nagtayo ng bago. Ano ang dahilan ng pagbabago?"
+        level: easy
+        choices: ["bagong laruan", "pista", "nangyari sa kalikasan"]
+        answer: "nangyari sa kalikasan"
+        why: "Bagyo ang dahilan, at bahagi ito ng kalikasan."
+      - ask: "Bakit wala nang gumagamit ng gasera sa maraming bahay?"
+        level: easy
+        choices: ["Bawal na ang ilaw.", "Wala nang gabi.", "Nagkaroon na ng kuryente."]
+        answer: "Nagkaroon na ng kuryente."
+        why: "Kuryente na ang nagbibigay ng ilaw."
+      - ask: "Sino ang maaaring magtulungan para magpagawa ng daan?"
+        level: easy
+        choices: ["mga sanggol", "mga ibon at isda", "mga tao at pamahalaan"]
+        answer: "mga tao at pamahalaan"
+        why: "Nagtutulungan ang mamamayan at pamahalaan."
+      - ask: "Aling salita ang ginagamit para sabihin ang **dahilan**?"
+        level: easy
+        choices: ["dahil", "ngayon", "noon"]
+        answer: "dahil"
+        why: "Halimbawa: \"Nagbago ito dahil dumami ang tao.\""
+      - ask: "\"Dati, tahimik ang lugar. Nagbukas ang isang malaking pabrika. Ngayon, marami nang paupahang bahay.\" Bakit dumami ang paupahan?"
+        level: hard
+        choices: ["Dumating ang mga taong nagtatrabaho sa pabrika.", "Umalis ang lahat ng tao.", "Isinara ang pabrika."]
+        answer: "Dumating ang mga taong nagtatrabaho sa pabrika."
+        why: "Kailangan ng matitirhan ng mga manggagawa."
+      - ask: "Hindi na sa ilog naglalaba ang mga tao. Aling dahilan ang **pinakabagay**?"
+        level: hard
+        choices: ["Mas masarap na ang ulam.", "May bago nang simbahan.", "May gripo na sa mga bahay."]
+        answer: "May gripo na sa mga bahay."
+        why: "May tubig na sa bahay, kaya hindi na kailangang pumunta sa ilog."
+      - ask: "Lumipat sa mas mataas na lugar ang isang sitio. Ano ang malamang na dahilan?"
+        level: hard
+        choices: ["Maganda ang mga bulaklak sa dating lugar.", "Masyadong tahimik ang dating lugar.", "Madalas bumaha sa dating lugar."]
+        answer: "Madalas bumaha sa dating lugar."
+        why: "Mas ligtas sa baha ang mataas na lugar."
+      - ask: "Alin ang **dahilan** at hindi epekto? Pagbabago: *Nagtayo ng mas malaking health center.*"
+        level: hard
+        choices: ["Dumami ang mga taong nagpapagamot.", "Hindi na siksikan ang mga pasyente.", "Mas mabilis nang nagagamot ang mga tao."]
+        answer: "Dumami ang mga taong nagpapagamot."
+        why: "Dumami muna ang nagpapagamot, kaya nagtayo ng mas malaki."
+      - ask: "Alin ang may tamang gamit ng **dahil**?"
+        level: hard
+        choices: ["Nagtayo ng tulay dahil mahirap tumawid sa ilog.", "Mahirap tumawid sa ilog dahil nagtayo ng tulay.", "Nagtayo ng ilog dahil may tulay."]
+        answer: "Nagtayo ng tulay dahil mahirap tumawid sa ilog."
+        why: "Ang hirap sa pagtawid ang dahilan ng pagtatayo ng tulay."
+  - name: "Ano ang epekto?"
+    questions:
+      - ask: "Sementado na ang daan. Ano ang **mabuting** epekto nito?"
+        level: easy
+        choices: ["Mas malayo na ang paaralan.", "Mas maputik ang daan.", "Mas mabilis ang biyahe."]
+        answer: "Mas mabilis ang biyahe."
+        why: "Mas madaling dumaan ang mga sasakyan."
+      - ask: "Dumami ang tao sa barangay. Ano ang **kailangang ingatan**?"
+        level: easy
+        choices: ["mas maraming kaibigan", "mas maraming basura", "mas maraming kalaro"]
+        answer: "mas maraming basura"
+        why: "Mas maraming tao, mas maraming itinatapon."
+      - ask: "Pinutol ang mga puno para sa mga bahay. Ano ang maaaring epekto?"
+        level: easy
+        choices: ["Mas marami ang ibon.", "Mas mainit ang lugar.", "Mas malilim ang daan."]
+        answer: "Mas mainit ang lugar."
+        why: "Nagbibigay ng lilim ang mga puno."
+      - ask: "May bagong aklatan sa bayan. Sino ang natutulungan?"
+        level: easy
+        choices: ["mga isda sa ilog", "mga gustong magbasa at matuto", "wala"]
+        answer: "mga gustong magbasa at matuto"
+        why: "Maraming aklat na puwedeng basahin sa aklatan."
+      - ask: "Aling salita ang ginagamit para sabihin ang **epekto**?"
+        level: easy
+        choices: ["kaya", "dahil", "noon"]
+        answer: "kaya"
+        why: "Halimbawa: \"Sementado ang daan, kaya mabilis ang biyahe.\""
+      - ask: "May bagong pamilihan. May trabaho na ang ilan, pero marami ring sasakyan at ingay. Ano ang masasabi sa epekto?"
+        level: hard
+        choices: ["May nakatutulong, at may kailangang ingatan.", "Puro mabuti.", "Walang epekto."]
+        answer: "May nakatutulong, at may kailangang ingatan."
+        why: "Mabuti ang trabaho. Kailangang ayusin ang trapiko at ingay."
+      - ask: "Naging subdibisyon ang palayan. Ano ang maaaring mangyari sa bigas ng komunidad?"
+        level: hard
+        choices: ["Mas marami ang aanihin doon.", "Mas kaunti ang aanihin doon.", "Walang magbabago sa ani."]
+        answer: "Mas kaunti ang aanihin doon."
+        why: "Wala nang tatamnan ng palay sa lugar na iyon."
+      - ask: "Dumami ang basura dahil sa pamilihan. Aling gawain ang **pinakamabuting tugon**?"
+        level: hard
+        choices: ["itapon sa ilog ang basura", "isara ang paaralan", "paghiwa-hiwalayin at ayusin ang tapunan ng basura"]
+        answer: "paghiwa-hiwalayin at ayusin ang tapunan ng basura"
+        why: "Nalulutas nito ang problema nang hindi sinisira ang ilog."
+      - ask: "Alin ang kumpletong paliwanag, may pagbabago, dahilan **at** epekto?"
+        level: hard
+        choices: ["Nagkaroon ng tulay dahil mahirap tumawid, kaya ligtas na ang mga bata.", "Nagkaroon ng tulay sa ilog.", "Mahaba at matibay ang tulay."]
+        answer: "Nagkaroon ng tulay dahil mahirap tumawid, kaya ligtas na ang mga bata."
+        why: "Tulay ang pagbabago, hirap sa pagtawid ang dahilan, at ligtas na pagtawid ang epekto."
+      - ask: "Dati, naglalaro sa labas ang mga bata tuwing hapon. Ngayon, daanan na ng sasakyan ang dating palaruan. Ano ang magandang imungkahi sa barangay?"
+        level: hard
+        choices: ["ipagbawal ang paglalaro", "gumawa ng ligtas na palaruan sa ibang lugar", "maglaro sa gitna ng daan"]
+        answer: "gumawa ng ligtas na palaruan sa ibang lugar"
+        why: "Kailangan pa rin ng mga bata ang ligtas na lugar."
