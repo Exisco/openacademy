@@ -423,10 +423,10 @@ Each game is made for one age group and has one look. There is no switch between
 | 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short line at a time, said at a normal pace, as a friend would |
 | 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact, with more of the why |
 
-- **On the page:** a blackboard with Play, a white note for the grown-up, every step as a card, and another white note with the real task. It reads and prints without a script.
+- **On the page:** one screen without scrolling, like an app on an iPad: the kitchen fills one side, and the title, a big Play and three buttons stand beside it, or below it when the screen is upright. The buttons open white sheets over the page: what to know before, the real task, and who made the game. The site's header and footer stay away, and **All games** leads back. Without a script and on paper, the same page is one column with every step as a card.
 - **While playing** (`src/styles/games.css`): one step at a time over the whole window, on mint, with Back and Next on a green ledge as in the picture books. On wide screens the words stand beside the picture. Next is white until the step is done and then turns yellow, but it always works, so nobody is stuck.
 - **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. The background stays still. People who ask for less motion get none of it.
-- **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button leads to the real task on the page. No points, badges or streaks.
+- **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button opens the real task. No points, badges or streaks.
 - **A different answer** gets its own kind words, and never red, a cross or a buzzer.
 - **Sound:** voice, sounds and music each have a switch. Nothing plays before the first tap, and the music goes quiet under the voice. Every spoken word is also on the screen.
 - **Mulat** doesn't appear in games, because he never speaks to children.

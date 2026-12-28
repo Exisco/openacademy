@@ -9,15 +9,15 @@ import { Sound, type Layer } from './sound.ts';
 export interface Around {
   /** Keeps the page behind the game from being tapped, tabbed to or read out. */
   cover(player: HTMLElement, covered: boolean): void;
+  /** The game is closed, and the real task follows. */
+  doItForReal(): void;
 }
 
-export function startGame(game: HTMLElement, { cover }: Around) {
+export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   const part = <T extends HTMLElement = HTMLElement>(name: string) => game.querySelector<T>(`[data-part="${name}"]`)!;
   const player = part('player');
   const stage = part('stage');
   const start = part('start');
-  /** The real task on the page. The game's last button leads to it. */
-  const real = part('real');
   const next = part('next');
   const steps = [...stage.querySelectorAll<HTMLElement>('[data-step]')];
   /** The addresses of the sounds that steps name. */
@@ -107,11 +107,6 @@ export function startGame(game: HTMLElement, { cover }: Around) {
     setOpen(false);
     if (history.state?.game) history.back();
   }
-  function doItForReal() {
-    close();
-    real.focus({ preventScroll: true });
-    real.scrollIntoView();
-  }
 
   start.hidden = false;
   start.addEventListener('click', () => {
@@ -130,7 +125,11 @@ export function startGame(game: HTMLElement, { cover }: Around) {
   part('close').addEventListener('click', close);
   part('back').addEventListener('click', () => open(at - 1));
   part('again').addEventListener('click', () => open(0));
-  next.addEventListener('click', () => (at === last ? doItForReal() : open(at + 1)));
+  next.addEventListener('click', () => {
+    if (at < last) return open(at + 1);
+    close();
+    doItForReal();
+  });
   for (const button of game.querySelectorAll<HTMLElement>('[data-layer]')) {
     button.addEventListener('click', () => {
       const layer = button.dataset.layer as Layer;
