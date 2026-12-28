@@ -42,10 +42,13 @@ for (const file of readdirSync(folder).filter((f) => f.endsWith('.json'))) {
 
 /** One run of the pull request's own check. */
 function next() {
-  const { status, signal, error, stdout, stderr } = spawnSync('docker', ['run', '--rm', '--init', '--interactive', ...locked, '--network', 'none', '--read-only', '--tmpfs', '/tmp',
+  const box = `lesson-check-${process.pid}`;
+  const { status, signal, error, stdout, stderr } = spawnSync('docker', ['run', '--rm', '--init', '--interactive', '--name', box, ...locked, '--network', 'none', '--read-only', '--tmpfs', '/tmp',
     '--env', 'HOME=/tmp', '--env', 'GIT_OPTIONAL_LOCKS=0', '--env', 'LESSON_CHECK_MODEL',
     '--volume', `${resolve(pull)}:/work:ro`, '--volume', `${resolve(import.meta.dirname, '../node_modules')}:/node_modules:ro`, '--workdir', '/work', image,
-    'node', 'scripts/check-lessons.mjs', '--prompts', '--base', base], { ...big, input: JSON.stringify(answers), timeout: 10 * 60_000 });
+    'node', 'scripts/check-lessons.mjs', '--prompts', '--base', base], { ...big, input: JSON.stringify(answers), timeout: 10 * 60_000, killSignal: 'SIGKILL' });
+  // The time limit only ends Docker's own command. The code in the container could ignore a gentler signal and go on.
+  spawnSync('docker', ['rm', '--force', box]);
   if (stderr) console.error(stderr.slice(-20_000));
   if (error) throw error;
   try {
@@ -63,11 +66,12 @@ async function answer({ id, checker, unit, prompt, schema, refused }) {
   if (asked[id] > 2) throw new Error(`${unit}: ${checker}: ${refused ?? 'asked again without a reason'}`);
   if (refused) console.log(`${unit}: asking ${checker} again: ${refused}`);
   let reply;
-  try {
-    reply = await askChecker({ checker, prompt, schema });
-  } catch (error) {
-    if (asked[id]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
-    reply = await askChecker({ checker, prompt, schema });
+  while (!reply) {
+    try {
+      reply = await askChecker({ checker, prompt, schema });
+    } catch (error) {
+      if (asked[id]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
+    }
   }
   answers[id] = reply;
   writeFileSync(`${folder}/${id}.json`, JSON.stringify(reply, null, 2));

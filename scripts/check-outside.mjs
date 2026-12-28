@@ -23,6 +23,15 @@ const big = { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 };
 const load = (name) => JSON.parse(readFileSync(`${folder}/${name}.json`, 'utf8'));
 const keep = (name, value) => writeFileSync(`${folder}/${name}.json`, JSON.stringify(value));
 
+/** No question or lesson check goes on after this, so that what was found is still saved before the workflow's own time limit. */
+const stopAt = Date.now() + 100 * 60_000;
+/** In milliseconds. Throws when it is used up. */
+function timeLeft() {
+  const left = stopAt - Date.now();
+  if (left < 60_000) throw new Error('The check ran out of time');
+  return left;
+}
+
 /** Throws for a pull request that this check isn't for, such as when someone mistyped the number. */
 function openPull(number) {
   if (!/^[1-9]\d*$/.test(number ?? '')) throw new Error('Give the number of the pull request');
@@ -47,8 +56,8 @@ function fetch(number) {
   const lessons = usual.map((path) => ({ path, text: fileAt(sha, path) ?? null }));
   rmSync(folder, { recursive: true, force: true });
   mkdirSync(folder);
-  keep('pull', { pull: { number: Number(number), title: pull.title, body: pull.body ?? '', author: pull.user.login, sha }, parts, lessons, unusual: unusual.filter((path) => fileAt(sha, path) !== undefined) });
-  console.log(`#${number} by ${pull.user.login}, commit ${sha}: ${paths.length} files`);
+  keep('pull', { pull: { number: Number(number), title: pull.title, body: pull.body ?? '', sha }, parts, lessons, unusual: unusual.filter((path) => fileAt(sha, path) !== undefined) });
+  console.log(`#${number}, commit ${sha}: ${paths.length} files`);
 }
 
 const changedIds = (lessons) => unitIds(lessons.filter((l) => l.text !== null).map((l) => l.path));
@@ -81,7 +90,7 @@ function checkLessons(lessons) {
     const known = ids.filter(planned);
     const withoutPlan = ids.filter((id) => !known.includes(id));
     if (!known.length) return { withoutPlan };
-    const { status, error } = spawnSync(process.execPath, [resolve('scripts/check-lessons.mjs'), ...known], { cwd: place, stdio: 'inherit', timeout: 60 * 60_000 });
+    const { status, error } = spawnSync(process.execPath, [resolve('scripts/check-lessons.mjs'), ...known], { cwd: place, stdio: 'inherit', timeout: Math.min(60 * 60_000, timeLeft()) });
     if (error || ![0, 1].includes(status)) throw new Error('The lesson check stopped before the end');
     const read = (name) => readFileSync(join(place, '.lesson-check', name), 'utf8');
     return { withoutPlan, lessons: { event: read('event'), report: read('report.md') } };
@@ -100,13 +109,17 @@ async function read() {
       try {
         // The stranger can't know this name, so nothing in the text can end the part that is theirs.
         const mark = `theirs-${randomBytes(8).toString('hex')}`;
-        const answer = readReading(await askClaude({ prompt: outsidePrompt(pull, parts.map((p) => p.path), group, rules, mark), schema: outsideSchema, minutes: 20, system: 'You are a careful reviewer of code and school lessons. Answer only in the format asked for.' }));
+        const answer = readReading(await askClaude({ prompt: outsidePrompt(pull, parts.map((p) => p.path), group, rules, mark), schema: outsideSchema, minutes: Math.min(20, Math.floor(timeLeft() / 60_000)), system: 'You are a careful reviewer of code and school lessons. Answer only in the format asked for.' }));
         reading.problems.push(...answer.problems);
         reading.dangers.push(...answer.dangers);
         break;
       } catch (error) {
-        if (attempt === 2) throw error;
-        console.log(`Asking again: ${error.message}`);
+        console.log(`Try ${attempt} of 2 failed: ${error.message}`);
+        if (attempt === 2) {
+          // One question without an answer must not hide what the others found.
+          unread.push(...group.map((p) => p.path));
+          break;
+        }
       }
     }
   }

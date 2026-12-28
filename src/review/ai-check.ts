@@ -53,8 +53,8 @@ const areaNames = { facts: ['Accuracy', 'Safety'], teaching: ['Competency', 'Age
 
 /** Files that hold lessons, or that a new lesson needs a line in. */
 export const lessonWork = /^(src\/content\/(lessons|exams|kindergarten)\/.+\.(md|yaml)|src\/curriculum\/(catalogue|competencies|topics)\.ts|tests\/work-out-answers\.ts)$/;
-/** The AI approves a pull request only if it changes nothing else. The plan isn't here: it is code that this check runs, so it could write its own approval. */
-export const approvable = /^(src\/content\/(lessons|exams|kindergarten)\/.+\.(md|yaml)|tests\/work-out-answers\.ts)$/;
+/** The AI approves a pull request only if it changes nothing else. The plan isn't here: it is code that this check runs, so it could write its own approval. Nor is `tests/work-out-answers.ts`, which is code that no AI reads. */
+export const approvable = /^src\/content\/(lessons|exams|kindergarten)\/.+\.(md|yaml)$/;
 
 /** The lessons and exams among some changed paths, each named once. */
 export const unitIds = (paths: string[]) =>

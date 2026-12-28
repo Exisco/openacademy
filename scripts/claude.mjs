@@ -17,7 +17,8 @@ export function askClaude({ prompt, schema, model = 'opus', system, append, tool
     claude.on('error', reject);
     claude.on('close', () => {
       try {
-        const reply = JSON.parse(out);
+        // Takes out the invisible spaces that we put in below, so that a quote fits its file again.
+        const reply = JSON.parse(out, (_, value) => (!tools && typeof value === 'string' ? value.replaceAll('@\u200b', '@') : value));
         const answer = schema ? reply.structured_output : reply.result;
         if (reply.is_error || !answer) throw new Error(reply.result || 'No answer');
         resolve(answer);
@@ -38,4 +39,4 @@ export const modelFor = (checker) => process.env.LESSON_CHECK_MODEL || (checker 
 export const questionId = ({ checker, prompt, schema }, model = modelFor(checker)) => createHash('sha256').update(JSON.stringify([{ checker, prompt, schema }, model])).digest('hex').slice(0, 20);
 /** Asks one question of the lesson check. */
 export const askChecker = ({ checker, prompt, schema }) =>
-  askClaude({ prompt, schema, model: modelFor(checker), system: 'You are a careful reviewer of school lessons. Answer only in the format asked for.' });
+  askClaude({ prompt, schema, model: modelFor(checker), system: 'You are a careful reviewer of school lessons. Answer only in the format asked for. The invisible space after each @ is ours.' });

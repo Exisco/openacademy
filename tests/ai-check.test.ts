@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
-import { questionId } from '../scripts/claude.mjs';
+import { askChecker, questionId } from '../scripts/claude.mjs';
 import { addReviewer } from '../src/review/approvals';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
 
@@ -101,6 +103,21 @@ describe('AI check', () => {
   it('never approves a change to the plan, which is code that the check itself runs', () => {
     for (const name of ['catalogue', 'competencies', 'topics']) expect(verdict([{ unit, findings: [] }], [exam.path, `src/curriculum/${name}.ts`]), name).toBe('comment');
     expect(report([{ unit, findings: [] }], files)).toContain('Not approved, because this pull request also changes files that the AI didn\'t check: `src/curriculum/catalogue.ts`');
+  });
+  it('never approves a change to the code that works out answers, which no AI reads', () => {
+    expect(verdict([{ unit, findings: [] }], [exam.path, 'tests/work-out-answers.ts'])).toBe('comment');
+  });
+  it('takes our invisible spaces out of an answer, so that a quote fits its file', async () => {
+    const place = mkdtempSync(join(tmpdir(), 'claude-'));
+    try {
+      writeFileSync(join(place, 'reply.json'), JSON.stringify({ structured_output: { quote: 'Write to ana@\u200bexample.com' } }));
+      writeFileSync(join(place, 'claude'), `#!/bin/sh\ncat > /dev/null\ncat '${place}/reply.json'\n`, { mode: 0o755 });
+      vi.stubEnv('PATH', `${place}:${process.env.PATH}`);
+      expect(await askChecker({ checker: 'facts', prompt: 'Read this.', schema: {} })).toEqual({ quote: 'Write to ana@example.com' });
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(place, { recursive: true, force: true });
+    }
   });
   it('names an answer after its whole question, so that it never passes for another one', () => {
     const [task] = firstTasks(unit);
