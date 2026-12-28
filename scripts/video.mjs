@@ -11,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, lastsWell, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -84,18 +84,27 @@ function ffmpeg(problem, ...options) {
   if (made.status !== 0) throw new Stop(`ffmpeg ${problem}: ${made.stderr}`);
 }
 
+/** ElevenLabs reads the same words at another pace each time, once at 90 seconds in place of 66. Each reading is paid for, so it gets this many. */
+const READINGS = 3;
+
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
-function render(id, name, scene) {
+function render(id, name, scene, readings = READINGS) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
   if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
-  const work = join(tmpdir(), 'openacademy-videos', id);
+  const work = join(tmpdir(), 'openacademy-videos', id, name);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
-  return { video: join(work, `${name}.mp4`), printed: made.stdout };
+  const video = join(work, `${name}.mp4`), { seconds } = measure(video);
+  if (readings > 1 && voice().name === 'ElevenLabs' && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
+    console.log(`This reading lasts ${Math.round(seconds)} seconds, so ElevenLabs reads it again.`);
+    rmSync(join(work, '.voice'), { recursive: true, force: true });
+    return render(id, name, scene, readings - 1);
+  }
+  return { video, printed: made.stdout };
 }
 
 /** Puts Mulat in the corner. Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar. */

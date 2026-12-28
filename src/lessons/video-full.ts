@@ -39,6 +39,9 @@ const wanted: Record<Kind, { width: number; height: number; seconds: [number, nu
   short: { width: 1080, height: 1920, seconds: [12, 35] },
 };
 
+/** Whether a finished video lasts as long as it should. */
+export const lastsWell = (kind: Kind, seconds: number) => seconds >= wanted[kind].seconds[0] && seconds <= wanted[kind].seconds[1];
+
 export interface Made { width: number; height: number; seconds: number; /** The average volume in dB, as ffmpeg's volumedetect prints it. */ volume: number }
 
 /** What is wrong with a finished video, in plain words. `printed` is what Khan Explainer said while it made it, and `voice` is the name of the one that should speak. */
@@ -49,7 +52,7 @@ export function problemsOf(kind: Kind, printed: string, { width, height, seconds
   const heard = printed.match(/^voice (.*)$/m)?.[1];
   if (heard !== voice) found.push(`the voice is "${heard}", not ${voice}`);
   if (width !== size.width || height !== size.height) found.push(`it is ${width} by ${height}, not ${size.width} by ${size.height}`);
-  if (seconds < least || seconds > most) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
+  if (!lastsWell(kind, seconds)) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
   if (!(volume > -40)) found.push(`it is almost silent (${volume} dB)`);
   return found;
 }
