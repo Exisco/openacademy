@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { attentionPrompt, codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -35,7 +35,7 @@ describe('what a person must merge', () => {
   it('lets small changes to pages, looks, tests and documents through', () => {
     expect(personReasons(['src/pages/about.astro', 'src/components/Icon.astro', 'src/styles/global.css', 'tests/site/build.test.ts', 'tests/browser/lesson.spec.ts', 'docs/DESIGN.md', 'src/lessons/scenes.ts'].map((path) => ({ path, lines: 10 })), owner)).toEqual([]);
   });
-  it.each(['src/api/auth.ts', 'src/teachers/x.ts', 'src/usage/count.ts', 'src/review/reviewers.yaml', 'src/review/approvals.ts', 'src/review/corrections.ts', 'src/submit/issue.ts', 'src/exams/device-memory.ts', 'src/pages/teachers.astro', 'scripts/writers.mjs', 'src/components/SiteFooter.astro', 'src/pages/submit-lesson/index.astro', 'src/pages/exams/[id].astro', 'tests/code-review.test.ts', 'migrations/0008_new.sql', '.github/workflows/checks.yml', 'wrangler.jsonc', 'public/_headers', 'package.json', 'package-lock.json', 'LICENSE-LESSONS', 'src/pages/fil/privacy.astro', 'src/pages/what-we-count.astro', 'REVIEW.md', 'scripts/review-code.mjs', 'src/review/code-review.ts', 'scripts/facebook.mjs', 'scripts/full/kit.js', 'src/content/lessons/grade-1/mathematics/count-to-100.md', 'src/curriculum/catalogue.ts'])('waits for a person when %s changes', (path) => {
+  it.each(['src/api/auth.ts', 'src/teachers/x.ts', 'src/usage/count.ts', 'src/review/reviewers.yaml', 'src/review/approvals.ts', 'src/review/corrections.ts', 'src/submit/issue.ts', 'src/exams/device-memory.ts', 'src/pages/teachers.astro', 'scripts/writers.mjs', 'src/components/SiteFooter.astro', 'src/pages/submit-lesson/index.astro', 'src/pages/exams/[id].astro', 'tests/code-review.test.ts', 'tests/ai-check.test.ts', 'tests/outside.test.ts', 'migrations/0008_new.sql', '.github/workflows/checks.yml', 'wrangler.jsonc', 'public/_headers', 'package.json', 'package-lock.json', 'LICENSE-LESSONS', 'src/pages/fil/privacy.astro', 'src/pages/what-we-count.astro', 'REVIEW.md', 'scripts/review-code.mjs', 'scripts/check-lessons-apart.mjs', 'scripts/check-outside.mjs', 'scripts/container.mjs', 'scripts/quiet.mjs', 'src/review/code-review.ts', 'src/review/outside.ts', 'scripts/facebook.mjs', 'scripts/full/kit.js', 'src/content/lessons/grade-1/mathematics/count-to-100.md', 'src/curriculum/catalogue.ts'])('waits for a person when %s changes', (path) => {
     expect(personReasons([...small, { path, lines: 1 }], owner)).toHaveLength(1);
   });
   it('waits for a person when a picture or a font changes, because the AI can\'t read it', () => {
@@ -50,6 +50,7 @@ describe('what a person must merge', () => {
     expect(personReasons([{ path: 'src/pages/about.astro', lines: largeChange + 1 }], owner)).toHaveLength(1);
     expect(personReasons([{ path: 'package-lock.json', lines: 5000 }], owner)).toEqual(['Packages that we use']);
   });
+  it('tells the AI that the invisible spaces are ours', () => expect(attentionPrompt('', '', [], '')).toContain('The invisible space after each @ is ours.'));
 });
 
 describe('the result', () => {

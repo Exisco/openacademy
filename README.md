@@ -56,8 +56,9 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
 | Lessons that teachers write with their own AI: the page, the message for the AI, the standard document and its checks | `src/pages/submit-lesson/`, `src/submit/`, `scripts/submissions.mjs` |
 | Corrections that teachers ask for: which ones the AI may draft, and what it may change | `src/review/corrections.ts`, `scripts/reviews.mjs` |
-| What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
+| What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `scripts/check-lessons-apart.mjs`, `.github/workflows/lesson-check.yml` |
 | The AI review of code, and what may merge by itself | `REVIEW.md`, `src/review/code-review.ts`, `scripts/review-code.mjs`, `.github/workflows/code-review.yml`, `.github/workflows/merge.yml` |
+| The AI check that a maintainer starts for a pull request from a fork | `src/review/outside.ts`, `scripts/check-outside.mjs`, `.github/workflows/outside-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
@@ -273,11 +274,13 @@ When a pull request adds or changes a lesson or exam, four AI agents read it bef
 
 The first three can't see each other's answers, and none of them sees how the lesson was written. The first runs on Claude Sonnet and the others on Claude Opus. To run them all on one model, set `LESSON_CHECK_MODEL`. A Kindergarten lesson has no exam, so the first has nothing to do there. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
 
-The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. Drawings and recordings count as such, because the AI can't see or hear them. A new push is checked again, and only changed lessons are read again. A person still merges.
+The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. Drawings and recordings count as such, because the AI can't see or hear them. So do `catalogue.ts`, `competencies.ts` and `topics.ts` in `src/curriculum/`, because they are code that the check itself runs, and `tests/work-out-answers.ts`, because no AI reads it. A new push is checked again, and only changed lessons are read again. A person still merges.
 
 It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "ready for a teacher's review", and no AI may be added to a lesson's `reviewers`.
 
-It can't check pull requests from forks, because GitHub gives those no secrets. Maintainers can see [how to turn it on](docs/MAINTAINING.md#turn-on-the-ai-check).
+The code of a pull request never runs beside the key to Claude. On GitHub, `scripts/check-lessons-apart.mjs` from `main` asks the questions, and the pull request's own copy of the check runs in a container without the key or a network. So lessons can still come with the drawings and plans that they need.
+
+It doesn't start by itself for pull requests from forks, because GitHub gives those no secrets. A maintainer can [have AI read those too](docs/MAINTAINING.md#pull-requests-from-other-people), and can see there [how to turn the check on](docs/MAINTAINING.md#turn-on-the-ai-check).
 
 To check lessons on your computer before you open a pull request, run `npm run check:lessons`. Name a lesson to check it even if it hasn't changed: `npm run check:lessons -- grade-1/mathematics/count-to-100`. Where Claude Code isn't signed in, add `--by-hand`. It writes each prompt to a file, for you to give to an agent that hasn't seen the lesson. Run it again after each round, until it prints the result.
 
@@ -371,7 +374,7 @@ These always wait for a person, even with nothing left to fix. The list is `pers
 - lessons, and anything that posts to YouTube or Facebook
 - the code review itself
 
-The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
+The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. For a pull request from a fork, a maintainer can start [another check by hand](docs/MAINTAINING.md#pull-requests-from-other-people). If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
 
 ## Share and reuse
 
