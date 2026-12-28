@@ -9,6 +9,7 @@ export const icons = {
   'stop': { viewBox: '0 0 24 24', body: '<path d="M6 6h12v12H6z"/>' },
   'x': { viewBox: '0 0 24 24', body: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' },
   'download': { viewBox: '0 0 24 24', body: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>' },
+  'share': { viewBox: '0 0 24 24', body: '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>' },
   'printer': { viewBox: '0 0 24 24', body: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>' },
   'phone': { viewBox: '0 0 24 24', body: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>' },
   'book': { viewBox: '0 0 24 24', body: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>' },
