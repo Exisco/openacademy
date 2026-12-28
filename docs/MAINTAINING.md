@@ -27,7 +27,7 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The logo and Mulat, which [our licences don't cover](../README.md#share-and-reuse) | `favicon.svg`, `mulat.png`, `mulat-192.png` and `mulat-maskable.png` (the logo), `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` |
 | The site's address | `siteAddress` in `src/config/address.ts` |
 | Who runs the site and its YouTube channel, for search engines | `siteFacts` in `src/sharing/facts.ts` |
-| The YouTube channel that videos go to | `channelId` in `src/lessons/video-upload.ts` |
+| The YouTube channel that videos go to, and that the footer links to | `channelId` and `channelAddress` in `src/lessons/video-upload.ts` |
 | The Facebook Page that Reels go to, and that the footer links to | `pageName` in `src/lessons/facebook.ts` |
 | The videos for teachers | `teacherVideos` in `src/config/site.ts` |
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |

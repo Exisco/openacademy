@@ -14,6 +14,8 @@ export class LimitReached extends Stop {}
 
 /** Our channel, where every lesson video goes. YouTube Studio shows this id under Settings > Channel > Advanced settings. */
 export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
+/** The same channel's address for people, with its @ name. A new name in YouTube Studio needs a change here too. */
+export const channelAddress = 'https://www.youtube.com/@mulatacademy';
 
 /**
  * Lets us add videos, see which channel was picked, and make a video public. YouTube has no smaller permission
@@ -28,7 +30,7 @@ export const uploadScope = 'https://www.googleapis.com/auth/youtube.upload https
 const signInAddress = 'https://accounts.google.com/o/oauth2/v2/auth';
 const tokenAddress = 'https://oauth2.googleapis.com/token';
 const thumbnailAddress = 'https://www.googleapis.com/upload/youtube/v3/thumbnails/set';
-const channelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
+const signedInChannelAddress = 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true';
 const uploadAddress = 'https://www.googleapis.com/upload/youtube/v3/videos';
 const videosAddress = 'https://www.googleapis.com/youtube/v3/videos';
 const playlistsAddress = 'https://www.googleapis.com/youtube/v3/playlists';
@@ -84,7 +86,7 @@ export const accessToken = async (client: Client, refreshToken: string, get: Fet
 
 /** Stops unless the sign-in is for our channel. YouTube ties each sign-in to one channel, so an upload can't name another. */
 export async function checkChannel(access: string, get: Fetch = fetch): Promise<string> {
-  const answer = await get(channelAddress, { headers: { Authorization: `Bearer ${access}` } });
+  const answer = await get(signedInChannelAddress, { headers: { Authorization: `Bearer ${access}` } });
   if (!answer.ok) throw await refusal(answer);
   const [found] = (await answer.json()).items ?? [];
   if (!found) throw new Stop(noChannel);
