@@ -43,14 +43,12 @@ export function voiceBody(text: string): string {
   if (typeof text !== 'string' || !text || text.length > 2000) throw new Stop('The words for ElevenLabs are missing, or longer than 2000 characters.');
   return JSON.stringify({ text, model_id: 'eleven_multilingual_v2', voice_settings: settings });
 }
-/** When the last word of a recording ends, in seconds. */
-export const takeSeconds = (take: string): number => JSON.parse(take).alignment?.character_end_times_seconds?.at(-1);
 /**
  * Has ElevenLabs read a text once. Gives its answer for Khan Explainer, and when the last word ends. `until` is when to stop asking,
- * and `most` how often to ask. While too many requests run at once, it asks up to five times as often.
+ * and `most` how often to ask.
  */
 export async function record(voice: string, key: string, body: string, until: number, most = 4, get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((next) => setTimeout(next, ms))): Promise<{ take: string; seconds: number }> {
-  let broken = 0, busy = 0;
+  let broken = 0;
   for (let tries = 1; ; tries++) {
     if (Date.now() > until) throw new Stop('There was no time left to record it.');
     let reply: Response, take: string;
@@ -64,18 +62,13 @@ export async function record(voice: string, key: string, body: string, until: nu
       continue;
     }
     if (reply.ok) {
-      const seconds = takeSeconds(take);
+      const seconds = JSON.parse(take).alignment?.character_end_times_seconds?.at(-1);
       if (!(seconds > 0)) throw new Stop('ElevenLabs sent a recording without the times of its words.');
       return { take, seconds };
     }
-    // Too many requests at once, here or in another run, which may take minutes to finish. This costs nothing, so it doesn't count as a try.
-    if (reply.status === 429 && ++busy < most * 5) {
-      tries--;
-      await wait(20_000);
-      continue;
-    }
-    // Trouble at ElevenLabs often passes. The message is kept where others can read it, so the voice's id, a secret, is taken out.
-    if (tries === most || reply.status < 500) throw new Stop(`ElevenLabs answered ${reply.status}: ${take.replaceAll(voice.trim(), 'ELEVENLABS_VOICE_ID')}`);
+    // Too many requests at once, or trouble at ElevenLabs, often passes. The message is kept where others can read it, so the voice's id,
+    // a secret, is taken out.
+    if (tries === most || (reply.status !== 429 && reply.status < 500)) throw new Stop(`ElevenLabs answered ${reply.status}: ${take.replaceAll(voice.trim(), 'ELEVENLABS_VOICE_ID')}`);
     await wait(tries * 5000);
   }
 }

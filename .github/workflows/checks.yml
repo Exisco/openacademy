@@ -92,12 +92,16 @@ jobs:
       RESULT: ${{ needs.check.result }}
     steps:
       # Main's merge rule doesn't count the checks of a run that a workflow started, but it counts a status with the same name.
-      # Without this, no pull request that the code review pushed fixes to could merge.
-      - if: inputs.pull
+      # Without this, no pull request that the code review pushed fixes to could merge. GitHub wants both to pass if there are both, so a
+      # later run of the pull request itself updates the status that is there. On a pull request from a copy, the token can't, and none is there.
+      - if: inputs.pull || github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          PULL: ${{ inputs.pull }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context='All checks' \
+          if [ -z "$PULL" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/status" --jq 'any(.statuses[]; .context == "All checks")')" != true ]; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent -f context='All checks' \
             -f state="$([ "$RESULT" = success ] && echo success || echo failure)" -f description='The checks of the fixes, merged into main' \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       - run: test "$RESULT" = success

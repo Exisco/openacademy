@@ -298,13 +298,7 @@ describe('the full video', () => {
     };
     const later = Date.now() + 60_000;
     const take = { alignment: { character_end_times_seconds: [1, 2.5] } };
-    expect(await ask(later, json({}, 429), json({}, 503), json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [20000, 5000] });
-    // Other requests may keep it busy for minutes.
-    const busy = (times: number) => Array.from({ length: times }, () => json({}, 429));
-    expect((await ask(later, ...busy(19), json(take))).waits).toEqual(Array(19).fill(20000));
-    await expect(ask(later, ...busy(20), json(take))).rejects.toThrow('answered 429');
-    const once = [...busy(1), json(take)];
-    expect((await record('a-voice', 'a-key', 'a-body', later, 1, (async () => once.shift()!) as unknown as typeof fetch, async () => {})).seconds).toBe(2.5);
+    expect(await ask(later, json({}, 429), json({}, 503), json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
     await expect(ask(later, json({}, 503), json({}, 503), json({}, 503), json({}, 503))).rejects.toThrow('answered 503');
     const broken = new Error('fetch failed');
     const cutOff = new Response(new ReadableStream({ start: (body) => body.error(new Error('terminated')) }));
@@ -312,7 +306,7 @@ describe('the full video', () => {
     // Each may have been paid for.
     await expect(ask(later, broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     // An answer that it is busy costs nothing, so it doesn't count as one of them.
-    expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [20000, 5000] });
+    expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
     await expect(ask(later, json({}, 429), broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     await expect(ask(later, json({}, 401))).rejects.toThrow('answered 401');
     // The id of the voice is a secret.
@@ -326,11 +320,11 @@ describe('the full video', () => {
   const run = (env: Record<string, string>, ...args: string[]) => spawnSync(process.execPath, ['scripts/video.mjs', ...args], {
     encoding: 'utf8', env: { ...process.env, KHAN_EXPLAINER: '', ELEVENLABS_API_KEY: '', LESSON_VOICE: '', ELEVENLABS_VOICE_ID: 'a-voice', ...env },
   });
-  /** Runs `speak` after this code, which takes the place of ElevenLabs. */
-  const speakWith = (fake: string, ...args: string[]) => run({ ELEVENLABS_API_KEY: 'a-key', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(fake)}` }, 'speak', ...args);
   /** Runs `speak` with readings of these lengths in place of ElevenLabs. */
-  const speak = (lengths: number[], ...args: string[]) =>
-    speakWith(`const lengths = ${JSON.stringify(lengths)}; globalThis.fetch = async () => new Response(JSON.stringify({ alignment: { character_end_times_seconds: [lengths.shift()] } }));`, ...args);
+  const speak = (lengths: number[], ...args: string[]) => {
+    const fake = `const lengths = ${JSON.stringify(lengths)}; globalThis.fetch = async () => new Response(JSON.stringify({ alignment: { character_end_times_seconds: [lengths.shift()] } }));`;
+    return run({ ELEVENLABS_API_KEY: 'a-key', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(fake)}` }, 'speak', ...args);
+  };
   const request = JSON.stringify({ youtube: { text: 'Video.', around: 0 }, short: { text: 'Short.', around: 0 } });
   it('keeps the reading that is furthest inside the limits, or least outside them', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
@@ -342,66 +336,6 @@ describe('the full video', () => {
         const kept = JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody('Video.'))), 'utf8'));
         expect(kept.alignment.character_end_times_seconds).toEqual([best]);
       }
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  }, 20_000);
-  it('pays again only for what is missing after the Short failed, and for all of a lesson that was recorded', () => {
-    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
-    const kept = () => ['Video.', 'Short.'].map((text) => JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody(text))), 'utf8')).alignment.character_end_times_seconds[0]);
-    try {
-      writeFileSync(join(folder, 'shapes-around-us.request'), request);
-      expect(speak([50, 0], folder, 'shapes-around-us').status).toBe(1);
-      const second = speak([20], folder, 'shapes-around-us');
-      expect(second.status).toBe(0);
-      expect(second.stdout).toContain('shapes-around-us: an earlier reading makes a video of about 50 seconds');
-      expect(kept()).toEqual([50, 20]);
-      expect(speak([60, 25], folder, 'shapes-around-us').status).toBe(0);
-      expect(kept()).toEqual([60, 25]);
-      // The readings that should be replaced don't come back after a failure.
-      expect(speak([0], folder, 'shapes-around-us').status).toBe(1);
-      expect(speak([45, 22], folder, 'shapes-around-us').status).toBe(0);
-      expect(kept()).toEqual([45, 22]);
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  }, 20_000);
-  it('records only the unfinished lessons when none is named', () => {
-    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
-    const kept = (...texts: string[]) => texts.map((text) => JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody(text))), 'utf8')).alignment.character_end_times_seconds[0]);
-    try {
-      writeFileSync(join(folder, 'shapes-around-us.request'), request);
-      writeFileSync(join(folder, 'tell-the-time.request'), JSON.stringify({ youtube: { text: 'Other video.', around: 0 }, short: { text: 'Other Short.', around: 0 } }));
-      expect(speak([50, 20], folder, 'shapes-around-us').status).toBe(0);
-      expect(speak([40, 0], folder, 'tell-the-time').status).toBe(1);
-      const spoken = speak([25], folder);
-      expect(spoken.status).toBe(0);
-      expect(spoken.stdout).toContain('shapes-around-us: already recorded');
-      expect(kept('Video.', 'Short.', 'Other video.', 'Other Short.')).toEqual([50, 20, 40, 25]);
-      expect(JSON.parse(readFileSync(join(folder, 'problems.json'), 'utf8'))).toEqual({});
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  }, 20_000);
-  it('records three lessons at once', () => {
-    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
-    const ids = ['which-has-more', 'shapes-around-us', 'tell-the-time', 'ordinal-numbers'];
-    // 32.5 seconds are right for a video and for a Short.
-    const fake = `
-      let now = 0, most = 0;
-      globalThis.fetch = async () => {
-        most = Math.max(most, ++now);
-        await new Promise((next) => setTimeout(next, 50));
-        now--;
-        return new Response(JSON.stringify({ alignment: { character_end_times_seconds: [32.5] } }));
-      };
-      process.on('exit', () => console.log('at once: ' + most));`;
-    try {
-      for (const id of ids) writeFileSync(join(folder, `${id}.request`), request);
-      const spoken = speakWith(fake, folder, ...ids);
-      expect(spoken.status).toBe(0);
-      expect(spoken.stdout).toContain('at once: 3');
-      for (const id of ids) expect(spoken.stdout.split(`${id}: reading 1 `)).toHaveLength(3);
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
