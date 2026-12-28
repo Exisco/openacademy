@@ -100,4 +100,10 @@ describe("the AI's drafts", () => {
       [['ana', 'ben'], [['Half', 'lesson', false], ['Swapped', 'lesson', false]]],
     ]);
   });
+  it('stay together if two reviewers share a name', () => {
+    const namesakes = [person('robot', false, true), { ...person('ana'), name: 'Ana' }, { ...person('ana-2'), name: 'Ana' }];
+    const works = [drafted('Both', 'grade-1', approved('ana', 'ana-2')), drafted('Both', 'grade-1', approved('ana-2', 'ana'), 'exam')];
+    const parts = byReview(profilesFrom(works, namesakes).find((p) => p.person.ai)!.wrote);
+    expect(parts.map(({ reviewers, rows }) => [reviewers.map((r) => r.id), rows.map(({ exam }) => !!exam)])).toEqual([[['ana', 'ana-2'], [true]]]);
+  });
 });

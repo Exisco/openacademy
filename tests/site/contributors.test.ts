@@ -9,6 +9,7 @@ const label = {
   fil: /AI ang gumawa ng draft\. (Handa na para sa pagsusuri|Sumuri:)/,
   ceb: /AI ang naghimo sa draft\. (Andam na para sa pagsusi|Nagsusi:)/,
 };
+const exam = { en: /\bexams?\b/, fil: /\bpagsusulit\b/, ceb: /\bpasulit\b/ };
 
 describe.each(siteLanguages)("Mulat's drafts in \"%s\"", (language) => {
   const home = join('dist', language === 'en' ? '' : language);
@@ -32,5 +33,20 @@ describe.each(siteLanguages)("Mulat's drafts in \"%s\"", (language) => {
       .map((name) => `${kind}/${name}`)
       .filter((path) => existsSync(join(home, path, 'index.html')) && /class="drafter/.test(read(path))));
     expect(listed.sort()).toEqual(drafted.sort());
+  });
+
+  it('describes a grade as having exams only if it has one', () => {
+    for (const grade of grades) {
+      const page = read('contributors/mulat', grade);
+      const described = page.match(/<meta name="description" content="([^"]*)"/)![1];
+      const counted = page.match(/<p class="masthead-lede"[^>]*>([^<]*)</)![1];
+      expect(exam[language].test(described), grade).toBe(exam[language].test(counted));
+    }
+  });
+
+  it('names the lesson in every link to its exam', () => {
+    const links = grades.flatMap((grade) => [...read('contributors/mulat', grade).matchAll(/<a ([^>]*)>(?:Practice exam|Pagsusulit|Pasulit)<\/a>/g)].map((m) => m[1]));
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toMatch(/aria-label="(Practice exam|Pagsusulit|Pasulit): [^"]+"/);
   });
 });

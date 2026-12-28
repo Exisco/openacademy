@@ -83,7 +83,7 @@ export interface Row { work: CreditedWork; exam?: CreditedWork }
  * An exam shares a row with its lesson if both are in the same part.
  */
 export function byReview(works: CreditedWork[]): { reviewers: Contributor[]; rows: Row[] }[] {
-  const reviewers = (work: CreditedWork) => work.reviewers.map((r) => r.person).sort((a, b) => a.name.localeCompare(b.name));
+  const reviewers = (work: CreditedWork) => work.reviewers.map((r) => r.person).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   const key = (work: CreditedWork) => reviewers(work).map((p) => p.id).join();
   return [...new Set(works.map(key))].sort().map((same) => {
     const part = works.filter((w) => key(w) === same);

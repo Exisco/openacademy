@@ -16,17 +16,18 @@ export async function getStaticPaths() {
 }
 const { person, level, works } = Astro.props;
 const { language, to, say } = speak(Astro.url);
+const exams = works.some((w) => w.kind === 'exam');
 const words = say({
   en: {
-    title: `${level.name} drafts by ${person.name}`, description: `${level.name} lessons and practice exams that ${person.name}, our AI helper, drafted.`,
+    title: `${level.name} drafts by ${person.name}`, description: `${level.name} lessons${exams ? ' and practice exams' : ''} that ${person.name}, our AI helper, drafted.`,
     drafted: 'Drafted by AI.', toReview: "Ready for a teacher's review.", reviewedBy: 'Reviewed by', exam: 'Practice exam',
   },
   fil: {
-    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga aralin at pagsusulit sa ${level.name} na ginawan ng draft ni ${person.name}, ang aming AI helper.`,
+    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga aralin${exams ? ' at pagsusulit' : ''} sa ${level.name} na ginawan ng draft ni ${person.name}, ang aming AI helper.`,
     drafted: 'AI ang gumawa ng draft.', toReview: 'Handa na para sa pagsusuri ng guro.', reviewedBy: 'Sumuri:', exam: 'Pagsusulit',
   },
   ceb: {
-    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga leksyon ug pasulit sa ${level.name} nga gihimoan og draft ni ${person.name}, ang among AI helper.`,
+    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga leksyon${exams ? ' ug pasulit' : ''} sa ${level.name} nga gihimoan og draft ni ${person.name}, ang among AI helper.`,
     drafted: 'AI ang naghimo sa draft.', toReview: 'Andam na para sa pagsusi sa magtutudlo.', reviewedBy: 'Nagsusi:', exam: 'Pasulit',
   },
 });
@@ -55,7 +56,7 @@ const subjects = [...new Set(works.map((w) => w.subject))].map((id) => ({ id, wo
               </p>
               <ul class="divide-y divide-rule border-y border-rule text-body *:py-2.5">
                 {rows.map(({ work, exam }) => (
-                  <li><a class="link" lang={work.language} href={to(work.href)}>{work.title}</a>{work.kind === 'exam' ? `, ${words.exam.toLowerCase()}` : exam && <> · <a class="link" href={to(exam.href)}>{words.exam}</a></>}</li>
+                  <li><a class="link" lang={work.language} href={to(work.href)}>{work.title}</a>{work.kind === 'exam' ? `, ${words.exam.toLowerCase()}` : exam && <> · <a class="link" href={to(exam.href)} aria-label={`${words.exam}: ${work.title}`}>{words.exam}</a></>}</li>
                 ))}
               </ul>
             </div>
