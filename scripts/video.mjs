@@ -12,7 +12,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, lastsWell, problemsOf, record, takeName, videoQueue, videoVoice, voiceBody, voiceRequest } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, lastsWell, problemsOf, record, secondsInside, takeName, videoQueue, videoVoice, voiceBody, voiceRequest } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -336,14 +336,17 @@ const commands = {
       .filter((id) => scripts(id).every((file) => existsSync(file)));
     // GitHub stops the job after 15 minutes, and then nothing would be kept.
     const until = Date.now() + 10 * 60_000;
-    const problems = {};
+    const problems = {}, list = join(folder, 'problems.json');
+    // Lessons that aren't recorded this time keep their problems.
+    const others = Object.entries(existsSync(list) ? JSON.parse(read(list)) : {}).filter(([id]) => !lessons.includes(id));
     for (const id of lessons) {
       try {
         const request = JSON.parse(read(join(folder, `${id}.request`)));
         if (request.problem) { problems[id] = request.problem; continue; }
         const texts = Object.keys(names).map((kind) => ({ kind, body: voiceBody(request[kind]?.text), around: request[kind]?.around }));
         for (const { kind, body, around } of texts) {
-          let kept = 0;
+          // How long the best reading so far lasts. Any reading is better than none.
+          let kept = Infinity;
           for (let reading = 1; reading <= READINGS && !lastsWell(kind, kept, MARGIN); reading++) {
             let made;
             try {
@@ -355,7 +358,7 @@ const commands = {
             }
             const seconds = made.seconds + around;
             console.log(`${id}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
-            if (lastsWell(kind, kept) && !lastsWell(kind, seconds, MARGIN)) continue;
+            if (secondsInside(kind, seconds) <= secondsInside(kind, kept)) continue;
             writeFileSync(join(folder, takeName(speaker, body)), made.take);
             kept = seconds;
           }
@@ -365,7 +368,7 @@ const commands = {
       }
     }
     // Only the `make` of these lessons stops. The recordings of the others are paid for, so this fails only if there are none.
-    writeFileSync(join(folder, 'problems.json'), JSON.stringify(problems));
+    writeFileSync(list, JSON.stringify({ ...Object.fromEntries(others), ...problems }));
     const said = Object.entries(problems).map(([id, problem]) => `${id}: ${problem}`).join('\n');
     if (Object.keys(problems).length === lessons.length) throw new Stop(`No lesson was recorded.\n${said}`);
     if (said) console.error(said);

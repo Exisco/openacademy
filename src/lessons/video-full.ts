@@ -47,8 +47,16 @@ export function voiceBody(text: string): string {
 export async function record(voice: string, key: string, body: string, until: number, get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((next) => setTimeout(next, ms))): Promise<{ take: string; seconds: number }> {
   for (let tries = 1; ; tries++) {
     if (Date.now() > until) throw new Stop('There was no time left to record it.');
-    const reply = await get(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(120_000) });
-    const take = await reply.text();
+    let reply: Response, take: string;
+    try {
+      reply = await get(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(120_000) });
+      take = await reply.text();
+    } catch (error) {
+      // A broken connection, or an answer that takes too long, often works the next time.
+      if (tries === 4) throw new Stop(`ElevenLabs didn't answer: ${(error as Error).message}`);
+      await wait(tries * 5000);
+      continue;
+    }
     if (reply.ok) {
       const seconds = JSON.parse(take).alignment?.character_end_times_seconds?.at(-1);
       if (!(seconds > 0)) throw new Stop('ElevenLabs sent a recording without the times of its words.');
@@ -82,8 +90,10 @@ const wanted: Record<Kind, { width: number; height: number; seconds: [number, nu
   short: { width: 1080, height: 1920, seconds: [12, 35] },
 };
 
+/** How many seconds a length is inside the limits. Below 0, it is outside them. */
+export const secondsInside = (kind: Kind, seconds: number) => Math.min(seconds - wanted[kind].seconds[0], wanted[kind].seconds[1] - seconds);
 /** Whether a finished video lasts as long as it should. An estimate needs a `margin`, in seconds. */
-export const lastsWell = (kind: Kind, seconds: number, margin = 0) => seconds >= wanted[kind].seconds[0] + margin && seconds <= wanted[kind].seconds[1] - margin;
+export const lastsWell = (kind: Kind, seconds: number, margin = 0) => secondsInside(kind, seconds) >= margin;
 
 export interface Made { width: number; height: number; seconds: number; /** The average volume in dB, as ffmpeg's volumedetect prints it. */ volume: number }
 
