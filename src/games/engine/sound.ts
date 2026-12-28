@@ -35,7 +35,12 @@ export class Sound {
     this.asleep = false;
     this.touched = touched && this.context?.state !== 'running';
     if (!this.context) {
-      this.context = new AudioContext();
+      try {
+        this.context = new AudioContext();
+      } catch {
+        // Some browsers have no Web Audio, such as an iPhone in Lockdown Mode. The game is silent there.
+        return;
+      }
       // Without this, an iPhone whose ring switch is off plays nothing.
       const { audioSession } = navigator as { audioSession?: { type: string } };
       if (audioSession) audioSession.type = 'playback';

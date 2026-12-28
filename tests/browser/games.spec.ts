@@ -504,7 +504,18 @@ test('a step goes on when the browser can\'t play its recording', async ({ page 
   await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
 });
 
-test('a thing that is put in its place during a drag is put there only once', async ({ page }) => {
+test('a game opens and goes on in a browser without Web Audio', async ({ page }) => {
+  await page.addInitScript(() => void Reflect.deleteProperty(window, 'AudioContext'));
+  await page.clock.install();
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  await expect(step(page).locator('[data-words=done]')).toBeVisible();
+  await page.clock.runFor(30_000);
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
+});
+
+test('a thing that is put in its place during a drag is put there only once',async ({ page }) => {
   await open(page, 'washing-the-dishes');
   for (let i = 0; i < 2; i++) await finish(page, tap);
   const soap = page.getByRole('button', { name: 'Dish soap' });
