@@ -355,6 +355,29 @@ test('a game that the Forward button opened goes on after a tap, though sound wa
   await expect(step(page)).toHaveAccessibleName(/^Step 2 /, { timeout: 20_000 });
 });
 
+test('words that the browser holds back wait for the first touch, however late it comes', async ({ page }) => {
+  await page.addInitScript(() => {
+    const resume = AudioContext.prototype.resume;
+    AudioContext.prototype.resume = function () {
+      return ['pointerup', 'click'].includes(window.event?.type ?? '') ? resume.call(this) : this.suspend();
+    };
+  });
+  await page.clock.install();
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await part(page, 'close').click();
+  // Going back in the history comes a moment later.
+  await page.waitForTimeout(300);
+  await page.goForward();
+  const saying = step(page).locator('[data-saying]');
+  await expect(saying).toBeVisible();
+  await page.clock.runFor(30_000);
+  await expect(saying).toBeVisible();
+  // After the touch, they are said to the end.
+  await saying.click();
+  await expect(page.locator('[data-saying]')).toHaveCount(0, { timeout: 20_000 });
+});
+
 test('a thing that is held while the game closes goes back',async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);

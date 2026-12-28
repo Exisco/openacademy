@@ -160,7 +160,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       if (isOpen()) addEntry();
       return;
     }
-    if (history.state?.game && !isOpen()) sound.wake();
+    if (history.state?.game && !isOpen()) sound.wake(false);
     setOpen(!!history.state?.game);
   });
   part('close').addEventListener('click', close);

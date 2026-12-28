@@ -22,6 +22,8 @@ export class Sound {
   private rubbed?: string;
   private stopRubbing = 0;
   private asleep = true;
+  /** A touch came since sound last played. If it still doesn't play, the browser can't, and isn't only waiting for a touch. */
+  private touched = false;
   /** Hears which recording is being said. */
   private telling?: (index: number) => void;
   /** Goes up when something new is said, so that what was planned before it stays silent. */
@@ -29,8 +31,9 @@ export class Sound {
 
   constructor(private readonly music: string) {}
 
-  wake() {
+  wake(touched = true) {
     this.asleep = false;
+    this.touched = touched && this.context?.state !== 'running';
     if (!this.context) {
       this.context = new AudioContext();
       // Without this, an iPhone whose ring switch is off plays nothing.
@@ -138,11 +141,13 @@ export class Sound {
     if (this.on.music) this.fade('music', loudness.music, 0.8);
   }
 
-  /** Answers whether a recording ended in time. It never ends where the browser can't play sound. Only time while the page can be seen counts. */
+  /** Answers whether a recording ended in time. It never ends where the browser can't play sound. Only time while the page can be seen counts, and not while sound waits for a touch. */
   private end(source: AudioBufferSourceNode, left: number): Promise<boolean> {
     return new Promise((go) => {
       const watch = setInterval(() => {
-        if (!document.hidden) left -= 500;
+        const running = this.context!.state === 'running';
+        if (running) this.touched = false;
+        if (!document.hidden && (running || this.touched)) left -= 500;
         if (left <= 0) stop(false);
       }, 500);
       const stop = (ended: boolean) => {
