@@ -5,8 +5,8 @@
  */
 export type Layer = 'voice' | 'sounds' | 'music';
 
-const loudness: Record<Layer, number> = { voice: 1, sounds: 0.55, music: 0.3 };
-const underVoice = 0.09;
+const loudness: Record<Layer, number> = { voice: 1, sounds: 0.55, music: 0.13 };
+const underVoice = 0.045;
 
 export class Sound {
   readonly on: Record<Layer, boolean> = { voice: true, sounds: true, music: true };
