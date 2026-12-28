@@ -113,7 +113,7 @@ Gusto nilang **tulungan si Lam-ang**.
 
 **Bakit ayaw sanang paalisin ni Namongan si Lam-ang?**
 
-Hanapin ang sinabi niya: "Marami at mayayaman ang mga manliligaw niya. Baka masaktan ka lang."
+Hanapin ang sinabi niya: "Marami at mayayaman ang mga manliligaw niya, anak. Baka masaktan ka lang."
 
 Gusto niyang **iligtas sa lungkot ang anak**. Mahal niya ito.
 

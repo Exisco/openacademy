@@ -43,7 +43,7 @@ Imagine the fish swimming to the left. Start at the head and move to the tail.
 | Fin | Where | What it does |
 | --- | --- | --- |
 | **Dorsal** | on the back | keeps the fish from rolling over |
-| **Pectoral** | on each side, behind the gill cover | turn, stop and steer |
+| **Pectoral** | on each side, behind the gill cover | help the fish turn, stop and steer |
 | **Pelvic** | on the belly | help the fish stay steady, and move up or down |
 | **Anal** | under the body, near the tail | keeps the fish steady |
 | **Caudal** (tail fin) | at the end | pushes the fish forward |

@@ -136,7 +136,7 @@ Dapat gumuhit si Mina ng **😢**.
 
 ## Self-check
 
-1. Kunin ang mga guhit mo sa "Ikaw naman!". Mayroon ka nang **mukha mo** at **gusto mo**. Idagdag ang isang guhit ng **kaya mong gawin**.
+1. Kunin ang mga guhit mo sa "Ikaw naman!". May guhit ka na ng **mukha mo** at ng **gusto mo**. Gumuhit pa ng isa: ang **kaya mong gawin**.
 2. Ipakita ito sa kasama mo. Huwag munang magsalita. Ano ang hula niya?
 3. Sabihin kung tama ang hula niya. Sabihin din kung ano ang ibig sabihin ng bawat guhit.
 

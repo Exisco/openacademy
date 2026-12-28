@@ -97,7 +97,7 @@ concepts:
         why: "She tells the truth and says sorry."
       - ask: "You and Mina both want the swing. What is a good thing to say?"
         level: hard
-        choices: ["\"Nobody can use it!\"", "\"I was here, so go home!\"", "\"You go first, then me.\""]
+        choices: ["\"Nobody can use it!\"", "\"I was here first, so go home!\"", "\"You go first, then me.\""]
         answer: "\"You go first, then me.\""
         why: "Friends take turns."
       - ask: "Yesterday, Lito said no to a game. Today he sits alone. What can you do?"

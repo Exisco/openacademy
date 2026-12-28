@@ -38,7 +38,7 @@ concepts:
         choices: ["dumating ang mga barko, hinarang siya ni Sumarang, natumba ang kubo", "natumba ang kubo, dumating ang mga barko, hinarang siya ni Sumarang", "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"]
         answer: "hinarang siya ni Sumarang, natumba ang kubo, dumating ang mga barko"
         why: "Nasa daan pa siya nang harangin. Dumating ang mga barko bago ang kasal."
-      - ask: "Ano kaya ang mangyayari kung hindi tumilaok ang tandang?"
+      - ask: "Ano kaya ang nangyari kung hindi tumilaok ang tandang?"
         level: hard
         choices: ["Malamang na natumba rin ang kubo.", "Malamang na hindi agad napansin si Lam-ang.", "Malamang na umalis si Ines sa bayan."]
         answer: "Malamang na hindi agad napansin si Lam-ang."
@@ -95,7 +95,7 @@ concepts:
         choices: ["Ayaw nila kay Ines.", "Mahalaga sa kanila ang gusto ni Ines.", "Hindi nila kilala si Ines."]
         answer: "Mahalaga sa kanila ang gusto ni Ines."
         why: "Siya ang ikakasal, kaya hinintay nila ang sagot niya."
-      - ask: "Bakit kaya nangungutya ang salita ni Sumarang kay Lam-ang?"
+      - ask: "Bakit kaya kinutya ni Sumarang si Lam-ang?"
         level: hard
         choices: ["Gusto niyang maging kaibigan nito.", "Nag-aalala siya sa kalusugan nito.", "Natatakot siyang maagawan."]
         answer: "Natatakot siyang maagawan."

@@ -22,7 +22,7 @@ What do a stone, a glass of water and the air in a ball have in common? They are
 
 **Matter is anything that has mass and takes up space.** Something must do both.
 
-**Mass** is how much matter an object has. We measure it in grams (g) and kilograms (kg), with a balance or a scale. A sack of rice has more mass than a cup of rice.
+**Mass** is how much matter an object has. We measure it in grams (g) and kilograms (kg), with a balance or a scale. On a balance, the side with more mass goes down. A sack of rice has more mass than a cup of rice.
 
 **Taking up space** means that no other object can be in exactly the same place at the same time. The amount of space is called **volume**. We can measure the volume of water in milliliters (mL).
 

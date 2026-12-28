@@ -22,7 +22,7 @@ concepts:
         level: easy
         choices: ["paano magtanim ng pechay", "gulay", "berde"]
         answer: "paano magtanim ng pechay"
-        why: "Tiyak ito sa gusto niyang malaman."
+        why: "Tinutukoy nito mismo ang gusto niyang malaman."
       - ask: "Ano ang dapat gawin bago gumamit ng search engine?"
         level: easy
         choices: ["isara ang mga bintana", "magpaalam sa nakatatanda", "ibigay ang password sa kaibigan"]
@@ -134,8 +134,8 @@ concepts:
         why: "Madalas na panloloko ang ganitong mensahe. Isara ito at sabihin sa nakatatandang pinagkakatiwalaan mo."
       - ask: "Paano isusulat ang nakuhang impormasyon sa takdang-aralin?"
         level: easy
-        choices: ["kopyahin ang buong pahina", "burahin ang pangalan ng sumulat", "sa sariling salita, at binabanggit ang pinagkunan"]
-        answer: "sa sariling salita, at binabanggit ang pinagkunan"
+        choices: ["kopyahin ang buong pahina", "burahin ang pangalan ng sumulat", "sa sariling salita, at babanggitin ang pinagkunan"]
+        answer: "sa sariling salita, at babanggitin ang pinagkunan"
         why: "Iginagalang nito ang gawa ng iba."
       - ask: "Sino ang mabuting kasama kapag naghahanap sa internet?"
         level: easy

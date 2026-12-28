@@ -137,11 +137,11 @@ concepts:
         choices: ["Its days are longer.", "It has no minutes.", "Nobody mixes up morning and evening."]
         answer: "Nobody mixes up morning and evening."
         why: "Each hour comes only once a day."
-      - ask: "A nurse gives medicine at 08:00 and at 20:00. What are these times on a 12-hour clock?"
+      - ask: "A nurse gives medicine at 08:00 and at 20:00. Why does her chart not need a.m. or p.m.?"
         level: hard
-        choices: ["8:00 a.m. and 10:00 p.m.", "8:00 a.m. and 8:00 p.m.", "8:00 p.m. and 8:00 a.m."]
-        answer: "8:00 a.m. and 8:00 p.m."
-        why: "08:00 is in the morning. 20 − 12 = 8, so 20:00 is 8:00 p.m."
+        choices: ["Both times are in the morning.", "Each hour comes only once a day.", "The chart has no minutes."]
+        answer: "Each hour comes only once a day."
+        why: "The 24-hour clock counts from 00 to 23, so no hour comes twice."
       - ask: "Sam writes \"19:00 p.m.\" on a poster. What should he fix?"
         level: hard
         choices: ["Take away \"p.m.\"", "Change \"p.m.\" to \"a.m.\"", "Add another zero"]

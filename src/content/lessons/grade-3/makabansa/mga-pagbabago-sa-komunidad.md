@@ -135,6 +135,8 @@ Pinakamagandang bahagi ng aralin ang pakikipag-usap sa matatanda. Samahan ang ba
 
 Kung bago lang kayo sa lugar, puwedeng ikuwento ang pinanggalingan ninyo.
 
+Sa ilang lugar, gasera pa rin ang ilaw o naglalakad pa rin nang malayo ang mga bata. Sabihin sa bata na magkakaiba ang pagbabago sa bawat komunidad, at walang dapat ikahiya rito.
+
 May mga pagbabagong malungkot, tulad ng nangyari sa bagyo, sunog o paglipat ng tirahan. Kung ayaw itong pag-usapan ng bata, pumili ng ibang pagbabago.
 
 Kathang-isip sina Mina, Lolo Doy at Ben, at ang kanilang komunidad.
