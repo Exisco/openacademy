@@ -152,7 +152,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Basura Squad
 
 - **Skill:** Sorting the rubbish.
-- **Play:** Drop each thing into the right bin: compostable (nabubulok), recyclable, or residual, which is what's left. Batteries go to an adult.
+- **Play:** Drop each thing into the right bin: compostable (nabubulok), recyclable, or residual, which is what's left. For batteries, broken glass, sharp things and dirty waste, stop and call an adult.
 - **Why it matters:** A banana peel can feed the soil, but only if it isn't mixed with plastic.
 - **At home:** Label two or three boxes and sort for one day.
 - **Care:** Broken glass, batteries, anything sharp and dirty waste such as diapers and used tissues are for adults. A child who finds some stops, doesn't touch it and calls an adult. Everyone washes their hands after sorting. Barangays name their bins differently, and [the law](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf) says "non-recyclable" where many people say residual.
