@@ -10,12 +10,12 @@ This is a list to choose from, not a promise to build.
 | --- | --- | --- | --- | --- | --- | --- |
 | [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | Building | Dec 2026 |
 | [Goodbye, Germs!](#goodbye-germs) | Washing your hands | K to 1 (5 to 7) | Wet, soap, scrub, rinse, dry | `g1-gmrc-t1-07` | Idea | Dec 2026 |
-| [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
+| [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | `g1-gmrc-t1-03` | Idea | Dec 2026 |
 | [Wake Up, Sleepy Bed!](#wake-up-sleepy-bed) | Making your bed | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [The Great Fold-Off](#the-great-fold-off) | Folding clothes | 2 to 4 (7 to 10) | Fold, sort | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [Walis Warriors](#walis-warriors) | Sweeping the floor | 2 to 4 (7 to 10) | Sweep, scoop | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Operation Labada](#operation-labada) | Doing the laundry | 5 to 6 (10 to 12) | Sort, scrub, rinse, hang | `g4-epp-afa-fcs-ia-t2-12` | Idea | Dec 2026 |
-| [Crack the Egg Code](#crack-the-egg-code) | Cooking an egg | 5 to 6 (10 to 12) | Put in order, turn, time | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
+| [Crack the Egg Code](#crack-the-egg-code) | Cooking an egg | 5 to 6 (10 to 12) | Put in order, time, check | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
 | [Stop, Look, Tawid!](#stop-look-tawid) | Crossing the road safely | 2 to 4 (7 to 10) | Look, wait, decide | `g5-gmrc-t1-07` | Idea | Dec 2026 |
 | [Turtle Under the Table](#turtle-under-the-table) | Drop, cover and hold in an earthquake | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
 | [Before Signal No. 1](#before-signal-no-1) | Packing a typhoon go bag | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
@@ -47,7 +47,7 @@ Each game is made for one age group, so its pictures, voice, sounds and words fi
 
 A game has one look, with no switch for other ages. What suits younger children may not suit older ones, so another age group gets its own games.
 
-Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps or keys.
+Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps alone and with keys alone.
 
 This file is about what to make. A game's languages, recordings and download size are planned when it is built, within the [product limits](PRODUCT.md#capabilities-and-constraints).
 
@@ -56,7 +56,7 @@ This file is about what to make. A game's languages, recordings and download siz
 The title is for the child, and the skill stands beside it in plain words so that parents know what the game teaches. The titles can still change before a game is built.
 
 - **K to 1:** sounds, rhythm and animals, in two to four easy words. *Goodbye, Germs!*
-- **2 to 4:** teams, heroes and detectives. *Walis Warriors*
+- **2 to 4:** teams, heroes, detectives, contests, sounds and calls to action. *Walis Warriors*
 - **5 to 6:** a mission or a challenge, with nothing babyish. *Before Signal No. 1*
 
 Keep safety games calm, never scary or silly. Search for the title first, and choose another if a children's game already has it.
@@ -120,7 +120,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Crack the Egg Code
 
 - **Skill:** Cooking an egg.
-- **Play:** Wash hands, crack the egg, wash hands again, set the heat, wait until the egg is firm and turn off the stove. Turning off the stove is a step of its own.
+- **Play:** Wash hands, crack the egg, wash hands again and call the adult, who sets the heat and cooks the egg. Say when the egg is firm. The adult turns off the stove, and the child checks that it is off without touching it. Turning off the stove is a step of its own.
 - **Why it matters:** Cooking is about order and timing, and about leaving the kitchen safe.
 - **At home:** Cook one together. The adult handles the stove.
 - **Care:** The adult handles the stove and the hot pan. An adult must be there for the real thing, and the game says so before and after.
@@ -136,10 +136,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. Near the sea, everyone goes straight to high ground instead, even a child who is alone, because a tsunami can follow a strong earthquake. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
 - **Why it matters:** A child who has practised knows what to do without having to think.
-- **At home:** Find the strong table and agree on a meeting place outside.
-- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near and for outdoors are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
+- **At home:** Find the strong table and agree on a meeting place outside. Near the sea, choose one on high ground.
+- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near, for outdoors and for places near the sea are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
 
 ### Before Signal No. 1
 
@@ -160,10 +160,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Tipid Detectives
 
 - **Skill:** Saving water and power.
-- **Play:** Walk through a house and find the dripping tap, the light left on in an empty room and the electric fan that nobody is using. There is a water meter and an electric meter, and each fix slows down the one it belongs to.
+- **Play:** Walk through a house and find the dripping tap, the light left on in an empty room and the electric fan that nobody is using. After the tap, dry your hands before you touch a switch. There is a water meter and an electric meter, and each fix slows down the one it belongs to.
 - **Why it matters:** Small leaks and forgotten lights add up over a month.
 - **At home:** Go on the same hunt at home, and compare the next water and electric bills.
-- **Care:** Children turn off switches. Adults handle plugs.
+- **Care:** Children turn off switches, and only with dry hands. Adults handle plugs.
 
 ### Grow, Munggo, Grow!
 
@@ -171,7 +171,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Fill a can with soil, plant a munggo seed, give it enough water and sunlight, and watch the days go by. Too much water is a mistake that the child can fix.
 - **Why it matters:** Living things need care every day, not all at once.
 - **At home:** Grow munggo on wet cotton or in a can, and draw it each day.
-- **Care:** Use only a can or cup that held food or water, never paint, chemicals or engine oil. A cut can has a sharp rim. An adult prepares the can and covers the rim, or uses a plastic cup, and makes small holes in the bottom of whichever will hold soil. An adult stays close and keeps the seeds away from the child's mouth, nose and ears. Everyone washes their hands after touching soil.
+- **Care:** Use only a can or cup that held food or water, never paint, chemicals or engine oil. A cut can has a sharp rim. An adult prepares the can and covers the rim, or uses a plastic cup, and makes small holes in the bottom of whichever will hold soil. Empty the water that collects under it, because mosquitoes breed there. An adult stays close and keeps the seeds away from the child's mouth, nose and ears. Everyone washes their hands after touching soil.
 
 ### Sukli Superstar
 
@@ -195,7 +195,7 @@ A good idea fits all of these:
 
 1. **One age group,** from the table above.
 2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
-3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps or keys as another way to do every drag. If it works just as well as a quiz, it belongs in a lesson.
+3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps alone and keys alone as other ways to do every drag or scrub. If it works just as well as a quiz, it belongs in a lesson.
 4. **An adult's part** that needs nothing a family doesn't already have, and makes the child want to do the real thing that day.
 5. **Safe to copy.** Say what only an adult does, and have the game tell the child to do that part only with an adult. Leave out ideas that stay unsafe even then. A game about a sudden emergency also shows safe steps for a child who is alone.
 6. **At home in the Philippines,** with things, places and habits that children here know.
