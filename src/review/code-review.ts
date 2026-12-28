@@ -75,6 +75,9 @@ export function readFindings(reply: string): Finding[] {
     return { file: f.file, line: Number(f.line) || 1, severity: String(f.severity ?? 'important'), summary: f.summary, failure_scenario: String(f.failure_scenario ?? '') };
   });
 }
+export const minor = (f: Finding) => /^(nit|low|minor)$/i.test(f.severity);
+/** The small problems that turn up after the first round. Fixing those too could go on for ever, so they don't stop the merge. */
+export const onlyListed = (findings: Finding[]): Judged[] => findings.filter(minor).map((f) => ({ ...f, fixed: false, note: 'Found after small problems were dealt with, so it is only listed.' }));
 
 /** Asked for the whole pull request, and again once it has fixes, because the paths can't show everything that needs a person or a browser test. */
 export const attentionPrompt = (title: string, body: string, files: string[], diff: string) => `A pull request changes Mulat, a free lesson site for children in the Philippines. If its code review and tests pass, it goes live without a person looking at it, unless you say that a person must. You don't look for bugs. Others do.
@@ -106,10 +109,15 @@ export const attentionSchema = object({ person: { type: 'array', items: words },
 export interface Attention { person: string[]; untested: string }
 
 const listed = (findings: Finding[]) => findings.map((f, i) => `Problem ${i + 1} (${f.severity})\nPlace: ${f.file}:${f.line}\nProblem: ${f.summary}\nWhat goes wrong: ${f.failure_scenario}`).join('\n\n');
+/** The first line of the commit with the fixes. */
+export const fixedTitle = 'Fix what the code review found';
+/** The last line of that commit, unless a small problem is still open. It tells a later review of the same pull request not to look for more of them. */
+export const settledNote = (pull: string, open: Finding[]) => (open.some(minor) ? '' : `Small problems settled in ${pull}`);
 export const fixPrompt = (findings: Finding[]) => `A code review of this repository's current branch found the problems below. Fix every one, whatever its severity, in the files of this folder.
 
 - Look at each problem yourself first. If the reviewer is mistaken, change nothing for it and say why.
 - Fix the cause with the smallest change that does it, in the style of the code around it. Change nothing else.
+- Taking something out is often the best fix. For a small problem, add no new feature, option, rule or promise. If it can't be fixed without one, change nothing for it, say so, and answer "fixed": false and "needsPerson": false.
 - Update the tests, documents and translations that belong to what you change. Never weaken, skip or delete a test to make it pass.
 - Browser tests are in tests/browser/. Follow the ones that are there.
 - You can read and edit files, but not run anything. The tests run after you.
@@ -145,7 +153,7 @@ export function matchFixes(findings: Finding[], results: { problem: number; fixe
 
 export interface Outcome {
   fixed: Judged[];
-  /** Problems that the fixer calls mistaken. An important one still needs a person to settle it. */
+  /** Problems that the fixer calls mistaken, and small ones that it leaves because the fix needs a new feature, option, rule or promise, or that turned up after the first round. An important one still needs a person to settle it. */
   disputed: Judged[];
   /** Problems that are still there, such as when the rounds ran out, the checks fail with the fixes, or only a person can fix them. */
   open: (Finding & Partial<Judged>)[];
@@ -157,7 +165,6 @@ export interface Outcome {
   notStarted?: string[];
   person: string[];
 }
-const minor = (f: Finding) => /^(nit|low|medium|minor)$/i.test(f.severity);
 /** `approve` lets the pull request merge by itself. */
 export function verdict({ open, disputed, broken, unfinished, person }: Outcome): 'APPROVE' | 'COMMENT' | 'REQUEST_CHANGES' {
   if (open.length || broken || unfinished) return 'REQUEST_CHANGES';
