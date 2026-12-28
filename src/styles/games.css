@@ -107,6 +107,11 @@
       .game-top, .game-step { padding-inline: 0.75rem; }
       .game-step { justify-content: flex-start; }
       .game-layers button { padding-inline: 0.5rem; }
+      /* The invitation has to be seen without scrolling, and both buttons fit beside each other. */
+      [data-step="finish"] .game-scene { width: min(100%, calc(34dvh * 4 / 3)); }
+      [data-step="finish"] .game-words { font-size: 1.25rem; }
+      [data-step="finish"] .game-mission { padding: 0.75rem 1rem; }
+      &[data-at="last"] .game-foot .btn { padding-inline: 0.75rem; font-size: 1.125rem; }
     }
   }
   /* A computer or a tablet on its side: a larger picture on the left, the words on the right. */
