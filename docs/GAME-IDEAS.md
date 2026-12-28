@@ -49,12 +49,7 @@ A game has one look, with no switch for other ages. What suits younger children 
 
 Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps or keys.
 
-Games follow the picture books in two ways:
-
-- **Languages:** the page around a game comes in English, Filipino and Cebuano. The game itself, its words and voice included, comes in English and Filipino, and opens in Filipino on the Cebuano page.
-- **Size:** everything that loads before play starts stays under 300 KB, sound included, but not counting optional images. The rest of the voice and any song load only as they are needed, in the language being played.
-
-The [product limits](PRODUCT.md#capabilities-and-constraints) say more.
+This file is about what to make. A game's languages, recordings and download size are planned when it is built, within the [product limits](PRODUCT.md#capabilities-and-constraints).
 
 ## A title that children want to tap
 
