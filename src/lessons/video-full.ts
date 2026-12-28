@@ -41,7 +41,7 @@ export function problemsOf(kind: Kind, printed: string, { width, height, seconds
   const voice = printed.match(/^voice (.*)$/m)?.[1];
   if (voice !== `Phonon ${narrator}`) found.push(`the voice is "${voice}", not ${narrator}`);
   if (width !== size.width || height !== size.height) found.push(`it is ${width} by ${height}, not ${size.width} by ${size.height}`);
-  if (seconds < least || seconds > most) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
+  if (!(seconds >= least && seconds <= most)) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
   if (!(volume > -40)) found.push(`it is almost silent (${volume} dB)`);
   return found;
 }
