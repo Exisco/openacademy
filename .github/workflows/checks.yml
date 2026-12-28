@@ -2,6 +2,8 @@ name: Checks
 
 on:
   pull_request:
+    # A draft may have waited for weeks, so it is checked again with the main of today.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   # GitHub starts nothing for a push or a merge that a workflow makes, so the code review and "Merge" ask for the checks.
@@ -70,8 +72,10 @@ jobs:
       # Lessons don't change how the site works, so they skip the browser.
       - id: scope
         if: matrix.codeOnly
-        run: echo "changes=$(node scripts/review-code.mjs scope HEAD^1)" >> "$GITHUB_OUTPUT"
-      - if: ${{ !matrix.codeOnly || steps.scope.outputs.changes == 'code' }}
+        run: |
+          changes=$(node scripts/review-code.mjs scope HEAD^1)
+          echo "changes=$changes" >> "$GITHUB_OUTPUT"
+      - if: ${{ !matrix.codeOnly || steps.scope.outputs.changes != 'lessons' }}
         run: ${{ matrix.run }}
 
   # The one check that main's merge rule names, so adding a check above needs no change in GitHub's settings.

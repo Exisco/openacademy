@@ -392,9 +392,11 @@ What it does is in [the README](../README.md#the-ai-check). To turn it on, once:
 
 Without the token, the check says so and stops.
 
-[The code review](../README.md#the-code-review) uses the same token and the same setting. To stop it from merging by itself, open **Actions > Merge** on GitHub and choose **Disable workflow** in the menu. Reviews and fixes go on. To stop those too, disable **Code review**. If a change that merged by itself breaks the site, [undo the release](#undo-a-release).
+[The code review](../README.md#the-code-review) uses the same token and the same setting. To stop it from merging by itself, open **Actions > Merge** on GitHub and choose **Disable workflow** in the menu. Reviews and fixes go on, and the review then says that a person merges. To stop those too, disable **Code review**. If a change that merged by itself breaks the site, [undo the release](#undo-a-release).
 
-When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. You can leave that: the code review has already started the checks itself.
+When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check** or **Lesson video**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
+
+An approved pull request stops waiting to merge when a check fails. If the check passes on a second run, open **Actions > Merge > Run workflow** and enter the number of the pull request and the full id of its last commit.
 
 ## Lesson and exam numbers
 

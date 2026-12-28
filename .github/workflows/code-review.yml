@@ -26,9 +26,7 @@ on:
       - 'scripts/posts/README.md'
 
 permissions:
-  actions: write
-  contents: write
-  pull-requests: write
+  contents: read
 
 # A new push replaces the review in progress. The review's own push must not stop the job that made it.
 concurrency:
@@ -66,18 +64,61 @@ jobs:
           cache: npm
       - if: steps.setup.outputs.ready
         run: npm ci && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
-      # Asks the AI and runs the pull request's code, so it gets no sign-in to GitHub.
-      - if: steps.setup.outputs.ready
+      - id: script
+        if: steps.setup.outputs.ready
+        run: |
+          if [ -f scripts/review-code.mjs ]; then echo ready=true >> "$GITHUB_OUTPUT"
+          else echo '::warning::This branch is older than the code review. Bring it up to date with main to have it reviewed.'; fi
+      # Asks the AI and runs the pull request's code, so this job can't change anything on GitHub.
+      - if: steps.script.outputs.ready
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
         run: node scripts/review-code.mjs run
-      - if: steps.setup.outputs.ready
-        env:
+      - if: steps.script.outputs.ready
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-review
+          path: .code-review/
+          include-hidden-files: true
+          overwrite: true
+          retention-days: 7
+    outputs:
+      ready: ${{ steps.script.outputs.ready }}
+
+  # May push and approve, so it runs main's script and takes the review only as data.
+  publish:
+    name: Code review result
+    needs: review
+    if: needs.review.outputs.ready
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v8
+        with:
+          name: code-review
+          path: .code-review
+      - env:
           GH_TOKEN: ${{ github.token }}
           PULL: ${{ github.event.pull_request.number }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/review-code.mjs publish
+        run: |
+          if [ -f scripts/review-code.mjs ]; then node scripts/review-code.mjs publish
+          else echo '::warning::The code review is not on main yet, so its result is only in the files of this run.'; fi
