@@ -274,7 +274,7 @@ It stops and says why if text overlaps, is too small or runs off the board, if s
 | 2 to 4 (ages 7 to 10) | Normal pace, friendly | Short sentences, of about 12 words at most. Explain a new word right away |
 | 5 and 6 (ages 10 to 12) | Plainer, to the point | Full sentences that also say why. No baby talk, no cheering, and few exclamation marks |
 
-This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 86 and 40. Kindergarten's picture books can't have videos yet.
+This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 92 and 40. Kindergarten's picture books can't have videos yet.
 
 **The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
 
