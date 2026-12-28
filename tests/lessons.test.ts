@@ -171,9 +171,14 @@ it.each([['60', 60], ['60 left', 120], ['135', 135], ['5', 5], ['175 left', 5]])
   expect(ends[1]).toBeCloseTo(turn, 1);
   const [degrees, side] = words.split(' ');
   expect(html).toContain(`${degrees}-degree angle`);
+  const numbers = [...html.matchAll(/<text x="([\d.]+)" y="([\d.]+)">(\d+)<\/text>/g)];
+  // The numbers at the two ends hang below the base line, so a 5-degree line never runs through them.
+  const atEnds = numbers.filter(([, , , value]) => value === '0' || value === '180');
+  expect(atEnds).toHaveLength(4);
+  for (const [, , b] of atEnds) expect(+b - y).toBeGreaterThan(12);
   // Only every tenth degree has a number. The two on the line, from the inner row to the outer one:
   if (turn % 10) return;
-  const onLine = [...html.matchAll(/<text x="([\d.]+)" y="([\d.]+)">(\d+)<\/text>/g)]
+  const onLine = numbers
     .map(([, a, b, value]) => ({ value, far: Math.hypot(+a - x, y - +b), turn: (Math.atan2(y - +b, +a - x) * 180) / Math.PI }))
     .filter((n) => Math.abs(n.turn - turn) < 5)
     .sort((p, q) => p.far - q.far);

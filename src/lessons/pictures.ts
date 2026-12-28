@@ -336,11 +336,11 @@ export function renderPicture(source: string, lang: Language): string {
       // Each set of marks is one dashed arc of 180 parts, with a dash in the middle of its degree. That keeps an exam page light.
       const marks = (every: number, length: number, thick: number) =>
         `<path d="M${point(r - length / 2, 0)}A${r - length / 2} ${r - length / 2} 0 0 0 ${point(r - length / 2, 180)}" pathLength="180" fill="none" stroke="${INK}" stroke-width="${length}" stroke-dasharray="${thick} ${+(every - thick).toFixed(2)}" stroke-dashoffset="${thick / 2}"/>`;
-      // The numbers stand upright: turned along the arc, those over 100 would run together. The two at the bottom are lifted off the line.
+      // The numbers stand upright: turned along the arc, those over 100 would run together. Those at the two ends sit below the base line, clear of a 5-degree line.
       const numbers = (far: number, font: number, value: (turn: number) => number) =>
         `<g font-size="${font}">${Array.from({ length: 19 }, (_, i) => i * 10).map((turn) => {
           const [tx, ty] = point(far, turn).split(' ').map(Number);
-          return `<text x="${tx}" y="${+(ty + (turn % 180 ? font * 0.36 : -4)).toFixed(1)}">${value(turn)}</text>`;
+          return `<text x="${tx}" y="${+(ty + (turn % 180 ? font * 0.36 : 13)).toFixed(1)}">${value(turn)}</text>`;
         }).join('')}</g>`;
       const line = (turn: number) => `M${x} ${y}L${point(r + 12, turn)}`;
       const sweep = side ? 1 : 0;
@@ -353,7 +353,7 @@ export function renderPicture(source: string, lang: Language): string {
       const label = lang === 'fil'
         ? `Protractor sa anggulong ${degrees} digri, na bumubukas mula sa ${side ? 'kaliwa' : 'kanan'}. Ang mga bilang sa loob ay mula 0 sa kanan, at ang mga bilang sa labas ay mula 0 sa kaliwa`
         : `A protractor on a ${degrees}-degree angle that opens from the ${side ? 'left' : 'right'}. The inner numbers go from 0 on the right, and the outer numbers from 0 on the left`;
-      return svg(352, 186, label, body);
+      return svg(352, 194, label, body);
     }
     case 'plant': {
       // plant: parts named. plant letters: A to D, for questions.
