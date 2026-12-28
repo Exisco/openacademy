@@ -1,7 +1,7 @@
 name: Lesson video
 
 # Makes the video, Short and thumbnail of each lesson whose scripts a pull request adds or changes, and keeps them with
-# the run for a person to watch. It has no sign-in and uploads nothing: "Post lesson videos" does that after the merge.
+# the run for a person to watch. It holds no sign-in to YouTube or Facebook, and uploads nothing: "Post lesson videos" does that after the merge.
 on:
   pull_request:
     paths: ['scripts/full/**', 'scripts/short/**', 'scripts/thumbnail/**']
@@ -45,6 +45,15 @@ jobs:
           else lessons=$(node scripts/video.mjs waiting --since HEAD^1); fi
           echo "$lessons"
           echo "lessons=$lessons" >> "$GITHUB_OUTPUT"
+      # Our videos all have the same voice, so this stops without it, before a Mac is asked for. A copy of the repository may use the free voice.
+      - if: steps.pick.outputs.lessons != '[]' && !github.event.repository.fork
+        env:
+          VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && secrets.ELEVENLABS_VOICE_ID != '' }}
+        run: |
+          if [ "$VOICE" != true ]; then
+            echo "::error::Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as repository secrets, not in an environment. See docs/MAINTAINING.md."
+            exit 1
+          fi
 
   make:
     name: Make ${{ matrix.lesson }}
@@ -90,6 +99,9 @@ jobs:
           /usr/bin/python3 -m venv .phonon
           "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
       - name: Make the video, Short and thumbnail
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: node scripts/video.mjs make "$LESSON"
       # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
       - uses: actions/upload-artifact@v7

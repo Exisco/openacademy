@@ -39,6 +39,13 @@ describe('AI check', () => {
     }
     expect(answers.prompt).toContain('## Note for the parent or facilitator');
   });
+  it('has the bonus question worked out too, after the others', () => {
+    const bonus = { ask: 'What does a sensor do?', choices: ['It measures.', 'It sleeps.'], answer: 'It measures.', why: 'Sensors measure.' };
+    const withBonus: Unit = { ...unit, exam: { ...unit.exam!, data: { ...unit.exam!.data, bonus } } };
+    expect(firstTasks(withBonus)[0].prompt).toContain(`Question ${questions.length + 1}\n${bonus.ask}`);
+    const wrong = [...right, { question: questions.length + 1, right: ['B'], taught: true, reason: 'Because.' }];
+    expect(findingsFrom(withBonus, 'answers', { answers: wrong })).toMatchObject([{ severity: 'must-fix', quote: bonus.ask }]);
+  });
   it('looks for the three steps only in mathematics', () => {
     const steps = /"Do it"/;
     expect(firstTasks(unit)[2].prompt).not.toMatch(steps);

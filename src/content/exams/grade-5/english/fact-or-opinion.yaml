@@ -5,6 +5,11 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
+bonus:
+  ask: "An AI helper gives you an answer that sounds very sure. What should you do before you share it?"
+  choices: ["Share it, because it sounds sure.", "Check it in a book, or ask someone who knows.", "Leave it, because an AI helper is always wrong."]
+  answer: "Check it in a book, or ask someone who knows."
+  why: "An AI helper can be right or wrong. Sounding sure is not proof, so we check, just as we do with any other sentence."
 concepts:
   - name: "Fact or opinion"
     questions:

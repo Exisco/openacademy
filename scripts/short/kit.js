@@ -82,7 +82,7 @@ function puzzle({ question, hint, a, b, why, thinking, answer, reply, tip, remem
   const done = (p, win) => ['A', 'B'].map((letter) => letter === answer ? { told: 1, win } : { told: 1, fade: p });
   // `npm run video -- short` puts its ticks and chime on the third and sixth beat.
   scene({
-    phonon: 'Juniper', rate: 170, gap: .22, size: [720, 1280],
+    ...LOOK.voice, rate: 170, gap: .22, size: [720, 1280],
     beats: [
       { say: question, draw: () => board({}, {}, 'A or B?') },
       { say: hint, draw: (p) => board({ look: seg(p, 0, .45) }, { look: seg(p, .5, 1) }, 'A or B?') },
