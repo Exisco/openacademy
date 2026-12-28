@@ -2,8 +2,9 @@
 // The sign-in is kept outside this repository, in a file that only you can read.
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -11,7 +12,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, lastsWell, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, lastsWell, problemsOf, takeName, videoQueue, videoVoice, voiceRequest } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -23,6 +24,9 @@ const help = `npm run video -- <command>
   next [<how many>]          List the lessons that should get a video next
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
+  words <folder> <lesson>... Save what ElevenLabs should read for each lesson. Needs its voice, and not its key
+  speak <folder>             Have ElevenLabs read it, and save the recordings there. Needs the key, and runs no other tool or package.
+                             make then uses them, without the key, if LESSON_VOICE names the folder. For the workflow "Lesson video"
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
   waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
@@ -87,19 +91,32 @@ function ffmpeg(problem, ...options) {
 /** ElevenLabs reads the same words at another pace each time, once at 90 seconds in place of 66. Each reading is paid for, so it gets this many. */
 const READINGS = 3;
 
+/** One of Khan Explainer's own files. */
+function khanFile(name) {
+  const file = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', name);
+  if (!process.env.KHAN_EXPLAINER || !existsSync(file)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
+  return resolve(file);
+}
+
+const fullSceneOf = (id) => fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(`scripts/full/${id}.js`), mulat: read('public/mulat-face.svg'), siteName, voice: voice() });
+const shortSceneOf = (id, puzzle) => shortScene(id, {
+  kit: read('scripts/short/kit.js'), puzzle: read(puzzle), look: read('scripts/thumbnail/look.css'),
+  font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
+});
+
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene, readings = READINGS) {
-  const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
-  if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
+  const khan = khanFile('render.js');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
   const work = join(tmpdir(), 'openacademy-videos', id, name);
   mkdirSync(work, { recursive: true });
+  if (process.env.LESSON_VOICE) cpSync(process.env.LESSON_VOICE, join(work, '.voice'), { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   const video = join(work, `${name}.mp4`), { seconds } = measure(video);
-  if (readings > 1 && voice().name === 'ElevenLabs' && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
+  if (readings > 1 && process.env.ELEVENLABS_API_KEY && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
     console.log(`This reading lasts ${Math.round(seconds)} seconds, so ElevenLabs reads it again.`);
     rmSync(join(work, '.voice'), { recursive: true, force: true });
     return render(id, name, scene, readings - 1);
@@ -214,10 +231,7 @@ const commands = {
     readLesson(id);
     if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
     const short = resolve(`${id}-short.mp4`);
-    const { video, printed } = render(id, 'short', shortScene(id, {
-      kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
-      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
-    }));
+    const { video, printed } = render(id, 'short', shortSceneOf(id, file));
     const { ticks, chime } = soundTimes(printed);
     const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
     const sounds = [
@@ -248,7 +262,7 @@ const commands = {
     if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName, voice: voice() }));
+    const full = render(id, 'full', fullSceneOf(id));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
     const shortPrinted = commands.short(id, files.short);
@@ -267,6 +281,45 @@ const commands = {
     ];
     if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
+  },
+
+  async words(folder, ...ids) {
+    if (!folder || !ids.length) throw new Stop('Name a folder, and the lessons.');
+    mkdirSync(folder, { recursive: true });
+    const browser = await createRequire(khanFile('render.js'))('playwright').chromium.launch();
+    try {
+      for (const id of ids) {
+        readLesson(id);
+        for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
+          // The same way as Khan Explainer's render.js reads a scene.
+          const page = await browser.newPage();
+          await page.goto(pathToFileURL(khanFile('board.html')).href);
+          await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
+          const meta = await page.evaluate(() => window.sceneMeta());
+          if (!meta) throw new Stop(`The ${names[kind]} of "${id}" has a mistake in its script.`);
+          writeFileSync(join(folder, `${id}-${kind}.request`), JSON.stringify({ kind, ...voiceRequest(meta) }));
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+  },
+
+  async speak(folder) {
+    const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: id } = process.env;
+    if (!folder || !key || !id) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
+    for (const file of readdirSync(folder).filter((name) => name.endsWith('.request'))) {
+      const { kind, body, around } = JSON.parse(read(join(folder, file)));
+      for (let reading = 1; reading <= READINGS; reading++) {
+        const reply = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(id)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body });
+        const take = await reply.text();
+        if (!reply.ok) throw new Stop(`ElevenLabs answered ${reply.status}: ${take}`);
+        writeFileSync(join(folder, takeName(id, body)), take);
+        const seconds = JSON.parse(take).alignment.character_end_times_seconds.at(-1) + around;
+        console.log(`${file}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
+        if (lastsWell(kind, seconds)) break;
+      }
+    }
   },
 
   waiting(id, main) {

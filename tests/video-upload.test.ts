@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
-import { fullScene, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full';
+import { fullScene, problemsOf, takeName, videoQueue, videoVoice, voiceRequest } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -270,6 +270,15 @@ describe('the full video', () => {
     // GitHub gives an empty text for a secret that isn't there.
     expect(videoVoice({ ELEVENLABS_API_KEY: '', ELEVENLABS_VOICE_ID: '' }).name).toBe('Phonon Juniper');
     expect(() => videoVoice({ ELEVENLABS_API_KEY: 'a-key' })).toThrow('ELEVENLABS_VOICE_ID');
+  });
+  it('asks ElevenLabs without the key in the job that has the tool', () => {
+    const voice = videoVoice({ ELEVENLABS_VOICE_ID: 'a-voice' });
+    expect(voice.name).toBe('ElevenLabs');
+    const { body, around } = voiceRequest({ ...voice.scene, gap: .5, beats: [{ say: 'One.' }, { say: '', dur: 2 }, { say: 'Two.' }] });
+    expect(JSON.parse(body)).toEqual({ text: 'One. Two.', model_id: 'eleven_multilingual_v2', voice_settings: { speed: 1.05 } });
+    expect(around).toBeCloseTo(1.3 + 2 + 1);
+    expect(takeName('a-voice', body)).toMatch(/^[0-9a-f]{12}\.json$/);
+    expect(() => voiceRequest({ beats: [] })).toThrow('ELEVENLABS_VOICE_ID');
   });
   it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
     const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');

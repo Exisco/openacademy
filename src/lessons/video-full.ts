@@ -1,4 +1,5 @@
 /** A lesson's full video, for `npm run video -- make` and `next` (scripts/video.mjs). The drawing is in scripts/full/. */
+import { createHash } from 'node:crypto';
 import { getPlannedLesson, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { levels } from '../curriculum/levels.ts';
 import { Stop, type Kind } from './video-upload.ts';
@@ -10,15 +11,33 @@ export function checkVoice(planId: string): void {
 
 /** Who speaks: what Khan Explainer's scene asks for, and what it prints when it has used that voice. */
 export interface Voice { name: string; scene: Record<string, unknown> }
-/** The voice from ElevenLabs if its key and voice are set, or else the free one. The key stays in the environment, where Khan Explainer reads it. */
+/** The voice from ElevenLabs if one is set, or else the free one. Only the command that sends the words needs the key, so none is asked for here. */
 export function videoVoice(env: Record<string, string | undefined>): Voice {
   const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: voice } = env;
-  if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };
-  // With only one of them, the free voice would take over without a word.
-  if (!key || !voice) throw new Stop(`ElevenLabs also needs ${key ? 'ELEVENLABS_VOICE_ID' : 'ELEVENLABS_API_KEY'}. Set both, or neither for the free voice.`);
+  // With only the key, the free voice would take over without a word.
+  if (key && !voice) throw new Stop('ElevenLabs also needs ELEVENLABS_VOICE_ID. Set both, or neither for the free voice.');
+  if (!voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };
   // It pauses a lot between short lines. At 0.9, five readings of one script lasted 66 to 90 seconds, and Ian liked the one of 66.
   return { name: 'ElevenLabs', scene: { eleven: { voice, settings: { speed: 1.05 } } } };
 }
+
+/** What Khan Explainer tells about a scene. */
+export interface SceneMeta { eleven?: { settings: object }; gap?: number; beats: { say: string; dur?: number }[] }
+/**
+ * What Khan Explainer would send to ElevenLabs for a scene, so that a job without its packages can send it, and how many seconds
+ * the video lasts beyond the speech. If a new version of it asks in another way, it finds no recording and stops.
+ */
+export function voiceRequest({ eleven, gap = 0, beats }: SceneMeta): { body: string; around: number } {
+  if (!eleven) throw new Stop('This scene has another voice than ElevenLabs. Set ELEVENLABS_VOICE_ID.');
+  const silent = beats.filter((beat) => !beat.say).reduce((sum, beat) => sum + (beat.dur || 1), 0);
+  return {
+    body: JSON.stringify({ text: beats.map((beat) => beat.say).filter(Boolean).join(' '), model_id: 'eleven_multilingual_v2', voice_settings: eleven.settings }),
+    // It leaves 0.3 seconds before the first word and 1 after the last.
+    around: 1.3 + silent + gap * (beats.length - 1),
+  };
+}
+/** The name under which Khan Explainer looks for a recording. */
+export const takeName = (voice: string, body: string) => `${createHash('sha1').update(voice + body).digest('hex').slice(0, 12)}.json`;
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
 const spoken: Record<string, string> = { Mulat: 'Moolaht' };
