@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergeFindings, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePlace, settledNote, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -74,7 +74,6 @@ async function attend(base) {
   return ask({ prompt: attentionPrompt(process.env.TITLE ?? '', process.env.BODY ?? '', paths, text.slice(0, 400_000)), schema: attentionSchema });
 }
 const edit = (prompt, schema, use, again) => ask({ prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30 }, use, again);
-const commit = (...args) => git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', ...args);
 /** Throws away everything since the last commit. */
 function undo() {
   git('reset', '--hard');
@@ -129,28 +128,18 @@ async function run() {
   // Every new look at the same change finds other small problems, and their fixes bring more. So those are dealt with once.
   // GitHub's name for the pull request is refs/pull/<number>/merge. A branch may hold the fixes of another one.
   const pull = process.env.GITHUB_REF ?? 'HEAD';
-  /** The last commit of an earlier run that settled them, if any. Only what was pushed after it is searched for more. */
-  const settledAt = git('log', '-1', '--author=github-actions\\[bot\\]', `--grep=^${settledNote(pull, [])}$`, '--format=%H', `${base}..HEAD`);
+  let nits = !git('log', '--fixed-strings', '--author=github-actions[bot]', '--format=%B', `${base}..HEAD`).split('\n').includes(settledNote(pull, []));
   mkdirSync(folder, { recursive: true });
   if (!code.length || !intoMain) return writeFileSync(`${folder}/event`, 'SKIP');
 
   const outcome = { fixed: [], disputed: [], open: [], person: [] };
   const person = [];
-  /** Whether to look for small problems. Not any more once this run has committed fixes for them that needed no repair. */
-  let nits = true;
   /** The problems to fix. Small ones that weren't asked for may come up anyway, and are only listed in the report. */
-  const look = async (from, paths) => {
-    const ours = changedSince(base).map((c) => c.path);
-    const later = nits && settledAt ? codeIn(changedSince(settledAt).map((c) => c.path)).filter((path) => ours.includes(path)) : [];
-    const { rest, added } = mergeFindings(...await Promise.all([review(`${from}..HEAD`, paths, nits && !settledAt), later.length ? review(`${settledAt}..HEAD`, later, true) : []]));
-    const next = nits && !settledAt ? rest : [...rest.filter((f) => !minor(f)), ...added];
-    // After a repair, small problems are looked for once more. An open one stays, unless it is found again and so gets a new answer.
-    if (nits) {
-      outcome.disputed = outcome.disputed.filter((f) => !minor(f));
-      outcome.open = outcome.open.filter((f) => !minor(f) || !next.some((again) => samePlace(again, f)));
-    }
-    if (!nits || settledAt) outcome.disputed.push(...onlyListed(rest));
-    return next;
+  const look = async (range, paths, small) => {
+    const all = await review(range, paths, small);
+    if (small) return all;
+    outcome.disputed.push(...onlyListed(all));
+    return all.filter((f) => !minor(f));
   };
   /** Problems that aren't settled yet. Whatever is in here at the end is left open. */
   let found = [];
@@ -158,7 +147,7 @@ async function run() {
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
-    found = await look(base, code.length < changed.length ? code : undefined);
+    found = await look(`${base}..HEAD`, code.length < changed.length ? code : undefined, nits);
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
@@ -188,8 +177,11 @@ async function run() {
           outcome.broken = `\`${failed.command}\``;
           break;
         }
+        // After a repair, small problems are looked for once more, so they aren't settled yet.
+        const settled = from === base ? '' : settledNote(pull, [...outcome.open, ...judged.filter((f) => f.needsPerson || (dropped && f.fixed))]);
         // Nothing is left to commit if the repair took every fix out.
-        if (git('diff', '--cached', '--name-only')) commit('-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
+        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}\n\n${settled}`);
+        if (settled) nits = false;
       }
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
@@ -198,8 +190,7 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      if (from !== base) nits = false;
-      found = await look(from);
+      found = await look(`${from}..HEAD`, undefined, from === base && nits);
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
@@ -219,9 +210,6 @@ async function run() {
     outcome.unfinished = true;
   }
   outcome.open.push(...found);
-  // The last commit is this run's own and isn't pushed yet, so the line can still go into it. A search that broke off settles nothing.
-  const settled = settledNote(pull, outcome.open);
-  if (settled && git('rev-parse', 'HEAD') !== original && !(nits && outcome.unfinished)) commit('--amend', '-m', git('log', '-1', '--format=%B'), '-m', settled);
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {

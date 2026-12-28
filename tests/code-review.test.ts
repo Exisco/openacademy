@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergeFindings, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -60,23 +60,10 @@ describe('the result', () => {
     for (const reply of ['', 'I found nothing.', '{}', '[{"line": 3}]']) expect(() => readFindings(reply)).toThrow();
   });
   it('lists later small problems without stopping the merge', () => {
-    const disputed = onlyListed([finding, { ...finding, severity: 'medium' }, { ...finding, severity: 'nit' }]);
-    expect(disputed).toHaveLength(1);
+    const disputed = onlyListed([finding, { ...finding, severity: 'nit' }]);
     expect(disputed).toMatchObject([{ severity: 'nit', fixed: false }]);
     expect(verdict({ ...clean, disputed })).toBe('APPROVE');
     expect(report({ ...clean, disputed })).toContain('Looked at and left as it is');
-  });
-  it('counts a problem once that two reviews report, with the higher grade and both descriptions', () => {
-    const nit = { ...finding, severity: 'nit', summary: 'The same in other words.' };
-    const elsewhere = { ...finding, line: 9 };
-    for (const [first, second] of [[finding, nit], [nit, finding]]) {
-      const { rest, added } = mergeFindings([first, elsewhere], [second]);
-      expect(rest).toEqual([elsewhere]);
-      expect(added).toMatchObject([{ severity: 'Important', summary: finding.summary }]);
-      expect(added[0].failure_scenario).toContain(nit.summary);
-    }
-    expect(mergeFindings([finding, nit], [])).toEqual({ rest: [finding, nit], added: [] });
-    expect(mergeFindings([finding], [elsewhere])).toEqual({ rest: [finding], added: [elsewhere] });
   });
   it('approves only when nothing is left and no person is needed', () => {
     const judged = { ...finding, fixed: false, note: 'It is right.' };

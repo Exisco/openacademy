@@ -75,21 +75,7 @@ export function readFindings(reply: string): Finding[] {
     return { file: f.file, line: Number(f.line) || 1, severity: String(f.severity ?? 'important'), summary: f.summary, failure_scenario: String(f.failure_scenario ?? '') };
   });
 }
-/** /code-review calls a small problem a nit. Any grade that isn't clearly small, such as "medium", counts as important. */
 export const minor = (f: Finding) => /^(nit|low|minor)$/i.test(f.severity);
-export const samePlace = (a: Finding, b: Finding) => a.file === b.file && a.line === b.line;
-/** Two reviews of the same lines may report one problem twice. `added` then has it once, with the higher grade and both descriptions, and `rest` is what only the first review found. */
-export function mergeFindings(first: Finding[], second: Finding[]): { rest: Finding[]; added: Finding[] } {
-  const rest = [...first];
-  const added = second.map((f) => {
-    const twin = rest.findIndex((other) => samePlace(other, f));
-    if (twin < 0) return f;
-    const [other] = rest.splice(twin, 1);
-    const [main, also] = minor(f) ? [other, f] : [f, other];
-    return { ...main, failure_scenario: `${main.failure_scenario} Also reported here: ${also.summary} ${also.failure_scenario}` };
-  });
-  return { rest, added };
-}
 /** The small problems that turn up after the first round. Fixing those too could go on for ever, so they don't stop the merge. */
 export const onlyListed = (findings: Finding[]): Judged[] => findings.filter(minor).map((f) => ({ ...f, fixed: false, note: 'Found after small problems were dealt with, so it is only listed.' }));
 
@@ -125,12 +111,11 @@ export interface Attention { person: string[]; untested: string }
 const listed = (findings: Finding[]) => findings.map((f, i) => `Problem ${i + 1} (${f.severity})\nPlace: ${f.file}:${f.line}\nProblem: ${f.summary}\nWhat goes wrong: ${f.failure_scenario}`).join('\n\n');
 /** The first line of the commit with the fixes. */
 export const fixedTitle = 'Fix what the code review found';
-/** The last line of a run's last commit, unless a small problem is still open. It tells a later review of the same pull request to look for more of them only in what was pushed after it. */
+/** The last line of that commit, unless a small problem is still open. It tells a later review of the same pull request not to look for more of them. */
 export const settledNote = (pull: string, open: Finding[]) => (open.some(minor) ? '' : `Small problems settled in ${pull}`);
 export const fixPrompt = (findings: Finding[]) => `A code review of this repository's current branch found the problems below. Fix every one, whatever its severity, in the files of this folder.
 
 - Look at each problem yourself first. If the reviewer is mistaken, change nothing for it and say why.
-- Two of them may be the same problem, reported twice. Fix it once, and give the same answer for both.
 - Fix the cause with the smallest change that does it, in the style of the code around it. Change nothing else.
 - Taking something out is often the best fix. For a small problem, add no new feature, option, rule or promise. If it can't be fixed without one, change nothing for it, say so, and answer "fixed": false and "needsPerson": false.
 - Update the tests, documents and translations that belong to what you change. Never weaken, skip or delete a test to make it pass.
