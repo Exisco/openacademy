@@ -12,7 +12,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, lastsWell, problemsOf, takeName, videoQueue, videoVoice, voiceRequest } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, lastsWell, problemsOf, record, takeName, videoQueue, videoVoice, voiceBody, voiceRequest } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -25,8 +25,8 @@ const help = `npm run video -- <command>
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
   words <folder> <lesson>... Save what ElevenLabs should read for each lesson. Needs its voice, and not its key
-  speak <folder>             Have ElevenLabs read it, and save the recordings there. Needs the key, and runs no other tool or package.
-                             make then uses them, without the key, if LESSON_VOICE names the folder. For the workflow "Lesson video"
+  speak <folder> [<lesson>...]  Have ElevenLabs read it, or only these lessons, and save the recordings there. Needs the key, and runs no
+                             other tool or package. make then uses them, without the key, if LESSON_VOICE names the folder. For the workflow "Lesson video"
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
   waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
@@ -90,6 +90,9 @@ function ffmpeg(problem, ...options) {
 
 /** ElevenLabs reads the same words at another pace each time, once at 90 seconds in place of 66. Each reading is paid for, so it gets this many. */
 const READINGS = 3;
+/** `speak` only estimates how long the video will last, so it aims this many seconds inside the limits. */
+const MARGIN = 2;
+const again = 'To record it again on GitHub, choose "Re-run all jobs". "Re-run failed jobs" uses the same recordings.';
 
 /** One of Khan Explainer's own files. */
 function khanFile(name) {
@@ -106,17 +109,23 @@ const shortSceneOf = (id, puzzle) => shortScene(id, {
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene, readings = READINGS) {
+  const { ELEVENLABS_API_KEY: key, LESSON_VOICE: recordings } = process.env;
+  if (voice().name === 'ElevenLabs' && !key && !recordings) throw new Stop('ElevenLabs also needs ELEVENLABS_API_KEY. Set both, or neither for the free voice.');
+  const unread = recordings && join(recordings, 'problems.json');
+  const problem = unread && existsSync(unread) && JSON.parse(read(unread))[id];
+  if (problem) throw new Stop(`"${id}" wasn't recorded: ${problem}`);
   const khan = khanFile('render.js');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
   const work = join(tmpdir(), 'openacademy-videos', id, name);
   mkdirSync(work, { recursive: true });
-  if (process.env.LESSON_VOICE) cpSync(process.env.LESSON_VOICE, join(work, '.voice'), { recursive: true });
+  if (recordings) cpSync(recordings, join(work, '.voice'), { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   const video = join(work, `${name}.mp4`), { seconds } = measure(video);
-  if (readings > 1 && process.env.ELEVENLABS_API_KEY && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
+  // Recordings from `speak` stay the same, so trying again wouldn't help.
+  if (readings > 1 && key && !recordings && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
     console.log(`This reading lasts ${Math.round(seconds)} seconds, so ElevenLabs reads it again.`);
     rmSync(join(work, '.voice'), { recursive: true, force: true });
     return render(id, name, scene, readings - 1);
@@ -275,11 +284,13 @@ const commands = {
     ffmpeg("couldn't make the picture to check", '-y', '-i', boards(shortPrinted), '-i', resolve(`${id}-thumbnail.png`), '-filter_complex',
       '[0]scale=240:-1,tile=8x1[short];[1]split[a][b];[a]scale=1152:-1[big];[b]scale=168:-1,pad=768:648:300:276[small];[big][small]hstack[thumb];[short][thumb]vstack', '-frames:v', '1', resolve(`${id}-check-short.jpg`));
 
+    const made = { youtube: measure(video), short: measure(short) };
     const problems = [
-      ...problemsOf('youtube', full.printed, measure(video), voice().name).map((problem) => `Video: ${problem}`),
-      ...problemsOf('short', shortPrinted, measure(short), voice().name).map((problem) => `Short: ${problem}`),
+      ...problemsOf('youtube', full.printed, made.youtube, voice().name).map((problem) => `Video: ${problem}`),
+      ...problemsOf('short', shortPrinted, made.short, voice().name).map((problem) => `Short: ${problem}`),
     ];
-    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
+    const reread = process.env.LESSON_VOICE && Object.keys(made).some((kind) => !lastsWell(kind, made[kind].seconds));
+    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}${reread ? `\nThe length depends on the recording. ${again}` : ''}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
   },
 
@@ -287,39 +298,77 @@ const commands = {
     if (!folder || !ids.length) throw new Stop('Name a folder, and the lessons.');
     mkdirSync(folder, { recursive: true });
     const browser = await createRequire(khanFile('render.js'))('playwright').chromium.launch();
+    let good = 0;
     try {
       for (const id of ids) {
-        readLesson(id);
-        for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
-          // The same way as Khan Explainer's render.js reads a scene.
-          const page = await browser.newPage();
-          await page.goto(pathToFileURL(khanFile('board.html')).href);
-          await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
-          const meta = await page.evaluate(() => window.sceneMeta());
-          if (!meta) throw new Stop(`The ${names[kind]} of "${id}" has a mistake in its script.`);
-          writeFileSync(join(folder, `${id}-${kind}.request`), JSON.stringify({ kind, ...voiceRequest(meta) }));
+        let request = {};
+        // A mistake in one lesson is kept for its own `make`, so the others still get their videos.
+        try {
+          readLesson(id);
+          for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
+            // The same way as Khan Explainer's render.js reads a scene.
+            const page = await browser.newPage(), mistakes = [];
+            page.on('pageerror', (error) => mistakes.push(String(error)));
+            await page.goto(pathToFileURL(khanFile('board.html')).href);
+            await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
+            const meta = await page.evaluate(() => window.sceneMeta());
+            if (!meta) throw new Stop(`The ${names[kind]} of "${id}" has a mistake in its script. ${mistakes.join(' ')}`.trim());
+            request[kind] = voiceRequest(meta);
+          }
+          good++;
+        } catch (error) {
+          request = { problem: error.message };
+          console.error(`${id}: ${error.message}`);
         }
+        writeFileSync(join(folder, `${id}.request`), JSON.stringify(request));
       }
     } finally {
       await browser.close();
     }
+    if (!good) throw new Stop('No lesson is ready to be recorded.');
   },
 
-  async speak(folder) {
-    const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: id } = process.env;
-    if (!folder || !key || !id) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
-    for (const file of readdirSync(folder).filter((name) => name.endsWith('.request'))) {
-      const { kind, body, around } = JSON.parse(read(join(folder, file)));
-      for (let reading = 1; reading <= READINGS; reading++) {
-        const reply = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(id)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body });
-        const take = await reply.text();
-        if (!reply.ok) throw new Stop(`ElevenLabs answered ${reply.status}: ${take}`);
-        writeFileSync(join(folder, takeName(id, body)), take);
-        const seconds = JSON.parse(take).alignment.character_end_times_seconds.at(-1) + around;
-        console.log(`${file}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
-        if (lastsWell(kind, seconds)) break;
+  async speak(folder, ...ids) {
+    const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: speaker } = process.env;
+    if (!folder || !key || !speaker) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
+    // The files come from a job that runs other people's packages, so a file for anything but a lesson with scripts is never sent.
+    const lessons = ids.length ? ids : readdirSync(folder).filter((name) => name.endsWith('.request')).map((name) => name.slice(0, -'.request'.length))
+      .filter((id) => scripts(id).every((file) => existsSync(file)));
+    // GitHub stops the job after 15 minutes, and then nothing would be kept.
+    const until = Date.now() + 10 * 60_000;
+    const problems = {};
+    for (const id of lessons) {
+      try {
+        const request = JSON.parse(read(join(folder, `${id}.request`)));
+        if (request.problem) { problems[id] = request.problem; continue; }
+        const texts = Object.keys(names).map((kind) => ({ kind, body: voiceBody(request[kind]?.text), around: request[kind]?.around }));
+        for (const { kind, body, around } of texts) {
+          let kept = 0;
+          for (let reading = 1; reading <= READINGS && !lastsWell(kind, kept, MARGIN); reading++) {
+            let made;
+            try {
+              made = await record(speaker, key, body, until);
+            } catch (error) {
+              // An earlier reading may still do. `make` measures the video.
+              if (lastsWell(kind, kept)) break;
+              throw error;
+            }
+            const seconds = made.seconds + around;
+            console.log(`${id}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
+            if (lastsWell(kind, kept) && !lastsWell(kind, seconds, MARGIN)) continue;
+            writeFileSync(join(folder, takeName(speaker, body)), made.take);
+            kept = seconds;
+          }
+        }
+      } catch (error) {
+        problems[id] = `${error.message}\n${again}`;
       }
     }
+    // Only the `make` of these lessons stops. The recordings of the others are paid for, so this fails only if there are none.
+    writeFileSync(join(folder, 'problems.json'), JSON.stringify(problems));
+    const said = Object.entries(problems).map(([id, problem]) => `${id}: ${problem}`).join('\n');
+    if (Object.keys(problems).length === lessons.length) throw new Stop(`No lesson was recorded.\n${said}`);
+    if (said) console.error(said);
   },
 
   waiting(id, main) {

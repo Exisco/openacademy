@@ -17,24 +17,47 @@ export function videoVoice(env: Record<string, string | undefined>): Voice {
   // With only the key, the free voice would take over without a word.
   if (key && !voice) throw new Stop('ElevenLabs also needs ELEVENLABS_VOICE_ID. Set both, or neither for the free voice.');
   if (!voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };
-  // It pauses a lot between short lines. At 0.9, five readings of one script lasted 66 to 90 seconds, and Ian liked the one of 66.
-  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: { speed: 1.05 } } } };
+  return { name: 'ElevenLabs', scene: { eleven: { voice, settings } } };
 }
+// It pauses a lot between short lines. At 0.9, five readings of one script lasted 66 to 90 seconds, and Ian liked the one of 66.
+const settings = { speed: 1.05 };
 
 /** What Khan Explainer tells about a scene. */
-export interface SceneMeta { eleven?: { settings: object }; gap?: number; beats: { say: string; dur?: number }[] }
-/**
- * What Khan Explainer would send to ElevenLabs for a scene, so that a job without its packages can send it, and how many seconds
- * the video lasts beyond the speech. If a new version of it asks in another way, it finds no recording and stops.
- */
-export function voiceRequest({ eleven, gap = 0, beats }: SceneMeta): { body: string; around: number } {
+export interface SceneMeta { eleven?: object; gap?: number; beats: { say: string; dur?: number }[] }
+/** What ElevenLabs should read for a scene, and how many seconds the video lasts beyond the speech. */
+export function voiceRequest({ eleven, gap = 0, beats }: SceneMeta): { text: string; around: number } {
   if (!eleven) throw new Stop('This scene has another voice than ElevenLabs. Set ELEVENLABS_VOICE_ID.');
   const silent = beats.filter((beat) => !beat.say).reduce((sum, beat) => sum + (beat.dur || 1), 0);
   return {
-    body: JSON.stringify({ text: beats.map((beat) => beat.say).filter(Boolean).join(' '), model_id: 'eleven_multilingual_v2', voice_settings: eleven.settings }),
+    text: beats.map((beat) => beat.say).filter(Boolean).join(' '),
     // It leaves 0.3 seconds before the first word and 1 after the last.
     around: 1.3 + silent + gap * (beats.length - 1),
   };
+}
+/**
+ * What Khan Explainer would send to ElevenLabs for a text, so that a job without its packages can send it.
+ * If a new version of it asks in another way, it finds no recording and stops.
+ */
+export function voiceBody(text: string): string {
+  // Each character is paid for, and 75 seconds of speech have about 1,200.
+  if (typeof text !== 'string' || !text || text.length > 2000) throw new Stop('The words for ElevenLabs are missing, or longer than 2000 characters.');
+  return JSON.stringify({ text, model_id: 'eleven_multilingual_v2', voice_settings: settings });
+}
+/** Has ElevenLabs read a text once. Gives its answer for Khan Explainer, and when the last word ends. `until` is when to stop asking. */
+export async function record(voice: string, key: string, body: string, until: number, get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((next) => setTimeout(next, ms))): Promise<{ take: string; seconds: number }> {
+  for (let tries = 1; ; tries++) {
+    if (Date.now() > until) throw new Stop('There was no time left to record it.');
+    const reply = await get(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(120_000) });
+    const take = await reply.text();
+    if (reply.ok) {
+      const seconds = JSON.parse(take).alignment?.character_end_times_seconds?.at(-1);
+      if (!(seconds > 0)) throw new Stop('ElevenLabs sent a recording without the times of its words.');
+      return { take, seconds };
+    }
+    // Too many requests at once, or trouble at ElevenLabs, often passes.
+    if (tries === 4 || (reply.status !== 429 && reply.status < 500)) throw new Stop(`ElevenLabs answered ${reply.status}: ${take}`);
+    await wait(tries * 5000);
+  }
 }
 /** The name under which Khan Explainer looks for a recording. */
 export const takeName = (voice: string, body: string) => `${createHash('sha1').update(voice + body).digest('hex').slice(0, 12)}.json`;
@@ -59,8 +82,8 @@ const wanted: Record<Kind, { width: number; height: number; seconds: [number, nu
   short: { width: 1080, height: 1920, seconds: [12, 35] },
 };
 
-/** Whether a finished video lasts as long as it should. */
-export const lastsWell = (kind: Kind, seconds: number) => seconds >= wanted[kind].seconds[0] && seconds <= wanted[kind].seconds[1];
+/** Whether a finished video lasts as long as it should. An estimate needs a `margin`, in seconds. */
+export const lastsWell = (kind: Kind, seconds: number, margin = 0) => seconds >= wanted[kind].seconds[0] + margin && seconds <= wanted[kind].seconds[1] - margin;
 
 export interface Made { width: number; height: number; seconds: number; /** The average volume in dB, as ffmpeg's volumedetect prints it. */ volume: number }
 
