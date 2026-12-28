@@ -11,12 +11,11 @@
 // hasn't changed since is never checked twice. Ends with 0 if nothing must be fixed, 1 if something must,
 // and 2 if the check couldn't finish.
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { getPictureBook } from '../src/kindergarten/plan.ts';
-import { askChecker, modelFor } from './claude.mjs';
+import { askChecker, questionId } from './claude.mjs';
 import { lists } from './curriculum.mjs';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict } from '../src/review/ai-check.ts';
 
@@ -58,7 +57,7 @@ function load(id) {
 const waiting = [];
 /** Asks once, and once more if the answer is unusable. `use` throws for an incomplete answer. */
 async function ask(unit, task, use) {
-  const id = createHash('sha256').update(JSON.stringify([task, values['by-hand'] ? '' : modelFor(task.checker)])).digest('hex').slice(0, 20);
+  const id = questionId(task, values['by-hand'] ? '' : undefined);
   if (given) {
     let refused;
     if (Object.hasOwn(given, id)) {

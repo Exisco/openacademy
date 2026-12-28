@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import { getPictureBook } from '../src/kindergarten/plan.ts';
 import { planOf, unitIds } from '../src/review/ai-check.ts';
-import { outcomeOf, outsidePrompt, outsideReport, outsideSchema, outsideTitle, questionsFor, readReading } from '../src/review/outside.ts';
+import { lessonFiles, longest, outcomeOf, outsidePrompt, outsideReport, outsideSchema, outsideTitle, questionsFor, readReading } from '../src/review/outside.ts';
 import { askClaude } from './claude.mjs';
 import { fileAt, git, github, repository } from './github.mjs';
 
@@ -23,10 +23,16 @@ const big = { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 };
 const load = (name) => JSON.parse(readFileSync(`${folder}/${name}.json`, 'utf8'));
 const keep = (name, value) => writeFileSync(`${folder}/${name}.json`, JSON.stringify(value));
 
-function fetch(number) {
+/** Throws for a pull request that this check isn't for, such as when someone mistyped the number. */
+function openPull(number) {
   if (!/^[1-9]\d*$/.test(number ?? '')) throw new Error('Give the number of the pull request');
   const pull = github('GET', `pulls/${number}`);
   if (pull.state !== 'open' || pull.base.ref !== 'main') throw new Error('This pull request is closed, or isn\'t for main');
+  return pull;
+}
+
+function fetch(number) {
+  const pull = openPull(number);
   const { sha } = pull.head;
   git('fetch', '--quiet', '--no-tags', `https://github.com/${repository}.git`, `refs/pull/${number}/head`);
   if (git('rev-parse', 'FETCH_HEAD') !== sha) throw new Error('Someone pushed just now. Start the check again');
@@ -37,16 +43,18 @@ function fetch(number) {
   const paths = diff('--name-only', '-z', base, sha).split('\0').filter(Boolean);
   // With --text, .gitattributes can't pass code off as a binary file. What Git itself takes for one is read by a person.
   const parts = paths.map((path) => (binary.has(path) ? { path, diff: '', binary: true } : { path, diff: diff('--text', base, sha, '--', `:(literal)${path}`) }));
-  const lessons = paths.filter((path) => /^src\/content\/(lessons|exams|kindergarten)\/[a-z0-9/-]+\.(md|yaml)$/.test(path)).map((path) => ({ path, text: fileAt(sha, path) ?? null }));
+  const { usual, unusual } = lessonFiles(paths);
+  const lessons = usual.map((path) => ({ path, text: fileAt(sha, path) ?? null }));
   rmSync(folder, { recursive: true, force: true });
   mkdirSync(folder);
-  keep('pull', { pull: { number: Number(number), title: pull.title, body: pull.body ?? '', author: pull.user.login, sha }, parts, lessons });
+  keep('pull', { pull: { number: Number(number), title: pull.title, body: pull.body ?? '', author: pull.user.login, sha }, parts, lessons, unusual: unusual.filter((path) => fileAt(sha, path) !== undefined) });
   console.log(`#${number} by ${pull.user.login}, commit ${sha}: ${paths.length} files`);
 }
 
+const changedIds = (lessons) => unitIds(lessons.filter((l) => l.text !== null).map((l) => l.path));
 /** Main's own lesson check on main's lessons with the pull request's text put over them, in a folder that holds no code. */
 function checkLessons(lessons) {
-  const ids = unitIds(lessons.filter((l) => l.text !== null).map((l) => l.path));
+  const ids = changedIds(lessons);
   if (!ids.length) return { withoutPlan: [] };
   const place = mkdtempSync(join(tmpdir(), 'lessons-'));
   try {
@@ -83,7 +91,7 @@ function checkLessons(lessons) {
 }
 
 async function read() {
-  const { pull, parts, lessons } = load('pull');
+  const { pull, parts, lessons, unusual } = load('pull');
   const { groups, unread } = questionsFor(parts);
   const rules = readFileSync('REVIEW.md', 'utf8');
   const reading = { problems: [], dangers: [] };
@@ -102,15 +110,24 @@ async function read() {
       }
     }
   }
-  const result = { pull, reading, unread, ...checkLessons(lessons) };
+  let checked;
+  try {
+    checked = checkLessons(lessons);
+  } catch (error) {
+    // A stranger's broken lesson must not hide what the reading found.
+    console.error(error);
+    checked = { lessons: 'unfinished', withoutPlan: changedIds(lessons) };
+  }
+  const result = { pull, reading, unread, ...checked, withoutPlan: [...checked.withoutPlan, ...unusual] };
   keep('result', { number: pull.number, outcome: outcomeOf(result), body: outsideReport(result) });
 }
 
 function post(number) {
   const done = existsSync(`${folder}/result.json`) && load('result');
+  // This runs after `fetch` failed too, and what that refused must not get a comment.
+  if (!done) openPull(number);
   const { outcome, body } = done || { outcome: 'unfinished', body: `${outsideTitle}: not finished\n\nThe check stopped before the end, so it says nothing about this change. The reason is in its log, under **Actions**.\n` };
-  // GitHub refuses a comment longer than 65,536 characters.
-  github('POST', `issues/${Number(number)}/comments`, { body: body.length > 60_000 ? `${body.slice(0, 60_000)}\n\nThe rest is too long to show here.` : body });
+  github('POST', `issues/${Number(number)}/comments`, { body: body.length > longest ? `${body.slice(0, longest)}\n\nThe rest is too long to show here.` : body });
   console.log(body);
   if (outcome !== 'clear') process.exitCode = 1;
 }

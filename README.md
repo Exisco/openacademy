@@ -273,7 +273,7 @@ When a pull request adds or changes a lesson or exam, four AI agents read it bef
 
 The first three can't see each other's answers, and none of them sees how the lesson was written. The first runs on Claude Sonnet and the others on Claude Opus. To run them all on one model, set `LESSON_CHECK_MODEL`. A Kindergarten lesson has no exam, so the first has nothing to do there. They use the points in `src/review/checklist.ts`, the same ones that teachers see.
 
-The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. Drawings and recordings count as such, because the AI can't see or hear them. A new push is checked again, and only changed lessons are read again. A person still merges.
+The result is a review on the pull request. **Approved** means that nothing must be fixed. **Changes requested** lists each problem with its place and a suggestion. If the pull request also changes files that aren't lesson work, it gets a comment and no approval. Drawings and recordings count as such, because the AI can't see or hear them. So do `catalogue.ts`, `competencies.ts` and `topics.ts` in `src/curriculum/`, because they are code that the check itself runs. A new push is checked again, and only changed lessons are read again. A person still merges.
 
 It is not a teacher's review. AI can miss a mistake, most of all in Filipino, so lessons keep saying "ready for a teacher's review", and no AI may be added to a lesson's `reviewers`.
 

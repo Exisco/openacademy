@@ -1,5 +1,6 @@
 // Asks Claude Code one question. Gives back the answer as data that fits the schema, or as text if there is no schema.
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 
 /**
@@ -26,12 +27,15 @@ export function askClaude({ prompt, schema, model = 'opus', system, append, tool
     });
     // If it stops before it has read everything, "close" reports that. Without this, the broken pipe would end the whole script.
     claude.stdin.on('error', () => {});
-    claude.stdin.end(prompt);
+    // Claude Code can put a file's content in place of its @path, also for a path in a stranger's text. An invisible space breaks those up.
+    claude.stdin.end(tools ? prompt : prompt.replaceAll('@', '@\u200b'));
   });
 }
 
 /** The answers are compared with the key by code, so a lighter model does, and it sees with other eyes than the writer's. */
 export const modelFor = (checker) => process.env.LESSON_CHECK_MODEL || (checker === 'answers' ? 'sonnet' : 'opus');
+/** The name that an answer of the lesson check is kept under. It is made from the whole question, so an answer never passes for that of another one. */
+export const questionId = ({ checker, prompt, schema }, model = modelFor(checker)) => createHash('sha256').update(JSON.stringify([{ checker, prompt, schema }, model])).digest('hex').slice(0, 20);
 /** Asks one question of the lesson check. */
 export const askChecker = ({ checker, prompt, schema }) =>
   askClaude({ prompt, schema, model: modelFor(checker), system: 'You are a careful reviewer of school lessons. Answer only in the format asked for.' });

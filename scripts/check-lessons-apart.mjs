@@ -9,9 +9,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { askChecker } from './claude.mjs';
+import { askChecker, questionId } from './claude.mjs';
 import { image, locked } from './container.mjs';
-import { lessonWork } from '../src/review/ai-check.ts';
+import { approvable } from '../src/review/ai-check.ts';
 
 const [pull, base] = process.argv.slice(2);
 if (!base || !existsSync(`${pull}/.git`)) throw new Error('Name the folder of the pull request and the commit to compare with');
@@ -57,7 +57,8 @@ function next() {
 
 const asked = {};
 async function answer({ id, checker, unit, prompt, schema, refused }) {
-  if (!/^[0-9a-f]{20}$/.test(id) || typeof prompt !== 'string' || !schema) throw new Error('The pull request\'s check asked something unusable');
+  // The answer is kept for later pushes, so it must never go under the name of another question.
+  if (typeof prompt !== 'string' || !schema || id !== questionId({ checker, prompt, schema })) throw new Error('The pull request\'s check asked something unusable');
   asked[id] = (asked[id] ?? 0) + 1;
   if (asked[id] > 2) throw new Error(`${unit}: ${checker}: ${refused ?? 'asked again without a reason'}`);
   if (refused) console.log(`${unit}: asking ${checker} again: ${refused}`);
@@ -91,7 +92,7 @@ try {
   const { event, body } = await result();
   if (!['APPROVE', 'COMMENT', 'REQUEST_CHANGES', 'SKIP'].includes(event) || typeof body !== 'string') throw new Error('The pull request\'s check gave no usable result');
   // The pull request's own code said so, and it could be wrong about itself. Main decides what the AI may approve.
-  const others = execFileSync('git', ['-C', pull, 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD'], big).split('\0').filter((path) => path && !lessonWork.test(path));
+  const others = execFileSync('git', ['-C', pull, 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD'], big).split('\0').filter((path) => path && !approvable.test(path));
   if (event === 'APPROVE' && others.length) throw new Error(`The check approved a pull request that also changes ${others.join(', ')}`);
   save(event, body);
   process.exitCode = body.startsWith('## AI check: not finished') ? 2 : event === 'REQUEST_CHANGES' ? 1 : 0;

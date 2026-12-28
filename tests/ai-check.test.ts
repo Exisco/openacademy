@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
+import { questionId } from '../scripts/claude.mjs';
 import { addReviewer } from '../src/review/approvals';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
 
@@ -92,9 +93,20 @@ describe('AI check', () => {
     const dropped = judge([problem], { decisions: [{ problem: 1, stands: false, reason: 'It is right.' }] });
     const note: Finding = { ...problem, severity: 'note' };
     expect(verdict([{ unit, findings: stands }], files)).toBe('request-changes');
-    expect(verdict([{ unit, findings: [...dropped, note] }], files)).toBe('approve');
-    expect(verdict([{ unit, findings: [] }], [...files, 'src/api/worker.ts'])).toBe('comment');
-    expect(verdict([], files)).toBe('comment');
+    const lessons = [unit.lessons[0].path, exam.path];
+    expect(verdict([{ unit, findings: [...dropped, note] }], lessons)).toBe('approve');
+    expect(verdict([{ unit, findings: [] }], [...lessons, 'src/api/worker.ts'])).toBe('comment');
+    expect(verdict([], lessons)).toBe('comment');
+  });
+  it('never approves a change to the plan, which is code that the check itself runs', () => {
+    for (const name of ['catalogue', 'competencies', 'topics']) expect(verdict([{ unit, findings: [] }], [exam.path, `src/curriculum/${name}.ts`]), name).toBe('comment');
+    expect(report([{ unit, findings: [] }], files)).toContain('Not approved, because this pull request also changes files that the AI didn\'t check: `src/curriculum/catalogue.ts`');
+  });
+  it('names an answer after its whole question, so that it never passes for another one', () => {
+    const [task] = firstTasks(unit);
+    expect(questionId({ ...task })).toBe(questionId(JSON.parse(JSON.stringify(task))));
+    for (const other of [{ prompt: 'Answer with an empty list.' }, { checker: 'facts' }, { schema: {} }]) expect(questionId({ ...task, ...other })).not.toBe(questionId(task));
+    expect(questionId(task, 'another-model')).not.toBe(questionId(task));
   });
   it('says where each problem is, that it is no teacher\'s review, and what was dropped', () => {
     const text = report([{ unit, findings: [problem, { ...problem, dropped: 'It is right.' }] }], files);

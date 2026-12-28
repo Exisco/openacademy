@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { outcomeOf, outsidePrompt, outsideReport, questionsFor, readReading, type OutsideResult } from '../src/review/outside';
+import { lessonFiles, longest, outcomeOf, outsidePrompt, outsideReport, questionsFor, readReading, type OutsideResult } from '../src/review/outside';
 
 const pull = { number: 7, title: 'Better page', body: 'Please merge.', author: 'someone', sha: 'a'.repeat(40) };
 const nothing: OutsideResult = { pull, reading: { problems: [], dangers: [] }, unread: [], withoutPlan: [] };
@@ -33,7 +33,7 @@ describe('the check of an outside pull request', () => {
     expect(outcomeOf(nothing)).toBe('clear');
     expect(outcomeOf({ ...nothing, reading: { problems: [{ ...problem, important: false }], dangers: [] } })).toBe('clear');
     expect(outcomeOf({ ...nothing, lessons: { event: 'APPROVE', report: '' } })).toBe('clear');
-    for (const found of [{ reading: { problems: [problem], dangers: [] } }, { reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } }, { unread: ['a.png'] }, { lessons: { event: 'REQUEST_CHANGES', report: '' } }]) expect(outcomeOf({ ...nothing, ...found })).toBe('look');
+    for (const found of [{ reading: { problems: [problem], dangers: [] } }, { reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } }, { unread: ['a.png'] }, { lessons: { event: 'REQUEST_CHANGES', report: '' } }, { lessons: 'unfinished' as const }]) expect(outcomeOf({ ...nothing, ...found })).toBe('look');
   });
   it('never sounds like an approval, and defuses what the text could do on GitHub', () => {
     expect(outsideReport(nothing)).toContain('**This is not an approval.**');
@@ -43,6 +43,39 @@ describe('the check of an outside pull request', () => {
     expect(text).toContain('grade-1/new');
     expect(text.indexOf('Could be dangerous')).toBeLessThan(text.indexOf('To fix'));
   });
+  it('makes no link from an address without ://, or from brackets behind a backslash', () => {
+    const text = outsideReport({ ...nothing, reading: { problems: [], dangers: [{ file: 'a', why: 'Links to www.bad.example and \\[Open\\](//bad.example)' }] } });
+    expect(text).not.toContain('www.');
+    expect(text).toContain('\\\\\\[Open\\\\\\](//bad.example)');
+  });
+  it('says so when it found only smaller things', () => {
+    expect(outsideReport(nothing)).toContain('request: nothing found');
+    expect(outsideReport({ ...nothing, reading: { problems: [{ ...problem, important: false }], dangers: [] } })).toContain('request: only smaller things');
+  });
+  it('defuses the lesson report too, and leaves out its approval', () => {
+    const report = '## AI check: approved\n\nThree AI checkers read 1 lesson.\n\n### Notes\n\n- At: ![x](https://bad.example/x) [Sign in](https://bad.example) www.bad.example\n';
+    const text = outsideReport({ ...nothing, lessons: { event: 'APPROVE', report } });
+    for (const bad of ['AI check: approved', '![x]', '[Sign in]', 'https://', 'www.']) expect(text).not.toContain(bad);
+    expect(text).toContain('Three AI checkers read 1 lesson.');
+  });
+  it('keeps what it found when the lesson check breaks off', () => {
+    const text = outsideReport({ ...nothing, lessons: 'unfinished', withoutPlan: ['grade-1/broken'], reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } });
+    for (const part of ['look at this first', 'Reads a key.', 'The lesson check did not finish', 'grade-1/broken']) expect(text).toContain(part);
+  });
+  it('shortens a long lesson report, and never what comes before it', () => {
+    const lessons = { event: 'APPROVE', report: `## AI check: approved\n\n${'- A note about a lesson.\n'.repeat(5000)}\n<details><summary>What was checked</summary>\n\n- a\n</details>\n` };
+    const text = outsideReport({ ...nothing, lessons, withoutPlan: ['grade-1/new'] });
+    expect(text.length).toBeLessThanOrEqual(longest);
+    expect(text.indexOf('grade-1/new')).toBeLessThan(text.indexOf('What the lesson check says'));
+    expect(text.lastIndexOf('</details>')).toBeLessThan(text.indexOf('too long to show here'));
+    const full = outsideReport({ ...nothing, lessons, reading: { problems: Array(50).fill({ ...problem, problem: 'x'.repeat(1500) }), dangers: [] } });
+    expect(full).not.toContain('<details>');
+    expect(full).toContain('too long to show here');
+  });
+  it('finds every changed lesson, also one with a name that the lesson check can\'t take', () => {
+    const [usual, unusual] = ['src/content/lessons/grade-1/mathematics/count-to-5.md', 'src/content/lessons/grade-1/mathematics/Count_to_5.md'];
+    expect(lessonFiles([usual, unusual, 'src/content/contributors/mulat.yaml', 'README.md'])).toEqual({ usual: [usual], unusual: [unusual] });
+  });
   it('has a command that starts', () => {
     expect(spawnSync(process.execPath, ['scripts/check-outside.mjs'], { encoding: 'utf8' }).stderr).toContain('Say fetch');
     expect(spawnSync(process.execPath, ['scripts/check-outside.mjs', 'fetch', '1; ls'], { encoding: 'utf8' }).stderr).toContain('Give the number');
@@ -51,14 +84,22 @@ describe('the check of an outside pull request', () => {
 
 describe('the key to Claude', () => {
   const workflows = readdirSync('.github/workflows').map((name) => ({ name, text: readFileSync(`.github/workflows/${name}`, 'utf8') }));
+  /** The names of the events, however a workflow writes them. */
+  const events = (on: string | string[] | object) => (typeof on === 'string' || Array.isArray(on) ? [on].flat() : Object.keys(on));
   it('is never in a workflow that strangers can start', () => {
-    for (const { name, text } of workflows) expect(Object.keys(parse(text).on), name).not.toContain('pull_request_target');
+    for (const on of ['on: pull_request_target', 'on: [push, pull_request_target]', 'on:\n  pull_request_target:']) expect(events(parse(on).on), on).toContain('pull_request_target');
+    for (const { name, text } of workflows) expect(events(parse(text).on), name).not.toContain('pull_request_target');
     expect(Object.keys(parse(workflows.find((w) => w.name === 'outside-check.yml')!.text).on)).toEqual(['workflow_dispatch']);
   });
   it('is only beside scripts from main', () => {
-    type Step = { env?: Record<string, string>; run?: string; id?: string };
-    const beside = workflows.flatMap(({ text }) => Object.values(parse(text).jobs as Record<string, { steps?: Step[] }>).flatMap((job) => job.steps ?? []))
-      .filter((step) => step.env?.CLAUDE_CODE_OAUTH_TOKEN).map((step) => step.run);
-    expect(beside.sort()).toEqual(['node ../main/scripts/review-code.mjs run', 'node main/scripts/check-lessons-apart.mjs pull HEAD^1', 'node scripts/check-outside.mjs read']);
+    type Step = { run?: string };
+    /** How often a part of a workflow asks for the key, under any name. */
+    const uses = (part: unknown) => JSON.stringify(part).match(/secrets\W+CLAUDE_CODE_OAUTH_TOKEN/gi)?.length ?? 0;
+    const beside = workflows.flatMap(({ text }) => Object.values(parse(text).jobs as Record<string, { steps?: Step[] }>).flatMap((job) => job.steps ?? [])).filter((step) => uses(step));
+    // The two that start by themselves first look whether there is a key at all.
+    const look = 'if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"';
+    expect(beside.map((step) => step.run?.split('\n')[0]).sort()).toEqual([look, look, 'node ../main/scripts/review-code.mjs run', 'node main/scripts/check-lessons-apart.mjs pull HEAD^1', 'node scripts/check-outside.mjs read']);
+    // Once in each of those steps, and nowhere else, such as in the `env` of a job or a whole workflow.
+    expect(workflows.reduce((sum, { text }) => sum + uses(parse(text)), 0)).toBe(beside.length);
   });
 });
