@@ -29,3 +29,9 @@ export function askClaude({ prompt, schema, model = 'opus', system, append, tool
     claude.stdin.end(prompt);
   });
 }
+
+/** The answers are compared with the key by code, so a lighter model does, and it sees with other eyes than the writer's. */
+export const modelFor = (checker) => process.env.LESSON_CHECK_MODEL || (checker === 'answers' ? 'sonnet' : 'opus');
+/** Asks one question of the lesson check. */
+export const askChecker = ({ checker, prompt, schema }) =>
+  askClaude({ prompt, schema, model: modelFor(checker), system: 'You are a careful reviewer of school lessons. Answer only in the format asked for.' });

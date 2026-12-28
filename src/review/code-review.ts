@@ -23,7 +23,7 @@ const personRules: [reason: string, path: RegExp][] = [
   ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|firebase\.json$|public\/_|\.env|\.npmrc$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
   ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count)\.astro$|src\/components\/SiteFooter\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$)/],
-  ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|claude|github)\.mjs$|src\/review\/(code-review|ai-check)\.ts$|tests\/code-review\.test\.ts$)/],
+  ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|check-lessons-apart|check-outside|claude|container|github)\.mjs$|src\/review\/(code-review|ai-check|outside)\.ts$|tests\/code-review\.test\.ts$)/],
   ['Lessons, or something that posts to YouTube or Facebook', /^(scripts\/(full|short|thumbnail|posts)\/|scripts\/(video|facebook|post-picture)\.mjs$|src\/lessons\/(video-|facebook|lesson-post))/],
 ];
 /** Only this account's pull requests may merge by themselves. The owner's own Claude sessions open theirs under it too. */

@@ -16,6 +16,7 @@
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
 | [Invite parents with lesson posts](#invite-parents-with-lesson-posts) | The same sign-in, as a secret on GitHub |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
+| [Check pull requests from other people](#pull-requests-from-other-people) | Write access to the GitHub repository |
 
 ## Run your own copy
 
@@ -399,6 +400,18 @@ Without the token, the check says so and stops.
 When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check** or **Lesson video**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
 
 An approved pull request stops waiting to merge when a check fails. If the check passes on a second run, open **Actions > Merge > Run workflow** and enter the number of the pull request and the full id of its last commit.
+
+## Pull requests from other people
+
+A pull request from someone else's copy of the repository gets no keys, also after you press **Approve workflows to run**. That button starts only the ordinary checks. To have AI read it as well:
+
+1. Open **Actions > Check an outside pull request > Run workflow** on GitHub, leave the branch on `main`, enter the number of the pull request and press **Run workflow**. Only people with write access can. It uses the same token as [the AI check](#turn-on-the-ai-check), so it counts towards that person's Claude plan.
+2. Wait for the comment on the pull request. The run is green if the AI found nothing, and red if there is something to look at or the check didn't finish.
+3. Read the change yourself, whatever the comment says. It lists what could be dangerous first, and the pictures and other files that the AI couldn't read.
+
+The AI reads code and lessons as text, and nothing from the pull request runs. Lessons that are in the plan on `main` also get the whole [AI check](../README.md#the-ai-check). A lesson whose place in the plan is new in the pull request is only read in general, because the plan is code. The comment names those. It never approves, and it covers one commit: after a new push, start it again.
+
+**A stranger's change runs beside our keys as soon as you merge it, or push it to a branch of this repository.** So never copy someone's branch here to get the other checks before you have read all of it, above all changes to scripts, packages and workflows.
 
 ## Lesson and exam numbers
 

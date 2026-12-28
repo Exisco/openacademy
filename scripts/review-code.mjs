@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
+import { image, locked } from './container.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
 import { attentionPrompt, attentionSchema, codeIn, commitNote, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
 
@@ -89,8 +90,6 @@ function stage() {
   return true;
 }
 
-/** Has Node, Git and what a browser needs. With another version of Playwright than ours, the checks download its browser first. */
-const image = 'mcr.microsoft.com/playwright:v1.63.0-noble';
 /**
  * Runs the same checks as GitHub on the fixes, apart from the access rules, which need Java. Gives back what failed, or nothing.
  * The pull request's code and packages run here, so they get a container of their own, a copy of the files and none of our
@@ -99,10 +98,9 @@ const image = 'mcr.microsoft.com/playwright:v1.63.0-noble';
 function failedChecks(base) {
   const copy = mkdtempSync(join(tmpdir(), 'checks-'));
   const box = basename(copy);
-  const user = `${process.getuid()}:${process.getgid()}`;
   try {
     cpSync('.', copy, { recursive: true, verbatimSymlinks: true });
-    execFileSync('docker', ['run', '--detach', '--init', '--name', box, '--user', user, '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--shm-size', '1g',
+    execFileSync('docker', ['run', '--detach', '--init', '--name', box, ...locked, '--shm-size', '1g',
       '--env', 'CI=true', '--env', 'HOME=/tmp', '--env', 'ASTRO_TELEMETRY_DISABLED=1', '--volume', `${copy}:/work`, '--workdir', '/work', image, 'sleep', 'infinity'], { stdio: 'inherit', timeout: Math.min(15 * 60_000, timeLeft()) });
     for (const command of ['npm ci', 'npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install chromium', 'npm run test:browser']) {
       const { status, stdout, stderr } = spawnSync('docker', ['exec', box, 'sh', '-c', command], { ...big, timeout: Math.min(15 * 60_000, timeLeft()) });

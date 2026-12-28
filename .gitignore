@@ -13,6 +13,7 @@ service-account*.json
 .wrangler/
 .lesson-check/
 .code-review/
+.outside-check/
 test-results/
 /*-thumbnail.png
 /*-short.mp4
