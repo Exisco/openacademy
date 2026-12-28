@@ -283,10 +283,15 @@ describe('the full video', () => {
     expect(ageGroup('kinder')).toBe('young');
     expect(levels.map(({ id }) => id)).toEqual(['kinder', 'grade-1', 'grade-2', 'grade-3', 'grade-4', 'grade-5', 'grade-6']);
   });
-  it('gives the slower voice for the youngest more time', () => {
-    expect(problemsOf('youtube', printed, { ...good, seconds: 85 }, free)).toEqual([]);
-    expect(problemsOf('youtube', printed, { ...good, seconds: 85 }, videoVoice('the-young-moth', {}))).toEqual([expect.stringContaining('30 to 75')]);
-    expect(problemsOf('youtube', printed, { ...good, seconds: 95 }, free)).toEqual([expect.stringContaining('30 to 90')]);
+  it('gives the slower voice for the youngest a little more time, and still catches a dragging reading', () => {
+    const heard = printed.replace('Phonon Juniper', 'ElevenLabs');
+    const lasting = (seconds: number, id: string) => problemsOf('youtube', heard, { ...good, seconds }, videoVoice(id, keys));
+    expect(lasting(78, 'which-has-more')).toEqual([]);
+    expect(lasting(78, 'the-young-moth')).toEqual([expect.stringContaining('30 to 75')]);
+    expect(lasting(88, 'which-has-more')).toEqual([expect.stringContaining('30 to 80')]);
+  });
+  it('gives the free voice no more time, because it reads to every age at the same pace', () => {
+    expect(problemsOf('youtube', printed, { ...good, seconds: 78 }, free)).toEqual([expect.stringContaining('30 to 75')]);
   });
   it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
     const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');

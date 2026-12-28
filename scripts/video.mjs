@@ -91,8 +91,9 @@ const READINGS = 3;
 function render(id, name, scene, readings = READINGS) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
   if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
-  // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
-  const work = join(tmpdir(), 'openacademy-videos', id, name);
+  // Kept, because Khan Explainer saves the voice there and speaks only new lines again. Another voice, or other settings for it, get another folder.
+  const spoken = createHash('sha256').update(JSON.stringify(voice(id).scene)).digest('hex').slice(0, 12);
+  const work = join(tmpdir(), 'openacademy-videos', id, `${name}-${spoken}`);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });

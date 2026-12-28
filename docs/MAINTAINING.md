@@ -270,11 +270,11 @@ It stops and says why if text overlaps, is too small or runs off the board, if s
 
 | Grades | How it sounds | How to write the lines |
 | --- | --- | --- |
-| Kinder and 1 (ages 5 to 7) | Slower and warmer | Very short sentences, of about 8 words at most, with one idea in each. Everyday words. Speak to the child: "Look!", "Can you see it?" |
+| 1 (ages 6 to 7) | Slower and warmer | Very short sentences, of about 8 words at most, with one idea in each. Everyday words. Speak to the child: "Look!", "Can you see it?" |
 | 2 to 4 (ages 7 to 10) | Normal pace, friendly | Short sentences, of about 12 words at most. Explain a new word right away |
 | 5 and 6 (ages 10 to 12) | Plainer, to the point | Full sentences that also say why. No baby talk, no cheering, and few exclamation marks |
 
-This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Kinder and Grade 1, where the voice is slower, they may last up to 90 and 42.
+This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 80 and 38. Kindergarten's picture books can't have videos yet.
 
 **The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
 

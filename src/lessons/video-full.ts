@@ -35,20 +35,23 @@ export function fullScene(planId: string, { kit, lesson, mulat, siteName, voice 
   return `const SITE = ${JSON.stringify({ name: siteName, spoken: sayName(siteName), mulat: faceForCanvas(mulat), voice: voice.scene })};\n${kit}\n${lesson}`;
 }
 
-/** What a finished video or Short must be. `seconds` allows a little around what we ask for: 30 to 60, and about 20. */
-const wanted: Record<Kind, { width: number; height: number; seconds: [number, number] }> = {
-  youtube: { width: 1920, height: 1080, seconds: [30, 75] },
-  short: { width: 1080, height: 1920, seconds: [12, 35] },
+/**
+ * What a finished video or Short must be. `seconds` allows a little around what we ask for: 30 to 60, and about 20.
+ * `slow` is the longest for the youngest, whom ElevenLabs reads to more slowly. It is only a little more, so that a dragging reading is still caught.
+ */
+const wanted: Record<Kind, { width: number; height: number; seconds: [number, number]; slow: number }> = {
+  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 80 },
+  short: { width: 1080, height: 1920, seconds: [12, 35], slow: 38 },
 };
 
-/** The shortest and longest that a video may be. The youngest are read to more slowly, so theirs may take a fifth longer. */
-function lengths(kind: Kind, age: AgeGroup): [number, number] {
-  const [least, most] = wanted[kind].seconds;
-  return [least, age === 'young' ? most * 1.2 : most];
+/** The shortest and longest that a video may be. The free voice reads to every age at the same pace, so it gets no extra time. */
+function lengths(kind: Kind, { name, age }: Voice): [number, number] {
+  const { seconds: [least, most], slow } = wanted[kind];
+  return [least, name === 'ElevenLabs' && age === 'young' ? slow : most];
 }
 /** Whether a finished video lasts as long as it should. */
-export function lastsWell(kind: Kind, seconds: number, { age }: Voice): boolean {
-  const [least, most] = lengths(kind, age);
+export function lastsWell(kind: Kind, seconds: number, voice: Voice): boolean {
+  const [least, most] = lengths(kind, voice);
   return seconds >= least && seconds <= most;
 }
 
@@ -56,7 +59,7 @@ export interface Made { width: number; height: number; seconds: number; /** The 
 
 /** What is wrong with a finished video, in plain words. `printed` is what Khan Explainer said while it made it, and `voice` is the one that should speak. */
 export function problemsOf(kind: Kind, printed: string, { width, height, seconds, volume }: Made, voice: Voice): string[] {
-  const size = wanted[kind], [least, most] = lengths(kind, voice.age);
+  const size = wanted[kind], [least, most] = lengths(kind, voice);
   const found = [...printed.matchAll(/^WARN (.*)$/gm)].map(([, warning]) => warning);
   // Without the narrator, Khan Explainer quietly speaks with the computer's own voice.
   const heard = printed.match(/^voice (.*)$/m)?.[1];
