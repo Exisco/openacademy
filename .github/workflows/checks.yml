@@ -101,7 +101,14 @@ jobs:
           PULL: ${{ inputs.pull }}
         run: |
           # Tries again, because GitHub may have a passing problem, and then a green pull request would look red.
-          ask() { gh api "$@" || { sleep 10; gh api "$@"; } || { sleep 30; gh api "$@"; }; }
+          # A failed call prints GitHub's error where the answer should be, so only the answer of a call that worked is passed on.
+          ask() {
+            for pause in 10 30 0; do
+              if answer=$(gh api "$@"); then echo "$answer"; return; fi
+              sleep "$pause"
+            done
+            return 1
+          }
           there=$(ask "repos/$GITHUB_REPOSITORY/commits/$COMMIT/status" --jq 'any(.statuses[]; .context == "All checks")')
           if [ -z "$PULL" ] && [ "$there" != true ]; then exit 0; fi
           ask "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent -f context='All checks' \
