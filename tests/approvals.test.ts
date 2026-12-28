@@ -273,7 +273,14 @@ console.log(JSON.stringify(out));
     expect(labels()).toEqual(['mistake', 'fix it']);
   });
 
-  it('tells the teacher who wrote the lesson once, unless they report it themselves', () => {
+  it('asks a person to look at a report about a game', () => {
+    send('### Which lesson?\n\nMake It Squeak! (/games/washing-the-dishes/)\n\n### Where is the mistake?\n\nSomewhere else');
+    setState((s) => { s.issue.labels = [{ name: 'mistake' }]; });
+    expect(run()).toBe('#1: about a game');
+    expect(labels()).toEqual(['mistake', 'needs a look']);
+  });
+
+  it('tells the teacher who wrote the lesson once,unless they report it themselves', () => {
     const cameIn = (repo: string) => setState((s) => { s.cameIn = [{ merged_at: at(1), head: { ref: 'claude/lesson-12', repo: { full_name: repo } } }]; });
     cameIn('o/r');
     send(form(sendBack, onlyLesson));

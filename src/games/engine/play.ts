@@ -180,7 +180,9 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   }
   // Sound that the browser held back starts with the next touch. A step waits for its words, so they must not stay stuck. Browsers count a finger only once it lifts.
   for (const touch of ['pointerdown', 'pointerup', 'click', 'keydown']) player.addEventListener(touch, () => isOpen() && sound.wake());
-  document.addEventListener('visibilitychange', () => isOpen() && sound.pause(document.hidden));
+  // Paper shows every step as new, also while the game is open.
+  addEventListener('beforeprint', () => resets.forEach((reset) => reset?.()));
+  document.addEventListener('visibilitychange',() => isOpen() && sound.pause(document.hidden));
   addEventListener('keydown', (event) => {
     if (isOpen() && event.key === 'Escape') close();
   });

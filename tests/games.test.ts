@@ -71,7 +71,9 @@ it('refuses steps that a child could never finish', () => {
 it('refuses words and drawings that a step never uses', () => {
   const [{ facts }] = games;
   const accepted = (kind: string, more: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === kind ? { ...step, things: step.things.map((thing) => ({ ...thing, ...more })) } : step)) }).success;
-  expect(accepted('pick', { reply: 'Look again.' })).toBe(true);
+  expect(accepted('pick', {})).toBe(true);
+  // The first thing in the order would have one too, and nobody would hear it.
+  expect(accepted('pick', { reply: 'Look again.' })).toBe(false);
   expect(accepted('pick', { becomes: 'cup' })).toBe(false);
   expect(accepted('carry', { becomes: 'cup' })).toBe(false);
   for (const kind of ['carry', 'rub']) {

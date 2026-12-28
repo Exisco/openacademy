@@ -168,7 +168,7 @@ Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/opena
 | --- | --- |
 | `mistake`, `review`, `new reviewer`, `new lesson` | Just arrived, from one of the four forms |
 | `ready to add` | A new lesson is complete, and someone we trust says that our agents may bring it in |
-| `needs a look` | Unclear, about safety, or from someone we haven't confirmed |
+| `needs a look` | Unclear, about safety, a mistake in a game, or from someone we haven't confirmed |
 | `fix it` | Someone we trust says that the AI may draft the correction |
 | `teacher to check` | The correction and its preview are ready, or the text changed since the teacher read it, and they should look |
 | `approved` | A confirmed reviewer approved it, and their name can go on. On a pull request: they agree with that correction, so you can merge it |

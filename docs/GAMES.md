@@ -35,7 +35,7 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 - `background`: what is behind the game, drawn in `src/games/backgrounds/` and named in `src/styles/games.css`.
 - `before`: for the grown-up, why it matters, how to invite the child, and what to do beside them.
 - `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of three:
-  - `pick`: tap the right things, in `order`. Every other thing needs a `reply` that helps the child look again.
+  - `pick`: tap the right things, in `order`. Every thing but the first in `order` needs a `reply` that helps the child look again. The first can't have one, because nobody would hear it.
   - `carry`: bring `things` to a place. It `becomes` another drawing when all of them are there.
   - `rub`: rub all over a thing with a tool, until what it `becomes` shows.
 - `finish`: the last picture. The game isn't the end, so `mission` hands over the real task as an invitation for today, with a small challenge in it. `tip` helps the grown-up to start it right away.

@@ -386,7 +386,35 @@ test('a game that was played prints as if it were new', async ({ page }) => {
   await expect(page.getByText('Put the food scraps in the pail.')).toBeVisible();
 });
 
-test('a step goes on when a recording never comes', async ({ page }) => {
+test('a game that is printed while it is open prints as if it were new', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  await finish(page, tap);
+  await expect(page.locator('[data-load][hidden]')).not.toHaveCount(0);
+  // As the browser does before it prints.
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('[data-changed], [data-found], [data-load][hidden]')).toHaveCount(0);
+  await expect(page.locator('.game')).toHaveAttribute('data-open');
+});
+
+test('a tap by a finger that slides a little picks the thing up', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await finish(page, tap);
+  const rice = page.getByRole('button', { name: 'Rice' });
+  // Its arrival on the table has ended.
+  await page.waitForTimeout(500);
+  const [x, y] = await middle(rice);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 8, y);
+  await page.mouse.up();
+  await expect(rice).toHaveAttribute('aria-pressed', 'true');
+  await step(page).locator('[data-place]').click();
+  await expect(rice).toBeHidden();
+});
+
+test('a step goes on when a recording never comes',async ({ page }) => {
   let silent = true;
   await page.route('**/voice/games/*.mp3', (route) => (silent ? undefined : route.abort()));
   await page.clock.install();

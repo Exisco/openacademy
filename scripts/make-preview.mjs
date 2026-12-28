@@ -33,8 +33,8 @@ for (const file of files) {
   const text = readFileSync(file, 'utf8')
     .replace(/((?:href|src|data-voice)=")(\/[^/"][^"]*|\/)(")/g, (_, a, address, b) => a + toRelative(address) + b)
     .replace(/(url\(["']?)(\/[^/"')][^"')]*)/g, (_, a, address) => a + toRelative(address))
-  // The sounds of a game are a list in one attribute.
-    .replace(/data-sounds="[^"]*"/g, (list) => list.replace(/(&quot;)(\/[^&]+)/g, (_, a, address) => a + toRelative(address)));
+  // The sounds of a game are a list in one attribute, where Astro writes a quote as &#34;.
+    .replace(/data-sounds="[^"]*"/g, (list) => list.replace(/(&#34;|&quot;)(\/[^&]+)/g, (_, a, address) => a + toRelative(address)));
   const isHome = relative(out, file) === 'index.html';
   writeFileSync(file, isHome ? text.replace('</title>', `</title>${about}`) : text);
 }

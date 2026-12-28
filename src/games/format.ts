@@ -43,7 +43,10 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
   if (play.kind === 'pick') {
     play.order.forEach(find);
     // The first one is only ever tapped at the right time.
-    for (const t of things) if (play.order[0] !== t.id && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
+    for (const t of things) {
+      if (play.order[0] !== t.id && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
+      if (play.order[0] === t.id && t.reply) problem(`"${t.id}" can't have a reply, because it comes first and is never tapped too early`);
+    }
     for (const t of things) if (t.becomes) problem(`"${t.id}" can't become anything, because picking changes no drawing`);
   } else {
     for (const t of things) if (t.reply) problem(`"${t.id}" can't have a reply, because only a step with "pick" says it`);

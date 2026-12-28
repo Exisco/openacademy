@@ -36,6 +36,10 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
     expect(items.some((i) => i.termName)).toBe(true);
   });
 
+  it('finds a game by "kinder" only if it is for that age', () => {
+    for (const { title, words, grades } of items.filter((i) => i.isGame)) expect(words[1].includes('kinder'), title).toBe(grades!.includes(0));
+  });
+
   it.each(items.map((i) => [i.title, i.path]))('finds "%s" first by its title', (title, path) => {
     const found = searchIn(items)(title);
     expect(found.close).toBe(false);

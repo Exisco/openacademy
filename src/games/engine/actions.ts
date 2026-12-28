@@ -102,7 +102,8 @@ const carry: Action = (step, report) => {
     load.addEventListener('pointermove', (event) => {
       if (from?.finger !== event.pointerId) return;
       const x = event.clientX - from.x, y = event.clientY - from.y;
-      if (!dragged && Math.hypot(x, y) < 6) return;
+      // A child's finger slides a little in a tap.
+      if (!dragged && Math.hypot(x, y) < 12) return;
       if (!dragged) hold(load);
       dragged = true;
       load.dataset.moving = '';

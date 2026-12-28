@@ -51,6 +51,7 @@ export function readForm(body: string) {
     || (wantsChanges && !sendsBack(results.lesson) && !sendsBack(results.exam));
   return {
     plan: plannedLessons.find((p) => p.id === id),
+    namesGame: /\/games\/[a-z0-9-]+/.test(answer(questions.lesson)),
     checked: partsWhere((r) => approves(r) || sendsBack(r)),
     approved: unclear ? [] : partsWhere(approves),
     unclear,
