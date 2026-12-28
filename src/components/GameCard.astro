@@ -11,6 +11,7 @@ const { to } = speak(Astro.url);
 <li class="card game-card" lang="en">
   <div class="game-cover"><GameCover finish={facts.finish} /></div>
   <Heading class="card-title"><a class="card-link" href={to(gameUrl(id))}>{facts.title}</a></Heading>
+  <p class="game-skill">{facts.skill}</p>
   <p class="label">{agesOf(game)}</p>
   <p class="card-desc">{facts.about}</p>
   <p class="card-meta mt-auto"><span>{facts.minutes} minutes</span><span>With a grown-up</span></p>

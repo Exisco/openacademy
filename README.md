@@ -167,6 +167,7 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 
 `src/content/games/washing-the-dishes.yaml` is a good one to copy. `src/games/format.ts` has the rules. A game holds:
 
+- `title` and `skill`: a playful name that makes a child of that age want to play, and the skill in plain words for the grown-up. Search first, because a name must not be one that another children's game has. The page's address says the skill.
 - `before`: for the grown-up, why it matters, how to invite the child, and what to do beside them.
 - `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of three:
   - `pick`: tap the right things, in `order`. Every other thing needs a `reply` that helps the child look again.

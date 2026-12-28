@@ -48,14 +48,14 @@ const address = to(gameUrl(id));
 const steps = facts.steps.length + 1;
 const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['music', 'music', 'Music']] as const;
 ---
-<Base title={facts.title} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
+<Base title={`${facts.title} ${facts.skill}`} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
   <Fragment set:html={sheet(drawingsUsed)} />
   <article class="game container-narrow py-8 md:py-12" data-game={id} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
     <div class="game-home">
       <div class="game-view"><GameCover finish={facts.finish} fills /></div>
       <a class="game-back no-print" href={to('/games/')}><Icon name="arrow-left" />{page.all}</a>
       <div class="game-welcome">
-        <h1 lang="en">{facts.title}</h1>
+        <hgroup lang="en"><h1>{facts.title}</h1><p class="game-skill">{facts.skill}</p></hgroup>
         <p class="game-facts" lang="en"><span>{agesOf(game)}</span><span>{facts.minutes} minutes</span><span>With a grown-up</span></p>
         <p class="game-about" lang="en">{facts.about}</p>
         <button type="button" class="btn game-start no-print" data-part="start" lang="en" hidden>Play<Icon name="play" /></button>

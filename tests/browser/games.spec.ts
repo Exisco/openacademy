@@ -241,7 +241,7 @@ test.describe('without a script', () => {
 
 test('the games are easy to find', async ({ page }) => {
   await page.goto('/subjects/life-skills/');
-  await page.getByRole('link', { name: 'Washing the dishes' }).click();
+  await page.getByRole('link', { name: 'Make It Squeak!' }).click();
   await expect(page).toHaveURL(/\/games\/washing-the-dishes\/$/);
   await page.getByRole('link', { name: 'All games' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Games' })).toBeVisible();

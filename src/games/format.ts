@@ -51,7 +51,10 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
 });
 
 export const gameSchema = z.object({
+  /** A playful name for the child. No other children's game has it. */
   title: text,
+  /** What it really teaches, in the grown-up's words. It stands beside the title everywhere, and in search results. */
+  skill: text,
   minutes: z.number().int().min(2).max(15),
   ages: z.tuple([z.number().int(), z.number().int()]),
   /** One sentence, for its card and for search engines. */
