@@ -2,6 +2,8 @@
 
 A game is a skill that a child practises on the screen beside a grown-up, and then does for real at home. The grown-up is the one who encourages, so there are no scores, stars to collect or reminders, and nothing about the child is kept. Every game lives under `/games/` and is in English for now, whichever language the site is in.
 
+[Game ideas](GAME-IDEAS.md) lists what to make next.
+
 ## Rules for every game
 
 1. **One age group, one look.** Pictures, background, words, voice and music all suit that age. There is no switch between looks. A skill that suits two age groups gets two games.

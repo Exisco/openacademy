@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, owner, personReasons, readFindings, readNumstat, report, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -63,6 +63,12 @@ describe('the result', () => {
     expect(readFindings('```json\n[]\n```')).toEqual([]);
     for (const reply of ['', 'I found nothing.', '{}', '[{"line": 3}]']) expect(() => readFindings(reply)).toThrow();
   });
+  it('lists later small problems without stopping the merge', () => {
+    const disputed = onlyListed([finding, { ...finding, severity: 'nit' }]);
+    expect(disputed).toMatchObject([{ severity: 'nit', fixed: false }]);
+    expect(verdict({ ...clean, disputed })).toBe('APPROVE');
+    expect(report({ ...clean, disputed })).toContain('Looked at and left as it is');
+  });
   it('approves only when nothing is left and no person is needed', () => {
     const judged = { ...finding, fixed: false, note: 'It is right.' };
     expect(verdict({ ...clean, fixed: [{ ...judged, fixed: true }] })).toBe('APPROVE');
@@ -86,6 +92,13 @@ describe('the result', () => {
   it('calls nobody and closes nothing from a commit message', () => {
     expect(commitNote('Moved the `@media` rule.\nFixes #12, GH-13 and https://github.com/a/b/issues/14')).toBe('Moved the `@\u200bmedia` rule. Fixes #\u200b12, GH-\u200b13 and https://github.com/a/b/issues/\u200b14');
     expect(commitNote('Uses #main and #fff')).toBe('Uses #main and #fff');
+  });
+  it('calls small problems settled only if none is open, and only for the same pull request', () => {
+    const settled = settledNote('refs/pull/12/merge', []);
+    expect(settled).toContain('refs/pull/12/merge');
+    expect(settledNote('refs/pull/12/merge', [finding])).toBe(settled);
+    expect(settledNote('refs/pull/12/merge', [finding, { ...finding, severity: 'nit' }])).toBe('');
+    expect(settledNote('refs/pull/13/merge', [])).not.toBe(settled);
   });
   it('never loses a problem that the fixer skips or answers twice', () => {
     const answer = { problem: 1, fixed: true, needsPerson: false, note: 'Done.' };

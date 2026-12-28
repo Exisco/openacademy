@@ -65,6 +65,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
 | How to make a game, and the rules every game follows | `docs/GAMES.md` |
+| Ideas for learning games | `docs/GAME-IDEAS.md` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [video](#add-a-video-to-a-lesson).
@@ -357,8 +358,8 @@ GitHub runs the first six on every pull request and on `main` (`.github/workflow
 
 When a pull request changes more than lessons, AI reviews the code before you do. Lessons have [their own check](#the-ai-check).
 
-1. **Review.** Claude Code's built-in [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the change, with our own rules from [`REVIEW.md`](REVIEW.md) on `main`. It reports small problems too.
-2. **Fix.** Another agent fixes everything it found, except in `.github/`, which GitHub lets no workflow change. The checks run on the fixes, apart from the access rules, which GitHub tests after the push. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, those are thrown away. The pull request's packages and tests run in a container that doesn't get the key to Claude.
+1. **Review.** Claude Code's built-in [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the change, with our own rules from [`REVIEW.md`](REVIEW.md) on `main`. It reports small problems too, but only until it has made fixes on the pull request and left no small problem open. After that, it looks only for important problems, or the two would never finish.
+2. **Fix.** Another agent fixes everything it found, except in `.github/`, which GitHub lets no workflow change. It also leaves a small problem alone if the fix needs a new feature, option, rule or promise. The report lists those under **Looked at and left as it is**, with any small problem that turns up later, and they don't stop the merge. The checks run on the fixes, apart from the access rules, which GitHub tests after the push. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, those are thrown away. The pull request's packages and tests run in a container that doesn't get the key to Claude.
 3. **Merge.** If nothing is left to fix and every check is green, the pull request merges by itself, **which also puts it online**. If a check fails and passes on a second run, start **Actions > Merge** by hand.
 
 A new feature that someone can use on the site needs a test in `tests/browser/`. If it has none, the fixer writes one. If it still has none after the fixes, the pull request doesn't merge by itself.
