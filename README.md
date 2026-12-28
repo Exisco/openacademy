@@ -174,6 +174,27 @@ Every lesson has at least five worked examples, and `npm test` checks it. Give e
 - Go from simple to harder. End with a mistake to find, where it suits the lesson.
 - Use names, places and things that children in the Philippines know.
 - Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
+- Where it fits, a new lesson may include one small [idea for the future](#add-an-idea-for-the-future), such as AI.
+
+### Add an idea for the future
+
+A new lesson may include one small idea about where the world is going, such as AI, robots, data or staying safe online. Add one only where it grows out of the lesson. Many lessons need none. `fact-or-opinion` (Grade 5 English) is the example to follow: children learn to ask "How could I check this?", and one short paragraph and one worked example ask it about an AI helper's answer.
+
+- **Build on the lesson.** The idea uses the skill that the lesson already teaches. If the lesson would need a new skill to explain it, leave it out.
+- **Keep it small.** One short paragraph and one worked example at most. The lesson stays as long and as easy as before, and still teaches its whole competency.
+- **Fit the grade.** Use words for that grade, and explain a new word in the same sentence. Come back to the same ideas each year, a little deeper:
+
+| Grades | Ideas that fit |
+| --- | --- |
+| 1 and 2 | Machines follow steps that people give them. A robot has parts that sense, as we have eyes and ears |
+| 3 and 4 | Steps in the right order make a program. Sensors measure, and people decide what a machine does with it |
+| 5 and 6 | An AI helper can be useful and can be wrong, so we check it. Machines learn from examples. Some information stays private |
+
+- **Keep it out of the marks.** Every question in `concepts` tests the competency. The idea may have one `bonus` question at the top of the exam file, with `ask`, `choices`, `answer` and `why`.
+- **Keep it safe and free.** A child needs no device, internet or AI app. If a family tries an AI helper, the note for adults says that the adult uses it.
+- **Stay true.** Say what machines can do today, without promises or fear. Name no product.
+
+Leave published lessons as they are.
 
 ### Write a mathematics lesson
 
@@ -207,7 +228,7 @@ An exam tests one lesson, whose competency is in the catalogue. Each concept in 
 - **Hard**: more steps, bigger numbers, a new situation, or two ideas that are easy to mix up. Stay inside the lesson's competency.
 - Follow the wording of the questions already there. For most mathematics and word exams, `tests/work-out-answers.ts` then works the answer out by itself and catches a wrong key.
 - To add questions, put them after the others in their concept. Don't reword one that children have answered unless it is wrong, because its totals start again.
-- An exam may have one `bonus` question, about an idea in the lesson that goes beyond the competency, such as AI. It comes after the marks and changes no marks or totals. This is a sample on `fact-or-opinion`.
+- An exam may have one [`bonus` question](#add-an-idea-for-the-future) about an idea for the future. It comes after the marks and changes no marks or totals.
 
 ### Word things positively
 
