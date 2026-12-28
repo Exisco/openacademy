@@ -10,7 +10,7 @@ This is a list to choose from, not a promise to build.
 | --- | --- | --- | --- | --- | --- | --- |
 | [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | Building | Dec 2026 |
 | [Goodbye, Germs!](#goodbye-germs) | Washing your hands | K to 1 (5 to 7) | Wet, soap, scrub, rinse, dry | `g1-gmrc-t1-07` | Idea | Dec 2026 |
-| [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | `g1-gmrc-t1-03` | Idea | Dec 2026 |
+| [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
 | [Wake Up, Sleepy Bed!](#wake-up-sleepy-bed) | Making your bed | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [The Great Fold-Off](#the-great-fold-off) | Folding clothes | 2 to 4 (7 to 10) | Fold, sort | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [Walis Warriors](#walis-warriors) | Sweeping the floor | 2 to 4 (7 to 10) | Sweep, scoop | `g1-gmrc-t2-06` | Idea | Dec 2026 |
@@ -120,10 +120,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Crack the Egg Code
 
 - **Skill:** Cooking an egg.
-- **Play:** Wash hands, crack the egg, wash hands again and call the adult, who sets the heat and cooks the egg. Say when the egg is firm. The adult turns off the stove, and the child checks that it is off without touching it. Turning off the stove is a step of its own.
+- **Play:** Call the adult, who stays the whole time. Wash hands, crack the egg into a bowl and wash hands again. Then the adult takes over at the stove, sets the heat and cooks the egg. Stand well back from the heat, watch, and say when the egg looks firm. The adult checks it and decides when it is cooked. The adult turns off the stove, and the child, still standing back, looks for a knob turned to off and no flame. Turning off the stove is a step of its own.
 - **Why it matters:** Cooking is about order and timing, and about leaving the kitchen safe.
 - **At home:** Cook one together. The adult handles the stove.
-- **Care:** The adult handles the stove and the hot pan. An adult must be there for the real thing, and the game says so before and after.
+- **Care:** The adult handles the stove and the hot pan, decides when the egg is cooked and makes sure that the stove is off. The child stays well back from the heat and never leans over the pan. An adult must be there for the real thing, and the game says so before and after.
 
 ### Stop, Look, Tawid!
 
@@ -136,10 +136,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. Near the sea, everyone goes straight to high ground instead, even a child who is alone, because a tsunami can follow a strong earthquake. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. Near the sea, once the shaking stops, go straight to high ground instead with the adult or teacher, because a tsunami can follow a strong earthquake. A child who is alone goes without waiting. With no high ground within reach, go as far inland as possible or to an upper floor of a strong building. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
 - **Why it matters:** A child who has practised knows what to do without having to think.
-- **At home:** Find the strong table and agree on a meeting place outside. Near the sea, choose one on high ground.
-- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near, for outdoors and for places near the sea are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
+- **At home:** Find the strong table and agree on a meeting place outside. Near the sea, choose one on high ground or, with none within reach, as far inland as possible or on an upper floor of a strong building.
+- **Care:** When an adult is there, the adult decides when to go out and leads the way, near the sea too. Only a child who is alone goes without waiting, once the shaking stops. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near, for outdoors and for places near the sea, with or without high ground within reach, are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
 
 ### Before Signal No. 1
 
