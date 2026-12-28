@@ -1,5 +1,5 @@
 /**
- * How the ElevenLabs voices read to each age. The games have a voice of their own, in src/games/voice.ts, and the lesson videos have theirs.
+ * How Mulat's voice reads to each age. The videos have one ElevenLabs voice and the games another. Within each, only the delivery changes.
  * docs/MAINTAINING.md says how to write for each age, under "Write for the ear".
  */
 export type AgeGroup = 'young' | 'middle' | 'older';
@@ -10,16 +10,16 @@ export function ageGroup(level: string): AgeGroup {
   return level === 'grade-5' || level === 'grade-6' ? 'older' : 'middle';
 }
 
-/** The ElevenLabs model that Ian heard the voices with. */
+/** The ElevenLabs model that Ian heard and chose both voices with. */
 export const voiceModel = 'eleven_multilingual_v2';
 
 /**
  * ElevenLabs' `voice_settings`. Speed goes from 0.7 to 1.2. A lower stability gives the voice more feeling, and a higher one makes it plainer.
- * 1.05 is the pace that Ian called perfect for ages 7 to 10. What isn't set here stays as ElevenLabs has it.
+ * 1.05 is the normal pace. At 0.9 the videos' voice, which pauses a lot between short lines, dragged: a Grade 1 video of 30 lines took 87 to 96 seconds. What isn't set here stays as ElevenLabs has it.
  * These suit `voiceModel`. ElevenLabs' v3 has no speed, and takes a stability of only 0, 0.5 or 1.
  */
 export const delivery: Record<AgeGroup, { speed: number; stability?: number }> = {
-  young: { speed: 0.9, stability: 0.45 },
+  young: { speed: 0.95, stability: 0.45 },
   middle: { speed: 1.05 },
   older: { speed: 1.05, stability: 0.7 },
 };
