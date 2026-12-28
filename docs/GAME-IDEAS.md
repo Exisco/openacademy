@@ -13,13 +13,13 @@ This is a list to choose from, not a promise to build.
 | [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
 | [Wake Up, Sleepy Bed!](#wake-up-sleepy-bed) | Making your bed | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [The Great Fold-Off](#the-great-fold-off) | Folding clothes | 2 to 4 (7 to 10) | Fold, sort | `g1-gmrc-t2-03` | Idea | Dec 2026 |
-| [Walis Warriors](#walis-warriors) | Sweeping the floor | 2 to 4 (7 to 10) | Sweep, scoop | `g4-epp-afa-fcs-ia-t2-11` | Idea | Dec 2026 |
+| [Walis Warriors](#walis-warriors) | Sweeping the floor | 2 to 4 (7 to 10) | Sweep, scoop | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Operation Labada](#operation-labada) | Doing the laundry | 5 to 6 (10 to 12) | Sort, scrub, rinse, hang | `g4-epp-afa-fcs-ia-t2-12` | Idea | Dec 2026 |
 | [Crack the Egg Code](#crack-the-egg-code) | Cooking an egg | 5 to 6 (10 to 12) | Put in order, turn, time | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
 | [Stop, Look, Tawid!](#stop-look-tawid) | Crossing the road safely | 2 to 4 (7 to 10) | Look, wait, decide | `g5-gmrc-t1-07` | Idea | Dec 2026 |
 | [Turtle Under the Table](#turtle-under-the-table) | Drop, cover and hold in an earthquake | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
 | [Before Signal No. 1](#before-signal-no-1) | Packing a typhoon go bag | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
-| [Basura Squad](#basura-squad) | Sorting the rubbish | 2 to 4 (7 to 10) | Sort | `g3-science-t1-07` | Idea | Dec 2026 |
+| [Basura Squad](#basura-squad) | Sorting the rubbish | 2 to 4 (7 to 10) | Sort | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Tipid Detectives](#tipid-detectives) | Saving water and power | 2 to 4 (7 to 10) | Find, tap, turn | `g6-gmrc-t1-06` | Idea | Dec 2026 |
 | [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Dig, pour, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
 | [Sukli Superstar](#sukli-superstar) | Counting change | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
@@ -47,7 +47,7 @@ Each game is made for one age group, so its pictures, voice, sounds and words fi
 
 A game has one look, with no switch for other ages. What suits younger children may not suit older ones, so another age group gets its own games.
 
-Every game also works without sound and without dragging. Whatever the voice says is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps or keys.
+Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps or keys.
 
 ## A title that children want to tap
 
@@ -72,7 +72,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 ### Goodbye, Germs!
 
 - **Skill:** Washing your hands.
-- **Play:** Wet your hands and add soap. Find the spots that people often miss, such as between the fingers and around the thumbs, and scrub until the song ends. Then rinse off the soap and dry your hands.
+- **Play:** Wet your hands and add soap. Find the spots that people often miss, such as between the fingers and around the thumbs, and scrub until the song ends. Bubbles fill the screen as it plays, so the child can also see when to stop. Then rinse off the soap and dry your hands.
 - **Why it matters:** Germs are too small to see, so hands can look clean and still carry them.
 - **At home:** Pick a family handwashing song.
 
