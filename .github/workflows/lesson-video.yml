@@ -49,15 +49,16 @@ jobs:
           else lessons=$(node scripts/video.mjs waiting --since HEAD^1); fi
           echo "$lessons"
           echo "lessons=$lessons" >> "$GITHUB_OUTPUT"
-      # Our videos all have the same voice, so this stops without it, before a Mac is asked for. A copy of the repository may use the free voice.
+      # Our videos all have the same voice, so this stops without it, before a Mac is asked for. A copy of the repository with neither secret uses the free voice.
       - id: voice
         if: steps.pick.outputs.lessons != '[]'
         env:
           FORK: ${{ github.event.repository.fork }}
-          VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && secrets.ELEVENLABS_VOICE_ID != '' }}
+          KEY: ${{ secrets.ELEVENLABS_API_KEY != '' }}
+          VOICE: ${{ secrets.ELEVENLABS_VOICE_ID != '' }}
         run: |
-          if [ "$VOICE" = true ]; then echo eleven=true >> "$GITHUB_OUTPUT"
-          elif [ "$FORK" != true ]; then
+          if [ "$KEY$VOICE" = truetrue ]; then echo eleven=true >> "$GITHUB_OUTPUT"
+          elif [ "$FORK" != true ] || [ "$KEY" != "$VOICE" ]; then
             echo "::error::Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as repository secrets, not in an environment. See docs/MAINTAINING.md."
             exit 1
           fi
