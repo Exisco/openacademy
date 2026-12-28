@@ -286,9 +286,10 @@ describe('the full video', () => {
   it('gives the slower voice for the youngest more time, and still catches a dragging reading', () => {
     const heard = printed.replace('Phonon Juniper', 'ElevenLabs');
     const lasting = (seconds: number, id: string) => problemsOf('youtube', heard, { ...good, seconds }, videoVoice(id, keys));
-    expect(lasting(88, 'which-has-more')).toEqual([]);
+    expect(lasting(85, 'which-has-more')).toEqual([]);
     expect(lasting(78, 'the-young-moth')).toEqual([expect.stringContaining('30 to 75')]);
-    expect(lasting(93, 'which-has-more')).toEqual([expect.stringContaining('30 to 90')]);
+    // src/config/voice.ts: readings of 87 to 96 seconds dragged.
+    for (const seconds of [87, 93]) expect(lasting(seconds, 'which-has-more')).toEqual([expect.stringContaining('30 to 86')]);
   });
   it('gives the free voice no more time, because it reads to every age at the same pace', () => {
     expect(problemsOf('youtube', printed, { ...good, seconds: 78 }, free)).toEqual([expect.stringContaining('30 to 75')]);

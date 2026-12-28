@@ -40,8 +40,8 @@ export function fullScene(planId: string, { kit, lesson, mulat, siteName, voice 
  * `slow` is the longest for the youngest, whom ElevenLabs reads to more slowly. Lines for them are also shorter, and each brings a pause.
  */
 const wanted: Record<Kind, { width: number; height: number; seconds: [number, number]; slow: number }> = {
-  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 90 },
-  short: { width: 1080, height: 1920, seconds: [12, 35], slow: 42 },
+  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 86 },
+  short: { width: 1080, height: 1920, seconds: [12, 35], slow: 40 },
 };
 
 /** The shortest and longest that a video may be. The free voice reads to every age at the same pace, so it gets no extra time. */

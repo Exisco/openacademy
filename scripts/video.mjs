@@ -8,6 +8,7 @@ import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
+import { voiceModel } from '../src/config/voice.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
@@ -91,8 +92,8 @@ const READINGS = 3;
 function render(id, name, scene, readings = READINGS) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
   if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
-  // Kept, because Khan Explainer saves the voice there and speaks only new lines again. It names each reading after the words, the voice and its settings.
-  const work = join(tmpdir(), 'openacademy-videos', id, name);
+  // Kept, because Khan Explainer saves the voice there and speaks only new lines again. It names each reading after the words, the voice and its settings. The folder names the model, so that another model never plays an old reading.
+  const work = join(tmpdir(), 'openacademy-videos', voiceModel, id, name);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
