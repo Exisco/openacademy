@@ -75,7 +75,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
     gradeName: agesIn(language, facts.ages),
     subject: subjectIn(language, 'life-skills').name,
     isGame: true,
-    words: [facts.title, `${facts.skill} game games play laro dula${gradesFor(facts.ages).includes(0) ? ' kinder kindergarten preschool' : ''}`,subjectWords('life-skills'), [facts.about, ...facts.learn].join(' ')],
+    words: [facts.title, `${facts.skill} game games play laro dula${gradesFor(facts.ages).includes(0) ? ' kinder kindergarten preschool' : ''}`, subjectWords('life-skills'), [facts.about, ...facts.learn].join(' ')],
   }));
   return [...books, ...found, ...mixed, ...games];
 }

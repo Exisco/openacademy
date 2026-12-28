@@ -446,7 +446,7 @@ test('a tap by a finger that slides a little picks the thing up', async ({ page 
   await expect(rice).toBeHidden();
 });
 
-test('a step goes on when a recording never comes',async ({ page }) => {
+test('a step goes on when a recording never comes', async ({ page }) => {
   let silent = true;
   await page.route('**/voice/games/*.mp3', (route) => (silent ? undefined : route.abort()));
   await page.clock.install();
