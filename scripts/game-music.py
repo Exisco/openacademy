@@ -1,10 +1,10 @@
-"""Makes the music of the games: python3 scripts/game-music.py. Needs mido, fluidsynth, ffmpeg and the Fluid sound font
+"""Makes the music of the games for ages 7 to 10: python3 scripts/game-music.py. Needs mido, fluidsynth, ffmpeg and the Fluid sound font
 (on Ubuntu: apt install fluidsynth fluid-soundfont-gm). The tune was written for Mulat: 24 lively bars that run on into themselves.
 """
 import os, random, subprocess, tempfile
 import mido
 FONT = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
-OUT = 'src/games/sounds/music.mp3'
+OUT = 'src/games/sounds/music-middle.mp3'
 SPEED, BARS, SR = 132, 24, 44100
 TICKS = 480  # in a beat
 HALF = TICKS // 2

@@ -46,6 +46,12 @@ describe.each(games)('$name', ({ facts }) => {
   it('keeps what a child hears short', () => {
     for (const line of spokenLines(facts)) for (const sentence of line.split(/(?<=[.!?]) /)) expect(sentence.split(' ').length, sentence).toBeLessThanOrEqual(18);
   });
+  it('has music for its age', () => {
+    expect(existsSync(`src/games/sounds/music-${deliveryOf(facts)}.mp3`)).toBe(true);
+  });
+  it('has a background that is drawn', () => {
+    expect(readFileSync('src/styles/games.css', 'utf8')).toContain(`[data-background="${facts.background}"]`);
+  });
   it('has a point for every tool that does the work', () => {
     for (const { play } of facts.steps) if (play.kind === 'rub') expect(drawings[play.with].tip, play.with).toBeDefined();
   });
@@ -63,7 +69,7 @@ it('picks how the voice speaks by age', () => {
 
 it('says where every sound comes from', () => {
   const files = readdirSync('src/games/sounds').filter((name) => name.endsWith('.mp3')).map((name) => name.replace('.mp3', ''));
-  expect(files.sort()).toEqual([...soundNames, ...always].sort());
+  expect(files.filter((name) => !/^music-(young|middle|older)$/.test(name)).sort()).toEqual([...soundNames, ...always].sort());
   const sources = readFileSync('src/games/sounds/README.md', 'utf8');
   for (const name of files) expect(sources, name).toContain(`\`${name}\``);
 });

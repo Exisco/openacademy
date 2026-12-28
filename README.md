@@ -64,6 +64,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
+| How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [video](#add-a-video-to-a-lesson).
@@ -163,24 +164,7 @@ Every English line has a recording, because a device's own voice differs from on
 
 ### Make a game
 
-A game is a skill that a child practises on the screen beside a grown-up, and then does for real at home. The grown-up is the one who encourages, so there are no scores, stars to collect or reminders, and nothing about the child is kept. Every game lives under `/games/`, is in English, and is made for one age group, with pictures, words and a voice to match. A skill that suits two age groups gets two games.
-
-`src/content/games/washing-the-dishes.yaml` is a good one to copy. `src/games/format.ts` has the rules. A game holds:
-
-- `title` and `skill`: a playful name that makes a child of that age want to play, and the skill in plain words for the grown-up. Search first, because a name must not be one that another children's game has. The page's address says the skill.
-- `before`: for the grown-up, why it matters, how to invite the child, and what to do beside them.
-- `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of three:
-  - `pick`: tap the right things, in `order`. Every other thing needs a `reply` that helps the child look again.
-  - `carry`: bring `things` to a place. It `becomes` another drawing when all of them are there.
-  - `rub`: rub all over a thing with a tool, until what it `becomes` shows.
-- `finish`: the last picture. The game isn't the end, so `mission` hands over the real task as an invitation for today, with a small challenge in it. `tip` helps the grown-up to start it right away.
-- `after`: the same real task again on the page, words of praise, a question to talk about, and how to keep it safe.
-
-Each action also works with single taps and with the keyboard, so don't ask for a drag in the words. `at` is where the middle of a thing's foot stands, in a scene of 400 by 300. [How games look](docs/DESIGN.md#games) says which drawings suit which age.
-
-`src/games/engine/` plays the steps. It knows nothing about dishes, ages or the rest of the site, and imports nothing from it, so it can become a project of its own later. Add to it only when a game needs it. Sounds come from `src/games/sounds/`, whose README says where each is from.
-
-Every line has a recording. [Record the new lines](docs/MAINTAINING.md#record-the-voice-of-a-game) after you change any words, or `npm test` fails.
+A game is a skill that a child practises on the screen beside a grown-up, and then does for real at home. [Make a game](docs/GAMES.md) has the rules that every game follows, and what a game's file holds.
 
 ### Add a video to a lesson
 

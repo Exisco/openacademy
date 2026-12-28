@@ -36,8 +36,9 @@ const page = say({
 });
 const files = import.meta.glob<string>('../../games/sounds/*.mp3', { eager: true, query: '?url', import: 'default' });
 const used = new Set<string>([...always, ...facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]))]);
-const sounds = Object.fromEntries([...used].map((name) => [name, files[`../../games/sounds/${name}.mp3`]]));
 const delivery = deliveryOf(facts);
+const fileOf = (name: string) => files[`../../games/sounds/${name}.mp3`];
+const sounds = { ...Object.fromEntries([...used].map((name) => [name, fileOf(name)])), music: fileOf(`music-${delivery}`) };
 /** Every drawing that the steps point to. */
 const drawingsUsed = [
   ...[...facts.steps, facts.finish].flatMap(({ place, things }) => [place, ...things.flatMap(({ art, becomes }) => (becomes ? [art, becomes] : [art]))]),
@@ -50,7 +51,7 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
 ---
 <Base title={`${facts.title} ${facts.skill}`} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
   <Fragment set:html={sheet(drawingsUsed)} />
-  <article class="game container-narrow py-8 md:py-12" data-game={id} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
+  <article class="game container-narrow py-8 md:py-12" data-game={id} data-background={facts.background} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
     <div class="game-home">
       <div class="game-view"><GameCover finish={facts.finish} fills /></div>
       <a class="game-back no-print" href={to('/games/')}><Icon name="arrow-left" />{page.all}</a>

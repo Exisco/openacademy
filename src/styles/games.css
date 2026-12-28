@@ -47,6 +47,13 @@
 .game-tip { display: none; }
 /* The page shows what to do and why. The rest is for the player. */
 .game:not([data-open]) .game-words > :not([data-words="say"], [data-words="done"]), .game:not([data-open]) .game-yes { display: none; }
+/* What is behind a game. The words stand on white over it, so it can be as playful as its age group likes. */
+[data-background="suds"] {
+  --behind: url("../games/backgrounds/foam.svg") 50% 100% / 26rem auto repeat-x, url("../games/backgrounds/dish-things.svg") 50% 0 / 24rem, linear-gradient(#4fc3dd, #9be3e6 60%, #c9f3e4);
+  --floats: url("../games/backgrounds/bubbles.svg");
+}
+/* Behind all the games: toys and things from every age, on a sunny yellow. */
+body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 / 25rem, #ffe08a; }
 /* The page to browse games: a low blackboard, so that the pictures are on the first screen. */
 .masthead:has(+ .game-shelf) { padding-block: 1.25rem 1.5rem; }
 .game-shelf .lesson-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
@@ -58,7 +65,7 @@
 @media screen {
   html:has(.game[data-open]) { overflow: hidden; }
   .game[data-open] {
-    .game-player { position: fixed; inset: 0; z-index: 40; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: #dcf1e6; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .game-player { position: fixed; inset: 0; z-index: 40; overflow: clip; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--behind); isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .game-top { display: flex; align-items: center; gap: 0.75rem; width: 100%; max-width: 62.5rem; margin-inline: auto; padding: 0.625rem 1rem; }
     .game-top progress { appearance: none; flex: 1; min-width: 1.5rem; height: 0.75rem; border: 0; border-radius: 0.5rem; background: var(--color-white); overflow: hidden; }
     .game-top progress::-webkit-progress-bar { background: var(--color-white); }
@@ -75,7 +82,8 @@
     .game-step { display: none; min-height: 100%; width: 100%; max-width: 62.5rem; margin-inline: auto; padding: 0.25rem 1rem 1rem; flex-direction: column; justify-content: center; gap: 1rem; border-radius: 0; background: none; }
     .game-step[data-now] { display: flex; }
     .game-scene { flex: none; width: min(100%, calc(62dvh * 4 / 3)); margin-inline: auto; border: 6px solid var(--color-white); border-radius: 1.25rem; }
-    .game-side { display: grid; gap: 0.875rem; width: 100%; max-width: 44rem; margin-inline: auto; }
+    [data-step="finish"] .game-scene { width: min(100%, calc(48dvh * 4 / 3)); }
+    .game-side { display: grid; gap: 0.875rem; width: 100%; max-width: 44rem; margin-inline: auto; padding: 1rem; border-radius: 1.25rem; background: var(--color-white); box-shadow: 0 0.375rem 0 rgb(13 90 110 / 0.18); }
     .game-words { min-height: 4.5em; margin: 0; padding: 0; text-align: center; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.35; text-wrap: balance; }
     .game-words > :not([data-now]) { display: none; }
     .game-words .game-how, .game-words .game-why { display: block; margin-top: 0.25rem; font-weight: 400; font-size: 0.75em; line-height: 1.45; }
@@ -83,7 +91,7 @@
     .game-words .game-mission { margin-top: 0.75rem; padding: 1rem 1.25rem; border-radius: 0.875rem; background: var(--color-pencil); color: var(--color-ink); }
     .game-words p[data-saying]:not(.game-mission) { color: var(--color-leaf-dark); }
     .game-yes::before { content: "✓ "; color: var(--color-leaf); }
-    .game-tip { display: block; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--color-white); font: 400 1.0625rem/1.5 var(--font-reading); }
+    .game-tip { display: block; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--color-leaf-tint); font: 400 1.0625rem/1.5 var(--font-reading); }
     .game-tip strong { color: var(--color-leaf-dark); }
     .game-foot { display: flex; gap: 0.75rem; justify-content: center; padding: 1rem 1rem calc(0.875rem + env(safe-area-inset-bottom)); background: linear-gradient(var(--color-wood-dark) 0 0.5rem, var(--color-beam) 0); }
     .game-foot .btn { height: auto; min-height: 3.5rem; padding-inline: 1.25rem; font: 700 1.25rem/1.2 var(--font-reading); }
@@ -111,10 +119,14 @@
     .game-step[data-now] .game-thing > svg:not([data-after]) { animation: game-land 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
     [data-changed] .game-tool { visibility: hidden; }
   }
+  /* Bubbles drift up behind everything, by one tile, and start again where nobody sees it. */
+  :is(.game-home, .game[data-open] .game-player)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -35rem; background: var(--floats) 50% 0 / 32.5rem 35rem; animation: game-float 50s linear infinite; }
+  @keyframes game-float { to { translate: 0 -35rem; } }
   @keyframes game-pop { from { scale: 0.85; } }
   @keyframes game-land { from { translate: 0 -8%; opacity: 0; } }
   @keyframes game-bit { from { scale: 0.2; opacity: 1; } 60% { opacity: 1; } to { translate: calc(-50% + var(--bit-x)) calc(-50% + var(--bit-y)); scale: var(--bit-size); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
+    :is(.game-home, .game-player)::before { animation: none !important; }
     .game[data-open] :is([data-load], .game-thing > svg, progress) { transition: none; animation: none; }
   }
   @media (max-width: 40rem) {
@@ -124,9 +136,9 @@
       .game-top, .game-step { padding-inline: 0.75rem; }
       .game-step { justify-content: flex-start; }
       .game-layers button { padding-inline: 0.5rem; }
-      .game-scene { width: min(100%, calc((100dvh - 23rem) * 4 / 3)); min-width: 12rem; }
+      .game-scene { width: min(100%, calc((100dvh - 25rem) * 4 / 3)); min-width: 12rem; }
       /* The invitation has to be seen without scrolling, and both buttons fit beside each other. */
-      [data-step="finish"] .game-scene { width: min(100%, calc(min(24dvh, 100dvh - 32rem) * 4 / 3)); min-width: 6rem; }
+      [data-step="finish"] .game-scene { width: min(100%, calc(min(20dvh, 100dvh - 34rem) * 4 / 3)); min-width: 6rem; }
       [data-step="finish"] .game-words { font-size: 1.25rem; }
       [data-step="finish"] .game-mission { padding: 0.75rem 1rem; }
       &[data-at="last"] .game-foot .btn { padding-inline: 0.75rem; font-size: 1.125rem; }
@@ -134,7 +146,7 @@
   }
   /* On a small phone the last picture stays large enough to see. The sheet that opens next tells the grown-up more. */
   @media (max-height: 36rem) and (orientation: portrait) {
-    .game[data-open] [data-step="finish"] { .game-tip { display: none; } .game-scene { min-width: 11rem; } }
+    .game[data-open] [data-step="finish"] { .game-tip { display: none; } .game-scene { min-width: 9rem; } .game-words { font-size: 1.125rem; } }
   }
   /* A computer or a tablet on its side: a larger picture on the left, the words on the right. */
   @media (min-width: 60rem) and (min-height: 32.01rem) and (orientation: landscape) {
@@ -142,9 +154,10 @@
       .game-top, .game-step { max-width: 80rem; padding-inline: 2rem; }
       .game-step[data-now] { flex-direction: row; align-items: center; gap: 2.5rem; }
       .game-scene { width: min(66%, calc((100dvh - 7rem) * 4 / 3)); margin: 0; }
+      [data-step="finish"] .game-words { min-height: 0; font-size: clamp(1.375rem, min(2.4vw, 3.2dvh), 2.125rem); }
       [data-step="finish"] .game-scene { width: min(62%, calc((100dvh - 12rem) * 4 / 3)); }
       .game-side { flex: 1; gap: 1.5rem; }
-      .game-words { min-height: 9em; display: grid; align-items: end; text-align: left; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+      .game-words { min-height: 7em; display: grid; align-items: center; text-align: left; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
     }
   }
   /* A phone on its side: the same, but smaller. */
@@ -166,22 +179,21 @@
 /* The page as an app: the picture fills one side, and everything else fits beside or below it. */
 @media screen and (scripting: enabled) {
   body:has(.game-home) {
-    background: #dcf1e6;
     > header, > footer { display: none; }
     > main { display: grid; }
   }
   .game { display: grid; max-width: none; margin: 0; padding: 0; }
   .game:not([data-open]) .game-player, .game-steps-title { display: none; }
-  .game-home { position: relative; display: grid; grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); min-height: 100dvh; }
+  .game-home { position: relative; isolation: isolate; overflow: clip; background: var(--behind); display: grid; grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); min-height: 100dvh; }
   .game-view { position: relative; display: block; overflow: hidden; border-bottom: 0.5rem solid var(--color-wood-dark); }
   .game-view svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .game-back { position: absolute; z-index: 1; top: calc(0.875rem + env(safe-area-inset-top)); left: calc(0.875rem + env(safe-area-inset-left)); text-decoration: none; }
-  .game-welcome { display: grid; justify-items: center; gap: clamp(0.625rem, 1.8dvh, 1.25rem); width: 100%; max-width: 44rem; margin: 0 auto; padding: clamp(1rem, 2.6dvh, 2rem) 1rem calc(clamp(0.75rem, 2dvh, 1.5rem) + env(safe-area-inset-bottom)); text-align: center; }
+  .game-welcome { display: grid; justify-items: center; gap: clamp(0.625rem, 1.8dvh, 1.25rem); width: calc(100% - 1.5rem); max-width: 44rem; margin: 0.75rem auto calc(0.75rem + env(safe-area-inset-bottom)); padding: clamp(0.75rem, 2dvh, 1.75rem) 1rem; border-radius: 1.5rem; background: var(--color-white); box-shadow: 0 0.375rem 0 rgb(13 90 110 / 0.18); text-align: center; }
   .game-welcome > * { margin: 0; }
   .game-facts { justify-content: center; }
   .game-start { width: 100%; max-width: 24rem; min-height: clamp(3.5rem, 9dvh, 5rem); font-size: 1.75rem; }
   .game-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
-  .game-more button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem; min-height: 4.5rem; padding: 0.625rem 0.375rem; border-radius: 1rem; background: var(--color-white); color: var(--color-ink); font: 700 1.0625rem/1.25 var(--font-reading); cursor: pointer; }
+  .game-more button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem; min-height: 4.5rem; padding: 0.625rem 0.375rem; border-radius: 1rem; background: var(--color-leaf-tint); color: var(--color-ink); font: 700 1.0625rem/1.25 var(--font-reading); cursor: pointer; }
   .game-more button:hover { background: var(--color-pencil-tint); }
   .game-more .icon { width: 1.625rem; height: 1.625rem; color: var(--color-leaf); }
   .game-welcome .drafter { grid-template-columns: 2.25rem auto; gap: 0.5rem; max-width: 34rem; margin: 0; padding: 0; border: 0; background: none; font: 400 0.9375rem/1.4 var(--font-reading); text-align: left; }
@@ -201,7 +213,7 @@
   @media (orientation: landscape) {
     .game-home { grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); }
     .game-view { border-bottom: 0; border-right: 0.5rem solid var(--color-wood-dark); }
-    .game-welcome { align-content: center; justify-items: start; max-width: 38rem; margin: 0; padding-inline: clamp(1rem, 3vw, 3rem); text-align: left; }
+    .game-welcome { align-self: center; justify-items: start; max-width: 34rem; margin: 0.75rem auto; padding-inline: clamp(1rem, 2vw, 2rem); text-align: left; }
     .game-facts { justify-content: flex-start; }
     .game-start { max-width: none; }
     .game-note { width: min(52rem, 100% - 1.5rem); }
@@ -216,9 +228,14 @@
     .game-more button { font-size: 0.9375rem; }
     .game-welcome .drafter { font-size: 0.8125rem; }
   }
-  @media (max-height: 34rem) and (orientation: portrait) { .game-about { display: none; } }
+  @media (max-height: 36rem) and (orientation: portrait) {
+    .game-home { grid-template-rows: minmax(5rem, 1fr) auto; }
+    .game-about { display: none; }
+    .game-welcome { gap: 0.375rem; margin-block: 0.375rem; padding: 0.5rem 0.75rem; }
+    .game-more button { min-height: 4rem; }
+  }
   @media (max-height: 32rem) and (orientation: landscape) {
-    .game-welcome { gap: 0.5rem; padding-block: 0.625rem; }
+    .game-welcome { gap: 0.375rem; margin-block: 0.375rem; padding-block: 0.5rem; }
     .game-welcome h1 { font-size: 1.5rem; }
     .game-about { display: none; }
     .game-start { min-height: 3rem; font-size: 1.25rem; }

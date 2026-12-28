@@ -1,6 +1,7 @@
-# A game for a child and a grown-up. The README says what each part means, under "Make a game".
+# A game for a child and a grown-up. docs/GAMES.md says what each part means.
 title: Make It Squeak!
 skill: Washing the dishes
+background: suds
 minutes: 5
 ages: [7, 10]
 about: Practise washing a plate on the screen, step by step. Then wash a real one together.

@@ -55,6 +55,8 @@ export const gameSchema = z.object({
   title: text,
   /** What it really teaches, in the grown-up's words. It stands beside the title everywhere, and in search results. */
   skill: text,
+  /** What is behind the game, in src/styles/games.css. It suits the game's age group and what the game is about. */
+  background: z.enum(['suds']),
   minutes: z.number().int().min(2).max(15),
   ages: z.tuple([z.number().int(), z.number().int()]),
   /** One sentence, for its card and for search engines. */

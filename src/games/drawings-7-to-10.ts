@@ -90,7 +90,7 @@ const dirt = `<g>
   ${shape('M88 84c10-16 28-20 44-14-6 16-26 24-44 14z', paint('leaf'))}${line('M92 83c12-2 24-6 36-12', '#d9f5bf', 1.6)}
   ${grains.map(([x, y, turn]) => `<g transform="translate(${x} ${y}) rotate(${turn})">${ellipse(1, 2, 8, 4, '#3b1f0a', 'fill-opacity=".25"')}${ellipse(0, 0, 8, 4, paint('rice'))}</g>`).join('')}
 </g>`;
-const foam = `${circle(105, 105, 95, paint('foam'), 'fill-opacity=".96"')}${spiral(14, 90).map(([x, y]) => circle(x, y, 20, '#fff', 'fill-opacity=".55"')).join('')}${spiral(52, 90).map(([x, y], i) => bubble(x, y, 6 + ((i * 7) % 10))).join('')}`;
+const foam = `${circle(105, 105, 95, paint('foam'), 'fill-opacity=".96"')}${`<g fill-opacity=".55">${spiral(14, 90).map(([x, y]) => circle(x, y, 20, '#fff')).join('')}</g>`}${spiral(52, 90).map(([x, y], i) => bubble(x, y, 6 + ((i * 7) % 10))).join('')}`;
 
 const pores = (wide: number, high: number) => [[0.12, 0.3], [0.24, 0.16], [0.36, 0.38], [0.5, 0.2], [0.6, 0.42], [0.7, 0.18], [0.82, 0.34], [0.91, 0.18]].map(([x, y], i) => ellipse(Math.round(x * wide), Math.round(y * high), wide * (0.022 + (i % 3) * 0.008), high * 0.045, '#c9861a', 'fill-opacity=".55"')).join('');
 const sponge = (wide: number, high: number) => {
@@ -157,10 +157,10 @@ const thrown = ['bubble', 'drop', 'star'];
 /** What several drawings share. */
 const parts: Record<string, string> = {
   hand, 'plate-base': plateBase, 'plate-standing': standingPlate(0, 0), 'rack-back': rackBack, 'rack-front': rackFront,
-  'pail-back': pailBack, 'pail-front': pailFront, 'sponge-body': sponge(132, 66), 'table-top': top,
+  'pail-back': pailBack, 'pail-front': pailFront, 'sponge-body': sponge(132, 66), 'table-top': top, pane: box(0, 0, 21, 21, 2, paint('capiz')),
 };
 
-const panes = Array.from({ length: 24 }, (_, i) => box(131 + (i % 6) * 23.4, 13 + Math.floor(i / 6) * 23.4, 21, 21, 2, paint('capiz'), `fill-opacity="${(0.82 + ((i * 5) % 7) * 0.03).toFixed(2)}"`)).join('');
+const panes = Array.from({ length: 24 }, (_, i) => `<use href="#d-pane" x="${+(131 + (i % 6) * 23.4).toFixed(1)}" y="${+(13 + Math.floor(i / 6) * 23.4).toFixed(1)}" opacity="${+(0.82 + ((i * 5) % 7) * 0.03).toFixed(2)}"/>`).join('');
 const vine = (x: number, y: number, turn: number, size = 1) => `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" d="M0 0c-2-9 4-15 12-16 2 9-3 15-12 16z" fill="${paint('leaf')}"/>`;
 const jar = (x: number, fill: string) => `${box(x, 34, 24, 30, 5, '#eaf7fb', 'fill-opacity=".75"')}${box(x + 2, 44, 20, 18, 3, fill)}${box(x - 1, 28, 26, 8, 3, paint('wood-dark'))}${box(x + 4, 38, 3, 22, 1.5, '#fff', 'fill-opacity=".8"')}`;
 
@@ -185,7 +185,7 @@ export const places = {
 
 const artOf = (name: string) => parts[name] ?? places[name as keyof typeof places] ?? drawings[name].art;
 /** Leaves out what the browser takes as given, so that the page stays light. */
-const slim = (art: string) => art.replace(/\n\s*/g, '').replace(/ (?:x|y|rx)="0"/g, '').replaceAll(' />', '/>');
+const slim = (art: string) => art.replace(/\n\s*/g, '').replace(/ (?:(?:x|y|cx|cy|rx)="0"|stroke-opacity="1")/g, '').replace(/(?<=[" (])0\./g, '.').replaceAll(' />', '/>');
 
 /** Holds the colours, and each named drawing once with all that it points to. It comes before the drawings that point to it. */
 export function sheet(names: string[]): string {

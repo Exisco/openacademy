@@ -415,7 +415,7 @@ Each page is a place in the school.
 
 A game's pictures are richer than any other drawing on the site: warm light from a window, soft shading, true materials and small movements. That stops at the picture's white frame. The buttons, words and pages around it follow the rest of this guide.
 
-Each game is made for one age group and has one look. There is no switch between looks.
+Each game is made for one age group and has one look. There is no switch between looks. [Make a game](GAMES.md) has the rules for the rest: words, voice, music and steps.
 
 | Ages | Pictures | Words and voice |
 | --- | --- | --- |
@@ -424,8 +424,9 @@ Each game is made for one age group and has one look. There is no switch between
 | 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact, with more of the why |
 
 - **On the page:** one screen without scrolling, like an app on an iPad: the kitchen fills one side, and the title, a big Play and three buttons stand beside it, or below it when the screen is upright. The buttons open white sheets over the page: what to know before, the real task, and who made the game. The site's header and footer stay away, and **All games** leads back. Without a script and on paper, the same page is one column with every step as a card.
-- **While playing** (`src/styles/games.css`): one step at a time over the whole window, on mint. There is no Back or Next: when a step is done and its words are said, the next one comes. Without the voice, it waits long enough to read them. Every step can be done with single taps, so nobody is stuck. On wide screens the words stand beside the picture. Only the end has buttons, on a green ledge.
-- **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. The background stays still. People who ask for less motion get none of it.
+- **While playing** (`src/styles/games.css`): one step at a time over the whole window. There is no Back or Next: when a step is done and its words are said, the next one comes. Without the voice, it waits long enough to read them. Every step can be done with single taps, so nobody is stuck. On wide screens the words stand beside the picture. Only the end has buttons, on a green ledge.
+- **Background:** never a plain colour. Each game has its own, about what the game is about: soap suds and dishes on turquoise here. The page of all games has toys on sunny yellow. Its drawings are pale or flat, so the picture in front stays the richest thing, and all words stand on a white card.
+- **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. Bubbles drift slowly behind it all. People who ask for less motion get none of it.
 - **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button opens the real task. No points, badges or streaks.
 - **A different answer** gets its own kind words, and never red, a cross or a buzzer.
 - **Sound:** voice, sounds and music each have a switch. Nothing plays before the first tap, and the music goes quiet under the voice. Every spoken word is also on the screen.
