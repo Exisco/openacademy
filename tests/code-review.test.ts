@@ -60,7 +60,8 @@ describe('the result', () => {
     for (const reply of ['', 'I found nothing.', '{}', '[{"line": 3}]']) expect(() => readFindings(reply)).toThrow();
   });
   it('lists later small problems without stopping the merge', () => {
-    const disputed = onlyListed([finding, { ...finding, severity: 'nit' }]);
+    const disputed = onlyListed([finding, { ...finding, severity: 'medium' }, { ...finding, severity: 'nit' }]);
+    expect(disputed).toHaveLength(1);
     expect(disputed).toMatchObject([{ severity: 'nit', fixed: false }]);
     expect(verdict({ ...clean, disputed })).toBe('APPROVE');
     expect(report({ ...clean, disputed })).toContain('Looked at and left as it is');

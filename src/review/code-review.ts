@@ -75,7 +75,8 @@ export function readFindings(reply: string): Finding[] {
     return { file: f.file, line: Number(f.line) || 1, severity: String(f.severity ?? 'important'), summary: f.summary, failure_scenario: String(f.failure_scenario ?? '') };
   });
 }
-export const minor = (f: Finding) => /^(nit|low|medium|minor)$/i.test(f.severity);
+/** /code-review calls a small problem a nit. Any grade that isn't clearly small, such as "medium", counts as important. */
+export const minor = (f: Finding) => /^(nit|low|minor)$/i.test(f.severity);
 /** The small problems that turn up after the first round. Fixing those too could go on for ever, so they don't stop the merge. */
 export const onlyListed = (findings: Finding[]): Judged[] => findings.filter(minor).map((f) => ({ ...f, fixed: false, note: 'Found after small problems were dealt with, so it is only listed.' }));
 
@@ -111,7 +112,7 @@ export interface Attention { person: string[]; untested: string }
 const listed = (findings: Finding[]) => findings.map((f, i) => `Problem ${i + 1} (${f.severity})\nPlace: ${f.file}:${f.line}\nProblem: ${f.summary}\nWhat goes wrong: ${f.failure_scenario}`).join('\n\n');
 /** The first line of the commit with the fixes. */
 export const fixedTitle = 'Fix what the code review found';
-/** The last line of that commit, unless a small problem is still open. It tells a later review of the same pull request not to look for more of them. */
+/** The last line of a run's last commit, unless a small problem is still open. It tells a later review of the same pull request to look for more of them only in what was pushed after it. */
 export const settledNote = (pull: string, open: Finding[]) => (open.some(minor) ? '' : `Small problems settled in ${pull}`);
 export const fixPrompt = (findings: Finding[]) => `A code review of this repository's current branch found the problems below. Fix every one, whatever its severity, in the files of this folder.
 
