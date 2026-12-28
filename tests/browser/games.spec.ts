@@ -96,6 +96,8 @@ for (const game of games) {
   test.describe(game, () => {
     for (const [name, way] of Object.entries({ 'a finger that drags and rubs': drag, 'single taps': tap, 'the keyboard': keyboard })) {
       test(`can be played to the end with ${name}`, async ({ page }) => {
+        // It plays the whole game, and GitHub's machines draw it without a graphics card.
+        test.slow();
         await open(page, game);
         const count = await page.locator('[data-step]').count();
         for (let i = 1; i < count; i++) {
@@ -202,6 +204,8 @@ for (const game of games) {
 }
 
 test('the last button leads to the real task', async ({ page }) => {
+  // It plays the whole game, and GitHub's machines draw it without a graphics card.
+  test.slow();
   await open(page, 'washing-the-dishes');
   for (let i = await page.locator('[data-step]').count(); i > 1; i--) await finish(page, tap);
   await expect(step(page).getByText('Your mission today')).toBeVisible();

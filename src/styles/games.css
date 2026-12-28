@@ -120,7 +120,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     [data-changed] .game-tool { visibility: hidden; }
   }
   /* Bubbles drift up behind everything, by one tile, and start again where nobody sees it. */
-  :is(.game-home, .game[data-open] .game-player)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -35rem; background: var(--floats) 50% 0 / 32.5rem 35rem; animation: game-float 50s linear infinite; }
+  :is(.game:not([data-open]) .game-home, .game[data-open] .game-player)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -35rem; background: var(--floats) 50% 0 / 32.5rem 35rem; animation: game-float 50s linear infinite; }
   @keyframes game-float { to { translate: 0 -35rem; } }
   @keyframes game-pop { from { scale: 0.85; } }
   @keyframes game-land { from { translate: 0 -8%; opacity: 0; } }
