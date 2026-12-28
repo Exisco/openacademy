@@ -6,10 +6,10 @@ const { id, title, lang = 'en' } = Astro.props;
 ---
 <dialog class="game-note" id={id} aria-labelledby={`${id}-title`} lang={lang}>
   <div class="game-note-inside">
-    <form class="game-note-top" method="dialog">
+    <div class="game-note-top">
       <h2 id={`${id}-title`}>{title}</h2>
-      <button class="no-print" aria-label="Close" lang="en"><Icon name="x" /></button>
-    </form>
+      <button class="no-print" type="button" data-closes aria-label="Close" lang="en"><Icon name="x" /></button>
+    </div>
     <slot />
   </div>
 </dialog>

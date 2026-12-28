@@ -137,7 +137,7 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
   });
   for (const button of game.querySelectorAll<HTMLElement>('[data-opens]')) button.addEventListener('click', () => sheet(button.dataset.opens!).showModal());
   // A tap beside a sheet closes it, as its button and the Escape key do.
-  for (const each of sheets) each.addEventListener('click', (event) => event.target === each && each.close());
+  for (const each of sheets) each.addEventListener('click', ({ target }) => (target === each || (target as Element).closest('[data-closes]')) && each.close());
   // Paper shows everything in its place, so nothing may lie over the page.
   addEventListener('beforeprint', () => sheets.forEach((each) => each.close()));
   document.getElementById('print')?.addEventListener('click', () => print());
