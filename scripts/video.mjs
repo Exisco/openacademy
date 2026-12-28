@@ -89,7 +89,9 @@ function render(id, name, scene) {
   const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
+  // Khan Explainer and its packages are other people's code, so they never get the key to ElevenLabs.
+  const env = { ...process.env, ELEVENLABS_API_KEY: undefined, ELEVENLABS_VOICE_ID: undefined };
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   return { video: join(work, `${name}.mp4`), printed: made.stdout };

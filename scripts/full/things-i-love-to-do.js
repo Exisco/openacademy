@@ -1,5 +1,6 @@
 // Nilo loves spinning tops, and his top falls over. One idea: an interest is what you like, and practice can make it an ability too.
 // Nilo and the tops are not in the lesson, because its practice asks about Migs and his flute, and its exam tells about other children.
+// Its first video had an ElevenLabs voice. This line gives the files a new name, so that GitHub makes them again with Juniper.
 /** A wooden top around 0, 0: 92 up and 78 down. */
 const top = (color) => inTurn(
   blob(along('M-60 -36C-60 -70 60 -70 60 -36C60 12 14 40 0 78C-14 40 -60 12 -60 -36'), color, .45),

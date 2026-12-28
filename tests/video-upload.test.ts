@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
@@ -266,6 +269,20 @@ describe('the full video', () => {
     expect(queue.slice(0, 3).map((plan) => plan.subject)).not.toContain('mathematics');
     expect(videoQueue((plan) => plan.id === 'which-has-more', () => false).map((plan) => plan.id)).toEqual(['which-has-more']);
   });
+});
+
+it('never gives Khan Explainer the key to ElevenLabs', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'khan-'));
+  try {
+    mkdirSync(join(folder, 'scripts'));
+    writeFileSync(join(folder, 'scripts', 'render.js'), "console.error('got', ['ELEVENLABS_API_KEY', 'ELEVENLABS_VOICE_ID', 'PHONON_PY'].filter((name) => name in process.env).join()); process.exitCode = 1;");
+    const { stderr } = spawnSync(process.execPath, ['scripts/video.mjs', 'short', 'which-has-more', 'scripts/short/which-has-more.js'], {
+      encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, PHONON_PY: 'python', ELEVENLABS_API_KEY: 'a-key', ELEVENLABS_VOICE_ID: 'a-voice' },
+    });
+    expect(stderr).toContain('got PHONON_PY\n');
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 describe('making a video public', () => {
