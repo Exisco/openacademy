@@ -138,6 +138,21 @@ export class Sound {
     if (this.on.music) this.fade('music', loudness.music, 0.8);
   }
 
+  /** Answers whether a recording ended in time. It never ends where the browser can't play sound. Only time while the page can be seen counts. */
+  private end(source: AudioBufferSourceNode, left: number): Promise<boolean> {
+    return new Promise((go) => {
+      const watch = setInterval(() => {
+        if (!document.hidden) left -= 500;
+        if (left <= 0) stop(false);
+      }, 500);
+      const stop = (ended: boolean) => {
+        clearInterval(watch);
+        go(ended);
+      };
+      source.onended = () => stop(true);
+    });
+  }
+
   /** Says recordings one after another. `each` hears which one is being said, and then -1. Answers whether all of them were heard to the end. */
   async say(addresses: string[], each: (index: number) => void, wait = 0): Promise<boolean> {
     this.hush();
@@ -156,8 +171,12 @@ export class Sound {
       if (this.on.music) this.fade('music', underVoice);
       each(i);
       const source = (this.speaking = this.start(buffer, this.volume.voice));
-      await new Promise((ended) => (source.onended = ended));
+      const ended = await this.end(source, buffer.duration * 1000 + patience.voice);
       if (mine !== this.turn) return false;
+      if (!ended) {
+        this.hush();
+        return false;
+      }
       await new Promise((go) => setTimeout(go, 200));
       if (mine !== this.turn) return false;
     }

@@ -459,7 +459,46 @@ test('a step goes on when a recording never comes', async ({ page }) => {
   silent = false;
 });
 
-test('a rubbing sound that loads after the last rub stays silent', async ({ page }) => {
+test('a step goes on when the browser can\'t play its recording', async ({ page }) => {
+  // As on a computer without a working sound device, where a recording starts and never ends.
+  await page.addInitScript(() => {
+    AudioContext.prototype.resume = function () {
+      return this.suspend();
+    };
+  });
+  await page.clock.install();
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  await expect(step(page).locator('[data-words=done] [data-saying]')).toBeVisible();
+  await page.clock.runFor(30_000);
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
+});
+
+test('a thing that is put in its place during a drag is put there only once', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  for (let i = 0; i < 2; i++) await finish(page, tap);
+  const soap = page.getByRole('button', { name: 'Dish soap' });
+  const ends = await soap.evaluate((each) => {
+    const now = each.closest('[data-step]')!;
+    const place = now.querySelector<HTMLElement>('[data-place]')!;
+    const { x, y, width, height } = place.getBoundingClientRect();
+    each.setPointerCapture = () => {};
+    const send = (type: string, by: number) => each.dispatchEvent(new PointerEvent(type, { pointerId: 5, clientX: x + width / 2 + by, clientY: y + height / 2, bubbles: true }));
+    // Each time that words are shown is one change, also when they are the same words.
+    const shown = new MutationObserver(() => {});
+    shown.observe(now, { attributeFilter: ['data-shows'] });
+    send('pointerdown', 30);
+    send('pointermove', 0);
+    place.click();
+    send('pointerup', 0);
+    return shown.takeRecords().length;
+  });
+  expect(ends).toBe(1);
+  await expect(soap).toBeHidden();
+});
+
+test('a rubbing sound that loads after the last rub stays silent',async ({ page }) => {
   await page.addInitScript(() => {
     const loops: number[] = ((window as unknown as { loops: number[] }).loops = []);
     const start = AudioBufferSourceNode.prototype.start;

@@ -31,6 +31,7 @@ describe('which files the code review reads', () => {
   it('names the workflows that GitHub does not start for the fixes', () => {
     expect(notStarted(['src/pages/about.astro', 'src/content/contributors/mulat.yaml'])).toEqual([]);
     expect(notStarted(['scripts/full/kit.js', 'src/content/exams/grade-1/mathematics/count-to-100.yaml'])).toEqual(['AI lesson check', 'Lesson video']);
+    for (const path of ['src/content/games/new-game.yaml', 'src/games/voice.ts', 'src/games/format.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs']) expect(notStarted([path]), path).toEqual(['Game voice']);
     expect(report({ ...clean, person: ['Lessons'], notStarted: ['Lesson video'] })).toContain('did not start **Lesson video**');
   });
 });

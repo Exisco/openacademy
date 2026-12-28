@@ -57,6 +57,8 @@ const carry: Action = (step, report) => {
   };
   const isHeld = (load: HTMLElement) => load.getAttribute('aria-pressed') === 'true';
   const put = (load: HTMLElement) => {
+    // The place can be pressed while a finger still drags the thing.
+    if (load.hidden) return;
     hold();
     load.hidden = true;
     const next = loads.find((other) => !other.hidden);
