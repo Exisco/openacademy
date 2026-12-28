@@ -105,6 +105,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** Move the chairs, sweep from the corners to the middle, and scoop the dust into the dustpan. One level uses a walis tambo indoors, another a walis tingting in the yard.
 - **Why it matters:** Starting from the corners means sweeping each spot only once.
 - **At home:** The child takes one room, and the adult takes another.
+- **Care:** Broken glass and anything sharp are for adults. An adult stays close when the child sweeps the yard.
 
 ### Operation Labada
 
@@ -136,7 +137,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
 - **Why it matters:** A child who has practised knows what to do without having to think.
 - **At home:** Find the strong table and agree on a meeting place outside.
-- **Care:** An adult decides when it is safe to go out, and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
+- **Care:** An adult decides when it is safe to go out, and leads the way. The game must also show what a child does if no adult or teacher is there when the shaking stops, with steps taken from official guidance. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
 
 ### Before Signal No. 1
 
@@ -176,6 +177,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** Run a sari-sari store. A customer buys something and pays, and the child gives the right change in peso coins and bills.
 - **Why it matters:** Children use money long before they finish learning about it.
 - **At home:** Let the child pay for one thing at the store and check the change.
+- **Care:** An adult goes along to the store and stays close, and the game says so.
 
 ### Baon Boss
 
@@ -193,7 +195,7 @@ A good idea fits all of these:
 2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
 3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps or keys as another way to do every drag. If it works just as well as a quiz, it belongs in a lesson.
 4. **An adult's part** that needs nothing a family doesn't already have, and makes the child want to do the real thing that day.
-5. **Safe to copy.** Say what only an adult does. Leave out ideas that stay unsafe even with an adult's part.
+5. **Safe to copy.** Say what only an adult does. Leave out ideas that stay unsafe even with an adult's part. Think about what happens if a child tries it alone: have the game say when to call an adult, and leave the idea out if that isn't enough for the age group.
 6. **At home in the Philippines,** with things, places and habits that children here know.
 7. **A fun title** for its age group, with the skill in plain words beside it.
 8. **New to this list,** the ones marked "Not now" included.
