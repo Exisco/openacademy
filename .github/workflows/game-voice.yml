@@ -72,4 +72,6 @@ jobs:
         with:
           name: game-voice
           path: recordings
+          # A second try replaces what the first one kept.
+          overwrite: true
           retention-days: 7
