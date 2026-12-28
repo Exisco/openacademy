@@ -1,5 +1,5 @@
 /**
- * How Mulat's voice reads to each age. The videos have one ElevenLabs voice and the games another. Within each, only the delivery changes.
+ * Mulat's voices, for lesson videos and games alike. The language decides who speaks: one ElevenLabs voice for English and another for Filipino. The age decides how.
  * docs/MAINTAINING.md says how to write for each age, under "Write for the ear".
  */
 export type AgeGroup = 'young' | 'middle' | 'older';
@@ -9,6 +9,12 @@ export function ageGroup(level: string): AgeGroup {
   if (level === 'kinder' || level === 'grade-1') return 'young';
   return level === 'grade-5' || level === 'grade-6' ? 'older' : 'middle';
 }
+
+/**
+ * The voice for everything in English. This only names it: the key that pays for it stays secret.
+ * The voice for Filipino is the one that ELEVENLABS_VOICE_ID names.
+ */
+export const englishVoice = 'sXcl1NoQHcU7NRh6Na5D';
 
 /** The ElevenLabs model that Ian heard and chose both voices with. */
 export const voiceModel = 'eleven_multilingual_v2';

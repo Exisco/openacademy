@@ -4,7 +4,7 @@ name: Game voice
 # A person or Claude puts them in public/voice/games/ of the same pull request. It changes nothing in the repository itself.
 on:
   pull_request:
-    paths: ['src/content/games/**', 'src/config/voice.ts', 'src/games/voice.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs', '.github/workflows/game-voice.yml']
+    paths: ['src/content/games/**', 'src/config/voice.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs', '.github/workflows/game-voice.yml']
 
 permissions:
   contents: read
