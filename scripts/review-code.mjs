@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -50,12 +50,12 @@ async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = 
   }
 }
 
-/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. */
-function review(range, paths, first) {
+/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for small problems too. */
+function review(range, paths, nits) {
   const target = paths ? `${range} -- ${paths.join(' ')}` : range;
   const rules = fileAt('origin/main', 'REVIEW.md');
   return ask({
-    prompt: `/code-review high${first ? ' --include-nits' : ''} --max-findings all ${target}`,
+    prompt: `/code-review high${nits ? ' --include-nits' : ''} --max-findings all ${target}`,
     append: rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.\n\n${rules}`,
     tools: 'Read,Grep,Glob,Bash,Agent,Skill',
     // Bash isn't listed: Claude Code allows the read-only forms of Git by itself. A rule such as Bash(git diff:*) would also allow --output, which writes a file.
@@ -125,18 +125,29 @@ async function run() {
   const original = git('rev-parse', 'HEAD');
   const changed = changedSince(base);
   const code = codeIn(changed.map((c) => c.path));
+  // Every new look at the same change finds other small problems, and their fixes bring more. So those are dealt with once.
+  // GitHub's name for the pull request is refs/pull/<number>/merge. A branch may hold the fixes of another one.
+  const pull = process.env.GITHUB_REF ?? 'HEAD';
+  let nits = !git('log', '--fixed-strings', '--author=github-actions[bot]', '--format=%B', `${base}..HEAD`).split('\n').includes(settledNote(pull, []));
   mkdirSync(folder, { recursive: true });
   if (!code.length || !intoMain) return writeFileSync(`${folder}/event`, 'SKIP');
 
   const outcome = { fixed: [], disputed: [], open: [], person: [] };
   const person = [];
+  /** The problems to fix. Small ones that weren't asked for may come up anyway, and are only listed in the report. */
+  const look = async (range, paths, small) => {
+    const all = await review(range, paths, small);
+    if (small) return all;
+    outcome.disputed.push(...onlyListed(all));
+    return all.filter((f) => !minor(f));
+  };
   /** Problems that aren't settled yet. Whatever is in here at the end is left open. */
   let found = [];
   try {
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
-    found = await review(`${base}..HEAD`, code.length < changed.length ? code : undefined, true);
+    found = await look(`${base}..HEAD`, code.length < changed.length ? code : undefined, nits);
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
@@ -166,8 +177,11 @@ async function run() {
           outcome.broken = `\`${failed.command}\``;
           break;
         }
+        // After a repair, small problems are looked for once more, so they aren't settled yet.
+        const settled = from === base ? '' : settledNote(pull, [...outcome.open, ...judged.filter((f) => f.needsPerson || (dropped && f.fixed))]);
         // Nothing is left to commit if the repair took every fix out.
-        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `Fix what the code review found\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
+        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}\n\n${settled}`);
+        if (settled) nits = false;
       }
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
@@ -176,7 +190,7 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      found = await review(`${from}..HEAD`, undefined, false);
+      found = await look(`${from}..HEAD`, undefined, from === base && nits);
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
