@@ -104,6 +104,8 @@ async function read() {
   const { groups, unread } = questionsFor(parts);
   const rules = readFileSync('REVIEW.md', 'utf8');
   const reading = { problems: [], dangers: [] };
+  const unanswered = [];
+  let answers = 0;
   for (const group of groups) {
     for (let attempt = 1; ; attempt++) {
       try {
@@ -112,17 +114,20 @@ async function read() {
         const answer = readReading(await askClaude({ prompt: outsidePrompt(pull, parts.map((p) => p.path), group, rules, mark), schema: outsideSchema, minutes: Math.min(20, Math.floor(timeLeft() / 60_000)), system: 'You are a careful reviewer of code and school lessons. Answer only in the format asked for.' }));
         reading.problems.push(...answer.problems);
         reading.dangers.push(...answer.dangers);
+        answers++;
         break;
       } catch (error) {
         console.log(`Try ${attempt} of 2 failed: ${error.message}`);
         if (attempt === 2) {
           // One question without an answer must not hide what the others found.
-          unread.push(...group.map((p) => p.path));
+          unanswered.push(...group.map((p) => p.path));
           break;
         }
       }
     }
   }
+  // Without a result, `post` says that the check didn't finish.
+  if (groups.length && !answers) throw new Error('Claude answered no question');
   let checked;
   try {
     checked = checkLessons(lessons);
@@ -131,7 +136,7 @@ async function read() {
     console.error(error);
     checked = { lessons: 'unfinished', withoutPlan: changedIds(lessons) };
   }
-  const result = { pull, reading, unread, ...checked, withoutPlan: [...checked.withoutPlan, ...unusual] };
+  const result = { pull, reading, unread, unanswered, ...checked, withoutPlan: [...checked.withoutPlan, ...unusual] };
   keep('result', { number: pull.number, outcome: outcomeOf(result), body: outsideReport(result) });
 }
 

@@ -407,7 +407,7 @@ A pull request from someone else's copy of the repository gets no keys, also aft
 
 1. Open **Actions > Check an outside pull request > Run workflow** on GitHub, leave the branch on `main`, enter the number of the pull request and press **Run workflow**. Only people with write access can. It uses the same token as [the AI check](#turn-on-the-ai-check), so it counts towards that person's Claude plan.
 2. Wait for the comment on the pull request. The run is green if the AI found nothing or only smaller things, which the comment lists, and red if there is something to look at or the check didn't finish.
-3. Read the change yourself, whatever the comment says. It lists what could be dangerous first, and the pictures and other files that the AI couldn't read.
+3. Read the change yourself, whatever the comment says. It lists what could be dangerous first, and the pictures and other files that the AI couldn't read. If the check didn't finish, the comment says so, the reason is in the log, and you can start it again.
 
 The AI reads code and lessons as text, and nothing from the pull request runs. Lessons that are in the plan on `main` also get the whole [AI check](../README.md#the-ai-check). A lesson whose place in the plan is new in the pull request is only read in general, because the plan is code. So is one whose file name has anything but small letters, digits and hyphens, and every lesson if the lesson check breaks off. The comment names those. It never approves, and it covers one commit: after a new push, start it again.
 

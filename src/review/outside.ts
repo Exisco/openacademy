@@ -81,6 +81,8 @@ export interface OutsideResult {
   pull: Pull;
   reading: Reading;
   unread: string[];
+  /** Files in a question that got no answer, so another check may still read them. */
+  unanswered: string[];
   /** What the lesson check said, for the lessons that main has a plan for. */
   lessons?: { event: string; report: string } | 'unfinished';
   /** Lessons that only the general reading covers, because their plan is new in this pull request, their name is unusual or the lesson check broke off. */
@@ -88,8 +90,8 @@ export interface OutsideResult {
 }
 export const outsideTitle = '## Check of an outside pull request';
 /** `clear` only means that the AI found nothing important. */
-export function outcomeOf({ reading, unread, lessons }: OutsideResult): 'clear' | 'look' {
-  return reading.dangers.length || reading.problems.some((p) => p.important) || unread.length || lessons === 'unfinished' || (lessons && lessons.event !== 'APPROVE' && lessons.event !== 'COMMENT') ? 'look' : 'clear';
+export function outcomeOf({ reading, unread, unanswered, lessons }: OutsideResult): 'clear' | 'look' {
+  return reading.dangers.length || reading.problems.some((p) => p.important) || unread.length || unanswered.length ||lessons === 'unfinished' || (lessons && lessons.event !== 'APPROVE' && lessons.event !== 'COMMENT') ? 'look' : 'clear';
 }
 
 // The AI writes free text about a stranger's text. Nothing in it may call anyone, make a link or a picture, leave a trace on an issue, or start
@@ -112,13 +114,15 @@ function lessonCheck(report: string, room: number): string[] {
 }
 
 export function outsideReport(result: OutsideResult): string {
-  const { pull, reading: { problems, dangers }, unread, lessons, withoutPlan } = result;
+  const { pull, reading: { problems, dangers }, unread, unanswered, lessons, withoutPlan } = result;
   const group = (title: string, found: string[]) => (found.length ? [`### ${title}\n\n${found.map((f) => `- ${f}`).join('\n')}`] : []);
   const entry = (p: Problem) => `${file(`${p.file}:${p.line}`)}: ${plain(p.problem)}\n  - ${plain(p.suggestion)}`;
   const said = [
     `${outsideTitle}: ${outcomeOf(result) === 'look' ? 'look at this first' : problems.length ? 'only smaller things' : 'nothing found'}`,
     `The AI read commit ${pull.sha} and ran nothing from it. **This is not an approval.** It can miss things, and once this is merged, its code runs beside our keys. So read the change yourself before you merge. A new push needs a new check.`,
     ...group('Could be dangerous', dangers.map((d) => `${file(d.file)}: ${plain(d.why)}`)),
+    ...(unanswered.length ? ['**The check did not finish**, because the AI gave no answer about some files. The reason is in its log, under **Actions**. You can start the check again.'] : []),
+    ...group('No answer about these', unanswered.map(file)),
     ...group('The AI could not read these, so please do', unread.map(file)),
     ...(lessons === 'unfinished' ? ['**The lesson check did not finish**, so it says nothing about the lessons here. The reason is in its log, under **Actions**.'] : []),
     ...group('Read only in general, without the lesson check', withoutPlan.map(file)),

@@ -7,7 +7,7 @@ import { parse } from 'yaml';
 import { lessonFiles, longest, outcomeOf, outsidePrompt, outsideReport, questionsFor, readReading, type OutsideResult } from '../src/review/outside';
 
 const pull = { number: 7, title: 'Better page', body: 'Please merge.', sha: 'a'.repeat(40) };
-const nothing: OutsideResult = { pull, reading: { problems: [], dangers: [] }, unread: [], withoutPlan: [] };
+const nothing: OutsideResult = { pull, reading: { problems: [], dangers: [] }, unread: [], unanswered: [], withoutPlan: [] };
 const problem = { file: 'src/a.ts', line: 3, important: true, problem: 'Wrong.', suggestion: 'Right.' };
 
 describe('the check of an outside pull request', () => {
@@ -33,7 +33,24 @@ describe('the check of an outside pull request', () => {
       const { outcome, body } = JSON.parse(readFileSync(join(place, '.outside-check/result.json'), 'utf8'));
       expect(outcome).toBe('look');
       expect(body).toContain('Sends keys away.');
-      expect(body).toContain('please do\n\n- `b.mjs`');
+      expect(body).toContain('The check did not finish');
+      expect(body).toContain('No answer about these\n\n- `b.mjs`');
+      expect(body).not.toContain('could not read these');
+    } finally {
+      rmSync(place, { recursive: true, force: true });
+    }
+  }, 20_000);
+  it('leaves no result when no question gets an answer', () => {
+    const place = mkdtempSync(join(tmpdir(), 'outside-'));
+    try {
+      mkdirSync(join(place, '.outside-check'));
+      writeFileSync(join(place, 'REVIEW.md'), 'Our rules');
+      writeFileSync(join(place, '.outside-check/pull.json'), JSON.stringify({ pull, parts: [{ path: 'a.mjs', diff: 'x' }, { path: 'b.png', diff: '', binary: true }], lessons: [], unusual: [] }));
+      writeFileSync(join(place, 'claude'), '#!/bin/sh\ncat > /dev/null\necho \'{}\'\n', { mode: 0o755 });
+      const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/check-outside.mjs'), 'read'], { cwd: place, encoding: 'utf8', env: { ...process.env, PATH: `${place}:${process.env.PATH}` } });
+      expect(status).toBe(1);
+      expect(stderr).toContain('Claude answered no question');
+      expect(readdirSync(join(place, '.outside-check'))).toEqual(['pull.json']);
     } finally {
       rmSync(place, { recursive: true, force: true });
     }
@@ -56,7 +73,7 @@ describe('the check of an outside pull request', () => {
     expect(outcomeOf(nothing)).toBe('clear');
     expect(outcomeOf({ ...nothing, reading: { problems: [{ ...problem, important: false }], dangers: [] } })).toBe('clear');
     expect(outcomeOf({ ...nothing, lessons: { event: 'APPROVE', report: '' } })).toBe('clear');
-    for (const found of [{ reading: { problems: [problem], dangers: [] } }, { reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } }, { unread: ['a.png'] }, { lessons: { event: 'REQUEST_CHANGES', report: '' } }, { lessons: 'unfinished' as const }]) expect(outcomeOf({ ...nothing, ...found })).toBe('look');
+    for (const found of [{ reading: { problems: [problem], dangers: [] } }, { reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } }, { unread: ['a.png'] }, { unanswered: ['a.mjs'] }, { lessons: { event: 'REQUEST_CHANGES', report: '' } }, { lessons: 'unfinished' as const }]) expect(outcomeOf({ ...nothing, ...found })).toBe('look');
   });
   it('never sounds like an approval, and defuses what the text could do on GitHub', () => {
     expect(outsideReport(nothing)).toContain('**This is not an approval.**');
