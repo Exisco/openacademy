@@ -1,0 +1,25 @@
+---
+/** Offers to install the site as an app. Hidden until install.ts knows that this browser can, and how. */
+import { speak } from '../config/language';
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+
+const { say } = speak(Astro.url);
+// The steps name the buttons in English, as iPhones in the Philippines show them.
+const words = say({
+  en: { label: `Install ${site.name}`, offer: `Install ${site.name} for quick access to lessons.`, tap: `To install ${site.name}, tap`, menu: '(newer iPhones keep it under •••), then', install: 'Install', close: 'Close' },
+  fil: { label: `I-install ang ${site.name}`, offer: `I-install ang ${site.name} para mabilis mabuksan ang mga aralin.`, tap: `Para ma-install ang ${site.name}, pindutin ang`, menu: '(nasa ••• ito sa mga bagong iPhone), at pagkatapos ang', install: 'I-install', close: 'Isara' },
+  ceb: { label: `I-install ang ${site.name}`, offer: `I-install ang ${site.name} aron dali maablihan ang mga leksyon.`, tap: `Aron ma-install ang ${site.name}, pislita ang`, menu: '(anaa kini sa ••• sa mga bag-ong iPhone), ug dayon ang', install: 'I-install', close: 'Isira' },
+});
+---
+<section class="install no-print" aria-label={words.label} hidden>
+  <img src="/favicon.svg" width="40" height="40" alt="" />
+  <p class="install-offer">{words.offer}</p>
+  <p class="install-steps">{words.tap} <Icon name="share" /> <strong>Share</strong> {words.menu} <strong>Add to Home Screen</strong>.</p>
+  <button type="button" class="btn install-go">{words.install}</button>
+  <button type="button" class="install-close" aria-label={words.close}><Icon name="x" /></button>
+</section>
+<script>
+  import { startInstall } from './install';
+  startInstall(document.querySelector<HTMLElement>('.install')!);
+</script>

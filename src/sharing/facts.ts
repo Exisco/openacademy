@@ -7,6 +7,7 @@ import type { Contributor } from '../contributors/credits';
 import { siteAddress } from '../config/address';
 import { repository, site } from '../config/site';
 import { pageAddress } from '../lessons/facebook';
+import { channelAddress } from '../lessons/video-upload';
 import { getLevel, type Language, type SiteLanguage } from '../curriculum/levels';
 import type { PlannedLesson } from '../curriculum/catalogue';
 
@@ -21,7 +22,7 @@ const whoWeAre = { '@type': 'Organization', '@id': `${siteAddress}/#organization
 export const siteFacts = (language: SiteLanguage, description: string): Facts[] => [
   {
     ...whoWeAre, logo: `${siteAddress}/mulat.png`, description,
-    sameAs: ['https://www.youtube.com/channel/UCxHLyXVF7cPj0gWIJAeFqkg', pageAddress, repository],
+    sameAs: [channelAddress, pageAddress, repository],
   },
   { '@type': 'WebSite', '@id': `${siteAddress}/#website`, name: site.name, url: `${siteAddress}/`, inLanguage: language, publisher: whoWeAre },
 ];

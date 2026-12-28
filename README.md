@@ -59,6 +59,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
 | The AI review of code, and what may merge by itself | `REVIEW.md`, `src/review/code-review.ts`, `scripts/review-code.mjs`, `.github/workflows/code-review.yml`, `.github/workflows/merge.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
+| Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
