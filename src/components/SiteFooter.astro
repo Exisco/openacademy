@@ -4,7 +4,7 @@ import { speak } from '../config/language';
 import { repository, site } from '../config/site';
 import { levels } from '../curriculum/levels';
 import { pageAddress } from '../lessons/facebook';
-import { channelId } from '../lessons/video-upload';
+import { channelAddress } from '../lessons/video-upload';
 import { gradeColours } from './subject-looks';
 
 const { language, to, say } = speak(Astro.url);
@@ -60,7 +60,7 @@ const groups = [
       <p class="mt-2 max-w-[38ch]">{words.who}</p>
       <ul class="foot-social">
         <li>
-          <a href={`https://www.youtube.com/channel/${channelId}`} aria-label={words.youtube} title={words.youtube}>
+          <a href={channelAddress} aria-label={words.youtube} title={words.youtube}>
             <svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M6 .7C13 0 21 0 28 .7c3 .3 5 2.300 5.300 5.300.4 4 .4 8 0 12-.3 3-2.300 5-5.300 5.300-7 .7-15 .7-22 0C3 23 1 21 .7 18c-.4-4-.4-8 0-12C1 3 3 1 6 .7zM13.700 6.900v10.200l8.800-5.100z" /></svg>
           </a>
         </li>
