@@ -698,6 +698,27 @@
 .search-button { display: flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding-inline: 0.875rem; border-radius: var(--radius-control); background: var(--color-beam-dark); font: 500 var(--text-ui)/1 var(--font-sans); color: var(--color-white); cursor: pointer; }
 .search-button:hover { background: var(--color-chalkboard); }
 @media (max-width: 40rem) { .search-button { order: 1; width: 100%; } }
+/* The offer to install the site: a small blackboard along the bottom of the window. The page's end gets room, so the footer can scroll clear of it. */
+.install { position: fixed; inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 0.75rem; max-width: 40rem; margin-inline: auto; padding: 0.75rem; border: 0.25rem solid var(--color-wood); border-radius: var(--radius-control); background: var(--color-chalkboard); color: var(--color-white); }
+.install[hidden], .install[data-way="steps"] :is(.install-offer, .install-go), .install[data-way="button"] .install-steps { display: none; }
+.install img { flex: none; width: 2.5rem; height: 2.5rem; }
+.install p { flex: 1; font: 500 1rem/1.4 var(--font-sans); }
+.install p .icon { display: inline; width: 1.125rem; height: 1.125rem; vertical-align: -0.1875rem; }
+.install .btn { --face: var(--color-pencil); --edge: var(--color-pencil-dark); --words: var(--color-ink); flex: none; }
+.install .btn:hover { --face: var(--color-pencil-tint); }
+.install-close { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-control); background: var(--color-beam-dark); cursor: pointer; }
+.install-close:hover { background: var(--color-beam); }
+.install-close .icon { width: 1.25rem; height: 1.25rem; }
+.install :focus-visible { outline-color: var(--color-white); }
+html:has(.install:not([hidden])) { scroll-padding-bottom: 7rem; }
+html:has(.install:not([hidden])) .site-footer { padding-bottom: 7rem; }
+/* On a small phone the words get the full width, and the button goes under them. */
+@media (max-width: 30rem) {
+  .install[data-way="button"] { display: grid; grid-template-columns: auto 1fr auto; }
+  .install[data-way="button"] .btn { order: 1; grid-column: 1 / -1; }
+  html:has(.install:not([hidden])) { scroll-padding-bottom: 10rem; }
+  html:has(.install:not([hidden])) .site-footer { padding-bottom: 10rem; }
+}
 html:has(.search[open]) { overflow: hidden; }
 .search {
   width: min(44rem, 100%); max-width: none; max-height: 80dvh; margin: 10dvh auto; border: 0.625rem solid var(--color-wood); border-radius: var(--radius-card); color: var(--color-ink-2);
