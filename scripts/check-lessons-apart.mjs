@@ -11,8 +11,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { resolve } from 'node:path';
 import { askChecker, questionId } from './claude.mjs';
 import { image, locked } from './container.mjs';
+import { onlyText } from './quiet.mjs';
 import { approvable } from '../src/review/ai-check.ts';
 
+onlyText();
 const [pull, base] = process.argv.slice(2);
 if (!base || !existsSync(`${pull}/.git`)) throw new Error('Name the folder of the pull request and the commit to compare with');
 const folder = '.lesson-check';

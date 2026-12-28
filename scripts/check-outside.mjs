@@ -17,6 +17,9 @@ import { planOf, unitIds } from '../src/review/ai-check.ts';
 import { lessonFiles, longest, outcomeOf, outsidePrompt, outsideReport, outsideSchema, outsideTitle, questionsFor, readReading } from '../src/review/outside.ts';
 import { askClaude } from './claude.mjs';
 import { fileAt, git, github, repository } from './github.mjs';
+import { onlyText } from './quiet.mjs';
+
+onlyText();
 
 const folder = '.outside-check';
 const big = { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 };

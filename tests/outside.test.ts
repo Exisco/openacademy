@@ -153,6 +153,22 @@ describe('the check of an outside pull request', () => {
   }, 20_000);
 });
 
+describe('the log of a check', () => {
+  it('takes no orders from a pull request', () => {
+    const code = `import { onlyText } from ${JSON.stringify(resolve('scripts/quiet.mjs'))}; onlyText(); console.log('::add-mask::true'); process.exitCode = 1;`;
+    const { status, stdout } = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: 'true' } });
+    expect(status).toBe(1);
+    expect(stdout).toMatch(/^::stop-commands::([\w-]{36})\n::add-mask::true\n\n::\1::\n$/);
+    for (const name of ['check-outside', 'check-lessons-apart']) expect(readFileSync(`scripts/${name}.mjs`, 'utf8'), name).toMatch(/^onlyText\(\);$/m);
+  });
+  it('can\'t keep the result of an outside check from being posted', () => {
+    const { setup, post } = parse(readFileSync('.github/workflows/outside-check.yml', 'utf8')).jobs;
+    expect(post.if).toContain('needs.setup.outputs.ready');
+    // Nothing from the pull request comes into this job.
+    expect(setup.steps).toHaveLength(1);
+  });
+});
+
 describe('the key to Claude', () => {
   const workflows = readdirSync('.github/workflows').map((name) => ({ name, text: readFileSync(`.github/workflows/${name}`, 'utf8') }));
   /** The names of the events, however a workflow writes them. */

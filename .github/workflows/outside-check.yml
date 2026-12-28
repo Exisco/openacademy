@@ -18,9 +18,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Apart from the reading, so that nothing in a stranger's text can touch this answer.
+  setup:
+    name: Look for the token
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      ready: ${{ steps.token.outputs.ready }}
+    steps:
+      - id: token
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
+          else echo '::error::The secret CLAUDE_CODE_OAUTH_TOKEN is missing, so nothing was read. See "Turn on the AI check" in docs/MAINTAINING.md.'; exit 1; fi
+
   read:
     name: Read it
-    if: github.ref == 'refs/heads/main'
+    needs: setup
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
@@ -28,15 +45,7 @@ jobs:
       pull-requests: read
     env:
       CLAUDE_CODE_VERSION: 2.1.358
-    outputs:
-      ready: ${{ steps.setup.outputs.ready }}
     steps:
-      - id: setup
-        env:
-          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
-          else echo '::error::The secret CLAUDE_CODE_OAUTH_TOKEN is missing, so nothing was read. See "Turn on the AI check" in docs/MAINTAINING.md.'; exit 1; fi
       # Always our own main, never code from the pull request.
       - uses: actions/checkout@v7
         with:
@@ -68,8 +77,8 @@ jobs:
   # Without the token there was no check, so the pull request gets no comment.
   post:
     name: Outside check result
-    needs: read
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.read.outputs.ready }}
+    needs: [setup, read]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.setup.outputs.ready }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
