@@ -1,0 +1,67 @@
+---
+/** What the AI drafted for one grade, by subject. Each part says once that AI drafted it and who has reviewed it, to keep the page light. */
+import { speak } from '../../../config/language';
+import { byGrade, byReview, countWorks, type Contributor, type CreditedWork } from '../../../contributors/credits';
+import { getProfiles } from '../../../contributors/library';
+import type { Level } from '../../../curriculum/levels';
+import { areaIn } from '../../../curriculum/names';
+import Base from '../../../layouts/Base.astro';
+
+interface Props { person: Contributor; level: Level; works: CreditedWork[] }
+
+export async function getStaticPaths() {
+  return (await getProfiles())
+    .filter(({ person }) => person.ai)
+    .flatMap(({ person, wrote }) => byGrade(wrote).map(({ level, works }) => ({ params: { id: person.id, level: level.id }, props: { person, level, works } })));
+}
+const { person, level, works } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: `${level.name} drafts by ${person.name}`, description: `${level.name} lessons and practice exams that ${person.name}, our AI helper, drafted.`,
+    drafted: 'Drafted by AI.', toReview: "Ready for a teacher's review.", reviewedBy: 'Reviewed by', exam: 'Practice exam',
+  },
+  fil: {
+    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga aralin at pagsusulit sa ${level.name} na ginawan ng draft ni ${person.name}, ang aming AI helper.`,
+    drafted: 'AI ang gumawa ng draft.', toReview: 'Handa na para sa pagsusuri ng guro.', reviewedBy: 'Sumuri:', exam: 'Pagsusulit',
+  },
+  ceb: {
+    title: `Mga draft ni ${person.name} para sa ${level.name}`, description: `Mga leksyon ug pasulit sa ${level.name} nga gihimoan og draft ni ${person.name}, ang among AI helper.`,
+    drafted: 'AI ang naghimo sa draft.', toReview: 'Andam na para sa pagsusi sa magtutudlo.', reviewedBy: 'Nagsusi:', exam: 'Pasulit',
+  },
+});
+const subjects = [...new Set(works.map((w) => w.subject))].map((id) => ({ id, works: works.filter((w) => w.subject === id) }));
+---
+<Base title={words.title} description={words.description}>
+  <div class="masthead">
+    <div class="container-page">
+      <p class="text-ui"><a class="link" href={to(person.href)}>{person.name}</a></p>
+      <h1 class="masthead-title mt-3">{words.title}</h1>
+      <p class="masthead-lede">{countWorks(works, language)}</p>
+    </div>
+  </div>
+  {subjects.map(({ id, works }) => (
+    <section aria-labelledby={`${id}-title`} class="border-t border-rule py-10 md:py-12">
+      <div class="container-page grid gap-5 lg:grid-cols-[1fr_3fr] lg:gap-16">
+        <div>
+          <h2 id={`${id}-title`} class="text-section font-semibold">{areaIn(language, level.id, id)}</h2>
+          <p class="mt-1 text-small text-ink-3">{countWorks(works, language)}</p>
+        </div>
+        <div class="grid gap-8">
+          {byReview(works).map(({ reviewers, rows }) => (
+            <div>
+              <p class="mb-3 text-body">
+                {words.drafted} {reviewers.length === 0 ? words.toReview : <>{words.reviewedBy} {reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={to(r.href)}>{r.name}</a></>)}.</>}
+              </p>
+              <ul class="divide-y divide-rule border-y border-rule text-body *:py-2.5">
+                {rows.map(({ work, exam }) => (
+                  <li><a class="link" lang={work.language} href={to(work.href)}>{work.title}</a>{work.kind === 'exam' ? `, ${words.exam.toLowerCase()}` : exam && <> · <a class="link" href={to(exam.href)}>{words.exam}</a></>}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

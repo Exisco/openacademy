@@ -1,5 +1,5 @@
 /** Joins lessons and exams to the people who wrote and reviewed them. */
-import { levels, type Language, type SiteLanguage } from '../curriculum/levels';
+import { levels, type Language, type Level, type SiteLanguage } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
 import type { Helped } from './format';
 
@@ -69,6 +69,30 @@ export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
     }))
     .filter((p) => p.wrote.length || p.reviewed.length || p.helped.length)
     .sort((a, b) => Number(a.person.ai) - Number(b.person.ai) || Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
+}
+
+/** Splits what one person wrote by grade, youngest first. Each part is a page of its own for the AI, which drafts too much for one page. */
+export function byGrade(works: CreditedWork[]): { level: Level; works: CreditedWork[] }[] {
+  return levels.map((level) => ({ level, works: works.filter((w) => w.level === level.id) })).filter((grade) => grade.works.length);
+}
+
+export interface Row { work: CreditedWork; exam?: CreditedWork }
+
+/**
+ * Puts works with the same reviewers together, so a page can say once who has reviewed them. Those that nobody has reviewed come first.
+ * An exam shares a row with its lesson if both are in the same part.
+ */
+export function byReview(works: CreditedWork[]): { reviewers: Contributor[]; rows: Row[] }[] {
+  const reviewers = (work: CreditedWork) => work.reviewers.map((r) => r.person).sort((a, b) => a.name.localeCompare(b.name));
+  const key = (work: CreditedWork) => reviewers(work).map((p) => p.id).join();
+  return [...new Set(works.map(key))].sort().map((same) => {
+    const part = works.filter((w) => key(w) === same);
+    const partner = (work: CreditedWork, kind: Work['kind']) => part.find((w) => w.kind === kind && w.lesson && w.lesson === work.lesson);
+    return {
+      reviewers: reviewers(part[0]),
+      rows: part.filter((w) => w.kind === 'lesson' || !partner(w, 'lesson')).map((work) => ({ work, exam: work.kind === 'lesson' ? partner(work, 'exam') : undefined })),
+    };
+  });
 }
 
 const counted: Record<SiteLanguage, { lesson: (n: number) => string; exam: (n: number) => string; and: string }> = {
