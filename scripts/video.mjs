@@ -329,8 +329,10 @@ const commands = {
   },
 
   async speak(folder, ...ids) {
-    const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: speaker } = process.env;
+    const { ELEVENLABS_VOICE_ID: speaker } = process.env, key = process.env.ELEVENLABS_API_KEY?.trim();
     if (!folder || !key || !speaker) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
+    // Node would repeat such a key in its error message, and the messages are kept where others can read them.
+    if (!/^[\w-]+$/.test(key)) throw new Stop('ELEVENLABS_API_KEY holds something else than a key, such as a space or a second line.');
     // The files come from a job that runs other people's packages, so a file for anything but a lesson with scripts is never sent.
     const lessons = ids.length ? ids : readdirSync(folder).filter((name) => name.endsWith('.request')).map((name) => name.slice(0, -'.request'.length))
       .filter((id) => scripts(id).every((file) => existsSync(file)));
@@ -350,7 +352,8 @@ const commands = {
           for (let reading = 1; reading <= READINGS && !lastsWell(kind, kept, MARGIN); reading++) {
             let made;
             try {
-              made = await record(speaker, key, body, until);
+              // With a reading that will do, a better one isn't worth a long wait.
+              made = await record(speaker, key, body, until, lastsWell(kind, kept) ? 1 : undefined);
             } catch (error) {
               // An earlier reading may still do. `make` measures the video.
               if (lastsWell(kind, kept)) break;

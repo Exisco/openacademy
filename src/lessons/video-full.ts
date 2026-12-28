@@ -43,8 +43,11 @@ export function voiceBody(text: string): string {
   if (typeof text !== 'string' || !text || text.length > 2000) throw new Stop('The words for ElevenLabs are missing, or longer than 2000 characters.');
   return JSON.stringify({ text, model_id: 'eleven_multilingual_v2', voice_settings: settings });
 }
-/** Has ElevenLabs read a text once. Gives its answer for Khan Explainer, and when the last word ends. `until` is when to stop asking. */
-export async function record(voice: string, key: string, body: string, until: number, get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((next) => setTimeout(next, ms))): Promise<{ take: string; seconds: number }> {
+/**
+ * Has ElevenLabs read a text once. Gives its answer for Khan Explainer, and when the last word ends. `until` is when to stop asking,
+ * and `most` how often to ask.
+ */
+export async function record(voice: string, key: string, body: string, until: number, most = 4, get: typeof fetch = fetch, wait = (ms: number) => new Promise<void>((next) => setTimeout(next, ms))): Promise<{ take: string; seconds: number }> {
   for (let tries = 1; ; tries++) {
     if (Date.now() > until) throw new Stop('There was no time left to record it.');
     let reply: Response, take: string;
@@ -52,8 +55,8 @@ export async function record(voice: string, key: string, body: string, until: nu
       reply = await get(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps`, { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' }, body, signal: AbortSignal.timeout(120_000) });
       take = await reply.text();
     } catch (error) {
-      // A broken connection, or an answer that takes too long, often works the next time.
-      if (tries === 4) throw new Stop(`ElevenLabs didn't answer: ${(error as Error).message}`);
+      // A broken connection often works the next time. ElevenLabs may have read the text and counted it, so ask only once more.
+      if (tries >= Math.min(most, 2)) throw new Stop(`ElevenLabs didn't answer: ${(error as Error).message}`);
       await wait(tries * 5000);
       continue;
     }
@@ -63,7 +66,7 @@ export async function record(voice: string, key: string, body: string, until: nu
       return { take, seconds };
     }
     // Too many requests at once, or trouble at ElevenLabs, often passes.
-    if (tries === 4 || (reply.status !== 429 && reply.status < 500)) throw new Stop(`ElevenLabs answered ${reply.status}: ${take}`);
+    if (tries === most || (reply.status !== 429 && reply.status < 500)) throw new Stop(`ElevenLabs answered ${reply.status}: ${take}`);
     await wait(tries * 5000);
   }
 }

@@ -293,7 +293,7 @@ describe('the full video', () => {
         if (answer instanceof Error) throw answer;
         return answer;
       };
-      const made = await record('a-voice', 'a-key', 'a-body', until, get as unknown as typeof fetch, async (ms) => { waits.push(ms); });
+      const made = await record('a-voice', 'a-key', 'a-body', until, undefined, get as unknown as typeof fetch, async (ms) => { waits.push(ms); });
       return { ...made, waits };
     };
     const later = Date.now() + 60_000;
@@ -302,8 +302,9 @@ describe('the full video', () => {
     await expect(ask(later, json({}, 503), json({}, 503), json({}, 503), json({}, 503))).rejects.toThrow('answered 503');
     const broken = new Error('fetch failed');
     const cutOff = new Response(new ReadableStream({ start: (body) => body.error(new Error('terminated')) }));
-    expect(await ask(later, broken, cutOff, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
-    await expect(ask(later, broken, broken, broken, broken)).rejects.toThrow('didn\'t answer: fetch failed');
+    expect(await ask(later, cutOff, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000] });
+    // Each may have been paid for.
+    await expect(ask(later, broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     await expect(ask(later, json({}, 401))).rejects.toThrow('answered 401');
     await expect(ask(later, json({ alignment: null }))).rejects.toThrow('without the times');
     await expect(ask(Date.now() - 1)).rejects.toThrow('no time left');
@@ -332,6 +333,11 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
+  });
+  it('never repeats a key that Node refuses to send', () => {
+    const spoken = run({ ELEVENLABS_API_KEY: 'a-key\nand more' }, 'speak', tmpdir());
+    expect(spoken.stderr).toContain('something else than a key');
+    expect(spoken.stderr).not.toContain('and more');
   });
   it('keeps the problems of the lessons that aren\'t recorded again', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));

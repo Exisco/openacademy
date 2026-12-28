@@ -98,12 +98,12 @@ jobs:
           path: voice/
           if-no-files-found: error
           overwrite: true
-          retention-days: 1
+          retention-days: 7
 
   # Paid for each time. Queuing "Make" again uses the same recordings.
   speak:
     name: Record the voice
-    needs: words
+    needs: [pick, words]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -115,15 +115,16 @@ jobs:
         with:
           node-version: ^22.23.4
           package-manager-cache: false
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: words
           path: voice
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-        run: node scripts/video.mjs speak voice
-      - uses: actions/upload-artifact@v7
+          LESSONS: ${{ needs.pick.outputs.lessons }}
+        run: node scripts/video.mjs speak voice $(jq -r '.[].lesson' <<< "$LESSONS")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: voice
           path: voice/*.json
@@ -183,7 +184,7 @@ jobs:
       - name: Make the video, Short and thumbnail
         env:
           LESSON_VOICE: ${{ needs.pick.outputs.eleven && '.voice' || '' }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_ID: ${{ needs.pick.outputs.eleven && secrets.ELEVENLABS_VOICE_ID || '' }}
         run: node scripts/video.mjs make "$LESSON"
       # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
       - uses: actions/upload-artifact@v7
