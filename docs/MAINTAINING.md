@@ -264,7 +264,7 @@ npm run video -- publish shapes-around-us      # once the lesson's pull request 
 
 It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`.
 
-**The voice** is Juniper, which comes with Khan Explainer and is free. It speaks only English, so lessons in Filipino have no videos yet. If we make some, they get the female [ElevenLabs](https://elevenlabs.io) voice of "Things I love to do". That was made while videos used ElevenLabs, and pull request 134 shows how.
+**The voice** is Juniper, which comes with Khan Explainer and is free. It speaks only English, so lessons in Filipino have no videos yet. If we make some, they get the female [ElevenLabs](https://elevenlabs.io) voice of "Things I love to do". First bring back the recording step of [e36968f](https://github.com/Exisco/openacademy/commit/e36968f012a33fd891dbcfb3defc2aa32d1f60a8), which keeps the key to ElevenLabs away from Khan Explainer and its packages.
 
 **Write for the ear.** Juniper reads to every age alike, so the words make the difference:
 
