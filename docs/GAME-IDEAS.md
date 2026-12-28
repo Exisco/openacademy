@@ -15,13 +15,13 @@ This is a list to choose from, not a promise to build.
 | [The Great Fold-Off](#the-great-fold-off) | Folding clothes | 2 to 4 (7 to 10) | Fold, sort | `g1-gmrc-t2-03` | Idea | Dec 2026 |
 | [Walis Warriors](#walis-warriors) | Sweeping the floor | 2 to 4 (7 to 10) | Sweep, scoop | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Operation Labada](#operation-labada) | Doing the laundry | 5 to 6 (10 to 12) | Sort, scrub, rinse, hang | `g4-epp-afa-fcs-ia-t2-12` | Idea | Dec 2026 |
-| [Crack the Egg Code](#crack-the-egg-code) | Cooking an egg | 5 to 6 (10 to 12) | Put in order, time, check | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
+| [Crack the Egg Code](#crack-the-egg-code) | Cooking an egg | 5 to 6 (10 to 12) | Put in order, keep time | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
 | [Stop, Look, Tawid!](#stop-look-tawid) | Crossing the road safely | 2 to 4 (7 to 10) | Look, wait, decide | `g5-gmrc-t1-07` | Idea | Dec 2026 |
 | [Turtle Under the Table](#turtle-under-the-table) | Drop, cover and hold in an earthquake | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
 | [Before Signal No. 1](#before-signal-no-1) | Packing a typhoon go bag | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
 | [Basura Squad](#basura-squad) | Sorting the rubbish | 2 to 4 (7 to 10) | Sort | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Tipid Detectives](#tipid-detectives) | Saving water and power | 2 to 4 (7 to 10) | Find, tap, turn | `g2-gmrc-t1-05` | Idea | Dec 2026 |
-| [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Dig, pour, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
+| [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Fill, plant, water, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
 | [Sukli Superstar](#sukli-superstar) | Counting change | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
 | [Baon Boss](#baon-boss) | Planning a week's baon | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
 
@@ -197,11 +197,11 @@ A good idea fits all of these:
 2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
 3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps alone and keys alone as other ways to do every drag or scrub. If it works just as well as a quiz, it belongs in a lesson.
 4. **An adult's part** that needs nothing a family doesn't already have, and makes the child want to do the real thing that day.
-5. **Safe to copy.** Say what only an adult does, and have the game tell the child to do that part only with an adult. Leave out ideas that stay unsafe even then. A game about a sudden emergency also shows safe steps for a child who is alone.
+5. **Safe to copy.** Say what only an adult does, and what the child does only with an adult there. Have the game tell the child to leave the first to the adult, and not to do the second alone. Leave out ideas that stay unsafe even then. A game about a sudden emergency also shows safe steps for a child who is alone.
 6. **At home in the Philippines,** with things, places and habits that children here know.
 7. **A fun title** for its age group, with the skill in plain words beside it.
 8. **New to this list,** the ones marked "Not now" included.
 
-The games follow [how Mulat teaches](TEACHING-PRINCIPLES.md): no timer that adds pressure, no ranking, and as many tries as the child likes.
+The games follow [how Mulat teaches](TEACHING-PRINCIPLES.md): no timer, no ranking, and as many tries as the child likes. Time that belongs to the skill itself, such as the handwashing song or the cooking of an egg, may be shown, but the child never races against it.
 
 Add a row to the list and a short section with the same headings: Skill, Play, Why it matters, At home and Care. Care is required whenever an adult must do or watch something to keep the child safe, and can be left out only when there is nothing to be careful about. Look for the closest competency in `src/curriculum/competencies/`, and write "None found" if there isn't one.
