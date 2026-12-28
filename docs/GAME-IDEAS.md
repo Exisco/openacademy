@@ -1,8 +1,8 @@
 # Game ideas
 
-Ideas for the learning games at `mulat.ph/games/`, for Kindergarten to Grade 6. Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
+Ideas for learning games, for Kindergarten to Grade 6. They are planned for `mulat.ph/games/`, which opens with the first game. Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
 
-This is a list to choose from, not a promise to build. New ideas join on the 1st of each month.
+This is a list to choose from, not a promise to build.
 
 ## The list
 
@@ -17,12 +17,12 @@ This is a list to choose from, not a promise to build. New ideas join on the 1st
 | [Doing the laundry](#doing-the-laundry) | 5 to 6 (10 to 12) | Sort, scrub, rinse, hang | `g4-epp-afa-fcs-ia-t2-12` | Idea | Dec 2026 |
 | [Cooking an egg](#cooking-an-egg) | 5 to 6 (10 to 12) | Put in order, turn, time | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
 | [Crossing the road safely](#crossing-the-road-safely) | 2 to 4 (7 to 10) | Look, wait, decide | `g5-gmrc-t1-07` | Idea | Dec 2026 |
-| [Earthquake: duck, cover and hold](#earthquake-duck-cover-and-hold) | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
+| [Earthquake: drop, cover and hold](#earthquake-drop-cover-and-hold) | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
 | [Packing a typhoon go bag](#packing-a-typhoon-go-bag) | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
 | [Sorting the rubbish](#sorting-the-rubbish) | 2 to 4 (7 to 10) | Sort | `g1-gmrc-t2-06` | Idea | Dec 2026 |
 | [Saving water and power](#saving-water-and-power) | 2 to 4 (7 to 10) | Find, tap, turn | `g6-gmrc-t1-06` | Idea | Dec 2026 |
 | [Growing a plant](#growing-a-plant) | K to 1 (5 to 7) | Dig, pour, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
-| [Counting change](#counting-change) | 2 to 4 (7 to 10) | Count, drag | `g2-math-t1-15` | Idea | Dec 2026 |
+| [Counting change](#counting-change) | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
 | [A week's baon](#a-weeks-baon) | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
 
 The competency is the closest match in `src/curriculum/competencies/`. Its grade is where DepEd teaches it, which can differ from the game's age group.
@@ -107,7 +107,7 @@ A game has one look, with no switch for other ages. What suits younger children 
 - **At home:** Let the child say when it is safe, while you hold their hand and decide.
 - **Care:** The game never says that a child is ready to cross alone. [Most aren't before they are at least 10](https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx).
 
-### Earthquake: duck, cover and hold
+### Earthquake: drop, cover and hold
 
 - **Play:** The room starts to shake. Get under a strong table, hold on until the shaking stops, then walk to the open area. Other rounds happen outdoors and at school.
 - **Why it matters:** A child who has practised knows what to do without having to think.
@@ -116,7 +116,7 @@ A game has one look, with no switch for other ages. What suits younger children 
 
 ### Packing a typhoon go bag
 
-- **Play:** The bag has room for only some things. Choose between water, a flashlight, medicine, papers, a toy and more, then see how the night goes.
+- **Play:** An adult puts the medicine, papers and water in first, and they stay in. The bag has room for only some other things. Choose between a flashlight, a blanket, a toy and more, then see how the night goes.
 - **Why it matters:** Packing before the storm leaves time to choose well.
 - **At home:** Check the family's real bag, or start one.
 - **Care:** Adults pack the medicine and decide when to leave.
@@ -140,6 +140,7 @@ A game has one look, with no switch for other ages. What suits younger children 
 - **Play:** Fill a can with soil, plant a munggo seed, give it enough water and sunlight, and watch the days go by. Too much water is a mistake that the child can fix.
 - **Why it matters:** Living things need care every day, not all at once.
 - **At home:** Grow munggo on wet cotton or in a can, and draw it each day.
+- **Care:** A cut can has a sharp rim. An adult prepares the can and covers the rim, or use a plastic cup.
 
 ### Counting change
 

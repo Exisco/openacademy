@@ -63,7 +63,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
-| Ideas for learning games, with a few more each month | `docs/GAME-IDEAS.md` |
+| Ideas for learning games | `docs/GAME-IDEAS.md` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
 Public pages are plain HTML built by Astro. They load no framework and nothing from other sites, except YouTube's player after someone taps a [video](#add-a-video-to-a-lesson).
