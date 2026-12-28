@@ -83,14 +83,16 @@ function ffmpeg(problem, ...options) {
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene) {
+  // Leaving the key out of its environment isn't enough, because a program can read the environment of the one that started it.
+  if (process.env.ELEVENLABS_API_KEY) throw new Stop('Khan Explainer must never get the key to ElevenLabs, and nothing here uses it. Run "unset ELEVENLABS_API_KEY" first.');
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
   if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
   const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  // Khan Explainer and its packages are other people's code, so they never get the key to ElevenLabs.
-  const env = { ...process.env, ELEVENLABS_API_KEY: undefined, ELEVENLABS_VOICE_ID: undefined };
+  // Khan Explainer and its packages are other people's code, so they are given only what they need.
+  const env = Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'LANG', 'PLAYWRIGHT_BROWSERS_PATH', 'PHONON_PY'].map((key) => [key, process.env[key]]));
   const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
