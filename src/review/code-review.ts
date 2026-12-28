@@ -26,15 +26,18 @@ const personRules: [reason: string, path: RegExp][] = [
   ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|claude|github)\.mjs$|src\/review\/(code-review|ai-check|answers)\.ts$)/],
   ['Lessons, or something that posts to YouTube or Facebook', /^(scripts\/(full|short|thumbnail|posts)\/|scripts\/(video|facebook|post-picture)\.mjs$|src\/lessons\/(video-|facebook|lesson-post))/],
 ];
+/** Only this account's pull requests may merge by themselves. The owner's own Claude sessions open theirs under it too. */
+export const owner = 'iyanski';
 /** Added and removed lines, without the list of packages. */
 export const largeChange = 500;
 export interface Changed { path: string; lines: number }
 
 /** Why a person must merge this change. None means that it may merge by itself. */
-export function personReasons(changed: Changed[]): string[] {
+export function personReasons(changed: Changed[], author: string): string[] {
   const reasons = personRules.filter(([, rule]) => changed.some(({ path }) => rule.test(path))).map(([reason]) => reason);
   const lesson = personRules.at(-1)![0];
   if (!reasons.includes(lesson) && changed.some(({ path }) => isLessonWork(path))) reasons.push(lesson);
+  if (author.toLowerCase() !== owner) reasons.unshift(`It comes from someone other than ${owner}`);
   const lines = changed.filter(({ path }) => !path.endsWith('package-lock.json')).reduce((sum, c) => sum + c.lines, 0);
   if (lines > largeChange) reasons.push(`A large change: ${lines} lines, and more than ${largeChange} wait for a person`);
   return reasons;
@@ -175,10 +178,10 @@ export function report(outcome: Outcome): string {
 export interface Review { user: { login: string } | null; commit_id: string; state: string; body: string }
 export interface CheckRun { name: string; status: string; conclusion: string | null; app: { slug: string } | null }
 /** Whether this exact commit may merge now, must wait for a check, or must not merge by itself. */
-export function mayMerge(sha: string, changed: Changed[], reviews: Review[], runs: CheckRun[]): { answer: 'yes' | 'wait' | 'no'; why: string } {
+export function mayMerge(sha: string, author: string, changed: Changed[], reviews: Review[], runs: CheckRun[]): { answer: 'yes' | 'wait' | 'no'; why: string } {
   const last = reviews.findLast((r) => r.user?.login === 'github-actions[bot]' && r.commit_id === sha && r.body.startsWith(reportTitle));
   if (last?.state !== 'APPROVED') return { answer: 'no', why: 'The code review did not approve this commit' };
-  const reasons = personReasons(changed);
+  const reasons = personReasons(changed, author);
   if (reasons.length) return { answer: 'no', why: `A person merges this: ${reasons.join('. ')}` };
   const others = runs.filter((r) => !r.name.startsWith('Code review'));
   const failed = others.find((r) => r.status === 'completed' && !['success', 'neutral', 'skipped'].includes(r.conclusion ?? ''));

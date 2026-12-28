@@ -102,7 +102,7 @@ async function run() {
     found = await review(`${before}..HEAD`, undefined, false);
   }
   // Counted again, because the fixes are part of the change now.
-  outcome.person = [...new Set([...personReasons(changedSince(base)), ...attention.person])];
+  outcome.person = [...new Set([...personReasons(changedSince(base), process.env.AUTHOR ?? ''), ...attention.person])];
   writeFileSync(`${folder}/event`, verdict(outcome));
   writeFileSync(`${folder}/report.md`, report(outcome));
   console.log(report(outcome));
@@ -150,7 +150,7 @@ async function merge(number, sha) {
     if (pull.state !== 'open' || pull.draft || pull.base.ref !== 'main' || pull.head.sha !== sha || pull.head.repo?.full_name !== repository) return console.log('This commit is no longer waiting to be merged.');
     const changed = all(`pulls/${number}/files`).flatMap((f) => [{ path: f.filename, lines: f.changes }, ...(f.previous_filename ? [{ path: f.previous_filename, lines: 0 }] : [])]);
     const runs = github('GET', `commits/${sha}/check-runs?per_page=100`).check_runs;
-    const { answer, why } = mayMerge(sha, changed, all(`pulls/${number}/reviews`), runs);
+    const { answer, why } = mayMerge(sha, pull.user?.login ?? '', changed, all(`pulls/${number}/reviews`), runs);
     console.log(why);
     if (answer === 'no') return;
     if (answer === 'yes') {

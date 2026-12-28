@@ -336,6 +336,7 @@ A new feature that someone can use on the site needs a test in `tests/browser/`.
 
 These always wait for a person, even with nothing left to fix. The list is `personRules` in `src/review/code-review.ts`, and the AI can add a reason but not take one away:
 
+- a pull request that someone other than `iyanski` opened
 - logins, permissions, and what we keep or count about people
 - the database
 - keys, GitHub workflows, and how the site goes online
