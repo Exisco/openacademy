@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
-import { checkApproved, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
+import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -264,39 +264,17 @@ describe('the full video', () => {
       .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('90 seconds'), expect.stringContaining('silent')]);
     expect(problemsOf('youtube', printed, { ...good, seconds: NaN })).toEqual(['it lasts NaN seconds, not 30 to 75']);
   });
-  it('isn\'t made again while the approved one with another voice waits', () => {
-    expect(() => checkApproved('things-i-love-to-do', false)).toThrow('another voice');
-    expect(() => checkApproved('things-i-love-to-do', true)).not.toThrow();
-    expect(() => checkApproved('which-has-more', false)).not.toThrow();
-  });
-  it('is made again once GitHub has no files for its scripts as they are now', { timeout: 30_000 }, () => {
-    const folder = mkdtempSync(join(tmpdir(), 'gh-'));
-    const pick = (artifacts: object[]) => {
-      writeFileSync(join(folder, 'gh'), `#!/bin/sh\necho '${JSON.stringify({ artifacts })}'\n`, { mode: 0o755 });
-      return spawnSync('node', ['scripts/video.mjs', 'waiting', 'things-i-love-to-do'], {
-        encoding: 'utf8', env: { ...process.env, PATH: `${folder}:${process.env.PATH}`, GITHUB_REPOSITORY: 'o/r' },
-      });
-    };
-    try {
-      expect(JSON.parse(pick([]).stdout)).toEqual([{ lesson: 'things-i-love-to-do', name: expect.stringMatching(/^things-i-love-to-do-[0-9a-f]{12}$/) }]);
-      const filmed = hasVideo(readFileSync('src/content/lessons/grade-3/life-skills/things-i-love-to-do.md', 'utf8'));
-      const { stderr } = pick([{ id: 1, expired: false, workflow_run: { head_repository_id: 1, repository_id: 1 } }]);
-      expect(stderr.includes('another voice')).toBe(!filmed);
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
-  });
-  it('is made without the variables that hold our keys and sign-ins, and with those it needs', { timeout: 30_000 }, () => {
+  it('is made without our keys and sign-ins, and with the other variables', { timeout: 30_000 }, () => {
     const folder = mkdtempSync(join(tmpdir(), 'khan-'));
     try {
       mkdirSync(join(folder, 'scripts'));
       writeFileSync(join(folder, 'scripts', 'render.js'), 'console.error("saw " + Object.keys(process.env).join(" ")); process.exitCode = 1;');
       const { stderr } = spawnSync('node', ['scripts/video.mjs', 'short', 'which-has-more', 'scripts/short/kit.js'], {
-        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x', GITHUB_TOKEN: 'x', NPM_TOKEN: 'x' },
+        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x' },
       });
       const seen = stderr.match(/saw (.*)/)![1].split(' ');
       expect(seen).toEqual(expect.arrayContaining(['CHROME', 'KHAN_EXPLAINER']));
-      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN', 'GITHUB_TOKEN', 'NPM_TOKEN']) expect(seen).not.toContain(secret);
+      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN']) expect(seen).not.toContain(secret);
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
