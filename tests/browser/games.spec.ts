@@ -534,7 +534,7 @@ test('every step can be read when the script never arrives', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Before you play' })).toBeHidden();
 });
 
-test('the games are easy to find',async ({ page }) => {
+test('the games are easy to find', async ({ page }) => {
   await page.goto('/subjects/life-skills/');
   const card = page.locator('.game-card');
   // Every part of the card has a row of its own.

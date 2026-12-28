@@ -382,6 +382,7 @@ Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named
 
 1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`. It uses main's `scripts/record-voice.mjs`, because the key is beside it, so a change to that script counts after its merge.
 2. Download them, listen to them, and put them in `public/voice/games/`. Delete the recordings there that no game uses any more. **Lessons and exams** stays red until then.
+3. If a line sounds wrong, delete this pull request's `game-voice` caches under **Actions > Caches**, and then push the good recordings without that one. **Game voice** records it again. With the cache still there, the same recording would come back.
 
 On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again, but only before it is on the site: browsers keep a recording for a year.
 

@@ -193,6 +193,9 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     > header, > footer { display: none; }
     > main { display: grid; }
   }
+  /* The column doesn't flash by while the script is on its way. After two seconds it shows anyway. */
+  body:has(.game:not([data-app])) { animation: game-wait 2s step-end; }
+  @keyframes game-wait { from { visibility: hidden; } }
   .game[data-app] { display: grid; max-width: none; margin: 0; padding: 0; }
   .game[data-app]:not([data-open]) .game-player, .game[data-app] .game-steps-title { display: none; }
   @keyframes game-rise { from { translate: 0 1.5rem; opacity: 0; } }
