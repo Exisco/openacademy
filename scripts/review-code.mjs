@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, settledPrompt, verdict, withoutOtherNits } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -50,14 +50,21 @@ async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = 
   }
 }
 
-/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for all small problems, not only breaks of those rules. */
-function review(range, paths, nits) {
+/**
+ * The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for all small problems, not only breaks
+ * of those rules. `settled` holds the problems that this run already looked at and left as they are.
+ */
+function review(range, paths, nits, settled = []) {
   const target = paths ? `${range} -- ${paths.join(' ')}` : range;
   const rules = fileAt('origin/main', 'REVIEW.md');
+  const append = [
+    rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.${nits ? '' : ' Report a nit only if it breaks one of these rules, and add "breaks_rule": true to it in the list. Leave every other nit out.'}\n\n${rules}`,
+    settled.length && settledPrompt(settled),
+  ].filter(Boolean).join('\n\n');
   return ask({
     // A break of our rules may count as a nit, so those are always asked for.
     prompt: `/code-review high${nits || rules ? ' --include-nits' : ''} --max-findings all ${target}`,
-    append: rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.${nits ? '' : ' Report a nit only if it breaks one of these rules, and leave every other nit out of the list.'}\n\n${rules}`,
+    append,
     tools: 'Read,Grep,Glob,Bash,Agent,Skill',
     // Bash isn't listed: Claude Code allows the read-only forms of Git by itself. A rule such as Bash(git diff:*) would also allow --output, which writes a file.
     allow: ['Read', 'Grep', 'Glob', 'Agent', 'Skill'],
@@ -65,7 +72,9 @@ function review(range, paths, nits) {
     minutes: 40,
   }, (reply) => {
     console.log(reply);
-    return readFindings(reply).map((f) => ({ ...f, file: f.file.replace(`${process.cwd()}/`, '') })).filter((f) => !isLessonWork(f.file));
+    const findings = readFindings(reply);
+    // The model may list other nits anyway.
+    return (nits ? findings : withoutOtherNits(findings)).map((f) => ({ ...f, file: f.file.replace(`${process.cwd()}/`, '') })).filter((f) => !isLessonWork(f.file));
   });
 }
 /** Whether a person must merge the change as it is now, and whether it needs a browser test. */
@@ -182,7 +191,10 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      found = await review(`${from}..HEAD`, undefined, false);
+      const later = await review(`${from}..HEAD`, undefined, false, outcome.disputed);
+      // Small problems in the fixes are only listed. Fixing them too could go on for ever.
+      outcome.disputed.push(...onlyListed(later));
+      found = later.filter((f) => !minor(f));
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {

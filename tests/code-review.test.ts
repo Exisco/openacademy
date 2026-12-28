@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, settledPrompt, verdict, withoutOtherNits, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -58,6 +58,20 @@ describe('the result', () => {
     for (const reply of [list, `Here it is.\n\n\`\`\`json\n${list}\n\`\`\``]) expect(readFindings(reply)).toEqual([finding]);
     expect(readFindings('```json\n[]\n```')).toEqual([]);
     for (const reply of ['', 'I found nothing.', '{}', '[{"line": 3}]']) expect(() => readFindings(reply)).toThrow();
+  });
+  it('keeps a small problem in a later review only if it is marked as a break of our rules', () => {
+    const nit = { ...finding, severity: 'nit' };
+    const list = readFindings(JSON.stringify([finding, nit, { ...nit, breaks_rule: 'no' }, { ...nit, breaks_rule: true }]));
+    expect(withoutOtherNits(list)).toEqual([finding, { ...nit, breaks_rule: true }]);
+  });
+  it('lists small problems in the fixes without stopping the merge', () => {
+    const disputed = onlyListed([finding, { ...finding, severity: 'nit' }]);
+    expect(disputed).toMatchObject([{ severity: 'nit', fixed: false }]);
+    expect(verdict({ ...clean, disputed })).toBe('APPROVE');
+    expect(report({ ...clean, disputed })).toContain('Looked at and left as it is');
+  });
+  it('tells the next review which problems were left as they are', () => {
+    expect(settledPrompt([finding])).toContain(`Place: ${finding.file}:${finding.line}\nProblem: ${finding.summary}`);
   });
   it('approves only when nothing is left and no person is needed', () => {
     const judged = { ...finding, fixed: false, note: 'It is right.' };
