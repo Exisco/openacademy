@@ -16,7 +16,8 @@ export function videoVoice(env: Record<string, string | undefined>): Voice {
   if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };
   // With only one of them, the free voice would take over without a word.
   if (!key || !voice) throw new Stop(`ElevenLabs also needs ${key ? 'ELEVENLABS_VOICE_ID' : 'ELEVENLABS_API_KEY'}. Set both, or neither for the free voice.`);
-  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: { speed: 0.9 } } } };
+  // It pauses a lot between short lines. At 0.9, five readings of one script lasted 66 to 90 seconds, and Ian liked the one of 66.
+  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: { speed: 1.05 } } } };
 }
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
