@@ -6,10 +6,13 @@
 //   node scripts/review-code.mjs publish                 push the fixes, post the review and start what comes next
 //   node scripts/review-code.mjs merge <number> <sha>    merge that commit if the rules allow it
 //
-// `run` needs Claude Code, works on the pull request's own files and has no sign-in to GitHub. `publish` and `merge` have one, so they
-// run from main, and take what `run` leaves in .code-review/ as data only: the event, the report and the fixes.
+// All but `scope` hold a key, so on GitHub they are main's copy of this file, with main's packages. `run` holds the one to Claude. It reads and
+// edits the pull request in the current folder, but its code and packages run only in a container without the key. `publish` and `merge`
+// hold a sign-in to GitHub, and take what `run` leaves in .code-review/ as data only: the event, the report and the fixes.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
@@ -86,18 +89,32 @@ function stage() {
   return true;
 }
 
-/** Runs the same checks as GitHub on the fixes, apart from the access rules, which need Java. Gives back what failed, or nothing. */
+/** Has Node, Git and what a browser needs. With another version of Playwright than ours, the checks download its browser first. */
+const image = 'mcr.microsoft.com/playwright:v1.63.0-noble';
+/**
+ * Runs the same checks as GitHub on the fixes, apart from the access rules, which need Java. Gives back what failed, or nothing.
+ * The pull request's code and packages run here, so they get a container of their own, a copy of the files and none of our
+ * environment. The key to Claude is in this process, where they can't see it. Only the result and the printed text come back.
+ */
 function failedChecks(base) {
-  // The code of the pull request runs here, so the key to Claude is left out of its environment. That alone doesn't
-  // hide it: this process keeps the key, and code that runs as the same user can read it there.
-  const { CLAUDE_CODE_OAUTH_TOKEN: _, ...env } = process.env;
-  for (const command of ['npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install --with-deps chromium', 'npm run test:browser']) {
-    const { status, stdout, stderr } = spawnSync(command, { ...big, shell: true, env, timeout: Math.min(15 * 60_000, timeLeft()) });
-    if (status !== 0) {
-      // A check that was cut short says nothing about the fixes.
-      timeLeft();
-      return { command, output: `${command}\n${`${stdout}\n${stderr}`.slice(-20_000)}` };
+  const copy = mkdtempSync(join(tmpdir(), 'checks-'));
+  const box = basename(copy);
+  const user = `${process.getuid()}:${process.getgid()}`;
+  try {
+    cpSync('.', copy, { recursive: true, verbatimSymlinks: true });
+    execFileSync('docker', ['run', '--detach', '--init', '--name', box, '--user', user, '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--shm-size', '1g',
+      '--env', 'CI=true', '--env', 'HOME=/tmp', '--env', 'ASTRO_TELEMETRY_DISABLED=1', '--volume', `${copy}:/work`, '--workdir', '/work', image, 'sleep', 'infinity'], { stdio: 'inherit', timeout: Math.min(15 * 60_000, timeLeft()) });
+    for (const command of ['npm ci', 'npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install chromium', 'npm run test:browser']) {
+      const { status, stdout, stderr } = spawnSync('docker', ['exec', box, 'sh', '-c', command], { ...big, timeout: Math.min(15 * 60_000, timeLeft()) });
+      if (status !== 0) {
+        // A check that was cut short says nothing about the fixes.
+        timeLeft();
+        return { command, output: `${command}\n${`${stdout}\n${stderr}`.slice(-20_000)}` };
+      }
     }
+  } finally {
+    spawnSync('docker', ['rm', '--force', box]);
+    rmSync(copy, { recursive: true, force: true });
   }
 }
 
