@@ -106,13 +106,15 @@ export const attentionSchema = object({ person: { type: 'array', items: words },
 export interface Attention { person: string[]; untested: string }
 
 const listed = (findings: Finding[]) => findings.map((f, i) => `Problem ${i + 1} (${f.severity})\nPlace: ${f.file}:${f.line}\nProblem: ${f.summary}\nWhat goes wrong: ${f.failure_scenario}`).join('\n\n');
-/** The first line of the commit with the fixes. It also tells a later review that this pull request has had its small problems fixed. */
+/** The first line of the commit with the fixes. */
 export const fixedTitle = 'Fix what the code review found';
+/** The last line of that commit, unless a small problem is still open. It tells a later review of the same pull request not to look for more of them. */
+export const settledNote = (pull: string, open: Finding[]) => (open.some(minor) ? '' : `Small problems settled in ${pull}`);
 export const fixPrompt = (findings: Finding[]) => `A code review of this repository's current branch found the problems below. Fix every one, whatever its severity, in the files of this folder.
 
 - Look at each problem yourself first. If the reviewer is mistaken, change nothing for it and say why.
 - Fix the cause with the smallest change that does it, in the style of the code around it. Change nothing else.
-- Taking something out is often the best fix. Add no new feature, option, rule or promise. If a small problem can't be fixed without one, change nothing for it and say so.
+- Taking something out is often the best fix. For a small problem, add no new feature, option, rule or promise. If it can't be fixed without one, change nothing for it, say so, and answer "fixed": false and "needsPerson": false.
 - Update the tests, documents and translations that belong to what you change. Never weaken, skip or delete a test to make it pass.
 - Browser tests are in tests/browser/. Follow the ones that are there.
 - You can read and edit files, but not run anything. The tests run after you.
@@ -148,7 +150,7 @@ export function matchFixes(findings: Finding[], results: { problem: number; fixe
 
 export interface Outcome {
   fixed: Judged[];
-  /** Problems that the fixer calls mistaken. An important one still needs a person to settle it. */
+  /** Problems that the fixer calls mistaken, and small ones that it leaves because the fix needs a new feature, option, rule or promise. An important one still needs a person to settle it. */
   disputed: Judged[];
   /** Problems that are still there, such as when the rounds ran out, the checks fail with the fixes, or only a person can fix them. */
   open: (Finding & Partial<Judged>)[];
