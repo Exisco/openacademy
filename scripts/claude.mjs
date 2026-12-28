@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 
 /**
  * Without `tools` it gets none, and an empty folder, so it sees only the prompt. No settings are read from the
- * project, because a pull request could change those.
+ * project, because a pull request could change those. `system` replaces Claude Code's own instructions, and `append` adds to them.
  */
-export function askClaude({ prompt, schema, model = 'opus', system, tools = '', allow = [], cwd = tmpdir(), minutes = 10 }) {
+export function askClaude({ prompt, schema, model = 'opus', system, append, tools = '', allow = [], cwd = tmpdir(), minutes = 10 }) {
   const args = ['-p', '--model', model, '--output-format', 'json', '--tools', tools, '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
-    ...(schema ? ['--json-schema', JSON.stringify(schema)] : []), ...(system ? ['--system-prompt', system] : []), ...(allow.length ? ['--allowedTools', allow.join(',')] : [])];
+    ...(schema ? ['--json-schema', JSON.stringify(schema)] : []), ...(system ? ['--system-prompt', system] : []), ...(append ? ['--append-system-prompt', append] : []), ...(allow.length ? ['--allowedTools', allow.join(',')] : [])];
   return new Promise((resolve, reject) => {
     const claude = spawn('claude', args, { cwd, stdio: ['pipe', 'pipe', 'inherit'], timeout: minutes * 60_000 });
     let out = '';
