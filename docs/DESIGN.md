@@ -291,7 +291,7 @@ Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops fill
 
 ## Elevation & Depth
 
-Flat. Nothing floats. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
+Flat. Nothing floats, except the install banner. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
 
 ### Shadow Vocabulary
 - **Input focus ring** (`box-shadow: 0 0 0 1px #08714A, 0 0 0 4px #DDF2E4`): inputs, selects, textareas on focus.
@@ -357,6 +357,7 @@ Mulat is a tarsier with an antenna and a screen on its chest, and stands for the
 - **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones, which is in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
 - **Pre-launch strip:** leaf-dark band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
+- **Install banner** (`InstallBanner.astro`): the one thing that floats, asked for by Ian on 28 Dec 2026. A small blackboard with a wooden frame along the bottom of the window: the logo, one sentence, a yellow Install button and a close button. It has no shadow. It shows only where the browser can install the site, or with the steps on iPhones and iPads, and never comes back on a device where someone closed it. Lessons, picture books and exams never show it.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
 - **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The logo, the name and the credit to BetterGov and Exisco, a line that says the project is independent and not a government website, then a row of white icons for our social media accounts (YouTube so far), each named for screen readers; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Under the links, "Licences" says in plain words what people may do with the lessons (CC BY-NC-SA 4.0) and the code (MIT), what is not included, and whose fonts and icons these are. The README credits the BETTERGOV.PH guidelines.
 

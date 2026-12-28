@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import InstallBanner from '../components/InstallBanner.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { siteAddress } from '../config/address';
@@ -38,6 +39,8 @@ const alternates = addresses && Object.entries({
   tl: addresses.fil,
   'x-default': addresses.en,
 }).map(([code, address]) => ({ code, href: (isDemo ? '' : siteAddress) + address }));
+/** Nothing covers the page while a child learns. The teacher area is closed, and the preview can't be installed. */
+const offersInstall = !isDemo && !/^\/(lessons|exams\/.|teachers|samples)/.test(englishPath);
 const words = say({
   en: { skip: 'Skip to content', home: `${site.name}, home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
   fil: { skip: 'Lumaktaw sa nilalaman', home: `${site.name}, unang pahina`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },
@@ -73,6 +76,7 @@ const nav = [
     {facts && <script is:inline type="application/ld+json" set:html={asJson(facts)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/mulat.png" />
+    {!isDemo && <link rel="manifest" href="/manifest.webmanifest" />}
     {alternates && (
       <>
         {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
@@ -101,6 +105,7 @@ const nav = [
     </header>
     <main id="main" class="flex-1"><slot /></main>
     <SiteFooter />
+    {offersInstall && <InstallBanner />}
     <script>
       import '../search/open';
     </script>
