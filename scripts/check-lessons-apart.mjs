@@ -60,21 +60,22 @@ function next() {
 
 const asked = {};
 async function answer({ id, checker, unit, prompt, schema, refused }) {
-  // The answer is kept for later pushes, so it must never go under the name of another question.
-  if (typeof prompt !== 'string' || !schema || id !== questionId({ checker, prompt, schema })) throw new Error('The pull request\'s check asked something unusable');
-  asked[id] = (asked[id] ?? 0) + 1;
-  if (asked[id] > 2) throw new Error(`${unit}: ${checker}: ${refused ?? 'asked again without a reason'}`);
+  if (typeof id !== 'string' || typeof prompt !== 'string' || !schema) throw new Error('The pull request\'s check asked something unusable');
+  // The answer is kept for later pushes, so it must never go under the name of another question. The pull request's copy may name it in another way.
+  const name = questionId({ checker, prompt, schema });
+  asked[name] = (asked[name] ?? 0) + 1;
+  if (asked[name] > 2) throw new Error(`${unit}: ${checker}: ${refused ?? 'asked again without a reason'}`);
   if (refused) console.log(`${unit}: asking ${checker} again: ${refused}`);
   let reply;
   while (!reply) {
     try {
       reply = await askChecker({ checker, prompt, schema });
     } catch (error) {
-      if (asked[id]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
+      if (asked[name]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
     }
   }
   answers[id] = reply;
-  writeFileSync(`${folder}/${id}.json`, JSON.stringify(reply, null, 2));
+  writeFileSync(`${folder}/${name}.json`, JSON.stringify(reply, null, 2));
   console.log(`${unit}: ${checker} done`);
 }
 

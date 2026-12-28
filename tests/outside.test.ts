@@ -121,6 +121,11 @@ describe('the check of an outside pull request', () => {
     const text = outsideReport({ ...nothing, lessons: 'unfinished', withoutPlan: ['grade-1/broken'], reading: { problems: [], dangers: [{ file: 'a', why: 'Reads a key.' }] } });
     for (const part of ['look at this first', 'Reads a key.', 'The lesson check did not finish', 'grade-1/broken']) expect(text).toContain(part);
   });
+  it('never says that a lesson was read when nothing read it', () => {
+    const text = outsideReport({ ...nothing, unanswered: ['src/content/lessons/grade-1/new.md'], withoutPlan: ['grade-1/new'], lessons: { event: 'APPROVE', report: '' } });
+    expect(text).toContain('### Without the lesson check\n\n- `grade-1/new`');
+    expect(text).not.toContain('Read only');
+  });
   it('shortens a long lesson report, and never what comes before it', () => {
     const lessons = { event: 'APPROVE', report: `## AI check: approved\n\n${'- A note about a lesson.\n'.repeat(5000)}\n<details><summary>What was checked</summary>\n\n- a\n</details>\n` };
     const text = outsideReport({ ...nothing, lessons, withoutPlan: ['grade-1/new'] });

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { attentionPrompt, codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -50,6 +50,7 @@ describe('what a person must merge', () => {
     expect(personReasons([{ path: 'src/pages/about.astro', lines: largeChange + 1 }], owner)).toHaveLength(1);
     expect(personReasons([{ path: 'package-lock.json', lines: 5000 }], owner)).toEqual(['Packages that we use']);
   });
+  it('tells the AI that the invisible spaces are ours', () => expect(attentionPrompt('', '', [], '')).toContain('The invisible space after each @ is ours.'));
 });
 
 describe('the result', () => {

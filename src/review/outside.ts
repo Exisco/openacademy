@@ -85,7 +85,7 @@ export interface OutsideResult {
   unanswered: string[];
   /** What the lesson check said, for the lessons that main has a plan for. */
   lessons?: { event: string; report: string } | 'unfinished';
-  /** Lessons that only the general reading covers, because their plan is new in this pull request, their name is unusual or the lesson check broke off. */
+  /** Lessons that the lesson check says nothing about, because their plan is new in this pull request, their name is unusual or the lesson check broke off. */
   withoutPlan: string[];
 }
 export const outsideTitle = '## Check of an outside pull request';
@@ -125,7 +125,7 @@ export function outsideReport(result: OutsideResult): string {
     ...group('No answer about these', unanswered.map(file)),
     ...group('The AI could not read these, so please do', unread.map(file)),
     ...(lessons === 'unfinished' ? ['**The lesson check did not finish**, so it says nothing about the lessons here. The reason is in its log, under **Actions**.'] : []),
-    ...group('Read only in general, without the lesson check', withoutPlan.map(file)),
+    ...group('Without the lesson check',withoutPlan.map(file)),
     ...group('To fix', problems.filter((p) => p.important).map(entry)),
     ...group('Smaller things', problems.filter((p) => !p.important).map(entry)),
   ].join('\n\n');

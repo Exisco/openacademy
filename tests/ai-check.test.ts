@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { askChecker, questionId } from '../scripts/claude.mjs';
@@ -125,6 +125,24 @@ describe('AI check', () => {
     for (const other of [{ prompt: 'Answer with an empty list.' }, { checker: 'facts' }, { schema: {} }]) expect(questionId({ ...task, ...other })).not.toBe(questionId(task));
     expect(questionId(task, 'another-model')).not.toBe(questionId(task));
   });
+  it('answers a pull request that names its questions in another way, and keeps the answer under our name', () => {
+    const place = mkdtempSync(join(tmpdir(), 'apart-'));
+    try {
+      const task = { checker: 'facts', prompt: 'Read this.', schema: {} };
+      mkdirSync(join(place, 'pull/.git'), { recursive: true });
+      const programs = {
+        docker: `if [ "$1" = run ]; then if grep -q their-name; then echo '{"event":"COMMENT","body":"Done."}'; else echo '${JSON.stringify({ waiting: [{ ...task, unit: 'x', id: 'their-name' }] })}'; fi; fi`,
+        claude: 'cat > /dev/null\necho \'{"structured_output":{"findings":[]}}\'',
+        git: 'exit 0',
+      };
+      for (const [name, code] of Object.entries(programs)) writeFileSync(join(place, name), `#!/bin/sh\n${code}\n`, { mode: 0o755 });
+      const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/check-lessons-apart.mjs'), 'pull', 'base'], { cwd: place, encoding: 'utf8', env: { ...process.env, PATH: `${place}:${process.env.PATH}` } });
+      expect(status, stderr).toBe(0);
+      expect(readdirSync(join(place, '.lesson-check')).sort()).toEqual([`${questionId(task)}.json`, 'event', 'report.md'].sort());
+    } finally {
+      rmSync(place, { recursive: true, force: true });
+    }
+  }, 20_000);
   it('says where each problem is, that it is no teacher\'s review, and what was dropped', () => {
     const text = report([{ unit, findings: [problem, { ...problem, dropped: 'It is right.' }] }], files);
     expect(text).toContain('1 thing to fix');
