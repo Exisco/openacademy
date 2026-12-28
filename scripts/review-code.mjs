@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergeFindings, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePlace, settledNote, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -142,12 +142,15 @@ async function run() {
   const look = async (from, paths) => {
     const ours = changedSince(base).map((c) => c.path);
     const later = nits && settledAt ? codeIn(changedSince(settledAt).map((c) => c.path)).filter((path) => ours.includes(path)) : [];
-    const [all, added] = await Promise.all([review(`${from}..HEAD`, paths, nits && !settledAt), later.length ? review(`${settledAt}..HEAD`, later, true) : []]);
-    // After a repair, small problems are looked for once more. What is found now replaces what was found before.
-    if (nits) for (const list of ['disputed', 'open']) outcome[list] = outcome[list].filter((f) => !minor(f));
-    if (nits && !settledAt) return all;
-    outcome.disputed.push(...onlyListed(all));
-    return [...all.filter((f) => !minor(f)), ...added];
+    const { rest, added } = mergeFindings(...await Promise.all([review(`${from}..HEAD`, paths, nits && !settledAt), later.length ? review(`${settledAt}..HEAD`, later, true) : []]));
+    const next = nits && !settledAt ? rest : [...rest.filter((f) => !minor(f)), ...added];
+    // After a repair, small problems are looked for once more. An open one stays, unless it is found again and so gets a new answer.
+    if (nits) {
+      outcome.disputed = outcome.disputed.filter((f) => !minor(f));
+      outcome.open = outcome.open.filter((f) => !minor(f) || !next.some((again) => samePlace(again, f)));
+    }
+    if (!nits || settledAt) outcome.disputed.push(...onlyListed(rest));
+    return next;
   };
   /** Problems that aren't settled yet. Whatever is in here at the end is left open. */
   let found = [];
