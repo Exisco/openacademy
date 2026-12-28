@@ -31,6 +31,7 @@ export const areasEn: Area[] = [
     points: [
       'The lesson teaches the competency shown under "About this lesson", not only the same topic. If the page says it\'s our own topic, use the aim shown there.',
       'The examples, practice and exam questions all work on that same skill.',
+      'An idea for the future, such as AI or robots, is short, grows out of the lesson and uses words for this grade. Only a bonus question may ask about it.',
     ],
   },
   {
@@ -92,6 +93,7 @@ const areasFil: Area[] = [
     points: [
       'Itinuturo ng aralin ang mismong kasanayang nasa "Tungkol sa araling ito", hindi lang ang kaparehong paksa. Kung sinasabi ng pahina na sarili naming paksa ito, gamitin ang layuning nakasulat doon.',
       'Ang kasanayan ding iyon ang ginagamit sa mga halimbawa, pagsasanay at tanong sa pagsusulit.',
+      'Kung may ideya para sa hinaharap, gaya ng AI o robot, maikli ito, nagmumula sa aralin, at gumagamit ng mga salitang bagay sa grade na ito. Sa dagdag na tanong lang ito puwedeng itanong.',
     ],
   },
   {
@@ -150,6 +152,7 @@ const areasCeb: Area[] = [
     points: [
       'Gitudlo sa leksyon ang mismong kahanas nga naa sa "Mahitungod niining leksyona", dili lang ang samang hilisgutan. Kon giingon sa panid nga kaugalingon namong hilisgutan kini, gamita ang tumong nga gisulat didto.',
       'Mao sab nga kahanas ang gigamit sa mga pananglitan, pagbansay ug pangutana sa pasulit.',
+      'Kon adunay ideya para sa umaabot, sama sa AI o robot, mubo kini, naggikan sa leksyon, ug naggamit og mga pulong nga angay niining grade. Sa dugang pangutana ra kini mahimong ipangutana.',
     ],
   },
   {

@@ -26,6 +26,8 @@ const topics = all('[data-topic]');
 const concepts = topics.map((_, c) => pool.flatMap((q, i) => (Number(q.dataset.concept) === c ? [i] : [])));
 const checkStep = exam.querySelector<HTMLElement>('.exam-check')!;
 const next = byId<HTMLButtonElement>('step-next');
+const bonus = document.getElementById('bonus');
+const checkBonus = bonus?.querySelector<HTMLButtonElement>('#check-bonus');
 const bar = byId<HTMLProgressElement>('step-bar');
 
 let progress = loadProgress(id, pool.length, concepts.length);
@@ -139,6 +141,7 @@ function showMarks({ asked, concept }: Progress, results: ReturnType<typeof mark
   again.textContent = concept === null ? again.dataset.again! : again.dataset.more!;
   byId('whole').hidden = concept === null;
   byId('topics').hidden = concept !== null;
+  if (bonus) startBonus(concept === null);
   topics.forEach((topic, c) => {
     const own = results.filter((_, i) => concepts[c].includes(asked[i]));
     const marks = topic.querySelector<HTMLElement>('[data-topic-marks]')!;
@@ -146,6 +149,15 @@ function showMarks({ asked, concept }: Progress, results: ReturnType<typeof mark
     // Every concept can be practised again. The missed ones stand out.
     topic.querySelector('.exam-more')?.classList.toggle('btn-ghost', countRight(own) === own.length);
   });
+}
+
+/** The bonus question is only for fun: nothing is marked, remembered or sent. */
+function startBonus(shown: boolean) {
+  bonus!.hidden = !shown;
+  delete bonus!.dataset.result;
+  checkBonus!.hidden = false;
+  checkBonus!.disabled = true;
+  for (const choice of choicesOf(bonus!)) choice.checked = choice.disabled = false;
 }
 
 function open() {
@@ -222,6 +234,14 @@ byId('restart').addEventListener('click', () => startNew(null));
 byId('whole').addEventListener('click', () => startNew(null));
 byId('again').addEventListener('click', () => startNew(progress?.concept ?? null));
 for (const button of all('[data-practise]')) button.addEventListener('click', () => startNew(Number(button.dataset.practise)));
+bonus?.addEventListener('change', () => (checkBonus!.disabled = false));
+checkBonus?.addEventListener('click', () => {
+  const choices = choicesOf(bonus!);
+  bonus!.dataset.result = choices[Number(bonus!.dataset.answer)].checked ? 'right' : 'wrong';
+  for (const choice of choices) choice.disabled = true;
+  checkBonus.hidden = true;
+  byId('bonus-why').focus();
+});
 byId('step-close').addEventListener('click', close);
 byId('step-back').addEventListener('click', () => showStep(current - 1));
 next.addEventListener('click', () => (current === progress!.asked.length ? finish() : showStep(current + 1)));

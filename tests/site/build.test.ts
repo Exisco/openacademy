@@ -27,6 +27,14 @@ it.each(pages)('%s has no script written into the page, which the security polic
   expect(readFileSync(join('dist', page), 'utf8').replaceAll('<script type="application/ld+json">', '')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
 
+it('keeps a bonus question out of the marked questions', () => {
+  const read = (file: string) => readFileSync(join('dist/exams', file), 'utf8');
+  const name = 'grade-5-english-fact-or-opinion';
+  const html = read(`${name}/index.html`);
+  expect(html.match(/<section[^>]*id="bonus"/)![0]).not.toContain('exam-question');
+  expect(read(`${name}/key.json`)).not.toContain('AI helper');
+});
+
 it('has no sample people, who belong only in the preview', () => {
   expect(pages.length).toBeGreaterThan(0);
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);

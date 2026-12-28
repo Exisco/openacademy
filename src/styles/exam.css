@@ -21,7 +21,7 @@
 
   /* After finishing: the right choice, what the child chose, and why. */
   .exam-why { display: none; margin-top: 1.25rem; }
-  .exam-question[data-result] {
+  :is(.exam-question, .exam-bonus)[data-result] {
     .exam-why { display: block; }
     label { cursor: default; }
     label:not([data-right], :has(:checked)) { border-color: var(--color-rule); }
@@ -30,10 +30,10 @@
   }
   .exam-verdict { display: none; align-items: center; flex-wrap: wrap; gap: 0.5rem; font: 700 var(--lesson-size)/1.4 var(--lesson-font); color: var(--color-ink); }
   .exam-verdict[data-for="right"] { color: var(--color-success); }
-  .exam-question[data-result="right"] .exam-verdict[data-for="right"],
-  .exam-question:is([data-result="wrong"], [data-result="unanswered"]) .exam-verdict[data-for="other"] { display: flex; }
-  .exam-question[data-result="wrong"] .exam-verdict [data-for="unanswered"],
-  .exam-question[data-result="unanswered"] .exam-verdict [data-for="wrong"] { display: none; }
+  :is(.exam-question, .exam-bonus)[data-result="right"] .exam-verdict[data-for="right"],
+  :is(.exam-question, .exam-bonus):is([data-result="wrong"], [data-result="unanswered"]) .exam-verdict[data-for="other"] { display: flex; }
+  :is(.exam-question, .exam-bonus)[data-result="wrong"] .exam-verdict [data-for="unanswered"],
+  :is(.exam-question, .exam-bonus)[data-result="unanswered"] .exam-verdict [data-for="wrong"] { display: none; }
 
   .exam-marks { border: 0.625rem solid var(--color-pencil); border-radius: var(--radius-card); background: var(--color-white); padding: 1.5rem; }
   .exam-marks > h2 { font: 700 1.5rem/1.35 var(--lesson-heading); }
@@ -45,6 +45,9 @@
   .lesson[data-reading="early"] .exam-tally .icon { width: 2.25rem; height: 2.25rem; }
   .lesson[data-reading="early"] .exam-tally [data-earned] { color: var(--color-ink); }
   .lesson[data-reading="early"] .exam-tally [data-earned] .icon { fill: var(--color-warning); }
+  .exam-bonus { margin-top: 2rem; padding: 1.25rem; border: 2px dashed var(--color-ink-4); border-radius: var(--radius-card); }
+  .exam-bonus > h3 { font: 700 1.25rem/1.4 var(--lesson-heading); color: var(--color-ink); }
+  .exam-bonus > .exam-why:focus { outline: none; }
   .exam-topics { margin-top: 0.75rem; border-block: 1px solid var(--color-rule); font: 400 var(--text-body)/1.5 var(--lesson-font); color: var(--color-ink); }
   .exam-topics li { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-block: 0.75rem; }
   .exam-topics li + li { border-top: 1px solid var(--color-rule); }

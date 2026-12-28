@@ -28,6 +28,9 @@ export interface ExamWords {
   unanswered: string;
   answer: string;
   topics: string;
+  bonus: string;
+  bonusNote: string;
+  checkBonus: string;
   lesson: string;
   key: string;
   showKey: string;
@@ -65,6 +68,9 @@ const plainEn: ExamWords = {
   unanswered: 'Skipped.',
   answer: 'The answer is',
   topics: 'Marks by topic',
+  bonus: 'Bonus question',
+  bonusNote: 'Just for fun. Your marks stay the same.',
+  checkBonus: 'Check my answer',
   lesson: 'Read the lesson',
   key: 'Answer key',
   showKey: 'Show the answers',
@@ -122,6 +128,9 @@ const plainFil: ExamWords = {
   unanswered: 'Nilaktawan.',
   answer: 'Ang sagot ay',
   topics: 'Marka sa bawat paksa',
+  bonus: 'Dagdag na tanong',
+  bonusNote: 'Para lang sa saya. Hindi magbabago ang iyong marka.',
+  checkBonus: 'Tingnan ang sagot ko',
   lesson: 'Basahin ang aralin',
   key: 'Mga sagot',
   showKey: 'Ipakita ang mga sagot',

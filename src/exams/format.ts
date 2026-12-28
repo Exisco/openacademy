@@ -7,6 +7,8 @@
  * - A mixed exam covers several lessons. Every concept names its own lesson, and each try
  *   asks all the questions.
  * Grade, subject, language and competencies come from src/curriculum/catalogue.ts.
+ * A lesson exam may also have one `bonus` question, about an idea in the lesson that goes beyond the
+ * competency. It comes after the marks, and counts toward no marks and no totals.
  */
 import { z } from 'astro/zod';
 import { plannedLessons } from '../curriculum/catalogue.ts';
@@ -15,7 +17,7 @@ import { credits } from '../lessons/credits.ts';
 
 const plan = z.string().refine((id) => plannedLessons.some((l) => l.id === id), 'Not in src/curriculum/catalogue.ts');
 
-const question = z
+const questionParts = z
   .object({
     /** Lesson Markdown, pictures included. */
     ask: z.string().min(1),
@@ -27,9 +29,13 @@ const question = z
     /** Shown with the marks, whether the child was right or wrong. */
     why: z.string().min(1),
   })
-  .strict()
-  .refine((q) => new Set(q.choices).size === q.choices.length, 'Two choices are the same')
-  .refine((q) => q.choices.includes(q.answer), 'The answer must be one of the choices, word for word');
+  .strict();
+const checked = <T extends z.ZodType<{ choices: string[]; answer: string }>>(schema: T) =>
+  schema
+    .refine((q) => new Set(q.choices).size === q.choices.length, 'Two choices are the same')
+    .refine((q) => q.choices.includes(q.answer), 'The answer must be one of the choices, word for word');
+const question = checked(questionParts);
+const bonus = checked(questionParts.omit({ level: true }));
 
 const concept = z
   .object({
@@ -55,6 +61,7 @@ const lessonExam = z
     /** At least one easy and one hard question. */
     each: z.number().int().min(2).max(5),
     concepts: z.array(concept.refine((c) => c.name && !c.plan, 'A lesson exam gives each concept a name, and the lesson once at the top')).min(2).max(4),
+    bonus: bonus.optional(),
   })
   .strict()
   .superRefine((exam, context) =>

@@ -118,6 +118,10 @@ async function read(path: string) {
   if (!response.ok) throw new Error(`${response.status}`);
   const main = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main')!;
   const article = main.querySelector('article')!;
+  // The bonus question waits with the marks, which are hidden. A reviewer reads it after the others.
+  const bonus = article.querySelector('.exam-bonus');
+  bonus?.classList.remove('no-print');
+  if (bonus) article.querySelector('.exam-key')!.before(bonus);
   // The title is already above, and buttons do nothing here. What is hidden waits for the page's own script.
   for (const element of article.querySelectorAll('script, .no-print, .lesson-title, .drafter, [hidden], .print\\:inline')) element.remove();
   for (const element of article.querySelectorAll('[id]:not([id^="ask-"])')) element.removeAttribute('id');
@@ -138,7 +142,7 @@ async function read(path: string) {
 function showAnswers(show: boolean) {
   answers.setAttribute('aria-pressed', String(show));
   answers.textContent = show ? words.hide : words.show;
-  for (const question of preview.querySelectorAll<HTMLElement>('.exam-question')) {
+  for (const question of preview.querySelectorAll<HTMLElement>('.exam-question, .exam-bonus')) {
     if (show) question.dataset.result = 'review';
     else delete question.dataset.result;
   }
