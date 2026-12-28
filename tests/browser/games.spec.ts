@@ -373,12 +373,18 @@ test('words that the browser holds back wait for the first touch, however late i
   await expect(saying).toBeVisible();
   await page.clock.runFor(30_000);
   await expect(saying).toBeVisible();
+  // A swipe is no touch for the browser, and starts nothing.
+  await part(page, 'stage').evaluate((stage) => {
+    for (const type of ['pointerdown', 'pointercancel']) stage.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', bubbles: true }));
+  });
+  await page.clock.runFor(30_000);
+  await expect(saying).toBeVisible();
   // After the touch, they are said to the end.
   await saying.click();
   await expect(page.locator('[data-saying]')).toHaveCount(0, { timeout: 20_000 });
 });
 
-test('a thing that is held while the game closes goes back',async ({ page }) => {
+test('a thing that is held while the game closes goes back', async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
   const rice = page.getByRole('button', { name: 'Rice' });
@@ -521,7 +527,7 @@ test('a thing that is put in its place during a drag is put there only once', as
   await expect(soap).toBeHidden();
 });
 
-test('a rubbing sound that loads after the last rub stays silent',async ({ page }) => {
+test('a rubbing sound that loads after the last rub stays silent', async ({ page }) => {
   await page.addInitScript(() => {
     const loops: number[] = ((window as unknown as { loops: number[] }).loops = []);
     const start = AudioBufferSourceNode.prototype.start;
@@ -619,7 +625,7 @@ test('a thing that is grabbed again at once can still be dropped on its place', 
   await expect(rice).toBeHidden();
 });
 
-test('a thing that is let go anywhere else goes back',async ({ page }) => {
+test('a thing that is let go anywhere else goes back', async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
   const rice = page.getByRole('button', { name: 'Rice' });
