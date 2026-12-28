@@ -22,10 +22,13 @@ test.beforeEach(({ page, baseURL }) => {
 });
 test.afterEach(() => expect(problems).toEqual([]));
 
+/** Opens a game without its voice, so that a test can move the clock on instead of listening. */
 async function open(page: Page, game: string) {
+  await page.clock.install();
   await page.goto(`/games/${game}/`);
   await part(page, 'start').click();
   await expect(step(page)).toBeVisible();
+  await page.locator('[data-layer=voice]').click();
 }
 
 /** Does what a step asks for, in one of three ways. */
@@ -78,6 +81,17 @@ const keyboard: Way = async (page, now, kind) => {
   for (let taps = 0; kind === 'rub' && taps < 40 && !(await now.getAttribute('data-changed').then((done) => done !== null)); taps++) await press(now.locator('[data-rub]'));
 };
 
+/** Does the step that is open, and lets the next one come. */
+async function finish(page: Page, way: Way) {
+  const now = step(page);
+  const name = (await now.getAttribute('aria-label'))!;
+  await way(page, now, (await now.getAttribute('data-step'))!);
+  await expect(now.locator('[data-words=done]')).toBeVisible();
+  await expect(now).toHaveAccessibleName(name);
+  await page.clock.runFor(30_000);
+  await expect(step(page)).not.toHaveAccessibleName(name);
+}
+
 for (const game of games) {
   test.describe(game, () => {
     for (const [name, way] of Object.entries({ 'a finger that drags and rubs': drag, 'single taps': tap, 'the keyboard': keyboard })) {
@@ -88,12 +102,7 @@ for (const game of games) {
           const now = step(page);
           await expect(now).toHaveAccessibleName(`Step ${i} of ${count}`);
           await expect(now.locator('[data-words=done]')).toBeHidden();
-          await way(page, now, (await now.getAttribute('data-step'))!);
-          await expect(now.locator('[data-words=done]')).toBeVisible();
-          if (way === keyboard) {
-            await expect(part(page, 'next')).toBeFocused();
-            await page.keyboard.press('Enter');
-          } else await part(page, 'next').click();
+          await finish(page, way);
         }
         await expect(step(page)).toHaveAttribute('data-step', 'finish');
         // Playing again starts from a clean first step.
@@ -124,6 +133,7 @@ for (const game of games) {
     for (const [width, height] of [[1180, 734], [820, 1094], [1024, 682], [744, 1047], [390, 664], [360, 560], [740, 340]]) {
       test(`is one screen at ${width} by ${height}, with the rest in sheets over it`, async ({ page }) => {
         await page.setViewportSize({ width, height });
+        await page.clock.install();
         await page.goto(`/games/${game}/`);
         const beyond = () => page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
         expect(await beyond()).toEqual([0, 0]);
@@ -137,13 +147,12 @@ for (const game of games) {
           await page.mouse.click(2, height - 2);
           await expect(sheet).toHaveCount(0);
         }
-        // While playing on an iPad, no step scrolls either.
+        // While playing, no step scrolls either.
         await part(page, 'start').click();
-        if (Math.min(width, height) > 600) {
-          for (let i = await page.locator('[data-step]').count(); i > 0; i--) {
-            expect(await part(page, 'stage').evaluate((stage) => stage.scrollHeight - stage.clientHeight)).toBe(0);
-            if (i > 1) await part(page, 'next').click();
-          }
+        await page.locator('[data-layer=voice]').click();
+        for (let i = await page.locator('[data-step]').count(); i > 0; i--) {
+          expect(await part(page, 'stage').evaluate((stage) => stage.scrollHeight - stage.clientHeight)).toBe(0);
+          if (i > 1) await finish(page, tap);
         }
       });
     }
@@ -170,7 +179,6 @@ for (const game of games) {
     test('keeps nothing about the child', async ({ page, context }) => {
       await open(page, game);
       await drag(page, step(page), (await step(page).getAttribute('data-step'))!);
-      await part(page, 'next').click();
       expect(await page.evaluate(async () => [localStorage.length, sessionStorage.length, (await indexedDB.databases?.())?.length ?? 0])).toEqual([0, 0, 0]);
       expect(await context.cookies()).toEqual([]);
       await page.reload();
@@ -189,9 +197,9 @@ for (const game of games) {
 
 test('the last button leads to the real task', async ({ page }) => {
   await open(page, 'washing-the-dishes');
-  for (let i = await page.locator('[data-step]').count(); i > 1; i--) await part(page, 'next').click();
+  for (let i = await page.locator('[data-step]').count(); i > 1; i--) await finish(page, tap);
   await expect(step(page).getByText('Your mission today')).toBeVisible();
-  await part(page, 'next').click();
+  await part(page, 'real').click();
   await expect(page.locator('.game')).not.toHaveAttribute('data-open');
   const sheet = page.getByRole('dialog', { name: 'do it for real, together' });
   await expect(sheet).toBeInViewport();
@@ -201,6 +209,22 @@ test('the last button leads to the real task', async ({ page }) => {
   await sheet.getByRole('button', { name: 'Close' }).click();
   await expect(sheet).toBeHidden();
   await expect(part(page, 'start')).toBeFocused();
+});
+
+test('the next step comes by itself once the voice has finished', async ({ page }) => {
+  await page.goto('/games/washing-the-dishes/');
+  await part(page, 'start').click();
+  await expect(part(page, 'real')).toBeHidden();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  const why = step(page).getByText('A knife is sharp.');
+  await expect(why).toHaveAttribute('data-saying', { timeout: 10_000 });
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /, { timeout: 15_000 });
+  // Closing the game in time keeps the next step from coming.
+  await drag(page, step(page), 'carry');
+  await part(page, 'close').click();
+  await part(page, 'start').click();
+  await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
+  await expect(step(page).locator('[data-words=done]')).toBeHidden();
 });
 
 test('a different answer gets its own words, and the step goes on', async ({ page }) => {
@@ -214,7 +238,7 @@ test('a different answer gets its own words, and the step goes on', async ({ pag
 
 test('a thing that is let go anywhere else goes back', async ({ page }) => {
   await open(page, 'washing-the-dishes');
-  await part(page, 'next').click();
+  await finish(page, tap);
   const rice = page.getByRole('button', { name: 'Rice' });
   await expect(rice).toBeVisible();
   // Its arrival on the table has ended.

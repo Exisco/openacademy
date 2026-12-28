@@ -122,25 +122,30 @@ export class Sound {
     if (this.on.music) this.fade('music', loudness.music, 0.8);
   }
 
-  /** Says recordings one after another. `each` hears which one is being said, and then -1. */
-  async say(addresses: string[], each: (index: number) => void, wait = 0) {
+  /** Says recordings one after another. `each` hears which one is being said, and then -1. Answers whether all of them were heard to the end. */
+  async say(addresses: string[], each: (index: number) => void, wait = 0): Promise<boolean> {
     this.hush();
-    if (!this.on.voice) return;
+    if (!this.on.voice) return false;
+    let heard = true;
     const mine = this.turn;
     this.telling = each;
     if (wait) await new Promise((go) => setTimeout(go, wait));
     for (const [i, address] of addresses.entries()) {
       const buffer = await this.load(address);
-      if (mine !== this.turn) return;
-      if (!buffer) continue;
+      if (mine !== this.turn) return false;
+      if (!buffer) {
+        heard = false;
+        continue;
+      }
       if (this.on.music) this.fade('music', underVoice);
       each(i);
       const source = (this.speaking = this.start(buffer, this.volume.voice));
       await new Promise((ended) => (source.onended = ended));
-      if (mine !== this.turn) return;
+      if (mine !== this.turn) return false;
       await new Promise((go) => setTimeout(go, 200));
-      if (mine !== this.turn) return;
+      if (mine !== this.turn) return false;
     }
     this.hush();
+    return heard;
   }
 }

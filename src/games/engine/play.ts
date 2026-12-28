@@ -1,5 +1,5 @@
 /**
- * Plays a game one step at a time over the whole window. It keeps nothing on the device and counts nothing: closing the page forgets it all.
+ * Plays a game one step at a time over the whole window. A finished step leads to the next by itself, once its words are heard or can be read. It keeps nothing on the device and counts nothing: closing the page forgets it all.
  * This folder imports nothing from the rest of the site, so that it can be used elsewhere. tests/games.test.ts checks that.
  */
 import { actions } from './actions.ts';
@@ -18,7 +18,6 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   const player = part('player');
   const stage = part('stage');
   const start = part('start');
-  const next = part('next');
   const steps = [...stage.querySelectorAll<HTMLElement>('[data-step]')];
   /** The addresses of the sounds that steps name. */
   const sounds: Record<string, string> = JSON.parse(game.dataset.sounds!);
@@ -27,12 +26,27 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   let at = 0;
   /** When the next bubbles or drops may fly off. */
   let nextBit = 0;
+  /** Leads to the next step, a little after this one is done. */
+  let goingOn = 0;
+  /** Goes up with everything that is told, so that only the last can lead on. */
+  let told = 0;
   const sceneOf = (step: HTMLElement) => step.querySelector('[data-scene]')!;
 
   const isOpen = () => game.hasAttribute('data-open');
 
-  /** Shows one part of a step's words, and says it. */
-  function tell(step: HTMLElement, what: string, wait = 0) {
+  function goOnIn(wait: number) {
+    goingOn = window.setTimeout(() => (document.hidden ? goOnIn(1000) : open(at + 1)), wait);
+  }
+  function stay() {
+    told++;
+    clearTimeout(goingOn);
+  }
+
+  /** Shows one part of a step's words, and says it. After the words of a finished step, the next step comes. */
+  async function tell(step: HTMLElement, what: string, wait = 0) {
+    stay();
+    const mine = told;
+    const began = performance.now();
     step.dataset.shows = what;
     const lines: HTMLElement[] = [];
     for (const words of step.querySelectorAll<HTMLElement>('[data-words]')) {
@@ -41,7 +55,11 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       if (now) lines.push(...words.querySelectorAll<HTMLElement>('[data-voice]'));
     }
     for (const line of stage.querySelectorAll('[data-saying]')) line.removeAttribute('data-saying');
-    sound.say(lines.map((line) => line.dataset.voice!), (i) => lines.forEach((line, n) => line.toggleAttribute('data-saying', n === i)), wait);
+    const heard = await sound.say(lines.map((line) => line.dataset.voice!), (i) => lines.forEach((line, n) => line.toggleAttribute('data-saying', n === i)), wait);
+    if (mine !== told || what !== 'done') return;
+    // Without the voice, there is time to read, at a child's two words a second.
+    const words = lines.map((line) => line.textContent).join(' ').split(' ').length;
+    goOnIn(heard ? 1200 : Math.max(1200, 2000 + words * 500 - (performance.now() - began)));
   }
 
   const resets = steps.map((step) => actions[step.dataset.step!]?.(step, {
@@ -56,11 +74,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     },
     done: () => {
       throwBits(sceneOf(step), game.dataset.cheers!, 0.5, 0.6, 14);
-      next.removeAttribute('data-waits');
       sound.play(sounds.done);
       tell(step, 'done', 700);
-      // The keyboard goes on to the next step, unless the child is still holding on to the picture.
-      if (step.contains(document.activeElement)) next.focus({ preventScroll: true });
     },
   }));
 
@@ -71,8 +86,6 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     resets[at]?.();
     game.dataset.at = at === last ? 'last' : 'middle';
     part<HTMLProgressElement>('bar').value = at + 1;
-    part('back').style.visibility = at ? '' : 'hidden';
-    next.toggleAttribute('data-waits', at !== last);
     stage.scrollTop = 0;
     step.focus({ preventScroll: true });
     if (at === last) {
@@ -97,6 +110,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       open(at === last ? 0 : at);
       sound.playMusic();
     } else {
+      stay();
       sound.sleep();
       player.setAttribute('role', 'group');
       player.removeAttribute('aria-modal');
@@ -123,10 +137,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     setOpen(!!history.state?.game);
   });
   part('close').addEventListener('click', close);
-  part('back').addEventListener('click', () => open(at - 1));
   part('again').addEventListener('click', () => open(0));
-  next.addEventListener('click', () => {
-    if (at < last) return open(at + 1);
+  part('real').addEventListener('click', () => {
     close();
     doItForReal();
   });
@@ -139,6 +151,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       if (layer === 'voice' && sound.on.voice) tell(steps[at], steps[at].dataset.shows!);
     });
   }
+  // Sound that the browser held back starts with the next touch. A step waits for its words, so they must not stay stuck.
+  for (const touch of ['pointerdown', 'keydown']) player.addEventListener(touch, () => isOpen() && sound.wake());
   document.addEventListener('visibilitychange', () => isOpen() && sound.pause(document.hidden));
   addEventListener('keydown', (event) => {
     if (isOpen() && event.key === 'Escape') close();

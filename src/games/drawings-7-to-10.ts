@@ -184,10 +184,13 @@ export const places = {
 } as const;
 
 const artOf = (name: string) => parts[name] ?? places[name as keyof typeof places] ?? drawings[name].art;
+/** Leaves out what the browser takes as given, so that the page stays light. */
+const slim = (art: string) => art.replace(/\n\s*/g, '').replace(/ (?:x|y|rx)="0"/g, '').replaceAll(' />', '/>');
+
 /** Holds the colours, and each named drawing once with all that it points to. It comes before the drawings that point to it. */
 export function sheet(names: string[]): string {
   const wanted = new Set([...names, ...thrown]);
   // A set goes on to what is added while it is read.
   for (const name of wanted) for (const [, part] of artOf(name).matchAll(/#d-([a-z-]+)/g)) wanted.add(part);
-  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${paints}${[...wanted].map((name) => `<g id="d-${name}">${artOf(name).replace(/\n\s*/g, '')}</g>`).join('')}</defs></svg>`;
+  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${paints}${[...wanted].map((name) => `<g id="d-${name}">${slim(artOf(name))}</g>`).join('')}</defs></svg>`;
 }

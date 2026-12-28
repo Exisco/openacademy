@@ -50,6 +50,8 @@
 /* The page to browse games: a low blackboard, so that the pictures are on the first screen. */
 .masthead:has(+ .game-shelf) { padding-block: 1.25rem 1.5rem; }
 .game-shelf .lesson-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+/* A game's card has a row more than a lesson's: the skill. */
+.lesson-grid > .game-card { grid-row: span 6; }
 .game-cover { margin: -0.25rem -0.25rem 0.25rem; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 0.75rem; }
 .game-cover svg { display: block; width: 100%; height: auto; }
 
@@ -72,7 +74,7 @@
     .game-stage { display: block; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
     .game-step { display: none; min-height: 100%; width: 100%; max-width: 62.5rem; margin-inline: auto; padding: 0.25rem 1rem 1rem; flex-direction: column; justify-content: center; gap: 1rem; border-radius: 0; background: none; }
     .game-step[data-now] { display: flex; }
-    .game-scene { flex: none; width: min(100%, calc(56dvh * 4 / 3)); margin-inline: auto; border: 6px solid var(--color-white); border-radius: 1.25rem; }
+    .game-scene { flex: none; width: min(100%, calc(62dvh * 4 / 3)); margin-inline: auto; border: 6px solid var(--color-white); border-radius: 1.25rem; }
     .game-side { display: grid; gap: 0.875rem; width: 100%; max-width: 44rem; margin-inline: auto; }
     .game-words { min-height: 4.5em; margin: 0; padding: 0; text-align: center; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.35; text-wrap: balance; }
     .game-words > :not([data-now]) { display: none; }
@@ -86,10 +88,9 @@
     .game-foot { display: flex; gap: 0.75rem; justify-content: center; padding: 1rem 1rem calc(0.875rem + env(safe-area-inset-bottom)); background: linear-gradient(var(--color-wood-dark) 0 0.5rem, var(--color-beam) 0); }
     .game-foot .btn { height: auto; min-height: 3.5rem; padding-inline: 1.25rem; font: 700 1.25rem/1.2 var(--font-reading); }
     .game-foot :focus-visible { outline-color: var(--color-white); }
-    .game-foot .game-next { flex: 1; max-width: 17.5rem; font-size: 1.375rem; --face: var(--color-pencil); --edge: var(--color-pencil-dark); --words: var(--color-ink); }
-    .game-foot .game-next[data-waits] { --face: var(--color-white); --edge: var(--color-rule-strong); }
-    .game-foot .game-next:has([data-last]) { white-space: nowrap; }
-    &[data-at="last"] .game-next [data-middle], &[data-at="last"] [data-part="back"], &[data-at="middle"] [data-part="again"], &[data-at="middle"] .game-next [data-last] { display: none; }
+    .game-foot .game-next { flex: 1; max-width: 17.5rem; font-size: 1.375rem; white-space: nowrap; --face: var(--color-pencil); --edge: var(--color-pencil-dark); --words: var(--color-ink); }
+    /* A finished step leads on by itself. Only the end has buttons. */
+    &:not([data-at="last"]) .game-foot { display: none; }
 
     /* What a child can touch */
     button.game-thing { cursor: pointer; border-radius: 0.75rem; touch-action: none; }
@@ -123,19 +124,25 @@
       .game-top, .game-step { padding-inline: 0.75rem; }
       .game-step { justify-content: flex-start; }
       .game-layers button { padding-inline: 0.5rem; }
+      .game-scene { width: min(100%, calc((100dvh - 23rem) * 4 / 3)); min-width: 12rem; }
       /* The invitation has to be seen without scrolling, and both buttons fit beside each other. */
-      [data-step="finish"] .game-scene { width: min(100%, calc(34dvh * 4 / 3)); }
+      [data-step="finish"] .game-scene { width: min(100%, calc(min(24dvh, 100dvh - 32rem) * 4 / 3)); min-width: 6rem; }
       [data-step="finish"] .game-words { font-size: 1.25rem; }
       [data-step="finish"] .game-mission { padding: 0.75rem 1rem; }
       &[data-at="last"] .game-foot .btn { padding-inline: 0.75rem; font-size: 1.125rem; }
     }
+  }
+  /* On a small phone the last picture stays large enough to see. The sheet that opens next tells the grown-up more. */
+  @media (max-height: 36rem) and (orientation: portrait) {
+    .game[data-open] [data-step="finish"] { .game-tip { display: none; } .game-scene { min-width: 11rem; } }
   }
   /* A computer or a tablet on its side: a larger picture on the left, the words on the right. */
   @media (min-width: 60rem) and (min-height: 32.01rem) and (orientation: landscape) {
     .game[data-open] {
       .game-top, .game-step { max-width: 80rem; padding-inline: 2rem; }
       .game-step[data-now] { flex-direction: row; align-items: center; gap: 2.5rem; }
-      .game-scene { width: min(62%, calc((100dvh - 12rem) * 4 / 3)); margin: 0; }
+      .game-scene { width: min(66%, calc((100dvh - 7rem) * 4 / 3)); margin: 0; }
+      [data-step="finish"] .game-scene { width: min(62%, calc((100dvh - 12rem) * 4 / 3)); }
       .game-side { flex: 1; gap: 1.5rem; }
       .game-words { min-height: 9em; display: grid; align-items: end; text-align: left; font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
     }
@@ -144,7 +151,11 @@
   @media (max-height: 32rem) and (orientation: landscape) {
     .game[data-open] {
       .game-step[data-now] { flex-direction: row; align-items: center; }
-      .game-scene { width: min(55%, calc((100dvh - 9.5rem) * 4 / 3)); margin: 0; }
+      .game-scene { width: min(58%, calc((100dvh - 5rem) * 4 / 3)); margin: 0; }
+      [data-step="finish"] .game-scene { width: min(45%, calc((100dvh - 9.5rem) * 4 / 3)); }
+      [data-step="finish"] .game-words { font-size: 1.125rem; }
+      [data-step="finish"] .game-mission { margin-top: 0.5rem; padding: 0.625rem 0.875rem; }
+      [data-step="finish"] .game-tip { display: none; }
       .game-words { min-height: 0; text-align: left; font-size: 1.25rem; }
       .game-top { padding-block: 0.375rem; }
       .game-foot { padding-block: 0.75rem 0.5rem; }
