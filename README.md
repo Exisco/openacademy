@@ -348,7 +348,7 @@ These always wait for a person, even with nothing left to fix. The list is `pers
 - lessons, and anything that posts to YouTube or Facebook
 - the code review itself
 
-The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, request changes yourself or turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
+The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
 
 ## Share and reuse
 

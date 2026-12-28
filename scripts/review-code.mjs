@@ -132,11 +132,14 @@ async function run() {
       const before = git('rev-parse', 'HEAD');
       const judged = await edit(fixPrompt(found), fixesSchema, ({ results }) => matchFixes(found, results), undo);
       let dropped = stage();
+      let from = before;
       if (git('diff', '--cached', '--name-only')) {
         let failed = failedChecks(base);
         if (failed) {
           console.log(failed.output);
           await edit(repairPrompt(failed.output), repairSchema);
+          // The repair may have taken a fix out again, so everything is reviewed once more.
+          from = base;
           dropped = stage() || dropped;
           failed = failedChecks(base);
         }
@@ -146,7 +149,8 @@ async function run() {
           outcome.broken = `\`${failed.command}\``;
           break;
         }
-        git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `Fix what the code review found\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
+        // Nothing is left to commit if the repair took every fix out.
+        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `Fix what the code review found\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
       }
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
@@ -155,7 +159,7 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      found = await review(`${before}..HEAD`, undefined, false);
+      found = await review(`${from}..HEAD`, undefined, false);
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
@@ -212,14 +216,14 @@ function mergingIsOn() {
 async function publish() {
   const { PULL: number, BRANCH: branch, GH_TOKEN: token } = process.env;
   let event = readFileSync(`${folder}/event`, 'utf8');
-  const dismissOld = (message) => {
+  const dismissOld = (state, message) => {
     for (const old of all(`pulls/${number}/reviews`)) {
-      if (old.user?.login === 'github-actions[bot]' && old.state === 'CHANGES_REQUESTED' && old.body.startsWith(reportTitle)) github('PUT', `pulls/${number}/reviews/${old.id}/dismissals`, { event: 'DISMISS', message });
+      if (old.user?.login === 'github-actions[bot]' && old.state === state && old.body.startsWith(reportTitle)) github('PUT', `pulls/${number}/reviews/${old.id}/dismissals`, { event: 'DISMISS', message });
     }
   };
   if (!intoMain) return console.log('Only pull requests into main are reviewed.');
   if (event === 'SKIP') {
-    dismissOld('This pull request changes no code any more.');
+    dismissOld('CHANGES_REQUESTED', 'This pull request changes no code any more.');
     return console.log('This changes no code, so there is no code review.');
   }
   const pull = github('GET', `pulls/${number}`);
@@ -258,10 +262,13 @@ async function publish() {
   } catch (error) {
     if (event !== 'APPROVE') throw error;
     event = 'COMMENT';
+    body = body.replace(mergesByItself, 'Nothing is left to fix.');
     await post(event, `${body}\nGitHub refused the approval, so this waits for a person to merge it. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.\n`);
   }
-  if (event !== 'REQUEST_CHANGES') dismissOld('A later code review found nothing left to fix.');
-  if (event === 'APPROVE' && merging) start('merge.yml', 'main', { pull: number, sha });
+  if (event !== 'REQUEST_CHANGES') dismissOld('CHANGES_REQUESTED', 'A later code review found nothing left to fix.');
+  // A comment doesn't replace an earlier approval, which would go on showing on the pull request.
+  if (event !== 'APPROVE') dismissOld('APPROVED', 'A later code review did not approve this pull request.');
+  if (event === 'APPROVE' && merging) await patiently(() => start('merge.yml', 'main', { pull: number, sha }));
   if (event === 'REQUEST_CHANGES') process.exitCode = 1;
 }
 

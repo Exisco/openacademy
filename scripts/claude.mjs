@@ -24,6 +24,8 @@ export function askClaude({ prompt, schema, model = 'opus', system, append, tool
         reject(new Error(`Claude Code didn't answer: ${error.message}`));
       }
     });
+    // If it stops before it has read everything, "close" reports that. Without this, the broken pipe would end the whole script.
+    claude.stdin.on('error', () => {});
     claude.stdin.end(prompt);
   });
 }
