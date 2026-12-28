@@ -270,11 +270,11 @@ describe('the full video', () => {
       mkdirSync(join(folder, 'scripts'));
       writeFileSync(join(folder, 'scripts', 'render.js'), 'console.error("saw " + Object.keys(process.env).join(" ")); process.exitCode = 1;');
       const { stderr } = spawnSync('node', ['scripts/video.mjs', 'short', 'which-has-more', 'scripts/short/kit.js'], {
-        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x', GITHUB_TOKEN: 'x' },
+        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x', GITHUB_TOKEN: 'x', CLAUDE_CODE_OAUTH_TOKEN: 'x' },
       });
       const seen = stderr.match(/saw (.*)/)![1].split(' ');
       expect(seen).toEqual(expect.arrayContaining(['CHROME', 'KHAN_EXPLAINER']));
-      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN', 'GITHUB_TOKEN']) expect(seen).not.toContain(secret);
+      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN', 'GITHUB_TOKEN', 'CLAUDE_CODE_OAUTH_TOKEN']) expect(seen).not.toContain(secret);
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
