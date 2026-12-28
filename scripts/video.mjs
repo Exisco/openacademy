@@ -94,6 +94,8 @@ const READINGS = 3;
 /** `speak` only estimates how long the video will last, so it aims this many seconds inside the limits. */
 const MARGIN = 2;
 const again = 'To record it again on GitHub, choose "Re-run all jobs". "Re-run failed jobs" uses the same recordings.';
+/** Where `speak` keeps why it stopped before a reading of the right length, for `make` to say if the video has the wrong one. */
+const reasonsName = (id) => `${id}-reasons.json`;
 
 /** One of Khan Explainer's own files. */
 function khanFile(name) {
@@ -325,7 +327,9 @@ const commands = {
       ...problemsOf('short', shortPrinted, made.short, voice().name).map((problem) => `Short: ${problem}`),
     ];
     const reread = process.env.LESSON_VOICE && Object.keys(made).some((kind) => !lastsWell(kind, made[kind].seconds));
-    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}${reread ? `\nThe length depends on the recording. ${again}` : ''}`);
+    const kept = reread && join(process.env.LESSON_VOICE, reasonsName(id));
+    const reasons = kept && existsSync(kept) ? JSON.parse(read(kept)) : [];
+    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}${reread ? `\n${['The length depends on the recording.', ...reasons, again].join('\n')}` : ''}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
   },
 
@@ -376,6 +380,7 @@ const commands = {
         const request = JSON.parse(read(join(folder, `${id}.request`)));
         if (request.problem) { problems[id] = request.problem; continue; }
         const texts = Object.keys(names).map((kind) => ({ kind, body: voiceBody(request[kind]?.text), around: request[kind]?.around }));
+        const reasons = [];
         for (const { kind, body, around } of texts) {
           // How long the best reading so far lasts. Any reading is better than none.
           let kept = Infinity;
@@ -386,8 +391,11 @@ const commands = {
               made = await record(speaker, key, body, until, lastsWell(kind, kept) ? 1 : undefined);
             } catch (error) {
               // An earlier reading may still do, even if its estimate is outside the limits. `make` measures the video.
-              if (kept !== Infinity) break;
-              throw error;
+              if (kept === Infinity) throw error;
+              const reason = `The ${names[kind]} wasn't read again: ${error.message}`;
+              console.error(`${id}: ${reason}`);
+              reasons.push(reason);
+              break;
             }
             const seconds = made.seconds + around;
             console.log(`${id}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
@@ -396,6 +404,8 @@ const commands = {
             kept = seconds;
           }
         }
+        // Also without any, so that none stay from an earlier time.
+        writeFileSync(join(folder, reasonsName(id)), JSON.stringify(reasons));
       } catch (error) {
         problems[id] = `${error.message}\n${again}`;
       }

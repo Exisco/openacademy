@@ -335,6 +335,22 @@ describe('the full video', () => {
       rmSync(folder, { recursive: true, force: true });
     }
   });
+  it('says and keeps why a video wasn\'t read again', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
+    const reasons = () => JSON.parse(readFileSync(join(folder, 'shapes-around-us-reasons.json'), 'utf8'));
+    try {
+      writeFileSync(join(folder, 'shapes-around-us.request'), request);
+      const spoken = speak([110, 0, 20], folder, 'shapes-around-us');
+      const reason = 'The video wasn\'t read again: ElevenLabs sent a recording without the times of its words.';
+      expect(spoken.status).toBe(0);
+      expect(spoken.stderr).toContain(`shapes-around-us: ${reason}`);
+      expect(reasons()).toEqual([reason]);
+      speak([50, 20], folder, 'shapes-around-us');
+      expect(reasons()).toEqual([]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
   it('never repeats a key that Node refuses to send', () => {
     const spoken = run({ ELEVENLABS_API_KEY: 'a-key\nand more' }, 'speak', tmpdir());
     expect(spoken.stderr).toContain('something else than a key');
