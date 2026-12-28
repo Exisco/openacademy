@@ -41,16 +41,24 @@ type ObjectName = keyof typeof objects;
 /** The names of the objects, with what is drawn where the name alone could mean something else: a "cap" is a bottle cap. */
 export const objectsDrawn = Object.entries(objects).map(([name, { en }]) => (name === en[0] ? name : `${name} (a ${en[0]})`));
 
+/** In a 48 by 48 box too. A name with "-small", "-tall" or "-turned" is the same shape in another size or position. */
 const shapes = {
-  triangle: '<path d="M24 6 44 42H4z"/>',
-  'triangle-turned': '<path d="M6 8 42 20 14 42z"/>',
-  'triangle-small': '<path d="M24 18 34 38H14z"/>',
-  square: '<path d="M8 8h32v32H8z"/>',
-  'square-small': '<path d="M15 19h18v18H15z"/>',
-  'square-turned': '<path d="M24 3 45 24 24 45 3 24z"/>',
-  rectangle: '<path d="M2 13h44v22H2z"/>',
-  'rectangle-tall': '<path d="M14 2h20v44H14z"/>',
-  circle: '<circle cx="24" cy="24" r="20"/>',
+  triangle: { en: 'triangle', fil: 'tatsulok', art: '<path d="M24 6 44 42H4z"/>' },
+  'triangle-turned': { en: 'triangle, turned', fil: 'tatsulok na nakapihit', art: '<path d="M6 8 42 20 14 42z"/>' },
+  'triangle-small': { en: 'triangle, small', fil: 'maliit na tatsulok', art: '<path d="M24 18 34 38H14z"/>' },
+  square: { en: 'square', fil: 'parisukat', art: '<path d="M8 8h32v32H8z"/>' },
+  'square-small': { en: 'square, small', fil: 'maliit na parisukat', art: '<path d="M15 19h18v18H15z"/>' },
+  'square-turned': { en: 'square, turned', fil: 'parisukat na nakapihit', art: '<path d="M24 3 45 24 24 45 3 24z"/>' },
+  rectangle: { en: 'rectangle', fil: 'parihaba', art: '<path d="M2 13h44v22H2z"/>' },
+  'rectangle-tall': { en: 'rectangle, tall', fil: 'parihabang patayo', art: '<path d="M14 2h20v44H14z"/>' },
+  parallelogram: { en: 'parallelogram', fil: 'parallelogram', art: '<path d="M2 34 14 14H46L34 34z"/>' },
+  rhombus: { en: 'rhombus', fil: 'rhombus', art: '<path d="M24 4 39 24 24 44 9 24z"/>' },
+  trapezoid: { en: 'trapezoid', fil: 'trapezoid', art: '<path d="M3 37 14 12H34L45 37z"/>' },
+  'trapezoid-turned': { en: 'trapezoid, turned', fil: 'trapezoid na nakapihit', art: '<path d="M10 3 38 14V34L10 45z"/>' },
+  kite: { en: 'kite', fil: 'kite', art: '<path d="M24 3 40 18 24 45 8 18z"/>' },
+  // No two sides are parallel or equal, so it has no name of its own.
+  'four-sides': { en: 'shape with four different sides', fil: 'hugis na may apat na magkakaibang gilid', art: '<path d="M5 16 32 5 45 40 16 34z"/>' },
+  circle: { en: 'circle', fil: 'bilog', art: '<circle cx="24" cy="24" r="20"/>' },
 } as const;
 
 type ShapeName = keyof typeof shapes;
@@ -228,9 +236,9 @@ export function renderPicture(source: string, lang: Language): string {
       });
       const lettered = names.length > 1;
       const body = names
-        .map((n, i) => at(i * 66 + 9, 3, shapes[n]) + (lettered ? text(i * 66 + 33, 76, String.fromCharCode(65 + i), 18) : ''))
+        .map((n, i) => at(i * 66 + 9, 3, shapes[n].art) + (lettered ? text(i * 66 + 33, 76, String.fromCharCode(65 + i), 18) : ''))
         .join('');
-      const label = names.map((n, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + n.replace('-', ', ')).join('; ');
+      const label = names.map((n, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + shapes[n][lang]).join('; ');
       return svg(names.length * 66, lettered ? 84 : 54, label, body);
     }
     case 'words': {
@@ -248,7 +256,7 @@ export function renderPicture(source: string, lang: Language): string {
       });
       if (!values.length || values.length > 6) throw new PictureError('Name 1 to 6 coins, for example: coins 10 5 1');
       const word = (v: string) => (lang === 'fil' ? 'piso' : v === '1' ? 'peso' : 'pesos');
-      const body = values.map((v, i) => at(i * 66 + 9, 3, shapes.circle) + text(i * 66 + 33, 35, v) + text(i * 66 + 33, 74, word(v), 18)).join('');
+      const body = values.map((v, i) => at(i * 66 + 9, 3, shapes.circle.art) + text(i * 66 + 33, 35, v) + text(i * 66 + 33, 74, word(v), 18)).join('');
       return svg(values.length * 66, 84, values.map((v) => `${v} ${word(v)}`).join(', '), body);
     }
     case 'boxes': {
@@ -313,6 +321,39 @@ export function renderPicture(source: string, lang: Language): string {
         .join('');
       const names = args.map((a, i) => (lettered ? `${String.fromCharCode(65 + i)}: ` : '') + (lang === 'fil' ? `anggulong ${a} digri` : `${a}-degree angle`));
       return svg(args.length * 130, lettered ? 112 : 88, names.join('; '), body);
+    }
+    case 'protractor': {
+      // A protractor on an angle that opens from the right, or from the left: protractor 60, or protractor 60 left
+      const [size, side, extra] = args;
+      const degrees = amount(size, 5, 175);
+      // On a phone, a single degree is too thin to read.
+      if (degrees % 5) throw new PictureError('Give an angle that ends in 0 or 5, for example protractor 60.');
+      if ((side && side !== 'left') || extra) throw new PictureError('Write protractor 60, or protractor 60 left for an angle that opens from the left.');
+      const [x, y, r] = [176, 178, 160];
+      /** Where a turn from the right, against the clock, comes out. */
+      const point = (far: number, turn: number) => `${+(x + far * Math.cos((turn * Math.PI) / 180)).toFixed(2)} ${+(y - far * Math.sin((turn * Math.PI) / 180)).toFixed(2)}`;
+      const [start, end] = side ? [180, 180 - degrees] : [0, degrees];
+      // Each set of marks is one dashed arc of 180 parts, with a dash in the middle of its degree. That keeps an exam page light.
+      const marks = (every: number, length: number, thick: number) =>
+        `<path d="M${point(r - length / 2, 0)}A${r - length / 2} ${r - length / 2} 0 0 0 ${point(r - length / 2, 180)}" pathLength="180" fill="none" stroke="${INK}" stroke-width="${length}" stroke-dasharray="${thick} ${+(every - thick).toFixed(2)}" stroke-dashoffset="${thick / 2}"/>`;
+      // The numbers stand upright: turned along the arc, those over 100 would run together. The two at the bottom are lifted off the line.
+      const numbers = (far: number, font: number, value: (turn: number) => number) =>
+        `<g font-size="${font}">${Array.from({ length: 19 }, (_, i) => i * 10).map((turn) => {
+          const [tx, ty] = point(far, turn).split(' ').map(Number);
+          return `<text x="${tx}" y="${+(ty + (turn % 180 ? font * 0.36 : -4)).toFixed(1)}">${value(turn)}</text>`;
+        }).join('')}</g>`;
+      const line = (turn: number) => `M${x} ${y}L${point(r + 12, turn)}`;
+      const sweep = side ? 1 : 0;
+      const body = `<path d="M${x - r} ${y}A${r} ${r} 0 0 1 ${x + r} ${y}z" fill="#fff" stroke="${INK}" stroke-width="2"/>`
+        + `<path d="M${x} ${y}L${point(44, start)}A44 44 0 0 ${sweep} ${point(44, end)}z" fill="${TINT}" stroke="${INK}" stroke-width="1.5"/>`
+        + marks(1, 6, 0.2) + marks(5, 10, 0.35) + marks(10, 14, 0.5)
+        + `<path d="${line(start)}${line(end)}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4" fill="${INK}"/>`
+        // A white edge keeps a number clear where the line runs behind it.
+        + `<g text-anchor="middle" font-family="Andika, sans-serif" fill="${INK}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${numbers(132, 12.5, (turn) => 180 - turn)}${numbers(108, 10.5, (turn) => turn)}</g>`;
+      const label = lang === 'fil'
+        ? `Protractor sa anggulong ${degrees} digri, na bumubukas mula sa ${side ? 'kaliwa' : 'kanan'}`
+        : `A protractor on a ${degrees}-degree angle that opens from the ${side ? 'left' : 'right'}`;
+      return svg(352, 186, label, body);
     }
     case 'plant': {
       // plant: parts named. plant letters: A to D, for questions.
@@ -400,6 +441,6 @@ export function renderPicture(source: string, lang: Language): string {
       return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
     }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, row, bar, compare, shapes, words, boxes, chart, jumps, tiles, angles, plant, pictograph, measure, grow or clock.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, row, bar, compare, shapes, words, boxes, chart, jumps, tiles, angles, protractor, plant, pictograph, measure, grow or clock.`);
   }
 }
