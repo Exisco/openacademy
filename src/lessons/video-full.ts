@@ -1,5 +1,5 @@
 /** A lesson's full video, for `npm run video -- make` and `next` (scripts/video.mjs). The drawing is in scripts/full/. */
-import { ageGroup, delivery, type AgeGroup } from '../config/voice.ts';
+import { ageGroup, delivery, voiceModel, type AgeGroup } from '../config/voice.ts';
 import { getPlannedLesson, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { levels } from '../curriculum/levels.ts';
 import { Stop, type Kind } from './video-upload.ts';
@@ -18,7 +18,7 @@ export function videoVoice(planId: string, env: Record<string, string | undefine
   if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' }, age };
   // With only one of them, the free voice would take over without a word.
   if (!key || !voice) throw new Stop(`ElevenLabs also needs ${key ? 'ELEVENLABS_VOICE_ID' : 'ELEVENLABS_API_KEY'}. Set both, or neither for the free voice.`);
-  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: delivery[age] } }, age };
+  return { name: 'ElevenLabs', scene: { eleven: { voice, model: voiceModel, settings: delivery[age] } }, age };
 }
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
@@ -37,11 +37,11 @@ export function fullScene(planId: string, { kit, lesson, mulat, siteName, voice 
 
 /**
  * What a finished video or Short must be. `seconds` allows a little around what we ask for: 30 to 60, and about 20.
- * `slow` is the longest for the youngest, whom ElevenLabs reads to more slowly. It is only a little more, so that a dragging reading is still caught.
+ * `slow` is the longest for the youngest, whom ElevenLabs reads to more slowly. Lines for them are also shorter, and each brings a pause.
  */
 const wanted: Record<Kind, { width: number; height: number; seconds: [number, number]; slow: number }> = {
-  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 80 },
-  short: { width: 1080, height: 1920, seconds: [12, 35], slow: 38 },
+  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 90 },
+  short: { width: 1080, height: 1920, seconds: [12, 35], slow: 42 },
 };
 
 /** The shortest and longest that a video may be. The free voice reads to every age at the same pace, so it gets no extra time. */

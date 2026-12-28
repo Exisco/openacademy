@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ageGroup, delivery } from '../src/config/voice';
+import { ageGroup, delivery, voiceModel } from '../src/config/voice';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { levels } from '../src/curriculum/levels';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
@@ -277,18 +277,18 @@ describe('the full video', () => {
   });
   it('reads to each age in its own way, with the same voice', () => {
     const read = (level: string) => videoVoice(plannedLessons.find((plan) => plan.level === level && plan.language === 'en')!.id, keys).scene.eleven;
-    expect(read('grade-1')).toEqual({ voice: 'a-voice', settings: delivery.young });
-    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: 'a-voice', settings: delivery.middle });
-    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: 'a-voice', settings: delivery.older });
+    expect(read('grade-1')).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.young });
+    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.middle });
+    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.older });
     expect(ageGroup('kinder')).toBe('young');
     expect(levels.map(({ id }) => id)).toEqual(['kinder', 'grade-1', 'grade-2', 'grade-3', 'grade-4', 'grade-5', 'grade-6']);
   });
-  it('gives the slower voice for the youngest a little more time, and still catches a dragging reading', () => {
+  it('gives the slower voice for the youngest more time, and still catches a dragging reading', () => {
     const heard = printed.replace('Phonon Juniper', 'ElevenLabs');
     const lasting = (seconds: number, id: string) => problemsOf('youtube', heard, { ...good, seconds }, videoVoice(id, keys));
-    expect(lasting(78, 'which-has-more')).toEqual([]);
+    expect(lasting(88, 'which-has-more')).toEqual([]);
     expect(lasting(78, 'the-young-moth')).toEqual([expect.stringContaining('30 to 75')]);
-    expect(lasting(88, 'which-has-more')).toEqual([expect.stringContaining('30 to 80')]);
+    expect(lasting(93, 'which-has-more')).toEqual([expect.stringContaining('30 to 90')]);
   });
   it('gives the free voice no more time, because it reads to every age at the same pace', () => {
     expect(problemsOf('youtube', printed, { ...good, seconds: 78 }, free)).toEqual([expect.stringContaining('30 to 75')]);
