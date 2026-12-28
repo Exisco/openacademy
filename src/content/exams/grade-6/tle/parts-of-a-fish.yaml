@@ -1,0 +1,164 @@
+plan: parts-of-a-fish
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Outside parts"
+    questions:
+      - ask: "Which part covers and protects the gills?"
+        level: easy
+        choices: ["lateral line", "vent", "operculum"]
+        answer: "operculum"
+        why: "The operculum is the gill cover."
+      - ask: "Which fin pushes the fish forward?"
+        level: easy
+        choices: ["dorsal fin", "pelvic fin", "caudal fin"]
+        answer: "caudal fin"
+        why: "The caudal fin, or tail fin, moves from side to side."
+      - ask: "Where is the **dorsal** fin?"
+        level: easy
+        choices: ["on the back", "on the belly", "at the end of the tail"]
+        answer: "on the back"
+        why: "The dorsal fin runs along the back."
+      - ask: "What do scales do?"
+        level: easy
+        choices: ["protect the body", "take in oxygen", "pump blood"]
+        answer: "protect the body"
+        why: "Scales cover and protect the skin."
+      - ask: "What do a fish's nostrils do?"
+        level: easy
+        choices: ["chew", "smell", "breathe"]
+        answer: "smell"
+        why: "A fish breathes with its gills, not its nostrils."
+      - ask: "The water is dark and muddy. A fish still turns away from a net that moves toward it. Which part most likely helped?"
+        level: hard
+        choices: ["lateral line", "vent", "scales"]
+        answer: "lateral line"
+        why: "The lateral line feels movement in the water."
+      - ask: "A fish has hurt the fins just behind its gill covers. What will be hardest for it?"
+        level: hard
+        choices: ["stopping and turning", "pumping blood", "smelling food"]
+        answer: "stopping and turning"
+        why: "Those are the pectoral fins, which turn, stop and steer."
+      - ask: "A fish has lost most of its dorsal and anal fins. What will be hardest for it?"
+        level: hard
+        choices: ["smelling food", "staying steady without rolling", "taking in oxygen"]
+        answer: "staying steady without rolling"
+        why: "Both fins keep the fish steady."
+      - ask: "Going from the head to the tail along the side, which order is right?"
+        level: hard
+        choices: ["caudal fin, operculum, eye", "eye, operculum, caudal fin", "operculum, eye, caudal fin"]
+        answer: "eye, operculum, caudal fin"
+        why: "The eye is on the head, the operculum is just behind it, and the caudal fin is at the end."
+      - ask: "Nena says, \"The pelvic fins are the pair on the sides, just behind the gill cover.\" She used the wrong name. Which fins are really in that place?"
+        level: hard
+        choices: ["caudal fin", "pectoral fins", "dorsal fin"]
+        answer: "pectoral fins"
+        why: "The pelvic fins are on the belly. The pair behind the gill cover are the pectoral fins."
+  - name: "Inside parts"
+    questions:
+      - ask: "Which part takes oxygen from the water?"
+        level: easy
+        choices: ["backbone", "gills", "stomach"]
+        answer: "gills"
+        why: "Oxygen passes from the water into the blood in the gills."
+      - ask: "Which part pumps blood?"
+        level: easy
+        choices: ["liver", "heart", "intestine"]
+        answer: "heart"
+        why: "The heart pumps blood through the body."
+      - ask: "Which part helps a fish float at the depth it wants?"
+        level: easy
+        choices: ["swim bladder", "stomach", "kidneys"]
+        answer: "swim bladder"
+        why: "The swim bladder is a sac of gas."
+      - ask: "Which part supports the body?"
+        level: easy
+        choices: ["gills", "backbone", "liver"]
+        answer: "backbone"
+        why: "The backbone supports the body and protects the spinal cord."
+      - ask: "Where are eggs made?"
+        level: easy
+        choices: ["in the stomach", "in the swim bladder", "in the ovaries"]
+        answer: "in the ovaries"
+        why: "Female fish make eggs in the ovaries."
+      - ask: "Which is the right path of food?"
+        level: hard
+        choices: ["stomach, mouth, vent, intestine", "mouth, gills, heart, vent", "mouth, stomach, intestine, vent"]
+        answer: "mouth, stomach, intestine, vent"
+        why: "Food is broken down in the stomach and intestine, and waste leaves through the vent."
+      - ask: "A fish's mouth is stuck shut. Why can't it breathe well?"
+        level: hard
+        choices: ["Little water passes over its gills.", "Air can't reach its nostrils.", "Its swim bladder fills with food."]
+        answer: "Little water passes over its gills."
+        why: "Water enters through the mouth and flows over the gills, where oxygen goes into the blood."
+      - ask: "The gas in a fish's swim bladder is lost. What is most likely to happen?"
+        level: hard
+        choices: ["Its scales fall off.", "It can't smell.", "It sinks unless it keeps swimming."]
+        answer: "It sinks unless it keeps swimming."
+        why: "The gas helps it float, so without gas it is harder to stay up."
+      - ask: "Dirt covers the gills of a fish. What happens first?"
+        level: hard
+        choices: ["The scales get less light.", "The blood gets less oxygen.", "The stomach gets more food."]
+        answer: "The blood gets less oxygen."
+        why: "Oxygen enters the blood through the gills."
+      - ask: "In which pair do **both** parts help remove waste from the body?"
+        level: hard
+        choices: ["kidneys and gills", "backbone and mouth", "scales and eyes"]
+        answer: "kidneys and gills"
+        why: "The kidneys clean the blood, and the gills let out carbon dioxide."
+  - name: "Use it as a fish raiser"
+    questions:
+      - ask: "Which gills are a good sign in a fish?"
+        level: easy
+        choices: ["gray", "bright red", "brown"]
+        answer: "bright red"
+        why: "Healthy, fresh gills are bright red."
+      - ask: "Which eyes are a good sign in a fresh fish?"
+        level: easy
+        choices: ["sunken", "cloudy", "clear"]
+        answer: "clear"
+        why: "Fresh fish have clear eyes."
+      - ask: "Fish gasp at the surface. What may the water lack?"
+        level: easy
+        choices: ["oxygen", "sand", "salt"]
+        answer: "oxygen"
+        why: "The gills may not be getting enough oxygen."
+      - ask: "Many fish have missing scales after a harvest. What is a likely cause?"
+        level: easy
+        choices: ["rough handling", "clean water", "too much shade"]
+        answer: "rough handling"
+        why: "Nets and hands can scrape off scales."
+      - ask: "A fish raiser wants to check the gills. Which part must be lifted to see them?"
+        level: easy
+        choices: ["vent", "operculum", "dorsal fin"]
+        answer: "operculum"
+        why: "The operculum covers the gills."
+      - ask: "Fish A has red gills and cloudy, sunken eyes. Fish B has red gills and clear eyes. Fish C has brown gills and clear eyes. Which is the best choice?"
+        level: hard
+        choices: ["Fish C", "Fish A", "Fish B"]
+        answer: "Fish B"
+        why: "Only Fish B has both good signs."
+      - ask: "A fish raiser sees torn tails in one crowded pond, but not in a pond with fewer fish. What is a likely cause?"
+        level: hard
+        choices: ["The water has too much oxygen.", "The fish have no backbone.", "The crowded fish bump and bite one another."]
+        answer: "The crowded fish bump and bite one another."
+        why: "The number of fish is what is different between the ponds."
+      - ask: "A fish swims well but doesn't find food pellets that sink in cloudy water. Which sense could still help it find them?"
+        level: hard
+        choices: ["smell, through its nostrils", "hearing, through its fins", "sight, through its scales"]
+        answer: "smell, through its nostrils"
+        why: "It can't see well in cloudy water, but it can smell the food."
+      - ask: "A worker lifts a live fish by putting fingers under the gill cover. Why is this harmful?"
+        level: hard
+        choices: ["It can make the tail longer.", "It can fill the stomach.", "It can damage the gills, which the fish needs to breathe."]
+        answer: "It can damage the gills, which the fish needs to breathe."
+        why: "Gills are soft and take in oxygen."
+      - ask: "A fish keeps rolling over on its side, but its fins look whole. Which inside part should the fish raiser ask an expert about?"
+        level: hard
+        choices: ["ovaries", "stomach", "swim bladder"]
+        answer: "swim bladder"
+        why: "The swim bladder helps a fish keep its place in the water."

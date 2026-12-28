@@ -31,9 +31,18 @@ jobs:
         run: |
           if [ -n "$TOKEN" ]; then echo ready=true >> "$GITHUB_OUTPUT"
           else echo '::warning::The AI check did not run, because the secret CLAUDE_CODE_OAUTH_TOKEN is missing. See "Turn on the AI check" in docs/MAINTAINING.md.'; fi
+      # The script and its packages are main's, because they run beside the key to Claude.
       - if: steps.setup.outputs.ready
         uses: actions/checkout@v7
         with:
+          ref: main
+          path: main
+          persist-credentials: false
+      # This pull request merged into main. Nothing from here runs beside the key: the script gives it a container of its own.
+      - if: steps.setup.outputs.ready
+        uses: actions/checkout@v7
+        with:
+          path: pull
           persist-credentials: false
           fetch-depth: 2
       - if: steps.setup.outputs.ready
@@ -41,13 +50,10 @@ jobs:
         with:
           node-version: ^22.23.4
           cache: npm
-      # The packages are main's, because the check loads them beside the key to Claude, and a pull request could bring a bad one.
+          cache-dependency-path: main/package-lock.json
       - if: steps.setup.outputs.ready
-        run: |
-          git checkout HEAD^1 -- package.json package-lock.json
-          npm ci --ignore-scripts
-          git checkout HEAD -- package.json package-lock.json
-          npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+        working-directory: main
+        run: npm ci --ignore-scripts && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
       # Answers from earlier pushes, so only lessons that changed since are read again.
       - if: steps.setup.outputs.ready
         uses: actions/cache/restore@v6
@@ -55,13 +61,14 @@ jobs:
           path: .lesson-check
           key: lesson-check-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: lesson-check-${{ github.event.pull_request.number }}-
-      # HEAD is this pull request merged into main, and HEAD^1 is main.
+      # The result of an earlier push comes back with those. It goes first, so that it is never posted again if the script can't start.
+      - if: steps.setup.outputs.ready
+        run: rm -f .lesson-check/event .lesson-check/report.md
+      # In pull/, HEAD^1 is main.
       - if: steps.setup.outputs.ready
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          rm -f .lesson-check/event .lesson-check/report.md
-          npm run check:lessons -- --base HEAD^1
+        run: node main/scripts/check-lessons-apart.mjs pull HEAD^1
       - if: ${{ !cancelled() && steps.setup.outputs.ready }}
         uses: actions/cache/save@v6
         with:
@@ -85,10 +92,19 @@ jobs:
           elif ! post "$event"; then
             [ "$event" = APPROVE ] || exit 1
             printf '\nGitHub refused the approval. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.\n' >> body.md
-            post COMMENT
+            event=COMMENT
+            post "$event"
           fi
-          # A comment doesn't lift an earlier "changes requested", which would go on showing on the pull request.
+          # A comment doesn't lift an earlier "changes requested" or approval, which would go on showing on the pull request.
+          # So a comment lifts both, although the pull request's own code says what it found. New lessons change the plan and never get
+          # more than a comment, and would stay blocked. It also lets nobody in: whoever can push a branch here may lift a review by hand.
           if [ "$event" != REQUEST_CHANGES ]; then
-            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
-              while read -r id; do gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message='A later AI check found nothing that must be fixed.' --silent; done
+            # Not in a pipe: if GitHub can't list the reviews, this step must fail.
+            reviews=$(EVENT="$event" gh api --paginate "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT != "APPROVE" and .state == "APPROVED"))) | "\(.id) \(.state)"')
+            while read -r id state; do
+              [ -n "$id" ] || continue
+              message='A later AI check found nothing that must be fixed.'
+              if [ "$state" = APPROVED ]; then message='A later AI check did not approve this pull request.'; fi
+              gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message="$message" --silent
+            done <<< "$reviews"
           fi

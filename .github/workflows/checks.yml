@@ -28,7 +28,8 @@ jobs:
   check:
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # The browser check takes about 7. The rest is for days when its downloads are slow.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

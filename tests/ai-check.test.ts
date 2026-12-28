@@ -1,7 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { askChecker, questionId } from '../scripts/claude.mjs';
 import { addReviewer } from '../src/review/approvals';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict, type Finding, type Unit } from '../src/review/ai-check';
 
@@ -92,10 +95,54 @@ describe('AI check', () => {
     const dropped = judge([problem], { decisions: [{ problem: 1, stands: false, reason: 'It is right.' }] });
     const note: Finding = { ...problem, severity: 'note' };
     expect(verdict([{ unit, findings: stands }], files)).toBe('request-changes');
-    expect(verdict([{ unit, findings: [...dropped, note] }], files)).toBe('approve');
-    expect(verdict([{ unit, findings: [] }], [...files, 'src/api/worker.ts'])).toBe('comment');
-    expect(verdict([], files)).toBe('comment');
+    const lessons = [unit.lessons[0].path, exam.path];
+    expect(verdict([{ unit, findings: [...dropped, note] }], lessons)).toBe('approve');
+    expect(verdict([{ unit, findings: [] }], [...lessons, 'src/api/worker.ts'])).toBe('comment');
+    expect(verdict([], lessons)).toBe('comment');
   });
+  it('never approves a change to the plan, which is code that the check itself runs', () => {
+    for (const name of ['catalogue', 'competencies', 'topics']) expect(verdict([{ unit, findings: [] }], [exam.path, `src/curriculum/${name}.ts`]), name).toBe('comment');
+    expect(report([{ unit, findings: [] }], files)).toContain('Not approved, because this pull request also changes files that the AI didn\'t check: `src/curriculum/catalogue.ts`');
+  });
+  it('never approves a change to the code that works out answers, which no AI reads', () => {
+    expect(verdict([{ unit, findings: [] }], [exam.path, 'tests/work-out-answers.ts'])).toBe('comment');
+  });
+  it('takes our invisible spaces out of an answer, so that a quote fits its file', async () => {
+    const place = mkdtempSync(join(tmpdir(), 'claude-'));
+    try {
+      writeFileSync(join(place, 'reply.json'), JSON.stringify({ structured_output: { quote: 'Write to ana@\u200bexample.com' } }));
+      writeFileSync(join(place, 'claude'), `#!/bin/sh\ncat > /dev/null\ncat '${place}/reply.json'\n`, { mode: 0o755 });
+      vi.stubEnv('PATH', `${place}:${process.env.PATH}`);
+      expect(await askChecker({ checker: 'facts', prompt: 'Read this.', schema: {} })).toEqual({ quote: 'Write to ana@example.com' });
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(place, { recursive: true, force: true });
+    }
+  });
+  it('names an answer after its whole question, so that it never passes for another one', () => {
+    const [task] = firstTasks(unit);
+    expect(questionId({ ...task })).toBe(questionId(JSON.parse(JSON.stringify(task))));
+    for (const other of [{ prompt: 'Answer with an empty list.' }, { checker: 'facts' }, { schema: {} }]) expect(questionId({ ...task, ...other })).not.toBe(questionId(task));
+    expect(questionId(task, 'another-model')).not.toBe(questionId(task));
+  });
+  it('answers a pull request that names its questions in another way, and keeps the answer under our name', () => {
+    const place = mkdtempSync(join(tmpdir(), 'apart-'));
+    try {
+      const task = { checker: 'facts', prompt: 'Read this.', schema: {} };
+      mkdirSync(join(place, 'pull/.git'), { recursive: true });
+      const programs = {
+        docker: `if [ "$1" = run ]; then if grep -q their-name; then echo '{"event":"COMMENT","body":"Done."}'; else echo '${JSON.stringify({ waiting: [{ ...task, unit: 'x', id: 'their-name' }] })}'; fi; fi`,
+        claude: 'cat > /dev/null\necho \'{"structured_output":{"findings":[]}}\'',
+        git: 'exit 0',
+      };
+      for (const [name, code] of Object.entries(programs)) writeFileSync(join(place, name), `#!/bin/sh\n${code}\n`, { mode: 0o755 });
+      const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/check-lessons-apart.mjs'), 'pull', 'base'], { cwd: place, encoding: 'utf8', env: { ...process.env, PATH: `${place}:${process.env.PATH}` } });
+      expect(status, stderr).toBe(0);
+      expect(readdirSync(join(place, '.lesson-check')).sort()).toEqual([`${questionId(task)}.json`, 'event', 'report.md'].sort());
+    } finally {
+      rmSync(place, { recursive: true, force: true });
+    }
+  }, 20_000);
   it('says where each problem is, that it is no teacher\'s review, and what was dropped', () => {
     const text = report([{ unit, findings: [problem, { ...problem, dropped: 'It is right.' }] }], files);
     expect(text).toContain('1 thing to fix');

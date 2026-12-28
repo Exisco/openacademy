@@ -1,0 +1,164 @@
+plan: verb-forming-suffixes
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Build the verb"
+    questions:
+      - ask: "Which verb means \"make **short**\"?"
+        level: easy
+        choices: ["shorten", "shortize", "shortify"]
+        answer: "shorten"
+        why: "Short takes -en."
+      - ask: "Which verb comes from **modern**?"
+        level: easy
+        choices: ["moderny", "modernize", "modernen"]
+        answer: "modernize"
+        why: "Modern takes -ize."
+      - ask: "Which verb comes from **pure**?"
+        level: easy
+        choices: ["purize", "purify", "puren"]
+        answer: "purify"
+        why: "Pure drops its e and takes -ify."
+      - ask: "Which suffix makes a verb from **active**?"
+        level: easy
+        choices: ["-ify", "-en", "-ate"]
+        answer: "-ate"
+        why: "Active drops its e: activate."
+      - ask: "Which word is a **verb**?"
+        level: easy
+        choices: ["sweetness", "sweet", "sweeten"]
+        answer: "sweeten"
+        why: "Sweeten means \"make sweet\". It is an action."
+      - ask: "Which verb, made from **glory**, is spelled correctly?"
+        level: hard
+        choices: ["glorify", "gloryify", "gloryfy"]
+        answer: "glorify"
+        why: "Glory drops its y before -ify."
+      - ask: "Which verb, made from **flat**, is spelled correctly?"
+        level: hard
+        choices: ["flatten", "flaten", "flattin"]
+        answer: "flatten"
+        why: "Flat doubles its last letter before -en."
+      - ask: "Which verb, made from **summary**, is spelled correctly?"
+        level: hard
+        choices: ["summaryize", "summarize", "summaryze"]
+        answer: "summarize"
+        why: "Summary drops its y before -ize."
+      - ask: "Which sentence uses the right verb?"
+        level: hard
+        choices: ["\"The artist will visualify the finished house.\"", "\"The artist will visualize the finished house.\"", "\"The artist will visualen the finished house.\""]
+        answer: "\"The artist will visualize the finished house.\""
+        why: "Visual takes -ize. Visualize means \"make a picture in the mind\"."
+      - ask: "Ana puts her shells into groups: white, brown and gray. Which verb tells what she does?"
+        level: hard
+        choices: ["simplify", "beautify", "classify"]
+        answer: "classify"
+        why: "Class can mean a group. Classify means \"put into groups\"."
+  - name: "Find the meaning"
+    questions:
+      - ask: "\"Rain can **soften** hard soil.\" What does **soften** mean?"
+        level: easy
+        choices: ["without soil", "make hard", "make soft"]
+        answer: "make soft"
+        why: "The base word is soft, and -en means \"make\"."
+      - ask: "\"The teacher will **simplify** the steps.\" What does **simplify** mean?"
+        level: easy
+        choices: ["make simple", "make longer", "repeat loudly"]
+        answer: "make simple"
+        why: "The base word is simple."
+      - ask: "\"The leaves **redden** before they fall.\" What does **redden** mean?"
+        level: easy
+        choices: ["become red", "become wet", "become large"]
+        answer: "become red"
+        why: "The base word is red."
+      - ask: "What is the base word of **fertilize**?"
+        level: easy
+        choices: ["tile", "fertile", "fern"]
+        answer: "fertile"
+        why: "Fertile dropped its e before -ize."
+      - ask: "What do the suffixes in *widen*, *purify* and *modernize* have in common?"
+        level: easy
+        choices: ["They make verbs.", "They mean \"not\".", "They make names of people."]
+        answer: "They make verbs."
+        why: "All three turn a word into an action."
+      - ask: "The poles were bent. After the workers fixed them, no pole was bent. Which sentence tells what the workers did?"
+        level: hard
+        choices: ["They shortened the poles.", "They sharpened the poles.", "They straightened the poles."]
+        answer: "They straightened the poles."
+        why: "A pole that is not bent is straight. Straighten means \"make straight\"."
+      - ask: "\"The nurse **sterilizes** the tools.\" Sterile means \"free of germs\". What happens to the tools?"
+        level: hard
+        choices: ["All germs on them are killed.", "They become sharper.", "They are sold."]
+        answer: "All germs on them are killed."
+        why: "Sterilize means \"make sterile\"."
+      - ask: "\"Loud music can **energize** a tired crowd.\" The word energy means \"the power to be active\". What may happen to the crowd?"
+        level: hard
+        choices: ["The crowd may fall asleep.", "The crowd may become more active.", "The crowd may get lost."]
+        answer: "The crowd may become more active."
+        why: "Energize means \"give energy to\"."
+      - ask: "In which word is **-en** a suffix that means \"make\"?"
+        level: hard
+        choices: ["kitchen", "seven", "loosen"]
+        answer: "loosen"
+        why: "Loosen means \"make loose\". Kitchen and seven have no smaller base word."
+      - ask: "\"The melted wax will **solidify** as it cools.\" Which word could replace **solidify**?"
+        level: hard
+        choices: ["soften", "darken", "harden"]
+        answer: "harden"
+        why: "Solid things are firm, so solidify is close to harden."
+  - name: "Literal or implied"
+    questions:
+      - ask: "\"Add sugar to **sweeten** the drink.\" Is **sweeten** literal or implied?"
+        level: easy
+        choices: ["neither", "implied", "literal"]
+        answer: "literal"
+        why: "Sugar really makes the drink taste sweet."
+      - ask: "\"Her smile **brightened** the room.\" What is implied?"
+        level: easy
+        choices: ["She painted the room.", "She made people feel happier.", "She turned on a lamp."]
+        answer: "She made people feel happier."
+        why: "A smile gives no light. It changes how people feel."
+      - ask: "\"The sky **darkened** before the storm.\" Is **darkened** literal or implied?"
+        level: easy
+        choices: ["neither", "literal", "implied"]
+        answer: "literal"
+        why: "The sky really became dark."
+      - ask: "\"Reading **sharpens** the mind.\" What is implied?"
+        level: easy
+        choices: ["Reading helps you think better.", "Reading gives your head a point.", "Reading cuts paper."]
+        answer: "Reading helps you think better."
+        why: "A mind has no edge. It means thinking becomes quicker and clearer."
+      - ask: "Which question helps you find an implied meaning?"
+        level: easy
+        choices: ["\"Is this word long?\"", "\"Can this happen exactly as the words say?\"", "\"How many letters are there?\""]
+        answer: "\"Can this happen exactly as the words say?\""
+        why: "If it can't happen that way, the meaning is implied."
+      - ask: "Which sentence uses **soften** with an **implied** meaning?"
+        level: hard
+        choices: ["\"Her apology softened his heart.\"", "\"Hot water softens the noodles.\"", "\"Lotion softens dry skin.\""]
+        answer: "\"Her apology softened his heart.\""
+        why: "A heart doesn't become soft to touch. He became kinder."
+      - ask: "Which sentence uses **strengthen** with a **literal** meaning?"
+        level: hard
+        choices: ["\"Honest talk strengthens trust.\"", "\"Shared meals strengthen our friendship.\"", "\"Steel bars strengthen the wall.\""]
+        answer: "\"Steel bars strengthen the wall.\""
+        why: "The wall really becomes harder to break."
+      - ask: "\"Bad news **darkened** the mood at the party.\" What happened?"
+        level: hard
+        choices: ["Night came early.", "The lights went out.", "People became sad or worried."]
+        answer: "People became sad or worried."
+        why: "A mood has no light, so the meaning is implied."
+      - ask: "\"Ana's jokes **lightened** the mood after the long wait.\" What did the jokes do?"
+        level: hard
+        choices: ["They turned on the lights.", "They made people feel more cheerful.", "They made the bags easier to carry."]
+        answer: "They made people feel more cheerful."
+        why: "A mood has no weight. Lightened means that people worried less."
+      - ask: "Which pair shows the **literal** meaning first, then the **implied** one?"
+        level: hard
+        choices: ["\"widen the road\", \"widen your knowledge\"", "\"widen your knowledge\", \"widen the road\"", "\"widen the road\", \"widen the door\""]
+        answer: "\"widen the road\", \"widen your knowledge\""
+        why: "A road really becomes wide. Knowledge grows, but it has no width."

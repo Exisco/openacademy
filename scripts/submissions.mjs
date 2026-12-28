@@ -86,7 +86,7 @@ function announce(n, pull, comments) {
     github('POST', `issues/${n}/labels`, { labels: ['needs a look'] });
     return `held back: ${stray.join(' ')}`;
   }
-  // It can't approve a pull request that also adds the writer's file, so a comment will do.
+  // It can't approve a pull request that also adds the writer's file or a line in the plan, so a comment will do.
   const preview = checkedPreview(pull, 'APPROVED', 'COMMENTED');
   if (!preview) return 'not ready yet';
   const lesson = paths.map((p) => /^src\/content\/lessons\/(.+)\.md$/.exec(p)?.[1]).find(Boolean);

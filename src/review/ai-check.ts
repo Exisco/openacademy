@@ -51,8 +51,10 @@ export interface Task { checker: Checker; prompt: string; schema: object }
 
 const areaNames = { facts: ['Accuracy', 'Safety'], teaching: ['Competency', 'Age fit', 'Language', 'Cultural sensitivity'] };
 
-/** Files that hold lessons, or that a new lesson needs a line in. The AI approves a pull request only if it changes nothing else. */
+/** Files that hold lessons, or that a new lesson needs a line in. */
 export const lessonWork = /^(src\/content\/(lessons|exams|kindergarten)\/.+\.(md|yaml)|src\/curriculum\/(catalogue|competencies|topics)\.ts|tests\/work-out-answers\.ts)$/;
+/** The AI approves a pull request only if it changes nothing else. The plan isn't here: it is code that this check runs, so it could write its own approval. Nor is `tests/work-out-answers.ts`, which is code that no AI reads. */
+export const approvable = /^src\/content\/(lessons|exams|kindergarten)\/.+\.(md|yaml)$/;
 
 /** The lessons and exams among some changed paths, each named once. */
 export const unitIds = (paths: string[]) =>
@@ -284,7 +286,7 @@ const stops = (f: Judged) => f.severity === 'must-fix' && !f.dropped;
 
 export function verdict(results: UnitResult[], changed: string[]): Verdict {
   if (results.some((r) => r.findings.some(stops))) return 'request-changes';
-  return results.length > 0 && changed.every((path) => lessonWork.test(path)) ? 'approve' : 'comment';
+  return results.length > 0 && changed.every((path) => approvable.test(path)) ? 'approve' : 'comment';
 }
 
 const lineOf = (unit: Unit, f: Finding) => {
@@ -300,7 +302,7 @@ export function report(results: UnitResult[], changed: string[]): string {
   const outcome = verdict(results, changed);
   const all = results.flatMap((r) => r.findings);
   const count = all.filter(stops).length;
-  const other = changed.filter((path) => !lessonWork.test(path));
+  const other = changed.filter((path) => !approvable.test(path));
   const entry = (unit: Unit, f: Judged) => [
     `- **${f.area}**, \`${f.file}${lineOf(unit, f)}\`: ${plain(f.problem)}`,
     `  - At: ${plain(f.quote)}`,

@@ -1,0 +1,170 @@
+minutes: 10
+materials:
+  en: A pillow, a blanket or towel, and a small toy or slipper
+  fil: Isang unan, isang kumot o tuwalya, at isang maliit na laruan o tsinelas
+about:
+  en: Name a mountain, a river, the sea and an island, build them at home, and say which one you like.
+  fil: Pangalanan ang bundok, ilog, dagat at pulo, gawin ang mga ito sa bahay, at sabihin kung alin ang gusto mo.
+screens:
+  - kind: cover
+    scene: "sea: island 28, boat 74 4 small"
+    tip:
+      en: Sit together. You need a pillow, a blanket or towel, and a small toy. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng unan, kumot o tuwalya, at maliit na laruan. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: mountain 50"
+    en:
+      - This is a *mountain*.
+      - It is very high.
+    fil:
+      - Ito ang *bundok*.
+      - Napakataas nito.
+    tip:
+      en: "Stand up together. Put your hands together above your heads, like the top of a mountain."
+      fil: "Sabay kayong tumayo. Pagdikitin ang mga kamay sa itaas ng ulo, parang tuktok ng bundok."
+  - kind: look
+    scene: "day: long-river 50"
+    en:
+      - This is a *river*.
+      - The water flows and flows.
+    fil:
+      - Ito ang *ilog*.
+      - Umaagos ang tubig nito.
+    tip:
+      en: "Move one arm like flowing water. Say: “We go near a river only with a grown-up.”"
+      fil: "Igalaw ang braso na parang umaagos na tubig. Sabihin: “Lumalapit lang tayo sa ilog kapag may kasamang nakatatanda.”"
+  - kind: look
+    scene: "sea: boat 50 6"
+    en:
+      - This is the *sea*.
+      - It is wide, and it has waves.
+    fil:
+      - Ito ang *dagat*.
+      - Malawak ito, at may mga alon.
+    tip:
+      en: "Open your arms wide. Make the sound of waves together: “Shhh, shhh.” At a real beach, a grown-up stays right beside the child."
+      fil: "Idipa ang mga braso. Sabay na gayahin ang tunog ng alon: “Syy, syy.” Sa tunay na dagat, laging nasa tabi ng bata ang nakatatanda."
+  - kind: look
+    scene: "sea: island 50"
+    en:
+      - This is an *island*.
+      - It is land with water all around.
+    fil:
+      - Ito ang *pulo*.
+      - Lupa ito na may tubig sa paligid.
+    tip:
+      en: "Draw a circle in the air for the water. Say: “Our country has many, many islands. We live on one of them!” If you live in another country, say that Filipino families come from these islands."
+      fil: "Gumuhit ng bilog sa hangin para sa tubig. Sabihin: “Napakaraming pulo ng ating bansa. Nakatira tayo sa isa sa mga ito!” Kung nasa ibang bansa kayo, sabihing sa mga pulong ito nagmula ang mga pamilyang Pilipino."
+  - kind: play
+    scenes:
+      - "home: child-reaching 50"
+      - "sea: island 50"
+      - "home: child-waving 50"
+    en:
+      - Now you!
+      - Put the pillow down. It is a mountain.
+      - Put the blanket around it. It is the sea!
+      - Now you have an island.
+    fil:
+      - Ikaw naman!
+      - Ilapag ang unan. Ito ang bundok.
+      - Ilatag ang kumot sa paligid nito. Ito ang dagat!
+      - May pulo ka na.
+    tip:
+      en: "Put the screen down and play on the floor. Shake the blanket gently to make waves. Let the toy sail to the island and climb the mountain. Point to the pillow, then the blanket. Ask: “What is this?” Then ask: “Where is your toy now?” After that, fold the blanket into a long, thin strip. Say: “Now it is a river!” Keep the pillow and blanket away from faces, and put them away after."
+      fil: "Itabi muna ang cellphone o tablet at maglaro sa sahig. Dahan-dahang igalaw ang kumot para magkaroon ng alon. Palayagin ang laruan papunta sa pulo at paakyatin sa bundok. Ituro ang unan, saka ang kumot. Itanong: “Ano ito?” Itanong din: “Nasaan na ang laruan mo?” Pagkatapos, itupi ang kumot nang mahaba at makitid. Sabihin: “Ilog na ito ngayon!” Ilayo ang unan at kumot sa mukha, at iligpit pagkatapos."
+  - kind: tap
+    ask:
+      en: Where is the mountain?
+      fil: Nasaan ang bundok?
+    right: 1
+    pictures:
+      - scene: "sea: boat 50 6"
+        en: This is the sea.
+        fil: Ito ang dagat.
+      - scene: "day: mountain 50"
+        en: This is a mountain.
+        fil: Ito ang bundok.
+  - kind: tap
+    ask:
+      en: Where is the island?
+      fil: Nasaan ang pulo?
+    right: 0
+    pictures:
+      - scene: "sea: island 50"
+        en: This is an island.
+        fil: Ito ang pulo.
+      - scene: "day: mountain 50"
+        en: This is a mountain.
+        fil: Ito ang bundok.
+      - scene: "day: long-river 50"
+        en: This is a river.
+        fil: Ito ang ilog.
+  - kind: tap
+    ask:
+      en: Where is the river?
+      fil: Nasaan ang ilog?
+    right: 2
+    pictures:
+      - scene: "day: mountain 50"
+        en: This is a mountain.
+        fil: Ito ang bundok.
+      - scene: "sea: island 50"
+        en: This is an island.
+        fil: Ito ang pulo.
+      - scene: "day: long-river 50"
+        en: This is a river.
+        fil: Ito ang ilog.
+  - kind: tap
+    ask:
+      en: Where is the sea?
+      fil: Nasaan ang dagat?
+    right: 1
+    pictures:
+      - scene: "day: long-river 50"
+        en: This is a river.
+        fil: Ito ang ilog.
+      - scene: "sea: boat 50 6"
+        en: This is the sea.
+        fil: Ito ang dagat.
+      - scene: "day: mountain 50"
+        en: This is a mountain.
+        fil: Ito ang bundok.
+  - kind: say
+    scene: "day: mountain 28, child-looking 78"
+    en:
+      - A mountain, a river, the sea or an island.
+      - Which one do you like? Why?
+    fil:
+      - Bundok, ilog, dagat o pulo.
+      - Alin ang gusto mo? Bakit?
+    then:
+      en: I like the *mountain*, because it is so high!
+      fil: Gusto ko ang *bundok*, dahil napakataas nito!
+    tip:
+      en: "Wait, and count to five in your head. Every answer is good. If your child would rather not speak, name the four places one by one and let them nod at the one they like. This is only one answer. Tell your child which one you like, and why."
+      fil: "Maghintay, at magbilang hanggang lima sa isip. Mabuti ang kahit anong sagot. Kung ayaw magsalita ng bata, isa-isang banggitin ang apat na lugar at patanguin siya sa gusto niya. Isa lang ito sa mga puwedeng isagot. Sabihin din sa bata kung alin ang gusto mo at kung bakit."
+  - kind: done
+    scene: "sea: island 30, heart 62 52, boat 78 4 small"
+    en:
+      - You know the mountain, the river, the sea and the island!
+      - Next time you go out, look for one with your grown-up.
+    fil:
+      - Alam mo na kung ano ang bundok, ilog, dagat at pulo!
+      - Sa susunod na paglabas ninyo, maghanap kayo ng isa sa mga ito kasama ang nakatatanda.
+signs:
+  en:
+    - Names a mountain or the sea without help
+    - Shows with the blanket that an island has water all around
+    - Says or shows which one they like
+  fil:
+    - Nasasabi ang pangalan ng bundok o dagat nang walang tulong
+    - Naipakikita, gamit ang kumot, na napaliligiran ng tubig ang pulo
+    - Nasasabi o naipakikita kung alin ang gusto niya
+after:
+  en: If two of these come easily, go on to a new lesson. If not, build the island again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, gawin ulit ang pulo bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending
