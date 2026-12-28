@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ageGroup, delivery, voiceId, voiceModel } from '../src/config/voice';
+import { ageGroup, delivery, voiceModel } from '../src/config/voice';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { levels } from '../src/curriculum/levels';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
@@ -255,7 +255,7 @@ describe('the full video', () => {
   const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
   const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
   const free = videoVoice('which-has-more', {});
-  const keys = { ELEVENLABS_API_KEY: 'a-key' };
+  const keys = { ELEVENLABS_API_KEY: 'a-key', ELEVENLABS_VOICE_ID: 'a-voice' };
   it('passes when the size, length, voice and warnings are fine', () => {
     expect(problemsOf('youtube', printed, good, free)).toEqual([]);
     expect(problemsOf('short', printed, { width: 1080, height: 1920, seconds: 18, volume: -22 }, free)).toEqual([]);
@@ -264,30 +264,32 @@ describe('the full video', () => {
     expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 95, volume: NaN }, free))
       .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('95 seconds'), expect.stringContaining('silent')]);
   });
-  it('speaks with ElevenLabs once its key is set, and never puts the key in the scene', () => {
+  it('speaks with ElevenLabs once its key and voice are set, and never puts the key in the scene', () => {
     const voice = videoVoice('which-has-more', keys);
     const scene = fullScene('which-has-more', { kit: 'kit', lesson: 'lesson', mulat: '', siteName: 'Mulat', voice });
-    expect(scene).toContain(`"eleven":{"voice":"${voiceId}"`);
+    expect(scene).toContain('"eleven":{"voice":"a-voice"');
     expect(scene).not.toContain('a-key');
     expect(problemsOf('youtube', printed.replace('Phonon Juniper', 'ElevenLabs'), good, voice)).toEqual([]);
     expect(problemsOf('youtube', printed, good, voice)).toEqual([expect.stringContaining('not ElevenLabs')]);
     // GitHub gives an empty text for a secret that isn't there.
-    expect(videoVoice('which-has-more', { ELEVENLABS_API_KEY: '' }).name).toBe('Phonon Juniper');
+    expect(videoVoice('which-has-more', { ELEVENLABS_API_KEY: '', ELEVENLABS_VOICE_ID: '' }).name).toBe('Phonon Juniper');
+    expect(() => videoVoice('which-has-more', { ELEVENLABS_API_KEY: 'a-key' })).toThrow('ELEVENLABS_VOICE_ID');
   });
   it('reads to each age in its own way, with the same voice', () => {
     const read = (level: string) => videoVoice(plannedLessons.find((plan) => plan.level === level && plan.language === 'en')!.id, keys).scene.eleven;
-    expect(read('grade-1')).toEqual({ voice: voiceId, model: voiceModel, settings: delivery.young });
-    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: voiceId, model: voiceModel, settings: delivery.middle });
-    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: voiceId, model: voiceModel, settings: delivery.older });
+    expect(read('grade-1')).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.young });
+    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.middle });
+    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.older });
     expect(ageGroup('kinder')).toBe('young');
     expect(levels.map(({ id }) => id)).toEqual(['kinder', 'grade-1', 'grade-2', 'grade-3', 'grade-4', 'grade-5', 'grade-6']);
   });
   it('gives the slower voice for the youngest more time, and still catches a dragging reading', () => {
     const heard = printed.replace('Phonon Juniper', 'ElevenLabs');
     const lasting = (seconds: number, id: string) => problemsOf('youtube', heard, { ...good, seconds }, videoVoice(id, keys));
-    expect(lasting(88, 'which-has-more')).toEqual([]);
+    // src/config/voice.ts: 87 to 96 seconds at speed 0.9 come to about 82 to 91 at 0.95.
+    for (const seconds of [82, 88, 91]) expect(lasting(seconds, 'which-has-more')).toEqual([]);
     expect(lasting(78, 'the-young-moth')).toEqual([expect.stringContaining('30 to 75')]);
-    expect(lasting(93, 'which-has-more')).toEqual([expect.stringContaining('30 to 90')]);
+    for (const seconds of [93, 96]) expect(lasting(seconds, 'which-has-more')).toEqual([expect.stringContaining('30 to 92')]);
   });
   it('gives the free voice no more time, because it reads to every age at the same pace', () => {
     expect(problemsOf('youtube', printed, { ...good, seconds: 78 }, free)).toEqual([expect.stringContaining('30 to 75')]);
