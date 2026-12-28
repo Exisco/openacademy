@@ -11,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { checkApproved, checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -81,13 +81,16 @@ function ffmpeg(problem, ...options) {
   if (made.status !== 0) throw new Stop(`ffmpeg ${problem}: ${made.stderr}`);
 }
 
-/** What Khan Explainer and its packages must never see, because others write them. Node leaves out a variable that is undefined. */
-const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined };
+/**
+ * The variables that Khan Explainer and its packages don't get, because others write them. Node leaves out a variable that is undefined.
+ * They can still read your files, such as the saved sign-ins.
+ */
+const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined, GITHUB_TOKEN: undefined };
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
-  if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
+  if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Set KHAN_EXPLAINER to the path of its folder in your shell, because .env isn\'t read.');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
   const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
@@ -232,7 +235,7 @@ const commands = {
 
   make(id) {
     if (!id) throw new Stop('Name the lesson.');
-    readLesson(id);
+    checkApproved(id, hasVideo(readLesson(id).text));
     checkVoice(id);
     const files = { full: `scripts/full/${id}.js`, short: `scripts/short/${id}.js`, thumbnail: `scripts/thumbnail/${id}.html` };
     const missing = Object.values(files).filter((file) => !existsSync(file));

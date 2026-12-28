@@ -8,6 +8,11 @@ export function checkVoice(planId: string): void {
   if (getPlannedLesson(planId).language !== 'en') throw new Stop('The voice speaks only English, and this lesson is in another language.');
 }
 
+/** Stops for the one approved video with another voice, until it is up. New files would have the same name on GitHub, and be posted instead. */
+export function checkApproved(planId: string, filmed: boolean): void {
+  if (planId === 'things-i-love-to-do' && !filmed) throw new Stop("This lesson's approved video has another voice and isn't on the lesson's page yet. A new one would be posted in its place.");
+}
+
 /** Who reads our videos: Khan Explainer's free Phonon voice. `fullScene` and `shortScene` pass it to each kit.js. It speaks only English. */
 export const narrator = 'Juniper';
 
