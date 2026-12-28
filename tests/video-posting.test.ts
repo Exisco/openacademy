@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
 import { channelId, channelVideos, LimitReached, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
@@ -36,7 +39,21 @@ it('gives files another name when a script changes', () => {
   expect(madeName('talas-snack', ['a', 'b'])).toBe(madeName('talas-snack', ['a', 'b']));
   expect(madeName('talas-snack', ['a', 'c'])).not.toBe(madeName('talas-snack', ['a', 'b']));
 });
-it('finds what the channel has, the newest of two with the same title', async () => {
+it('makes a lesson again by hand only when GitHub keeps no finished files for it', { timeout: 30_000 }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'gh-'));
+  try {
+    const waiting = (...artifacts: object[]) => {
+      writeFileSync(join(folder, 'gh'), `#!/bin/sh\necho '${JSON.stringify({ artifacts })}'\n`, { mode: 0o755 });
+      return spawnSync('node', ['scripts/video.mjs', 'waiting', 'talas-snack'], { encoding: 'utf8', env: { ...process.env, PATH: `${folder}:${process.env.PATH}` } });
+    };
+    const kept = { expired: false, workflow_run: { head_repository_id: 1, repository_id: 1 } };
+    expect(waiting(kept)).toMatchObject({ status: 1, stdout: '', stderr: expect.stringContaining('still keeps finished files') });
+    expect(JSON.parse(waiting({ ...kept, expired: true }).stdout)).toEqual([{ lesson: 'talas-snack', name: expect.stringMatching(/^talas-snack-/) }]);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+it('finds what the channel has,the newest of two with the same title', async () => {
   const item = (title: string, videoId: string, privacyStatus: string) => ({ snippet: { title, resourceId: { videoId } }, status: { privacyStatus } });
   let asked = '';
   const found = await channelVideos('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);

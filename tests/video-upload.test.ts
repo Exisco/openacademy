@@ -1,8 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
-import { fullScene, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full';
+import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -224,7 +227,7 @@ describe('a replaced video', () => {
 
 describe('the Short', () => {
   const file = (path: string) => readFileSync(path, 'utf8');
-  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'Mulat', voice: videoVoice({}) };
+  const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'Mulat' };
   const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
   it('has the lesson\'s name, and the colors of its thumbnail', () => {
     expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'Mulat', siteSpoken: 'Moolaht', voice: { phonon: 'Juniper' } });
@@ -244,7 +247,7 @@ describe('the Short', () => {
 
 describe('the full video', () => {
   it('gets the site\'s name for the board, how to say it, and Mulat\'s face', () => {
-    const parts = { kit: 'kit', lesson: 'lesson', mulat: readFileSync('public/mulat-face.svg', 'utf8'), siteName: 'Mulat', voice: videoVoice({}) };
+    const parts = { kit: 'kit', lesson: 'lesson', mulat: readFileSync('public/mulat-face.svg', 'utf8'), siteName: 'Mulat' };
     const site = JSON.parse(fullScene('which-has-more', parts).match(/^const SITE = (.*);\nkit\nlesson$/)![1]);
     expect(site).toMatchObject({ name: 'Mulat', spoken: 'Moolaht', voice: { phonon: 'Juniper' } });
     expect(Buffer.from(site.mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
@@ -253,23 +256,28 @@ describe('the full video', () => {
   const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
   const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
   it('passes when the size, length, voice and warnings are fine', () => {
-    expect(problemsOf('youtube', printed, good, 'Phonon Juniper')).toEqual([]);
-    expect(problemsOf('short', printed, { width: 1080, height: 1920, seconds: 18, volume: -22 }, 'Phonon Juniper')).toEqual([]);
+    expect(problemsOf('youtube', printed, good)).toEqual([]);
+    expect(problemsOf('short', printed, { width: 1080, height: 1920, seconds: 18, volume: -22 })).toEqual([]);
   });
   it('says what is wrong, also when the voice is missing', () => {
-    expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 90, volume: NaN }, 'Phonon Juniper'))
+    expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 90, volume: NaN }))
       .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('90 seconds'), expect.stringContaining('silent')]);
+    expect(problemsOf('youtube', printed, { ...good, seconds: NaN })).toEqual(['it lasts NaN seconds, not 30 to 75']);
   });
-  it('speaks with ElevenLabs once its key and voice are set, and never puts the key in the scene', () => {
-    const voice = videoVoice({ ELEVENLABS_API_KEY: 'a-key', ELEVENLABS_VOICE_ID: 'a-voice' });
-    const scene = fullScene('which-has-more', { kit: 'kit', lesson: 'lesson', mulat: '', siteName: 'Mulat', voice });
-    expect(scene).toContain('"eleven":{"voice":"a-voice"');
-    expect(scene).not.toContain('a-key');
-    expect(problemsOf('youtube', printed.replace('Phonon Juniper', 'ElevenLabs'), good, voice.name)).toEqual([]);
-    expect(problemsOf('youtube', printed, good, voice.name)).toEqual([expect.stringContaining('not ElevenLabs')]);
-    // GitHub gives an empty text for a secret that isn't there.
-    expect(videoVoice({ ELEVENLABS_API_KEY: '', ELEVENLABS_VOICE_ID: '' }).name).toBe('Phonon Juniper');
-    expect(() => videoVoice({ ELEVENLABS_API_KEY: 'a-key' })).toThrow('ELEVENLABS_VOICE_ID');
+  it('is made without our keys and sign-ins, and with the other variables', { timeout: 30_000 }, () => {
+    const folder = mkdtempSync(join(tmpdir(), 'khan-'));
+    try {
+      mkdirSync(join(folder, 'scripts'));
+      writeFileSync(join(folder, 'scripts', 'render.js'), 'console.error("saw " + Object.keys(process.env).join(" ")); process.exitCode = 1;');
+      const { stderr } = spawnSync('node', ['scripts/video.mjs', 'short', 'which-has-more', 'scripts/short/kit.js'], {
+        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x', GITHUB_TOKEN: 'x', CLAUDE_CODE_OAUTH_TOKEN: 'x' },
+      });
+      const seen = stderr.match(/saw (.*)/)![1].split(' ');
+      expect(seen).toEqual(expect.arrayContaining(['CHROME', 'KHAN_EXPLAINER']));
+      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN', 'GITHUB_TOKEN', 'CLAUDE_CODE_OAUTH_TOKEN']) expect(seen).not.toContain(secret);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
   });
   it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
     const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');
