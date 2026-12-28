@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -325,7 +325,8 @@ describe('the full video', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     try {
       writeFileSync(join(folder, 'shapes-around-us.request'), request);
-      for (const [lengths, best] of [[[74.9, 73.2, 73.4], 73.2], [[76, 95, 92], 76], [[120, 110, 115], 110]] as const) {
+      // A reading of 0 seconds fails, and the one before it is kept.
+      for (const [lengths, best] of [[[74.9, 73.2, 73.4], 73.2], [[76, 95, 92], 76], [[120, 110, 115], 110], [[75.5, 0], 75.5]] as const) {
         expect(speak([...lengths, 20], folder, 'shapes-around-us').status).toBe(0);
         const kept = JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody('Video.'))), 'utf8'));
         expect(kept.alignment.character_end_times_seconds).toEqual([best]);
@@ -353,8 +354,45 @@ describe('the full video', () => {
       rmSync(folder, { recursive: true, force: true });
     }
   });
+  it('collects the words of the other lessons when one fails, and says when recording again helps', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'words-'));
+    // In place of Khan Explainer's browser. Each page does the next of these, and 20 seconds pass at once.
+    const fake = `
+      const say = (text) => () => { globalThis.window = { sceneMeta: () => ({ eleven: {}, beats: [{ say: text }] }) }; };
+      const pages = [
+        () => new Promise(() => {}),
+        say('a'.repeat(2001)),
+        () => { throw new Error('browser has been closed'); },
+        () => { globalThis.window = { sceneMeta: () => circel }; },
+        say('Video.'), say('Short.'),
+      ];
+      const page = { on() {}, goto: async () => {}, addScriptTag: async () => pages.shift()(), evaluate: async (run) => run(), close: async () => {} };
+      exports.chromium = { launch: async () => ({ newPage: async () => page, close: async () => {} }) };
+      const wait = setTimeout;
+      globalThis.setTimeout = (run) => wait(run, 100);`;
+    try {
+      const tool = join(folder, 'scripts', 'node_modules', 'playwright');
+      mkdirSync(tool, { recursive: true });
+      writeFileSync(join(tool, 'index.js'), fake);
+      for (const name of ['render.js', 'board.html']) writeFileSync(join(folder, 'scripts', name), '');
+      const ids = ['tell-the-time', 'talas-snack', 'ordinal-numbers', 'roots-and-shoots', 'shapes-around-us'];
+      const collected = run({ KHAN_EXPLAINER: folder }, 'words', join(folder, 'voice'), ...ids);
+      expect(collected.stderr).toContain('tell-the-time: The video of "tell-the-time" didn\'t load within 20 seconds');
+      expect(collected.status).toBe(0);
+      const [endless, long, closed, mistake, good] = ids.map((id) => JSON.parse(readFileSync(join(folder, 'voice', `${id}.request`), 'utf8')));
+      expect(endless.problem).toContain('a loop that never ends');
+      expect(long.problem).toContain('2000 characters');
+      expect(closed.problem).toContain('browser has been closed\nTo record it again');
+      expect(mistake.problem).toContain('circel is not defined');
+      for (const { problem } of [endless, long, mistake]) expect(problem).not.toContain('Re-run all jobs');
+      expect([good.youtube.text, good.short.text]).toEqual(['Video.', 'Short.']);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
   it('stops before the drawing without a key or a recording, and says what was wrong with the script', () => {
     expect(run({}, 'make', 'shapes-around-us').stderr).toContain('also needs ELEVENLABS_API_KEY');
+    expect(run({ LESSON_VOICE: tmpdir(), ELEVENLABS_VOICE_ID: '' }, 'make', 'shapes-around-us').stderr).toContain('also need ELEVENLABS_VOICE_ID');
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     try {
       writeFileSync(join(folder, 'shapes-around-us.request'), JSON.stringify({ problem: 'circel is not defined' }));

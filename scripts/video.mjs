@@ -26,7 +26,8 @@ const help = `npm run video -- <command>
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
   words <folder> <lesson>... Save what ElevenLabs should read for each lesson. Needs its voice, and not its key
   speak <folder> [<lesson>...]  Have ElevenLabs read it, or only these lessons, and save the recordings there. Needs the key, and runs no
-                             other tool or package. make then uses them, without the key, if LESSON_VOICE names the folder. For the workflow "Lesson video"
+                             other tool or package. make then uses them, without the key, if LESSON_VOICE names the folder and
+                             ELEVENLABS_VOICE_ID the voice. For the workflow "Lesson video"
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
   waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
@@ -111,6 +112,8 @@ const shortSceneOf = (id, puzzle) => shortScene(id, {
 function render(id, name, scene, readings = READINGS) {
   const { ELEVENLABS_API_KEY: key, LESSON_VOICE: recordings } = process.env;
   if (voice().name === 'ElevenLabs' && !key && !recordings) throw new Stop('ElevenLabs also needs ELEVENLABS_API_KEY. Set both, or neither for the free voice.');
+  // Without it, the free voice would take over without a word.
+  if (recordings && voice().name !== 'ElevenLabs') throw new Stop('The recordings in LESSON_VOICE also need ELEVENLABS_VOICE_ID, the voice that read them.');
   const unread = recordings && join(recordings, 'problems.json');
   const problem = unread && existsSync(unread) && JSON.parse(read(unread))[id];
   if (problem) throw new Stop(`"${id}" wasn't recorded: ${problem}`);
@@ -131,6 +134,38 @@ function render(id, name, scene, readings = READINGS) {
     return render(id, name, scene, readings - 1);
   }
   return { video, printed: made.stdout };
+}
+
+/** What a scene tells about itself, read the same way as in Khan Explainer's render.js. */
+async function readScene(browser, name, scene) {
+  const mistakes = [];
+  let page, timer;
+  try {
+    page = await browser.newPage();
+    page.on('pageerror', (error) => mistakes.push(String(error)));
+    await page.goto(pathToFileURL(khanFile('board.html')).href);
+    const load = async () => {
+      await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
+      return page.evaluate(async () => {
+        try { return { meta: await window.sceneMeta() }; } catch (error) { return { mistake: String(error) }; }
+      });
+    };
+    // Playwright itself would wait forever for a loop that never ends.
+    const late = new Promise((_, stop) => {
+      timer = setTimeout(() => stop(new Stop(`${name} didn't load within 20 seconds. Its script may have a loop that never ends.`)), 20_000);
+    });
+    const { meta, mistake } = await Promise.race([load(), late]);
+    if (mistake) mistakes.push(mistake);
+    if (!meta) throw new Stop(`${name} has a mistake in its script. ${mistakes.join(' ')}`.trim());
+    return meta;
+  } catch (error) {
+    // Anything else is trouble with the browser, which often passes.
+    throw error instanceof Stop ? error : new Stop(`${error.message}\n${again}`);
+  } finally {
+    clearTimeout(timer);
+    // Not waited for, because a page that hangs may be slow to close.
+    page?.close().catch(() => {});
+  }
 }
 
 /** Puts Mulat in the corner. Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar. */
@@ -306,14 +341,9 @@ const commands = {
         try {
           readLesson(id);
           for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
-            // The same way as Khan Explainer's render.js reads a scene.
-            const page = await browser.newPage(), mistakes = [];
-            page.on('pageerror', (error) => mistakes.push(String(error)));
-            await page.goto(pathToFileURL(khanFile('board.html')).href);
-            await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
-            const meta = await page.evaluate(() => window.sceneMeta());
-            if (!meta) throw new Stop(`The ${names[kind]} of "${id}" has a mistake in its script. ${mistakes.join(' ')}`.trim());
-            request[kind] = voiceRequest(meta);
+            request[kind] = voiceRequest(await readScene(browser, `The ${names[kind]} of "${id}"`, scene));
+            // Here, because recording it again wouldn't help.
+            voiceBody(request[kind].text);
           }
           good++;
         } catch (error) {
@@ -355,8 +385,8 @@ const commands = {
               // With a reading that will do, a better one isn't worth a long wait.
               made = await record(speaker, key, body, until, lastsWell(kind, kept) ? 1 : undefined);
             } catch (error) {
-              // An earlier reading may still do. `make` measures the video.
-              if (lastsWell(kind, kept)) break;
+              // An earlier reading may still do, even if its estimate is outside the limits. `make` measures the video.
+              if (kept !== Infinity) break;
               throw error;
             }
             const seconds = made.seconds + around;
