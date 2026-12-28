@@ -152,18 +152,31 @@ addEventListener('keydown', (event) => {
 byId('step-close').addEventListener('click', close);
 done.addEventListener('click', close);
 again.addEventListener('click', startAgain);
+// "Go further" is on the full page, after the steps.
+document.getElementById('step-further')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  const show = () => {
+    const heading = document.querySelector<HTMLElement>('#go-further h2')!;
+    heading.focus({ preventScroll: true });
+    heading.closest('section')!.scrollIntoView();
+  };
+  // Going back restores the old scroll position, so scroll after that.
+  if (history.state?.steps) addEventListener('popstate', () => requestAnimationFrame(() => requestAnimationFrame(show)), { once: true });
+  close();
+  if (!history.state?.steps) show();
+});
 back.addEventListener('click', () => showStep(current - 1));
 next.addEventListener('click', () => showStep(current + 1));
 
 // Answers stay folded on screen but must appear on paper.
-const answers = article.querySelector<HTMLDetailsElement>('.answers')!;
-let wasOpen = false;
+const answers = [...article.querySelectorAll<HTMLDetailsElement>('.answers')];
+let wereOpen: boolean[] = [];
 addEventListener('beforeprint', () => {
-  wasOpen = answers.open;
-  answers.open = true;
+  wereOpen = answers.map((each) => each.open);
+  for (const each of answers) each.open = true;
 });
 addEventListener('afterprint', () => {
-  answers.open = wasOpen;
+  answers.forEach((each, i) => (each.open = wereOpen[i]));
   delete article.dataset.print;
 });
 document.getElementById('print')?.addEventListener('click', () => print());

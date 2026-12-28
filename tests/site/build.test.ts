@@ -64,3 +64,10 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s 
   const id = teacherVideos['submit-lesson'];
   expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
 });
+
+it('shows "Go further" after the lesson, only where a lesson has one', () => {
+  const html = readFileSync('dist/lessons/fact-or-opinion/index.html', 'utf8');
+  expect(html.indexOf('id="go-further"')).toBeGreaterThan(html.indexOf('id="step-done"'));
+  expect(html).toContain('href="/lessons/spot-a-scam/"');
+  expect(readFileSync('dist/lessons/spot-a-scam/index.html', 'utf8')).not.toContain('go-further');
+});

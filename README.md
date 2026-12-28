@@ -174,6 +174,12 @@ Every lesson has at least five worked examples, and `npm test` checks it. Give e
 - Use names, places and things that children in the Philippines know.
 - Don't reuse the numbers, pictures or questions of the lesson's own practice or exam, because the example would give the answer away.
 
+### Add a "Go further" to a lesson
+
+This is a sample on one lesson, `fact-or-opinion`. It is an optional extra after the lesson, for children who want more: a short challenge, a question about real life, something to make, and a link to a lesson that takes the idea on. It goes beyond the DepEd competency, and the page says so.
+
+Write it in `src/content/go-further/`, never in the lesson's own file, so the lesson, its exam and their reviews stay as they are. Ask nothing about it in the exam. It must work with paper and pencil. The AI check doesn't read these files yet.
+
 ### Write a mathematics lesson
 
 Every mathematics lesson goes from real things to a drawing to numbers. DepEd's [mathematics guide](https://www.deped.gov.ph/wp-content/uploads/MATATAG-Mathematics-CG-Grades1-4-and-7.pdf) recommends the same order. Start each step in `## Explanation` with its own heading, and `npm test` checks them:

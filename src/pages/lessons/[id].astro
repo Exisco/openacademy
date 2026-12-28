@@ -16,6 +16,7 @@ import { examForLesson, examUrl } from '../../exams/library';
 import { nameCredits } from '../../contributors/credits';
 import { getContributors } from '../../contributors/library';
 import { aiLabel, getLessons, lessonUrl, type Lesson } from '../../lessons/library';
+import { goFurtherFor } from '../../lessons/go-further';
 import { renderLessonText } from '../../lessons/render';
 import { pathFacts, workFacts } from '../../sharing/facts';
 import { lessonFormUrl } from '../../review/issues';
@@ -54,7 +55,14 @@ const ui = plan.language === 'fil'
   : { show: 'Show the answers', next: 'Next lesson', full: 'Full page', steps: 'Step by step', choose: 'How do you want to read?', forward: 'Next', back: 'Back', step: 'Step', of: 'of', done: level.reading === 'early' ? 'All done. Great job!' : 'You finished this lesson.', close: 'Close', again: 'Start again', closeTo: 'go back to the full page', noVoice: "This device needs an English voice to read the lesson aloud.", install: '', failed: "Reading aloud has stopped. Try again." };
 const exam = await examForLesson(plan.id);
 const takeExam = plan.language === 'fil' ? 'Subukan ang pagsusulit' : level.reading === 'early' ? 'Try the practice exam' : 'Take the practice exam';
-const named = nameCredits(facts, await getContributors());
+const contributors = await getContributors();
+const named = nameCredits(facts, contributors);
+const further = await goFurtherFor(plan.id);
+const furtherNext = further && (await getLessons()).find((l) => l.plan.id === further.facts.next)?.plan;
+if (further && !furtherNext) throw new Error(`The "Go further" of ${plan.id} leads to ${further.facts.next}, which isn't published`);
+const furtherWords = plan.language === 'fil'
+  ? { name: 'Dagdag na hamon', extra: 'Dagdag', minutes: 'minuto', note: 'Para ito sa gustong matuto pa. Higit ito sa aralin ng DepEd. Tungkol lang sa aralin sa itaas ang pagsusulit.', next: 'Susunod na ideya' }
+  : { name: 'Go further', extra: 'Extra', minutes: 'minutes', note: 'This is for anyone who wants more. It goes beyond the DepEd lesson. The practice exam is only about the lesson above.', next: 'Explore the next idea' };
 const address = to(lessonUrl(plan.id));
 const forSearch = [
   workFacts({ kind: 'Lesson', title: plan.title, description: parts.objective, address, minutes: facts.minutes, subject: subject.name, plans: [plan], facts, author: named.author }),
@@ -95,6 +103,7 @@ const forSearch = [
         <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={html('answerKey')} /></details>
         <p class="lesson-done lesson-text">{ui.done}</p>
         {exam && <p class="lesson-done no-print"><a class="btn lesson-exam" href={to(examUrl(exam.id))}>{takeExam}<Icon name="arrow-right" /></a></p>}
+        {further && <p class="lesson-done no-print"><a class="link" id="step-further" href="#go-further">{furtherWords.name}: {further.facts.title}</a></p>}
         {next && <p class="lesson-done no-print"><a class="link" href={to(lessonUrl(next.plan.id))}>{ui.next}: <span lang={next.plan.language}>{next.plan.title}</span></a></p>}
       </section>
       <p id="listen-note" class="no-print mt-6 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
@@ -107,6 +116,18 @@ const forSearch = [
         <button type="button" id="step-done" class="btn" hidden>{ui.close}</button>
       </div>
     </div>
+
+    {further && furtherNext && (
+      <section class="lesson-part lesson-further" id="go-further" lang={plan.language}>
+        <h2 tabindex="-1">{furtherWords.name}: {further.facts.title}</h2>
+        <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-ui"><span class="flag flag-tint">{furtherWords.extra}</span><span>{further.facts.minutes} {furtherWords.minutes}</span></p>
+        <p class="lesson-further-note">{furtherWords.note}</p>
+        <div class="lesson-text" set:html={renderLessonText(further.text, plan.language)} />
+        <details class="answers"><summary>{ui.show}</summary><div class="lesson-text" set:html={renderLessonText(further.answers, plan.language)} /></details>
+        <p class="no-print mt-4"><a class="btn btn-ghost h-auto! py-3 text-body! whitespace-normal!" href={to(lessonUrl(furtherNext.id))}><span>{furtherWords.next}: <span lang={furtherNext.language}>{furtherNext.title}</span> ({getLevel(furtherNext.level).name})</span><Icon name="arrow-right" /></a></p>
+        <p class="mt-4 text-ui text-ink-3" lang={language}>{aiLabel(further, nameCredits(further.facts, contributors).author, language)}</p>
+      </section>
+    )}
 
     <div class="lesson-after">
     {exam && <p class="no-print" lang={plan.language}><a class="btn lesson-exam" href={to(examUrl(exam.id))}>{takeExam}<Icon name="arrow-right" /></a></p>}
