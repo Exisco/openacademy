@@ -38,11 +38,11 @@ concepts:
         choices: ["lateral line", "vent", "scales"]
         answer: "lateral line"
         why: "The lateral line feels movement in the water."
-      - ask: "A fish swims fast, then stops and turns to one side. Which fins do most of the stopping and turning?"
+      - ask: "A fish has hurt the fins just behind its gill covers. What will be hardest for it?"
         level: hard
-        choices: ["pectoral fins", "dorsal fin", "anal fin"]
-        answer: "pectoral fins"
-        why: "The pectoral fins on the sides steer and brake."
+        choices: ["stopping and turning", "pumping blood", "smelling food"]
+        answer: "stopping and turning"
+        why: "Those are the pectoral fins, which turn, stop and steer."
       - ask: "A fish has lost most of its dorsal and anal fins. What will be hardest for it?"
         level: hard
         choices: ["smelling food", "staying steady without rolling", "taking in oxygen"]
@@ -105,7 +105,7 @@ concepts:
         choices: ["The scales get less light.", "The blood gets less oxygen.", "The stomach gets more food."]
         answer: "The blood gets less oxygen."
         why: "Oxygen enters the blood through the gills."
-      - ask: "Which pair of parts **both** help clean the body of waste?"
+      - ask: "In which pair do **both** parts help remove waste from the body?"
         level: hard
         choices: ["kidneys and gills", "backbone and mouth", "scales and eyes"]
         answer: "kidneys and gills"

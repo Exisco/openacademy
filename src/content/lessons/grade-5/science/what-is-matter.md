@@ -159,4 +159,4 @@ Your child can do both activities at a table with an adult close by. Use stones 
 
 In the paper test, the glass must go straight down. If it tilts, air bubbles out and the paper gets wet. That is a good thing to talk about, because it shows the air leaving.
 
-In everyday words, people say "weight" when they mean mass. At this level that is fine: a thing with more mass feels heavier. Don't sniff or burn anything for this lesson. The children are made up.
+In everyday words, people say "weight" when they mean mass. At this level that is fine: a thing with more mass feels heavier. Don't sniff or burn anything for this lesson. Mia and Leo in the examples are not real children.

@@ -48,11 +48,11 @@ concepts:
         choices: ["a cup and its water", "a ball and the air in it", "a radio and its music"]
         answer: "a radio and its music"
         why: "The radio is matter. Its music is sound, which isn't."
-      - ask: "Which question helps you decide if something is matter?"
+      - ask: "A new thing is found on the beach. It weighs 3 kg, and it fills a bucket. Is it matter?"
         level: hard
-        choices: ["Can it be weighed, and does it fill some space?", "Is it bright, and is it pretty?", "Is it old, and is it useful?"]
-        answer: "Can it be weighed, and does it fill some space?"
-        why: "Weighing shows mass, and filling space is the other part."
+        choices: ["Yes, because it has mass and takes up space.", "No, because nobody knows its name.", "Nobody can tell without knowing its color."]
+        answer: "Yes, because it has mass and takes up space."
+        why: "Weighing shows mass, and filling the bucket shows that it takes up space."
       - ask: "A scale shows 0 before and after a flashlight shines on it. What does this show about light?"
         level: hard
         choices: ["It is heavier than the scale.", "It takes up the space of the scale.", "It has no mass that the scale can measure."]

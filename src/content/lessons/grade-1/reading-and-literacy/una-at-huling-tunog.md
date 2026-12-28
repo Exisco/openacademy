@@ -20,7 +20,7 @@ Kaya mo nang sabihin ang unang tunog ng ilang salita. Ano ang unang tunog ng **m
 
 Parang tren ang salita. May **unahan** at may **dulo**.
 
-Maglatag ng tatlong tansan: isa para sa unahan, isa para sa gitna, at isa para sa dulo. Dahan-dahang sabihin: **itim**.
+Magpatulong sa nakatatanda sa pagpili ng tatlong malinis na tansan na walang matalim na gilid. Huwag itong isubo. Ilatag ang mga ito: isa para sa unahan, isa para sa gitna, at isa para sa dulo. Dahan-dahang sabihin: **itim**.
 
 - Hawakan ang unang tansan. Ano ang una mong narinig? **/i/**
 - Laktawan muna ang tansan sa gitna. Una at huling tunog lang ang hahanapin natin.

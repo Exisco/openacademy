@@ -18,7 +18,7 @@ Kaya mo nang sabihin ang gusto mo at ang nararamdaman mo. Ngayon, sasabihin mo i
 
 ## Explanation
 
-Hindi pa marunong magsulat nang mahaba si Aya. Pero may ginawa siyang papel tungkol sa sarili niya.
+Hindi pa marunong magsulat nang mahaba si Aya. Pero gumuhit siya sa papel ng tungkol sa sarili niya.
 
 ```picture
 count fish 1
@@ -30,7 +30,7 @@ Puwede mong sabihin ang nasa isip mo sa pamamagitan ng **guhit** at **simbolo**.
 
 **1. Guhit**
 
-Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola. Puwede ring iguhit ang kaya mong gawin. Kaya ni Aya na magwalis, kaya iginuhit niya ang sarili niya na may hawak na walis.
+Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola. Puwede ring iguhit ang kaya mong gawin. Marunong magwalis si Aya. Iginuhit niya ang sarili niya na may hawak na walis.
 
 ```picture
 count ball 1

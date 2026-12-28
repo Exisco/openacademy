@@ -77,7 +77,7 @@ Yumuko ang lalaki bilang pagbati. Ngumiti ang babae.
 day: house 22, man 50, woman 68, child 86
 Magkasama silang nagtayo ng bahay at nagtanim. Nagkaroon sila ng maraming anak, at nanirahan ang mga ito sa iba't ibang pulo.
 
-Doon daw nagmula ang mga tao.
+Kina Malakas at Maganda raw nagmula ang mga tao.
 ```
 
 **Ano ang gustong sabihin ng mito?**

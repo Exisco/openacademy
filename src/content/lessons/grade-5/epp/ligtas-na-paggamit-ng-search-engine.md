@@ -152,7 +152,7 @@ Gawa ng iba ang talata. Dapat ay **isinulat ni Jun ang sagot sa sariling salita 
 
 Matututuhan ang lahat ng ito gamit lang ang papel. Kung may internet kayo, umupo sa tabi ng bata at magkasama kayong maghanap. Kung susubok kayo ng AI, ikaw ang gagamit at pag-usapan ninyo ang sagot.
 
-I-on ang **SafeSearch** o katulad na setting ng search engine. Sinasala nito ang maraming malaswang resulta, pero hindi lahat. Kaya mahalaga pa ring may kasama ang bata.
+Buksan ang Settings ng search engine, hanapin ang **SafeSearch** o katulad nito, at i-on ito. Kung hindi mo ito makita, magpatulong sa guro o sa kakilalang sanay sa internet. Sinasala nito ang maraming malaswang resulta, pero hindi lahat. Kaya mahalaga pa ring may kasama ang bata.
 
 Kung may makita ang bata na nakakatakot o hindi pambata, pasalamatan siya sa pagsasabi at huwag pagalitan. Kung may nanghihingi sa kaniya ng larawan o impormasyon, itabi ang ebidensiya at i-report ito sa barangay o pulisya.
 

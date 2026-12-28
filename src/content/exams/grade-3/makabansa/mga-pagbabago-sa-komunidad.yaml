@@ -55,8 +55,8 @@ concepts:
         why: "Nakita ng lola ang lugar noon."
       - ask: "Aling pangungusap ang nagsasabi kung ano ang daan **noon** at kung ano na ito **ngayon**?"
         level: hard
-        choices: ["Mahaba ang daan.", "Malinis ang daan.", "Dating sapa ang daan. Sementado na ito."]
-        answer: "Dating sapa ang daan. Sementado na ito."
+        choices: ["Mahaba ang daan.", "Malinis ang daan.", "Dating lupa ang daan. Sementado na ito."]
+        answer: "Dating lupa ang daan. Sementado na ito."
         why: "Sinasabi nito ang dati at ang kasalukuyan."
   - name: "Bakit nagbago?"
     questions:

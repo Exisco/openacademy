@@ -48,7 +48,7 @@ concepts:
         choices: ["Naglakad ang oras nang dahan-dahan.", "Pagong si Ben kapag umaga.", "Naglakad si Ben patungo sa paaralan."]
         answer: "Naglakad si Ben patungo sa paaralan."
         why: "Tao si Ben, at literal ang paglalakad niya."
-      - ask: "Alin ang **pagwawangis** na may kaparehong ibig sabihin ng \"Napakabilis tumakbo ni Ana\"?"
+      - ask: "Alin ang **pagwawangis** na kapareho ng kahulugan ng \"Napakabilis tumakbo ni Ana\"?"
         level: hard
         choices: ["Parang kidlat si Ana sa takbuhan.", "Kidlat si Ana sa takbuhan.", "Bato si Ana sa takbuhan."]
         answer: "Kidlat si Ana sa takbuhan."
@@ -154,9 +154,9 @@ concepts:
         why: "Ang ngiti ay tanda ng saya at pagtanggap."
       - ask: "Aling pagsasatao ang bagay sa **napakalakas** na hangin?"
         level: hard
-        choices: ["Humaplos ang hangin sa aking pisngi.", "Humiyaw ang hangin buong gabi.", "Humuni ang hangin sa mga dahon."]
+        choices: ["Humaplos ang hangin sa aking pisngi.", "Humiyaw ang hangin buong gabi.", "Umawit nang mahina ang hangin sa mga dahon."]
         answer: "Humiyaw ang hangin buong gabi."
-        why: "Malakas ang hiyaw. Banayad ang huni at haplos."
+        why: "Malakas ang hiyaw. Banayad ang haplos at ang mahinang pag-awit."
       - ask: "\"Nalungkot ang plasa pagkatapos ng pista.\" Ano ang ibig sabihin nito?"
         level: hard
         choices: ["Mas marami nang tao rito.", "Umulan sa plasa.", "Umuwi na ang mga tao, at tumahimik na ito."]

@@ -167,11 +167,11 @@ concepts:
         choices: ["tubig", "gatas", "tubig at gatas"]
         answer: "tubig"
         why: "May puso ang tubig. May ekis ang gatas."
-      - ask: "Gumuhit si Ben ng tatlong tuldok sa ilalim ng ulap. Ano ang malamang na ibig sabihin nito?"
+      - ask: "Gumuhit si Ben ng umiikot na guhit sa tabi ng saranggola. Ano ang malamang na ibig sabihin nito?"
         level: hard
-        choices: ["gabi na", "mainit ang araw", "umuulan"]
-        answer: "umuulan"
-        why: "Parang patak ng ulan ang mga tuldok sa ilalim ng ulap."
+        choices: ["inaantok ako", "gabi na", "mahangin"]
+        answer: "mahangin"
+        why: "Umiikot na guhit ang puwedeng tanda ng hangin, at hangin ang nagpapalipad ng saranggola."
       - ask: "Gumawa si Aya ng sariling simbolo. Hindi ito maintindihan ni Omar. Ano ang magandang gawin ni Aya?"
         level: hard
         choices: ["sabihin kung ano ang ibig sabihin nito", "magalit kay Omar", "itago ang papel"]

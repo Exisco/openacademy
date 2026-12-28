@@ -37,13 +37,13 @@ Find the cap for Kuya Jun's bus. In the 12-hour way, it is the second 8. In the 
 
 ### 2. Draw it
 
-Draw a bar for one day. The 12-hour clock cuts the day into two parts.
+Use your ruler to draw a bar 12 cm long for one day. Each half centimeter is one hour. The 12-hour clock cuts the day into two parts.
 
 ```picture
 bar 12 12 = 24
 ```
 
-The first 12 hours are **a.m.**, from midnight until just before noon. The next 12 hours are **p.m.**, from noon until just before midnight. Mark Kuya Jun's bus in the p.m. part of your bar.
+The first 12 hours are **a.m.**, from midnight until just before noon. The next 12 hours are **p.m.**, from noon until just before midnight. Kuya Jun's bus is 8 hours after noon, so mark it 4 cm after the middle line. Write 8:00 p.m. above the mark and 20:00 below it.
 
 The 24-hour clock doesn't cut the day. It counts from 0 to 23 along the whole bar.
 

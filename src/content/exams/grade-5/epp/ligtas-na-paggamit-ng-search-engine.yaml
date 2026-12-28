@@ -17,7 +17,7 @@ concepts:
         level: easy
         choices: ["lihim na password", "pangalan ng computer", "mahalagang salita tungkol sa hinahanap"]
         answer: "mahalagang salita tungkol sa hinahanap"
-        why: "Ito ang tina-type sa search box para makita ang impormasyon."
+        why: "Ito ang itina-type sa search box para makita ang impormasyon."
       - ask: "Gustong malaman ni Mia kung paano magtanim ng pechay. Alin ang pinakamalinaw na keyword?"
         level: easy
         choices: ["paano magtanim ng pechay", "gulay", "berde"]
@@ -38,7 +38,7 @@ concepts:
         choices: ["pinakatamang sagot", "gawa ng guro", "bayad na patalastas"]
         answer: "bayad na patalastas"
         why: "May nagbayad para lumabas ito."
-      - ask: "Naghanap si Omar ng \"Rizal\". Lumabas ang lalawigan, ang bayani at isang parke. Gusto niyang malaman ang kabataan ng bayani. Ano ang idadagdag niya?"
+      - ask: "Naghanap si Omar ng \"Rizal\". Lumabas ang lalawigan, ang bayani at isang parke. Gusto niyang malaman ang tungkol sa pagkabata ng bayani. Ano ang idadagdag niya?"
         level: hard
         choices: ["magandang parke", "José Rizal noong bata", "Rizal Rizal"]
         answer: "José Rizal noong bata"

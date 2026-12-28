@@ -14,7 +14,7 @@ Use suffixes to turn words into verbs, and tell if the new verb has its literal 
 
 ## Prior knowledge
 
-A **verb** is an action word, such as *cook* or *open*. A word's **literal** meaning is the exact one in a dictionary. Its **implied** meaning is what it suggests.
+A **verb** is an action word, such as *cook* or *open*. A word's **literal** meaning is its basic, exact meaning. Its **implied** meaning is what it suggests.
 
 ## Explanation
 
@@ -76,7 +76,7 @@ Drop the y. Add -ize.
 
 **What does *purify* mean?**
 
-"Boil the water to **purify** it."
+"The town uses a filter and chlorine to **purify** the water."
 
 Take away -ify. You see *pur(e)*. Pure means "clean, with nothing harmful mixed in".
 

@@ -160,7 +160,7 @@ concepts:
         choices: ["50 pesos and 100 pesos", "20 pesos and 50 pesos", "20 pesos and 100 pesos"]
         answer: "20 pesos and 50 pesos"
         why: "The orange one is 20. The red one is 50."
-      - ask: "Which group has **only** money that comes as bills?"
+      - ask: "Which two are **both** bills?"
         level: hard
         choices: ["₱1 and ₱100", "₱50 and ₱100", "₱5 and ₱50"]
         answer: "₱50 and ₱100"

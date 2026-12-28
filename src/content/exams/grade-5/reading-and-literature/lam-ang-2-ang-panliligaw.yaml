@@ -119,7 +119,7 @@ concepts:
         why: "Nagkakaproblema kapag hindi magkatugma ang gusto nila."
       - ask: "Bakit magkasalungat ang gusto nina Lam-ang at Sumarang?"
         level: easy
-        choices: ["Iisang dalaga ang nililigawan nila.", "Pareho silang ayaw maglakbay.", "Iisa ang kanilang ina."]
+        choices: ["Iisang dalaga ang nililigawan nila.", "Pareho nilang ayaw maglakbay.", "Iisa ang kanilang ina."]
         answer: "Iisang dalaga ang nililigawan nila."
         why: "Parehong si Ines ang gusto nila."
       - ask: "Aling pahayag ang nagpapakita ng **pag-aalala**?"
@@ -137,9 +137,9 @@ concepts:
         choices: ["Pinahahaba nito ang pangalan ng tauhan.", "Binabago nito ang wakas.", "Ipinakikita nito na galing sa kuwento ang sagot."]
         answer: "Ipinakikita nito na galing sa kuwento ang sagot."
         why: "Nasa sinabi at ginawa ng tauhan ang patunay."
-      - ask: "Gusto ni Tatay na magpahinga. Gusto ni Bunso na maglaro ng tambol. Ano ang tunggalian?"
+      - ask: "Gusto ni Tatay na magpahinga. Gusto ni Bunso na tumugtog ng tambol. Ano ang tunggalian?"
         level: hard
-        choices: ["Kailangan ng isa ang katahimikan, at gagawa ng ingay ang isa.", "Pareho silang gustong matulog.", "Pareho silang mahilig sa tambol."]
+        choices: ["Kailangan ng isa ang katahimikan, at gagawa ng ingay ang isa.", "Pareho nilang gustong matulog.", "Pareho silang mahilig sa tambol."]
         answer: "Kailangan ng isa ang katahimikan, at gagawa ng ingay ang isa."
         why: "Hindi puwedeng sabay na mangyari ang gusto nila."
       - ask: "Alin ang mabuting paraan para malutas ang tunggalian nina Lam-ang at Sumarang nang walang laban?"

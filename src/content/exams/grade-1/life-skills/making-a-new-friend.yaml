@@ -112,7 +112,7 @@ concepts:
         why: "She asks nicely, and she doesn't pretend."
   - name: "Same and different"
     questions:
-      - ask: "Tala likes balls. Sitti likes to draw. Can they be friends?"
+      - ask: "Tala likes to play ball. Sitti likes to draw. Can they be friends?"
         level: easy
         choices: ["No, never.", "Yes.", "Only if Sitti stops drawing."]
         answer: "Yes."
@@ -127,10 +127,10 @@ concepts:
         choices: ["how they look", "telling each other the truth", "being kind to each other"]
         answer: "how they look"
         why: "Friends may look different. Kindness and truth are for all friends."
-      - ask: "You and Omar both like mangoes. Is this the same or different about you?"
+      - ask: "You and Omar both like mangoes. Do you like the same thing or different things?"
         level: easy
-        choices: ["I can't tell", "different", "the same"]
-        answer: "the same"
+        choices: ["I can't tell", "different things", "the same thing"]
+        answer: "the same thing"
         why: "You both like it, so it is the same."
       - ask: "Who can be a friend?"
         level: easy
