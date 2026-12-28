@@ -28,7 +28,7 @@ concepts:
         choices: ["sinunog ito", "tinuka ito", "itinanim ito"]
         answer: "tinuka ito"
         why: "Tinuka ito ng ibon hanggang mabiyak."
-      - ask: "Sino ang mga lumabas sa kawayan?"
+      - ask: "Sino-sino ang lumabas sa kawayan?"
         level: easy
         choices: ["ang langit at ang dagat", "sina Malakas at Maganda", "dalawang ibon"]
         answer: "sina Malakas at Maganda"
@@ -43,11 +43,11 @@ concepts:
         choices: ["para makakuha ng isda", "para maging magkaibigan ang dalawa", "para mag-away ang dalawa at magkaroon ng lupa"]
         answer: "para mag-away ang dalawa at magkaroon ng lupa"
         why: "Gusto ng ibon ng madadapuan, kaya pinag-away niya ang dalawa."
-      - ask: "Paano nakatulong ang ibon kina Malakas at Maganda?"
+      - ask: "Kung hindi nag-away ang langit at dagat, ano ang malamang na wala sa mito?"
         level: hard
-        choices: ["Nakalabas sila dahil sa pagtuka niya.", "Dinala niya sila sa langit.", "Tinuruan niya silang lumangoy."]
-        answer: "Nakalabas sila dahil sa pagtuka niya."
-        why: "Nasa loob sila ng kawayan, at nabiyak ito sa lakas ng tuka."
+        choices: ["ang mga pulo", "ang ibon", "ang langit"]
+        answer: "ang mga pulo"
+        why: "Dahil sa away, naghulog ang langit ng mga bato at lupa. Ang mga ito ang naging pulo."
       - ask: "Kung hindi napagod ang ibon, aling pangyayari ang maaaring hindi natuloy?"
         level: hard
         choices: ["ang paglipad niya", "ang pag-aaway ng langit at dagat", "ang pagkakaroon ng langit"]

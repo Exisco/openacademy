@@ -48,21 +48,21 @@ concepts:
         choices: ["\"Ang Walong Planeta: Gabay sa Agham\"", "\"Planeta Karaoke, Bukas Gabi-gabi\"", "\"Sponsored: Bumili ng Laruang Planeta\""]
         answer: "\"Ang Walong Planeta: Gabay sa Agham\""
         why: "Tungkol ito sa paksa, at hindi ito nagbebenta."
-      - ask: "Walang lumabas na bagay na resulta kay Lea. Ano ang mabuting **susunod** na hakbang?"
+      - ask: "Walang lumabas na resultang tugma sa hinahanap ni Lea. Ano ang mabuting **susunod** na hakbang?"
         level: hard
         choices: ["Buksan ang lahat ng patalastas.", "Baguhin ang keyword at gawing mas tiyak.", "I-type ang kaniyang tirahan."]
         answer: "Baguhin ang keyword at gawing mas tiyak."
-        why: "Mas mahusay na keyword ang nagbibigay ng mas bagay na resulta."
-      - ask: "Alin ang makatutulong para malaman kung **kaninong** website ang isang resulta?"
+        why: "Mas mahusay na keyword ang nagbibigay ng mas tugmang resulta."
+      - ask: "May parehong pamagat ang dalawang resulta. Isa lang ang galing sa pamahalaan. Ano ang titingnan mo para malaman kung alin?"
         level: hard
-        choices: ["ang address nito", "ang kulay ng letra", "ang puwesto nito sa pahina"]
-        answer: "ang address nito"
-        why: "Makikita sa address ang pangalan ng website, tulad ng nagtatapos sa .gov.ph."
+        choices: ["ang address ng bawat isa", "ang haba ng pamagat", "ang puwesto nito sa pahina"]
+        answer: "ang address ng bawat isa"
+        why: "Nasa address ang pangalan ng website, at .gov.ph ang dulo ng sa pamahalaan ng Pilipinas."
       - ask: "Una sa listahan ang isang resulta. Tiyak bang ito ang pinakamabuting sagot?"
         level: hard
         choices: ["Oo, lalo na kung may nakasulat na Ad.", "Hindi. Basahin muna ang pamagat, address at paglalarawan.", "Oo. Laging tama ang una."]
         answer: "Hindi. Basahin muna ang pamagat, address at paglalarawan."
-        why: "Puwedeng patalastas o hindi bagay ang nasa unahan."
+        why: "Puwedeng patalastas o hindi tugma sa hinahanap ang nasa unahan."
   - name: "Suriin ang impormasyon"
     questions:
       - ask: "Totoo ba ang lahat ng nasa internet?"

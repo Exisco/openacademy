@@ -33,11 +33,11 @@ concepts:
         choices: ["Naiba ang isang bagay sa dati.", "Pareho pa rin ang lahat.", "Nawala ang buong komunidad."]
         answer: "Naiba ang isang bagay sa dati."
         why: "Nagbago ito kung iba na ito kaysa dati."
-      - ask: "\"Lumang simbahan, bagong tulay, pista tuwing Mayo.\" Alin dito ang **pagbabago** sa komunidad?"
+      - ask: "Noong 2010, may palengke at paaralan sa bayan. Ngayon, may palengke, paaralan at ospital. Alin ang **pagbabago**?"
         level: hard
-        choices: ["bagong tulay", "pista tuwing Mayo", "lumang simbahan"]
-        answer: "bagong tulay"
-        why: "Nananatili ang simbahan at pista. Wala noon ang tulay."
+        choices: ["Nagkaroon ng ospital.", "Nawala ang palengke.", "Nagkaroon ng paaralan."]
+        answer: "Nagkaroon ng ospital."
+        why: "Ihambing ang dalawang listahan. Ospital lang ang wala noon."
       - ask: "Alin ang tamang pagkakasunod mula **noon** hanggang **ngayon**?"
         level: hard
         choices: ["jeep, kalesa, naglalakad", "naglalakad, kalesa, jeep", "kalesa, jeep, naglalakad"]
@@ -102,9 +102,9 @@ concepts:
         why: "Mas ligtas sa baha ang mataas na lugar."
       - ask: "Alin ang **dahilan** at hindi epekto? Pagbabago: *Nagtayo ng mas malaking health center.*"
         level: hard
-        choices: ["Dumami ang mga taong nagpapagamot.", "Hindi na siksikan ang mga pasyente.", "Mas mabilis nang nagagamot ang mga tao."]
-        answer: "Dumami ang mga taong nagpapagamot."
-        why: "Dumami muna ang nagpapagamot, kaya nagtayo ng mas malaki."
+        choices: ["Siksikan ang mga pasyente sa dating health center.", "Mas maikli na ang pila.", "Mas mabilis nang nagagamot ang mga tao."]
+        answer: "Siksikan ang mga pasyente sa dating health center."
+        why: "Siksikan muna sa dating health center, kaya nagtayo ng mas malaki."
       - ask: "Alin ang may tamang gamit ng **dahil**?"
         level: hard
         choices: ["Nagtayo ng tulay dahil mahirap tumawid sa ilog.", "Mahirap tumawid sa ilog dahil nagtayo ng tulay.", "Nagtayo ng ilog dahil may tulay."]
@@ -117,7 +117,7 @@ concepts:
         choices: ["Mas malayo na ang paaralan.", "Mas maputik ang daan.", "Mas mabilis ang biyahe."]
         answer: "Mas mabilis ang biyahe."
         why: "Mas madaling dumaan ang mga sasakyan."
-      - ask: "Dumami ang tao sa barangay. Ano ang **kailangang ingatan**?"
+      - ask: "Dumami ang tao sa barangay. Alin ang **problemang dapat bantayan**?"
         level: easy
         choices: ["mas maraming kaibigan", "mas maraming basura", "mas maraming kalaro"]
         answer: "mas maraming basura"
@@ -139,18 +139,18 @@ concepts:
         why: "Halimbawa: \"Sementado ang daan, kaya mabilis ang biyahe.\""
       - ask: "May bagong pamilihan. May trabaho na ang ilan, pero marami ring sasakyan at ingay. Ano ang masasabi sa epekto?"
         level: hard
-        choices: ["May nakatutulong, at may kailangang ingatan.", "Puro mabuti.", "Walang epekto."]
-        answer: "May nakatutulong, at may kailangang ingatan."
+        choices: ["May nakatutulong, at may dapat bantayan.", "Puro mabuti.", "Walang epekto."]
+        answer: "May nakatutulong, at may dapat bantayan."
         why: "Mabuti ang trabaho. Kailangang ayusin ang trapiko at ingay."
-      - ask: "Naging subdibisyon ang palayan. Ano ang maaaring mangyari sa bigas ng komunidad?"
+      - ask: "Naging subdibisyon ang palayan. Ano ang maaaring mangyari sa ani ng palay ng komunidad?"
         level: hard
         choices: ["Mas marami ang aanihin doon.", "Mas kaunti ang aanihin doon.", "Walang magbabago sa ani."]
         answer: "Mas kaunti ang aanihin doon."
         why: "Wala nang tatamnan ng palay sa lugar na iyon."
       - ask: "Dumami ang basura dahil sa pamilihan. Aling gawain ang **pinakamabuting tugon**?"
         level: hard
-        choices: ["itapon sa ilog ang basura", "isara ang paaralan", "paghiwa-hiwalayin at ayusin ang tapunan ng basura"]
-        answer: "paghiwa-hiwalayin at ayusin ang tapunan ng basura"
+        choices: ["itapon sa ilog ang basura", "isara ang paaralan", "paghiwa-hiwalayin ang basura at ayusin ang tapunan"]
+        answer: "paghiwa-hiwalayin ang basura at ayusin ang tapunan"
         why: "Nalulutas nito ang problema nang hindi sinisira ang ilog."
       - ask: "Alin ang kumpletong paliwanag, may pagbabago, dahilan **at** epekto?"
         level: hard

@@ -1,6 +1,6 @@
 ---
 plan: coins-and-bills
-minutes: 25
+minutes: 30
 materials: "Paper, scissors and crayons; real coins if you have them"
 author: mulat
 aiUse: drafted
@@ -24,7 +24,7 @@ Lena goes to the market with Lola. Lola opens her purse. She has coins and bills
 
 ### 1. Do it
 
-Let's make play money. Ask a grown-up to help you cut.
+Let's make play money like the money in Lola's purse. Ask a grown-up to help you cut.
 
 1. Cut 4 small circles. Write **1**, **5**, **10** and **20** on them. These are your coins.
 2. Cut 3 rectangles of the same size. Write **20**, **50** and **100** on them. These are your bills.
@@ -33,7 +33,7 @@ Let's make play money. Ask a grown-up to help you cut.
 
 ### 2. Draw it
 
-Here are the coins. Say each one: 1 peso, 5 pesos, 10 pesos, 20 pesos.
+Here are the coins in Lola's purse. Say each one: 1 peso, 5 pesos, 10 pesos, 20 pesos.
 
 ```picture
 coins 1 5 10 20
@@ -53,7 +53,7 @@ Now draw them on paper too.
 
 ### 3. Write it
 
-This is the peso sign: **₱**. It is a P with two lines. Write it **before** the number.
+Lena writes how much each one is. This is the peso sign: **₱**. It is a P with two lines. Write it **before** the number.
 
 | We say | We write |
 | --- | --- |
@@ -179,7 +179,7 @@ If every answer is right, go on to the next lesson. If one is different, sort yo
 
 ## Note for the parent or facilitator
 
-**Plan for two days, about 25 minutes each day.** On day 1, make the play money and learn the coins. On day 2, learn the bills and the peso sign. Read the lesson aloud with your child.
+**Plan for two days, about 15 minutes each day.** On day 1, make the play money and learn the coins. On day 2, learn the bills and the peso sign. Read the lesson aloud with your child.
 
 If you have real coins, let your child look at them and find the numbers. Old and new ones may look different. Many newer ₱5 coins have nine sides, and newer ₱50 and ₱100 bills show an animal or a bird in front, not a person. That is why the lesson says to look for the number.
 

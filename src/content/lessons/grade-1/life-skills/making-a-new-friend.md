@@ -62,7 +62,9 @@ Friends may look different. They may speak another language, pray in another way
 
 It is all right. Say, "Okay! Maybe next time." You can ask another child.
 
-**Be safe.** Make friends with children at school or near home when your grown-up knows about it. If a big person you don't know asks you to be friends, asks you to go somewhere, or asks you to keep a secret, go to a grown-up you trust and tell them.
+**Be safe.** Make friends with children at school or near home when your grown-up knows about it. If a big person you don't know asks you to be friends or to go somewhere, go to a grown-up you trust and tell them. If any big person, even one you know, asks you to keep a secret, tell a grown-up you trust.
+
+**If someone teases you or a friend,** say, "Please stop." If they don't stop, tell your teacher or a grown-up you trust.
 
 ## Worked examples
 
@@ -74,7 +76,7 @@ Smile. Say, **"Hello! I am Ben. What is your name?"**
 
 ### Example 2
 
-**Her name is Sitti. How do you call her?**
+**Her name is Sitti. What do you call her?**
 
 Use her name. Say, **"Good morning, Sitti!"**
 
@@ -120,7 +122,7 @@ Try these with someone at home. Take turns.
 
 1. Name two ways to make a friend.
 2. Can you be friends with someone who likes other things?
-3. Draw you and a friend. Show something that you do together.
+3. Draw yourself and a friend. Show something that you do together.
 
 ## Answer key
 

@@ -131,6 +131,11 @@ Write *literal* or *implied*.
 7. "The cook used a stone to **sharpen** the knife."
 8. "Puzzles **sharpen** your mind."
 
+Write two sentences with *brighten*.
+
+9. Use its literal meaning.
+10. Use its implied meaning.
+
 ## Self-check
 
 1. What do most verb-forming suffixes mean?
@@ -149,6 +154,8 @@ Write *literal* or *implied*.
 6. make beautiful
 7. Literal
 8. Implied. The puzzles make you think better.
+9. Example: The lamp will brighten the room.
+10. Example: Your song will brighten her day.
 
 **Check yourself**
 

@@ -68,7 +68,7 @@ concepts:
           coins 20 5 10 1
           ```
 
-          Which coin is **not** here?
+          Which money is **not** here?
         level: hard
         choices: ["50 pesos", "20 pesos", "5 pesos"]
         answer: "50 pesos"
@@ -160,11 +160,11 @@ concepts:
         choices: ["1", "2", "3"]
         answer: "2"
         why: "The first and the last bills are 50 pesos."
-      - ask: "Which money can be a coin **or** a bill?"
+      - ask: "Lena has a ₱20 coin. Lola has a ₱20 bill. Who has **more** money?"
         level: hard
-        choices: ["5 pesos", "20 pesos", "100 pesos"]
-        answer: "20 pesos"
-        why: "There is a 20-peso coin and a 20-peso bill."
+        choices: ["Lena", "They have the same.", "Lola"]
+        answer: "They have the same."
+        why: "Both are 20 pesos. There is a 20-peso coin and a 20-peso bill."
       - ask: "Nanay has an orange bill and a red bill. Which bills does she have?"
         level: hard
         choices: ["50 pesos and 100 pesos", "20 pesos and 50 pesos", "20 pesos and 100 pesos"]

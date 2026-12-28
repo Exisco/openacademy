@@ -1,6 +1,6 @@
 ---
 plan: ako-sa-guhit-at-simbolo
-minutes: 20
+minutes: 30
 materials: "Papel at krayola o lapis"
 author: mulat
 aiUse: drafted

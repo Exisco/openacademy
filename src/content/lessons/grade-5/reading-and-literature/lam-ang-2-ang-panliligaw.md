@@ -18,7 +18,7 @@ Sa unang bahagi, nakilala natin si Lam-ang. Nakapagsalita siya pagkasilang, mala
 
 ## Explanation
 
-Noong unang panahon, **nanliligaw** ang isang binata para ipakita sa babae at sa pamilya nito na tapat ang kaniyang pag-ibig. Dumadalaw siya, tumutulong at nakikiusap. Ang babae ang pumipili kung tatanggapin siya.
+Noong unang panahon, **nanliligaw** ang isang binata para ipakita sa babae at sa pamilya nito na tapat ang kaniyang pag-ibig. Dumadalaw siya, tumutulong at nakikiusap. Sa kuwentong ito, tinatanong ang babae kung gusto niya ang binata, at hinihingi rin ang pahintulot ng kaniyang mga magulang.
 
 Binata na si Lam-ang sa bahaging ito.
 
@@ -69,7 +69,7 @@ home: man 30, woman 55, old-woman 80
 
 "Kung gayon," sabi ng kaniyang ina, "ipakita mo, Lam-ang, na kaya mong mag-alaga ng pamilya. Magdala ka ng handog na kasinghalaga ng aming mga ari-arian."
 ---
-sea: gold-ship 50 6
+sea: gold-ship 28 6, gold-ship 78 6 small
 Umuwi si Lam-ang at naghanda. Pagbalik niya, may dala siyang dalawang barkong puno ng ginto! Kasama niya si Namongan at ang buong bayan ng Nalbuan.
 ---
 day: woman 38, man 58, heart 48 52, rooster 15, dog 84
@@ -86,6 +86,8 @@ May **gusto** ang bawat tauhan. Ito ang dahilan ng kaniyang mga ginagawa. Para m
 2. Ano ang **ginawa** niya?
 3. **Bakit** kaya? Ano ang inaasahan niyang mangyari?
 
+Ang **patunay** ay ang sinabi o ginawa ng tauhan sa kuwento na nagpapakitang tama ang sagot mo.
+
 | Tauhan | Gusto niya | Patunay |
 | --- | --- | --- |
 | Lam-ang | mapangasawa si Ines | Naglakbay siya kahit pinigilan siya. |
@@ -93,7 +95,7 @@ May **gusto** ang bawat tauhan. Ito ang dahilan ng kaniyang mga ginagawa. Para m
 | Sumarang | mawala ang karibal | "Umuwi ka na!" |
 | Mga magulang ni Ines | matiyak na maaalagaan ang anak | Humingi sila ng handog. |
 
-Kapag **magkaiba** ang gusto ng dalawang tauhan, nagkakaroon ng **tunggalian**, o problema sa kuwento. Gusto ni Lam-ang na tumuloy. Gusto ni Sumarang na umuwi siya. Kaya sila naglaban.
+Kapag **magkasalungat** ang gusto ng dalawang tauhan, o hindi puwedeng sabay na mangyari, nagkakaroon ng **tunggalian**, o problema sa kuwento. Gusto ni Lam-ang na tumuloy. Gusto ni Sumarang na umuwi siya. Kaya sila naglaban.
 
 ## Worked examples
 
@@ -101,7 +103,7 @@ Kapag **magkaiba** ang gusto ng dalawang tauhan, nagkakaroon ng **tunggalian**, 
 
 **Ano ang gusto ng tandang at ng aso?**
 
-Nagpatumba ang tandang ng kubo, at itinayo ito ng aso. Dahil doon, napansin si Lam-ang.
+Pinatumba ng tandang ang kubo, at itinayo itong muli ng aso. Dahil doon, napansin si Lam-ang.
 
 Gusto nilang **tulungan si Lam-ang**.
 
@@ -117,7 +119,7 @@ Gusto niyang **iligtas sa lungkot ang anak**. Mahal niya ito.
 
 **Nagbago ba ang gusto ni Ines?**
 
-- Sa simula, nasa loob siya ng bahay. Hindi niya pinapansin ang mga manliligaw.
+- Sa simula, nasa loob siya ng bahay. Hindi pa niya kilala si Lam-ang.
 - Pagkatapos ng tilaok at tahol, sinabi niya: "Gusto ko po siyang makilala."
 
 **Oo.** Naging interesado siya kay Lam-ang.
@@ -176,8 +178,8 @@ Mas tama ito: "**Gusto nilang matiyak na magiging maayos ang buhay ni Ines.**"
 
 Nasa araling ito ang buong ikalawang bahagi, kaya hindi kailangan ng ibang libro. Basahin ito nang malakas. Hayaang ang bata ang tumilaok at tumahol!
 
-Pag-ibig at kasal ang paksa, pero para sa matatanda ang mga ito. Puwedeng pag-usapan na sa panahon ngayon, matanda na dapat ang ikakasal, malaya silang pumili, at hindi nasusukat sa ginto ang pagmamahal.
+Pag-ibig at kasal ang paksa, pero para sa matatanda ang mga ito. Puwedeng pag-usapan na sa panahon ngayon, nasa hustong gulang na dapat ang ikakasal, malaya silang pumili, at hindi nasusukat sa ginto ang pagmamahal.
 
-Naglaban sina Lam-ang at Sumarang sa kuwento. Itanong: "Paano sana nila naayos ito nang hindi nag-aaway?" Kaugaliang lumang panliligaw ang pagbibigay ng handog, na tinatawag ding bigay-kaya.
+Naglaban sina Lam-ang at Sumarang sa kuwento. Itanong: "Paano sana nila naayos ito nang hindi nag-aaway?" Kaugalian sa panliligaw noon ang pagbibigay ng handog, na tinatawag ding bigay-kaya.
 
 Maraming bersiyon ang epiko, at magkakaiba ang baybay ng mga pangalan. May isa pang babaeng nakilala si Lam-ang sa daan sa ilang bersiyon. Hindi namin siya isinama. Bagong salaysay namin ito. Kathang-isip si Jun.

@@ -33,11 +33,11 @@ concepts:
         choices: ["A", "H", "J"]
         answer: "H"
         why: "H is \"aych\"."
-      - ask: "What does the name of the letter **G** sound like?"
+      - ask: "What is the name of the first letter in **game**?"
         level: hard
         choices: ["\"jee\"", "\"jay\"", "\"guh\""]
         answer: "\"jee\""
-        why: "G is \"jee\". Its sound can be \"guh\", but that isn't its name."
+        why: "Game starts with g, and its name is \"jee\". \"Guh\" is its sound."
       - ask: "Which letter name ends with **\"ee\"**?"
         level: hard
         choices: ["K", "F", "V"]
@@ -95,11 +95,11 @@ concepts:
         choices: ["p", "q", "b"]
         answer: "p"
         why: "The letter p has its stick down and its round part on the right."
-      - ask: "Which pair is the **same** letter, big and small?"
+      - ask: "Which word is **BED** in small letters?"
         level: hard
-        choices: ["D and d", "B and d", "P and q"]
-        answer: "D and d"
-        why: "D and d are both \"dee\"."
+        choices: ["bed", "deb", "ped"]
+        answer: "bed"
+        why: "B is b, E is e, and D is d."
       - ask: "Which pair is **not** the same letter?"
         level: hard
         choices: ["E and e", "L and l", "N and m"]

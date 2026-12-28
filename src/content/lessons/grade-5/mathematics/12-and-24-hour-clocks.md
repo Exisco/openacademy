@@ -33,6 +33,8 @@ Put 24 bottle caps in one long row. Each cap is one hour of the day. The first c
 1. **The 12-hour way.** Point to the caps and count the hours: 12, 1, 2, 3, up to 11. You have used 12 caps, and it is noon. Now start again: 12, 1, 2, up to 11. You used each number **twice**.
 2. **The 24-hour way.** Go back to the first cap. Count 0, 1, 2, 3, and go on to 23. You used each number **once**.
 
+Find the cap for Kuya Jun's bus. In the 12-hour way, it is the second 8. In the 24-hour way, the same cap is 20.
+
 ### 2. Draw it
 
 Draw a bar for one day. The 12-hour clock cuts the day into two parts.
@@ -41,7 +43,7 @@ Draw a bar for one day. The 12-hour clock cuts the day into two parts.
 bar 12 12 = 24
 ```
 
-The first 12 hours are **a.m.**, from midnight until just before noon. The next 12 hours are **p.m.**, from noon until just before midnight.
+The first 12 hours are **a.m.**, from midnight until just before noon. The next 12 hours are **p.m.**, from noon until just before midnight. Mark Kuya Jun's bus in the p.m. part of your bar.
 
 The 24-hour clock doesn't cut the day. It counts from 0 to 23 along the whole bar.
 
@@ -55,7 +57,8 @@ The 24-hour clock doesn't cut the day. It counts from 0 to 23 along the whole ba
 | Midnight | 12:00 midnight | 00:00 |
 | Noon | 12:00 noon | 12:00 |
 | Last minute of the day | 11:59 p.m. | 23:59 |
-| How we write it | 7:05 a.m. | 07:05 |
+| Kuya Jun's bus | 8:00 p.m. | 20:00 |
+| Five minutes after 7 in the morning | 7:05 a.m. | 07:05 |
 
 On the 24-hour clock, we write **two digits for the hour and two for the minutes**. That is why there is a 0 in front of 7.
 

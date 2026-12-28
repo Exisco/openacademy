@@ -14,7 +14,7 @@ Magagamit mo ang search engine sa ligtas at responsableng paraan.
 
 ## Prior knowledge
 
-Alam mo na na ang search engine ay website na naghahanap ng impormasyon, at binubuksan ito sa browser.
+Alam mo nang website na naghahanap ng impormasyon ang search engine, at binubuksan ito sa browser.
 
 ## Explanation
 
@@ -53,7 +53,7 @@ Kapag may nakasulat na **Sponsored** o **Ad**, bayad na **patalastas** iyon. Hin
 
 **Manatiling ligtas**
 
-- Huwag i-type sa search box ang buong pangalan, tirahan, paaralan, numero o password mo.
+- Huwag i-type sa search box ang buong pangalan, tirahan, paaralan, numero ng telepono o password mo.
 - Huwag pindutin ang mga lumalabas na "Nanalo ka!" o "I-download agad!"
 - Kung may lumabas na nakakatakot, bastos o nakalilito, **isara ito at sabihin agad sa nakatatandang pinagkakatiwalaan mo**. Hindi mo ito kasalanan.
 

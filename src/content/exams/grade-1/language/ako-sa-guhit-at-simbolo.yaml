@@ -48,7 +48,7 @@ concepts:
         choices: ["😡", "😨", "😴"]
         answer: "😴"
         why: "Inaantok na si Omar."
-      - ask: "Kanina, umiiyak si Lea. Ngayon, tumatawa na siya. Alin ang tamang pagkakasunod?"
+      - ask: "Kanina, umiiyak si Lea. Ngayon, tumatawa na siya. Alin ang tamang pagkakasunod-sunod?"
         level: hard
         choices: ["😢 at saka 😀", "😴 at saka 😡", "😀 at saka 😢"]
         answer: "😢 at saka 😀"
@@ -92,9 +92,9 @@ concepts:
         why: "Ipinakikita nito ang hilig niya."
       - ask: "Gustong ipakita ni Mina ang pamilya niya. Ano ang iguguhit niya?"
         level: easy
-        choices: ["ang mga kasama niya sa bahay", "isang bato", "isang ulap"]
-        answer: "ang mga kasama niya sa bahay"
-        why: "Ang mga kasama niya sa bahay ang pamilya niya."
+        choices: ["ang mga kapamilya niya", "isang bato", "isang ulap"]
+        answer: "ang mga kapamilya niya"
+        why: "Iguguhit niya ang mga taong itinuturing niyang pamilya, malapit man o malayo."
       - ask: |
           ```picture
           words fish sun

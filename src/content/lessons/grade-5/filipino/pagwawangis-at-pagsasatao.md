@@ -14,7 +14,7 @@ Makikilala mo ang pagwawangis at pagsasatao sa binasa, at maipaliliwanag mo kung
 
 ## Prior knowledge
 
-Alam mo na na may mga salitang hindi laging literal ang kahulugan. Kapag sinabing "ginto ang puso niya", hindi talaga ginto ang puso.
+Alam mo nang may mga salitang hindi laging literal ang kahulugan. Kapag sinabing "ginto ang puso niya", hindi talaga ginto ang puso.
 
 ## Explanation
 
@@ -92,7 +92,7 @@ Ibig sabihin, **walang inililihim si Lola**.
 
 **Ano ang ibig sabihin nito? "Umiiyak ang bubong tuwing umuulan."**
 
-Ano ang nakikita kapag may umiiyak? Tumutulong luha.
+Ano ang nakikita kapag may umiiyak? Luhang tumutulo.
 
 Ibig sabihin, **may butas ang bubong at tumutulo ang tubig**.
 
@@ -153,7 +153,7 @@ Isulat kung **pagwawangis** o **pagsasatao**. Isulat din ang ibig sabihin.
 
 Maraming tayutay sa mga awit at sa araw-araw na usapan. Kapag may narinig kayo, itanong: "Totoo bang mangyayari iyan? Ano kaya ang ibig sabihin?"
 
-Puwedeng magkakaiba nang kaunti ang paliwanag ng bata sa kahulugan. Tanggapin kung bagay ito sa pahayag. Mas mahalaga ang paliwanag kaysa sa pangalan ng tayutay.
+Puwedeng maiba nang kaunti ang paliwanag ng bata sa kahulugan. Tanggapin kung bagay ito sa pahayag. Mas mahalaga ang paliwanag kaysa sa pangalan ng tayutay.
 
 *Metapora* at *personipikasyon* ang ibang tawag sa dalawang ito. Parehong ginagamit sa paaralan.
 

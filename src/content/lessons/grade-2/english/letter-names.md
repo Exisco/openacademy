@@ -1,7 +1,7 @@
 ---
 plan: letter-names
 minutes: 20
-materials: "Paper and pencil; 26 small pieces of paper for letter cards"
+materials: "Paper and pencil; 6 small pieces of paper for letter cards"
 author: mulat
 aiUse: drafted
 review:
@@ -75,7 +75,7 @@ Point to each letter and say its name. Try singing them!
 - **p**: the stick goes down, and the round part is on the right.
 - **q**: the stick goes down, and the round part is on the left.
 
-Now make letter cards. Write one letter on each piece of paper, big on one side and small on the other. Pick a card and say its name.
+Now make letter cards for B, D, P, Q, G and J. Write the big letter on one side and the small letter on the other. Pick a card and say its name. You can make the other cards another day.
 
 ## Worked examples
 
@@ -103,9 +103,9 @@ Say the name: "ee". The small letter with the same name is **e**.
 
 ### Example 4
 
-**Is this letter b or d?**
+**Look at the first letter of *dog*. Is it b or d?**
 
-Look at **d**. The stick goes up. The round part is on the left.
+The stick goes up. The round part is on the left.
 
 It is **d**, "dee".
 

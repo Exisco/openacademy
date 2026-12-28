@@ -1,7 +1,7 @@
 ---
 plan: what-is-matter
 minutes: 30
-materials: "A clear glass or jar, water, a few clean stones, a dry piece of paper, a bowl, and two objects to compare"
+materials: "A clear glass or jar, water, a few clean stones, a dry piece of paper, a deep bowl, and an empty plastic bottle"
 author: mulat
 aiUse: drafted
 review:
@@ -28,8 +28,10 @@ What do a stone, a glass of water and the air in a ball have in common? They are
 
 **Try it: solids and liquids take up space**
 
-1. Fill a glass halfway with water. Mark the top of the water with your finger or a pencil.
-2. Slide in a few clean stones, slowly.
+Do this with an adult close by. Use a clear plastic jar if you have one.
+
+1. Fill a glass halfway with water. Hold one finger on the outside of the glass, at the top of the water, and keep it there.
+2. Slide in a few clean stones, slowly and gently, so that the glass doesn't break.
 3. Look at the water. It went **up**!
 
 The water didn't grow. The stones took up space, so the water had to move.
@@ -58,7 +60,7 @@ Light, sound, heat and shadows are real, but they have no mass and take up no sp
 
 Be careful: the **bell** is matter. The **sound** it makes isn't.
 
-**Big doesn't always mean more mass.** A large pillow takes up more space than an iron hammer, but the hammer has more mass.
+**Big doesn't always mean more mass.** A light, fluffy pillow takes up more space than a big iron hammer, but the hammer has more mass.
 
 ## Worked examples
 

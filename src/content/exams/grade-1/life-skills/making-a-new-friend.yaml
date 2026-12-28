@@ -13,7 +13,7 @@ concepts:
         choices: ["Take her bag.", "Smile and say hello.", "Run away."]
         answer: "Smile and say hello."
         why: "A smile and a hello are a good start."
-      - ask: "What do you tell a new friend about you?"
+      - ask: "What do you tell a new friend about yourself?"
         level: easy
         choices: ["nothing at all", "your name", "a made-up story"]
         answer: "your name"
@@ -23,7 +23,7 @@ concepts:
         choices: ["\"Sitti\"", "\"Hey, you!\"", "\"New girl\""]
         answer: "\"Sitti\""
         why: "We call friends by their name."
-      - ask: "Who made friends first in the story?"
+      - ask: "Who became friends in the story?"
         level: easy
         choices: ["Ben and Omar", "Dino and Aya", "Tala and Sitti"]
         answer: "Tala and Sitti"
@@ -42,7 +42,7 @@ concepts:
         level: hard
         choices: ["Say his name nicely, and ask them to stop.", "Laugh too.", "Tell Omar to change his name."]
         answer: "Say his name nicely, and ask them to stop."
-        why: "Every name deserves respect."
+        why: "Every name deserves respect. If they don't stop, tell a teacher or a grown-up you trust."
       - ask: "Ben is shy. He wants to say hello, but his voice is small. What can he do?"
         level: hard
         choices: ["Smile and wave.", "Push the other child.", "Shout as loud as he can."]
@@ -100,11 +100,11 @@ concepts:
         choices: ["\"Nobody can use it!\"", "\"I was here, so go home!\"", "\"You go first, then me.\""]
         answer: "\"You go first, then me.\""
         why: "Friends take turns."
-      - ask: "You ask Lito to play. He says, \"Not now.\" What is kind to say?"
+      - ask: "Yesterday, Lito said no to a game. Today he sits alone. What can you do?"
         level: hard
-        choices: ["\"Okay! Maybe next time.\"", "\"Then you are not my friend!\"", "\"You must play now!\""]
-        answer: "\"Okay! Maybe next time.\""
-        why: "A friend may say no. You can ask again another day."
+        choices: ["Ask him again nicely.", "Never talk to him again.", "Tell others not to play with him."]
+        answer: "Ask him again nicely."
+        why: "A friend may say no one day and yes the next."
       - ask: "Sitti shows Tala her drawing. Tala doesn't know what it is. What is a kind and true thing to say?"
         level: hard
         choices: ["\"Tell me about your drawing!\"", "\"I know what it is,\" even if she doesn't.", "\"That is ugly.\""]
@@ -127,10 +127,10 @@ concepts:
         choices: ["how they look", "telling each other the truth", "being kind to each other"]
         answer: "how they look"
         why: "Friends may look different. Kindness and truth are for all friends."
-      - ask: "You and Omar both like mangoes. What is this?"
+      - ask: "You and Omar both like mangoes. Is this a way that you are the same or different?"
         level: easy
-        choices: ["a secret", "a way that you are different", "a way that you are the same"]
-        answer: "a way that you are the same"
+        choices: ["both", "different", "the same"]
+        answer: "the same"
         why: "You both like it, so it is the same."
       - ask: "Who can be a friend?"
         level: easy
@@ -142,7 +142,7 @@ concepts:
         choices: ["no game at all", "a game that leaves Paolo out", "a game of catch that Paolo can play too"]
         answer: "a game of catch that Paolo can play too"
         why: "Friends find a game that everyone can play."
-      - ask: "Abdul doesn't eat pork. It is lunch time, and Ben wants to share. What can Ben do?"
+      - ask: "Abdul doesn't eat pork. It is lunchtime, and Ben wants to share. What can Ben do?"
         level: hard
         choices: ["Laugh at Abdul.", "Tell Abdul to eat the pork.", "Share his banana."]
         answer: "Share his banana."
@@ -152,11 +152,11 @@ concepts:
         choices: ["\"You are right.\"", "\"You can have fun with other children too.\"", "\"Then don't play at all.\""]
         answer: "\"You can have fun with other children too.\""
         why: "Friends don't need to look the same."
-      - ask: "Tala and Sitti are different. What did they do in the story?"
+      - ask: "Nico sings well. Ella draws well. How can being different help them?"
         level: hard
-        choices: ["They had a fight.", "They taught each other.", "They sat far apart."]
-        answer: "They taught each other."
-        why: "Sitti helped Tala draw, and Tala showed Sitti how to catch."
+        choices: ["They can never do anything together.", "They can make a song with pictures together.", "One of them must change."]
+        answer: "They can make a song with pictures together."
+        why: "Each one adds something that the other can learn."
       - ask: "Mina and Aya want to play different games. What can they do to stay friends?"
         level: hard
         choices: ["Let only Mina choose every day.", "Stop being friends.", "Play one game first, then the other."]

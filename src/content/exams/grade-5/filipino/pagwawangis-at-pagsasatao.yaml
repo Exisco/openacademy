@@ -50,7 +50,7 @@ concepts:
         why: "Tao si Ben, at literal ang paglalakad niya."
       - ask: "\"Tulad ng bato ang kaniyang puso.\" Paano ito gagawing **pagwawangis**?"
         level: hard
-        choices: ["Kasingtigas ng bato ang kaniyang puso.", "Bato ang kaniyang puso.", "Umiiyak ang kaniyang puso."]
+        choices: ["Parang bato ang kaniyang puso.", "Bato ang kaniyang puso.", "Umiiyak ang kaniyang puso."]
         answer: "Bato ang kaniyang puso."
         why: "Inaalis ang \"tulad ng\" para maging tuwiran ang paghahambing."
       - ask: "\"Ina ng mga ilog ang bundok, at inaawitan niya ang mga ito.\" Aling bahagi ang **pagsasatao**?"
@@ -97,8 +97,8 @@ concepts:
         why: "Pinahihirapan ng tinik ang paglalakad, gaya ng takot na humahadlang sa kaniya."
       - ask: "Napagod ang lahat, pero hindi tumigil si Lito. \"Makina ka talaga!\" sabi ng guro. Ano ang ibig niyang sabihin?"
         level: hard
-        choices: ["Tuloy-tuloy gumawa si Lito nang hindi napapagod.", "Maingay si Lito.", "Kailangan ni Lito ng gasolina."]
-        answer: "Tuloy-tuloy gumawa si Lito nang hindi napapagod."
+        choices: ["Tuloy-tuloy na gumawa si Lito nang hindi napapagod.", "Maingay si Lito.", "Kailangan ni Lito ng gasolina."]
+        answer: "Tuloy-tuloy na gumawa si Lito nang hindi napapagod."
         why: "Tuloy-tuloy ang takbo ng makina."
       - ask: "Aling pagwawangis ang bagay sa batang **maraming alam**?"
         level: hard

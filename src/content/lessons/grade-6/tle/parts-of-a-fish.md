@@ -162,7 +162,7 @@ The pectoral fins are on the **sides**, behind the gill cover. The fin on the ba
 
 Your child can do the whole lesson on paper. If you are already preparing a fish to cook, look at it together. **An adult does the cutting.** Fins, spines and gill covers can be sharp, so your child should point and not grab. Wash your hands, the knife and the table with soap after.
 
-If your family doesn't eat or handle fish, the drawing is enough.
+If your family doesn't eat or handle fish, the tables and your child's own drawing are enough.
 
 Fish are not all the same. A catfish, or *hito*, has no scales. Some groups of fish have no swim bladder. Tilapia and *bangus* have all the parts in this lesson. In most fish the gills sit inside, under the gill cover, so we list them with the inside parts.
 

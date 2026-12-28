@@ -33,21 +33,21 @@ concepts:
         choices: ["sweetness", "sweet", "sweeten"]
         answer: "sweeten"
         why: "Sweeten means \"make sweet\". It is an action."
-      - ask: "Which one is spelled correctly?"
+      - ask: "Which verb, made from **glory**, is spelled correctly?"
         level: hard
-        choices: ["beautify", "beautifyize", "beautyfy"]
-        answer: "beautify"
-        why: "Beauty drops its y before -ify."
-      - ask: "Which one is spelled correctly?"
+        choices: ["glorify", "gloryify", "gloryfy"]
+        answer: "glorify"
+        why: "Glory drops its y before -ify."
+      - ask: "Which verb, made from **flat**, is spelled correctly?"
         level: hard
-        choices: ["widen", "wideen", "widden"]
-        answer: "widen"
-        why: "Wide drops its e before -en."
-      - ask: "Which one is spelled correctly?"
+        choices: ["flatten", "flaten", "flattin"]
+        answer: "flatten"
+        why: "Flat doubles its last letter before -en."
+      - ask: "Which verb, made from **summary**, is spelled correctly?"
         level: hard
-        choices: ["apologyize", "apologize", "apologyze"]
-        answer: "apologize"
-        why: "Apology drops its y before -ize: apolog + ize."
+        choices: ["summaryize", "summarize", "summaryze"]
+        answer: "summarize"
+        why: "Summary drops its y before -ize."
       - ask: "Which sentence uses the right verb?"
         level: hard
         choices: ["\"I will memoryate the poem.\"", "\"I will memorize the poem.\"", "\"I will memorify the poem.\""]
@@ -95,11 +95,11 @@ concepts:
         choices: ["All germs on them are killed.", "They become sharper.", "They are sold."]
         answer: "All germs on them are killed."
         why: "Sterilize means \"make sterile\"."
-      - ask: "\"Fear can **paralyze** a lost hiker.\" The word paralysis means \"not being able to move\". What may happen to the hiker?"
+      - ask: "\"Loud music can **energize** a tired crowd.\" The word energy means \"the power to be active\". What may happen to the crowd?"
         level: hard
-        choices: ["The hiker may run faster.", "The hiker may freeze and not move.", "The hiker may feel sleepy."]
-        answer: "The hiker may freeze and not move."
-        why: "Paralyze means \"make unable to move\"."
+        choices: ["The crowd may fall asleep.", "The crowd may become more active.", "The crowd may get lost."]
+        answer: "The crowd may become more active."
+        why: "Energize means \"give energy to\"."
       - ask: "In which word is **-en** a suffix that means \"make\"?"
         level: hard
         choices: ["kitchen", "seven", "loosen"]

@@ -127,9 +127,9 @@ concepts:
         why: "Nagtatapos sa /w/ ang araw at sitaw."
       - ask: "Aling salita ang nagtatapos sa **/p/**?"
         level: hard
-        choices: ["payong", "ulap", "pusa"]
-        answer: "ulap"
-        why: "May /p/ sa unahan ng pusa at payong. Sa ulap, nasa dulo ito."
+        choices: ["payong", "sarap", "pusa"]
+        answer: "sarap"
+        why: "May /p/ sa unahan ng pusa at payong. Sa sarap, nasa dulo ito."
   - name: "Una at huli"
     questions:
       - ask: |

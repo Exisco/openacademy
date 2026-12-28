@@ -90,20 +90,20 @@ concepts:
         choices: ["stomach, mouth, vent, intestine", "mouth, gills, heart, vent", "mouth, stomach, intestine, vent"]
         answer: "mouth, stomach, intestine, vent"
         why: "Food is broken down in the stomach and intestine, and waste leaves through the vent."
-      - ask: "Which path does water take when a fish breathes?"
+      - ask: "A fish's mouth is stuck shut. Why can't it breathe well?"
         level: hard
-        choices: ["mouth, over the gills, out under the operculum", "nostrils, stomach, out the vent", "operculum, heart, out the mouth"]
-        answer: "mouth, over the gills, out under the operculum"
-        why: "Water enters the mouth and leaves under the gill cover."
+        choices: ["Little water passes over its gills.", "Air can't reach its nostrils.", "Its swim bladder fills with food."]
+        answer: "Little water passes over its gills."
+        why: "Water enters through the mouth and flows over the gills, where oxygen goes into the blood."
       - ask: "The gas in a fish's swim bladder is lost. What is most likely to happen?"
         level: hard
         choices: ["Its scales fall off.", "It can't smell.", "It sinks unless it keeps swimming."]
         answer: "It sinks unless it keeps swimming."
         why: "The gas helps it float, so without gas it is harder to stay up."
-      - ask: "Dirt covers the gills of a fish. Which other part gets less of what it needs first?"
+      - ask: "Dirt covers the gills of a fish. What happens first?"
         level: hard
-        choices: ["the scales, which get less light", "the blood, which gets less oxygen", "the stomach, which gets more food"]
-        answer: "the blood, which gets less oxygen"
+        choices: ["The scales get less light.", "The blood gets less oxygen.", "The stomach gets more food."]
+        answer: "The blood gets less oxygen."
         why: "Oxygen enters the blood through the gills."
       - ask: "Which pair of parts **both** help clean the body of waste?"
         level: hard
@@ -132,11 +132,11 @@ concepts:
         choices: ["rough handling", "clean water", "too much shade"]
         answer: "rough handling"
         why: "Nets and hands can scrape off scales."
-      - ask: "Who should cut the fish when a family studies its inside parts?"
+      - ask: "A fish raiser wants to check the gills. Which part must be lifted to see them?"
         level: easy
-        choices: ["nobody may ever cut a fish", "an adult", "the youngest child"]
-        answer: "an adult"
-        why: "Knives, fins and spines are sharp."
+        choices: ["vent", "operculum", "dorsal fin"]
+        answer: "operculum"
+        why: "The operculum covers the gills."
       - ask: "Fish A has red gills and cloudy, sunken eyes. Fish B has red gills and clear eyes. Fish C has brown gills and clear eyes. Which is the best choice?"
         level: hard
         choices: ["Fish C", "Fish A", "Fish B"]

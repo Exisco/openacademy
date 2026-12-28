@@ -20,7 +20,7 @@ Kaya mo nang sabihin ang unang tunog ng ilang salita. Ano ang unang tunog ng **m
 
 Parang tren ang salita. May **unahan** at may **dulo**.
 
-Maglatag ng tatlong tansan. Dahan-dahang sabihin: **itim**.
+Maglatag ng tatlong tansan: isa para sa unahan, isa para sa gitna, at isa para sa dulo. Dahan-dahang sabihin: **itim**.
 
 - Hawakan ang unang tansan. Ano ang una mong narinig? **/i/**
 - Hawakan ang huling tansan. Ano ang huli mong narinig? **/m/**
@@ -164,6 +164,6 @@ Sabihin ang **tunog**, hindi ang pangalan ng letra. Ang tunog ng m ay "mmm", hin
 
 Mas mahirap marinig ang huling tunog kaysa sa una. Kung nahihirapan ang bata, bagalan ang salita at ulitin ang dulo. Puwede ring maglaro habang nagliligpit: "Kunin mo ang bagay na nagtatapos sa /s/."
 
-May mga salitang may impit sa dulo, tulad ng *bata* at *puno*. Iwasan muna ang mga ito sa laro ng huling tunog.
+May mga salitang biglang napuputol ang tunog sa dulo, tulad ng *bata* (musmos) at *puno* (halaman). Impit ang tawag dito. Iwasan muna ang mga ito sa laro ng huling tunog.
 
-Kung iba ang wika ninyo sa bahay, gumamit ng mga salita sa wikang iyon. Itabi ang mga tansan at bato pagkatapos, at ilayo sa mga sanggol at maliliit na bata.
+Kung iba ang wika ninyo sa bahay, gumamit ng mga salita sa wikang iyon. Pumili ng malinis na tansan na walang matalim o kalawanging gilid. Bantayan ang bata, at huwag hayaang isubo ang tansan o bato. Itabi ang mga ito pagkatapos, at ilayo sa mga sanggol at maliliit na bata.

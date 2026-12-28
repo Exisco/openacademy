@@ -85,11 +85,11 @@ concepts:
         choices: ["1", "2", "4"]
         answer: "2"
         why: "We write two digits, as in 07:05."
-      - ask: "One minute after 23:59, what does the 24-hour clock show?"
+      - ask: "A clock shows 23:50. What does the 24-hour clock show **15 minutes** later?"
         level: hard
-        choices: ["00:00", "12:00", "24:01"]
-        answer: "00:00"
-        why: "A new day begins, so the count goes back to 00:00."
+        choices: ["00:05", "23:05", "24:05"]
+        answer: "00:05"
+        why: "Ten minutes later it is 00:00, a new day. Five more minutes make 00:05."
       - ask: "Which one **can't** be a time on the 24-hour clock?"
         level: hard
         choices: ["25:10", "00:30", "20:59"]

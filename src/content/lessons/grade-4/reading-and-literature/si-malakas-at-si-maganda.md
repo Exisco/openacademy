@@ -52,7 +52,7 @@ Ang mga bato at lupa ay naging mga pulo. Kaya raw napakaraming pulo sa ating ban
 
 Sa wakas, nakadapo ang ibon!
 ---
-day: bamboo 60, bird 25 10
+day: bamboo 60, bird-standing 28
 Isang araw, nagpapahinga ang ibon sa dalampasigan. May tumama sa kaniyang paa. Isang malaking kawayan na inanod ng alon!
 
 "Aray!" sabi ng ibon.
@@ -72,7 +72,7 @@ Lumabas sa isang bahagi ang isang lalaki. Lumabas sa kabila ang isang babae. Sab
 day: man 38, woman 62
 Yumuko ang lalaki bilang pagbati. Ngumiti ang babae.
 
-"Ako si **Malakas**," sabi niya. "Ako si **Maganda**," sagot nito.
+"Ako si **Malakas**," sabi ng lalaki. "Ako naman si **Maganda**," sagot ng babae.
 ---
 day: house 22, man 50, woman 68, child 86
 Magkasama silang nagtayo ng bahay at nagtanim. Nagkaroon sila ng maraming anak, at nanirahan ang mga ito sa iba't ibang pulo.

@@ -71,8 +71,8 @@ screens:
       - Ilatag ang kumot sa paligid nito. Ito ang dagat!
       - May pulo ka na.
     tip:
-      en: "Put the screen down and play on the floor. Shake the blanket gently to make waves. Let the toy sail to the island and climb the mountain. Fold the blanket into a long, thin strip to make a river. Ask: “Where is your toy now?” Keep the pillow and blanket away from faces, and put them away after."
-      fil: "Ibaba ang screen at maglaro sa sahig. Dahan-dahang igalaw ang kumot para magkaroon ng alon. Palayagin ang laruan papunta sa pulo at paakyatin sa bundok. Itupi ang kumot nang mahaba at makitid para maging ilog. Itanong: “Nasaan na ang laruan mo?” Ilayo ang unan at kumot sa mukha, at iligpit pagkatapos."
+      en: "Put the screen down and play on the floor. Shake the blanket gently to make waves. Let the toy sail to the island and climb the mountain. Fold the blanket into a long, thin strip to make a river. Point to the pillow, then the blanket. Ask: “What is this?” Then ask: “Where is your toy now?” Keep the pillow and blanket away from faces, and put them away after."
+      fil: "Ibaba ang screen at maglaro sa sahig. Dahan-dahang igalaw ang kumot para magkaroon ng alon. Palayagin ang laruan papunta sa pulo at paakyatin sa bundok. Itupi ang kumot nang mahaba at makitid para maging ilog. Ituro ang unan, saka ang kumot. Itanong: “Ano ito?” Itanong din: “Nasaan na ang laruan mo?” Ilayo ang unan at kumot sa mukha, at iligpit pagkatapos."
   - kind: tap
     ask:
       en: Where is the mountain?
@@ -135,16 +135,16 @@ screens:
       - You know the mountain, the river, the sea and the island!
       - Next time you go out, look for one with your grown-up.
     fil:
-      - Kilala mo na ang bundok, ilog, dagat at pulo!
-      - Sa susunod na lumabas kayo, maghanap ng isa kasama ang nakatatanda.
+      - Alam mo na kung ano ang bundok, ilog, dagat at pulo!
+      - Sa susunod na lumabas kayo, maghanap kayo ng bundok, ilog, dagat o pulo.
 signs:
   en:
     - Names a mountain or the sea without help
     - Shows with the blanket that an island has water all around
     - Says or points to the one they like
   fil:
-    - Pinapangalanan ang bundok o dagat nang walang tulong
-    - Naipakikita gamit ang kumot na may tubig sa paligid ng pulo
+    - Nasasabi ang pangalan ng bundok o dagat nang walang tulong
+    - Naipakikita, gamit ang kumot, na napaliligiran ng tubig ang pulo
     - Sinasabi o itinuturo kung alin ang gusto niya
 after:
   en: If two of these come easily, go on to a new lesson. If not, build the island again tomorrow. There are no marks.

@@ -1,6 +1,6 @@
 ---
 plan: mga-pagbabago-sa-komunidad
-minutes: 25
+minutes: 30
 materials: "Papel, lapis at krayola"
 author: mulat
 aiUse: drafted
@@ -38,7 +38,7 @@ Tinanong ni Mina ang kaniyang lolo, "Ganito na po ba ang lugar natin noong bata 
 **2. Bakit ito nagbago?**
 
 - **Dumami ang mga tao.** Kailangan nila ng mas maraming bahay, paaralan at tindahan.
-- **May bagong imbensiyon**, tulad ng kuryente at cellphone.
+- **May bagong imbensiyon**, tulad ng bombilya at cellphone.
 - **Nagtulungan ang mga tao at pamahalaan** para magpagawa ng daan o tulay.
 - **May nangyari sa kalikasan**, tulad ng bagyo, baha o lindol.
 
@@ -46,9 +46,9 @@ Tinanong ni Mina ang kaniyang lolo, "Ganito na po ba ang lugar natin noong bata 
 
 May pagbabagong **nakatutulong**. Mas mabilis nang makarating sa paaralan dahil sa sementadong daan.
 
-May pagbabagong **may kailangang ingatan**. Nabawasan ang palayan. Mas marami ang basura kapag mas marami ang tao.
+May pagbabagong **may dalang problema**, kaya dapat itong bantayan. Nabawasan ang palayan. Mas marami ang basura kapag mas marami ang tao.
 
-Madalas, **pareho** ang epekto ng isang pagbabago.
+Madalas, may **dalawang uri** ng epekto ang isang pagbabago: may nakatutulong, at may dapat bantayan.
 
 **Ganito magpaliwanag:** "**Noon**, lupa ang daan. **Ngayon**, sementado na ito, **dahil** nagpagawa ng daan ang pamahalaan. **Kaya** mas mabilis na kaming nakararating sa paaralan."
 
@@ -85,9 +85,9 @@ Sino ang gumagamit ng silid-aralan? Mga mag-aaral.
 **Ano ang epekto ng bagong pamilihan sa bakanteng lupa?**
 
 - Nakatutulong: malapit na ang bilihan, at may bagong trabaho.
-- Kailangang ingatan: mas marami ang basura at sasakyan.
+- Dapat bantayan: mas marami ang basura at sasakyan.
 
-**Pareho** ang epekto nito.
+**May dalawang uri** ng epekto ito.
 
 ### Halimbawa 5
 
@@ -97,7 +97,7 @@ Sabi ni Ben: "Lahat ng pagbabago ay mabuti, dahil bago ito."
 
 Tingnan ang palayan ni Lolo Doy. Nawala ito, at nabawasan ang tanim na palay.
 
-Mas tama ito: "**May pagbabagong nakatutulong, at may pagbabagong kailangang pag-isipan at ingatan.**"
+Mas tama ito: "**May pagbabagong nakatutulong, at may pagbabagong dapat pag-isipan at bantayan.**"
 
 ## Practice
 
@@ -105,7 +105,7 @@ Mas tama ito: "**May pagbabagong nakatutulong, at may pagbabagong kailangang pag
 2. Bakit nawala ang palayan sa tabi ng simbahan?
 3. Magbigay ng isang mabuting epekto ng sementadong daan.
 4. Tapusin: "Noon, naglalakad sila nang isang oras. Ngayon, ___, dahil ___."
-5. Magtanong sa isang nakatatanda: "Ano po ang nagbago sa lugar natin mula noong bata kayo?" Isulat ang sagot.
+5. Puwede itong gawin sa ibang oras. Magtanong sa isang nakatatanda sa inyong pamilya: "Ano po ang nagbago sa lugar natin mula noong bata kayo?" Isulat ang sagot. Kung sa kapitbahay ka magtatanong, magpasama sa magulang o tagapagdaloy.
 
 ## Self-check
 

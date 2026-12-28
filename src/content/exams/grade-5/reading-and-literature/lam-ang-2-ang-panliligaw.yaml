@@ -42,7 +42,7 @@ concepts:
         level: hard
         choices: ["dahil siya ang pinakamatangkad", "dahil sa ginawa ng tandang at ng aso", "dahil tinawag siya ni Sumarang"]
         answer: "dahil sa ginawa ng tandang at ng aso"
-        why: "Natumba at tumayo muli ang kubo, kaya napalingon ang lahat."
+        why: "Napalingon ang lahat nang matumba ang kubo. Namangha sina Ines nang tumayo itong muli."
       - ask: "Bakit umuwi muna si Lam-ang pagkatapos nilang mag-usap ng mga magulang ni Ines?"
         level: hard
         choices: ["dahil tinanggihan siya ni Ines", "dahil natalo siya ni Sumarang", "para ihanda ang handog"]
@@ -53,7 +53,7 @@ concepts:
         choices: ["Nagpaalam si Lam-ang kay Namongan.", "Humingi ng handog ang kaniyang ina.", "Naglaban sina Lam-ang at Sumarang."]
         answer: "Humingi ng handog ang kaniyang ina."
         why: "Sumagot muna si Ines, saka nagsalita ang kaniyang ina."
-      - ask: "Ano ang magkaiba sa pag-alis at sa pagbalik ni Lam-ang sa Kalanutian?"
+      - ask: "Ano ang pagkakaiba ng unang pagpunta ni Lam-ang sa Kalanutian at ng pagbalik niya roon?"
         level: hard
         choices: ["Barko ang sinakyan niya noong una. Naglakad siya sa pagbalik.", "Kasama niya si Sumarang noong una. Mag-isa siya sa pagbalik.", "Dalawang hayop ang kasama niya noong una. Buong bayan ang kasama niya sa pagbalik."]
         answer: "Dalawang hayop ang kasama niya noong una. Buong bayan ang kasama niya sa pagbalik."
