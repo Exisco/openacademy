@@ -1,0 +1,219 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const games = readdirSync('src/content/games').map((name) => name.replace('.yaml', ''));
+const policy = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)![1];
+const part = (page: Page, name: string) => page.locator(`[data-part=${name}]`);
+const step = (page: Page) => page.locator('[data-step][data-now]');
+const middle = async (thing: Locator) => {
+  const { x, y, width, height } = (await thing.boundingBox())!;
+  return [x + width / 2, y + height / 2] as const;
+};
+
+/** Every problem that a page reports, whatever the test is about. */
+let problems: string[];
+test.beforeEach(async ({ page, baseURL }) => {
+  problems = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+  page.on('request', (request) => {
+    if (!request.url().startsWith(baseURL!) && !/^(data|blob):/.test(request.url())) problems.push(`Asked another site: ${request.url()}`);
+    if (request.method() !== 'GET') problems.push(`Sent something: ${request.method()} ${request.url()}`);
+  });
+  // The preview server doesn't send the rules that Cloudflare sends.
+  await page.route('**/games/**/', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), 'content-security-policy': policy } });
+  });
+});
+test.afterEach(() => expect(problems).toEqual([]));
+
+async function open(page: Page, game: string) {
+  await page.goto(`/games/${game}/`);
+  await part(page, 'start').click();
+  await expect(step(page)).toBeVisible();
+}
+
+/** Does what a step asks for, in one of three ways. */
+type Way = (page: Page, now: Locator, kind: string) => Promise<void>;
+const picks = async (now: Locator) => (await now.getAttribute('data-order'))!.split(' ').map((id) => now.locator(`[data-choice=${id}]`));
+
+const drag: Way = async (page, now, kind) => {
+  if (kind === 'pick') for (const thing of await picks(now)) await thing.click();
+  if (kind === 'carry') {
+    for (const load of await now.locator('[data-load]').all()) {
+      await page.mouse.move(...(await middle(load)));
+      await page.mouse.down();
+      await page.mouse.move(...(await middle(now.locator('[data-place]'))), { steps: 5 });
+      await page.mouse.up();
+      await expect(load).toBeHidden();
+    }
+  }
+  if (kind === 'rub') {
+    const { x, y, width, height } = (await now.locator('[data-rub]').boundingBox())!;
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    for (let row = 0.05; row < 1; row += 0.1) for (const across of [0.03, 0.97]) await page.mouse.move(x + width * across, y + height * row, { steps: 6 });
+    await page.mouse.up();
+  }
+};
+const tap: Way = async (page, now, kind) => {
+  if (kind === 'pick') for (const thing of await picks(now)) await thing.click();
+  if (kind === 'carry') {
+    for (const load of await now.locator('[data-load]').all()) {
+      await load.click();
+      await now.locator('[data-place]').click();
+    }
+  }
+  for (let taps = 0; kind === 'rub' && taps < 40 && !(await now.getAttribute('data-changed').then((done) => done !== null)); taps++) await now.locator('[data-rub]').click();
+};
+const keyboard: Way = async (page, now, kind) => {
+  const press = async (thing: Locator) => {
+    await thing.focus();
+    await page.keyboard.press('Enter');
+  };
+  if (kind === 'pick') for (const thing of await picks(now)) await press(thing);
+  if (kind === 'carry') {
+    for (const load of await now.locator('[data-load]').all()) {
+      await press(load);
+      // The keyboard is on the place already.
+      await expect(now.locator('[data-place]')).toBeFocused();
+      await page.keyboard.press('Enter');
+    }
+  }
+  for (let taps = 0; kind === 'rub' && taps < 40 && !(await now.getAttribute('data-changed').then((done) => done !== null)); taps++) await press(now.locator('[data-rub]'));
+};
+
+for (const game of games) {
+  test.describe(game, () => {
+    for (const [name, way] of Object.entries({ 'a finger that drags and rubs': drag, 'single taps': tap, 'the keyboard': keyboard })) {
+      test(`can be played to the end with ${name}`, async ({ page }) => {
+        await open(page, game);
+        const count = await page.locator('[data-step]').count();
+        for (let i = 1; i < count; i++) {
+          const now = step(page);
+          await expect(now).toHaveAccessibleName(`Step ${i} of ${count}`);
+          await expect(now.locator('[data-words=done]')).toBeHidden();
+          await way(page, now, (await now.getAttribute('data-step'))!);
+          await expect(now.locator('[data-words=done]')).toBeVisible();
+          if (way === keyboard) {
+            await expect(part(page, 'next')).toBeFocused();
+            await page.keyboard.press('Enter');
+          } else await part(page, 'next').click();
+        }
+        await expect(step(page)).toHaveAttribute('data-step', 'finish');
+        // Playing again starts from a clean first step.
+        await part(page, 'again').click();
+        await expect(step(page)).toHaveAccessibleName(`Step 1 of ${count}`);
+        await expect(step(page)).not.toHaveAttribute('data-changed');
+        await expect(step(page).locator('[data-found], [data-load][hidden]')).toHaveCount(0);
+      });
+    }
+
+    test('fits the screen without scrolling sideways, and closes in every way', async ({ page }) => {
+      await open(page, game);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await part(page, 'close').click();
+      await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+      await expect(part(page, 'start')).toBeFocused();
+      await part(page, 'start').click();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+      await part(page, 'start').click();
+      await expect(step(page)).toBeVisible();
+      await page.goBack();
+      await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+      await expect(page).toHaveURL(new RegExp(`/games/${game}/$`));
+    });
+
+    test('says each step aloud, with a switch for each kind of sound', async ({ page }) => {
+      await page.goto(`/games/${game}/`);
+      const asked: string[] = [];
+      page.on('request', (request) => request.url().endsWith('.mp3') && asked.push(request.url()));
+      await page.waitForLoadState('networkidle');
+      expect(asked, 'Sound waits for a tap').toEqual([]);
+      await part(page, 'start').click();
+      await expect(step(page).locator('[data-saying]')).toBeVisible();
+      await page.locator('[data-layer=voice]').click();
+      await expect(page.locator('[data-saying]')).toHaveCount(0);
+      for (const layer of ['voice', 'sounds', 'music']) {
+        const button = page.locator(`[data-layer=${layer}]`);
+        const before = await button.getAttribute('aria-pressed');
+        await button.click();
+        await expect(button).toHaveAttribute('aria-pressed', String(before !== 'true'));
+      }
+      await expect(step(page).locator('[data-saying]')).toBeVisible();
+    });
+
+    test('keeps nothing about the child', async ({ page, context }) => {
+      await open(page, game);
+      await drag(page, step(page), (await step(page).getAttribute('data-step'))!);
+      await part(page, 'next').click();
+      expect(await page.evaluate(async () => [localStorage.length, sessionStorage.length, (await indexedDB.databases?.())?.length ?? 0])).toEqual([0, 0, 0]);
+      expect(await context.cookies()).toEqual([]);
+      await page.reload();
+      await part(page, 'start').click();
+      await expect(step(page)).toHaveAccessibleName(/^Step 1 /);
+    });
+
+    test('stays still for people who ask for less motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page, game);
+      await drag(page, step(page), (await step(page).getAttribute('data-step'))!);
+      await expect(page.locator('[data-bit]')).toHaveCount(0);
+    });
+  });
+}
+
+test('the last button leads to the real task', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  for (let i = await page.locator('[data-step]').count(); i > 1; i--) await part(page, 'next').click();
+  await expect(step(page).getByText('Your mission today')).toBeVisible();
+  await part(page, 'next').click();
+  await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+  await expect(page.getByRole('heading', { name: 'do it for real, together' })).toBeInViewport();
+  await page.waitForTimeout(300);
+  await expect(page.getByRole('heading', { name: 'do it for real, together' })).toBeInViewport();
+});
+
+test('a different answer gets its own words, and the step goes on', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await page.getByRole('button', { name: 'Cup', exact: true }).click();
+  await expect(step(page).getByText('A cup is safe for you to wash.')).toBeVisible();
+  await expect(step(page).locator('[data-words=done]')).toBeHidden();
+  await page.getByRole('button', { name: 'Knife' }).click();
+  await expect(step(page).getByText('Yes, the knife!')).toBeVisible();
+});
+
+test('a thing that is let go anywhere else goes back', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await part(page, 'next').click();
+  const rice = page.getByRole('button', { name: 'Rice' });
+  await expect(rice).toBeVisible();
+  // Its arrival on the table has ended.
+  await page.waitForTimeout(500);
+  const from = await middle(rice);
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  await page.mouse.move(from[0] + 60, from[1] - 60, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(() => middle(rice)).toEqual(from);
+});
+
+test.describe('without a script', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every step can be read', async ({ page }) => {
+    await page.goto('/games/washing-the-dishes/');
+    await expect(part(page, 'start')).toBeHidden();
+    await expect(page.getByText('Put a little soap on the wet sponge.')).toBeVisible();
+    await expect(page.getByText('Soap lifts the oil off the plate.')).toBeVisible();
+  });
+});
+
+test('the games are easy to find', async ({ page }) => {
+  await page.goto('/subjects/life-skills/');
+  await page.getByRole('link', { name: 'Washing the dishes' }).click();
+  await expect(page).toHaveURL(/\/games\/washing-the-dishes\/$/);
+  await page.getByRole('link', { name: 'All games' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Games' })).toBeVisible();
+});

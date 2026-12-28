@@ -1,0 +1,120 @@
+---
+/**
+ * A game for a child and a grown-up. The page shows every step as a picture, so that it can be read and printed without a script.
+ * src/games/engine opens the same steps one at a time. The page keeps nothing about the child, and isn't counted.
+ */
+import '../../styles/games.css';
+import CreditRows from '../../components/CreditRows.astro';
+import DraftedByAi from '../../components/DraftedByAi.astro';
+import GameStep from '../../components/GameStep.astro';
+import Icon from '../../components/Icon.astro';
+import { speak } from '../../config/language';
+import { isDemo, site } from '../../config/site';
+import { nameCredits } from '../../contributors/credits';
+import { getContributors } from '../../contributors/library';
+import { deliveryOf } from '../../games/format';
+import { sheet } from '../../games/drawings-7-to-10';
+import { agesOf, gameUrl, getGames, type Game } from '../../games/library';
+import { always } from '../../games/sounds';
+import Base from '../../layouts/Base.astro';
+import { aiLabel } from '../../lessons/library';
+import { formUrl } from '../../review/issues';
+import { pathFacts } from '../../sharing/facts';
+
+export const getStaticPaths = async () => (await getGames()).map((game) => ({ params: { game: game.id }, props: { game } }));
+const { game } = Astro.props as { game: Game };
+const { id, facts } = game;
+const { language, to, say } = speak(Astro.url);
+/** The game itself is in English, whichever language the site is in. */
+const page = say({
+  en: { all: 'All games', keeps: 'Nothing is saved, and there are no scores.', print: 'Print the steps', about: 'About this game', ai: 'AI use', sound: 'Sound', mistake: 'Report a mistake', account: 'It uses GitHub, with a free account.' },
+  fil: { all: 'Lahat ng laro', keeps: 'Walang itinatago tungkol sa bata, at walang puntos.', print: 'I-print ang mga hakbang', about: 'Tungkol sa larong ito', ai: 'Paggamit ng AI', sound: 'Tunog', mistake: 'Magsabi ng mali', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.' },
+  ceb: { all: 'Tanang dula', keeps: 'Walay gitipigan mahitungod sa bata, ug walay puntos.', print: 'I-print ang mga lakang', about: 'Mahitungod niining dulaa', ai: 'Paggamit sa AI', sound: 'Tingog', mistake: 'Isulti ang sayop', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
+});
+const files = import.meta.glob<string>('../../games/sounds/*.mp3', { eager: true, query: '?url', import: 'default' });
+const used = new Set<string>([...always, ...facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]))]);
+const sounds = Object.fromEntries([...used].map((name) => [name, files[`../../games/sounds/${name}.mp3`]]));
+const delivery = deliveryOf(facts);
+/** Every drawing that the steps point to. */
+const drawingsUsed = [
+  ...[...facts.steps, facts.finish].flatMap(({ place, things }) => [place, ...things.flatMap(({ art, becomes }) => (becomes ? [art, becomes] : [art]))]),
+  ...facts.steps.flatMap(({ play }) => (play.kind === 'rub' ? [play.with] : [])),
+];
+const named = nameCredits(facts, await getContributors());
+const address = to(gameUrl(id));
+const steps = facts.steps.length + 1;
+const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['music', 'music', 'Music']] as const;
+---
+<Base title={facts.title} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
+  <Fragment set:html={sheet(drawingsUsed)} />
+  <article class="game container-narrow py-8 md:py-12" data-game={id} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
+    <div class="lesson-board">
+      <p class="no-print text-ui"><a class="link" href={to('/games/')}>{page.all}</a></p>
+      <h1 class="lesson-title mt-4" lang="en">{facts.title}</h1>
+      <p class="lesson-facts mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ui" lang="en"><span>{agesOf(game)}</span><span>{facts.minutes} minutes</span><span>With a grown-up</span></p>
+      {named.author.ai && <DraftedByAi class="mt-6" author={named.author} review={facts.review} what="game" language={language} />}
+      <p class="mt-6 max-w-[60ch] text-body" lang="en">{facts.about}</p>
+      <div class="no-print mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" class="btn game-start" data-part="start" lang="en" hidden>Play<Icon name="play" /></button>
+        <span class="text-ui">{page.keeps}</span>
+      </div>
+    </div>
+
+    <section class="game-note no-print" lang="en" aria-labelledby="before">
+      <h2 id="before">Before you play: for the grown-up</h2>
+      <dl>
+        <div><dt>Why it matters</dt><dd>{facts.before.why}</dd></div>
+        <div><dt>How to invite your child</dt><dd>{facts.before.invite}</dd></div>
+        <div><dt>While you play</dt><dd>{facts.before.beside}</dd></div>
+      </dl>
+    </section>
+
+    <h2 class="mt-10 text-section font-semibold" lang="en">The steps</h2>
+    <div class="game-player" data-part="player" role="group" aria-label={facts.title} lang="en">
+      <div class="game-top no-print">
+        <progress data-part="bar" value="1" max={steps} aria-hidden="true"></progress>
+        <div class="game-layers" role="group" aria-label="Sound">
+          {layers.map(([layer, icon, name]) => <button type="button" data-layer={layer} aria-pressed="true"><Icon name={icon} /><span class="game-label">{name}</span></button>)}
+        </div>
+        <button type="button" class="game-close" data-part="close"><Icon name="x" /><span class="game-label">Close</span></button>
+      </div>
+      <div class="game-stage" data-part="stage">
+        {facts.steps.map((step, i) => <GameStep delivery={delivery} step={step} number={i + 1} count={steps} />)}
+        <GameStep delivery={delivery} step={facts.finish} number={steps} count={steps} />
+      </div>
+      <div class="game-foot no-print">
+        <button type="button" class="btn btn-ghost" data-part="back"><Icon name="arrow-left" /><span class="game-label">Back</span></button>
+        <button type="button" class="btn btn-ghost" data-part="again">Play again</button>
+        <button type="button" class="btn game-next" data-part="next"><span data-middle>Next</span><span data-last>Let’s do it for real</span><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+
+    <section class="game-note" lang="en" aria-labelledby="after" data-part="real" tabindex="-1">
+      <h2 id="after">After you play: do it for real, together</h2>
+      <p class="game-task">{facts.after.task}</p>
+      <dl>
+        <div><dt>Words that encourage</dt><dd><ul>{facts.after.praise.map((words) => <li>{words}</li>)}</ul></dd></div>
+        <div><dt>Talk about it</dt><dd>{facts.after.talk}</dd></div>
+        <div><dt>Keep it safe</dt><dd><ul>{facts.after.safety.map((words) => <li>{words}</li>)}</ul></dd></div>
+      </dl>
+    </section>
+
+    <div class="game-after">
+      {!isDemo && <button class="no-print btn btn-ghost" type="button" id="print"><Icon name="printer" />{page.print}</button>}
+      <h2 class="mt-6 text-section font-semibold">{page.about}</h2>
+      <dl class="record mt-4">
+        <CreditRows {...named} />
+        <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(game, named.author, language)}.</dd></div>
+        <div class="record-row"><dt class="label">What it teaches</dt><dd lang="en">{facts.learn.join(' ')}</dd></div>
+        <div class="record-row"><dt class="label">{page.sound}</dt><dd lang="en">A computer made the voice, with ElevenLabs. The kitchen sounds are recordings by Kenney, Ohrwurm, lucaslara and arseniiv. The music was written for Mulat.</dd></div>
+      </dl>
+      <p class="no-print mt-6 flex flex-wrap gap-x-4 gap-y-1 text-ui text-ink-3"><a class="link" href={formUrl('mistake', { title: `Mistake: ${facts.title}`, lesson: `${facts.title} (/games/${id}/)` })}>{page.mistake}</a><span>{page.account}</span></p>
+    </div>
+  </article>
+</Base>
+<script>
+  import { startGame } from '../../games/engine/play';
+  import { hideRestOfPage } from '../../lessons/cover-page';
+  startGame(document.querySelector<HTMLElement>('.game')!, { cover: hideRestOfPage });
+  document.getElementById('print')?.addEventListener('click', () => print());
+</script>

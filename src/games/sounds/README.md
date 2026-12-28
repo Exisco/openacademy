@@ -1,0 +1,15 @@
+# Sounds of the games
+
+`scripts/game-sounds.py` cuts these from recordings that their makers gave to everyone ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)), so they need no credit. We give it anyway.
+
+| File | From |
+| --- | --- |
+| `metal`, `glass`, `plate`, `soft` | [Impact Sounds](https://kenney.nl/assets/impact-sounds) by Kenney: `impactMetal_light_000`, `impactGlass_light_000`, `impactPlate_light_000` and `impactSoft_medium_000` |
+| `scrub`, `wipe` | [Brushing teeth](https://freesound.org/people/Ohrwurm/sounds/96904/) by Ohrwurm |
+| `water` | [Water on Cup](https://freesound.org/people/lucaslara/sounds/154439/) by lucaslara |
+| `bubbles` | [small water drops](https://freesound.org/people/arseniiv/sounds/257349/) by arseniiv |
+| `done`, `music` | Written for Mulat in the script. No recording is in them |
+
+The clips by Ohrwurm, lucaslara and arseniiv were taken from [ESC-50](https://github.com/karolpiczak/ESC-50), whose `LICENSE` file lists each of them as CC0.
+
+To add a sound, put it here, add its name to `src/games/sounds.ts` and its source to this table. Use only what is free to share in a public repository.

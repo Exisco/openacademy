@@ -1,0 +1,27 @@
+---
+/** Every game, for a child and a grown-up to play together. */
+import '../../styles/games.css';
+import GameList from '../../components/GameList.astro';
+import { speak } from '../../config/language';
+import { site } from '../../config/site';
+import { getGames } from '../../games/library';
+import Base from '../../layouts/Base.astro';
+import { pathFacts } from '../../sharing/facts';
+
+const { to, say } = speak(Astro.url);
+const words = say({
+  en: { title: 'Games', description: 'Free games that teach children everyday skills, to play with a grown-up. No account, no scores and no ads.', lede: 'Practise a skill on the screen together. Then do it for real at home.' },
+  fil: { title: 'Mga laro', description: 'Mga libreng larong nagtuturo sa mga bata ng mga gawaing-bahay, para laruin kasama ang nakatatanda. Walang account, walang puntos at walang patalastas.', lede: 'Sabay kayong magsanay sa screen. Pagkatapos, gawin ito nang totoo sa bahay.' },
+  ceb: { title: 'Mga dula', description: 'Libreng mga dula nga nagtudlo sa mga bata og mga buluhaton sa balay, aron dulaon uban sa hamtong. Walay account, walay puntos ug walay anunsyo.', lede: 'Dungan mo nga magbansay sa screen. Dayon, buhata kini sa tinuod didto sa balay.' },
+});
+const games = await getGames();
+---
+<Base title={words.title} description={words.description} facts={[pathFacts([[site.name, to('/')], [words.title, to('/games/')]])]} look="children">
+  <div class="masthead">
+    <div class="container-page">
+      <h1 class="masthead-title">{words.title}</h1>
+      <p class="masthead-lede">{words.lede}</p>
+    </div>
+  </div>
+  <div class="container-page py-10 md:py-12"><GameList games={games} /></div>
+</Base>

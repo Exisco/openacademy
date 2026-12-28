@@ -411,6 +411,27 @@ Each page is a place in the school.
 - **Type:** Grandstander 800 for signs, and Andika for what children up to Grade 4 read in a room. Grandstander is self-hosted and covers basic Latin only.
 - **Contrast:** 4.5:1 for text everywhere, or 3:1 when large.
 
+## Games
+
+A game's pictures are richer than any other drawing on the site: warm light from a window, soft shading, true materials and small movements. That stops at the picture's white frame. The buttons, words and pages around it follow the rest of this guide.
+
+Each game is made for one age group and has one look. There is no switch between looks.
+
+| Ages | Pictures | Words and voice |
+| --- | --- | --- |
+| 5 to 7 | Big, round shapes in bright colours, very few things, large places to tap | Almost no text. Very short sentences, said slowly and warmly |
+| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short line at a time, said at a normal pace, as a friend would |
+| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact, with more of the why |
+
+- **On the page:** a blackboard with Play, a white note for the grown-up, every step as a card, and another white note with the real task. It reads and prints without a script.
+- **While playing** (`src/styles/games.css`): one step at a time over the whole window, on mint, with Back and Next on a green ledge as in the picture books. On wide screens the words stand beside the picture. Next is white until the step is done and then turns yellow, but it always works, so nobody is stuck.
+- **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. The background stays still. People who ask for less motion get none of it.
+- **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button leads to the real task on the page. No points, badges or streaks.
+- **A different answer** gets its own kind words, and never red, a cross or a buzzer.
+- **Sound:** voice, sounds and music each have a switch. Nothing plays before the first tap, and the music goes quiet under the voice. Every spoken word is also on the screen.
+- **Mulat** doesn't appear in games, because he never speaks to children.
+- **Drawings** are gradients and shapes in SVG, without filters, which are slow on cheap phones. Each is on a page once, and `<use>` shows it wherever it is needed.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -424,7 +445,7 @@ Each page is a place in the school.
 - **Do** keep buttons and inputs at the shared 44 px height.
 
 ### Don't:
-- **Don't** use soft gradients, glows or soft shadows for depth. A hard edge, as on a button, is fine.
+- **Don't** use soft gradients, glows or soft shadows for depth. A hard edge, as on a button, is fine. The pictures inside a game are the one exception.
 - **Don't** add another corner size; use the three in the scale.
 - **Don't** use red for emphasis; it means urgent or wrong.
 - **Don't** set ink-4 (#7C928B) or gold (#B8893A) as text.

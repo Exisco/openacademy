@@ -1,0 +1,61 @@
+name: Game voice
+
+# Records the lines of the games that a pull request adds or changes, and keeps the recordings with the run.
+# A person or Claude puts them in public/voice/games/ of the same pull request. It changes nothing in the repository itself.
+on:
+  pull_request:
+    paths: ['src/content/games/**', 'src/config/voice.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs', '.github/workflows/game-voice.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-voice-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Packages run here, so this job gets no key.
+  list:
+    name: Find the lines without a recording
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      missing: ${{ steps.check.outputs.missing }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: check
+        run: node scripts/game-voice.mjs --check
+
+  # The key is here, so this job installs no npm packages.
+  record:
+    name: Record them
+    needs: list
+    # GitHub gives no secrets to a pull request from a copy of the repository.
+    if: needs.list.outputs.missing != '[]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ^22.23.4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: node scripts/record-voice.mjs recordings
+        env:
+          LINES: ${{ needs.list.outputs.missing }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: game-voice
+          path: recordings
+          retention-days: 7

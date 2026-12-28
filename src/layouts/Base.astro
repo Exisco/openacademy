@@ -40,7 +40,7 @@ const alternates = addresses && Object.entries({
   'x-default': addresses.en,
 }).map(([code, address]) => ({ code, href: (isDemo ? '' : siteAddress) + address }));
 /** Nothing covers the page while a child learns. The teacher area is closed, and the preview can't be installed. */
-const offersInstall = !isDemo && !/^\/(lessons|exams\/.|teachers|samples)/.test(englishPath);
+const offersInstall = !isDemo && !/^\/(lessons|games\/.|exams\/.|teachers|samples)/.test(englishPath);
 const words = say({
   en: { skip: 'Skip to content', home: `${site.name}, home`, menu: 'Main', grades: 'Grades', subjects: 'Subjects', exams: 'Exams', teachers: 'For teachers', about: 'About', search: 'Search' },
   fil: { skip: 'Lumaktaw sa nilalaman', home: `${site.name}, unang pahina`, menu: 'Pangunahing menu', grades: 'Mga grade', subjects: 'Mga asignatura', exams: 'Mga pagsusulit', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', search: 'Maghanap' },

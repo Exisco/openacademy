@@ -34,6 +34,8 @@ jobs:
             java: true
           - name: Page weight
             run: npm run test:site
+          - name: Games in real browsers
+            run: npx playwright install --with-deps chromium webkit && npm run test:browser
           # HEAD^1 is main as it was before this change, which is the release an undo would bring back.
           - name: Undo
             run: npm run test:undo -- HEAD^1

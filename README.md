@@ -44,6 +44,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | Kindergarten: the plan, what a picture book's file holds, and the player | `src/kindergarten/`, books in `src/content/kindergarten/`, recordings in `public/voice/` |
+| Games: the engine, the drawings, the sounds, and what a game's file holds | `src/games/`, games in `src/content/games/`, recordings in `public/voice/games/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
@@ -158,6 +159,26 @@ A book has about 12 screens:
 `signs` says what the grown-up can look for. `tip` is what they can say or do on that screen. Pictures come from `src/lessons/scenes.ts`, as in [Reading and Literature](#reading-and-literature).
 
 Every English line has a recording, because a device's own voice differs from one to the next. [Record the new lines](docs/MAINTAINING.md#record-the-kindergarten-voice) after you change any words, or `npm test` fails. Filipino is read by the device if it has a Filipino voice. If not, the grown-up reads it aloud.
+
+### Make a game
+
+A game is a skill that a child practises on the screen beside a grown-up, and then does for real at home. The grown-up is the one who encourages, so there are no scores, stars to collect or reminders, and nothing about the child is kept. Every game lives under `/games/`, is in English, and is made for one age group, with pictures, words and a voice to match. A skill that suits two age groups gets two games.
+
+`src/content/games/washing-the-dishes.yaml` is a good one to copy. `src/games/format.ts` has the rules. A game holds:
+
+- `before`: for the grown-up, why it matters, how to invite the child, and what to do beside them.
+- `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of three:
+  - `pick`: tap the right things, in `order`. Every other thing needs a `reply` that helps the child look again.
+  - `carry`: bring `things` to a place. It `becomes` another drawing when all of them are there.
+  - `rub`: rub all over a thing with a tool, until what it `becomes` shows.
+- `finish`: the last picture. The game isn't the end, so `mission` hands over the real task as an invitation for today, with a small challenge in it. `tip` helps the grown-up to start it right away.
+- `after`: the same real task again on the page, words of praise, a question to talk about, and how to keep it safe.
+
+Each action also works with single taps and with the keyboard, so don't ask for a drag in the words. `at` is where the middle of a thing's foot stands, in a scene of 400 by 300. [How games look](docs/DESIGN.md#games) says which drawings suit which age.
+
+`src/games/engine/` plays the steps. It knows nothing about dishes, ages or the rest of the site, and imports nothing from it, so it can become a project of its own later. Add to it only when a game needs it. Sounds come from `src/games/sounds/`, whose README says where each is from.
+
+Every line has a recording. [Record the new lines](docs/MAINTAINING.md#record-the-voice-of-a-game) after you change any words, or `npm test` fails.
 
 ### Add a video to a lesson
 
@@ -339,11 +360,12 @@ npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, search, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
+npm run test:browser # plays every game by finger, taps and keyboard (once: npx playwright install chromium)
 npm run test:undo    # the last release still works if this one is undone
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
-GitHub runs the first five on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
+GitHub runs the first six on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
 
 ## Share and reuse
 

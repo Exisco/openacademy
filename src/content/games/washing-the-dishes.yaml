@@ -1,0 +1,111 @@
+# A game for a child and a grown-up. The README says what each part means, under "Make a game".
+title: Washing the dishes
+minutes: 5
+ages: [7, 10]
+about: Practise washing a plate on the screen, step by step. Then wash a real one together.
+learn:
+  - Wash, rinse and dry a plate in the right order.
+  - Say why each step matters.
+  - Know what to leave for a grown-up.
+before:
+  why: Washing the dishes is a first job that helps the whole family. A child who can do it feels trusted, and learns to look after shared things.
+  invite: “I'd love your help with the dishes tonight. Shall we practise together first?”
+  beside: Sit beside your child and let them do the tapping. Ask “Why do you think we do that?” before the voice explains.
+steps:
+  - place: kitchen
+    say: First, tap the one that a grown-up washes.
+    done: Yes, the knife!
+    why: A knife is sharp. Leave it beside the sink, where your grown-up can see it.
+    tip: Take out knives, hot pans and broken things before you start together.
+    things:
+      - { id: cup, name: Cup, art: cup, at: [74, 236], reply: "A cup is safe for you to wash. Look for the sharp one." }
+      - { id: knife, name: Knife, art: knife, at: [186, 270] }
+      - { id: spoon, name: Spoon, art: spoon, at: [312, 232], reply: "A spoon is safe for you to wash. Look for the sharp one." }
+    play: { kind: pick, order: [knife], sound: metal }
+  - place: kitchen
+    say: Put the food scraps in the pail.
+    done: Now the plate is ready to wash.
+    why: Scraps can block the drain. In the pail, they can turn into food for plants.
+    tip: At home, save the rice and vegetable scraps for the compost, or for the animals.
+    things:
+      - { id: plate, name: Plate, art: plate-side, at: [128, 262] }
+      - { id: rice, name: Rice, art: rice, at: [84, 234] }
+      - { id: peel, name: Banana peel, art: peel, at: [132, 222] }
+      - { id: leaf, name: Vegetable leaf, art: leaf, at: [176, 238] }
+      - { id: pail, name: Pail, art: pail, becomes: pail-full, at: [318, 262] }
+    play: { kind: carry, things: [rice, peel, leaf], to: pail, sound: soft }
+  - place: kitchen
+    say: Put a little soap on the wet sponge.
+    done: Look at the bubbles!
+    why: Soap lifts the oil off the plate. A little is enough.
+    tip: Show how much soap is enough, about the size of a peso coin.
+    things:
+      - { id: sponge, name: Sponge, art: sponge, becomes: sponge-soapy, at: [274, 254] }
+      - { id: soap, name: Dish soap, art: soap, at: [106, 254] }
+    play: { kind: carry, things: [soap], to: sponge, sound: bubbles }
+  - place: kitchen
+    say: Which one do we wash first? Tap them from the cleanest to the oiliest.
+    done: The glass, then the plate, then the pan.
+    why: When the oily pan is last, the sponge and the water stay clean for longer.
+    tip: Do this at home too. Line up the dishes together before you wash them.
+    things:
+      - { id: pan, name: Oily pan, art: pan, at: [82, 254], reply: "The pan has the most oil, so it goes last. Look for one that is cleaner." }
+      - { id: glass, name: Glass, art: glass, at: [206, 250] }
+      - { id: plate, name: Plate with a little food, art: plate-stained, at: [320, 256], reply: "The plate has a little food on it. Look for one that is even cleaner." }
+    play: { kind: pick, order: [glass, plate, pan], sound: glass }
+  - place: sink
+    say: Scrub the whole plate with the sponge.
+    done: Great scrubbing!
+    why: Rubbing loosens the food, and the soap carries it away. Scrub the back of the plate too.
+    tip: Little hands hold on better when the plate rests in the sink.
+    things:
+      - { id: plate, name: Dirty plate, art: plate-dirty, becomes: plate-soapy, at: [200, 262] }
+    play: { kind: rub, thing: plate, with: sponge-hand, throws: bubble, shape: round, sound: plate, rubbing: scrub }
+  - place: sink
+    say: Now pour water on the plate, until all the bubbles are gone.
+    done: Clean and shiny!
+    why: Rinsing washes away the soap and the food. A dipper uses less water than an open tap.
+    tip: Feel the plate with one finger together. A clean plate squeaks.
+    things:
+      - { id: plate, name: Plate with bubbles, art: plate-soapy, becomes: plate-clean, at: [200, 262] }
+    play: { kind: rub, thing: plate, with: dipper, throws: drop, shape: round, sound: plate, rubbing: water }
+  - place: kitchen
+    say: Stand the plate in the rack to dry.
+    done: There it goes!
+    why: Water runs off a plate that stands up, and the air dries it.
+    tip: Keep the rack low enough for your child to reach.
+    things:
+      - { id: rack, name: Dish rack, art: rack, becomes: rack-full, at: [276, 262] }
+      - { id: plate, name: Clean plate, art: plate-front, at: [86, 258] }
+    play: { kind: carry, things: [plate], to: rack, sound: plate }
+  - place: table
+    say: Last, wipe the wet table with a dry cloth.
+    done: The kitchen is clean again!
+    why: A clean, dry table keeps ants away. Wipe the floor if it is wet, so that nobody slips. Then wash your hands.
+    tip: Thank your child for the last step too. Many people forget it!
+    things:
+      - { id: table, name: Wet table, art: table-wet, becomes: table-dry, at: [200, 280] }
+    play: { kind: rub, thing: table, with: cloth-hand, throws: drop, shape: box, sound: soft, rubbing: wipe }
+finish:
+  place: kitchen
+  things:
+    - { id: rack, name: Dish rack with two clean plates, art: rack-two, at: [274, 262] }
+    - { id: glass, name: Clean glass, art: glass, at: [96, 258] }
+  say: The dishes in this game are done. The real ones are waiting for you!
+  mission: "Your mission today: wash two plates with your grown-up, one each. Can you make yours squeak?"
+  tip: Go now, while it's fresh. You could say “I'd love to do this with you. Which plate is yours?”
+after:
+  task: Today, wash two plates together, one each. Can you both make them squeak?
+  praise:
+    - “You scrubbed the back too. I noticed that.”
+    - “Thank you. You helped our whole family.”
+  talk: Which step was the hardest? What could we do together tomorrow?
+  safety:
+    - Stay beside your child the whole time.
+    - Start with a plastic plate and cool or slightly warm water.
+    - Wash knives, hot pans and anything broken yourself.
+    - If your child stands on a stool, check that it is steady and dry.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

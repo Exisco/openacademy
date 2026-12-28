@@ -376,6 +376,15 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 3. Run `npm run kindergarten-voice -- <folder>`. It records only new lines, about one every two seconds, and deletes recordings that no lesson uses. `npm run kindergarten-voice -- --check` only says what is missing.
 4. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again.
 
+## Record the voice of a game
+
+Every line of a [game](../README.md#make-a-game) has a recording in `public/voice/games/`, named after its words and the way they are said. The voice is the one of the lesson videos, from ElevenLabs, and `src/config/voice.ts` sets how it speaks to each age. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
+
+1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`.
+2. Download them, listen to them, and put them in `public/voice/games/`. **Lessons and exams** and **Games in real browsers** stay red until then.
+
+On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again.
+
 ## The videos for teachers
 
 Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. A third, on `/submit-lesson/`, shows how to send a lesson. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):

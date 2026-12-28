@@ -1,0 +1,11 @@
+---
+/** A list of games. Their drawings come first, once, however many cards use them. */
+import { sheet } from '../games/drawings-7-to-10';
+import type { Game } from '../games/library';
+import GameCard from './GameCard.astro';
+interface Props { games: Game[]; heading?: 'h2' | 'h3'; class?: string }
+const { games, heading, class: more } = Astro.props;
+const names = games.flatMap(({ facts: { finish } }) => [finish.place, ...finish.things.map(({ art }) => art)]);
+---
+<Fragment set:html={sheet(names)} />
+<ul class:list={['lesson-grid', more]}>{games.map((game) => <GameCard game={game} heading={heading} />)}</ul>

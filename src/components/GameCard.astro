@@ -1,0 +1,22 @@
+---
+/** A game in a list, with the picture of its last step. The list holds the drawings, in GameList.astro. */
+import { speak } from '../config/language';
+import { drawings, drawn } from '../games/drawings-7-to-10';
+import { agesOf, gameUrl, type Game } from '../games/library';
+interface Props { game: Game; heading?: 'h2' | 'h3' }
+const { game, heading: Heading = 'h2' } = Astro.props;
+const { id, facts } = game;
+const { to } = speak(Astro.url);
+const { place, things } = facts.finish;
+const picture = things.map(({ art, at: [x, y] }) => {
+  const { w, h } = drawings[art];
+  return `<g transform="translate(${x - w / 2} ${y - h})">${drawn(art)}</g>`;
+}).join('');
+---
+<li class="card game-card" lang="en">
+  <div class="game-cover" set:html={`<svg viewBox="0 0 400 300" aria-hidden="true">${drawn(place)}${picture}</svg>`} />
+  <Heading class="card-title"><a class="card-link" href={to(gameUrl(id))}>{facts.title}</a></Heading>
+  <p class="label">{agesOf(game)}</p>
+  <p class="card-desc">{facts.about}</p>
+  <p class="card-meta mt-auto"><span>{facts.minutes} minutes</span><span>With a grown-up</span></p>
+</li>

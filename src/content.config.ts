@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import { contributorSchema } from './contributors/format';
 import { plannedLessons } from './curriculum/catalogue';
 import { examSchema } from './exams/format';
+import { gameSchema } from './games/format';
 import { pictureBookSchema } from './kindergarten/format';
 import { credits } from './lessons/credits';
 
@@ -38,4 +39,9 @@ const kindergarten = defineCollection({
   schema: pictureBookSchema,
 });
 
-export const collections = { lessons, exams, contributors, kindergarten };
+const games = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/games' }),
+  schema: gameSchema,
+});
+
+export const collections = { lessons, exams, contributors, kindergarten, games };

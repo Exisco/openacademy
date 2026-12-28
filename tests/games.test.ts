@@ -1,0 +1,69 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { drawings } from '../src/games/drawings-7-to-10';
+import { Coverage, judgePick } from '../src/games/engine/rules';
+import { deliveryOf, gameSchema, spokenLines, voiceFile } from '../src/games/format';
+import { always, soundNames } from '../src/games/sounds';
+
+const games = readdirSync('src/content/games').map((name) => ({ name, facts: gameSchema.parse(parse(readFileSync(`src/content/games/${name}`, 'utf8'))) }));
+
+describe('the engine', () => {
+  it('imports nothing from outside its folder, so that it can move out', () => {
+    for (const name of readdirSync('src/games/engine')) {
+      const imports = [...readFileSync(`src/games/engine/${name}`, 'utf8').matchAll(/(?:from|import)\s*\(?'([^']+)'/g)].map((m) => m[1]);
+      for (const from of imports) expect(from, name).toMatch(/^\.\/[\w-]+\.ts$/);
+    }
+  });
+  it('takes things in the right order only', () => {
+    const order = ['glass', 'plate', 'pan'];
+    expect(judgePick(order, 0, 'glass')).toBe('right');
+    expect(judgePick(order, 0, 'pan')).toBe('other');
+    expect(judgePick(order, 1, 'glass')).toBe('already');
+    expect(judgePick(order, 1, 'plate')).toBe('right');
+  });
+  it('is content once nearly all of a thing is rubbed, and never after one line across it', () => {
+    const plate = new Coverage(100, true, 14, 0.9);
+    plate.rub(0, 50, 100, 50);
+    expect(plate.enough).toBe(false);
+    for (let y = 0; y <= 100; y += 20) plate.rub(0, y, 100, y);
+    expect(plate.enough).toBe(true);
+    plate.clear();
+    expect(plate.enough).toBe(false);
+  });
+  it('gets there with single taps too', () => {
+    for (const round of [true, false]) {
+      const thing = new Coverage(66, round, 14, 0.9);
+      let taps = 0;
+      for (let spot = thing.next(); spot && !thing.enough && taps < 100; spot = thing.next(), taps++) thing.rub(spot.x, spot.y, spot.x, spot.y);
+      expect(thing.enough).toBe(true);
+      expect(taps).toBeLessThan(40);
+    }
+  });
+});
+
+describe.each(games)('$name', ({ facts }) => {
+  it('keeps what a child hears short', () => {
+    for (const line of spokenLines(facts)) for (const sentence of line.split(/(?<=[.!?]) /)) expect(sentence.split(' ').length, sentence).toBeLessThanOrEqual(18);
+  });
+  it('has a point for every tool that does the work', () => {
+    for (const { play } of facts.steps) if (play.kind === 'rub') expect(drawings[play.with].tip, play.with).toBeDefined();
+  });
+});
+
+it('has a recording for every line, said for its age, and no others', () => {
+  const lines = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile(line, deliveryOf(facts))));
+  const folder = 'public/voice/games';
+  expect(existsSync(folder) ? readdirSync(folder).sort() : [], 'docs/MAINTAINING.md, "Record the voice of a game", says how to make them').toEqual([...new Set(lines)].sort());
+});
+
+it('picks how the voice speaks by age', () => {
+  expect([5, 6, 7, 9, 10, 12].map((age) => deliveryOf({ ages: [age, 12] }))).toEqual(['young', 'young', 'middle', 'middle', 'older', 'older']);
+});
+
+it('says where every sound comes from', () => {
+  const files = readdirSync('src/games/sounds').filter((name) => name.endsWith('.mp3')).map((name) => name.replace('.mp3', ''));
+  expect(files.sort()).toEqual([...soundNames, ...always].sort());
+  const sources = readFileSync('src/games/sounds/README.md', 'utf8');
+  for (const name of files) expect(sources, name).toContain(`\`${name}\``);
+});

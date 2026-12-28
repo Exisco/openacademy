@@ -1,11 +1,13 @@
 ---
 import '../../styles/classroom.css';
 import Contribute from '../../components/Contribute.astro';
+import GameList from '../../components/GameList.astro';
 import { speak } from '../../config/language';
 import { plannedLessons, scienceIdeas, subjects, topicOf, type Subject } from '../../curriculum/catalogue';
 import { levels } from '../../curriculum/levels';
 import { groupIn, scienceIdeaIn, subjectIn } from '../../curriculum/names';
 import { topics } from '../../curriculum/topics';
+import { getGames } from '../../games/library';
 import Base from '../../layouts/Base.astro';
 import { getLessons, lessonUrl } from '../../lessons/library';
 
@@ -19,20 +21,25 @@ const words = say({
   en: {
     title: `${name} lessons`, description: `Free ${name} lessons by grade and topic. No account needed.`,
     all: 'All subjects', pick: 'Find your grade, then pick a topic.', soon: 'Coming soon', minutes: 'minutes',
+    games: 'Play and practise together',
     science: 'Science becomes its own subject in Grade 3. These lessons bring it into other subjects.',
   },
   fil: {
     title: `Mga aralin sa ${name}`, description: `Mga libreng aralin sa ${name} ayon sa grade at paksa. Hindi kailangan ng account.`,
     all: 'Lahat ng asignatura', pick: 'Hanapin ang grade mo, saka pumili ng paksa.', soon: 'Malapit na', minutes: 'minuto',
+    games: 'Sabay na maglaro at magsanay',
     science: 'Nagiging hiwalay na asignatura ang Agham sa Grade 3. Dinadala ito ng mga araling ito sa ibang asignatura.',
   },
   ceb: {
     title: `Mga leksyon sa ${name}`, description: `Libreng mga leksyon sa ${name} sumala sa grade ug hilisgutan. Dili kinahanglan og account.`,
     all: 'Tanang asignatura', pick: 'Pangitaa ang imong grade, dayon pagpili og hilisgutan.', soon: 'Hapit na', minutes: 'ka minuto',
+    games: 'Dungan nga magdula ug magbansay',
     science: 'Mahimong bulag nga asignatura ang Siyensya sa Grade 3. Gidala kini niining mga leksyona ngadto sa ubang asignatura.',
   },
 });
 const lessons = await getLessons();
+/** Games teach everyday skills, for a child and a grown-up together. */
+const games = subject.id === 'life-skills' ? await getGames() : [];
 /** Grades 1 and 2 have no Science subject, so its page points to the lessons that carry science ideas. */
 const order = plannedLessons.map((p) => p.id);
 const early = subject.id !== 'science' ? [] : levels
@@ -61,6 +68,7 @@ const grades = levels
       {grades.length + early.length > 1 && (
         <ul class="mt-5 flex flex-wrap gap-3">
           {[...early, ...grades].map(({ level }) => <li><a class="btn btn-ghost" href={`#${level.id}`}>{level.name}</a></li>)}
+          {games.length > 0 && <li><a class="btn btn-ghost" href="#games">{words.games}</a></li>}
         </ul>
       )}
     </div>
@@ -112,5 +120,13 @@ const grades = levels
       </div>
     </section>
   ))}
+  {games.length > 0 && (
+    <section id="games" aria-labelledby="games-title" class="border-t border-rule py-10 md:py-12">
+      <div class="container-page">
+        <h2 id="games-title" class="font-display text-[2rem] leading-tight font-bold">{words.games}</h2>
+        <GameList games={games} heading="h3" class="mt-5" />
+      </div>
+    </section>
+  )}
   <Contribute />
 </Base>
