@@ -1,5 +1,5 @@
 /**
- * How Mulat's voice reads to each age. It is always the same ElevenLabs voice: only the delivery changes.
+ * How the ElevenLabs voices read to each age. The games have a voice of their own, in src/games/voice.ts, and the lesson videos have theirs.
  * docs/MAINTAINING.md says how to write for each age, under "Write for the ear".
  */
 export type AgeGroup = 'young' | 'middle' | 'older';
@@ -10,10 +10,7 @@ export function ageGroup(level: string): AgeGroup {
   return level === 'grade-5' || level === 'grade-6' ? 'older' : 'middle';
 }
 
-/** Mulat's voice at ElevenLabs. This only names it: the key that pays for it stays secret. */
-export const voiceId = 'sXcl1NoQHcU7NRh6Na5D';
-
-/** The ElevenLabs model that Ian heard and chose the voice with. */
+/** The ElevenLabs model that Ian heard the voices with. */
 export const voiceModel = 'eleven_multilingual_v2';
 
 /**
