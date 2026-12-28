@@ -264,9 +264,9 @@ npm run video -- publish shapes-around-us      # once the lesson's pull request 
 
 It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in `KHAN_EXPLAINER`.
 
-**The voice** comes from [ElevenLabs](https://elevenlabs.io), which is paid, if `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` are set. `npm run video` also reads them from `.env`, which git ignores. Without them, Khan Explainer's free Phonon voice speaks. ElevenLabs reads the whole script in one go, so changing one word pays for all of it again. It reads at another pace each time, so `make` has it read again, up to three times, if the video is too long or too short. A change to a drawing alone is free on the same computer, and GitHub pays each time it makes a video.
+**The voice** comes from [ElevenLabs](https://elevenlabs.io), which is paid, if `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`, the female voice, are set. `npm run video` also reads them from `.env`, which git ignores. Without them, Khan Explainer's free Phonon voice speaks. ElevenLabs reads the whole script in one go, so changing one word pays for all of it again. It reads at another pace each time, so `make` has it read again, up to three times, if the video is too long or too short. A change to a drawing alone is free on the same computer, and GitHub pays each time it makes a video.
 
-**Write for the ear.** Every video and Short has the same voice, and it speaks to each age in its own way. `make` picks the pace and the feeling from the lesson's grade, with the settings in `src/config/voice.ts`. The words are up to you:
+**Write for the ear.** English lessons have the male voice and Filipino ones the female voice, and each speaks to every age in its own way. `make` picks the voice from the lesson's language, and the pace and the feeling from its grade, with the settings in `src/config/voice.ts`. The words are up to you:
 
 | Grades | How it sounds | How to write the lines |
 | --- | --- | --- |
@@ -274,7 +274,7 @@ It stops and says why if text overlaps, is too small or runs off the board, if s
 | 2 to 4 (ages 7 to 10) | Normal pace, friendly | Short sentences, of about 12 words at most. Explain a new word right away |
 | 5 and 6 (ages 10 to 12) | Plainer, to the point | Full sentences that also say why. No baby talk, no cheering, and few exclamation marks |
 
-This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 92 and 40. Kindergarten's picture books can't have videos yet.
+This is for new videos. Finished ones stay as they are. A video may last up to 75 seconds and a Short up to 35. For Grade 1, where the ElevenLabs voice is slower, they may last up to 90 and 40. Kindergarten's picture books can't have videos yet.
 
 **The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
 

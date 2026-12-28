@@ -1,5 +1,5 @@
 /** A lesson's full video, for `npm run video -- make` and `next` (scripts/video.mjs). The drawing is in scripts/full/. */
-import { ageGroup, delivery, voiceModel, type AgeGroup } from '../config/voice.ts';
+import { ageGroup, delivery, voiceFor, voiceModel, type AgeGroup } from '../config/voice.ts';
 import { getPlannedLesson, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { levels } from '../curriculum/levels.ts';
 import { Stop, type Kind } from './video-upload.ts';
@@ -13,12 +13,12 @@ export function checkVoice(planId: string): void {
 export interface Voice { name: string; scene: Record<string, unknown>; age: AgeGroup }
 /** The voice for a lesson: from ElevenLabs if its key and voice are set, or else the free one, which reads to every age alike. The key stays in the environment, where Khan Explainer reads it. */
 export function videoVoice(planId: string, env: Record<string, string | undefined>): Voice {
-  const age = ageGroup(getPlannedLesson(planId).level);
+  const { level, language } = getPlannedLesson(planId), age = ageGroup(level);
   const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: voice } = env;
   if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' }, age };
   // With only one of them, the free voice would take over without a word.
   if (!key || !voice) throw new Stop(`ElevenLabs also needs ${key ? 'ELEVENLABS_VOICE_ID' : 'ELEVENLABS_API_KEY'}. Set both, or neither for the free voice.`);
-  return { name: 'ElevenLabs', scene: { eleven: { voice, model: voiceModel, settings: delivery[age] } }, age };
+  return { name: 'ElevenLabs', scene: { eleven: { voice: voiceFor(language, env), model: voiceModel, settings: delivery[age] } }, age };
 }
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
@@ -38,10 +38,9 @@ export function fullScene(planId: string, { kit, lesson, mulat, siteName, voice 
 /**
  * What a finished video or Short must be. `seconds` allows a little around what we ask for: 30 to 60, and about 20.
  * `slow` is the longest for the youngest, whom ElevenLabs reads to more slowly. Lines for them are also shorter, and each brings a pause.
- * A video's 92 is worked out, not timed: the 87 to 96 seconds at speed 0.9 (src/config/voice.ts) come to about 82 to 91 at 0.95.
  */
 const wanted: Record<Kind, { width: number; height: number; seconds: [number, number]; slow: number }> = {
-  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 92 },
+  youtube: { width: 1920, height: 1080, seconds: [30, 75], slow: 90 },
   short: { width: 1080, height: 1920, seconds: [12, 35], slow: 40 },
 };
 

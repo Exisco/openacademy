@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ageGroup, delivery, voiceModel } from '../src/config/voice';
+import { ageGroup, delivery, englishVoice, voiceFor, voiceModel } from '../src/config/voice';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { levels } from '../src/curriculum/levels';
 import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
@@ -267,7 +267,7 @@ describe('the full video', () => {
   it('speaks with ElevenLabs once its key and voice are set, and never puts the key in the scene', () => {
     const voice = videoVoice('which-has-more', keys);
     const scene = fullScene('which-has-more', { kit: 'kit', lesson: 'lesson', mulat: '', siteName: 'Mulat', voice });
-    expect(scene).toContain('"eleven":{"voice":"a-voice"');
+    expect(scene).toContain(`"eleven":{"voice":"${englishVoice}"`);
     expect(scene).not.toContain('a-key');
     expect(problemsOf('youtube', printed.replace('Phonon Juniper', 'ElevenLabs'), good, voice)).toEqual([]);
     expect(problemsOf('youtube', printed, good, voice)).toEqual([expect.stringContaining('not ElevenLabs')]);
@@ -277,19 +277,22 @@ describe('the full video', () => {
   });
   it('reads to each age in its own way, with the same voice', () => {
     const read = (level: string) => videoVoice(plannedLessons.find((plan) => plan.level === level && plan.language === 'en')!.id, keys).scene.eleven;
-    expect(read('grade-1')).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.young });
-    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.middle });
-    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: 'a-voice', model: voiceModel, settings: delivery.older });
+    expect(read('grade-1')).toEqual({ voice: englishVoice, model: voiceModel, settings: delivery.young });
+    for (const level of ['grade-2', 'grade-3', 'grade-4']) expect(read(level)).toEqual({ voice: englishVoice, model: voiceModel, settings: delivery.middle });
+    for (const level of ['grade-5', 'grade-6']) expect(read(level)).toEqual({ voice: englishVoice, model: voiceModel, settings: delivery.older });
     expect(ageGroup('kinder')).toBe('young');
     expect(levels.map(({ id }) => id)).toEqual(['kinder', 'grade-1', 'grade-2', 'grade-3', 'grade-4', 'grade-5', 'grade-6']);
+  });
+  it('has the male voice for English and the female one for Filipino', () => {
+    expect(voiceFor('en', keys)).toBe(englishVoice);
+    expect(voiceFor('fil', keys)).toBe('a-voice');
   });
   it('gives the slower voice for the youngest more time, and still catches a dragging reading', () => {
     const heard = printed.replace('Phonon Juniper', 'ElevenLabs');
     const lasting = (seconds: number, id: string) => problemsOf('youtube', heard, { ...good, seconds }, videoVoice(id, keys));
-    // src/config/voice.ts: 87 to 96 seconds at speed 0.9 come to about 82 to 91 at 0.95.
-    for (const seconds of [82, 88, 91]) expect(lasting(seconds, 'which-has-more')).toEqual([]);
+    expect(lasting(88, 'which-has-more')).toEqual([]);
     expect(lasting(78, 'the-young-moth')).toEqual([expect.stringContaining('30 to 75')]);
-    for (const seconds of [93, 96]) expect(lasting(seconds, 'which-has-more')).toEqual([expect.stringContaining('30 to 92')]);
+    expect(lasting(93, 'which-has-more')).toEqual([expect.stringContaining('30 to 90')]);
   });
   it('gives the free voice no more time, because it reads to every age at the same pace', () => {
     expect(problemsOf('youtube', printed, { ...good, seconds: 78 }, free)).toEqual([expect.stringContaining('30 to 75')]);
