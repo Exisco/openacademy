@@ -71,7 +71,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Scrape the scraps into the bin, scrub each plate until it is clean, rinse off the bubbles and set it to dry.
 - **Why it matters:** Soap lifts grease that water alone leaves behind.
 - **At home:** Wash one plastic plate together after a meal.
-- **Care:** Knives and broken glass are for adults.
+- **Care:** Knives and broken glass are for adults. A child who finds some stops, doesn't touch it and calls an adult.
 
 ### Goodbye, Germs!
 
@@ -123,7 +123,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Wash hands, crack the egg, wash hands again, set the heat, wait until the egg is firm and turn off the stove. Turning off the stove is a step of its own.
 - **Why it matters:** Cooking is about order and timing, and about leaving the kitchen safe.
 - **At home:** Cook one together. The adult handles the stove.
-- **Care:** An adult must be there for the real thing, and the game says so before and after.
+- **Care:** The adult handles the stove and the hot pan. An adult must be there for the real thing, and the game says so before and after.
 
 ### Stop, Look, Tawid!
 
@@ -136,10 +136,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
 - **Why it matters:** A child who has practised knows what to do without having to think.
 - **At home:** Find the strong table and agree on a meeting place outside.
-- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). It says nothing about a child who is alone, so that part is still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
+- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near and for outdoors are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
 
 ### Before Signal No. 1
 
@@ -147,7 +147,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** An adult puts the medicine, papers and water in first, and they stay in. The bag has room for only some other things. Choose between a flashlight, a blanket, a toy and more, then see how the night goes.
 - **Why it matters:** Packing before the storm leaves time to choose well.
 - **At home:** Check the family's real bag, or start one.
-- **Care:** Adults pack the medicine and decide when to leave.
+- **Care:** Adults pack the medicine, papers and water, and decide when to leave.
 
 ### Basura Squad
 
@@ -155,7 +155,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Drop each thing into the right bin: compostable (nabubulok), recyclable, or residual, which is what's left. Batteries go to an adult.
 - **Why it matters:** A banana peel can feed the soil, but only if it isn't mixed with plastic.
 - **At home:** Label two or three boxes and sort for one day.
-- **Care:** Broken glass, batteries and anything sharp are for adults. Barangays name their bins differently, and [the law](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf) says "non-recyclable" where many people say residual.
+- **Care:** Broken glass, batteries, anything sharp and dirty waste such as diapers and used tissues are for adults. A child who finds some stops, doesn't touch it and calls an adult. Everyone washes their hands after sorting. Barangays name their bins differently, and [the law](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf) says "non-recyclable" where many people say residual.
 
 ### Tipid Detectives
 
@@ -171,7 +171,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Fill a can with soil, plant a munggo seed, give it enough water and sunlight, and watch the days go by. Too much water is a mistake that the child can fix.
 - **Why it matters:** Living things need care every day, not all at once.
 - **At home:** Grow munggo on wet cotton or in a can, and draw it each day.
-- **Care:** A cut can has a sharp rim. An adult prepares the can and covers the rim, or uses a plastic cup, and makes small holes in the bottom of whichever will hold soil. An adult stays close and keeps the seeds away from the child's mouth, nose and ears. Everyone washes their hands after touching soil.
+- **Care:** Use only a can or cup that held food or water, never paint, chemicals or engine oil. A cut can has a sharp rim. An adult prepares the can and covers the rim, or uses a plastic cup, and makes small holes in the bottom of whichever will hold soil. An adult stays close and keeps the seeds away from the child's mouth, nose and ears. Everyone washes their hands after touching soil.
 
 ### Sukli Superstar
 
