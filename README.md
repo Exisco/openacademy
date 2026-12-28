@@ -57,6 +57,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Lessons that teachers write with their own AI: the page, the message for the AI, the standard document and its checks | `src/pages/submit-lesson/`, `src/submit/`, `scripts/submissions.mjs` |
 | Corrections that teachers ask for: which ones the AI may draft, and what it may change | `src/review/corrections.ts`, `scripts/reviews.mjs` |
 | What reviewers check, and the AI check of new lessons | `src/review/`, `scripts/check-lessons.mjs`, `.github/workflows/lesson-check.yml` |
+| The AI review of code, and what may merge by itself | `REVIEW.md`, `src/review/code-review.ts`, `scripts/review-code.mjs`, `.github/workflows/code-review.yml`, `.github/workflows/merge.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
@@ -339,11 +340,37 @@ npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, search, counting
 npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
+npm run test:browser # the built site in a real browser. Run `npm run build` first, and once `npx playwright install chromium`
 npm run test:undo    # the last release still works if this one is undone
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
-GitHub runs the first five on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does.
+GitHub runs the first six on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does. Pull requests that change only lessons skip the browser.
+
+### The code review
+
+When a pull request changes more than lessons, AI reviews the code before you do. Lessons have [their own check](#the-ai-check).
+
+1. **Review.** Claude Code's built-in [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the change, with our own rules from [`REVIEW.md`](REVIEW.md) on `main`. It reports small problems too.
+2. **Fix.** Another agent fixes everything it found, except in `.github/`, which GitHub lets no workflow change. The checks run on the fixes, apart from the access rules, which GitHub tests after the push. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, those are thrown away. The pull request's packages and tests run in a container that doesn't get the key to Claude.
+3. **Merge.** If nothing is left to fix and every check is green, the pull request merges by itself, **which also puts it online**. If a check fails and passes on a second run, start **Actions > Merge** by hand.
+
+A new feature that someone can use on the site needs a test in `tests/browser/`. If it has none, the fixer writes one. If it still has none after the fixes, the pull request doesn't merge by itself.
+
+These always wait for a person, even with nothing left to fix. The list is `personRules` in `src/review/code-review.ts`, and the AI can add a reason but not take one away:
+
+- a pull request that someone other than `iyanski` opened
+- logins, permissions, and what we keep or count about people
+- the database
+- keys, GitHub workflows, and how the site goes online
+- a package that is new or changes version
+- payments, prices, licences, and privacy or other legal words
+- pictures, fonts and other files that the AI can't read
+- more than 500 changed lines, or problems that are still there after the last review
+- lessons, and anything that posts to YouTube or Facebook
+- the code review itself
+
+The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
 
 ## Share and reuse
 

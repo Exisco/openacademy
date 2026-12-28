@@ -41,8 +41,13 @@ jobs:
         with:
           node-version: ^22.23.4
           cache: npm
+      # The packages are main's, because the check loads them beside the key to Claude, and a pull request could bring a bad one.
       - if: steps.setup.outputs.ready
-        run: npm ci --ignore-scripts && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+        run: |
+          git checkout HEAD^1 -- package.json package-lock.json
+          npm ci --ignore-scripts
+          git checkout HEAD -- package.json package-lock.json
+          npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
       # Answers from earlier pushes, so only lessons that changed since are read again.
       - if: steps.setup.outputs.ready
         uses: actions/cache/restore@v6
@@ -84,6 +89,6 @@ jobs:
           fi
           # A comment doesn't lift an earlier "changes requested", which would go on showing on the pull request.
           if [ "$event" != REQUEST_CHANGES ]; then
-            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
+            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
               while read -r id; do gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message='A later AI check found nothing that must be fixed.' --silent; done
           fi

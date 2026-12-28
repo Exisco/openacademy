@@ -2,8 +2,16 @@ name: Checks
 
 on:
   pull_request:
+    # A draft may have waited for weeks, so it is checked again with the main of today.
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
+  # GitHub starts nothing for a push or a merge that a workflow makes, so the code review and "Merge" ask for the checks.
+  workflow_dispatch:
+    inputs:
+      pull:
+        description: Number of the pull request whose branch this is. Leave it empty for main
+        required: false
 
 permissions:
   contents: read
@@ -37,11 +45,19 @@ jobs:
           # HEAD^1 is main as it was before this change, which is the release an undo would bring back.
           - name: Undo
             run: npm run test:undo -- HEAD^1
+          - name: Browser
+            run: npx playwright install --with-deps chromium && npx astro build && npm run test:browser
+            codeOnly: true
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: ${{ inputs.pull && '0' || '2' }}
+      # Makes HEAD this branch merged into main, as GitHub does for a pull request by itself.
+      - if: inputs.pull
+        run: |
+          git checkout --quiet --detach origin/main
+          git -c user.name=checks -c user.email=checks@localhost merge --quiet --no-ff "$GITHUB_SHA"
       - uses: actions/setup-node@v7
         with:
           node-version: ^22.23.4
@@ -53,7 +69,14 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: npm ci
-      - run: ${{ matrix.run }}
+      # Lessons don't change how the site works, so they skip the browser.
+      - id: scope
+        if: matrix.codeOnly
+        run: |
+          changes=$(node scripts/review-code.mjs scope HEAD^1)
+          echo "changes=$changes" >> "$GITHUB_OUTPUT"
+      - if: ${{ !matrix.codeOnly || steps.scope.outputs.changes != 'lessons' }}
+        run: ${{ matrix.run }}
 
   # The one check that main's merge rule names, so adding a check above needs no change in GitHub's settings.
   # It must always run: GitHub counts a skipped check as passed.
