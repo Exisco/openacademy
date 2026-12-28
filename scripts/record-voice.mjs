@@ -1,23 +1,23 @@
 /**
- * Records lines with ElevenLabs: `node scripts/record-voice.mjs <folder>`, with ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID,
+ * Records lines with ElevenLabs: `node scripts/record-voice.mjs <folder>`, with ELEVENLABS_API_KEY
  * and the LINES that `node scripts/game-voice.mjs --check` found. It uses no packages, because it holds the key.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { delivery as settings } from '../src/config/voice.ts';
+import { delivery as settings, voiceId, voiceModel } from '../src/config/voice.ts';
 
 /** `lines` is a list of { file, line, delivery }. Each one is paid for. */
 export async function record(folder, lines) {
-  const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: voice } = process.env;
-  if (!(key && voice)) throw new Error('Set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID');
+  const key = process.env.ELEVENLABS_API_KEY;
+  if (!key) throw new Error('Set ELEVENLABS_API_KEY');
   mkdirSync(folder, { recursive: true });
   // One at a time, because ElevenLabs limits how many it reads at once.
   for (const { file, line, delivery } of lines) {
-    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+    const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'content-type': 'application/json' },
-      body: JSON.stringify({ text: line, model_id: 'eleven_multilingual_v2', voice_settings: settings[delivery] }),
+      body: JSON.stringify({ text: line, model_id: voiceModel, voice_settings: settings[delivery] }),
     });
     if (!response.ok) throw new Error(`ElevenLabs ${response.status}: ${await response.text()}`);
     // Silence at both ends goes, every line is made equally loud, and the file gets small enough for a phone.

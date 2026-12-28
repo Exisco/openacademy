@@ -53,8 +53,6 @@ jobs:
         env:
           LINES: ${{ needs.list.outputs.missing }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          # A voice on trial for the games. The lesson videos keep the one in the secret ELEVENLABS_VOICE_ID.
-          ELEVENLABS_VOICE_ID: sXcl1NoQHcU7NRh6Na5D
       - uses: actions/upload-artifact@v7
         with:
           name: game-voice
