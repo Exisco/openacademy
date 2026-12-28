@@ -82,10 +82,10 @@ function ffmpeg(problem, ...options) {
 }
 
 /**
- * The variables that Khan Explainer and its packages don't get, because others write them. Node leaves out a variable that is undefined.
+ * The only variables that Khan Explainer and its packages get, because others write them. Node leaves out a variable that is undefined.
  * They can still read your files, such as the saved sign-ins.
  */
-const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined, GITHUB_TOKEN: undefined };
+const allowed = Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'LANG', 'CHROME', 'KHAN_EXPLAINER', 'PHONON_PY'].map((name) => [name, process.env[name]]));
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene) {
@@ -95,7 +95,7 @@ function render(id, name, scene) {
   const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env: { ...process.env, ...secrets } });
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env: allowed });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   return { video: join(work, `${name}.mp4`), printed: made.stdout };
@@ -235,7 +235,7 @@ const commands = {
 
   make(id) {
     if (!id) throw new Stop('Name the lesson.');
-    checkApproved(id, hasVideo(readLesson(id).text));
+    readLesson(id);
     checkVoice(id);
     const files = { full: `scripts/full/${id}.js`, short: `scripts/short/${id}.js`, thumbnail: `scripts/thumbnail/${id}.html` };
     const missing = Object.values(files).filter((file) => !existsSync(file));
@@ -273,8 +273,10 @@ const commands = {
       return console.log(JSON.stringify(lessons.map((plan) => ({ lesson: plan.id, name: madeAs(plan.id) })).filter(({ name }) => !findMade(name))));
     }
     if (id) {
-      readLesson(id);
-      return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
+      const { text } = readLesson(id);
+      const name = madeAs(id);
+      if (findMade(name)) checkApproved(id, hasVideo(text));
+      return console.log(JSON.stringify([{ lesson: id, name }]));
     }
     throw new Stop('Name a lesson, or --since and a commit.');
   },
