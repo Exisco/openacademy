@@ -30,9 +30,9 @@ const { id, facts } = game;
 const { language, to, say } = speak(Astro.url);
 /** The game itself is in English, whichever language the site is in. */
 const page = say({
-  en: { all: 'All games', keeps: 'Nothing is saved, and there are no scores.', print: 'Print the steps', about: 'About this game', ai: 'AI use', sound: 'Sound', mistake: 'Report a mistake', account: 'It uses GitHub, with a free account.' },
-  fil: { all: 'Lahat ng laro', keeps: 'Walang itinatago tungkol sa bata, at walang puntos.', print: 'I-print ang mga hakbang', about: 'Tungkol sa larong ito', ai: 'Paggamit ng AI', sound: 'Tunog', mistake: 'Magsabi ng mali', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.' },
-  ceb: { all: 'Tanang dula', keeps: 'Walay gitipigan mahitungod sa bata, ug walay puntos.', print: 'I-print ang mga lakang', about: 'Mahitungod niining dulaa', ai: 'Paggamit sa AI', sound: 'Tingog', mistake: 'Isulti ang sayop', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
+  en: { all: 'All games', keeps: 'Nothing is saved, and there are no scores.', print: 'Print the steps', about: 'About this game', ai: 'AI use', teaches: 'What it teaches', sound: 'Sound', mistake: 'Report a mistake', account: 'It uses GitHub, with a free account.' },
+  fil: { all: 'Lahat ng laro', keeps: 'Walang itinatago tungkol sa bata, at walang puntos.', print: 'I-print ang mga hakbang', about: 'Tungkol sa larong ito', ai: 'Paggamit ng AI', teaches: 'Ang itinuturo nito', sound: 'Tunog', mistake: 'Magsabi ng mali', account: 'Sa GitHub ito ginagawa, gamit ang libreng account.' },
+  ceb: { all: 'Tanang dula', keeps: 'Walay gitipigan mahitungod sa bata, ug walay puntos.', print: 'I-print ang mga lakang', about: 'Mahitungod niining dulaa', ai: 'Paggamit sa AI', teaches: 'Ang gitudlo niini', sound: 'Tingog', mistake: 'Isulti ang sayop', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
 });
 const files = import.meta.glob<string>('../../games/sounds/*.mp3', { eager: true, query: '?url', import: 'default' });
 const heard = facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]));
@@ -112,7 +112,7 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
       <dl class="record mt-4">
         <CreditRows {...named} />
         <div class="record-row"><dt class="label">{page.ai}</dt><dd>{aiLabel(game, named.author, language)}.</dd></div>
-        <div class="record-row"><dt class="label">What it teaches</dt><dd lang="en">{facts.learn.join(' ')}</dd></div>
+        <div class="record-row"><dt class="label">{page.teaches}</dt><dd lang="en">{facts.learn.join(' ')}</dd></div>
         <div class="record-row"><dt class="label">{page.sound}</dt><dd lang="en">A computer made the voice, with ElevenLabs. The sounds of things are recordings by {recordedBy}. {musicCredits[delivery]}</dd></div>
       </dl>
       {!isDemo && <button class="no-print btn btn-ghost mt-5" type="button" id="print"><Icon name="printer" />{page.print}</button>}
@@ -131,7 +131,11 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
   const isApp = matchMedia('(scripting: enabled)').matches;
 
   startGame(game, {
-    cover: hideRestOfPage,
+    cover(player, covered) {
+      // The browser's Forward button can open the game while a sheet is open, and the sheet would block it.
+      if (covered) sheets.forEach((each) => each.close());
+      hideRestOfPage(player, covered);
+    },
     doItForReal() {
       if (isApp) return sheet('after').showModal();
       sheet('after').scrollIntoView();
@@ -143,4 +147,6 @@ const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['
   // Paper shows everything in its place, so nothing may lie over the page.
   addEventListener('beforeprint', () => sheets.forEach((each) => each.close()));
   document.getElementById('print')?.addEventListener('click', () => print());
+  // Everything works now, so the page can look like an app. If this script never arrives, it stays in one column.
+  game.dataset.app = '';
 </script>

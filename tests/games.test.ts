@@ -77,6 +77,12 @@ it('refuses words and drawings that a step never uses', () => {
     expect(accepted(kind, {}), kind).toBe(true);
     expect(accepted(kind, { reply: 'Look again.' }), kind).toBe(false);
   }
+  const besideRubbed = (more: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === 'rub' ? { ...step, things: [...step.things, { id: 'cup', name: 'Cup', art: 'cup', at: [60, 236], ...more }] } : step)) }).success;
+  expect(besideRubbed({})).toBe(true);
+  expect(besideRubbed({ becomes: 'glass' })).toBe(false);
+  const atTheEnd = (more: object) => gameSchema.safeParse({ ...facts, finish: { ...facts.finish, things: facts.finish.things.map((thing) => ({ ...thing, ...more })) } }).success;
+  expect(atTheEnd({})).toBe(true);
+  for (const more of [{ reply: 'Look again.' }, { becomes: 'cup' }]) expect(atTheEnd(more)).toBe(false);
 });
 
 it('takes ages from 5 to 12, the youngest first', () => {

@@ -399,6 +399,7 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **DepEd's competencies**, in `src/curriculum/competencies/` and wherever a page quotes them. Philippine law gives government works no copyright, but using them for profit needs the agency's approval first ([RA 8293, section 176](https://chanrobles.com/legal7copyright.htm)).
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
+- **Sounds and music of the games**, in `src/games/sounds/`, made with other people's recordings and instruments: [the README there](src/games/sounds/README.md) says where each is from, and its licence.
 - **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.

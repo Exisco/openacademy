@@ -60,7 +60,8 @@ const circle = (x: number, y: number, r: number, fill: string, more = '') => `<c
 const ellipse = (x: number, y: number, rx: number, ry: number, fill: string, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${more}/>`;
 const box = (x: number, y: number, w: number, h: number, r: number, fill: string, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
 const shape = (d: string, fill: string, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
-const line = (d: string, colour: string, thick = 2, opacity = 1) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${thick}" stroke-opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const round = ' stroke-linecap="round" stroke-linejoin="round"';
+const line = (d: string, colour: string, thick = 2, opacity = 1) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${thick}" stroke-opacity="${opacity}"${round}/>`;
 const paint = (name: string) => `url(#g-${name})`;
 /** Points to a drawing, a place or a part in the sheet. */
 export const drawn = (name: string) => `<use href="#d-${name}"/>`;
@@ -186,11 +187,16 @@ export const places = {
 const artOf = (name: string) => parts[name] ?? places[name as keyof typeof places] ?? drawings[name].art;
 /** Leaves out what the browser takes as given, so that the page stays light. */
 const slim = (art: string) => art.replace(/\n\s*/g, '').replace(/ (?:(?:x|y|cx|cy|rx)="0"|stroke-opacity="1")/g, '').replace(/(?<=[" (])0\./g, '.').replaceAll(' />', '/>');
+/** A drawing with its name. Its lines take their round ends from the group, so that the page says it once for each drawing. */
+const group = (name: string) => {
+  const art = slim(artOf(name));
+  return `<g id="d-${name}"${art.includes(round) ? round : ''}>${art.replaceAll(round, '')}</g>`;
+};
 
 /** Holds the colours, and each named drawing once with all that it points to. It comes before the drawings that point to it. */
 export function sheet(names: string[]): string {
   const wanted = new Set([...names, ...thrown]);
   // A set goes on to what is added while it is read.
   for (const name of wanted) for (const [, part] of artOf(name).matchAll(/#d-([a-z-]+)/g)) wanted.add(part);
-  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${slim(paints)}${[...wanted].map((name) => `<g id="d-${name}">${slim(artOf(name))}</g>`).join('')}</defs></svg>`;
+  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${slim(paints)}${[...wanted].map(group).join('')}</defs></svg>`;
 }

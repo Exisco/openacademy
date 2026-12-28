@@ -1,6 +1,6 @@
 # Game ideas
 
-Ideas for learning games, for Kindergarten to Grade 6. They are planned for `mulat.ph/games/`, which opens with the first game. Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
+Ideas for learning games, for Kindergarten to Grade 6. The finished ones are at [mulat.ph/games/](https://mulat.ph/games/). Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
 
 This is a list to choose from, not a promise to build.
 
@@ -8,7 +8,7 @@ This is a list to choose from, not a promise to build.
 
 | Title | Skill | Grades (ages) | What the child does | DepEd competency | Status | Added |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | Building | Dec 2026 |
+| [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | [Live](https://mulat.ph/games/washing-the-dishes/) | Dec 2026 |
 | [Goodbye, Germs!](#goodbye-germs) | Washing your hands | K to 1 (5 to 7) | Wet, soap, scrub, rinse, dry | `g1-gmrc-t1-07` | Idea | Dec 2026 |
 | [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
 | [Wake Up, Sleepy Bed!](#wake-up-sleepy-bed) | Making your bed | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |

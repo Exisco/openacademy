@@ -52,6 +52,7 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
       play.things.forEach(find);
       if (play.things.includes(play.to)) problem(`"${play.to}" can't be brought to itself`);
     }
+    if (play.kind === 'rub') for (const t of things) if (t.becomes && t.id !== target) problem(`"${t.id}" can't become anything, because only "${target}" is rubbed`);
     const found = find(target);
     if (found && !found.becomes) problem(`Say what "${target}" becomes`);
   }
@@ -73,7 +74,7 @@ export const gameSchema = z.object({
   before: z.object({ why: text, invite: text, beside: text }).strict(),
   steps: z.array(step).min(3).max(12),
   /** The game isn't the end: `mission` hands over the real task, for today, and `tip` helps the grown-up to start it. */
-  finish: z.object({ place, things: z.array(thing).min(1), say: text, mission: text, tip: text }).strict(),
+  finish: z.object({ place, things: z.array(thing).min(1).refine((things) => things.every((t) => !t.reply && !t.becomes), 'Nothing here can have a reply or become anything, because the last picture has nothing to do'), say: text, mission: text, tip: text }).strict(),
   /** For the grown-up: one real thing to do together, words of praise, a question, and how to keep it safe. */
   after: z.object({ task: text, praise: z.array(text).min(1), talk: text, safety: z.array(text).min(1) }).strict(),
   ...credits,

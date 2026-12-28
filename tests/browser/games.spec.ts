@@ -323,7 +323,21 @@ test('a game that is closed and opened again quickly stays open, and Back still 
   await expect(page).toHaveURL(/\/games\/washing-the-dishes\/$/);
 });
 
-test('a thing that is held while the game closes goes back', async ({ page }) => {
+test('the Forward button closes an open sheet and opens the game', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  await part(page, 'close').click();
+  // Going back in the history comes a moment later.
+  await page.waitForTimeout(300);
+  await page.locator('[data-opens=before]').click();
+  await expect(page.locator('dialog[open]')).toHaveCount(1);
+  await page.goForward();
+  await expect(step(page)).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await part(page, 'close').click();
+  await expect(page.locator('.game')).not.toHaveAttribute('data-open');
+});
+
+test('a thing that is held while the game closes goes back',async ({ page }) => {
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
   const rice = page.getByRole('button', { name: 'Rice' });
@@ -492,7 +506,17 @@ test.describe('without a script', () => {
   });
 });
 
-test('the games are easy to find', async ({ page }) => {
+test('every step can be read when the script never arrives', async ({ page }) => {
+  // Empty, so it does nothing without a message from the browser.
+  await page.route(/\.js$/, (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.goto('/games/washing-the-dishes/');
+  await expect(part(page, 'start')).toBeHidden();
+  await expect(page.getByText('Put a little soap on the wet sponge.')).toBeVisible();
+  await expect(page.getByText('Stay beside your child the whole time.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Before you play' })).toBeHidden();
+});
+
+test('the games are easy to find',async ({ page }) => {
   await page.goto('/subjects/life-skills/');
   const card = page.locator('.game-card');
   // Every part of the card has a row of its own.
