@@ -332,7 +332,7 @@ When a pull request changes more than lessons, AI reviews the code before you do
 2. **Fix.** Another agent fixes everything it found, except in `.github/`, which GitHub lets no workflow change. The checks run on the fixes, apart from the access rules, which GitHub tests after the push. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, those are thrown away.
 3. **Merge.** If nothing is left to fix and every check is green, the pull request merges by itself, **which also puts it online**. If a check fails and passes on a second run, start **Actions > Merge** by hand.
 
-A new feature that someone can use on the site needs a test in `tests/browser/`. If it has none, the fixer writes one.
+A new feature that someone can use on the site needs a test in `tests/browser/`. If it has none, the fixer writes one. If it still has none after the fixes, the pull request doesn't merge by itself.
 
 These always wait for a person, even with nothing left to fix. The list is `personRules` in `src/review/code-review.ts`, and the AI can add a reason but not take one away:
 
@@ -346,7 +346,7 @@ These always wait for a person, even with nothing left to fix. The list is `pers
 - lessons, and anything that posts to YouTube or Facebook
 - the code review itself
 
-The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, request changes yourself or turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed.
+The result is a review on the pull request. **Approved** merges by itself. A comment means that it is ready for you to merge. **Changes requested** lists what is left, or says that the review didn't finish. To hold a pull request back, request changes yourself or turn it into a draft. Drafts, pull requests from forks and those into another branch than `main` aren't reviewed, although **Code review** can be green on them. If a pull request is moved to `main` later, also when GitHub does it because the other branch was merged and deleted, push to it or turn it into a draft and back to get its review.
 
 ## Share and reuse
 

@@ -23,13 +23,18 @@ const changedSince = (base) => readNumstat(diff('--numstat', '-z', base));
 /** Only pull requests into main are reviewed. GitHub names the branch here. */
 const intoMain = (process.env.GITHUB_BASE_REF || 'main') === 'main';
 
-/** No question starts or goes on after this, so that the result is still posted before the workflow's own time limit. */
+/** No question or check starts or goes on after this, so that the result is still posted before the workflow's own time limit. */
 const stopAt = Date.now() + 110 * 60_000;
+/** In milliseconds. Throws when it is used up, which leaves the review unfinished. */
+function timeLeft() {
+  const left = stopAt - Date.now();
+  if (left < 60_000) throw new Error('The code review ran out of time');
+  return left;
+}
 /** Asks once, and once more if there is no usable answer. `use` throws for an incomplete answer, and `again` runs before the second try. */
 async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = () => {}) {
   for (let attempt = 1; ; attempt++) {
-    const left = Math.floor((stopAt - Date.now()) / 60_000);
-    if (left < 1) throw new Error('The code review ran out of time');
+    const left = Math.floor(timeLeft() / 60_000);
     try {
       return use(await askClaude({ ...task, minutes: Math.min(minutes, left) }));
     } catch (error) {
@@ -85,10 +90,16 @@ function failedChecks(base) {
   // hide it: this process keeps the key, and code that runs as the same user can read it there.
   const { CLAUDE_CODE_OAUTH_TOKEN: _, ...env } = process.env;
   for (const command of ['npm run check', 'npm test', `npm run test:undo -- ${base}`, 'npm run test:site', 'npx playwright install --with-deps chromium', 'npm run test:browser']) {
-    const { status, stdout, stderr } = spawnSync(command, { ...big, shell: true, env, timeout: 15 * 60_000 });
-    if (status !== 0) return { command, output: `${command}\n${`${stdout}\n${stderr}`.slice(-20_000)}` };
+    const { status, stdout, stderr } = spawnSync(command, { ...big, shell: true, env, timeout: Math.min(15 * 60_000, timeLeft()) });
+    if (status !== 0) {
+      // A check that was cut short says nothing about the fixes.
+      timeLeft();
+      return { command, output: `${command}\n${`${stdout}\n${stderr}`.slice(-20_000)}` };
+    }
   }
 }
+
+const withoutTest = (todo) => ({ file: 'tests/browser', line: 1, severity: 'Important', summary: 'This adds a new feature, and no test uses it in a real browser.', failure_scenario: todo });
 
 async function run() {
   const base = git('merge-base', 'origin/main', 'HEAD');
@@ -109,7 +120,7 @@ async function run() {
     found = await review(`${base}..HEAD`, code.length < changed.length ? code : undefined, true);
     const attention = await attending;
     person.push(...attention.person);
-    if (attention.untested) found.push({ file: 'tests/browser', line: 1, severity: 'Important', summary: 'This adds a new feature, and no test uses it in a real browser.', failure_scenario: attention.untested });
+    if (attention.untested) found.push(withoutTest(attention.untested));
 
     for (let round = 1; found.length; round++) {
       console.log(`Round ${round}: ${found.length} to fix\n${found.map((f) => `- ${f.severity} ${f.file}:${f.line} ${f.summary}`).join('\n')}`);
@@ -138,13 +149,23 @@ async function run() {
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
       (committed && !dropped ? outcome.fixed : outcome.open).push(...judged.filter((f) => f.fixed));
-      outcome.disputed.push(...judged.filter((f) => !f.fixed));
+      outcome.open.push(...judged.filter((f) => f.needsPerson));
+      outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
       found = await review(`${before}..HEAD`, undefined, false);
     }
     // Asked again, because the fixes are part of the change now.
-    if (git('rev-parse', 'HEAD') !== original) person.push(...(await attend(base)).person);
+    if (git('rev-parse', 'HEAD') !== original) {
+      const attention = await attend(base);
+      person.push(...attention.person);
+      if (attention.untested) {
+        const problem = withoutTest(attention.untested);
+        // This answer replaces what became of the same problem before the fixes.
+        for (const list of ['fixed', 'disputed', 'open']) outcome[list] = outcome[list].filter((f) => f.summary !== problem.summary);
+        outcome.open.push(problem);
+      }
+    }
   } catch (error) {
     // Fixes that passed the checks are committed by now, so they are still published.
     console.error(error);
@@ -161,6 +182,18 @@ async function run() {
 }
 
 const start = (workflow, ref, inputs) => github('POST', `actions/workflows/${workflow}/dispatches`, { ref, ...(inputs && { inputs }) });
+
+/** Tries for a while, because GitHub may have a problem, or need a moment before it knows a commit that was just pushed. */
+async function patiently(send) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return send();
+    } catch (error) {
+      if (attempt === 4) throw error;
+      await wait(15_000);
+    }
+  }
+}
 
 /** False if the owner disabled the workflow "Merge", because GitHub then refuses to start it. */
 function mergingIsOn() {
@@ -188,6 +221,7 @@ async function publish() {
   if (pull.state !== 'open' || pull.head.sha !== process.env.HEAD_SHA) return console.log('The pull request was closed, or someone pushed in the meantime. A new push gets its own review.');
   const sha = git('rev-parse', 'HEAD');
   const pushed = sha !== process.env.HEAD_SHA;
+  let noChecks = false;
   if (pushed) {
     const { status } = spawnSync('git', ['push', '--quiet', `https://x-access-token:${token}@github.com/${repository}.git`, `HEAD:refs/heads/${branch}`], { stdio: 'inherit' });
     if (status !== 0) {
@@ -195,23 +229,21 @@ async function publish() {
       throw new Error('GitHub refused the fixes');
     }
     // GitHub starts no checks for a push that a workflow makes, unless the workflow asks for them.
-    start('checks.yml', branch, { pull: number });
+    try {
+      await patiently(() => start('checks.yml', branch, { pull: number }));
+    } catch (error) {
+      // The review is still posted, because a second run would find a new commit and stop.
+      console.error(error);
+      noChecks = true;
+      process.exitCode = 1;
+    }
   }
   const merging = event === 'APPROVE' && mergingIsOn();
   // GitHub refuses a review longer than 65,536 characters.
   let body = readFileSync(`${folder}/report.md`, 'utf8').slice(0, 60_000);
   if (!merging) body = body.replace(mergesByItself, 'Merging by itself is turned off, so this waits for a person to merge it.');
-  /** Tries for a while, because GitHub may need a moment before it knows a commit that was just pushed. */
-  const post = async (as, text) => {
-    for (let attempt = 1; ; attempt++) {
-      try {
-        return github('POST', `pulls/${number}/reviews`, { commit_id: sha, event: as, body: text });
-      } catch (error) {
-        if (attempt === 4) throw error;
-        await wait(15_000);
-      }
-    }
-  };
+  if (noChecks) body += '\nGitHub did not start the checks for the fixes. Start **Actions > Checks** by hand, on the branch of this pull request and with its number.\n';
+  const post = (as, text) => patiently(() => github('POST', `pulls/${number}/reviews`, { commit_id: sha, event: as, body: text }));
   try {
     await post(event, body);
   } catch (error) {
@@ -224,12 +256,19 @@ async function publish() {
   if (event === 'REQUEST_CHANGES') process.exitCode = 1;
 }
 
+/** What a commit changes, counted by Git as in the review. GitHub's own list can't tell a picture from an empty file. */
+function changedIn(sha) {
+  // The workflow has only the last commit of main, and the comparison needs the commit where the branch began.
+  git('fetch', '--quiet', '--depth=2147483647', `https://x-access-token:${process.env.GH_TOKEN}@github.com/${repository}.git`, '+refs/heads/main:refs/remotes/origin/main', sha);
+  return changedSince(`origin/main...${sha}`);
+}
+
 async function merge(number, sha) {
+  let changed;
   for (let minute = 0; minute < 40; minute++, await wait(60_000)) {
     const pull = github('GET', `pulls/${number}`);
     if (pull.state !== 'open' || pull.draft || pull.base.ref !== 'main' || pull.head.sha !== sha || pull.head.repo?.full_name !== repository) return console.log('This commit is no longer waiting to be merged.');
-    // GitHub shows no patch for a binary file, nor for a file that only moved.
-    const changed = all(`pulls/${number}/files`).flatMap((f) => [{ path: f.filename, lines: f.changes, binary: !f.patch && !f.changes && f.status !== 'renamed' },...(f.previous_filename ? [{ path: f.previous_filename, lines: 0 }] : [])]);
+    changed ??= changedIn(sha);
     const runs = github('GET', `commits/${sha}/check-runs?per_page=100`).check_runs;
     const { answer, why } = mayMerge(sha, changed, all(`pulls/${number}/reviews`), runs);
     console.log(why);

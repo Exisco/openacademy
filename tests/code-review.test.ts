@@ -42,6 +42,9 @@ describe('what a person must merge', () => {
     expect(personReasons(readNumstat('-\t-\tpublic/mulat.png\0'))).toHaveLength(1);
     expect(personReasons(readNumstat('-\t-\tsrc/assets/fonts/inter-latin.woff2\0'))).toHaveLength(1);
   });
+  it('lets an empty file, or one that only became executable, through', () => {
+    expect(personReasons(readNumstat('0\t0\tdocs/.gitkeep\0'))).toEqual([]);
+  });
   it('waits for a person when the change is large, without counting the list of packages', () => {
     expect(personReasons([{ path: 'src/pages/about.astro', lines: largeChange }])).toEqual([]);
     expect(personReasons([{ path: 'src/pages/about.astro', lines: largeChange + 1 }])).toHaveLength(1);
@@ -81,10 +84,15 @@ describe('the result', () => {
     expect(commitNote('Uses #main and #fff')).toBe('Uses #main and #fff');
   });
   it('never loses a problem that the fixer skips or answers twice', () => {
-    const answer = { problem: 1, fixed: true, note: 'Done.' };
+    const answer = { problem: 1, fixed: true, needsPerson: false, note: 'Done.' };
     expect(matchFixes([finding], [answer])).toMatchObject([{ file: finding.file, fixed: true }]);
     expect(() => matchFixes([finding, finding], [answer])).toThrow('problem 2');
     expect(() => matchFixes([finding], [answer, answer])).toThrow('problem 1');
+  });
+  it('keeps a problem open that only a person can fix, and says what they must change', () => {
+    const open = matchFixes([finding], [{ problem: 1, fixed: true, needsPerson: true, note: 'Add a line to checks.yml.' }]);
+    expect(open).toMatchObject([{ fixed: false, needsPerson: true }]);
+    expect(report({ ...clean, open })).toContain('Add a line to checks.yml.');
   });
   it('calls nobody by an @name, and shows code as it is', () => {
     const text = report({ ...clean, open: [finding] });
