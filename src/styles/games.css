@@ -270,6 +270,12 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
   .game-words .game-why { font-size: 9pt; }
   /* Also while the game is open. */
   .game-words > :not([data-words="say"], [data-words="done"]), .game-yes { display: none; }
+  /* Every step looks new, and the child's own work stays as it is on the screen. The tool lies where src/components/GameStep.astro puts it. */
+  [data-load] { translate: none !important; }
+  [data-wiped] { display: none; }
+  .game-tool { left: 74% !important; top: 70% !important; }
+  /* Tailwind hides [hidden] with !important in this layer, and only a rule in the same layer can win from that. */
+  @layer base { .game-thing[hidden] { display: block !important; } }
   .game-note { margin-top: 6mm; break-inside: avoid; }
   .game-note-inside { padding: 0; }
 }

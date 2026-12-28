@@ -390,12 +390,44 @@ test('a game that is printed while it is open prints as if it were new', async (
   await open(page, 'washing-the-dishes');
   await finish(page, tap);
   await finish(page, tap);
-  await expect(page.locator('[data-load][hidden]')).not.toHaveCount(0);
+  while ((await step(page).getAttribute('data-step')) !== 'rub') await finish(page, tap);
+  const now = step(page);
+  await now.locator('[data-rub]').click();
+  const wiped = now.locator('[data-wiped]');
+  const rubbed = (await wiped.getAttribute('d'))!;
+  const carried = page.locator('[data-load][hidden]');
+  await expect(carried).not.toHaveCount(0);
   // As the browser does before it prints.
   await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
   await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('[data-changed], [data-found], [data-load][hidden]')).toHaveCount(0);
+  for (const load of await carried.all()) await expect(load).toBeVisible();
+  for (const before of await page.locator('[data-changed] [data-before]').all()) await expect(before).toHaveCSS('visibility', 'visible');
+  for (const after of await page.locator('[data-changed] [data-after]').all()) await expect(after).toHaveCSS('visibility', 'hidden');
+  expect(await page.locator('[data-found]').evaluateAll((found) => found.filter((each) => getComputedStyle(each, '::before').content !== 'none').length)).toBe(0);
+  await expect(wiped).toHaveCSS('display', 'none');
+  const [left, top] = await now.locator('[data-tool]').evaluate((tool: HTMLElement) => [tool.offsetLeft / tool.parentElement!.clientWidth, tool.offsetTop / tool.parentElement!.clientHeight]);
+  expect(left).toBeCloseTo(0.74, 1);
+  expect(top).toBeCloseTo(0.7, 1);
   await expect(page.locator('.game')).toHaveAttribute('data-open');
+  // The child's work is still there afterwards.
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  await expect(wiped).toHaveAttribute('d', rubbed);
+});
+
+test('printing keeps a finished step finished, and the next one still comes', async ({ page }) => {
+  await open(page, 'washing-the-dishes');
+  for (let i = 0; i < 3; i++) await finish(page, tap);
+  const now = step(page);
+  await tap(page, now, 'pick');
+  await expect(now.locator('[data-words=done]')).toBeVisible();
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  await expect(now.locator('[data-found]')).toHaveCount(3);
+  await page.clock.runFor(30_000);
+  await expect(step(page)).toHaveAccessibleName(/^Step 5 /);
 });
 
 test('a tap by a finger that slides a little picks the thing up', async ({ page }) => {
