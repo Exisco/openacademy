@@ -156,7 +156,9 @@ describe('shapes with four sides', () => {
     expect(new Set(lengths('parallelogram')).size).toBe(2);
     const [a, b, c, d] = lengths('kite');
     expect([a === d, b === c, a === b]).toEqual([true, true, false]);
-    expect(new Set(lengths('four-sides')).size).toBe(4);
+    // Far enough apart to see, and to measure on paper.
+    const sorted = lengths('four-sides').sort((p, q) => p - q);
+    for (const i of [1, 2, 3]) expect(sorted[i] - sorted[i - 1]).toBeGreaterThan(2);
   });
   it('are named in Filipino in a Filipino lesson', () => expect(renderPicture('shapes square trapezoid-turned', 'fil')).toContain('aria-label="A: parisukat; B: trapezoid na nakapihit"'));
 });
@@ -167,7 +169,16 @@ it.each([['60', 60], ['60 left', 120], ['135', 135], ['5', 5], ['175 left', 5]])
   const ends = [...html.matchAll(new RegExp(`M${x} ${y}L([\\d.]+) ([\\d.]+)(?=M|" fill="none")`, 'g'))].map(([, a, b]) => (Math.atan2(y - +b, +a - x) * 180) / Math.PI);
   expect(ends).toHaveLength(2);
   expect(ends[1]).toBeCloseTo(turn, 1);
-  expect(html).toContain(`${words.split(' ')[0]}-degree angle`);
+  const [degrees, side] = words.split(' ');
+  expect(html).toContain(`${degrees}-degree angle`);
+  // Only every tenth degree has a number. The two on the line, from the inner row to the outer one:
+  if (turn % 10) return;
+  const onLine = [...html.matchAll(/<text x="([\d.]+)" y="([\d.]+)">(\d+)<\/text>/g)]
+    .map(([, a, b, value]) => ({ value, far: Math.hypot(+a - x, y - +b), turn: (Math.atan2(y - +b, +a - x) * 180) / Math.PI }))
+    .filter((n) => Math.abs(n.turn - turn) < 5)
+    .sort((p, q) => p.far - q.far);
+  expect(onLine).toHaveLength(2);
+  expect(onLine[side ? 1 : 0].value).toBe(degrees);
 });
 
 it('a bar never gives away the number to find', () => {

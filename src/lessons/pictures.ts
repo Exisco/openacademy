@@ -57,7 +57,7 @@ const shapes = {
   'trapezoid-turned': { en: 'trapezoid, turned', fil: 'trapezoid na nakapihit', art: '<path d="M10 3 38 14V34L10 45z"/>' },
   kite: { en: 'kite', fil: 'kite', art: '<path d="M24 3 40 18 24 45 8 18z"/>' },
   // No two sides are parallel or equal, so it has no name of its own.
-  'four-sides': { en: 'shape with four different sides', fil: 'hugis na may apat na magkakaibang gilid', art: '<path d="M5 16 32 5 45 40 16 34z"/>' },
+  'four-sides': { en: 'shape with four different sides', fil: 'hugis na may apat na magkakaibang gilid', art: '<path d="M5 16 32 5 45 40 12 30z"/>' },
   circle: { en: 'circle', fil: 'bilog', art: '<circle cx="24" cy="24" r="20"/>' },
 } as const;
 
@@ -351,8 +351,8 @@ export function renderPicture(source: string, lang: Language): string {
         // A white edge keeps a number clear where the line runs behind it.
         + `<g text-anchor="middle" font-family="Andika, sans-serif" fill="${INK}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${numbers(132, 12.5, (turn) => 180 - turn)}${numbers(108, 10.5, (turn) => turn)}</g>`;
       const label = lang === 'fil'
-        ? `Protractor sa anggulong ${degrees} digri, na bumubukas mula sa ${side ? 'kaliwa' : 'kanan'}`
-        : `A protractor on a ${degrees}-degree angle that opens from the ${side ? 'left' : 'right'}`;
+        ? `Protractor sa anggulong ${degrees} digri, na bumubukas mula sa ${side ? 'kaliwa' : 'kanan'}. Ang mga bilang sa loob ay mula 0 sa kanan, at ang mga bilang sa labas ay mula 0 sa kaliwa`
+        : `A protractor on a ${degrees}-degree angle that opens from the ${side ? 'left' : 'right'}. The inner numbers go from 0 on the right, and the outer numbers from 0 on the left`;
       return svg(352, 186, label, body);
     }
     case 'plant': {

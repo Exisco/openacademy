@@ -96,7 +96,7 @@ const mathPictures = `- [picture: row 5 3] draws 5 shaded and 3 white boxes
 - [picture: tiles 3 4] draws 3 rows of 4 squares, at most 10 by 10
 - [picture: clock 3:30], [picture: chart 1 50] (a number chart within 1 to 100), [picture: coins 10 5 1] (peso coins 1, 5, 10 and 20, at most 6)
 - [picture: angles 90 45], [picture: shapes triangle square]. Shapes: ${shapeNames.join(', ')}
-- [picture: protractor 60] draws a protractor on an angle that opens from the right, and [picture: protractor 60 left] from the left. From 5 to 175 degrees, in fives
+- [picture: protractor 60] draws a protractor on an angle that opens from the right, so the child reads the inner numbers. [picture: protractor 60 left] opens from the left, and the child reads the outer ones. From 5 to 175 degrees, in fives
 - [picture: pictograph sun 3 cloud 2] draws a pictograph of 2 to 5 rows, at most 10 in a row`;
 
 export function promptFor({ code, level: grade, subject: id, language, title, text }: Pick<Slot, 'code' | 'level' | 'subject' | 'language' | 'title' | 'text'>): string {
