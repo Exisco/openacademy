@@ -120,10 +120,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Crack the Egg Code
 
 - **Skill:** Cooking an egg.
-- **Play:** Call the adult, who stays the whole time. Wash hands, crack the egg into a bowl and wash hands again. Then the adult takes over at the stove, sets the heat and cooks the egg. Stand well back from the heat, watch, and say when the egg looks firm. The adult checks it and decides when it is cooked. The adult turns off the stove, and the child, still standing back, looks for a knob turned to off and no flame. Turning off the stove is a step of its own.
+- **Play:** Put the steps of cooking an egg in order, with the adult beside you from the start. Wash hands, crack the egg into a bowl and wash hands again. The adult cooks it at the stove while the child, standing well back, keeps the time. The adult checks that the egg is firm, turns off the stove and says aloud that it is off. Turning off the stove is a step of its own.
 - **Why it matters:** Cooking is about order and timing, and about leaving the kitchen safe.
 - **At home:** Cook one together. The adult handles the stove.
-- **Care:** The adult handles the stove and the hot pan, decides when the egg is cooked and makes sure that the stove is off. The child stays well back from the heat and never leans over the pan. An adult must be there for the real thing, and the game says so before and after.
+- **Care:** The adult handles the stove and the hot pan, and decides when the egg is cooked. The child stays well back from the heat. An adult must be there for the real thing, and the game says so before and after.
 
 ### Stop, Look, Tawid!
 
@@ -136,10 +136,10 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. Near the sea, once the shaking stops, go straight to high ground instead with the adult or teacher, because a tsunami can follow a strong earthquake. A child who is alone goes without waiting. With no high ground within reach, go as far inland as possible or to an upper floor of a strong building. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school. Outdoors, move away from buildings, walls, trees and power lines, then drop and cover your head and neck until the shaking stops.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Only then go out to the open area, with an adult or the teacher. Other rounds happen in a room with no table, outdoors and near the sea.
 - **Why it matters:** A child who has practised knows what to do without having to think.
-- **At home:** Find the strong table and agree on a meeting place outside. Near the sea, choose one on high ground or, with none within reach, as far inland as possible or on an upper floor of a strong building.
-- **Care:** When an adult is there, the adult decides when to go out and leads the way, near the sea too. Only a child who is alone goes without waiting, once the shaking stops. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). The steps for a child who is alone, for a room with no table near, for outdoors and for places near the sea, with or without high ground within reach, are still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
+- **At home:** Find the strong table and agree on a meeting place outside. Near the sea, ask the barangay where to go if a tsunami may come.
+- **Care:** Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps under the table follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). This list doesn't give the steps for the other rounds, or for a child who is alone. Whoever builds the game takes them from PHIVOLCS or another official source first.
 
 ### Before Signal No. 1
 
