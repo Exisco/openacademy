@@ -1,0 +1,171 @@
+# Game ideas
+
+Ideas for the learning games at `mulat.ph/games/`, for Kindergarten to Grade 6. Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
+
+This is a list to choose from, not a promise to build. New ideas join on the 1st of each month.
+
+## The list
+
+| Idea | Grades (ages) | What the child does | DepEd competency | Status | Added |
+| --- | --- | --- | --- | --- | --- |
+| [Washing the dishes](#washing-the-dishes) | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | Building | Dec 2026 |
+| [Washing your hands](#washing-your-hands) | K to 1 (5 to 7) | Scrub, rinse | `g1-gmrc-t1-07` | Idea | Dec 2026 |
+| [Packing your school bag](#packing-your-school-bag) | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
+| [Making your bed](#making-your-bed) | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |
+| [Folding clothes](#folding-clothes) | 2 to 4 (7 to 10) | Fold, sort | `g1-gmrc-t2-03` | Idea | Dec 2026 |
+| [Sweeping the floor](#sweeping-the-floor) | 2 to 4 (7 to 10) | Sweep, scoop | `g1-gmrc-t2-06` | Idea | Dec 2026 |
+| [Doing the laundry](#doing-the-laundry) | 5 to 6 (10 to 12) | Sort, scrub, rinse, hang | `g4-epp-afa-fcs-ia-t2-12` | Idea | Dec 2026 |
+| [Cooking an egg](#cooking-an-egg) | 5 to 6 (10 to 12) | Put in order, turn, time | `g6-tle-afa-fcs-ia-t2-09` | Idea | Dec 2026 |
+| [Crossing the road safely](#crossing-the-road-safely) | 2 to 4 (7 to 10) | Look, wait, decide | `g5-gmrc-t1-07` | Idea | Dec 2026 |
+| [Earthquake: duck, cover and hold](#earthquake-duck-cover-and-hold) | K to 1 (5 to 7) | Decide, move, hold | `k-t3-08` | Idea | Dec 2026 |
+| [Packing a typhoon go bag](#packing-a-typhoon-go-bag) | 5 to 6 (10 to 12) | Choose, drag | `g4-science-t3-08` | Idea | Dec 2026 |
+| [Sorting the rubbish](#sorting-the-rubbish) | 2 to 4 (7 to 10) | Sort | `g1-gmrc-t2-06` | Idea | Dec 2026 |
+| [Saving water and power](#saving-water-and-power) | 2 to 4 (7 to 10) | Find, tap, turn | `g6-gmrc-t1-06` | Idea | Dec 2026 |
+| [Growing a plant](#growing-a-plant) | K to 1 (5 to 7) | Dig, pour, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
+| [Counting change](#counting-change) | 2 to 4 (7 to 10) | Count, drag | `g2-math-t1-15` | Idea | Dec 2026 |
+| [A week's baon](#a-weeks-baon) | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
+
+The competency is the closest match in `src/curriculum/competencies/`. Its grade is where DepEd teaches it, which can differ from the game's age group.
+
+**Status** is one of these:
+
+- **Idea:** nobody has chosen it yet.
+- **Next:** chosen, and not started.
+- **Building:** somebody is making it.
+- **Live:** on the site, with a link.
+- **Not now:** set aside, with the reason in a few words. It stays here so that it isn't suggested again as new.
+
+## One age group for each game
+
+Each game is made for one age group, so its pictures, voice, sounds and words fit the children who play it. This is a starting point:
+
+| Grades (ages) | Pictures | Words and sound |
+| --- | --- | --- |
+| K to 1 (5 to 7) | Big, round shapes in bright colors, friendly faces, a few things on the screen, large places to tap | The voice explains everything. Almost no text |
+| 2 to 4 (7 to 10) | More detail and true proportions, fuller scenes such as a whole kitchen or street, children who look their age | The voice leads, with short labels |
+| 5 to 6 (10 to 12) | A cleaner, more grown-up look with real details, and nothing babyish. No real brands | Short text beside the voice, and simple diagrams that show why |
+
+If an idea suits another age group too, that version gets its own pictures and voice.
+
+## The ideas
+
+### Washing the dishes
+
+- **Play:** Scrape the scraps into the bin, scrub each plate until it is clean, rinse off the bubbles and set it to dry.
+- **Why it matters:** Soap lifts grease that water alone leaves behind.
+- **At home:** Wash one plastic plate together after a meal.
+- **Care:** Knives and broken glass are for adults.
+
+### Washing your hands
+
+- **Play:** Find the spots that people often miss, such as between the fingers and around the thumbs, and scrub until the song ends.
+- **Why it matters:** Germs are too small to see, so hands can look clean and still carry them.
+- **At home:** Pick a family handwashing song.
+
+### Packing your school bag
+
+- **Play:** Look at tomorrow's picture timetable and the sky, then pack only what the day needs. Heavy things go closest to the back.
+- **Why it matters:** A bag packed the night before makes a calmer morning.
+- **At home:** Pack the real bag together tonight.
+
+### Making your bed
+
+- **Play:** Straighten the sheet, fold the blanket and place the pillow. A second round rolls up a banig, for children who sleep on a mat.
+- **Why it matters:** It is a small job that a child can finish alone and be proud of.
+- **At home:** Make the bed together for three mornings, then let the child lead.
+
+### Folding clothes
+
+- **Play:** Fold a shirt, shorts and a towel along the lines, then put each in the right family member's pile.
+- **Why it matters:** Folded clothes take less space and are easy to find.
+- **At home:** The child folds their own shirts from the next wash.
+
+### Sweeping the floor
+
+- **Play:** Move the chairs, sweep from the corners to the middle, and scoop the dust into the dustpan. One level uses a walis tambo indoors, another a walis tingting in the yard.
+- **Why it matters:** Starting from the corners means sweeping each spot only once.
+- **At home:** The child takes one room, and the adult takes another.
+
+### Doing the laundry
+
+- **Play:** Check the pockets, sort white from colored clothes, scrub the collar in a batya, rinse and hang everything in the sun.
+- **Why it matters:** A new red shirt can turn the white ones pink.
+- **At home:** The child washes their own socks or handkerchief.
+- **Care:** An adult measures the detergent and handles bleach. Never leave a small child alone near a full basin.
+
+### Cooking an egg
+
+- **Play:** Wash hands, crack the egg, set the heat, wait for the right moment and turn off the stove. Turning off the stove is a step of its own.
+- **Why it matters:** Cooking is about order and timing, and about leaving the kitchen safe.
+- **At home:** Cook one together. The adult handles the stove.
+- **Care:** An adult must be there for the real thing, and the game says so before and after.
+
+### Crossing the road safely
+
+- **Play:** Choose the safest place to cross, look left, right and left again, and say when it is safe. Tricycles, jeepneys and parked cars hide what is coming.
+- **Why it matters:** Drivers may not see a child, so the child learns to stop and check.
+- **At home:** Let the child say when it is safe, while you hold their hand and decide.
+- **Care:** The game never says that a child is ready to cross alone. [Most aren't before they are at least 10](https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx).
+
+### Earthquake: duck, cover and hold
+
+- **Play:** The room starts to shake. Get under a strong table, hold on until the shaking stops, then walk to the open area. Other rounds happen outdoors and at school.
+- **Why it matters:** A child who has practised knows what to do without having to think.
+- **At home:** Find the strong table and agree on a meeting place outside.
+- **Care:** Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
+
+### Packing a typhoon go bag
+
+- **Play:** The bag has room for only some things. Choose between water, a flashlight, medicine, papers, a toy and more, then see how the night goes.
+- **Why it matters:** Packing before the storm leaves time to choose well.
+- **At home:** Check the family's real bag, or start one.
+- **Care:** Adults pack the medicine and decide when to leave.
+
+### Sorting the rubbish
+
+- **Play:** Drop each thing into the right bin: compostable (nabubulok), recyclable, or residual, which is what's left. Batteries go to an adult.
+- **Why it matters:** A banana peel can feed the soil, but only if it isn't mixed with plastic.
+- **At home:** Label two or three boxes and sort for one day.
+- **Care:** Broken glass, batteries and anything sharp are for adults. Barangays name their bins differently, and [the law](https://lpr.adb.org/sites/default/files/2024-05/philippines-ra-09003.pdf) says "non-recyclable" where many people say residual.
+
+### Saving water and power
+
+- **Play:** Walk through a house and find the dripping tap, the light left on in an empty room and the electric fan that nobody is using. The meter slows down with each one.
+- **Why it matters:** Small leaks and forgotten lights add up over a month.
+- **At home:** Go on the same hunt at home, and compare the next bill.
+- **Care:** Children turn off switches. Adults handle plugs.
+
+### Growing a plant
+
+- **Play:** Fill a can with soil, plant a munggo seed, give it enough water and sunlight, and watch the days go by. Too much water is a mistake that the child can fix.
+- **Why it matters:** Living things need care every day, not all at once.
+- **At home:** Grow munggo on wet cotton or in a can, and draw it each day.
+
+### Counting change
+
+- **Play:** Run a sari-sari store. A customer buys something and pays, and the child gives the right change in peso coins and bills.
+- **Why it matters:** Children use money long before they finish learning about it.
+- **At home:** Let the child pay for one thing at the store and check the change.
+
+### A week's baon
+
+- **Play:** Plan five days of baon money. Something unexpected comes up midweek, and there is a small thing to save for.
+- **Why it matters:** Choosing what can wait is easier with a plan.
+- **At home:** Plan one real week together, with any amount, or with bottle caps in place of money.
+- **Care:** No child should feel that their family has too little. The amounts are made up, and every plan can end well.
+
+## Before you add an idea
+
+A good idea fits all of these:
+
+1. **One age group,** from the table above.
+2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
+3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides. If it works just as well as a quiz, it belongs in a lesson.
+4. **An adult's part** that needs nothing a family doesn't already have.
+5. **Safe to copy.** Say what only an adult does. Leave out ideas that could hurt a child who tries them alone.
+6. **At home in the Philippines,** with things, places and habits that children here know.
+7. **New to this list,** the ones marked "Not now" included.
+
+The games follow [how Mulat teaches](TEACHING-PRINCIPLES.md): no timer that adds pressure, no ranking, and as many tries as the child likes.
+
+Add a row to the list and a short section with the same headings. Look for the closest competency in `src/curriculum/competencies/`, and write "None found" if there isn't one.
