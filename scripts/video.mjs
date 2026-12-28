@@ -2,9 +2,8 @@
 // The sign-in is kept outside this repository, in a file that only you can read.
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, lastsWell, problemsOf, record, secondsInside, takeName, videoQueue, videoVoice, voiceBody, voiceRequest } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, lastsWell, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -24,10 +23,6 @@ const help = `npm run video -- <command>
   next [<how many>]          List the lessons that should get a video next
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
-  words <folder> <lesson>... Save what ElevenLabs should read for each lesson. Needs its voice, and not its key
-  speak <folder> [<lesson>...]  Have ElevenLabs read it, or only these lessons, and save the recordings there. Needs the key, and runs no
-                             other tool or package. make then uses them, without the key, if LESSON_VOICE names the folder and
-                             ELEVENLABS_VOICE_ID the voice. For the workflow "Lesson video"
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
   waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
@@ -91,87 +86,25 @@ function ffmpeg(problem, ...options) {
 
 /** ElevenLabs reads the same words at another pace each time, once at 90 seconds in place of 66. Each reading is paid for, so it gets this many. */
 const READINGS = 3;
-/** `speak` only estimates how long the video will last, so it aims this many seconds inside the limits. */
-const MARGIN = 2;
-const again = 'To record it again on GitHub, choose "Re-run all jobs". "Re-run failed jobs" uses the same recordings.';
-/** Where `speak` keeps why it stopped before a reading of the right length, for `make` to say if the video has the wrong one. */
-const reasonsName = (id) => `${id}-reasons.json`;
-
-/** One of Khan Explainer's own files. */
-function khanFile(name) {
-  const file = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', name);
-  if (!process.env.KHAN_EXPLAINER || !existsSync(file)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
-  return resolve(file);
-}
-
-const fullSceneOf = (id) => fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(`scripts/full/${id}.js`), mulat: read('public/mulat-face.svg'), siteName, voice: voice() });
-const shortSceneOf = (id, puzzle) => shortScene(id, {
-  kit: read('scripts/short/kit.js'), puzzle: read(puzzle), look: read('scripts/thumbnail/look.css'),
-  font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
-});
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene, readings = READINGS) {
-  const { ELEVENLABS_API_KEY: key, LESSON_VOICE: recordings } = process.env;
-  if (voice().name === 'ElevenLabs' && !key && !recordings) throw new Stop('ElevenLabs also needs ELEVENLABS_API_KEY. Set both, or neither for the free voice.');
-  // Without it, the free voice would take over without a word.
-  if (recordings && voice().name !== 'ElevenLabs') throw new Stop('The recordings in LESSON_VOICE also need ELEVENLABS_VOICE_ID, the voice that read them.');
-  if (recordings && !existsSync(recordings)) throw new Stop(`There is no folder at ${recordings}. Put the folder that \`speak\` filled in LESSON_VOICE.`);
-  const unread = recordings && join(recordings, 'problems.json');
-  const problem = unread && existsSync(unread) && JSON.parse(read(unread))[id];
-  if (problem) throw new Stop(`"${id}" wasn't recorded: ${problem}`);
-  const khan = khanFile('render.js');
+  const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
+  if (!process.env.KHAN_EXPLAINER || !existsSync(khan)) throw new Stop('This needs Khan Explainer (https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in KHAN_EXPLAINER.');
   // Kept, because Khan Explainer saves the voice there and speaks only new lines again.
   const work = join(tmpdir(), 'openacademy-videos', id, name);
   mkdirSync(work, { recursive: true });
-  if (recordings) cpSync(recordings, join(work, '.voice'), { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  // With recordings, it gets no key, so it can't pay for a new reading.
-  const env = recordings ? { ...process.env, ELEVENLABS_API_KEY: undefined } : process.env;
-  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env });
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   const video = join(work, `${name}.mp4`), { seconds } = measure(video);
-  // Recordings from `speak` stay the same, so trying again wouldn't help.
-  if (readings > 1 && key && !recordings && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
+  if (readings > 1 && voice().name === 'ElevenLabs' && !lastsWell(name === 'short' ? 'short' : 'youtube', seconds)) {
     console.log(`This reading lasts ${Math.round(seconds)} seconds, so ElevenLabs reads it again.`);
     rmSync(join(work, '.voice'), { recursive: true, force: true });
     return render(id, name, scene, readings - 1);
   }
   return { video, printed: made.stdout };
-}
-
-/** What a scene tells about itself, read the same way as in Khan Explainer's render.js. `openBrowser` gives a browser that works. */
-async function readScene(openBrowser, name, scene) {
-  const mistakes = [];
-  let page, timer;
-  try {
-    page = await (await openBrowser()).newPage();
-    page.on('pageerror', (error) => mistakes.push(String(error)));
-    await page.goto(pathToFileURL(khanFile('board.html')).href);
-    const load = async () => {
-      await page.addScriptTag({ content: `(() => {\n${scene}\n})();` });
-      return page.evaluate(async () => {
-        try { return { meta: await window.sceneMeta() }; } catch (error) { return { mistake: String(error) }; }
-      });
-    };
-    // Playwright itself would wait forever for a loop that never ends.
-    const late = new Promise((_, stop) => {
-      timer = setTimeout(() => stop(new Stop(`${name} didn't load within 20 seconds. Its script may have a loop that never ends.`)), 20_000);
-    });
-    const { meta, mistake } = await Promise.race([load(), late]);
-    if (mistake) mistakes.push(mistake);
-    // Also with an answer, because a line after the scene may have failed.
-    if (!meta || mistakes.length) throw new Stop(`${name} has a mistake in its script. ${mistakes.join(' ')}`.trim());
-    return meta;
-  } catch (error) {
-    // Anything else is trouble with the browser, which often passes.
-    throw error instanceof Stop ? error : new Stop(`${error.message}\n${again}`);
-  } finally {
-    clearTimeout(timer);
-    // Not waited for, because a page that hangs may be slow to close.
-    page?.close().catch(() => {});
-  }
 }
 
 /** Puts Mulat in the corner. Our videos are 1920 by 1080, and the picture is sized for that. It sits above YouTube's own bar. */
@@ -206,14 +139,6 @@ function show({ snippet }) {
 }
 
 const scripts = (id) => [`scripts/full/${id}.js`, `scripts/short/${id}.js`, `scripts/thumbnail/${id}.html`];
-
-/** Stops for a lesson whose video can't be made yet. */
-function checkScripts(id) {
-  readLesson(id);
-  checkVoice(id);
-  const missing = scripts(id).filter((file) => !existsSync(file));
-  if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
-}
 
 /** The lessons whose video is written, and isn't on the lesson's page yet. */
 function waiting(dates) {
@@ -289,7 +214,10 @@ const commands = {
     readLesson(id);
     if (!existsSync(file)) throw new Stop(`There is no file at ${file}.`);
     const short = resolve(`${id}-short.mp4`);
-    const { video, printed } = render(id, 'short', shortSceneOf(id, file));
+    const { video, printed } = render(id, 'short', shortScene(id, {
+      kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
+      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
+    }));
     const { ticks, chime } = soundTimes(printed);
     const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
     const sounds = [
@@ -313,15 +241,18 @@ const commands = {
 
   make(id) {
     if (!id) throw new Stop('Name the lesson.');
-    checkScripts(id);
-    const [, puzzle, picture] = scripts(id);
+    readLesson(id);
+    checkVoice(id);
+    const files = { full: `scripts/full/${id}.js`, short: `scripts/short/${id}.js`, thumbnail: `scripts/thumbnail/${id}.html` };
+    const missing = Object.values(files).filter((file) => !existsSync(file));
+    if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', fullSceneOf(id));
+    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName, voice: voice() }));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
-    const shortPrinted = commands.short(id, puzzle);
-    commands.thumbnail(id, picture);
+    const shortPrinted = commands.short(id, files.short);
+    commands.thumbnail(id, files.thumbnail);
 
     // Khan Explainer keeps a picture of the board after each line, beside its sheet.
     const boards = (printed) => join(dirname(printed.match(/^sheet (.*)$/m)[1]), 'b%03d.jpg');
@@ -330,108 +261,12 @@ const commands = {
     ffmpeg("couldn't make the picture to check", '-y', '-i', boards(shortPrinted), '-i', resolve(`${id}-thumbnail.png`), '-filter_complex',
       '[0]scale=240:-1,tile=8x1[short];[1]split[a][b];[a]scale=1152:-1[big];[b]scale=168:-1,pad=768:648:300:276[small];[big][small]hstack[thumb];[short][thumb]vstack', '-frames:v', '1', resolve(`${id}-check-short.jpg`));
 
-    const made = { youtube: measure(video), short: measure(short) };
     const problems = [
-      ...problemsOf('youtube', full.printed, made.youtube, voice().name).map((problem) => `Video: ${problem}`),
-      ...problemsOf('short', shortPrinted, made.short, voice().name).map((problem) => `Short: ${problem}`),
+      ...problemsOf('youtube', full.printed, measure(video), voice().name).map((problem) => `Video: ${problem}`),
+      ...problemsOf('short', shortPrinted, measure(short), voice().name).map((problem) => `Short: ${problem}`),
     ];
-    const reread = process.env.LESSON_VOICE && Object.keys(made).some((kind) => !lastsWell(kind, made[kind].seconds));
-    const kept = reread && join(process.env.LESSON_VOICE, reasonsName(id));
-    const reasons = kept && existsSync(kept) ? JSON.parse(read(kept)) : [];
-    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}${reread ? `\n${['The length depends on the recording.', ...reasons, again].join('\n')}` : ''}`);
+    if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
-  },
-
-  async words(folder, ...ids) {
-    if (!folder || !ids.length) throw new Stop('Name a folder, and the lessons.');
-    mkdirSync(folder, { recursive: true });
-    const { chromium } = createRequire(khanFile('render.js'))('playwright');
-    let browser, good = 0;
-    // After a crash, the next lesson gets a new one.
-    const openBrowser = async () => {
-      if (!browser?.isConnected()) browser = await chromium.launch();
-      return browser;
-    };
-    try {
-      for (const id of ids) {
-        let request = {};
-        // A mistake in one lesson is kept for its own `make`, so the others still get their videos.
-        try {
-          checkScripts(id);
-          for (const [kind, scene] of [['youtube', fullSceneOf(id)], ['short', shortSceneOf(id, `scripts/short/${id}.js`)]]) {
-            request[kind] = voiceRequest(await readScene(openBrowser, `The ${names[kind]} of "${id}"`, scene));
-            // Here, because recording it again wouldn't help.
-            voiceBody(request[kind].text);
-          }
-          good++;
-        } catch (error) {
-          request = { problem: error.message };
-          console.error(`${id}: ${error.message}`);
-        }
-        writeFileSync(join(folder, `${id}.request`), JSON.stringify(request));
-      }
-    } finally {
-      await browser?.close();
-    }
-    if (!good) throw new Stop('No lesson is ready to be recorded.');
-  },
-
-  async speak(folder, ...ids) {
-    // The voice as the scenes have it, because Khan Explainer looks for the recordings under its id.
-    const speaker = voice().scene.eleven?.voice, key = process.env.ELEVENLABS_API_KEY?.trim();
-    if (!folder || !key || !speaker) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
-    // Node would repeat such a key in its error message, and the messages are kept where others can read them.
-    if (!/^[\w-]+$/.test(key)) throw new Stop('ELEVENLABS_API_KEY holds something else than a key, such as a space or a second line.');
-    // The files come from a job that runs other people's packages, so a file for anything but a lesson with scripts is never sent.
-    const lessons = ids.length ? ids : readdirSync(folder).filter((name) => name.endsWith('.request')).map((name) => name.slice(0, -'.request'.length))
-      .filter((id) => scripts(id).every((file) => existsSync(file)));
-    // GitHub stops the job after 30 minutes, and then nothing would be kept.
-    const until = Date.now() + 25 * 60_000;
-    const problems = {}, list = join(folder, 'problems.json');
-    // Lessons that aren't recorded this time keep their problems.
-    const others = Object.entries(existsSync(list) ? JSON.parse(read(list)) : {}).filter(([id]) => !lessons.includes(id));
-    // One at a time, because ElevenLabs allows only a few requests at once. Each run reads a lesson anew. Keeping readings of an earlier
-    // run would save little, and then someone who wants another reading could get the old one.
-    for (const id of lessons) {
-      try {
-        const request = JSON.parse(read(join(folder, `${id}.request`)));
-        if (request.problem) { problems[id] = request.problem; continue; }
-        const texts = Object.keys(names).map((kind) => ({ kind, body: voiceBody(request[kind]?.text), around: request[kind]?.around }));
-        const reasons = [];
-        for (const { kind, body, around } of texts) {
-          // How long the best reading so far lasts. Any reading is better than none.
-          let kept = Infinity;
-          for (let reading = 1; reading <= READINGS && !lastsWell(kind, kept, MARGIN); reading++) {
-            let made;
-            try {
-              // With a reading that will do, a better one isn't worth a long wait.
-              made = await record(speaker, key, body, until, lastsWell(kind, kept) ? 1 : undefined);
-            } catch (error) {
-              // An earlier reading may still do, even if its estimate is outside the limits. `make` measures the video.
-              if (kept === Infinity) throw error;
-              const reason = `The ${names[kind]} wasn't read again: ${error.message}`;
-              console.error(`${id}: ${reason}`);
-              reasons.push(reason);
-              break;
-            }
-            const seconds = made.seconds + around;
-            console.log(`${id}: reading ${reading} makes a ${names[kind]} of about ${Math.round(seconds)} seconds`);
-            if (secondsInside(kind, seconds) <= secondsInside(kind, kept)) continue;
-            writeFileSync(join(folder, takeName(speaker, body)), made.take);
-            kept = seconds;
-          }
-        }
-        // Also without any, so that none stay from an earlier time.
-        writeFileSync(join(folder, reasonsName(id)), JSON.stringify(reasons));
-      } catch (error) {
-        problems[id] = `${error.message}\n${again}`;
-      }
-    }
-    // Only the `make` of these lessons stops. The recordings of the others are paid for, so this fails only if there are none.
-    writeFileSync(list, JSON.stringify({ ...Object.fromEntries(others), ...problems }));
-    const said = Object.entries(problems).map(([id, problem]) => `${id}: ${problem}`).join('\n');
-    if (Object.keys(problems).length === lessons.length) throw new Stop(`No lesson was recorded.\n${said}`);
-    if (said) console.error(said);
   },
 
   waiting(id, main) {
@@ -444,7 +279,7 @@ const commands = {
       return console.log(JSON.stringify(lessons.map((plan) => ({ lesson: plan.id, name: madeAs(plan.id) })).filter(({ name }) => !findMade(name))));
     }
     if (id) {
-      checkScripts(id);
+      readLesson(id);
       return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
     }
     throw new Stop('Name a lesson, or --since and a commit.');

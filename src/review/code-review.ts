@@ -106,10 +106,13 @@ export const attentionSchema = object({ person: { type: 'array', items: words },
 export interface Attention { person: string[]; untested: string }
 
 const listed = (findings: Finding[]) => findings.map((f, i) => `Problem ${i + 1} (${f.severity})\nPlace: ${f.file}:${f.line}\nProblem: ${f.summary}\nWhat goes wrong: ${f.failure_scenario}`).join('\n\n');
+/** The first line of the commit with the fixes. It also tells a later review that this pull request has had its small problems fixed. */
+export const fixedTitle = 'Fix what the code review found';
 export const fixPrompt = (findings: Finding[]) => `A code review of this repository's current branch found the problems below. Fix every one, whatever its severity, in the files of this folder.
 
 - Look at each problem yourself first. If the reviewer is mistaken, change nothing for it and say why.
 - Fix the cause with the smallest change that does it, in the style of the code around it. Change nothing else.
+- Taking something out is often the best fix. Add no new feature, option, rule or promise. If a small problem can't be fixed without one, change nothing for it and say so.
 - Update the tests, documents and translations that belong to what you change. Never weaken, skip or delete a test to make it pass.
 - Browser tests are in tests/browser/. Follow the ones that are there.
 - You can read and edit files, but not run anything. The tests run after you.

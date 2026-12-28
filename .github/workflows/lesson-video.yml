@@ -19,9 +19,6 @@ concurrency:
   group: lesson-video-${{ inputs.lesson || github.event.pull_request.number }}
   cancel-in-progress: true
 
-env:
-  KHAN_EXPLAINER_COMMIT: 7fbdc016f6afaefda23cf7a96f2391bd0387317a
-
 jobs:
   # Files that were made from the same scripts are kept, so a push makes only what changed.
   pick:
@@ -30,7 +27,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       lessons: ${{ steps.pick.outputs.lessons }}
-      eleven: ${{ steps.voice.outputs.eleven }}
     steps:
       # HEAD is this pull request merged into main, and HEAD^1 is main.
       - uses: actions/checkout@v7
@@ -49,95 +45,20 @@ jobs:
           else lessons=$(node scripts/video.mjs waiting --since HEAD^1); fi
           echo "$lessons"
           echo "lessons=$lessons" >> "$GITHUB_OUTPUT"
-      # Our videos all have the same voice, so this stops without it, before a Mac is asked for. A copy of the repository with neither secret uses the free voice.
-      - id: voice
-        if: steps.pick.outputs.lessons != '[]'
+      # Our videos all have the same voice, so this stops without it, before a Mac is asked for. A copy of the repository may use the free voice.
+      - if: steps.pick.outputs.lessons != '[]' && !github.event.repository.fork
         env:
-          FORK: ${{ github.event.repository.fork }}
-          KEY: ${{ secrets.ELEVENLABS_API_KEY != '' }}
-          VOICE: ${{ secrets.ELEVENLABS_VOICE_ID != '' }}
+          VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && secrets.ELEVENLABS_VOICE_ID != '' }}
         run: |
-          if [ "$KEY$VOICE" = truetrue ]; then echo eleven=true >> "$GITHUB_OUTPUT"
-          elif [ "$FORK" != true ] || [ "$KEY" != "$VOICE" ]; then
+          if [ "$VOICE" != true ]; then
             echo "::error::Add ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID as repository secrets, not in an environment. See docs/MAINTAINING.md."
             exit 1
           fi
 
-  # The next two jobs keep the key to ElevenLabs away from Khan Explainer, ffmpeg and their packages, where a bad one could read
-  # it. This one has the tool and no key. "Record the voice" has the key, and runs nothing but our own script.
-  words:
-    name: Collect the words
-    needs: pick
-    if: needs.pick.outputs.eleven
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      KHAN_EXPLAINER: ${{ github.workspace }}/.khan-explainer
-      LESSONS: ${{ needs.pick.outputs.lessons }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ^22.23.4
-      - name: Install Khan Explainer
-        run: |
-          git init --quiet "$KHAN_EXPLAINER"
-          cd "$KHAN_EXPLAINER"
-          git fetch --quiet --depth 1 https://github.com/haiderfarooq3/khan-explainer "$KHAN_EXPLAINER_COMMIT"
-          git checkout --quiet FETCH_HEAD
-          cd scripts
-          npm ci
-          npx playwright install --with-deps chromium-headless-shell
-      - env:
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-        run: node scripts/video.mjs words voice $(jq -r '.[].lesson' <<< "$LESSONS")
-      - uses: actions/upload-artifact@v7
-        with:
-          name: words
-          path: voice/
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 30
-
-  # Paid for each time. Queuing "Make" again uses the same recordings.
-  speak:
-    name: Record the voice
-    needs: [pick, words]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      # Exact versions, and no npm packages: nobody else's code runs beside the key.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ^22.23.4
-          package-manager-cache: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: words
-          path: voice
-      - env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          LESSONS: ${{ needs.pick.outputs.lessons }}
-        run: node scripts/video.mjs speak voice $(jq -r '.[].lesson' <<< "$LESSONS")
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: voice
-          path: voice/*.json
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 30
-
   make:
     name: Make ${{ matrix.lesson }}
-    needs: [pick, speak]
-    # A copy of the repository without ElevenLabs skips the recording and uses the free voice.
-    if: ${{ !cancelled() && needs.pick.result == 'success' && needs.pick.outputs.lessons != '[]' && (needs.speak.result == 'success' || !needs.pick.outputs.eleven) }}
+    needs: pick
+    if: needs.pick.outputs.lessons != '[]'
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -149,6 +70,7 @@ jobs:
     env:
       LESSON: ${{ matrix.lesson }}
       KHAN_EXPLAINER: ${{ github.workspace }}/.khan-explainer
+      KHAN_EXPLAINER_COMMIT: 7fbdc016f6afaefda23cf7a96f2391bd0387317a
       PHONON_PY: ${{ github.workspace }}/.phonon/bin/python
     steps:
       - uses: actions/checkout@v7
@@ -172,20 +94,14 @@ jobs:
           npm ci
           npx playwright install chromium-headless-shell
       # Apple's own Python, and the versions that Ian's Mac has, so the voice reads the same.
-      - name: Install the free voice
-        if: ${{ !needs.pick.outputs.eleven }}
+      - name: Install the voice
         run: |
           /usr/bin/python3 -m venv .phonon
           "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
-      - if: needs.pick.outputs.eleven
-        uses: actions/download-artifact@v8
-        with:
-          name: voice
-          path: .voice
       - name: Make the video, Short and thumbnail
         env:
-          LESSON_VOICE: ${{ needs.pick.outputs.eleven && '.voice' || '' }}
-          ELEVENLABS_VOICE_ID: ${{ needs.pick.outputs.eleven && secrets.ELEVENLABS_VOICE_ID || '' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: node scripts/video.mjs make "$LESSON"
       # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
       - uses: actions/upload-artifact@v7
@@ -205,4 +121,4 @@ jobs:
           name: ${{ matrix.lesson }}-to-fix
           path: ${{ matrix.lesson }}-*
           overwrite: true
-          retention-days: 30
+          retention-days: 7

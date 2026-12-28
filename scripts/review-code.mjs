@@ -16,7 +16,7 @@ import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, notStarted, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -50,12 +50,12 @@ async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = 
   }
 }
 
-/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. */
-function review(range, paths, first) {
+/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for small problems too. */
+function review(range, paths, nits) {
   const target = paths ? `${range} -- ${paths.join(' ')}` : range;
   const rules = fileAt('origin/main', 'REVIEW.md');
   return ask({
-    prompt: `/code-review high${first ? ' --include-nits' : ''} --max-findings all ${target}`,
+    prompt: `/code-review high${nits ? ' --include-nits' : ''} --max-findings all ${target}`,
     append: rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.\n\n${rules}`,
     tools: 'Read,Grep,Glob,Bash,Agent,Skill',
     // Bash isn't listed: Claude Code allows the read-only forms of Git by itself. A rule such as Bash(git diff:*) would also allow --output, which writes a file.
@@ -125,6 +125,8 @@ async function run() {
   const original = git('rev-parse', 'HEAD');
   const changed = changedSince(base);
   const code = codeIn(changed.map((c) => c.path));
+  // Every new look at the same change finds other small problems, and their fixes bring more. So those are dealt with once.
+  const fixedBefore = git('log', '--format=%s', `${base}..HEAD`).split('\n').includes(fixedTitle);
   mkdirSync(folder, { recursive: true });
   if (!code.length || !intoMain) return writeFileSync(`${folder}/event`, 'SKIP');
 
@@ -136,7 +138,7 @@ async function run() {
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
-    found = await review(`${base}..HEAD`, code.length < changed.length ? code : undefined, true);
+    found = await review(`${base}..HEAD`, code.length < changed.length ? code : undefined, !fixedBefore);
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
@@ -167,7 +169,7 @@ async function run() {
           break;
         }
         // Nothing is left to commit if the repair took every fix out.
-        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `Fix what the code review found\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
+        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
       }
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
