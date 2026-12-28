@@ -1,7 +1,7 @@
 name: Lesson video
 
 # Makes the video, Short and thumbnail of each lesson whose scripts a pull request adds or changes, and keeps them with
-# the run for a person to watch. It has no sign-in and uploads nothing: "Post lesson videos" does that after the merge.
+# the run for a person to watch. It holds no sign-in to YouTube or Facebook, and uploads nothing: "Post lesson videos" does that after the merge.
 on:
   pull_request:
     paths: ['scripts/full/**', 'scripts/short/**', 'scripts/thumbnail/**']
@@ -89,8 +89,14 @@ jobs:
         run: |
           /usr/bin/python3 -m venv .phonon
           "$PHONON_PY" -m pip install --quiet --disable-pip-version-check ptts==0.10.0 soundfile==0.13.1 numpy==2.0.2
+      # Without the two secrets, the free voice speaks. A pull request from a copy of the repository never gets them.
       - name: Make the video, Short and thumbnail
-        run: node scripts/video.mjs make "$LESSON"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          [ -n "$ELEVENLABS_API_KEY" ] || echo "::warning::The free voice speaks, because this repository has no secret ELEVENLABS_API_KEY."
+          node scripts/video.mjs make "$LESSON"
       # The name says what the files were made from, and "Post lesson videos" uploads only files with the right name.
       - uses: actions/upload-artifact@v7
         with:

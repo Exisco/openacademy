@@ -11,7 +11,7 @@ import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
 import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { checkVoice, fullScene, problemsOf, videoQueue, videoVoice } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
@@ -60,6 +60,9 @@ function readLesson(id) {
   const body = text.slice(text.indexOf('\n---', 3) + 4);
   return { path, text, details: (kind) => describeVideo(id, parseParts(body).objective, siteAddress, siteName, kind) };
 }
+
+/** Used by both the video and its Short, so they sound the same. */
+const voice = () => videoVoice(process.env);
 
 const names = { youtube: 'video', short: 'Short' };
 
@@ -204,7 +207,7 @@ const commands = {
     const short = resolve(`${id}-short.mp4`);
     const { video, printed } = render(id, 'short', shortScene(id, {
       kit: read('scripts/short/kit.js'), puzzle: read(file), look: read('scripts/thumbnail/look.css'),
-      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName,
+      font: readFileSync('src/assets/fonts/andika-latin-700-normal.woff2'), mulat: read('public/mulat-face.svg'), siteName, voice: voice(),
     }));
     const { ticks, chime } = soundTimes(printed);
     const at = (seconds) => `adelay=${Math.round(seconds * 1000)}`;
@@ -236,7 +239,7 @@ const commands = {
     if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName }));
+    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName, voice: voice() }));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
     const shortPrinted = commands.short(id, files.short);
@@ -250,8 +253,8 @@ const commands = {
       '[0]scale=240:-1,tile=8x1[short];[1]split[a][b];[a]scale=1152:-1[big];[b]scale=168:-1,pad=768:648:300:276[small];[big][small]hstack[thumb];[short][thumb]vstack', '-frames:v', '1', resolve(`${id}-check-short.jpg`));
 
     const problems = [
-      ...problemsOf('youtube', full.printed, measure(video)).map((problem) => `Video: ${problem}`),
-      ...problemsOf('short', shortPrinted, measure(short)).map((problem) => `Short: ${problem}`),
+      ...problemsOf('youtube', full.printed, measure(video), voice().name).map((problem) => `Video: ${problem}`),
+      ...problemsOf('short', shortPrinted, measure(short), voice().name).map((problem) => `Short: ${problem}`),
     ];
     if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);

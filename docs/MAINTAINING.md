@@ -262,7 +262,9 @@ npm run video -- publish shapes-around-us      # once the lesson's pull request 
 | `scripts/short/<lesson>.js` | A puzzle for the Short |
 | `scripts/thumbnail/<lesson>.html` | The picture on the thumbnail |
 
-It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer) with its Phonon voice. Put the path of its folder in `KHAN_EXPLAINER`.
+It stops and says why if text overlaps, is too small or runs off the board, if something is under the watermark, or if the size, length or voice is wrong. Then look at the two pictures that it saves, because it can't tell whether the lesson is right. After a change, run it again: only new lines are spoken again. It needs [Khan Explainer](https://github.com/haiderfarooq3/khan-explainer). Put the path of its folder in `KHAN_EXPLAINER`.
+
+**The voice** comes from [ElevenLabs](https://elevenlabs.io), which is paid, if `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` are set. `npm run video` also reads them from `.env`, which git ignores. Without them, Khan Explainer's free Phonon voice speaks. ElevenLabs reads the whole script in one go, so changing one word pays for all of it again. A change to a drawing alone is free on the same computer, and GitHub pays each time it makes a video.
 
 **The end** of every video and Short asks viewers to follow and grown-ups to subscribe. The two `kit.js` files add it. It is drawn and spoken in the video, because YouTube turns its end screens and the notification bell off [for videos made for kids](https://support.google.com/youtube/answer/9527654).
 
@@ -299,7 +301,7 @@ The sign-in is saved in `~/.config/openacademy/youtube.json`. It lets the script
 
 Two workflows do this, so no computer of ours has to be on:
 
-1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
+1. A pull request adds the three files of each lesson under `scripts/full/`, `scripts/short/` and `scripts/thumbnail/`. **Lesson video** makes the videos on GitHub's Macs, where the board's handwriting font is. It keeps the finished files with the run for 90 days, never in the repository. A push makes again only what changed. It speaks with ElevenLabs if the repository has the secrets `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID`, under **Settings > Secrets and variables > Actions > Repository secrets**. The environment `lesson-videos` can't hold them, because it gives its secrets only to runs of `main`. When GitHub has no free Mac, **Retry lesson video** queues the job again for about two and a half hours.
 2. A person watches them. `npm run video -- watch <folder> <lesson>...` joins the files of several lessons into one video.
 3. **Merging the pull request approves its videos.** **Post lesson videos** then uploads those same files, and refuses if the scripts have changed since. Each video is unlisted, so it plays on its lesson's page but isn't on the channel's page.
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
