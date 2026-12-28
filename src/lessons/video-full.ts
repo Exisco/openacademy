@@ -1,4 +1,5 @@
 /** A lesson's full video, for `npm run video -- make` and `next` (scripts/video.mjs). The drawing is in scripts/full/. */
+import { ageGroup, delivery, type AgeGroup } from '../config/voice.ts';
 import { getPlannedLesson, plannedLessons, subjects, type PlannedLesson } from '../curriculum/catalogue.ts';
 import { levels } from '../curriculum/levels.ts';
 import { Stop, type Kind } from './video-upload.ts';
@@ -8,16 +9,16 @@ export function checkVoice(planId: string): void {
   if (getPlannedLesson(planId).language !== 'en') throw new Stop('The voice speaks only English, and this lesson is in another language.');
 }
 
-/** Who speaks: what Khan Explainer's scene asks for, and what it prints when it has used that voice. */
-export interface Voice { name: string; scene: Record<string, unknown> }
-/** The voice from ElevenLabs if its key and voice are set, or else the free one. The key stays in the environment, where Khan Explainer reads it. */
-export function videoVoice(env: Record<string, string | undefined>): Voice {
+/** Who speaks, and to which age: what Khan Explainer's scene asks for, and what it prints when it has used that voice. */
+export interface Voice { name: string; scene: Record<string, unknown>; age: AgeGroup }
+/** The voice for a lesson: from ElevenLabs if its key and voice are set, or else the free one, which reads to every age alike. The key stays in the environment, where Khan Explainer reads it. */
+export function videoVoice(planId: string, env: Record<string, string | undefined>): Voice {
+  const age = ageGroup(getPlannedLesson(planId).level);
   const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: voice } = env;
-  if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };
+  if (!key && !voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' }, age };
   // With only one of them, the free voice would take over without a word.
   if (!key || !voice) throw new Stop(`ElevenLabs also needs ${key ? 'ELEVENLABS_VOICE_ID' : 'ELEVENLABS_API_KEY'}. Set both, or neither for the free voice.`);
-  // It pauses a lot between short lines. At 0.9, five readings of one script lasted 66 to 90 seconds, and Ian liked the one of 66.
-  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: { speed: 1.05 } } } };
+  return { name: 'ElevenLabs', scene: { eleven: { voice, settings: delivery[age] } }, age };
 }
 
 /** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
@@ -40,20 +41,28 @@ const wanted: Record<Kind, { width: number; height: number; seconds: [number, nu
   short: { width: 1080, height: 1920, seconds: [12, 35] },
 };
 
+/** The shortest and longest that a video may be. The youngest are read to more slowly, so theirs may take a fifth longer. */
+function lengths(kind: Kind, age: AgeGroup): [number, number] {
+  const [least, most] = wanted[kind].seconds;
+  return [least, age === 'young' ? most * 1.2 : most];
+}
 /** Whether a finished video lasts as long as it should. */
-export const lastsWell = (kind: Kind, seconds: number) => seconds >= wanted[kind].seconds[0] && seconds <= wanted[kind].seconds[1];
+export function lastsWell(kind: Kind, seconds: number, { age }: Voice): boolean {
+  const [least, most] = lengths(kind, age);
+  return seconds >= least && seconds <= most;
+}
 
 export interface Made { width: number; height: number; seconds: number; /** The average volume in dB, as ffmpeg's volumedetect prints it. */ volume: number }
 
-/** What is wrong with a finished video, in plain words. `printed` is what Khan Explainer said while it made it, and `voice` is the name of the one that should speak. */
-export function problemsOf(kind: Kind, printed: string, { width, height, seconds, volume }: Made, voice: string): string[] {
-  const { seconds: [least, most], ...size } = wanted[kind];
+/** What is wrong with a finished video, in plain words. `printed` is what Khan Explainer said while it made it, and `voice` is the one that should speak. */
+export function problemsOf(kind: Kind, printed: string, { width, height, seconds, volume }: Made, voice: Voice): string[] {
+  const size = wanted[kind], [least, most] = lengths(kind, voice.age);
   const found = [...printed.matchAll(/^WARN (.*)$/gm)].map(([, warning]) => warning);
   // Without the narrator, Khan Explainer quietly speaks with the computer's own voice.
   const heard = printed.match(/^voice (.*)$/m)?.[1];
-  if (heard !== voice) found.push(`the voice is "${heard}", not ${voice}`);
+  if (heard !== voice.name) found.push(`the voice is "${heard}", not ${voice.name}`);
   if (width !== size.width || height !== size.height) found.push(`it is ${width} by ${height}, not ${size.width} by ${size.height}`);
-  if (!lastsWell(kind, seconds)) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
+  if (!lastsWell(kind, seconds, voice)) found.push(`it lasts ${Math.round(seconds)} seconds, not ${least} to ${most}`);
   if (!(volume > -40)) found.push(`it is almost silent (${volume} dB)`);
   return found;
 }
