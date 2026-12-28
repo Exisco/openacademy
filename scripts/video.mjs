@@ -24,7 +24,7 @@ const help = `npm run video -- <command>
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
-  waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
+  waiting <lesson>           Print that lesson the same way, or stop if GitHub still keeps its finished files. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
   post [--dry-run]           Upload the finished videos of merged lessons, once each. For the workflow "Post lesson videos"
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
@@ -82,7 +82,7 @@ function ffmpeg(problem, ...options) {
 }
 
 /** What Khan Explainer and its packages must never see, because others write them. Node leaves out a variable that is undefined. */
-const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined };
+const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined, GITHUB_TOKEN: undefined };
 
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene) {
@@ -271,7 +271,10 @@ const commands = {
     }
     if (id) {
       readLesson(id);
-      return console.log(JSON.stringify([{ lesson: id, name: madeAs(id) }]));
+      const name = madeAs(id);
+      // A person may have approved those files, and new ones would get the same name.
+      if (findMade(name)) throw new Stop(`GitHub still keeps finished files for ${id}, named ${name}. To make them again, delete those first.`);
+      return console.log(JSON.stringify([{ lesson: id, name }]));
     }
     throw new Stop('Name a lesson, or --since and a commit.');
   },
