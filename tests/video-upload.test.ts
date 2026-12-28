@@ -305,7 +305,12 @@ describe('the full video', () => {
     expect(await ask(later, cutOff, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000] });
     // Each may have been paid for.
     await expect(ask(later, broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
+    // An answer that it is busy costs nothing, so it doesn't count as one of them.
+    expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
+    await expect(ask(later, json({}, 429), broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     await expect(ask(later, json({}, 401))).rejects.toThrow('answered 401');
+    // The id of the voice is a secret.
+    await expect(ask(later, json({ detail: 'The voice_id a-voice was not found' }, 404))).rejects.toThrow('The voice_id ELEVENLABS_VOICE_ID was not found');
     await expect(ask(later, json({ alignment: null }))).rejects.toThrow('without the times');
     await expect(ask(Date.now() - 1)).rejects.toThrow('no time left');
   });
@@ -315,11 +320,11 @@ describe('the full video', () => {
   const run = (env: Record<string, string>, ...args: string[]) => spawnSync(process.execPath, ['scripts/video.mjs', ...args], {
     encoding: 'utf8', env: { ...process.env, KHAN_EXPLAINER: '', ELEVENLABS_API_KEY: '', LESSON_VOICE: '', ELEVENLABS_VOICE_ID: 'a-voice', ...env },
   });
+  /** Runs `speak` after this code, which takes the place of ElevenLabs. */
+  const speakWith = (fake: string, ...args: string[]) => run({ ELEVENLABS_API_KEY: 'a-key', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(fake)}` }, 'speak', ...args);
   /** Runs `speak` with readings of these lengths in place of ElevenLabs. */
-  const speak = (lengths: number[], ...args: string[]) => {
-    const fake = `const lengths = ${JSON.stringify(lengths)}; globalThis.fetch = async () => new Response(JSON.stringify({ alignment: { character_end_times_seconds: [lengths.shift()] } }));`;
-    return run({ ELEVENLABS_API_KEY: 'a-key', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(fake)}` }, 'speak', ...args);
-  };
+  const speak = (lengths: number[], ...args: string[]) =>
+    speakWith(`const lengths = ${JSON.stringify(lengths)}; globalThis.fetch = async () => new Response(JSON.stringify({ alignment: { character_end_times_seconds: [lengths.shift()] } }));`, ...args);
   const request = JSON.stringify({ youtube: { text: 'Video.', around: 0 }, short: { text: 'Short.', around: 0 } });
   it('keeps the reading that is furthest inside the limits, or least outside them', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
@@ -334,7 +339,44 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 20_000);
+  it('pays again only for what is missing after the Short failed, and for all of a lesson that was recorded', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
+    const kept = () => ['Video.', 'Short.'].map((text) => JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody(text))), 'utf8')).alignment.character_end_times_seconds[0]);
+    try {
+      writeFileSync(join(folder, 'shapes-around-us.request'), request);
+      expect(speak([50, 0], folder, 'shapes-around-us').status).toBe(1);
+      expect(speak([20], folder, 'shapes-around-us').status).toBe(0);
+      expect(kept()).toEqual([50, 20]);
+      expect(speak([60, 25], folder, 'shapes-around-us').status).toBe(0);
+      expect(kept()).toEqual([60, 25]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 20_000);
+  it('records three lessons at once', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
+    const ids = ['which-has-more', 'shapes-around-us', 'tell-the-time', 'ordinal-numbers'];
+    // 32.5 seconds are right for a video and for a Short.
+    const fake = `
+      let now = 0, most = 0;
+      globalThis.fetch = async () => {
+        most = Math.max(most, ++now);
+        await new Promise((next) => setTimeout(next, 50));
+        now--;
+        return new Response(JSON.stringify({ alignment: { character_end_times_seconds: [32.5] } }));
+      };
+      process.on('exit', () => console.log('at once: ' + most));`;
+    try {
+      for (const id of ids) writeFileSync(join(folder, `${id}.request`), request);
+      const spoken = speakWith(fake, folder, ...ids);
+      expect(spoken.status).toBe(0);
+      expect(spoken.stdout).toContain('at once: 3');
+      for (const id of ids) expect(spoken.stdout.split(`${id}: reading 1 `)).toHaveLength(3);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 20_000);
   it('says and keeps why a video wasn\'t read again', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     const reasons = () => JSON.parse(readFileSync(join(folder, 'shapes-around-us-reasons.json'), 'utf8'));
@@ -350,12 +392,12 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 20_000);
   it('never repeats a key that Node refuses to send', () => {
     const spoken = run({ ELEVENLABS_API_KEY: 'a-key\nand more' }, 'speak', tmpdir());
     expect(spoken.stderr).toContain('something else than a key');
     expect(spoken.stderr).not.toContain('and more');
-  });
+  }, 20_000);
   it('keeps the problems of the lessons that aren\'t recorded again', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     const problems = () => Object.keys(JSON.parse(readFileSync(join(folder, 'problems.json'), 'utf8')));
@@ -369,7 +411,7 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 20_000);
   it('collects the words of the other lessons when one fails, and says when recording again helps', () => {
     const folder = mkdtempSync(join(tmpdir(), 'words-'));
     // In place of Khan Explainer's browser. Each page does the next of these, and 20 seconds pass at once.
@@ -378,12 +420,18 @@ describe('the full video', () => {
       const pages = [
         () => new Promise(() => {}),
         say('a'.repeat(2001)),
-        () => { throw new Error('browser has been closed'); },
+        () => { crash(); throw new Error('browser has been closed'); },
         () => { globalThis.window = { sceneMeta: () => circel }; },
         say('Video.'), say('Short.'),
       ];
       const page = { on() {}, goto: async () => {}, addScriptTag: async () => pages.shift()(), evaluate: async (run) => run(), close: async () => {} };
-      exports.chromium = { launch: async () => ({ newPage: async () => page, close: async () => {} }) };
+      let crash;
+      // A browser that crashed opens no more pages.
+      exports.chromium = { launch: async () => {
+        let works = true;
+        crash = () => { works = false; };
+        return { isConnected: () => works, newPage: async () => { if (!works) throw new Error('browser has been closed'); return page; }, close: async () => {} };
+      } };
       const wait = setTimeout;
       globalThis.setTimeout = (run) => wait(run, 100);`;
     try {
@@ -405,10 +453,22 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 20_000);
+  it('keeps the key from Khan Explainer when there are recordings', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'make-'));
+    try {
+      for (const name of ['scripts', 'voice']) mkdirSync(join(folder, name));
+      writeFileSync(join(folder, 'scripts', 'render.js'), 'console.error(`the key is ${process.env.ELEVENLABS_API_KEY}`); process.exit(1);');
+      const made = run({ KHAN_EXPLAINER: folder, TMPDIR: folder, LESSON_VOICE: join(folder, 'voice'), ELEVENLABS_API_KEY: 'a-key' }, 'make', 'shapes-around-us');
+      expect(made.stderr).toContain('the key is undefined');
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 20_000);
   it('stops before the drawing without a key or a recording, and says what was wrong with the script', () => {
     expect(run({}, 'make', 'shapes-around-us').stderr).toContain('also needs ELEVENLABS_API_KEY');
     expect(run({ LESSON_VOICE: tmpdir(), ELEVENLABS_VOICE_ID: '' }, 'make', 'shapes-around-us').stderr).toContain('also need ELEVENLABS_VOICE_ID');
+    expect(run({ LESSON_VOICE: 'voise' }, 'make', 'shapes-around-us').stderr).toMatch(/^There is no folder at voise\./);
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     try {
       writeFileSync(join(folder, 'shapes-around-us.request'), JSON.stringify({ problem: 'circel is not defined' }));
@@ -421,7 +481,7 @@ describe('the full video', () => {
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
-  });
+  }, 20_000);
   it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
     const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');
     expect(queue.every((plan) => plan.language === 'en')).toBe(true);
