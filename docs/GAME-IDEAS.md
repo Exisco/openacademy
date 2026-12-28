@@ -63,6 +63,8 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 
 ## The ideas
 
+Whatever **Care** leaves to an adult, the game itself also tells the child, in words for their age.
+
 ### Make It Squeak!
 
 - **Skill:** Washing the dishes.
@@ -105,7 +107,7 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** Move the chairs, sweep from the corners to the middle, and scoop the dust into the dustpan. One level uses a walis tambo indoors, another a walis tingting in the yard.
 - **Why it matters:** Starting from the corners means sweeping each spot only once.
 - **At home:** The child takes one room, and the adult takes another.
-- **Care:** Broken glass and anything sharp are for adults. An adult stays close when the child sweeps the yard.
+- **Care:** Broken glass and anything sharp are for adults. A child who finds some stops, doesn't touch it and calls an adult. The adult stays within call indoors, and close by in the yard.
 
 ### Operation Labada
 
@@ -129,15 +131,15 @@ Keep safety games calm, never scary or silly. Search for the title first, and ch
 - **Play:** Choose the safest place to cross, look left, right and left again, listen, and say when it is safe. Then walk across with an adult, and keep looking both ways until the far side. Tricycles, jeepneys and parked cars hide what is coming.
 - **Why it matters:** Drivers may not see a child, so the child learns to stop and check.
 - **At home:** Let the child say when it is safe, while you hold their hand and decide.
-- **Care:** The game never says that a child is ready to cross alone. [Most aren't before they are at least 10](https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx).
+- **Care:** A child crosses only with an adult, holding hands. The game never says that a child is ready to cross alone. [Most aren't before they are at least 10](https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx).
 
 ### Turtle Under the Table
 
 - **Skill:** Drop, cover and hold in an earthquake.
-- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
+- **Play:** The room starts to shake. Like a turtle in its shell, drop to hands and knees, cover your head and neck under a strong table, and hold on until the shaking stops. Then walk to the open area with an adult, or follow the teacher at school. A child who is alone goes to the family's meeting place and finds an adult they know. With no table near, drop beside an inside wall, away from windows, and cover your head and neck with your arms. Other rounds happen outdoors and at school.
 - **Why it matters:** A child who has practised knows what to do without having to think.
 - **At home:** Find the strong table and agree on a meeting place outside.
-- **Care:** An adult decides when it is safe to go out, and leads the way. The game must also show what a child does if no adult or teacher is there when the shaking stops, with steps taken from official guidance. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. The steps follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/), checked again when we build it.
+- **Care:** When an adult is there, the adult decides when to go out and leads the way. Calm sounds, gentle shaking that can be switched off, and nobody gets hurt. Dropping, covering, holding on and then going out to the open area follow [local guidance](https://quezoncity.gov.ph/qcitizen-guides/what-to-do-during-earthquake/). It says nothing about a child who is alone, so that part is still to be confirmed with PHIVOLCS or another official source before anyone builds the game.
 
 ### Before Signal No. 1
 
@@ -195,7 +197,7 @@ A good idea fits all of these:
 2. **One skill** that a child can use at home, at school or in the community, in a game of about five minutes.
 3. **Doing, not reading.** The child drags, scrubs, sorts, waits or decides, with taps or keys as another way to do every drag. If it works just as well as a quiz, it belongs in a lesson.
 4. **An adult's part** that needs nothing a family doesn't already have, and makes the child want to do the real thing that day.
-5. **Safe to copy.** Say what only an adult does. Leave out ideas that stay unsafe even with an adult's part. Think about what happens if a child tries it alone: have the game say when to call an adult, and leave the idea out if that isn't enough for the age group.
+5. **Safe to copy.** Say what only an adult does, and have the game tell the child to do that part only with an adult. Leave out ideas that stay unsafe even then. A game about a sudden emergency also shows safe steps for a child who is alone.
 6. **At home in the Philippines,** with things, places and habits that children here know.
 7. **A fun title** for its age group, with the skill in plain words beside it.
 8. **New to this list,** the ones marked "Not now" included.
