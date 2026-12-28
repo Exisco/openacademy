@@ -50,16 +50,16 @@ Imagine the fish swimming to the left. Start at the head and move to the tail.
 
 **Inside the fish**
 
-| Part | What it does |
-| --- | --- |
-| **Gills** | take oxygen from the water, and let out carbon dioxide |
-| **Heart** | pumps blood |
-| **Stomach and intestine** | break down food and take in nutrients |
-| **Liver** | helps digest food, and stores energy |
-| **Swim bladder** | a sac of gas that helps the fish float at the depth it wants |
-| **Kidneys** | clean the blood |
-| **Ovaries** or **testes** | make eggs in females, or sperm in males |
-| **Backbone** | supports the body and protects the spinal cord |
+| Part | Where | What it does |
+| --- | --- | --- |
+| **Gills** | under the operculum | take oxygen from the water, and let out carbon dioxide |
+| **Heart** | behind and below the gills | pumps blood |
+| **Stomach and intestine** | in the belly | break down food and take in nutrients |
+| **Liver** | near the stomach | helps digest food, and stores energy |
+| **Swim bladder** | above the stomach, below the backbone | a sac of gas that helps the fish float at the depth it wants |
+| **Kidneys** | just under the backbone | clean the blood |
+| **Ovaries** or **testes** | in the belly, below the swim bladder | make eggs in females, or sperm in males |
+| **Backbone** | from the head to the tail | supports the body and protects the spinal cord |
 
 **How a fish breathes**
 
@@ -164,6 +164,6 @@ Your child can do the whole lesson on paper. If you are already preparing a fish
 
 If your family doesn't eat or handle fish, the tables and your child's own drawing are enough.
 
-Fish are not all the same. A catfish, or *hito*, has no scales. Some groups of fish have no swim bladder. Tilapia and *bangus* have all the parts in this lesson. In most fish the gills sit inside, under the gill cover, so we list them with the inside parts.
+Fish are not all the same. A catfish, or *hito*, has no scales. Some groups of fish have no swim bladder. Tilapia and *bangus* have all the parts in this lesson. On a tilapia, the lateral line is in two pieces: a higher one near the head and a lower one near the tail. In most fish the gills sit inside, under the gill cover, so we list them with the inside parts.
 
 Aling Rosa and Paolo are made up.

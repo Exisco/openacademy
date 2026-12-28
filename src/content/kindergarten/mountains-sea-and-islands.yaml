@@ -142,8 +142,8 @@ screens:
       en: I like the *mountain*, because it is so high!
       fil: Gusto ko ang *bundok*, dahil napakataas nito!
     tip:
-      en: "Wait, and count to five in your head. Every answer is good, and pointing is fine too. This is only one answer. Tell your child which one you like, and why."
-      fil: "Maghintay, at magbilang hanggang lima sa isip. Mabuti ang kahit anong sagot, at puwede ring ituro lang. Isa lang ito sa mga puwedeng isagot. Sabihin din sa bata kung alin ang gusto mo at kung bakit."
+      en: "Wait, and count to five in your head. Every answer is good. If your child would rather not speak, name the four places one by one and let them nod at the one they like. This is only one answer. Tell your child which one you like, and why."
+      fil: "Maghintay, at magbilang hanggang lima sa isip. Mabuti ang kahit anong sagot. Kung ayaw magsalita ng bata, isa-isang banggitin ang apat na lugar at patanguin siya sa gusto niya. Isa lang ito sa mga puwedeng isagot. Sabihin din sa bata kung alin ang gusto mo at kung bakit."
   - kind: done
     scene: "sea: island 30, heart 62 52, boat 78 4 small"
     en:
@@ -151,16 +151,16 @@ screens:
       - Next time you go out, look for one with your grown-up.
     fil:
       - Alam mo na kung ano ang bundok, ilog, dagat at pulo!
-      - Sa susunod na lumabas kayo ng nakatatanda, maghanap ng bundok, ilog, dagat o pulo.
+      - Paglabas ninyo ng kasama mo sa bahay, maghanap kayo ng isa sa mga ito.
 signs:
   en:
     - Names a mountain or the sea without help
     - Shows with the blanket that an island has water all around
-    - Says or points to the one they like
+    - Says or shows which one they like
   fil:
     - Nasasabi ang pangalan ng bundok o dagat nang walang tulong
     - Naipakikita, gamit ang kumot, na napaliligiran ng tubig ang pulo
-    - Sinasabi o itinuturo kung alin ang gusto niya
+    - Nasasabi o naipakikita kung alin ang gusto niya
 after:
   en: If two of these come easily, go on to a new lesson. If not, build the island again tomorrow. There are no marks.
   fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, gawin ulit ang pulo bukas. Walang marka rito.

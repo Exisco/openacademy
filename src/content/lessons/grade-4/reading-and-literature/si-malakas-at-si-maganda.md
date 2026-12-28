@@ -132,7 +132,7 @@ Hanapin ang patunay: "Pagod na pagod na siya. Wala siyang madapuan."
 - Inanod ng alon ang isang kawayan.
 - May mga taong lumabas sa kawayan.
 
-Nakalutang ang kawayan, kaya puwede itong anurin. Pero walang taong kasya o nabubuhay sa loob nito.
+Lumulutang ang kawayan sa tubig, kaya puwede itong anurin. Pero walang taong kasya o nabubuhay sa loob nito.
 
 **Ang ikalawa** ang hindi mangyayari. Karaniwan sa mito ang ganitong hiwaga.
 

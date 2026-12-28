@@ -105,12 +105,12 @@ Mas tama ito: "**May pagbabagong nakatutulong, at may pagbabagong dapat pag-isip
 2. Bakit nawala ang palayan sa tabi ng simbahan?
 3. Magbigay ng isang mabuting epekto ng sementadong daan.
 4. Tapusin: "Noon, naglalakad sila nang isang oras. Ngayon, ___, dahil ___."
-5. Puwede itong gawin sa ibang oras. Magtanong sa isang nakatatanda sa inyong pamilya: "Ano po ang nagbago sa lugar natin mula noong bata kayo?" Isulat ang sagot. Kung sa kapitbahay ka magtatanong, magpasama sa magulang o tagapagdaloy.
+5. Magtanong sa isang nakatatanda sa inyong pamilya: "Ano po ang nagbago sa lugar natin mula noong bata kayo?" Isulat ang sagot. Puwede mo itong gawin sa ibang oras. Kung sa kapitbahay ka magtatanong, magpasama sa magulang o tagapagdaloy.
 
 ## Self-check
 
 1. Ano ang tatlong tanong na sinasagot kapag ipinaliliwanag ang isang pagbabago?
-2. Hatiin ang papel sa dalawa. Iguhit ang inyong lugar **noon** sa kaliwa at **ngayon** sa kanan.
+2. Hatiin ang papel sa dalawa. Iguhit ang inyong lugar **noon** sa kaliwa at **ngayon** sa kanan. Kung hindi mo pa alam ang hitsura nito noon, iguhit muna ang lugar ni Lolo Doy.
 3. Ipaliwanag ang iginuhit mo gamit ang *noon*, *ngayon*, *dahil* at *kaya*.
 
 ## Answer key

@@ -53,11 +53,11 @@ concepts:
         choices: ["\"The artist will visualify the finished house.\"", "\"The artist will visualize the finished house.\"", "\"The artist will visualen the finished house.\""]
         answer: "\"The artist will visualize the finished house.\""
         why: "Visual takes -ize. Visualize means \"make a picture in the mind\"."
-      - ask: "\"Please ___ these leaves by shape.\" Which verb, made from **class**, fits?"
+      - ask: "Ana puts her shells into groups: white, brown and gray. Which verb tells what she does?"
         level: hard
-        choices: ["classen", "classy", "classify"]
+        choices: ["simplify", "beautify", "classify"]
         answer: "classify"
-        why: "Classify means \"put into groups\". Classy is a describing word."
+        why: "Class can mean a group. Classify means \"put into groups\"."
   - name: "Find the meaning"
     questions:
       - ask: "\"Rain can **soften** hard soil.\" What does **soften** mean?"
@@ -85,11 +85,11 @@ concepts:
         choices: ["They make verbs.", "They mean \"not\".", "They make names of people."]
         answer: "They make verbs."
         why: "All three turn a word into an action."
-      - ask: "\"Workers **straighten** the bent poles.\" What do the workers do?"
+      - ask: "The poles were bent. After the workers fixed them, no pole was bent. Which sentence tells what the workers did?"
         level: hard
-        choices: ["count the poles", "bend the poles more", "make the poles straight"]
-        answer: "make the poles straight"
-        why: "The base word is straight, so they undo the bend."
+        choices: ["They shortened the poles.", "They sharpened the poles.", "They straightened the poles."]
+        answer: "They straightened the poles."
+        why: "A pole that is not bent is straight. Straighten means \"make straight\"."
       - ask: "\"The nurse **sterilizes** the tools.\" Sterile means \"free of germs\". What happens to the tools?"
         level: hard
         choices: ["All germs on them are killed.", "They become sharper.", "They are sold."]

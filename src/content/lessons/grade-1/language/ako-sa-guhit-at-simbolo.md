@@ -18,7 +18,7 @@ Kaya mo nang sabihin ang gusto mo at ang nararamdaman mo. Ngayon, sasabihin mo i
 
 ## Explanation
 
-Hindi pa marunong magsulat nang mahaba si Aya. Pero gumuhit siya sa papel ng tungkol sa sarili niya.
+Hindi pa marunong magsulat nang mahaba si Aya. Pero gumuhit siya sa papel ng larawan tungkol sa sarili niya.
 
 ```picture
 count fish 1
@@ -30,11 +30,13 @@ Puwede mong sabihin ang nasa isip mo sa pamamagitan ng **guhit** at **simbolo**.
 
 **1. Guhit**
 
-Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola. Puwede ring iguhit ang kaya mong gawin. Marunong magwalis si Aya. Iginuhit niya ang sarili niya na may hawak na walis.
+Iguhit ang bagay na gusto mo. Kung gusto mo ng bola, gumuhit ng bola.
 
 ```picture
 count ball 1
 ```
+
+Puwede ring iguhit ang kaya mong gawin. Marunong magwalis si Aya. Iginuhit niya ang sarili niya na may hawak na walis.
 
 **2. Mukha**
 
@@ -130,11 +132,11 @@ Dapat gumuhit si Mina ng **😢**.
 2. Gumuhit ng mukha na nagpapakita ng nararamdaman mo ngayon.
 3. Gumuhit ng isang bagay na gustong-gusto mo. Lagyan ito ng puso.
 4. Gumuhit ng isang bagay na ayaw mo. Lagyan ito ng ❌.
-5. Gumawa ng sarili mong simbolo para sa **araw** o **hangin**.
+5. Gumawa ng sarili mong simbolo para sa isang bagay na madalas mong gawin, tulad ng paglalaro o pagkanta.
 
 ## Self-check
 
-1. Kumuha ng isang papel para sa mga guhit tungkol sa sarili mo. Iguhit ang **mukha mo**, ang **gusto mo** at ang **kaya mong gawin**.
+1. Kunin ang mga guhit mo sa "Ikaw naman!". Mayroon ka nang **mukha mo** at **gusto mo**. Idagdag ang isang guhit ng **kaya mong gawin**.
 2. Ipakita ito sa kasama mo. Huwag munang magsalita. Ano ang hula niya?
 3. Sabihin kung tama ang hula niya. Sabihin din kung ano ang ibig sabihin ng bawat guhit.
 
@@ -146,7 +148,7 @@ Dapat gumuhit si Mina ng **😢**.
 2. Tama kung tugma ang mukha sa nararamdaman mo.
 3. Tama kung may puso at may guhit ng gusto mo.
 4. Tama kung may guhit at may ❌.
-5. Halimbawa: bilog na may mga guhit sa paligid para sa araw
+5. Halimbawa: bilog na may mga linya para sa paglalaro ng bola
 
 **Kaya mo na ba?**
 

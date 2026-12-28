@@ -30,7 +30,7 @@ Basahin muna ito.
 
 **1. Pagwawangis (metapora)**
 
-**Tuwirang** inihahambing ang dalawang magkaibang bagay. Sinasabing ang isa **ay** ang isa pa.
+**Tuwirang** inihahambing ang dalawang magkaibang bagay. Sinasabi na parang iisa ang dalawang bagay, kahit magkaiba sila.
 
 "**Salamin ang ilog.**"
 
@@ -116,12 +116,12 @@ Ito ang pagsasatao: "**Sumayaw ang mga dahon sa hangin.**" Hindi tao ang mga dah
 
 ## Practice
 
-Isulat kung **pagwawangis** o **pagsasatao**. Isulat din ang ibig sabihin.
+Sa bilang 1 hanggang 3, isulat kung **pagwawangis** o **pagsasatao**. Isulat din ang ibig sabihin.
 
 1. "Leon si Kuya sa larangan ng palakasan."
 2. "Tinatawag ako ng malamig na dagat."
 3. "Yelo ang mga kamay ni Bunso."
-4. "Nagtago ang buwan sa likod ng ulap."
+4. Basahin: "Tanghali na sa bukid. Apoy ang lupa. Nagtago ang araw sa likod ng ulap, at nagpasalamat ang mga palay." Hanapin ang isang pagwawangis at dalawang pagsasatao. Isulat ang ibig sabihin ng bawat isa.
 
 5. Gawing pagwawangis: "Parang orasan si Nanay, laging nasa oras."
 6. Gumawa ng pagsasatao tungkol sa **ulan**.
@@ -139,7 +139,7 @@ Isulat kung **pagwawangis** o **pagsasatao**. Isulat din ang ibig sabihin.
 1. Pagwawangis. Matapang at malakas siyang manlalaro.
 2. Pagsasatao. Gustong-gusto kong lumangoy o pumunta sa dagat.
 3. Pagwawangis. Napakalamig ng mga kamay niya.
-4. Pagsasatao. Natakpan ng ulap ang buwan.
+4. Pagwawangis: "Apoy ang lupa." Napakainit ng lupa. Pagsasatao: "Nagtago ang araw." Natakpan ito ng ulap. "Nagpasalamat ang mga palay." Nakabuti sa mga palay ang lilim.
 5. Orasan si Nanay, laging nasa oras.
 6. Halimbawa: Kumakatok ang ulan sa aming bubong.
 
@@ -151,7 +151,7 @@ Isulat kung **pagwawangis** o **pagsasatao**. Isulat din ang ibig sabihin.
 
 ## Note for the parent or facilitator
 
-Maraming tayutay sa mga awit at sa araw-araw na usapan. Kapag may narinig kayo, itanong: "Totoo bang mangyayari iyan? Ano kaya ang ibig sabihin?"
+Maraming tayutay sa mga awit at sa araw-araw na usapan. Kapag may narinig kayo, itanong: "Puwede bang mangyari talaga iyan? Ano kaya ang ibig sabihin?"
 
 Puwedeng maiba nang kaunti ang paliwanag ng bata sa kahulugan. Tanggapin kung bagay ito sa pahayag. Mas mahalaga ang paliwanag kaysa sa pangalan ng tayutay.
 

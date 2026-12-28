@@ -17,17 +17,17 @@ concepts:
         level: easy
         choices: ["nothing at all", "your name", "a made-up story"]
         answer: "your name"
-        why: "Telling your name helps you know each other."
+        why: "Saying your name helps you know each other."
       - ask: "Her name is Sitti. What do you call her?"
         level: easy
         choices: ["\"Sitti\"", "\"Hey, you!\"", "\"New girl\""]
         answer: "\"Sitti\""
         why: "We call friends by their name."
-      - ask: "Who became friends in the story?"
+      - ask: "Sitti sits alone. How can Tala make friends with her?"
         level: easy
-        choices: ["Ben and Omar", "Dino and Aya", "Tala and Sitti"]
-        answer: "Tala and Sitti"
-        why: "Tala said hello to Sitti."
+        choices: ["Laugh at her.", "Walk away.", "Say hello and ask her to play."]
+        answer: "Say hello and ask her to play."
+        why: "A kind hello is a good way to start."
       - ask: "What is a good question for a new friend?"
         level: easy
         choices: ["\"Why are you so slow?\"", "\"What do you like?\"", "\"Can I take your food?\""]
@@ -48,7 +48,7 @@ concepts:
         choices: ["Smile and wave.", "Push the other child.", "Shout as loud as he can."]
         answer: "Smile and wave."
         why: "A smile or a wave says hello too."
-      - ask: "A big person you don't know says, \"Be my friend. Don't tell anyone.\" What do you do?"
+      - ask: "A grown-up you don't know says, \"Be my friend. Don't tell anyone.\" What do you do?"
         level: hard
         choices: ["Go with the person.", "Go and tell a grown-up you trust.", "Keep the secret."]
         answer: "Go and tell a grown-up you trust."

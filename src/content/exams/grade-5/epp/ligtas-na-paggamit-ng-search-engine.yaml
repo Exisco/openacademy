@@ -149,7 +149,7 @@ concepts:
         why: "Pribado ang mga ito, at pribado rin ang impormasyon ng kaibigan."
       - ask: "Alin ang **responsableng** paggamit?"
         level: hard
-        choices: ["\"Ayon sa PAGASA, may paparating na bagyo.\"", "\"Totoo ito, dahil nabasa ko lang sa kung saan.\"", "\"Ako ang gumawa nito,\" kahit kinopya."]
+        choices: ["\"Ayon sa PAGASA, may paparating na bagyo.\"", "\"Totoo ito. Nabasa ko ito sa internet, pero hindi ko na alam kung saan.\"", "\"Ako ang gumawa nito,\" kahit kinopya."]
         answer: "\"Ayon sa PAGASA, may paparating na bagyo.\""
         why: "Binabanggit nito kung saan galing ang impormasyon."
       - ask: "Gumamit si Jun ng larawan mula sa internet sa kaniyang ulat. Ano ang dapat niyang isama?"

@@ -46,7 +46,7 @@ Sa daan, hinarang siya ni Sumarang, isa ring manliligaw ni Ines.
 road: man 30, whirl 78 20
 Hinamon ni Sumarang si Lam-ang. Inihagis niya ang kaniyang sibat, pero sinalo ito ni Lam-ang.
 
-Humihip ang napakalakas na hangin. Tinangay si Sumarang nang siyam na burol ang layo! Nagpatuloy si Lam-ang.
+Humihip ang napakalakas na hangin. Tinangay si Sumarang hanggang sa kabila ng siyam na burol! Nagpatuloy si Lam-ang.
 ---
 day: house 60, man 12, gentleman 28, man 90 flip
 Pagdating sa bahay ni Ines, punong-puno ng tao ang bakuran. Nagsisiksikan ang mga manliligaw. Walang makakita kay Lam-ang.
@@ -140,7 +140,7 @@ Gusto ni Lam-ang na makarating kay Ines. Gusto ni Sumarang na umuwi si Lam-ang.
 
 Sabi ni Jun: "Humingi ng handog ang mga magulang ni Ines dahil sakim sila."
 
-Tingnan ang sinabi ng ina: "Ipakita mo na kaya mong mag-alaga ng pamilya."
+Tingnan ang sinabi ng ina: "Ipakita mo, Lam-ang, na kaya mong mag-alaga ng pamilya."
 
 Mas tama ito: "**Gusto nilang matiyak na magiging maayos ang buhay ni Ines.**"
 

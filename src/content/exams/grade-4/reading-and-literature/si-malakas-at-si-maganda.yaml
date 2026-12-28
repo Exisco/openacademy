@@ -127,7 +127,7 @@ concepts:
         choices: ["Mahal ang kawayan sa tindahan.", "Takot ang tao sa halaman.", "Malapit ang tao sa kalikasan."]
         answer: "Malapit ang tao sa kalikasan."
         why: "Bahagi ng kalikasan ang kawayan."
-      - ask: "Nagtulungan sina Malakas at Maganda sa bahay at bukid. Anong ugali ang ipinakikita nito?"
+      - ask: "Magkasamang nagtayo ng bahay at nagtanim sina Malakas at Maganda. Anong ugali ang ipinakikita nito?"
         level: easy
         choices: ["katamaran", "pagtutulungan", "pagyayabang"]
         answer: "pagtutulungan"

@@ -112,7 +112,7 @@ concepts:
         why: "The stone needs space, so some water must leave the glass."
   - name: "Matter has mass"
     questions:
-      - ask: "Which has more mass?"
+      - ask: "Which has the **most** mass?"
         level: easy
         choices: ["a sack of rice", "a cup of rice", "a spoonful of rice"]
         answer: "a sack of rice"

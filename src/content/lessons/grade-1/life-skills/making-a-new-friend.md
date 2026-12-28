@@ -1,6 +1,6 @@
 ---
 plan: making-a-new-friend
-minutes: 20
+minutes: 30
 materials: "Paper and crayons"
 author: mulat
 aiUse: drafted
@@ -48,7 +48,7 @@ They like different things. They are friends!
 
 **How do we make a friend?**
 
-1. **Smile and say hello.** Tell your name.
+1. **Smile and say hello.** Say your name.
 2. **Ask their name, and use it.** Say "Sitti", not "Hey, you!" Don't make fun of a name.
 3. **Use kind words:** *please, thank you, sorry.*
 4. **Listen, and take turns.**
@@ -62,7 +62,7 @@ Friends may look different. They may speak another language, pray in another way
 
 It is all right. Say, "Okay! Maybe next time." You can ask another child.
 
-**Be safe.** Make friends with children at school or near home when your grown-up knows about it. If a big person you don't know asks you to be friends or to go somewhere, say no. Don't go with them. Go to a grown-up you trust and tell them. If any big person, even one you know, asks you to keep a secret, tell a grown-up you trust.
+**Be safe.** Make friends with children at school or near home when your grown-up knows about it. If a grown-up you don't know asks you to be friends or to go somewhere, say no. Don't go with them. Go to a grown-up you trust and tell them. If any grown-up, even one you know, asks you to keep a secret, tell a grown-up you trust.
 
 **If someone teases you or a friend,** say, "Please stop." If they don't stop, tell your teacher or a grown-up you trust.
 

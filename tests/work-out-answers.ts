@@ -620,9 +620,10 @@ const solvers: Record<string, Solver> = {
     if (/\*\*can't\*\* be a time/.test(ask)) return pick(choices, (c) => !isTime(c));
     if (/uses the \*\*(24|12)-hour/.test(ask)) return pick(choices, (c) => /m\.$/.test(c) === /\*\*12/.test(ask));
     if (/in order, from the start/.test(ask)) return ask.match(/\d\d:\d\d/g)!.sort().join(', ');
-    if (/hour hand go around/.test(ask)) return n[0] * 2;
+    if (/hour hand .*go around/.test(ask)) return n.at(-1)! * 2;
     if (/comes \*\*last\*\*/.test(ask)) return choices.reduce((a, b) => (readTime(b.replace('noon', 'p.m.'))!.minutes > readTime(a.replace('noon', 'p.m.'))!.minutes ? b : a));
-    return /How many hours have passed/.test(ask) ? n[0] : undefined;
+    if (/^How many hours are there from/.test(ask)) return ((times) => (times[1].minutes - times[0].minutes) / 60)(ask.match(/\d+:\d\d [ap]\.m\./g)!.map((time) => readTime(time)!));
+    return /How many hours are left/.test(ask) ? 24 - n[0] : undefined;
   },
   'una-at-huling-tunog': (ask, choices) => {
     const [bold, , third] = boldWords(ask);

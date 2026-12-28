@@ -124,7 +124,9 @@ Gawa ng iba ang talata. Dapat ay **isinulat ni Jun ang sagot sa sariling salita 
 2. Ano ang tatlong bahagi ng resulta na babasahin bago pumindot?
 3. Ano ang ibig sabihin ng **Sponsored**?
 4. Magkaiba ang sagot ng dalawang website. Ano ang gagawin mo?
-5. Gumuhit sa papel ng isang pahina ng search engine. Isulat ang keyword mo at tatlong resulta. Gawing patalastas ang isa. Bilugan ang bubuksan mo.
+5. Humihingi ang isang website ng pangalan at tirahan mo. Ano ang gagawin mo?
+6. May nabasa si Jun sa website ng PAGASA tungkol sa bagyo. Paano niya ito isusulat sa takdang-aralin?
+7. Gumuhit sa papel ng isang pahina ng search engine. Isulat ang keyword mo at tatlong resulta. Gawing patalastas ang isa. Bilugan ang bubuksan mo.
 
 ## Self-check
 
@@ -140,7 +142,9 @@ Gawa ng iba ang talata. Dapat ay **isinulat ni Jun ang sagot sa sariling salita 
 2. Pamagat, address at maikling paglalarawan
 3. Bayad na patalastas ito.
 4. Tumingin sa iba pang mapagkakatiwalaang sanggunian, o magtanong sa guro o nakatatanda.
-5. Tama kung may keyword, may tatlong resulta, at hindi patalastas ang binilugan.
+5. Huwag ibigay. Isara ito at sabihin sa nakatatanda.
+6. Sa sariling salita, at babanggitin niya na galing ito sa PAGASA.
+7. Tama kung may keyword, may tatlong resulta, at hindi patalastas ang binilugan.
 
 **Subukin ang sarili**
 
@@ -154,6 +158,6 @@ Matututuhan ang lahat ng ito gamit lang ang papel. Kung may internet kayo, umupo
 
 Buksan ang Settings ng search engine, hanapin ang **SafeSearch** o katulad nito, at i-on ito. Kung hindi mo ito makita, magpatulong sa guro o sa kakilalang sanay sa internet. Sinasala nito ang maraming malaswang resulta, pero hindi lahat. Kaya mahalaga pa ring may kasama ang bata.
 
-Kung may makita ang bata na nakakatakot o hindi pambata, pasalamatan siya sa pagsasabi at huwag pagalitan. Kung may nanghihingi sa kaniya ng larawan o impormasyon, itabi ang ebidensiya at i-report ito sa barangay o pulisya.
+Kung may makita ang bata na nakakatakot o hindi pambata, pasalamatan siya sa pagsasabi at huwag pagalitan. Kung may nanghihingi sa kaniya ng larawan o impormasyon, huwag burahin ang mga mensahe, isulat ang pangalan ng account at ang petsa, at i-report ito sa barangay o pulisya.
 
 Kathang-isip ang mga bata at ang mga resulta sa aralin.

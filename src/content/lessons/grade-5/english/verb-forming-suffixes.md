@@ -36,7 +36,7 @@ A **suffix** is a group of letters added to the end of a word. Some suffixes mak
 **Watch the spelling**
 
 - Drop the final **e** first: wide → wid**en**, pure → pur**ify**, active → activ**ate**.
-- Drop the final **y** too: apology → apolog**ize**. In *beauty*, the **y** also makes room for **-ify**: beaut**ify**.
+- Drop the final **y** too: apology → apolog**ize**. *Beauty* also drops its **y** before **-ify**: beaut**ify**.
 - Double the last letter of some short words: fat → fat**ten**, sad → sad**den**.
 
 There is no rule that tells which suffix a word takes. Say the word aloud, and check it in a dictionary.

@@ -53,7 +53,7 @@ concepts:
         choices: ["caudal fin, operculum, eye", "eye, operculum, caudal fin", "operculum, eye, caudal fin"]
         answer: "eye, operculum, caudal fin"
         why: "The eye is on the head, the operculum is just behind it, and the caudal fin is at the end."
-      - ask: "Nena says, \"The pelvic fins are the pair on the sides, just behind the gill cover.\" Which fins is she describing?"
+      - ask: "Nena says, \"The pelvic fins are the pair on the sides, just behind the gill cover.\" She used the wrong name. Which fins are really in that place?"
         level: hard
         choices: ["caudal fin", "pectoral fins", "dorsal fin"]
         answer: "pectoral fins"

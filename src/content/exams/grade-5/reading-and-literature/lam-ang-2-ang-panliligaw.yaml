@@ -95,7 +95,7 @@ concepts:
         choices: ["Ayaw nila kay Ines.", "Mahalaga sa kanila ang gusto ni Ines.", "Hindi nila kilala si Ines."]
         answer: "Mahalaga sa kanila ang gusto ni Ines."
         why: "Siya ang ikakasal, kaya hinintay nila ang sagot niya."
-      - ask: "Bakit kaya mapang-uyam ang salita ni Sumarang kay Lam-ang?"
+      - ask: "Bakit kaya nangungutya ang salita ni Sumarang kay Lam-ang?"
         level: hard
         choices: ["Gusto niyang maging kaibigan nito.", "Nag-aalala siya sa kalusugan nito.", "Natatakot siyang maagawan."]
         answer: "Natatakot siyang maagawan."

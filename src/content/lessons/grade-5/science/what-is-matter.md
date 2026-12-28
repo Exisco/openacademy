@@ -24,7 +24,7 @@ What do a stone, a glass of water and the air in a ball have in common? They are
 
 **Mass** is how much matter an object has. We measure it in grams (g) and kilograms (kg), with a balance or a scale. A sack of rice has more mass than a cup of rice.
 
-**Taking up space** means that no other object can be in exactly the same place at the same time. The amount of space is called **volume**.
+**Taking up space** means that no other object can be in exactly the same place at the same time. The amount of space is called **volume**. We can measure the volume of water in milliliters (mL).
 
 **Try it: solids and liquids take up space**
 
@@ -128,7 +128,7 @@ Leo can say, "The jar has only air in it."
 3. Is the sound of a jeepney's horn matter? Is the horn matter?
 4. Water in a jar is at 300 mL. After a toy is pushed under the water, it is at 380 mL. How much space does the toy take up?
 5. Which has more mass, a big empty box or a small box full of nails? Which takes up more space?
-6. Push an "empty" bottle under water and tilt it. Bubbles come out. What were they, and what does this show?
+6. With an adult close by, push an "empty" plastic bottle under water in the bowl and tilt it. Bubbles come out. What are they, and what does this show?
 
 ## Self-check
 

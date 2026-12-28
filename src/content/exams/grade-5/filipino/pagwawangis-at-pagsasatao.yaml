@@ -77,8 +77,8 @@ concepts:
         why: "Kilalang mabagal ang pagong."
       - ask: "\"Kalabaw sa bukid si Mang Ador.\" Ano ang ibig sabihin nito?"
         level: easy
-        choices: ["Napakasipag at malakas siya.", "Damo ang kinakain niya.", "May sungay siya."]
-        answer: "Napakasipag at malakas siya."
+        choices: ["Masipag at malakas siya.", "Damo ang kinakain niya.", "May sungay siya."]
+        answer: "Masipag at malakas siya."
         why: "Kilala ang kalabaw sa sipag at lakas sa bukid."
       - ask: "\"Pugon ang silid-aralan tuwing tanghali.\" Ano ang ibig sabihin nito?"
         level: easy
