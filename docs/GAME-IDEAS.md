@@ -45,7 +45,7 @@ Each game is made for one age group, so its pictures, voice, sounds and words fi
 | 2 to 4 (7 to 10) | More detail and true proportions, fuller scenes such as a whole kitchen or street, children who look their age | The voice leads, with short labels |
 | 5 to 6 (10 to 12) | A cleaner, more grown-up look with real details, and nothing babyish. No real brands | Short text beside the voice, and simple diagrams that show why |
 
-If an idea suits another age group too, that version gets its own pictures and voice.
+A game has one look, with no switch for other ages. What suits younger children may not suit older ones, so another age group gets its own games.
 
 ## The ideas
 
