@@ -596,6 +596,83 @@ const solvers: Record<string, Solver> = {
     if (/Which sound do you change/.test(ask)) return `the ${['first', 'middle', 'last'][[...word].findIndex((letter, i) => letter !== boldWords(ask)[1][i])]} sound`;
     return /rhyme/.test(ask) ? pick(choices, (c) => new Set(c.split(' and ').map((w) => w.slice(1))).size === 1) : undefined;
   },
+  'coins-and-bills': (ask, choices) => {
+    const [kind, ...shown] = picture(ask);
+    const values = kind === 'boxes' ? shown[0].split('-').map((bill) => bill.slice(1)) : shown;
+    const name = (n: number | string) => `${n} ${Number(n) === 1 ? 'peso' : 'pesos'}`;
+    const [bold] = boldWords(ask);
+    const written = (words: string) => `₱${upTo100.find((n) => inWords(n) === words.replace(/ pesos?$/, ''))}`;
+    if (/should (he|she) write/.test(ask)) return `₱${values[0]}`;
+    if (/in the \*\*middle/.test(ask)) return name(values[1]);
+    if (/is \*\*not\*\* here/.test(ask)) return pick(choices, (c) => !values.includes(c.split(' ')[0]));
+    if (/How many \*\*/.test(ask)) return values.filter((v) => v === bold.split('-')[0]).length;
+    if (/biggest/.test(ask)) return name(Math.max(...values.map(Number)));
+    if (/smallest/.test(ask)) return name(Math.min(...values.map(Number)));
+    if (values.length) return name(values[0]);
+    if (/How do we write/.test(ask)) return written(bold);
+    if (/How do we read/.test(ask)) return `${inWords(Number(bold.slice(1)))} pesos`;
+    if (/written the right way/.test(ask)) return pick(choices, (c) => /^₱\d+$/.test(c));
+    return /mean the \*\*same|\*\*matches/.test(ask) ? pick(choices, (c) => written(c.split(' and ')[1]) === c.split(' and ')[0]) : undefined;
+  },
+  '12-and-24-hour-clocks': (ask, choices) => {
+    const isTime = (text: string) => /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
+    const n = wholeNumbers(ask);
+    if (/\*\*can't\*\* be a time/.test(ask)) return pick(choices, (c) => !isTime(c));
+    if (/uses the \*\*(24|12)-hour/.test(ask)) return pick(choices, (c) => /m\.$/.test(c) === /\*\*12/.test(ask));
+    if (/in order, from the start/.test(ask)) return ask.match(/\d\d:\d\d/g)!.sort().join(', ');
+    if (/hour hand .*go around/.test(ask)) return n.at(-1)! * 2;
+    if (/comes \*\*last\*\*/.test(ask)) return choices.reduce((a, b) => (readTime(b.replace('noon', 'p.m.'))!.minutes > readTime(a.replace('noon', 'p.m.'))!.minutes ? b : a));
+    if (/^How many hours are there from/.test(ask)) return ((times) => (times[1].minutes - times[0].minutes) / 60)(ask.match(/\d+:\d\d [ap]\.m\./g)!.map((time) => readTime(time)!));
+    return /How many hours are left/.test(ask) ? 24 - n[0] : undefined;
+  },
+  'una-at-huling-tunog': (ask, choices) => {
+    const [bold, , third] = boldWords(ask);
+    const drawn = picture(ask).length ? /aria-label="(.+?)"/.exec(renderPicture(picture(ask).join(' '), 'fil'))![1] : undefined;
+    const both = (word: string) => `${firstSound(word)} at ${lastSound(word)}`;
+    const alike = (sound: (word: string) => string) => pick(choices, (c) => new Set(c.split(' at ').map(sound)).size === 1);
+    const odd = (sound: (word: string) => string) => pick(choices, (c) => choices.filter((other) => sound(other) === sound(c)).length === 1);
+    if (/^Ano ang \*\*una\*\* at/.test(ask.replace(/```[\s\S]*```\s*/, ''))) return both(drawn ?? third);
+    if (drawn) return bold === 'unang tunog' ? firstSound(drawn) : lastSound(drawn);
+    if (/^Ano ang unang tunog/.test(ask)) return firstSound(bold);
+    if (/^Ano ang huling tunog/.test(ask)) return lastSound(bold);
+    if (/unang tunog na kapareho/.test(ask)) return pick(choices, (c) => firstSound(c) === firstSound(bold));
+    if (/huling tunog na kapareho/.test(ask)) return pick(choices, (c) => lastSound(c) === lastSound(bold));
+    if (/naiibang\*\* unang/.test(ask)) return odd(firstSound);
+    if (/naiibang\*\* huling/.test(ask)) return odd(lastSound);
+    if (/parehong\*\* unang/.test(ask)) return alike(firstSound);
+    if (/parehong\*\* huling/.test(ask)) return alike(lastSound);
+    if (/pareho\*\* ang una at huling/.test(ask)) return pick(choices, (c) => firstSound(c) === lastSound(c));
+    if (/ay unang tunog ng alin/.test(ask)) return pick(choices, (c) => firstSound(c) === lastSound(bold));
+    if (/ay huling tunog ng alin/.test(ask)) return pick(choices, (c) => lastSound(c) === firstSound(bold));
+    if (/nagsisimula sa .* at nagtatapos/.test(ask)) return pick(choices, (c) => firstSound(c) === boldWords(ask)[0] && lastSound(c) === boldWords(ask)[1]);
+    if (/^Aling salita ang nagsisimula/.test(ask)) return pick(choices, (c) => firstSound(c) === bold);
+    return /^Aling salita ang nagtatapos/.test(ask) ? pick(choices, (c) => lastSound(c) === bold) : undefined;
+  },
+  'letter-names': (ask, choices) => {
+    const names = Object.fromEntries('ay bee see dee ee ef jee aych eye jay kay el em en oh pee kyoo ar es tee you vee double-you eks why zee'.split(' ').map((name, i) => [String.fromCharCode(97 + i), name]));
+    const letterOf = (name: string) => Object.keys(names).find((letter) => names[letter] === name.toLowerCase())!;
+    const spell = (word: string) => `"${[...word].map((letter) => names[letter]).join(', ')}"`;
+    const endsWithEe = (letter: string) => names[letter.toLowerCase()].endsWith('ee');
+    const bold = (boldWords(ask)[0] ?? '').replaceAll('"', '');
+    if (/^Which letter has the name/.test(ask)) return letterOf(bold).toUpperCase();
+    if (/name of the letter/.test(ask)) return `"${names[bold.toLowerCase()]}"`;
+    if (/letter name ends with/.test(ask)) return pick(choices, endsWithEe);
+    if (/not\*\* end with/.test(ask)) return pick(choices, (c) => !endsWithEe(c));
+    if (/^Which small letter/.test(ask)) return bold.toLowerCase();
+    if (/^Which big letter/.test(ask)) return bold.toUpperCase();
+    if (/^Which pair/.test(ask)) return pick(choices, (c) => (new Set(c.toLowerCase().split(' and ')).size === 1) !== /not/.test(ask));
+    if (/^Which word is this/.test(ask)) return bold.split(', ').map(letterOf).join('');
+    if (/^How do you spell/.test(ask)) return spell(bold);
+    if (/letter with the name/.test(ask)) return pick(choices, (c) => c.includes(letterOf(bold)));
+    return /do \*\*all\*\* the letter names/.test(ask) ? pick(choices, (c) => [...c].every(endsWithEe)) : undefined;
+  },
+  'what-is-matter': (ask) => {
+    const [a, b, c] = wholeNumbers(ask);
+    if (/How much space does the stone/.test(ask)) return `${b - a} mL`;
+    if (/Where is the water now/.test(ask)) return `${a + b} mL`;
+    if (/Which stone takes up more/.test(ask)) return c - b > b - a ? 'the second stone' : 'the first stone';
+    return /mass of the water/.test(ask) ? `${b - a} g` : undefined;
+  },
 };
 
 export function workOut(plan: string, ask: string, choices: string[]): string | undefined {

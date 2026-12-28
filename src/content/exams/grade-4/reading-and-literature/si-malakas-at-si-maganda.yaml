@@ -1,0 +1,164 @@
+plan: si-malakas-at-si-maganda
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Ano lamang ang mayroon noong simula ng mito, bukod sa ibon?"
+        level: easy
+        choices: ["bahay at bukid", "langit at dagat", "bundok at gubat"]
+        answer: "langit at dagat"
+        why: "Wala pang lupa noon. Langit at dagat lamang ang naroon."
+      - ask: "Ano ang problema ng ibon?"
+        level: easy
+        choices: ["Takot siya sa kawayan.", "Wala siyang madapuan.", "Wala siyang pakpak."]
+        answer: "Wala siyang madapuan."
+        why: "Pagod na siya, pero walang lupa o bato."
+      - ask: "Ano ang inihulog ng langit sa dagat?"
+        level: easy
+        choices: ["malalaking bato at lupa", "mga isda", "mga kawayan"]
+        answer: "malalaking bato at lupa"
+        why: "Naghulog ito ng mga bato at lupa, na naging mga pulo."
+      - ask: "Ano ang ginawa ng ibon sa kawayan?"
+        level: easy
+        choices: ["sinunog ito", "tinuka ito", "itinanim ito"]
+        answer: "tinuka ito"
+        why: "Tinuka ito ng ibon hanggang mabiyak."
+      - ask: "Sino-sino ang lumabas sa kawayan?"
+        level: easy
+        choices: ["ang langit at ang dagat", "sina Malakas at Maganda", "dalawang ibon"]
+        answer: "sina Malakas at Maganda"
+        why: "Isang lalaki at isang babae ang lumabas."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["nabiyak ang kawayan, nag-away ang langit at dagat, nagkaroon ng mga pulo", "nag-away ang langit at dagat, nagkaroon ng mga pulo, nabiyak ang kawayan", "nagkaroon ng mga pulo, nabiyak ang kawayan, nag-away ang langit at dagat"]
+        answer: "nag-away ang langit at dagat, nagkaroon ng mga pulo, nabiyak ang kawayan"
+        why: "Galing sa pag-aaway ang mga pulo, at sa pulo nakita ng ibon ang kawayan."
+      - ask: "Bakit sinabi ng ibon sa dagat na mas malakas daw ang langit?"
+        level: hard
+        choices: ["para makakuha ng isda", "para maging magkaibigan ang dalawa", "para mag-away ang dalawa at magkaroon ng lupa"]
+        answer: "para mag-away ang dalawa at magkaroon ng lupa"
+        why: "Gusto ng ibon ng madadapuan, kaya pinag-away niya ang dalawa."
+      - ask: "Kung hindi nag-away ang langit at dagat, ano ang malamang na wala sa mito?"
+        level: hard
+        choices: ["ang mga pulo", "ang ibon", "ang langit"]
+        answer: "ang mga pulo"
+        why: "Dahil sa away, naghulog ang langit ng mga bato at lupa. Ang mga ito ang naging pulo."
+      - ask: "Kung hindi napagod ang ibon, aling pangyayari ang maaaring hindi natuloy?"
+        level: hard
+        choices: ["ang paglipad niya", "ang pag-aaway ng langit at dagat", "ang pagkakaroon ng langit"]
+        answer: "ang pag-aaway ng langit at dagat"
+        why: "Pinag-away niya ang dalawa dahil pagod na siya at walang madapuan."
+      - ask: "Bakit kaya sinabi sa mito na nanirahan ang mga anak sa iba't ibang pulo?"
+        level: hard
+        choices: ["para ipaliwanag kung bakit may mga tao sa maraming pulo", "para ituro kung paano gumawa ng bangka", "para sabihing iisa ang pulo ng bansa"]
+        answer: "para ipaliwanag kung bakit may mga tao sa maraming pulo"
+        why: "Sinasagot ng mito ang tanong kung saan nagmula ang mga tao sa buong bansa."
+  - name: "Anong tanong ang sinasagot?"
+    questions:
+      - ask: "Ano ang **mito**?"
+        level: easy
+        choices: ["listahan ng mga sangkap sa pagluluto", "lumang kuwento tungkol sa simula ng mundo, ng tao o ng kalikasan", "balita tungkol sa nangyari kahapon"]
+        answer: "lumang kuwento tungkol sa simula ng mundo, ng tao o ng kalikasan"
+        why: "Ipinaliliwanag ng mito kung paano raw nagsimula ang mga bagay."
+      - ask: "Aling tanong ang sinasagot ng paglabas ng dalawa sa kawayan?"
+        level: easy
+        choices: ["Saan nagmula ang mga unang tao?", "Paano magtayo ng bahay?", "Bakit maalat ang dagat?"]
+        answer: "Saan nagmula ang mga unang tao?"
+        why: "Sina Malakas at Maganda ang mga unang tao sa mito."
+      - ask: "Ayon sa mito, saan nagmula ang mga pulo?"
+        level: easy
+        choices: ["sa mga piraso ng kawayan", "sa mga balahibo ng ibon", "sa mga bato at lupang inihulog ng langit"]
+        answer: "sa mga bato at lupang inihulog ng langit"
+        why: "Naging mga pulo ang mga bato at lupa."
+      - ask: "Alin ang bahagi ng mito na **hindi** mangyayari sa tunay na buhay?"
+        level: easy
+        choices: ["Naghagis ng bato ang langit dahil nagalit ito.", "Lumipad ang ibon.", "Nagtanim ang mag-asawa."]
+        answer: "Naghagis ng bato ang langit dahil nagalit ito."
+        why: "Walang damdamin ang langit sa tunay na buhay."
+      - ask: "Ano ang ipinakikita sa atin ng mga lumang mito?"
+        level: easy
+        choices: ["kung ano ang iniisip at pinahahalagahan ng mga tao noon", "kung ano ang panahon bukas", "kung magkano ang mga bilihin"]
+        answer: "kung ano ang iniisip at pinahahalagahan ng mga tao noon"
+        why: "Kuwento ito ng mga tao noon tungkol sa kanilang mundo."
+      - ask: "May mitong nagsasabing may higanteng humihinga sa ilalim ng bundok kaya umuusok ang bulkan. Anong tanong ang sinasagot nito?"
+        level: hard
+        choices: ["Gaano kataas ang bundok?", "Sino ang unang umakyat sa bundok?", "Bakit umuusok ang bulkan?"]
+        answer: "Bakit umuusok ang bulkan?"
+        why: "Ipinaliliwanag nito ang usok ng bulkan."
+      - ask: "Aling pamagat ang malamang na isang **mito**?"
+        level: hard
+        choices: ["Ulat ng Panahon Ngayong Linggo", "Kung Paano Nagkaroon ng Araw at Gabi", "Mga Hakbang sa Pagluluto ng Sinigang"]
+        answer: "Kung Paano Nagkaroon ng Araw at Gabi"
+        why: "Tungkol ito sa simula ng isang bagay sa kalikasan."
+      - ask: "Sabi ni Lito, \"Balita ang kuwento ni Malakas at ni Maganda.\" Ano ang mabuting isagot?"
+        level: hard
+        choices: ["\"Mito ito. Paliwanag ito ng mga tao noon.\"", "\"Resipe ito, dahil may kawayan.\"", "\"Tama, dahil may ibon sa balita.\""]
+        answer: "\"Mito ito. Paliwanag ito ng mga tao noon.\""
+        why: "Ang balita ay ulat ng totoong pangyayari. Ang mito ay lumang kuwento ng pinagmulan."
+      - ask: "Sa isang mito, umiyak ang buwan at naging bituin ang mga luha. Ano ang ipinaliliwanag nito?"
+        level: hard
+        choices: ["kung gaano kalayo ang buwan", "kung bakit umuulan", "kung saan nagmula ang mga bituin"]
+        answer: "kung saan nagmula ang mga bituin"
+        why: "Ang mga luha ay naging mga bituin."
+      - ask: "Bakit kaya gumawa ng mito tungkol sa mga pulo ang mga tao noon?"
+        level: hard
+        choices: ["Gusto nilang magbenta ng mga pulo.", "Hindi pa sila nakakakita ng dagat.", "Nakatira sila sa mga pulo at gusto nilang malaman ang pinagmulan nito."]
+        answer: "Nakatira sila sa mga pulo at gusto nilang malaman ang pinagmulan nito."
+        why: "Ipinaliliwanag ng mito ang mga bagay na nakikita ng mga tao sa paligid."
+  - name: "Ano ang gustong sabihin?"
+    questions:
+      - ask: "Ano ang maaaring ibig sabihin ng **sabay** na paglabas ng lalaki at babae?"
+        level: easy
+        choices: ["Magkapantay sila.", "Magkaaway sila.", "Mas matanda ang babae."]
+        answer: "Magkapantay sila."
+        why: "Walang nauna sa kanila, kaya magkapantay sila."
+      - ask: "Iisang pamilya ang pinagmulan ng lahat sa mito. Ano ang maaaring ibig sabihin nito?"
+        level: easy
+        choices: ["Magkakaugnay ang mga tao.", "Dapat laging mag-away ang mga tao.", "Maliit ang dagat."]
+        answer: "Magkakaugnay ang mga tao."
+        why: "Kung iisa ang pinagmulan, parang magkakamag-anak ang lahat."
+      - ask: "Ano ang ipinakikita ng **kawayan** bilang pinagmulan ng tao?"
+        level: easy
+        choices: ["Mahal ang kawayan sa tindahan.", "Takot ang tao sa halaman.", "Malapit ang tao sa kalikasan."]
+        answer: "Malapit ang tao sa kalikasan."
+        why: "Bahagi ng kalikasan ang kawayan."
+      - ask: "Magkasamang nagtayo ng bahay at nagtanim sina Malakas at Maganda. Anong ugali ang ipinakikita nito?"
+        level: easy
+        choices: ["katamaran", "pagtutulungan", "pagyayabang"]
+        answer: "pagtutulungan"
+        why: "Magkasama silang gumawa."
+      - ask: "Ano ang dapat kasama ng ideya kapag nagpapaliwanag tayo ng kuwento?"
+        level: easy
+        choices: ["presyo ng aklat", "pangalan ng kapitbahay", "patunay mula sa kuwento"]
+        answer: "patunay mula sa kuwento"
+        why: "Ipinakikita ng patunay kung bakit iyon ang ideya mo."
+      - ask: "Alin ang may ideya **at** patunay?"
+        level: hard
+        choices: ["Matiyaga ang ibon, dahil tuka siya nang tuka hanggang mabiyak ang kawayan.", "Tinuka ng ibon ang kawayan.", "Maganda ang kuwento."]
+        answer: "Matiyaga ang ibon, dahil tuka siya nang tuka hanggang mabiyak ang kawayan."
+        why: "Ang \"matiyaga\" ang ideya. Ang pagtuka hanggang mabiyak ang kawayan ang patunay."
+      - ask: "Aling pangyayari ang **patunay** na hindi nag-iisa ang tao sa buhay, ayon sa mito?"
+        level: hard
+        choices: ["Malaki ang ibon.", "Naghagis ng alon ang dagat.", "Dalawa silang lumabas at magkasamang nagtayo ng bahay."]
+        answer: "Dalawa silang lumabas at magkasamang nagtayo ng bahay."
+        why: "Magkasama na sila mula sa simula."
+      - ask: "Sa ibang mito, unang lumabas ang hari at pinaglingkuran siya ng lahat. Ano ang kaibhan nito sa mito nina Malakas at Maganda?"
+        level: hard
+        choices: ["Hari si Malakas at alipin si Maganda.", "Walang tao sa mito nina Malakas at Maganda.", "Sabay na lumabas ang dalawa, kaya walang mas mataas."]
+        answer: "Sabay na lumabas ang dalawa, kaya walang mas mataas."
+        why: "Magkasabay at magkasama ang dalawa sa ating mito."
+      - ask: "\"Gustong sabihin ng mito na dapat igalang ang isa't isa.\" Alin ang pinakamagandang patunay?"
+        level: hard
+        choices: ["Napagod ang ibon sa paglipad.", "Inanod ng alon ang kawayan.", "Yumuko si Malakas bilang pagbati, at ngumiti si Maganda."]
+        answer: "Yumuko si Malakas bilang pagbati, at ngumiti si Maganda."
+        why: "Ipinakikita ng pagbati ang paggalang."
+      - ask: "Sabi ni Rosa, \"Masamang ibon siya, dahil may pinag-away siya.\" Sabi ni Omar, \"Pero dahil sa kaniya, nagkaroon ng lupa.\" Ano ang masasabi sa dalawang sagot?"
+        level: hard
+        choices: ["Si Rosa lamang ang nagbasa ng kuwento.", "Parehong may patunay mula sa kuwento.", "Walang patunay ang dalawa."]
+        answer: "Parehong may patunay mula sa kuwento."
+        why: "Pinag-away nga ng ibon ang dalawa, at nagkaroon nga ng mga pulo dahil doon."
