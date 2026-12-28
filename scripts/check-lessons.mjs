@@ -9,13 +9,13 @@
 // Every question and answer is kept in .lesson-check/ under a name made from the question, so a lesson that
 // hasn't changed since is never checked twice. Ends with 0 if nothing must be fixed, 1 if something must,
 // and 2 if the check couldn't finish.
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import { getPictureBook } from '../src/kindergarten/plan.ts';
+import { askClaude } from './claude.mjs';
 import { lists } from './curriculum.mjs';
 import { approverTask, findingsFrom, firstTasks, judge, planOf, report, saysTheSame, unitIds, verdict } from '../src/review/ai-check.ts';
 
@@ -52,28 +52,6 @@ function load(id) {
   return { id, plans, lessons: plans.map((p) => `src/content/lessons/${p.level}/${p.subject}/${p.id}.md`).filter(existsSync).map(read), exam };
 }
 
-/** One question to Claude Code. It gets no tools, no project settings and an empty folder, so it sees only the prompt. */
-function askClaude({ checker, prompt, schema }) {
-  const args = ['-p', '--model', modelFor(checker), '--output-format', 'json', '--json-schema', JSON.stringify(schema), '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
-    '--system-prompt', 'You are a careful reviewer of school lessons. Answer only in the format asked for.'];
-  return new Promise((resolve, reject) => {
-    const claude = spawn('claude', args, { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'inherit'], timeout: 10 * 60_000 });
-    let out = '';
-    claude.stdout.on('data', (data) => { out += data; });
-    claude.on('error', reject);
-    claude.on('close', () => {
-      try {
-        const reply = JSON.parse(out);
-        if (reply.is_error || !reply.structured_output) throw new Error(reply.result || 'No answer');
-        resolve(reply.structured_output);
-      } catch (error) {
-        reject(new Error(`Claude Code didn't answer: ${error.message}`));
-      }
-    });
-    claude.stdin.end(prompt);
-  });
-}
-
 const waiting = [];
 /** Asks once, and once more if the answer is unusable. `use` throws for an incomplete answer. */
 async function ask(unit, task, use) {
@@ -93,7 +71,7 @@ async function ask(unit, task, use) {
   }
   for (let attempt = 1; ; attempt++) {
     try {
-      const answer = await askClaude(task);
+      const answer = await askClaude({ ...task, model: modelFor(task.checker), system: 'You are a careful reviewer of school lessons. Answer only in the format asked for.' });
       const result = use(answer);
       writeFileSync(file, JSON.stringify(answer, null, 2));
       console.log(`${unit.id}: ${task.checker} done`);

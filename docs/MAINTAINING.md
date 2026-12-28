@@ -392,6 +392,10 @@ What it does is in [the README](../README.md#the-ai-check). To turn it on, once:
 
 Without the token, the check says so and stops.
 
+[The code review](../README.md#the-code-review) uses the same token and the same setting. To stop it from merging by itself, open **Actions > Merge** on GitHub and choose **Disable workflow** in the menu. Reviews and fixes go on. To stop those too, disable **Code review**. If a change that merged by itself breaks the site, [undo the release](#undo-a-release).
+
+When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. You can leave that: the code review has already started the checks itself.
+
 ## Lesson and exam numbers
 
 Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.

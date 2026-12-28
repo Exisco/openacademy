@@ -30,6 +30,6 @@ export function fileAt(commit, path) {
 export function checkedPreview({ number, head: { sha } }, ...states) {
   const { check_runs: runs } = github('GET', `commits/${sha}/check-runs?per_page=100`);
   const green = ['All checks', 'AI lesson check'].every((name) => runs.some((r) => r.name === name)) && runs.every((r) => r.conclusion === 'success');
-  const last = all(`pulls/${number}/reviews`).findLast((r) => r.user?.login === 'github-actions[bot]' && r.commit_id === sha);
+  const last = all(`pulls/${number}/reviews`).findLast((r) => r.user?.login === 'github-actions[bot]' && r.commit_id === sha && r.body.startsWith('## AI check'));
   return green && states.includes(last?.state) ? previewIn(all(`issues/${number}/comments`), sha) : undefined;
 }

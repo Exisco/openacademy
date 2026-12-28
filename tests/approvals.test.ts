@@ -249,7 +249,7 @@ console.log(JSON.stringify(out));
     expect(run()).toContain('not ready yet');
     setState((s) => { s.runs[1].conclusion = 'success'; });
     expect(run()).toContain('not ready yet');
-    setState((s) => { s.reviews = [{ user: { login: 'github-actions[bot]' }, state: 'APPROVED', commit_id: sha }]; });
+    setState((s) => { s.reviews = [{ user: { login: 'github-actions[bot]' }, state: 'APPROVED', body: '## AI check: approved', commit_id: sha }]; });
     expect(run()).toContain('correction announced');
     expect(state().comments.at(-1).body).toContain('https://abc-openacademy.example.workers.dev/lessons/count-to-100/');
     expect(labels()).toEqual(['review', 'teacher to check']);

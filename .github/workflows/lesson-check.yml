@@ -84,6 +84,6 @@ jobs:
           fi
           # A comment doesn't lift an earlier "changes requested", which would go on showing on the pull request.
           if [ "$event" != REQUEST_CHANGES ]; then
-            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
+            EVENT="$event" gh api "$REVIEWS?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## AI check")) and (.state == "CHANGES_REQUESTED" or (env.EVENT == "SKIP" and .state == "APPROVED"))) | .id' |
               while read -r id; do gh api -X PUT "$REVIEWS/$id/dismissals" -f event=DISMISS -f message='A later AI check found nothing that must be fixed.' --silent; done
           fi
