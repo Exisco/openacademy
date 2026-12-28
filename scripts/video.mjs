@@ -371,7 +371,8 @@ const commands = {
   },
 
   async speak(folder, ...ids) {
-    const { ELEVENLABS_VOICE_ID: speaker } = process.env, key = process.env.ELEVENLABS_API_KEY?.trim();
+    // The voice as the scenes have it, because Khan Explainer looks for the recordings under its id.
+    const speaker = voice().scene.eleven?.voice, key = process.env.ELEVENLABS_API_KEY?.trim();
     if (!folder || !key || !speaker) throw new Stop('Name the folder that `words` filled, and set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.');
     // Node would repeat such a key in its error message, and the messages are kept where others can read them.
     if (!/^[\w-]+$/.test(key)) throw new Stop('ELEVENLABS_API_KEY holds something else than a key, such as a space or a second line.');

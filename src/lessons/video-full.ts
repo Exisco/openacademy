@@ -13,7 +13,8 @@ export function checkVoice(planId: string): void {
 export interface Voice { name: string; scene: Record<string, unknown> }
 /** The voice from ElevenLabs if one is set, or else the free one. Only the command that sends the words needs the key, so none is asked for here. */
 export function videoVoice(env: Record<string, string | undefined>): Voice {
-  const { ELEVENLABS_API_KEY: key, ELEVENLABS_VOICE_ID: voice } = env;
+  // A secret is easily pasted with a line break at its end, and ElevenLabs wouldn't find that voice.
+  const key = env.ELEVENLABS_API_KEY, voice = env.ELEVENLABS_VOICE_ID?.trim();
   // With only the key, the free voice would take over without a word.
   if (key && !voice) throw new Stop('ElevenLabs also needs ELEVENLABS_VOICE_ID. Set both, or neither for the free voice.');
   if (!voice) return { name: 'Phonon Juniper', scene: { phonon: 'Juniper' } };

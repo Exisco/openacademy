@@ -361,6 +361,19 @@ describe('the full video', () => {
     expect(spoken.stderr).toContain('something else than a key');
     expect(spoken.stderr).not.toContain('and more');
   }, 20_000);
+  it('leaves out a space or a line break around the voice', () => {
+    expect(videoVoice({ ELEVENLABS_VOICE_ID: ' a-voice\n' })).toEqual(videoVoice({ ELEVENLABS_VOICE_ID: 'a-voice' }));
+    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
+    try {
+      writeFileSync(join(folder, 'shapes-around-us.request'), request);
+      // Answers with the address it was asked for.
+      const fake = 'globalThis.fetch = async (address) => new Response(address, { status: 404 });';
+      const spoken = run({ ELEVENLABS_API_KEY: 'a-key', ELEVENLABS_VOICE_ID: 'a-voice\n', NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent(fake)}` }, 'speak', folder, 'shapes-around-us');
+      expect(spoken.stderr).toContain('/text-to-speech/ELEVENLABS_VOICE_ID/with-timestamps');
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 20_000);
   it('keeps the problems of the lessons that aren\'t recorded again', () => {
     const folder = mkdtempSync(join(tmpdir(), 'voice-'));
     const problems = () => Object.keys(JSON.parse(readFileSync(join(folder, 'problems.json'), 'utf8')));
