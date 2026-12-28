@@ -473,6 +473,18 @@
   .record-row > dt { padding-top: 0.25rem; }
   @media (min-width: 40rem) { .record-row { grid-template-columns: 11rem 1fr; column-gap: 1.5rem; } }
 
+  /* Work list (organism): the lessons and exams of one contributor. The list has the only class,
+     because Mulat's has hundreds of rows, and classes on each row made the page too heavy. */
+  .work-list > li { display: grid; gap: 0.25rem; padding-block: 1rem; }
+  .work-list h3 { font-size: var(--text-title); line-height: var(--text-title--line-height); font-weight: 600; }
+  .work-list h3 > a { display: inline-block; padding-block: 0.25rem; }
+  .work-list div > p { font-size: var(--text-ui); line-height: var(--text-ui--line-height); color: var(--color-ink-3); }
+  .work-list > li > p { font-size: var(--text-small); line-height: var(--text-small--line-height); }
+  @media (min-width: 48rem) {
+    .work-list > li { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .work-list > li > p { padding-top: 0.375rem; }
+  }
+
   /* Lesson grid (organism): card parts line up across a row */
   .lesson-grid { display: grid; gap: 1rem; }
   @media (min-width: 48rem) { .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

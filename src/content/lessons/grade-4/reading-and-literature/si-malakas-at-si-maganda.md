@@ -37,7 +37,7 @@ Araw at gabi, lumilipad ang ibon. Pagod na pagod na siya. Wala siyang madapuan, 
 
 "Kailan kaya ako makapagpapahinga?" tanong niya.
 ---
-storm: bird 60 45
+sea: bird 60 45
 May naisip ang ibon. "Dagat, mas malakas daw sa iyo ang langit!" sabi niya. "Langit, kaya ka raw abutin ng dagat!"
 
 Nagalit ang dagat. Naghagis ito ng matataas na alon hanggang sa langit.

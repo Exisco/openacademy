@@ -89,14 +89,14 @@ const sections = [
         <h2 id={`${id}-title`} class="text-section font-semibold">{title}</h2>
         <p class="mt-1 text-small text-ink-3">{count}</p>
       </div>
-      <ul class="divide-y divide-rule border-y border-rule">
+      <ul class="work-list divide-y divide-rule border-y border-rule">
         {rows.map(({ work, date, did }) => (
-          <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
+          <li>
             <div>
-              <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={to(work.href)}>{work.title}</a></h3>
-              <p class="text-ui text-ink-3">{place(work)}</p>
+              <h3 lang={work.language}><a class="link" href={to(work.href)}>{work.title}</a></h3>
+              <p>{place(work)}</p>
             </div>
-            <p class="text-small md:pt-1.5">
+            <p>
               {did ? words.did[did](longDate(date, language)) : date ? (
                 <>{words.reviewedOn} <time datetime={isoDate(date)}>{longDate(date, language)}</time>. {work.author.ai ? words.draftedBy : words.writtenBy} <a class="link" href={to(work.author.href)}>{work.author.name}</a>.</>
               ) : (
