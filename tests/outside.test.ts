@@ -160,6 +160,8 @@ describe('the log of a check', () => {
     expect(status).toBe(1);
     expect(stdout).toMatch(/^::stop-commands::([\w-]{36})\n::add-mask::true\n\n::\1::\n$/);
     for (const name of ['check-outside', 'check-lessons-apart']) expect(readFileSync(`scripts/${name}.mjs`, 'utf8'), name).toMatch(/^onlyText\(\);$/m);
+    // Only this command prints such text, and a workflow reads what `scope` prints.
+    expect(readFileSync('scripts/review-code.mjs', 'utf8')).toMatch(/^async function run\(\) \{\n  onlyText\(\);$/m);
   });
   it('can\'t keep the result of an outside check from being posted', () => {
     const { setup, post } = parse(readFileSync('.github/workflows/outside-check.yml', 'utf8')).jobs;

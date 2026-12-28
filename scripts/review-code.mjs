@@ -17,6 +17,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { askClaude } from './claude.mjs';
 import { image, locked } from './container.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
+import { onlyText } from './quiet.mjs';
 import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
@@ -119,6 +120,7 @@ function failedChecks(base) {
 const withoutTest = (todo) => ({ file: 'tests/browser', line: 1, severity: 'Important', summary: 'This adds a new feature, and no test uses it in a real browser.', failure_scenario: todo });
 
 async function run() {
+  onlyText();
   const base = git('merge-base', 'origin/main', 'HEAD');
   const original = git('rev-parse', 'HEAD');
   const changed = changedSince(base);
