@@ -27,8 +27,9 @@ const help = `npm run video -- <command>
   words <folder> <lesson>... Save what ElevenLabs should read for each lesson. Needs its voice, and not its key
   speak <folder> [<lesson>...]  Have ElevenLabs read it, or only these lessons, and save the recordings there. Needs the key, and runs no
                              other tool or package. make then uses them, without the key, if LESSON_VOICE names the folder and
-                             ELEVENLABS_VOICE_ID the voice. If a lesson couldn't be recorded, running this again on the same folder
-                             keeps its good readings. For the workflow "Lesson video"
+                             ELEVENLABS_VOICE_ID the voice. If a lesson couldn't be recorded, run this again on the same folder without
+                             naming lessons: it pays only for what is missing. A finished lesson that you name is recorded and paid for
+                             anew. For the workflow "Lesson video"
   waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
   waiting <lesson>           Print that lesson the same way. For the workflow "Lesson video"
   watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
@@ -94,10 +95,13 @@ function ffmpeg(problem, ...options) {
 const READINGS = 3;
 /** `speak` only estimates how long the video will last, so it aims this many seconds inside the limits. */
 const MARGIN = 2;
-/** How many lessons `speak` records at once. ElevenLabs refuses more requests at the same time than the plan allows. */
+/** How many lessons `speak` records at once. ElevenLabs refuses more requests at the same time than the plan allows, also from two runs together, and then `record` waits. */
 const TOGETHER = 3;
 const again = 'To record it again on GitHub, choose "Re-run all jobs". "Re-run failed jobs" uses the same recordings.';
-/** Where `speak` keeps why it stopped before a reading of the right length, for `make` to say if the video has the wrong one. */
+/**
+ * Where `speak` keeps why it stopped before a reading of the right length, for `make` to say if the video has the wrong one.
+ * It is there only once the whole lesson is recorded.
+ */
 const reasonsName = (id) => `${id}-reasons.json`;
 
 /** One of Khan Explainer's own files. */
@@ -387,6 +391,7 @@ const commands = {
     const earlier = existsSync(list) ? JSON.parse(read(list)) : {};
     // Lessons that aren't recorded this time keep their problems.
     const others = Object.entries(earlier).filter(([id]) => !lessons.includes(id));
+    const there = new Set(readdirSync(folder));
     // Shared, so each lesson is recorded once.
     const queue = lessons.values();
     const work = async () => {
@@ -394,13 +399,26 @@ const commands = {
         try {
           const request = JSON.parse(read(join(folder, `${id}.request`)));
           if (request.problem) { problems[id] = request.problem; continue; }
-          const texts = Object.keys(names).map((kind) => ({ kind, body: voiceBody(request[kind]?.text), around: request[kind]?.around }));
+          const texts = Object.keys(names).map((kind) => {
+            const body = voiceBody(request[kind]?.text);
+            return { kind, body, around: request[kind]?.around, take: takeName(speaker, body) };
+          });
+          const finished = there.has(reasonsName(id));
+          if (finished && !ids.length && texts.every(({ take }) => there.has(take))) {
+            console.log(`${id}: already recorded. To record it anew, name it.`);
+            continue;
+          }
+          // A finished lesson that is named is recorded anew. Its old readings go first, so that none is taken for a new one if this fails.
+          const anew = finished && ids.length > 0;
+          if (anew) for (const { take } of texts) rmSync(join(folder, take), { force: true });
+          rmSync(join(folder, reasonsName(id)), { force: true });
           const reasons = [];
-          for (const { kind, body, around } of texts) {
-            const file = join(folder, takeName(speaker, body));
+          for (const { kind, body, around, take } of texts) {
+            const file = join(folder, take);
             // How long the best reading so far lasts. Any reading is better than none.
-            // One from a time when the rest of the lesson failed is paid for, so it counts. A lesson without a problem is recorded anew.
-            let kept = earlier[id] && existsSync(file) ? takeSeconds(read(file)) + around : Infinity;
+            // One from a time when the rest of the lesson failed is paid for, so it counts.
+            let kept = !anew && there.has(take) ? takeSeconds(read(file)) + around : Infinity;
+            if (kept !== Infinity) console.log(`${id}: an earlier reading makes a ${names[kind]} of about ${Math.round(kept)} seconds`);
             for (let reading = 1; reading <= READINGS && !lastsWell(kind, kept, MARGIN); reading++) {
               let made;
               try {
@@ -421,7 +439,7 @@ const commands = {
               kept = seconds;
             }
           }
-          // Also without any, so that none stay from an earlier time.
+          // Also without any, because this file says that the lesson is finished.
           writeFileSync(join(folder, reasonsName(id)), JSON.stringify(reasons));
         } catch (error) {
           problems[id] = `${error.message}\n${again}`;

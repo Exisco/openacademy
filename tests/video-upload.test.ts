@@ -298,7 +298,13 @@ describe('the full video', () => {
     };
     const later = Date.now() + 60_000;
     const take = { alignment: { character_end_times_seconds: [1, 2.5] } };
-    expect(await ask(later, json({}, 429), json({}, 503), json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
+    expect(await ask(later, json({}, 429), json({}, 503), json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [20000, 5000] });
+    // Other requests may keep it busy for minutes.
+    const busy = (times: number) => Array.from({ length: times }, () => json({}, 429));
+    expect((await ask(later, ...busy(19), json(take))).waits).toEqual(Array(19).fill(20000));
+    await expect(ask(later, ...busy(20), json(take))).rejects.toThrow('answered 429');
+    const once = [...busy(1), json(take)];
+    expect((await record('a-voice', 'a-key', 'a-body', later, 1, (async () => once.shift()!) as unknown as typeof fetch, async () => {})).seconds).toBe(2.5);
     await expect(ask(later, json({}, 503), json({}, 503), json({}, 503), json({}, 503))).rejects.toThrow('answered 503');
     const broken = new Error('fetch failed');
     const cutOff = new Response(new ReadableStream({ start: (body) => body.error(new Error('terminated')) }));
@@ -306,7 +312,7 @@ describe('the full video', () => {
     // Each may have been paid for.
     await expect(ask(later, broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     // An answer that it is busy costs nothing, so it doesn't count as one of them.
-    expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [5000, 10000] });
+    expect(await ask(later, json({}, 429), broken, json(take))).toEqual({ take: JSON.stringify(take), seconds: 2.5, waits: [20000, 5000] });
     await expect(ask(later, json({}, 429), broken, broken, json(take))).rejects.toThrow('didn\'t answer: fetch failed');
     await expect(ask(later, json({}, 401))).rejects.toThrow('answered 401');
     // The id of the voice is a secret.
@@ -346,10 +352,33 @@ describe('the full video', () => {
     try {
       writeFileSync(join(folder, 'shapes-around-us.request'), request);
       expect(speak([50, 0], folder, 'shapes-around-us').status).toBe(1);
-      expect(speak([20], folder, 'shapes-around-us').status).toBe(0);
+      const second = speak([20], folder, 'shapes-around-us');
+      expect(second.status).toBe(0);
+      expect(second.stdout).toContain('shapes-around-us: an earlier reading makes a video of about 50 seconds');
       expect(kept()).toEqual([50, 20]);
       expect(speak([60, 25], folder, 'shapes-around-us').status).toBe(0);
       expect(kept()).toEqual([60, 25]);
+      // The readings that should be replaced don't come back after a failure.
+      expect(speak([0], folder, 'shapes-around-us').status).toBe(1);
+      expect(speak([45, 22], folder, 'shapes-around-us').status).toBe(0);
+      expect(kept()).toEqual([45, 22]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 20_000);
+  it('records only the unfinished lessons when none is named', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'voice-'));
+    const kept = (...texts: string[]) => texts.map((text) => JSON.parse(readFileSync(join(folder, takeName('a-voice', voiceBody(text))), 'utf8')).alignment.character_end_times_seconds[0]);
+    try {
+      writeFileSync(join(folder, 'shapes-around-us.request'), request);
+      writeFileSync(join(folder, 'tell-the-time.request'), JSON.stringify({ youtube: { text: 'Other video.', around: 0 }, short: { text: 'Other Short.', around: 0 } }));
+      expect(speak([50, 20], folder, 'shapes-around-us').status).toBe(0);
+      expect(speak([40, 0], folder, 'tell-the-time').status).toBe(1);
+      const spoken = speak([25], folder);
+      expect(spoken.status).toBe(0);
+      expect(spoken.stdout).toContain('shapes-around-us: already recorded');
+      expect(kept('Video.', 'Short.', 'Other video.', 'Other Short.')).toEqual([50, 20, 40, 25]);
+      expect(JSON.parse(readFileSync(join(folder, 'problems.json'), 'utf8'))).toEqual({});
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
