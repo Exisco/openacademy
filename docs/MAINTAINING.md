@@ -168,7 +168,7 @@ Teachers' reviews and reports arrive as [issues](https://github.com/Exisco/opena
 | --- | --- |
 | `mistake`, `review`, `new reviewer`, `new lesson` | Just arrived, from one of the four forms |
 | `ready to add` | A new lesson is complete, and someone we trust says that our agents may bring it in |
-| `needs a look` | Unclear, about safety, or from someone we haven't confirmed |
+| `needs a look` | Unclear, about safety, a mistake in a game, or from someone we haven't confirmed |
 | `fix it` | Someone we trust says that the AI may draft the correction |
 | `teacher to check` | The correction and its preview are ready, or the text changed since the teacher read it, and they should look |
 | `approved` | A confirmed reviewer approved it, and their name can go on. On a pull request: they agree with that correction, so you can merge it |
@@ -385,6 +385,16 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 3. Run `npm run kindergarten-voice -- <folder>`. It records only new lines, about one every two seconds, and deletes recordings that no lesson uses. `npm run kindergarten-voice -- --check` only says what is missing.
 4. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again.
 
+## Record the voice of a game
+
+Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words, the voice and the way it speaks. The voice comes from ElevenLabs. `src/games/voice.ts` names it, for the games only, and sets how it speaks to each age. A change of voice gives every recording a new name, so all of them are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
+
+1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`. It uses main's `scripts/record-voice.mjs`, because the key is beside it, so a change to that script counts after its merge.
+2. Download them, listen to them, and put them in `public/voice/games/`. Delete the recordings there that no game uses any more. **Lessons and exams** stays red until then.
+3. If a line sounds wrong, delete this pull request's `game-voice` caches under **Actions > Caches**, and then push the good recordings without that one. **Game voice** records it again. With the cache still there, the same recording would come back.
+
+On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again, but only before it is on the site: browsers keep a recording for a year.
+
 ## The videos for teachers
 
 Two videos play on `/help-review/`: one invites teachers, and one shows how to send a review on GitHub and approve the fix. A third, on `/submit-lesson/`, shows how to send a lesson. `npm run video` is for lessons only, because it marks every video as made for kids, so upload these by hand in [YouTube Studio](https://studio.youtube.com):
@@ -405,7 +415,7 @@ Without the token, the check says so and stops.
 
 [The code review](../README.md#the-code-review) uses the same token and the same setting. To stop it from merging by itself, open **Actions > Merge** on GitHub and choose **Disable workflow** in the menu. Reviews and fixes go on, and the review then says that a person merges. To stop those too, disable **Code review**. If a change that merged by itself breaks the site, [undo the release](#undo-a-release).
 
-When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check** or **Lesson video**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
+When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check**, **Lesson video** or **Game voice**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
 
 An approved pull request stops waiting to merge when a check fails. If the check passes on a second run, open **Actions > Merge > Run workflow** and enter the number of the pull request and the full id of its last commit.
 

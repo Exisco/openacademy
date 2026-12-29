@@ -1,6 +1,6 @@
 # Game ideas
 
-Ideas for learning games, for Kindergarten to Grade 6. They are planned for `mulat.ph/games/`, which opens with the first game. Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
+Ideas for learning games, for Kindergarten to Grade 6. The finished ones are at [mulat.ph/games/](https://mulat.ph/games/). Each game lets a child practise one everyday skill on the screen, then invites them to do it for real with a parent or another adult.
 
 This is a list to choose from, not a promise to build.
 
@@ -8,7 +8,7 @@ This is a list to choose from, not a promise to build.
 
 | Title | Skill | Grades (ages) | What the child does | DepEd competency | Status | Added |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | Building | Dec 2026 |
+| [Make It Squeak!](#make-it-squeak) | Washing the dishes | 2 to 4 (7 to 10) | Scrape, scrub, rinse, dry | `g4-epp-afa-fcs-ia-t2-08` | [Live](https://mulat.ph/games/washing-the-dishes/) | Dec 2026 |
 | [Goodbye, Germs!](#goodbye-germs) | Washing your hands | K to 1 (5 to 7) | Wet, soap, scrub, rinse, dry | `g1-gmrc-t1-07` | Idea | Dec 2026 |
 | [Pack, Zip, Go!](#pack-zip-go) | Packing your school bag | K to 1 (5 to 7) | Choose, drag | None found | Idea | Dec 2026 |
 | [Wake Up, Sleepy Bed!](#wake-up-sleepy-bed) | Making your bed | K to 1 (5 to 7) | Drag, smooth, put in order | `g1-gmrc-t2-03` | Idea | Dec 2026 |
@@ -49,7 +49,7 @@ A game has one look, with no switch for other ages. What suits younger children 
 
 Every game also works without sound and without dragging. Whatever the voice, a song or any other sound tells the child is also shown, with pictures, a demonstration or captions that can be turned on. Whatever a child can drag or scrub can also be done with taps alone and with keys alone.
 
-This file is about what to make. A game's languages, recordings and download size are planned when it is built, within the [product limits](PRODUCT.md#capabilities-and-constraints).
+This file is about what to make. How to make it, and the rules that every game follows, are in [Make a game](GAMES.md). A game's languages, recordings and download size are planned when it is built, within the [product limits](PRODUCT.md#capabilities-and-constraints).
 
 ## A title that children want to tap
 
@@ -71,7 +71,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Scrape the scraps into the bin, scrub each plate until it is clean, rinse off the bubbles and set it to dry.
 - **Why it matters:** Soap lifts grease that water alone leaves behind.
 - **At home:** Wash one plastic plate together after a meal.
-- **Care:** Knives and broken glass are for adults. A child who finds some stops, doesn't touch it and calls an adult.
+- **Care:** Knives are for adults, so the child leaves one beside the sink where an adult can see it. The adult takes out hot pans and anything broken before the two of them start.
 
 ### Goodbye, Germs!
 

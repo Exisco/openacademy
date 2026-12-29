@@ -31,8 +31,10 @@ for (const file of files) {
     return posix.relative(`/${from}`, target) + (hash ? `#${hash}` : '');
   };
   const text = readFileSync(file, 'utf8')
-    .replace(/((?:href|src)=")(\/[^/"][^"]*|\/)(")/g, (_, a, address, b) => a + toRelative(address) + b)
-    .replace(/(url\(["']?)(\/[^/"')][^"')]*)/g, (_, a, address) => a + toRelative(address));
+    .replace(/((?:href|src|data-voice)=")(\/[^/"][^"]*|\/)(")/g, (_, a, address, b) => a + toRelative(address) + b)
+    .replace(/(url\(["']?)(\/[^/"')][^"')]*)/g, (_, a, address) => a + toRelative(address))
+  // The sounds of a game are a list in one attribute, with its quotes escaped.
+    .replace(/data-sounds="[^"]*"/g, (list) => list.replace(/(&#34;|&quot;)(\/[^&]+)/g, (_, a, address) => a + toRelative(address)));
   const isHome = relative(out, file) === 'index.html';
   writeFileSync(file, isHome ? text.replace('</title>', `</title>${about}`) : text);
 }

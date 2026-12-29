@@ -44,8 +44,8 @@ describe.each(english)('%s', (page) => {
     for (const href of links) expect(existsSync(join('dist', href.split('#')[0], 'index.html')), href).toBe(true);
   });
 
-  // A lesson's title and description come from the lesson, which keeps its own language. A contributor's title is a name.
-  it.skipIf(/^lessons\//.test(page))('has its own title and description in every language', () => {
+  // The title and description of a lesson or a game come from it, and it keeps its own language. A contributor's title is a name.
+  it.skipIf(/^(lessons\/|games\/.+\/)/.test(page))('has its own title and description in every language', () => {
     const description = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)![1];
     const title = (html: string) => html.match(/<title>([^<]*)</)![1];
     const translated = translations.map((language) => read(`${language}/${page}`));

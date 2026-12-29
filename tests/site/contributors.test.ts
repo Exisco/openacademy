@@ -35,6 +35,13 @@ describe.each(siteLanguages)("Mulat's drafts in \"%s\"", (language) => {
     expect(listed.sort()).toEqual(drafted.sort());
   });
 
+  it('lists every game that AI drafted on its own page, because a game has no grade', () => {
+    const page = read('contributors/mulat');
+    const drafted = readdirSync(join(home, 'games'), { withFileTypes: true }).filter((f) => f.isDirectory() && /class="drafter/.test(read('games', f.name))).map((f) => f.name);
+    expect(drafted.length).toBeGreaterThan(0);
+    expect([...page.matchAll(/href="[^"]*\/games\/([\w-]+)\/"/g)].map((m) => m[1]).sort()).toEqual(drafted.sort());
+  });
+
   it('describes a grade as having exams only if it has one', () => {
     for (const grade of grades) {
       const page = read('contributors/mulat', grade);

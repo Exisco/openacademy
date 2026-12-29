@@ -44,6 +44,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | Kindergarten: the plan, what a picture book's file holds, and the player | `src/kindergarten/`, books in `src/content/kindergarten/`, recordings in `public/voice/` |
+| Games: the engine, the drawings, the sounds, and what a game's file holds | `src/games/`, games in `src/content/games/`, recordings in `public/voice/games/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
@@ -64,6 +65,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |
+| How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Ideas for learning games | `docs/GAME-IDEAS.md` |
 | Running the live site, for maintainers | `docs/MAINTAINING.md` |
 
@@ -161,6 +163,10 @@ A book has about 12 screens:
 `signs` says what the grown-up can look for. `tip` is what they can say or do on that screen. Pictures come from `src/lessons/scenes.ts`, as in [Reading and Literature](#reading-and-literature).
 
 Every English line has a recording, because a device's own voice differs from one to the next. [Record the new lines](docs/MAINTAINING.md#record-the-kindergarten-voice) after you change any words, or `npm test` fails. Filipino is read by the device if it has a Filipino voice. If not, the grown-up reads it aloud.
+
+### Make a game
+
+A game is a skill that a child practises on the screen beside a grown-up, and then does for real at home. [Make a game](docs/GAMES.md) has the rules that every game follows, and what a game's file holds.
 
 ### Add a video to a lesson
 
@@ -398,6 +404,8 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **DepEd's competencies**, in `src/curriculum/competencies/` and wherever a page quotes them. Philippine law gives government works no copyright, but using them for profit needs the agency's approval first ([RA 8293, section 176](https://chanrobles.com/legal7copyright.htm)).
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
+- **Sounds and music of the games**, in `src/games/sounds/`, made with other people's recordings and instruments: [the README there](src/games/sounds/README.md) says where each is from, and its licence.
+- **The voice of the games**, in `public/voice/games/`: made with ElevenLabs, whose [terms](https://elevenlabs.io/terms-of-use) say how it may be used.
 - **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.
