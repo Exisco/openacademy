@@ -228,8 +228,8 @@ export interface Outcome {
   /** This review didn't read its commit to the end, so the next one starts from an earlier commit. */
   unread?: boolean;
 }
-/** Problems that aren't settled: the open ones, and the important ones that wait for a person's word. The note on a fix that wasn't kept says nothing any more. */
-export const unsettled = ({ open, disputed }: Pick<Outcome, 'open' | 'disputed'>): Finding[] => [...open, ...disputed.filter((f) => !minor(f))]
+/** Problems that aren't settled: the open ones, the important ones that wait for a person's word, and the fixed ones if nobody read the last fixes to the end. The note on a fix that wasn't kept or read says nothing any more. */
+export const unsettled = ({ open, disputed, fixed: unsure, unread }: Pick<Outcome, 'open' | 'disputed' | 'fixed' | 'unread'>): Finding[] => [...open, ...disputed.filter((f) => !minor(f)), ...(unread ? unsure : [])]
   .map(({ file, line, severity, summary, failure_scenario, fixed, note }) => ({ file, line, severity, summary, failure_scenario, ...(note && !fixed && { note }) }));
 /** Only at the very end, where `report` puts it, so that nothing in the text passes for it. It says "seen" if the commit was read to the end, and "open" if it only hands on the problems. */
 const seenMark = /\n<!-- (seen|open): ([A-Za-z0-9+/=]+) -->\s*$/;

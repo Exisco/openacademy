@@ -115,7 +115,7 @@ describe('the result', () => {
     const open = [{ ...finding, summary: 'Ang ñ at “ito” --> <!-- seen: W10= -->' }];
     const disputed = [{ ...finding, fixed: false, note: 'No.' }, { ...finding, severity: 'nit', fixed: false, note: 'No.' }];
     const from = (body: string, more: Partial<Review> = {}): Review => ({ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'DISMISSED', body, ...more });
-    const body = report({ ...clean, open, seen: unsettled({ open, disputed }) });
+    const body = report({ ...clean, open, seen: unsettled({ ...clean, open, disputed }) });
     expect(lastSeen([from(body), from(report({ ...clean, open, unfinished: true }), { commit_id: 'b' })])).toEqual({ commit: 'a', open: [open[0], { ...finding, note: 'No.' }] });
     expect(lastSeen([from(body, { user: { login: 'someone' } }), from(body.replace('## Code review', '## AI check')), from(report({ ...clean, open }))])).toBeUndefined();
   });
@@ -163,12 +163,17 @@ describe('the result', () => {
   });
   it('tells the next review why a problem was called mistaken, but not of a fix that was not kept', () => {
     const disputed = [{ ...finding, fixed: false, note: 'It is right.' }];
-    const again = unsettled({ open: [{ ...finding, fixed: true, note: 'Changed it.' }], disputed });
+    const again = unsettled({ ...clean, open: [{ ...finding, fixed: true, note: 'Changed it.' }], disputed });
     expect(again).toEqual([finding, { ...finding, note: 'It is right.' }]);
     for (const prompt of [stillPrompt(again), fixPrompt(again)]) {
       expect(prompt).toContain('answer: It is right.');
       expect(prompt).not.toContain('Changed it.');
     }
+  });
+  it('hands on fixed problems too, without their notes, if nobody read the last fixes to the end', () => {
+    const fixed = [{ ...finding, fixed: true, note: 'Changed it.' }];
+    expect(unsettled({ ...clean, fixed, unread: true })).toEqual([finding]);
+    expect(unsettled({ ...clean, fixed, unread: false })).toEqual([]);
   });
   it('never forgets a problem that was left open', () => {
     expect(whichStill([finding, finding], [{ problem: 1, there: false }, { problem: 2, there: true }])).toEqual([finding]);

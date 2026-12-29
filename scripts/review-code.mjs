@@ -201,7 +201,7 @@ async function run() {
     const notes = !again ? searchNotes : linesIn(fresh) > bigPush ? searchNotes.map((note) => `${sinceNote}\n\n${note}`) : [sinceNote];
     console.log(again ? `Reads what is new since ${seen.commit}: ${read.length} files, ${linesIn(fresh)} lines` : 'Reads the whole pull request');
     let failure;
-    // Also after the branch was rewritten, when all of it is read again. Without an answer, all of them stay open.
+    // Also after the branch was rewritten, when all of it is read again. Without an answer, all of them stay open. Older marks may still hold the missing browser test.
     const known = (seen.open ?? []).filter((f) => !isUntested(f));
     const old = stillOpen(known).catch((error) => {
       failure = error;
@@ -296,9 +296,10 @@ async function run() {
     outcome.unfinished = true;
   }
   outcome.open.push(...found);
-  outcome.seen = unsettled(outcome);
   // The next review starts from here, unless this one broke off before it read everything, or left fixes that nobody read.
   outcome.unread = git('rev-parse', 'HEAD') !== readTo;
+  // Without the missing browser test, because a long mark cuts off words, and `isUntested` wouldn't know it any more.
+  outcome.seen = unsettled(outcome).filter((f) => !isUntested(f));
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {
