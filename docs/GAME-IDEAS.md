@@ -71,7 +71,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Play:** Scrape the scraps into the bin, scrub each plate until it is clean, rinse off the bubbles and set it to dry.
 - **Why it matters:** Soap lifts grease that water alone leaves behind.
 - **At home:** Wash one plastic plate together after a meal.
-- **Care:** Knives and broken glass are for adults. A child who finds some stops, leaves it there and calls an adult.
+- **Care:** Knives and anything broken are for adults. A child who finds either stops, doesn't touch it and calls an adult. The adult takes out knives, hot pans and anything broken before the two of them start.
 
 ### Goodbye, Germs!
 
