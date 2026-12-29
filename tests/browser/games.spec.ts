@@ -515,7 +515,7 @@ test('a game opens and goes on in a browser without Web Audio', async ({ page })
   await expect(step(page)).toHaveAccessibleName(/^Step 2 /);
 });
 
-test('a thing that is put in its place during a drag is put there only once',async ({ page }) => {
+test('a thing that is put in its place during a drag is put there only once', async ({ page }) => {
   await open(page, 'washing-the-dishes');
   for (let i = 0; i < 2; i++) await finish(page, tap);
   const soap = page.getByRole('button', { name: 'Dish soap' });
