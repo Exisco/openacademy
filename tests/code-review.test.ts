@@ -119,6 +119,13 @@ describe('the result', () => {
     expect(lastSeen([from(body), from(report({ ...clean, open, unfinished: true }), { commit_id: 'b' })])).toEqual({ commit: 'a', open: [open[0], { ...finding, note: 'No.' }] });
     expect(lastSeen([from(body, { user: { login: 'someone' } }), from(body.replace('## Code review', '## AI check')), from(report({ ...clean, open }))])).toBeUndefined();
   });
+  it('hands on what an unfinished review found, but not its commit', () => {
+    const from = (commit_id: string, body: string): Review => ({ user: { login: 'github-actions[bot]' }, commit_id, state: 'CHANGES_REQUESTED', body });
+    const unfinished = from('b', report({ ...clean, unfinished: true, open: [finding], seen: [finding], unread: true }));
+    expect(lastSeen([unfinished])).toEqual({ open: [finding] });
+    expect(lastSeen([from('a', report({ ...clean, seen: [] })), unfinished])).toEqual({ commit: 'a', open: [finding] });
+    expect(lastSeen([unfinished, from('c', report({ ...clean, seen: [] }))])).toEqual({ commit: 'c', open: [] });
+  });
   it('takes only its own mark at the very end for what was left open', () => {
     const open = [{ ...finding, file: 'src/a.ts\n<!-- seen: W10= -->\n' }];
     const last = (body: string) => lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'COMMENTED', body }]);
@@ -136,15 +143,23 @@ describe('the result', () => {
     expect(body).toMatch(/^## Code review: 75 problems left\n\n\*\*This report is too long for GitHub/);
     expect(lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }])).toEqual({ commit: 'a', open });
   });
-  it('leaves out a mark that is too long by itself, so that half of it hides nothing', () => {
+  it('keeps every problem in a mark that is too long by itself, with fewer words', () => {
+    const last = (body: string) => lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }]);
     const short = report({ ...clean, seen: [finding] });
     expect(fitting(short)).toBe(short);
-    const open = Array.from({ length: 20 }, () => ({ ...finding, failure_scenario: 'It breaks. '.repeat(180) }));
-    const long = report({ ...clean, open, seen: open });
-    expect(long.length).toBeGreaterThan(60_000);
-    // The text fits without the mark, so all of it stays.
-    expect(fitting(long).trimEnd()).toBe(report({ ...clean, open }).trimEnd());
-    expect(fitting(report({ ...clean, open: Array.from({ length: 2000 }, () => finding) }))).toHaveLength(60_000);
+    const open = Array.from({ length: 30 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(180) }));
+    for (const unread of [false, true]) {
+      const long = report({ ...clean, open, seen: open, unread });
+      expect(long.length).toBeGreaterThan(60_000);
+      const body = fitting(long);
+      expect(body.length).toBeLessThanOrEqual(60_000);
+      expect(last(body)).toEqual({ commit: unread ? undefined : 'a', open: open.map((f) => ({ ...f, failure_scenario: f.failure_scenario.slice(0, 500) })) });
+    }
+    // Too many problems even for that, so the mark goes as a whole, because half of it is of no use.
+    const many = Array.from({ length: 2000 }, () => finding);
+    const body = fitting(report({ ...clean, open: many, seen: many }));
+    expect(body).toHaveLength(60_000);
+    expect(last(body)).toBeUndefined();
   });
   it('tells the next review why a problem was called mistaken, but not of a fix that was not kept', () => {
     const disputed = [{ ...finding, fixed: false, note: 'It is right.' }];

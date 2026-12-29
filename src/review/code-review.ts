@@ -223,28 +223,43 @@ export interface Outcome {
   person: string[];
   /** The commit that the last review read, if this one read only what is new since then. */
   since?: string;
-  /** What the next review has to look at again. Nothing if it must read the whole pull request. */
+  /** What the next review has to look at again. */
   seen?: Finding[];
+  /** This review didn't read its commit to the end, so the next one starts from an earlier commit. */
+  unread?: boolean;
 }
 /** Problems that aren't settled: the open ones, and the important ones that wait for a person's word. The note on a fix that wasn't kept says nothing any more. */
 export const unsettled = ({ open, disputed }: Pick<Outcome, 'open' | 'disputed'>): Finding[] => [...open, ...disputed.filter((f) => !minor(f))]
   .map(({ file, line, severity, summary, failure_scenario, fixed, note }) => ({ file, line, severity, summary, failure_scenario, ...(note && !fixed && { note }) }));
-/** Only at the very end, where `report` puts it, so that nothing in the text passes for it. */
-const seenMark = /\n<!-- seen: ([A-Za-z0-9+/=]+) -->\s*$/;
+/** Only at the very end, where `report` puts it, so that nothing in the text passes for it. It says "seen" if the commit was read to the end, and "open" if it only hands on the problems. */
+const seenMark = /\n<!-- (seen|open): ([A-Za-z0-9+/=]+) -->\s*$/;
+const markOf = (kind: string, open: Finding[]) => `<!-- ${kind}: ${Buffer.from(JSON.stringify(open)).toString('base64')} -->`;
+const openIn = (data: string): Finding[] => JSON.parse(Buffer.from(data, 'base64').toString('utf8'));
+/** The mark at the end of a report, in at most 30,000 characters. If it is longer, every problem stays in it, with the end of its words cut off. Nothing if there are too many problems even for that. */
+function shortMark(body: string): string {
+  const [mark, kind, data] = seenMark.exec(body) ?? ['', '', ''];
+  if (mark.length <= 30_000) return mark;
+  for (let most = 1000; most > 30; most /= 2) {
+    const cut = (text: string) => text.slice(0, most);
+    const shorter = `\n${markOf(kind, openIn(data).map((f) => ({ ...f, summary: cut(f.summary), failure_scenario: cut(f.failure_scenario), ...(f.note && { note: cut(f.note) }) })))}\n`;
+    if (shorter.length <= 30_000) return shorter;
+  }
+  return '';
+}
 const shortened = '**This report is too long for GitHub, so its end is missing here.** All of it is in the log of the code review, and in the artifact `code-review` of the same run.';
-/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. A long report loses the end of its text, says so under its title, and keeps the mark, because the next review needs that. A mark that leaves too little room for the text goes as a whole, since half of it is of no use, and the next review then starts from an earlier one. */
+/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. A long report loses the end of its text, says so under its title, and keeps the mark, because the next review needs that. */
 export function fitting(body: string): string {
   if (body.length <= 60_000) return body;
-  const found = seenMark.exec(body)?.[0] ?? '';
-  const text = body.slice(0, body.length - found.length);
-  const mark = found.length > 30_000 ? '' : found;
+  const text = body.replace(seenMark, '');
+  const mark = shortMark(body);
   const room = 60_000 - mark.length;
   return (text.length > room ? text.replace('\n', `\n\n${shortened}\n`).slice(0, room) : text) + mark;
 }
-/** The last commit that a review read to the end, and what it left open. GitHub names the commit, so nothing in the text can change it. */
-export function lastSeen(reviews: Review[]): { commit: string; open: Finding[] } | undefined {
-  const last = reviews.findLast((r) => r.user?.login === 'github-actions[bot]' && r.body.startsWith(reportTitle) && seenMark.test(r.body));
-  return last && { commit: last.commit_id, open: JSON.parse(Buffer.from(seenMark.exec(last.body)![1], 'base64').toString('utf8')) };
+/** The last commit that a review read to the end, if there is one, and what the last review left open, also if that one didn't finish. GitHub names the commit, so nothing in the text can change it. */
+export function lastSeen(reviews: Review[]): { commit?: string; open: Finding[] } | undefined {
+  const marked = reviews.filter((r) => r.user?.login === 'github-actions[bot]' && r.body.startsWith(reportTitle) && seenMark.test(r.body));
+  const last = marked.at(-1);
+  return last && { commit: marked.findLast((r) => seenMark.exec(r.body)![1] === 'seen')?.commit_id, open: openIn(seenMark.exec(last.body)![2]) };
 }
 /** `approve` lets the pull request merge by itself. */
 export function verdict({ open, disputed, broken, unfinished, person }: Outcome): 'APPROVE' | 'COMMENT' | 'REQUEST_CHANGES' {
@@ -283,7 +298,7 @@ export function report(outcome: Outcome): string {
     ...group('Looked at and left as it is', disputed.map((f) => `${entry(f)}\n  - ${plain(f.note)}`)),
     ...(fixed.length ? [`<details><summary>${many(fixed.length, 'problem')} fixed here</summary>\n\nThe fixes passed the other checks before they were pushed. **Access rules** runs only now, on GitHub.\n\n${fixed.map((f) => `- ${inShort(f)}\n  - ${plain(f.note)}`).join('\n')}\n</details>`] : []),
     // Hidden on GitHub. It must stay the last part: see `seenMark`.
-    ...(outcome.seen ? [`<!-- seen: ${Buffer.from(JSON.stringify(outcome.seen)).toString('base64')} -->`] : []),
+    ...(outcome.seen ? [markOf(outcome.unread ? 'open' : 'seen', outcome.seen)] : []),
   ].join('\n\n') + '\n';
 }
 

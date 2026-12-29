@@ -200,11 +200,13 @@ async function run() {
     const read = codeIn(fresh.map((c) => c.path));
     const notes = !again ? searchNotes : linesIn(fresh) > bigPush ? searchNotes.map((note) => `${sinceNote}\n\n${note}`) : [sinceNote];
     console.log(again ? `Reads what is new since ${seen.commit}: ${read.length} files, ${linesIn(fresh)} lines` : 'Reads the whole pull request');
-    // Also after the branch was rewritten, when all of it is read again.
-    const old = stillOpen((seen.open ?? []).filter((f) => !isUntested(f)));
-    // Its failure is dealt with below, too.
-    old.catch(() => {});
     let failure;
+    // Also after the branch was rewritten, when all of it is read again. Without an answer, all of them stay open.
+    const known = (seen.open ?? []).filter((f) => !isUntested(f));
+    const old = stillOpen(known).catch((error) => {
+      failure = error;
+      return known;
+    });
     if (read.length) {
       try {
         found = await look(`${start}..HEAD`, read.length < fresh.length ? read : undefined, true, notes);
@@ -294,8 +296,9 @@ async function run() {
     outcome.unfinished = true;
   }
   outcome.open.push(...found);
-  // The next review starts from here, unless this one left fixes that nobody read.
-  if (git('rev-parse', 'HEAD') === readTo) outcome.seen = unsettled(outcome);
+  outcome.seen = unsettled(outcome);
+  // The next review starts from here, unless this one broke off before it read everything, or left fixes that nobody read.
+  outcome.unread = git('rev-parse', 'HEAD') !== readTo;
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {
@@ -333,7 +336,7 @@ function mergingIsOn() {
 /** For the next step of the workflow, because `run` has no sign-in to GitHub. */
 function seen() {
   const last = lastSeen(all(`pulls/${process.env.PULL}/reviews`));
-  console.log(last ? `The last review read ${last.commit} and left ${last.open.length} problems` : 'No review has read this pull request to the end yet');
+  console.log(`${last?.commit ? `A review read ${last.commit} to the end` : 'No review has read this pull request to the end yet'}. Problems left open: ${last?.open.length ?? 0}`);
   if (last) appendFileSync(process.env.GITHUB_OUTPUT, `seen=${JSON.stringify(last)}\n`);
 }
 
