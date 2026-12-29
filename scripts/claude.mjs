@@ -21,6 +21,7 @@ export function askClaude({ prompt, schema, model = 'opus', system, append, tool
         const reply = JSON.parse(out, (_, value) => (!tools && typeof value === 'string' ? value.replaceAll('@\u200b', '@') : value));
         const answer = schema ? reply.structured_output : reply.result;
         if (reply.is_error || !answer) throw new Error(reply.result || 'No answer');
+        console.log(`Claude took ${Math.round(reply.duration_ms / 60_000)} minutes and ${reply.num_turns} turns. At API prices that is $${reply.total_cost_usd?.toFixed(2)}.`);
         resolve(answer);
       } catch (error) {
         reject(new Error(`Claude Code didn't answer: ${error.message}`));

@@ -2,15 +2,16 @@
 // GitHub runs it. See "The code review" in README.md.
 //
 //   node scripts/review-code.mjs scope <base>            "code" or "lessons": what differs from the base
+//   node scripts/review-code.mjs seen                    what the last review of this pull request read, for `run`
 //   node scripts/review-code.mjs run                     review and fix the current branch against origin/main
 //   node scripts/review-code.mjs publish                 push the fixes, post the review and start what comes next
 //   node scripts/review-code.mjs merge <number> <sha>    merge that commit if the rules allow it
 //
 // All but `scope` hold a key, so on GitHub they are main's copy of this file, with main's packages. `run` holds the one to Claude. It reads and
-// edits the pull request in the current folder, but its code and packages run only in a container without the key. `publish` and `merge`
-// hold a sign-in to GitHub, and take what `run` leaves in .code-review/ as data only: the event, the report and the fixes.
+// edits the pull request in the current folder, but its code and packages run only in a container without the key. `seen` may only read
+// GitHub. `publish` and `merge` hold a sign-in to GitHub, and take what `run` leaves in .code-review/ as data only: the event, the report and the fixes.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -18,12 +19,17 @@ import { askClaude } from './claude.mjs';
 import { image, locked } from './container.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
 import { onlyText } from './quiet.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, settledNote, verdict } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, joinSame, lastSeen, linesIn, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePrompt, sameSchema, searchNotes, sinceNote, stillPrompt, stillSchema, unsettled, verdict, whichStill } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
 /** Reviews of one push. Each but the last may be followed by fixes, and only the fixes are reviewed again. */
 const rounds = 3;
+/** Tries to get the checks green again after a round of fixes. The checks stop at the first that fails, so a second one may show only then. */
+const repairs = 3;
+/** What a push adds to a pull request is searched only once, unless it has more lines than this. */
+const bigPush = 200;
+const bot = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
 const big = { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 };
 const diff = (...args) => execFileSync('git', ['diff', '--no-renames', ...args], big);
 const changedSince = (base) => readNumstat(diff('--numstat', '-z', base));
@@ -52,13 +58,16 @@ async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = 
   }
 }
 
-/** The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for small problems too. */
-function review(range, paths, nits) {
+/**
+ * The built-in /code-review of Claude Code, with our own rules from REVIEW.md on main. `nits` asks for small problems too. Every entry in
+ * `notes` is one search. They run side by side and know nothing of each other, and each is told what its note says.
+ */
+async function review(range, paths, nits, notes = ['']) {
   const target = paths ? `${range} -- ${paths.join(' ')}` : range;
   const rules = fileAt('origin/main', 'REVIEW.md');
-  return ask({
+  const search = (note) => ask({
     prompt: `/code-review high${nits ? ' --include-nits' : ''} --max-findings all ${target}`,
-    append: rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.\n\n${rules}`,
+    append: [rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.\n\n${rules}`, note].filter(Boolean).join('\n\n'),
     tools: 'Read,Grep,Glob,Bash,Agent,Skill',
     // Bash isn't listed: Claude Code allows the read-only forms of Git by itself. A rule such as Bash(git diff:*) would also allow --output, which writes a file.
     allow: ['Read', 'Grep', 'Glob', 'Agent', 'Skill'],
@@ -68,6 +77,30 @@ function review(range, paths, nits) {
     console.log(reply);
     return readFindings(reply).map((f) => ({ ...f, file: f.file.replace(`${process.cwd()}/`, '') })).filter((f) => !isLessonWork(f.file));
   });
+  // All of them must finish. A search that broke off may have missed what only it was told to look for.
+  const lists = await Promise.allSettled(notes.map(search));
+  const failed = lists.find((l) => l.status === 'rejected');
+  if (failed) throw failed.reason;
+  const found = lists.flatMap((l) => l.value);
+  console.log(`Searches: ${lists.map((l) => l.value.length).join(' + ')} found`);
+  if (notes.length === 1 || found.length < 2) return found;
+  return joinSame(found, (await ask({ prompt: samePrompt(found), schema: sameSchema })).groups);
+}
+/** Those of the last review's open problems that the pull request still has. */
+async function stillOpen(problems) {
+  if (!problems.length) return [];
+  return ask({ prompt: stillPrompt(problems), schema: stillSchema, tools: 'Read,Grep,Glob', allow: ['Read', 'Grep', 'Glob'], cwd: process.cwd() }, ({ results }) => whichStill(problems, results));
+}
+/**
+ * Where this review starts. That is the last commit that a review read to the end, with what main got since merged into it, so that a merge
+ * of main isn't read as the pull request's own work. It is the base if there was none, or if the branch was rewritten.
+ */
+function startOf(base, commit) {
+  if (!commit || spawnSync('git', ['merge-base', '--is-ancestor', commit, 'HEAD']).status !== 0) return base;
+  // Where the two clash, the tree holds both versions, and the difference shows how the branch settled it.
+  const { status, stdout } = spawnSync('git', ['merge-tree', '--write-tree', '--no-messages', commit, base], big);
+  const tree = stdout?.split('\n')[0];
+  return (status === 0 || status === 1) && tree ? git(...bot, 'commit-tree', tree, '-p', commit, '-p', base, '-m', 'What was reviewed') : base;
 }
 /** Whether a person must merge the change as it is now, and whether it needs a browser test. */
 async function attend(base) {
@@ -125,18 +158,19 @@ async function run() {
   const original = git('rev-parse', 'HEAD');
   const changed = changedSince(base);
   const code = codeIn(changed.map((c) => c.path));
-  // Every new look at the same change finds other small problems, and their fixes bring more. So those are dealt with once.
-  // GitHub's name for the pull request is refs/pull/<number>/merge. A branch may hold the fixes of another one.
-  const pull = process.env.GITHUB_REF ?? 'HEAD';
-  let nits = !git('log', '--fixed-strings', '--author=github-actions[bot]', '--format=%B', `${base}..HEAD`).split('\n').includes(settledNote(pull, []));
   mkdirSync(folder, { recursive: true });
   if (!code.length || !intoMain) return writeFileSync(`${folder}/event`, 'SKIP');
 
-  const outcome = { fixed: [], disputed: [], open: [], person: [] };
+  // Every new look at the same code finds something else. So all of it is searched several times at first, and later only what is new.
+  const seen = JSON.parse(process.env.SEEN || '{}');
+  const start = startOf(base, seen.commit);
+  const again = start !== base;
+  const fresh = again ? changedSince(start) : changed;
+  const outcome = { fixed: [], disputed: [], open: [], person: [], ...(again && { since: seen.commit }) };
   const person = [];
   /** The problems to fix. Small ones that weren't asked for may come up anyway, and are only listed in the report. */
-  const look = async (range, paths, small) => {
-    const all = await review(range, paths, small);
+  const look = async (range, paths, small, notes) => {
+    const all = await review(range, paths, small, notes);
     if (small) return all;
     outcome.disputed.push(...onlyListed(all));
     return all.filter((f) => !minor(f));
@@ -147,10 +181,18 @@ async function run() {
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
-    found = await look(`${base}..HEAD`, code.length < changed.length ? code : undefined, nits);
+    const read = codeIn(fresh.map((c) => c.path));
+    const notes = !again ? searchNotes : linesIn(fresh) > bigPush ? searchNotes.map((note) => `${sinceNote}\n\n${note}`) : [sinceNote];
+    console.log(again ? `Reads what is new since ${seen.commit}: ${read.length} files, ${linesIn(fresh)} lines` : 'Reads the whole pull request');
+    const old = again ? stillOpen(seen.open.filter((f) => f.summary !== withoutTest('').summary)) : [];
+    // Its failure is dealt with below, too.
+    Promise.resolve(old).catch(() => {});
+    if (read.length) found = await look(`${start}..HEAD`, read.length < fresh.length ? read : undefined, true, notes);
+    found = [...await old, ...found];
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
+    outcome.searched = true;
 
     for (let round = 1; found.length; round++) {
       console.log(`Round ${round}: ${found.length} to fix\n${found.map((f) => `- ${f.severity} ${f.file}:${f.line} ${f.summary}`).join('\n')}`);
@@ -163,11 +205,11 @@ async function run() {
       let from = before;
       if (git('diff', '--cached', '--name-only')) {
         let failed = failedChecks(base);
-        if (failed) {
+        for (let repair = 1; failed && repair <= repairs; repair++) {
           console.log(failed.output);
           await edit(repairPrompt(failed.output), repairSchema);
-          // The repair may have taken a fix out again, so everything is reviewed once more.
-          from = base;
+          // The repair may have taken a fix out again, so all that this run read is reviewed once more.
+          from = start;
           dropped = stage() || dropped;
           failed = failedChecks(base);
         }
@@ -177,11 +219,8 @@ async function run() {
           outcome.broken = `\`${failed.command}\``;
           break;
         }
-        // After a repair, small problems are looked for once more, so they aren't settled yet.
-        const settled = from === base ? '' : settledNote(pull, [...outcome.open, ...judged.filter((f) => f.needsPerson || (dropped && f.fixed))]);
         // Nothing is left to commit if the repair took every fix out.
-        if (git('diff', '--cached', '--name-only')) git('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '--quiet', '-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}\n\n${settled}`);
-        if (settled) nits = false;
+        if (git('diff', '--cached', '--name-only')) git(...bot, 'commit', '--quiet', '-m', `${fixedTitle}\n\n${judged.filter((f) => f.fixed).map((f) => `- ${commitNote(f.note)}`).join('\n')}`);
       }
       const committed = git('rev-parse', 'HEAD') !== before;
       // The fixer's word isn't enough: without a commit, or with a part thrown away, a person has to look.
@@ -190,7 +229,7 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      found = await look(`${from}..HEAD`, undefined, from === base && nits);
+      found = await look(`${from}..HEAD`, undefined, from === start);
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
@@ -210,6 +249,8 @@ async function run() {
     outcome.unfinished = true;
   }
   outcome.open.push(...found);
+  // The next review starts from here, unless this one left fixes that nobody read.
+  if (outcome.searched && (!outcome.unfinished || git('rev-parse', 'HEAD') === original)) outcome.seen = unsettled(outcome);
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {
@@ -242,6 +283,13 @@ function mergingIsOn() {
   } catch {
     return false;
   }
+}
+
+/** For the next step of the workflow, because `run` has no sign-in to GitHub. */
+function seen() {
+  const last = lastSeen(all(`pulls/${process.env.PULL}/reviews`));
+  console.log(last ? `The last review read ${last.commit} and left ${last.open.length} problems` : 'No review has read this pull request to the end yet');
+  if (last) appendFileSync(process.env.GITHUB_OUTPUT, `seen=${JSON.stringify(last)}\n`);
 }
 
 async function publish() {
@@ -332,7 +380,8 @@ async function merge(number, sha) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === 'scope') console.log(codeIn(changedSince(args[0]).map((c) => c.path)).length ? 'code' : 'lessons');
+else if (command === 'seen') seen();
 else if (command === 'run') await run();
 else if (command === 'publish' && existsSync(`${folder}/event`)) await publish();
 else if (command === 'merge' && /^\d+$/.test(args[0]) && /^[0-9a-f]{40}$/.test(args[1])) await merge(args[0], args[1]);
-else throw new Error('Say what to do: scope <base>, run, publish, or merge <number> <sha>');
+else throw new Error('Say what to do: scope <base>, seen, run, publish, or merge <number> <sha>');
