@@ -139,6 +139,8 @@ const cast = {
   lamp: { en: 'an oil lamp', fil: 'isang lamparang de-langis', art: `<circle cx="0" cy="-60" r="25" fill="#fff3c4" stroke="none"/><path d="M-22-27h44v5h-44z" fill="${BROWN}"/><path d="M-17-22V0M17-22V0" fill="none" stroke-width="3"/><path d="M-12-45h24l-4 18H-8z" fill="${WATER}"/><path d="M0-74c7 9 9 14 9 19 0 13-18 13-18 0 0-5 4-10 9-19z" fill="${YELLOW}"/>${line('M0-56v11', 2.4)}` },
   moth: { en: 'a young moth', fil: 'isang batang gamugamo', art: wings('#fff') },
   'old-moth': { en: 'an old moth', fil: 'isang matandang gamugamo', art: wings('#c9b79a') },
+  bone: { en: 'a toy bone', fil: 'isang laruang buto', art: `<path d="M-14-10c-9-8-14 3-7 6-7 4-1 13 7 6h28c8 7 14-2 7-6 7-3 2-14-7-6z" fill="#fff"/>` },
+  tower: { en: 'a church bell tower', fil: 'isang tore ng kampana ng simbahan', art: `<path d="M-24-88h48V0h-48z" fill="#e9cfa4"/><path d="M-29-88L0-114l29 26z" fill="${BROWN}"/>${line('M0-114v-10M-4-120h8', 2.4)}<path d="M-13-50v-18c0-16 26-16 26 0v18z" fill="#47505f"/><path d="M-9-54c4-3 3-14 9-14s5 11 9 14z" fill="${YELLOW}"/><circle cx="0" cy="-52" r="2" fill="${INK}"/><path d="M-9 0v-20c0-11 18-11 18 0V0z" fill="${DARK_BROWN}"/>${line('M-24-38h48')}` },
   // For Kindergarten. Someone can be in a box or on a chair, so those come in a back and a front.
   'box-back': { en: 'an open box', fil: 'isang bukas na kahon', art: `<path d="M-38-42h76v20h-76z" fill="${DARK_BROWN}"/>` },
   'box-front': { en: 'an open box', fil: 'isang bukas na kahon', art: `<path d="M-38-42l-13-9M38-42l13-9" fill="none" stroke-width="3"/><path d="M-38-36h76V0h-76z" fill="${BROWN}"/>${line('M-38-16h76')}` },

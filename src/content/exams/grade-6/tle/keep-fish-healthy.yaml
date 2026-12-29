@@ -1,0 +1,112 @@
+plan: keep-fish-healthy
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Causes and signs"
+    questions:
+      - ask: "Which of these can **cause** a fish disease?"
+        level: easy
+        choices: ["cloudy eyes", "torn fins", "bacteria"]
+        answer: "bacteria"
+        why: "Bacteria make fish sick. Cloudy eyes and torn fins are signs."
+      - ask: "Which one is a sign of a sick fish?"
+        level: easy
+        choices: ["It swims away quickly", "It does not eat", "It has bright red gills"]
+        answer: "It does not eat"
+        why: "Not eating is an early warning sign."
+      - ask: "What causes white spot, or Ich?"
+        level: easy
+        choices: ["too much sunlight", "a parasite", "old nets"]
+        answer: "a parasite"
+        why: "White spot is caused by a parasite that lives on the skin and gills."
+      - ask: "Which sign fits fin rot?"
+        level: easy
+        choices: ["flat creatures on the skin", "ragged fins that get shorter", "white dots all over"]
+        answer: "ragged fins that get shorter"
+        why: "In fin rot, the edges of the fins break down."
+      - ask: "Which living thing can you often see on the skin without a microscope?"
+        level: easy
+        choices: ["a fish louse", "a bacterium", "a virus"]
+        answer: "a fish louse"
+        why: "Fish lice are small and flat, but large enough to see."
+      - ask: "A fish has a wound with gray, cotton-like tufts. What is the most likely cause?"
+        level: hard
+        choices: ["too much oxygen", "a fungus-like water mold", "a fish louse"]
+        answer: "a fungus-like water mold"
+        why: "Cotton-like tufts on a wound fit a fungus-like water mold."
+      - ask: "Two ponds have the same bacteria in the water. Only the crowded, dirty pond has sick fish. Why?"
+        level: hard
+        choices: ["Bacteria live only in dirty ponds", "Clean ponds have no living things", "The fish there are weak from stress"]
+        answer: "The fish there are weak from stress"
+        why: "Disease often starts when a cause meets weak fish in a bad pond."
+      - ask: "A fish raiser checks 50 fish, and 5 have sores. What percent have sores?"
+        level: hard
+        choices: ["45%", "5%", "10%"]
+        answer: "10%"
+        why: "5/50 = 10/100, so it is 10%."
+      - ask: "Many fish gasp at the surface early in the morning. None of them has sores, dots or torn fins. What should be checked first?"
+        level: hard
+        choices: ["the oxygen in the water", "the price of feed", "the color of the nets"]
+        answer: "the oxygen in the water"
+        why: "Gasping often means low oxygen, and there are no other signs of disease here."
+      - ask: "Why can't a fish raiser be sure of the disease just by looking?"
+        level: hard
+        choices: ["Sick fish never show signs", "Different diseases can look alike", "Only big fish get sick"]
+        answer: "Different diseases can look alike"
+        why: "Signs help you guess, but an expert needs tests to be sure."
+  - name: "Prevention and control"
+    questions:
+      - ask: "What is quarantine?"
+        level: easy
+        choices: ["selling fish early", "feeding fish twice a day", "keeping new fish apart and watching them"]
+        answer: "keeping new fish apart and watching them"
+        why: "Quarantine keeps a hidden disease from reaching the other fish."
+      - ask: "Which one helps **prevent** disease?"
+        level: easy
+        choices: ["keeping the water clean", "leaving extra feed in the pond", "adding many more fish"]
+        answer: "keeping the water clean"
+        why: "Clean water keeps fish strong."
+      - ask: "Dead fish are floating in a pond. What should happen?"
+        level: easy
+        choices: ["An adult removes and buries them away from the pond", "They are left for the other fish", "They are sold at the market"]
+        answer: "An adult removes and buries them away from the pond"
+        why: "Dead fish can spread disease and spoil the water."
+      - ask: "Who can give good advice about sick fish?"
+        level: easy
+        choices: ["the municipal fisheries office or BFAR", "a jeepney driver", "a net maker"]
+        answer: "the municipal fisheries office or BFAR"
+        why: "Fisheries officers are trained to help fish raisers."
+      - ask: "What do antibiotics work against?"
+        level: easy
+        choices: ["fungi", "bacteria", "parasites"]
+        answer: "bacteria"
+        why: "Antibiotics work only against bacteria."
+      - ask: "Which list has only **prevention**, before any fish is sick?"
+        level: hard
+        choices: ["calling BFAR about sores, burying dead fish, clean nets", "removing dead fish, separating sick fish, less feed", "quarantine, clean water, right number of fish"]
+        answer: "quarantine, clean water, right number of fish"
+        why: "All three are done before a problem starts."
+      - ask: "Fish in Pond 1 are sick. The worker needs a net for Pond 2. What is best?"
+        level: hard
+        choices: ["use a separate, clean, dry net", "rinse the net in Pond 2", "use the wet net from Pond 1"]
+        answer: "use a separate, clean, dry net"
+        why: "A wet net can carry bacteria and parasites to the healthy fish."
+      - ask: "Some fish stop eating. The worker gives them twice as much feed. Why is this a mistake?"
+        level: hard
+        choices: ["Fish grow too fast", "Feed makes the water cold", "The leftover feed makes the water dirty"]
+        answer: "The leftover feed makes the water dirty"
+        why: "Sick fish eat less. Extra feed rots, and the water gets worse."
+      - ask: "Which order is best when fish look sick?"
+        level: hard
+        choices: ["tell an expert, separate the sick fish, record the signs", "sell the fish, add new fish, call an expert", "pour in medicine, wait a month, count the fish"]
+        answer: "tell an expert, separate the sick fish, record the signs"
+        why: "Get help early, stop the spread, and keep a record for the expert."
+      - ask: "A seller offers cheap antibiotics \"for any fish disease\". What should the fish raiser do?"
+        level: hard
+        choices: ["Buy a lot and use it every week", "Ask a veterinarian or fisheries officer first", "Give half to the neighbor's pond"]
+        answer: "Ask a veterinarian or fisheries officer first"
+        why: "Antibiotics don't work on every disease, and wrong use makes bacteria harder to kill."

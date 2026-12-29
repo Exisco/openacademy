@@ -1,0 +1,164 @@
+plan: ang-tuta-ni-tito
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsamahin ang mga tunog"
+    questions:
+      - ask: "Pagsamahin ang mga tunog: /t/ /u/ /t/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["Tito", "tuta", "bata"]
+        answer: "tuta"
+        why: "tu-ta ... tuta."
+      - ask: "Pagsamahin ang mga tunog: /b/ /u/ /t/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["bato", "tubo", "buto"]
+        answer: "buto"
+        why: "bu-to ... buto."
+      - ask: "Pagsamahin ang mga tunog: /t/ /a/ /b/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["tubo", "taba", "tabo"]
+        answer: "tabo"
+        why: "ta-bo ... tabo."
+      - ask: "Pagsamahin ang mga tunog: /b/ /a/ /t/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["taba", "mata", "bata"]
+        answer: "bata"
+        why: "ba-ta ... bata."
+      - ask: "Pagsamahin ang mga tunog: /b/ /u/ /s/. Ano ang salita?"
+        level: easy
+        choices: ["ubo", "bus", "basa"]
+        answer: "bus"
+        why: "b-u-s ... bus."
+      - ask: "Pagsamahin ang mga tunog: /m/ /a/ /b/ /u/ /t/ /i/. Ano ang salita?"
+        level: hard
+        choices: ["buti", "mata", "mabuti"]
+        answer: "mabuti"
+        why: "ma-bu-ti ... mabuti."
+      - ask: "Pagsamahin ang mga tunog: /t/ /u/ /m/ /a/ /b/ /a/. Ano ang salita?"
+        level: hard
+        choices: ["taba", "tuba", "tumaba"]
+        answer: "tumaba"
+        why: "tu-ma-ba ... tumaba."
+      - ask: "Ang salita ay **buto**. Palitan ng /a/ ang tunog na /u/. Ano ang bagong salita?"
+        level: hard
+        choices: ["buo", "bata", "bato"]
+        answer: "bato"
+        why: "/b/ /a/ /t/ /o/ ... bato."
+      - ask: "Ang salita ay **mata**. Palitan ng /b/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["bata", "basa", "mesa"]
+        answer: "bata"
+        why: "/b/ /a/ /t/ /a/ ... bata."
+      - ask: "Ang salita ay **tubo**. Palitan ng /k/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["kubo", "kuko", "tuko"]
+        answer: "kubo"
+        why: "/k/ /u/ /b/ /o/ ... kubo."
+  - name: "Basahin ang pangungusap"
+    questions:
+      - ask: "Alin ang may salitang **tuta**?"
+        level: easy
+        choices: ["Tuta ito.", "Bato ito.", "Si Tito."]
+        answer: "Tuta ito."
+        why: "Hanapin ang tu-ta."
+      - ask: "Aling pangalan ang **Tuti**?"
+        level: easy
+        choices: ["Tita", "Tito", "Tuti"]
+        answer: "Tuti"
+        why: "Tu-ti ... Tuti. Tingnan ang lahat ng letra."
+      - ask: "Ilang salita ang nasa pangungusap? \"Si Tuti ba ito?\""
+        level: easy
+        choices: ["4", "3", "5"]
+        answer: "4"
+        why: "Si ... Tuti ... ba ... ito. Apat na salita."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Si Tito ay ___.\""
+        level: easy
+        choices: ["butas", "ubo", "bata"]
+        answer: "bata"
+        why: "Si Tito ay bata."
+      - ask: "Basahin: \"Basa si Tito.\" Sino ang basa?"
+        level: easy
+        choices: ["si Tuti", "si Mimi", "si Tito"]
+        answer: "si Tito"
+        why: "Sabi sa pangungusap: basa si Tito."
+      - ask: "Basahin: \"Sa bus si Tita.\" Nasaan si Tita?"
+        level: hard
+        choices: ["sa butas", "sa bus", "sa mesa"]
+        answer: "sa bus"
+        why: "Sabi sa pangungusap: sa bus."
+      - ask: "Basahin: \"May butas ang tabo.\" Ano ang may butas?"
+        level: hard
+        choices: ["ang tabo", "ang tubo", "ang bota"]
+        answer: "ang tabo"
+        why: "ta-bo ... tabo. Sabi sa pangungusap: may butas ang tabo."
+      - ask: "Basahin: \"Tumaba si Mimi. Umubo si Tuti.\" Sino ang umubo?"
+        level: hard
+        choices: ["si Tito", "si Mimi", "si Tuti"]
+        answer: "si Tuti"
+        why: "Sabi sa pangungusap: umubo si Tuti."
+      - ask: "Basahin: \"Mata ito. Buto ito.\" Alin sa dalawa ang ginagamit sa pagtingin?"
+        level: hard
+        choices: ["mata", "pareho", "buto"]
+        answer: "mata"
+        why: "Mata ang ginagamit natin sa pagtingin."
+      - ask: "Basahin: \"Isa ang tuta. Tatlo ang bibe.\" Alin ang mas marami?"
+        level: hard
+        choices: ["ang bibe", "pareho lang", "ang tuta"]
+        answer: "ang bibe"
+        why: "Mas marami ang tatlo kaysa isa."
+  - name: "Ang munting aklat"
+    questions:
+      - ask: "Ano si Tuti?"
+        level: easy
+        choices: ["tuta", "pusa", "bibe"]
+        answer: "tuta"
+        why: "Sabi sa aklat: \"Tuta ito. Si Tuti ito.\""
+      - ask: "Sino ang may tuta?"
+        level: easy
+        choices: ["si Abe", "si Omi", "si Tito"]
+        answer: "si Tito"
+        why: "Si Tito ang kasama ni Tuti sa aklat."
+      - ask: "Ano si Mimi?"
+        level: easy
+        choices: ["pusa", "tuta", "bata"]
+        answer: "pusa"
+        why: "Pusa si Mimi. Tingnan ang larawan."
+      - ask: "Nasaan si Tuti nang makita siya ni Tito?"
+        level: easy
+        choices: ["sa bubong ng bahay", "sa loob ng bus", "sa ilalim ng mesa"]
+        answer: "sa ilalim ng mesa"
+        why: "Nasa ilalim ng mesa si Tuti sa larawan."
+      - ask: "Ano ang ibinigay ni Tito kay Tuti?"
+        level: easy
+        choices: ["laruang buto", "tabo", "bola"]
+        answer: "laruang buto"
+        why: "Sabi ni Tito, \"Buto ito, Tuti!\""
+      - ask: "Bakit sinabi ni Tito, \"Tuti? Tuti?\""
+        level: hard
+        choices: ["Hinahanap niya si Tuti", "Pinaliliguan niya si Tuti", "Pinatutulog niya si Tuti"]
+        answer: "Hinahanap niya si Tuti"
+        why: "Hindi niya makita si Tuti, kaya tinawag niya ito."
+      - ask: "Ano ang nangyari **bago** nakita ni Tito si Tuti?"
+        level: hard
+        choices: ["Binigyan niya ng buto si Tuti", "Umuwi siya mula sa paaralan", "Nakita niya si Mimi"]
+        answer: "Nakita niya si Mimi"
+        why: "Akala niya ay si Tuti, pero si Mimi pala."
+      - ask: "Ano ang naramdaman ni Tito nang hindi niya makita si Tuti?"
+        level: hard
+        choices: ["malungkot", "inaantok", "galit"]
+        answer: "malungkot"
+        why: "Malungkot ang mukha niya sa larawan."
+      - ask: "Ano ang ibig sabihin ng \"Aba!\" sa aklat?"
+        level: hard
+        choices: ["Nagalit si Tito kay Tuti", "Nagulat at natuwa si Tito", "Gutom na si Tito"]
+        answer: "Nagulat at natuwa si Tito"
+        why: "Nahanap niya si Tuti, kaya nagulat siya at natuwa."
+      - ask: "Ano kaya ang gagawin ni Tuti pagkatapos ng \"Buto ito, Tuti!\"?"
+        level: hard
+        choices: ["Paglalaruan niya ang buto", "Sasakay siya sa bus", "Babasahin niya ang aklat"]
+        answer: "Paglalaruan niya ang buto"
+        why: "Laruan ng tuta ang buto, kaya paglalaruan niya ito."

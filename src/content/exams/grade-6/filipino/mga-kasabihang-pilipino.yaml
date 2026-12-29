@@ -1,0 +1,112 @@
+plan: mga-kasabihang-pilipino
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Suriin ang kahulugan"
+    questions:
+      - ask: "Ano ang ipinahihiwatig ng \"Kapag may isinuksok, may madudukot\"?"
+        level: easy
+        choices: ["Ingatan ang bulsa kapag nasa mataong lugar", "Ilagay sa ayos ang mga gamit sa bahay", "Mag-ipon para may magamit sa oras ng pangangailangan"]
+        answer: "Mag-ipon para may magamit sa oras ng pangangailangan"
+        why: "Larawan ng pag-iipon ang pagsusuksok, at larawan ng paggamit ng ipon ang pagdukot."
+      - ask: "Ano ang kasabihan?"
+        level: easy
+        choices: ["maikling pahayag na may aral o obserbasyon sa buhay", "balitang isinulat para sa pahayagan", "mahabang kuwento tungkol sa mga bayani"]
+        answer: "maikling pahayag na may aral o obserbasyon sa buhay"
+        why: "Maikli ang kasabihan, at nagpapasa ito ng aral o obserbasyon sa buhay."
+      - ask: "Ano ang ipinahihiwatig ng \"Aanhin pa ang damo kung patay na ang kabayo\"?"
+        level: easy
+        choices: ["Walang silbi ang tulong na huli na", "Magtanim ng maraming damo", "Mahirap mag-alaga ng kabayo"]
+        answer: "Walang silbi ang tulong na huli na"
+        why: "Ang damo ay larawan ng tulong. Kapag huli na, hindi na ito mapakikinabangan."
+      - ask: "Ano ang inilalarawan ng \"maikling kumot\" sa \"Habang maikli ang kumot, matutong mamaluktot\"?"
+        level: easy
+        choices: ["maliit na katawan", "malamig na panahon", "kakulangan sa buhay"]
+        answer: "kakulangan sa buhay"
+        why: "Hindi sapat ang maikling kumot. Larawan ito ng kakulangan, gaya ng kaunting pera."
+      - ask: "Ano ang ipinahihiwatig ng \"Daig ng maagap ang masipag\"?"
+        level: easy
+        choices: ["Mas mabuting gumawa nang mag-isa", "Hindi kailangan ang kasipagan", "May bentahe ang kumikilos nang maaga"]
+        answer: "May bentahe ang kumikilos nang maaga"
+        why: "Ang maagap ay kumikilos nang maaga, kaya nauuna siya."
+      - ask: "\"Kung ano ang bukambibig, siyang laman ng dibdib.\" Ang *bukambibig* ay ang madalas sabihin. Ano ang ipinahihiwatig ng kasabihan?"
+        level: hard
+        choices: ["Dapat itago ang lahat ng nararamdaman", "Ang madalas sabihin ng tao ay siyang nasa damdamin niya", "Masakit ang dibdib kapag masyadong nagsasalita"]
+        answer: "Ang madalas sabihin ng tao ay siyang nasa damdamin niya"
+        why: "Ang *laman ng dibdib* ay larawan ng damdamin. Lumalabas ito sa mga salita."
+      - ask: "\"Ang bayaning nasugatan, nag-iibayo ang tapang.\" Ang *nag-iibayo* ay lalong lumalakas. Ano ang ipinahihiwatig nito?"
+        level: hard
+        choices: ["Dapat saktan ang sarili para maging matapang", "Lalong nagsisikap ang matatag na tao pagkatapos mabigo", "Mga sundalo lang ang matapang"]
+        answer: "Lalong nagsisikap ang matatag na tao pagkatapos mabigo"
+        why: "Larawan ng kabiguan o pagsubok ang sugat. Lalong tumitibay ang loob ng taong matatag."
+      - ask: "Sabi ni Gio, \"Ang *Kung may tiyaga, may nilaga* ay payo lang sa mga kusinero.\" Ano ang kulang sa pagsusuri niya?"
+        level: hard
+        choices: ["Mali ang baybay ng salitang tiyaga", "Tuwirang kahulugan lang ang tiningnan niya", "Hindi niya alam ang sangkap ng nilaga"]
+        answer: "Tuwirang kahulugan lang ang tiningnan niya"
+        why: "Larawan lang ang pagluluto. Para sa lahat ang aral na may bunga ang pagtitiyaga."
+      - ask: "Aling dalawang kasabihan ang **magkalapit** ang ipinahihiwatig?"
+        level: hard
+        choices: ["\"Daig ng maagap ang masipag\" at \"Ang sakit ng kalingkingan, ramdam ng buong katawan\"", "\"Kapag may isinuksok, may madudukot\" at \"Matalino man ang matsing, napaglalalangan din\"", "\"Kung may itinanim, may aanihin\" at \"Kung may tiyaga, may nilaga\""]
+        answer: "\"Kung may itinanim, may aanihin\" at \"Kung may tiyaga, may nilaga\""
+        why: "Parehong sinasabi ng dalawa na may magandang bunga ang pagsisikap."
+      - ask: "\"Kung ano ang puno, siya ang bunga.\" Alin ang **pinakamabuting** pagsusuri dito?"
+        level: hard
+        choices: ["Tungkol lang ito sa pagtatanim ng prutas", "Madalas may katotohanan, pero may sariling kakayahan ang bawat anak", "Laging totoo, kaya hindi magbabago ang anak"]
+        answer: "Madalas may katotohanan, pero may sariling kakayahan ang bawat anak"
+        why: "Nakukuha natin ang ilang bagay sa magulang, pero may sarili tayong isip at kakayahan."
+  - name: "Gamitin sa sitwasyon"
+    questions:
+      - ask: "Nagpadalos-dalos si Ben sa pagtakbo pababa ng hagdan, kaya nadapa siya at nasaktan. Aling kasabihan ang babagay?"
+        level: easy
+        choices: ["Kapag may isinuksok, may madudukot", "Kung may itinanim, may aanihin", "Ang lumalakad nang matulin, kung matinik ay malalim"]
+        answer: "Ang lumalakad nang matulin, kung matinik ay malalim"
+        why: "Babala ito laban sa padalos-dalos na kilos."
+      - ask: "Nagtapos si Ana at bumalik sa baryo para pasalamatan ang mga guro niya. Aling kasabihan ang sinusunod niya?"
+        level: easy
+        choices: ["Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan", "Aanhin pa ang damo kung patay na ang kabayo", "Daig ng maagap ang masipag"]
+        answer: "Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan"
+        why: "Kinilala ni Ana ang pinagmulan niya at ang mga tumulong sa kaniya."
+      - ask: "Kulang ang pera ng pamilya ngayong buwan, kaya simpleng ulam muna ang niluluto nila. Aling kasabihan ang babagay?"
+        level: easy
+        choices: ["Aanhin pa ang damo kung patay na ang kabayo", "Habang maikli ang kumot, matutong mamaluktot", "Ang lumalakad nang matulin, kung matinik ay malalim"]
+        answer: "Habang maikli ang kumot, matutong mamaluktot"
+        why: "Pinagkakasya muna nila kung ano ang mayroon."
+      - ask: "Araw-araw na nagsanay si Mila, at natuto siyang lumangoy. Aling kasabihan ang babagay?"
+        level: easy
+        choices: ["Kung may itinanim, may aanihin", "Aanhin pa ang damo kung patay na ang kabayo", "Habang maikli ang kumot, matutong mamaluktot"]
+        answer: "Kung may itinanim, may aanihin"
+        why: "Ang pagsasanay ang itinanim niya, at ang natutuhan niya ang ani."
+      - ask: "Maagang pumila si Kuya Dan, kaya nauna siyang nakabili ng tiket. Aling kasabihan ang babagay?"
+        level: easy
+        choices: ["Habang maikli ang kumot, matutong mamaluktot", "Kapag may isinuksok, may madudukot", "Daig ng maagap ang masipag"]
+        answer: "Daig ng maagap ang masipag"
+        why: "Maagap si Kuya Dan, kaya nauna siya."
+      - ask: "Humingi ng payong si Sita noong umuulan. Dinala ito ng kaibigan niya nang basa na siya at nakauwi na. Aling kasabihan ang babagay?"
+        level: hard
+        choices: ["Aanhin pa ang damo kung patay na ang kabayo", "Kung may tiyaga, may nilaga", "Kapag may isinuksok, may madudukot"]
+        answer: "Aanhin pa ang damo kung patay na ang kabayo"
+        why: "Dumating ang tulong, pero huli na."
+      - ask: "Magaling si Dado sa ahedres, kaya hindi na siya nag-iingat. Natalo siya ng isang baguhang may magandang plano. Aling kasabihan ang babagay?"
+        level: hard
+        choices: ["Matalino man ang matsing, napaglalalangan din", "Ang sakit ng kalingkingan, ramdam ng buong katawan", "Habang maikli ang kumot, matutong mamaluktot"]
+        answer: "Matalino man ang matsing, napaglalalangan din"
+        why: "Kahit ang magaling ay puwedeng malamangan, kaya mabuting maging mapagpakumbaba."
+      - ask: "Nawalan ng bahay ang isang pamilya dahil sa sunog. Nalungkot at nag-ambagan ang buong barangay. Aling kasabihan ang babagay?"
+        level: hard
+        choices: ["Matalino man ang matsing, napaglalalangan din", "Daig ng maagap ang masipag", "Ang sakit ng kalingkingan, ramdam ng buong katawan"]
+        answer: "Ang sakit ng kalingkingan, ramdam ng buong katawan"
+        why: "Ang hirap ng isang pamilya ay naramdaman ng buong barangay."
+      - ask: "Dalawang araw nang hindi kumakain ang isang bata. Bakit **hindi** angkop na sabihin lang sa kaniya, \"Habang maikli ang kumot, matutong mamaluktot\"?"
+        level: hard
+        choices: ["Tungkol lang sa pagtulog ang kasabihan", "Para lang sa matatanda ang mga kasabihan", "Kailangan niya agad ng pagkain at tulong, hindi payong magtiis"]
+        answer: "Kailangan niya agad ng pagkain at tulong, hindi payong magtiis"
+        why: "Sinusuri rin natin kung kailan angkop ang kasabihan. Tulong ang kailangan niya ngayon."
+      - ask: "Nag-ipon si Leo buong taon. Nang magkasakit ang aso niya, may pambayad siya sa beterinaryo. Alin ang **ipinahihiwatig** ng kasabihang babagay rito?"
+        level: hard
+        choices: ["Huwag magmadali para hindi masaktan", "Magagamit sa oras ng pangangailangan ang inipon", "Magpasalamat sa mga tumulong noon"]
+        answer: "Magagamit sa oras ng pangangailangan ang inipon"
+        why: "Babagay ang \"Kapag may isinuksok, may madudukot\", na tungkol sa pag-iipon."

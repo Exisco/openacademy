@@ -1,0 +1,162 @@
+plan: measure-and-draw-angles
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Read the protractor"
+    questions:
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 40
+          ```
+        level: easy
+        choices: ["140°", "50°", "40°"]
+        answer: "40°"
+        why: "Start at the 0 on the right, in the inner row. The line points at 40."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 120
+          ```
+        level: easy
+        choices: ["130°", "120°", "60°"]
+        answer: "120°"
+        why: "Start at the 0 on the right. In the inner row, the line points at 120."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 70 left
+          ```
+        level: easy
+        choices: ["70°", "110°", "80°"]
+        answer: "70°"
+        why: "This angle opens from the left, so start at the 0 on the left. In the outer row, the line points at 70."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 90
+          ```
+        level: easy
+        choices: ["100°", "80°", "90°"]
+        answer: "90°"
+        why: "The line points straight up, at 90. It is a right angle."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 150
+          ```
+        level: easy
+        choices: ["30°", "150°", "160°"]
+        answer: "150°"
+        why: "Start at the 0 on the right. In the inner row, the line points at 150."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 65
+          ```
+        level: hard
+        choices: ["65°", "115°", "75°"]
+        answer: "65°"
+        why: "The line is halfway between 60 and 70 in the inner row, so it is 65°."
+      - ask: |
+          How large is this angle? 
+
+          ```picture
+          protractor 125 left
+          ```
+        level: hard
+        choices: ["135°", "55°", "125°"]
+        answer: "125°"
+        why: "Start at the 0 on the left. In the outer row, the line is halfway between 120 and 130."
+      - ask: |
+          Lito says that this angle is 130°. What went wrong? 
+
+          ```picture
+          protractor 50
+          ```
+        level: hard
+        choices: ["He read the wrong row of numbers", "He put the center mark in the wrong place", "The angle is too small to measure"]
+        answer: "He read the wrong row of numbers"
+        why: "The angle is smaller than a right angle. In the row that starts at 0 on the right, the line points at 50."
+      - ask: |
+          What are the size and the kind of this angle? 
+
+          ```picture
+          protractor 35 left
+          ```
+        level: hard
+        choices: ["145°, obtuse", "35°, acute", "35°, obtuse"]
+        answer: "35°, acute"
+        why: "From the 0 on the left, the line is at 35. That is less than 90, so the angle is acute."
+      - ask: |
+          What are the size and the kind of this angle? 
+
+          ```picture
+          protractor 105
+          ```
+        level: hard
+        choices: ["75°, acute", "105°, acute", "105°, obtuse"]
+        answer: "105°, obtuse"
+        why: "From the 0 on the right, the line is at 105. That is more than 90, so the angle is obtuse."
+  - name: "Measure and draw with care"
+    questions:
+      - ask: "Where do you put the center mark of the protractor?"
+        level: easy
+        choices: ["on the middle of one line", "on the point where the two lines meet", "on the far end of one line"]
+        answer: "on the point where the two lines meet"
+        why: "The center mark goes on the point of the angle."
+      - ask: "From which number do you start to count?"
+        level: easy
+        choices: ["0", "90", "180"]
+        answer: "0"
+        why: "Start at the 0 on your line, and count up in that row."
+      - ask: "What do you draw **first** when you draw an angle?"
+        level: easy
+        choices: ["the second line", "one straight line", "the dot for the size"]
+        answer: "one straight line"
+        why: "You need one line first, so that you can put the protractor on it."
+      - ask: "Which tool measures how wide an angle opens?"
+        level: easy
+        choices: ["a weighing scale", "a protractor", "a ruler"]
+        answer: "a protractor"
+        why: "A protractor measures angles in degrees."
+      - ask: "You want to draw an angle of 75°. Where do you make the dot?"
+        level: easy
+        choices: ["at 75, counting from the 0 on your line", "at 75, counting from the 180 on your line", "at 90, because it is in the middle"]
+        answer: "at 75, counting from the 0 on your line"
+        why: "Start at the 0 on your line, and count up to 75 in the same row."
+      - ask: "Mara wants an angle of 110°. Her drawing is smaller than the corner of a sheet of paper. What did she most likely do?"
+        level: hard
+        choices: ["She pressed too hard with her pencil", "She used the wrong row of numbers", "She drew her lines too long"]
+        answer: "She used the wrong row of numbers"
+        why: "110° must be wider than a right angle. In the other row, 110 is where 70° should be."
+      - ask: "An angle is 85°. Nena makes both lines twice as long. How large is the angle now?"
+        level: hard
+        choices: ["170°", "95°", "85°"]
+        answer: "85°"
+        why: "Longer lines don't open the angle any wider. It is still 85°."
+      - ask: "One line points at 20. The other line points at 90 in the same row. How large is the angle?"
+        level: hard
+        choices: ["70°", "110°", "90°"]
+        answer: "70°"
+        why: "The angle goes from 20 to 90. 90 − 20 = 70, so it is 70°."
+      - ask: "An angle is wider than a right angle. The line points at 35 in one row and at 145 in the other row. How large is the angle?"
+        level: hard
+        choices: ["145°", "35°", "180°"]
+        answer: "145°"
+        why: "Wider than a right angle means more than 90, so it is 145°."
+      - ask: "You drew a line and put the protractor on it. What do you do next, to draw an angle of 40°?"
+        level: hard
+        choices: ["Make a dot at 40, then join it to the point", "Write 40° and stop", "Join the two ends of the line"]
+        answer: "Make a dot at 40, then join it to the point"
+        why: "The dot shows where the second line must go. Then you join it to the point."

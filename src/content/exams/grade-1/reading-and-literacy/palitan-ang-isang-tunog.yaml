@@ -1,0 +1,112 @@
+plan: palitan-ang-isang-tunog
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Palitan ang unang tunog"
+    questions:
+      - ask: "Ang salita ay **gabi**. Palitan ng /s/ ang unang tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["sabi", "sago", "labi"]
+        answer: "sabi"
+        why: "/s/ ang ilagay sa unahan: **s**a-bi ... sabi."
+      - ask: "Ang salita ay **tama**. Palitan ng /k/ ang unang tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["lama", "kami", "kama"]
+        answer: "kama"
+        why: "/k/ ang ilagay sa unahan: **k**a-ma ... kama."
+      - ask: "Ang salita ay **kahon**. Palitan ng /d/ ang unang tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["dahil", "dahon", "kahoy"]
+        answer: "dahon"
+        why: "/d/ ang ilagay sa unahan: **d**a-hon ... dahon."
+      - ask: "Ang salita ay **gulay**. Palitan ng /t/ ang unang tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["tulay", "tunay", "kulay"]
+        answer: "tulay"
+        why: "/t/ ang ilagay sa unahan: **t**u-lay ... tulay."
+      - ask: "Ang salita ay **buto**. Palitan ng /l/ ang unang tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["luto", "lupa", "buko"]
+        answer: "luto"
+        why: "/l/ ang ilagay sa unahan: **l**u-to ... luto."
+      - ask: "Ang **talon** ay naging **balon**. Anong tunog ang ipinalit sa /t/?"
+        level: hard
+        choices: ["/n/", "/l/", "/b/"]
+        answer: "/b/"
+        why: "**t**a-lon, **b**a-lon. Ang /t/ ay naging /b/."
+      - ask: "Aling pares ang magkaiba lang sa **unang tunog**?"
+        level: hard
+        choices: ["dila at pila", "pila at pili", "dila at dala"]
+        answer: "dila at pila"
+        why: "**d**ila, **p**ila. Pareho ang iba pang tunog."
+      - ask: "Ang salita ay **sipon**. Palitan ng /h/ ang unang tunog. Ano ang tinutukoy ng bagong salita?"
+        level: hard
+        choices: ["isang prutas", "isang sakit", "isang pagkaing-dagat"]
+        answer: "isang pagkaing-dagat"
+        why: "**h**i-pon ... hipon. Nakatira ito sa tubig, at kinakain ito ng marami."
+      - ask: "Ang salita ay **paso**. Palitan ng /b/ ang unang tunog. Ano ang tinutukoy ng bagong salita?"
+        level: hard
+        choices: ["taniman ng halaman", "gamit sa pag-inom", "gamit sa pagsulat"]
+        answer: "gamit sa pag-inom"
+        why: "**b**a-so ... baso. Dito tayo umiinom."
+      - ask: "Aling salita ang mabubuo mula sa **sapa** kapag **unang tunog lang** ang pinalitan?"
+        level: hard
+        choices: ["sama", "mapa", "sipa"]
+        answer: "mapa"
+        why: "**s**apa, **m**apa. Sa *sama* at *sipa*, ibang tunog ang nagbago."
+  - name: "Palitan ang tunog sa gitna o sa dulo"
+    questions:
+      - ask: "Ang salita ay **aso**. Palitan ng /m/ ang tunog na /s/. Ano ang bagong salita?"
+        level: easy
+        choices: ["amo", "ama", "ako"]
+        answer: "amo"
+        why: "/m/ ang ilagay sa gitna: a-**m**o ... amo."
+      - ask: "Ang salita ay **pusa**. Palitan ng /a/ ang tunog na /u/. Ano ang bagong salita?"
+        level: easy
+        choices: ["puso", "pisa", "pasa"]
+        answer: "pasa"
+        why: "/a/ ang kapalit ng /u/: p**a**-sa ... pasa."
+      - ask: "Ang salita ay **kubo**. Palitan ng /k/ ang tunog na /b/. Ano ang bagong salita?"
+        level: easy
+        choices: ["kuto", "buko", "kuko"]
+        answer: "kuko"
+        why: "/k/ ang kapalit ng /b/: ku-**k**o ... kuko."
+      - ask: "Ang salita ay **mani**. Palitan ng /o/ ang huling tunog. Ano ang bagong salita?"
+        level: easy
+        choices: ["mano", "maya", "mana"]
+        answer: "mano"
+        why: "/o/ ang ilagay sa dulo: ma-n**o** ... mano."
+      - ask: "Ang salita ay **ubo**. Palitan ng /s/ ang tunog na /b/. Ano ang bagong salita?"
+        level: easy
+        choices: ["uso", "aso", "ube"]
+        answer: "uso"
+        why: "/s/ ang ilagay sa gitna: u-**s**o ... uso."
+      - ask: "Ang salita ay **tasa**. Palitan ng /b/ ang unang tunog. Palitan naman ng /o/ ang huling tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["basa", "baso", "tao"]
+        answer: "baso"
+        why: "Una, **b**asa. Saka bas**o**. Dalawang tunog ang pinalitan."
+      - ask: "Ang salita ay **bato**. Palitan ng /o/ ang tunog na /a/. Palitan naman ng /a/ ang huling tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["bata", "bota", "boto"]
+        answer: "bota"
+        why: "Una, b**o**to. Saka bot**a**. Isinusuot ang bota sa paa."
+      - ask: "Ang **luma** ay naging **lima**. Ano ang nagbago?"
+        level: hard
+        choices: ["Ang /l/ ay naging /m/", "Ang /u/ ay naging /i/", "Ang /a/ ay naging /u/"]
+        answer: "Ang /u/ ay naging /i/"
+        why: "l**u**ma, l**i**ma. Pareho ang iba pang tunog."
+      - ask: "Aling pares ang magkaiba lang sa **huling tunog**?"
+        level: hard
+        choices: ["ulan at ulap", "ulap at alat", "ulan at ilan"]
+        answer: "ulan at ulap"
+        why: "ula**n**, ula**p**. Sa *ulan* at *ilan*, unang tunog ang iba."
+      - ask: "Ang salita ay **sili**. Palitan ng /a/ ang huling tunog. Kailan natin ginagamit ang bagong salita?"
+        level: hard
+        choices: ["kapag marami ang tinutukoy", "kapag maanghang ang pagkain", "kapag sarili ang tinutukoy"]
+        answer: "kapag marami ang tinutukoy"
+        why: "si-l**a** ... sila. Sinasabi natin ang *sila* kapag higit sa isa ang tinutukoy."

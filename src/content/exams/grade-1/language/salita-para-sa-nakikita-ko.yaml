@@ -1,0 +1,117 @@
+plan: salita-para-sa-nakikita-ko
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Hanapin ang tamang salita"
+    questions:
+      - ask: |
+          ```picture
+          words egg
+          ```
+
+          Ano ang **ngalan** nito?
+        level: easy
+        choices: ["kumakain", "itlog", "bilog"]
+        answer: "itlog"
+        why: "Itlog ang tawag dito."
+      - ask: "Alin ang ngalan ng **tao**?"
+        level: easy
+        choices: ["guro", "bahay", "lapis"]
+        answer: "guro"
+        why: "Tao ang guro. Bagay ang lapis, at lugar ang bahay."
+      - ask: "Alin ang ngalan ng **lugar**?"
+        level: easy
+        choices: ["pusa", "paaralan", "tatay"]
+        answer: "paaralan"
+        why: "Pumupunta tayo sa paaralan. Lugar ito."
+      - ask: "Alin ang salitang **kilos**?"
+        level: easy
+        choices: ["tumatakbo", "mabigat", "sapatos"]
+        answer: "tumatakbo"
+        why: "Ginagawa natin ang tumakbo."
+      - ask: "Alin ang nagsasabi ng **katangian**?"
+        level: easy
+        choices: ["umaakyat", "mangga", "matamis"]
+        answer: "matamis"
+        why: "Sinasabi ng matamis kung ano ang lasa."
+      - ask: "Alin ang **hindi** ngalan ng hayop?"
+        level: hard
+        choices: ["ibon", "lumilipad", "kalabaw"]
+        answer: "lumilipad"
+        why: "Kilos ang lumilipad. Hayop ang ibon at kalabaw."
+      - ask: "Aling pangkat ang puro salitang **kilos**?"
+        level: hard
+        choices: ["nagluluto, naliligo, umaawit", "sabon, naliligo, tubig", "nagluluto, kaldero, mainit"]
+        answer: "nagluluto, naliligo, umaawit"
+        why: "Ginagawa ang lahat ng nasa pangkat na iyon."
+      - ask: "Aling pangkat ang puro **katangian**?"
+        level: hard
+        choices: ["malamig, yelo, tumutulo", "malamig, mahaba, berde", "ahas, mahaba, gumagapang"]
+        answer: "malamig, mahaba, berde"
+        why: "Sinasabi ng tatlong salita ang hitsura o pakiramdam."
+      - ask: "\"Natutulog ang puting pusa sa silya.\" Aling salita ang **katangian**?"
+        level: hard
+        choices: ["pusa", "puti", "natutulog"]
+        answer: "puti"
+        why: "Sinasabi ng puti ang kulay ng pusa."
+      - ask: "\"Bumibili si Nanay ng isda sa palengke.\" Aling salita ang ngalan ng **lugar**?"
+        level: hard
+        choices: ["palengke", "isda", "Nanay"]
+        answer: "palengke"
+        why: "Sa palengke bumibili si Nanay. Lugar ito."
+  - name: "Gamitin sa pangungusap"
+    questions:
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Ang aso ay ___.\" Sabihin ang ginagawa nito."
+        level: easy
+        choices: ["bahay", "malaki", "tumatahol"]
+        answer: "tumatahol"
+        why: "Tumatahol ang ginagawa ng aso."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Ang yelo ay ___.\" Sabihin ang pakiramdam nito."
+        level: easy
+        choices: ["baso", "natutunaw", "malamig"]
+        answer: "malamig"
+        why: "Malamig ang yelo kapag hinawakan."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Sumusulat ako gamit ang ___.\""
+        level: easy
+        choices: ["kutsara", "lapis", "unan"]
+        answer: "lapis"
+        why: "Lapis ang gamit sa pagsusulat."
+      - ask: "Tinanong ni Tita, \"**Sino** ang kumakanta?\" Alin ang sagot?"
+        level: easy
+        choices: ["Maganda.", "Si Lola.", "Sa simbahan."]
+        answer: "Si Lola."
+        why: "Tao ang hinahanap ng *sino*."
+      - ask: "Tinanong ni Kuya, \"**Ano ang ginagawa** mo?\" Alin ang sagot?"
+        level: easy
+        choices: ["Papel.", "Dilaw.", "Gumuguhit."]
+        answer: "Gumuguhit."
+        why: "Kilos ang hinahanap ng tanong."
+      - ask: "Alin ang nagsasabi ng **ngalan, kilos at katangian**?"
+        level: hard
+        choices: ["Ang maliit na bibe.", "Lumalangoy ang bibe.", "Lumalangoy ang maliit na bibe."]
+        answer: "Lumalangoy ang maliit na bibe."
+        why: "Bibe ang ngalan, lumalangoy ang kilos, at maliit ang katangian."
+      - ask: "\"Umiiyak ang bata.\" Aling salita ang puwedeng idagdag para sabihin ang **katangian** ng bata?"
+        level: hard
+        choices: ["umiiyak", "bahay", "maliit"]
+        answer: "maliit"
+        why: "Umiiyak ang **maliit** na bata. Sinasabi ng maliit ang hitsura."
+      - ask: "Kaarawan ni Ana. May cake, at kumakanta ang lahat. Alin ang pinakamagandang magsabi ng nangyari?"
+        level: hard
+        choices: ["Kumakanta ang masasayang bisita kay Ana.", "Masaya.", "Cake."]
+        answer: "Kumakanta ang masasayang bisita kay Ana."
+        why: "Kumpleto ito: may ngalan, kilos at katangian."
+      - ask: "Tinanong ni Rio, \"**Nasaan** ang bola?\" Alin ang sagot?"
+        level: hard
+        choices: ["Tumatalbog.", "Bilog.", "Sa bakuran."]
+        answer: "Sa bakuran."
+        why: "Lugar ang hinahanap ng *nasaan*."
+      - ask: "\"Mabilis tumakbo si Kiko.\" Ano ang sinasabi ng **mabilis**?"
+        level: hard
+        choices: ["kung paano siya tumakbo", "kung sino ang tumakbo", "kung saan siya tumakbo"]
+        answer: "kung paano siya tumakbo"
+        why: "Si Kiko ang sino. Sinasabi ng mabilis kung paano siya tumakbo."

@@ -1,0 +1,157 @@
+plan: hanapin-ang-magkakatugma
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Alin ang magkatugma?"
+    questions:
+      - ask: "Alin ang katugma ng **buhok**?"
+        level: easy
+        choices: ["pusa", "damit", "manok"]
+        answer: "manok"
+        why: "bu-h**ok**, ma-n**ok**. Pareho ang dulo: ok."
+      - ask: "Alin ang katugma ng **palay**?"
+        level: easy
+        choices: ["ulan", "itlog", "kamay"]
+        answer: "kamay"
+        why: "pa-l**ay**, ka-m**ay**. Pareho ang dulo: ay."
+      - ask: "Alin ang katugma ng **sitaw**?"
+        level: easy
+        choices: ["bola", "araw", "relo"]
+        answer: "araw"
+        why: "si-t**aw**, a-r**aw**. Pareho ang dulo: aw."
+      - ask: "Alin ang katugma ng **baso**?"
+        level: easy
+        choices: ["walis", "isda", "laso"]
+        answer: "laso"
+        why: "ba-**so**, la-**so**. Pareho ang dulo: so."
+      - ask: "Alin ang katugma ng **ngipin**?"
+        level: easy
+        choices: ["kanin", "sapa", "bola"]
+        answer: "kanin"
+        why: "ngi-p**in**, ka-n**in**. Pareho ang dulo: in."
+      - ask: "Alin ang **hindi** katugma ng **dahon**?"
+        level: hard
+        choices: ["damit", "kahon", "sabon"]
+        answer: "damit"
+        why: "da-h**on**, ka-h**on**, sa-b**on**. Iba ang dulo ng da-m**it**."
+      - ask: "Aling pares ang magkatugma?"
+        level: hard
+        choices: ["tulay at tulog", "suklay at suka", "suklay at tulay"]
+        answer: "suklay at tulay"
+        why: "suk-l**ay**, tu-l**ay**. Sa ibang pares, simula lang ang magkahawig."
+      - ask: "Aling tatlong salita ang magkakatugma?"
+        level: hard
+        choices: ["basa, baso, bus", "mesa, medyas, tasa", "mesa, tasa, basa"]
+        answer: "mesa, tasa, basa"
+        why: "me-**sa**, ta-**sa**, ba-**sa**. Pareho ang dulo ng tatlo."
+      - ask: "Magkatugma ba ang **sipon** at **sipa**?"
+        level: hard
+        choices: ["Hindi, dahil magkaiba ang dulo", "Oo, dahil pareho ang simula", "Oo, dahil pareho silang may **p**"]
+        answer: "Hindi, dahil magkaiba ang dulo"
+        why: "si-p**on**, si-p**a**. Dulo ang pinakikinggan sa tugma, hindi simula."
+      - ask: "Isang pantig lang ang **bag**. Aling pares ng mga salitang may **isang pantig** ang magkatugma?"
+        level: hard
+        choices: ["bus at krus", "bus at bag", "tren at krus"]
+        answer: "bus at krus"
+        why: "b**us**, kr**us**. Tig-isang palakpak sila, at pareho ang dulo."
+  - name: "Ang tugma sa dulo ng linya"
+    questions:
+      - ask: |
+          > Dala ko ang payong,
+          >
+          > basa na ang gulong.
+
+          Aling dalawang salita ang magkatugma?
+        level: easy
+        choices: ["dala at gulong", "basa at payong", "payong at gulong"]
+        answer: "payong at gulong"
+        why: "pa-y**ong**, gu-l**ong**. Pareho ang dulo: ong."
+      - ask: |
+          > May ibon sa sanga,
+          >
+          > kumakain ng bunga.
+
+          Aling dalawang salita ang magkatugma?
+        level: easy
+        choices: ["sanga at bunga", "ibon at bunga", "ibon at sanga"]
+        answer: "sanga at bunga"
+        why: "sa-**nga**, bu-**nga**. Pareho ang dulo."
+      - ask: |
+          > Naghugas si Tatay
+          >
+          > ng maruming kamay.
+
+          Aling dalawang salita ang magkatugma?
+        level: easy
+        choices: ["naghugas at Tatay", "Tatay at kamay", "naghugas at kamay"]
+        answer: "Tatay at kamay"
+        why: "Ta-t**ay**, ka-m**ay**. Pareho ang dulo: ay."
+      - ask: |
+          > Binuksan ko ang ilaw,
+          >
+          > hinigop ang sabaw.
+
+          Aling dalawang salita ang magkatugma?
+        level: easy
+        choices: ["ilaw at sabaw", "hinigop at sabaw", "hinigop at ilaw"]
+        answer: "ilaw at sabaw"
+        why: "i-l**aw**, sa-b**aw**. Pareho ang dulo: aw."
+      - ask: |
+          > Kumanta ang ibon
+          >
+          > sa ibabaw ng kahon.
+
+          Aling dalawang salita ang magkatugma?
+        level: easy
+        choices: ["kumanta at ibon", "ibon at kahon", "ibabaw at kahon"]
+        answer: "ibon at kahon"
+        why: "i-b**on**, ka-h**on**. Pareho ang dulo: on."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Maaga akong gising,
+          >
+          > kumain ako ng ___.
+        level: hard
+        choices: ["suman", "mangga", "saging"]
+        answer: "saging"
+        why: "gi-s**ing**, sa-g**ing**. Pareho ang dulo: ing."
+      - ask: |
+          Aling salita ang bubuo sa tugma?
+
+          > Nakasabit ang damit,
+          >
+          > bughaw ang ___.
+        level: hard
+        choices: ["dagat", "bulaklak", "langit"]
+        answer: "langit"
+        why: "da-m**it**, la-ng**it**. Pareho ang dulo: it."
+      - ask: |
+          Aling linya ang dapat sumunod para magkatugma?
+
+          > Matamis ang ubas,
+        level: hard
+        choices: ["malamig ang gatas.", "masarap ang kanin.", "malamig ang tubig."]
+        answer: "malamig ang gatas."
+        why: "u-b**as**, ga-t**as**. Pareho ang dulo: as."
+      - ask: "Alin ang may **magkatugmang** dulo?"
+        level: hard
+        choices: ["Bilog ang bola, / mahaba ang talong.", "Bilog ang gulong, / berde ang sitaw.", "Bilog ang gulong, / mahaba ang talong."]
+        answer: "Bilog ang gulong, / mahaba ang talong."
+        why: "gu-l**ong**, ta-l**ong**. Pareho ang dulo: ong."
+      - ask: |
+          > Lumipad ang ibon,
+          >
+          > nahulog ang dahon,
+          >
+          > natulog ang pusa.
+
+          Aling salita sa dulo ng linya ang **hindi** katugma ng dalawa?
+        level: hard
+        choices: ["ibon", "pusa", "dahon"]
+        answer: "pusa"
+        why: "i-b**on**, da-h**on**. Iba ang dulo ng pu-**sa**."
