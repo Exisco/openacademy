@@ -45,14 +45,18 @@ A is a square, B is a rhombus, C is a rectangle, D is a parallelogram, E is a ki
 
 ### 3. Write it
 
-| Shape | Parallel sides | Equal sides | Right angles |
-| --- | --- | --- | --- |
-| **Parallelogram** | 2 pairs | opposite sides | not needed |
-| **Rectangle** | 2 pairs | opposite sides | 4 |
-| **Rhombus** | 2 pairs | all 4 | not needed |
-| **Square** | 2 pairs | all 4 | 4 |
-| **Trapezoid** | only 1 pair | not needed | not needed |
-| **Kite** | not needed | 2 pairs, side by side | not needed |
+| Shape | Parallel sides | Equal sides |
+| --- | --- | --- |
+| **Parallelogram** | 2 pairs | 2 pairs, across |
+| **Rectangle** | 2 pairs | 2 pairs, across |
+| **Rhombus** | 2 pairs | all 4 |
+| **Square** | 2 pairs | all 4 |
+| **Trapezoid** | only 1 pair | any |
+| **Kite** | any | 2 pairs, touching |
+
+*Any* means that the shape does not need it to have that name.
+
+**Now check the corners.** Rectangles and squares always have 4 right angles. The other shapes don't need any.
 
 **One shape can fit more than one name.** Rectangles, rhombuses and squares all have two pairs of parallel sides, so they are special parallelograms. A square is also a special rectangle and a special rhombus. When you name a shape, use the name that tells the most.
 

@@ -22,12 +22,12 @@ Leave a glass of ice water on the table. After a while, the ice is gone and the 
 
 **Four changes of state**
 
-| Change | From | To | Heat | Example |
-| --- | --- | --- | --- | --- |
-| **Melting** | solid | liquid | taken in | ice becomes water |
-| **Evaporation** | liquid | gas | taken in | wet clothes dry |
-| **Condensation** | gas | liquid | given off | drops form on a cold glass |
-| **Freezing** | liquid | solid | given off | water becomes ice |
+| Change | From and to | Heat | Example |
+| --- | --- | --- | --- |
+| **Melting** | solid → liquid | taken in | ice becomes water |
+| **Evaporation** | liquid → gas | taken in | wet clothes dry |
+| **Condensation** | gas → liquid | given off | drops form on a cold glass |
+| **Freezing** | liquid → solid | given off | water becomes ice |
 
 **Heat decides the direction.** When matter takes in enough heat, its particles move more freely. When it gives off heat, its particles slow down and stay closer together.
 
