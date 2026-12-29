@@ -71,7 +71,7 @@ async function answer({ id, checker, unit, prompt, schema, refused }) {
   let reply;
   while (!reply) {
     try {
-      reply = await askChecker({ checker, prompt, schema });
+      reply = await askChecker({ unit, checker, prompt, schema });
     } catch (error) {
       if (asked[name]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
     }

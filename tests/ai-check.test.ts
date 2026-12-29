@@ -113,8 +113,25 @@ describe('AI check', () => {
       writeFileSync(join(place, 'reply.json'), JSON.stringify({ structured_output: { quote: 'Write to ana@\u200bexample.com' } }));
       writeFileSync(join(place, 'claude'), `#!/bin/sh\ncat > /dev/null\ncat '${place}/reply.json'\n`, { mode: 0o755 });
       vi.stubEnv('PATH', `${place}:${process.env.PATH}`);
-      expect(await askChecker({ checker: 'facts', prompt: 'Read this.', schema: {} })).toEqual({ quote: 'Write to ana@example.com' });
+      expect(await askChecker({ unit: 'x', checker: 'facts', prompt: 'Read this.', schema: {} })).toEqual({ quote: 'Write to ana@example.com' });
     } finally {
+      vi.unstubAllEnvs();
+      rmSync(place, { recursive: true, force: true });
+    }
+  });
+  it('says in the log which question took how long', async () => {
+    const place = mkdtempSync(join(tmpdir(), 'claude-'));
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      vi.stubEnv('PATH', `${place}:${process.env.PATH}`);
+      for (const [time, words] of [[20_000, '20 seconds'], [720_000, '12 minutes']] as const) {
+        writeFileSync(join(place, 'reply.json'), JSON.stringify({ structured_output: {}, duration_ms: time, num_turns: 1, total_cost_usd: 1 }));
+        writeFileSync(join(place, 'claude'), `#!/bin/sh\ncat > /dev/null\ncat '${place}/reply.json'\n`, { mode: 0o755 });
+        await askChecker({ unit: 'x', checker: 'facts', prompt: 'Read this.', schema: {} });
+        expect(log).toHaveBeenLastCalledWith(expect.stringContaining(`x: facts: Claude took ${words} and`));
+      }
+    } finally {
+      log.mockRestore();
       vi.unstubAllEnvs();
       rmSync(place, { recursive: true, force: true });
     }

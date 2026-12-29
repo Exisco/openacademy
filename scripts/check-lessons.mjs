@@ -86,7 +86,7 @@ async function ask(unit, task, use) {
   }
   for (let attempt = 1; ; attempt++) {
     try {
-      const answer = await askChecker(task);
+      const answer = await askChecker({ ...task, unit: unit.id });
       const result = use(answer);
       writeFileSync(file, JSON.stringify(answer, null, 2));
       console.log(`${unit.id}: ${task.checker} done`);

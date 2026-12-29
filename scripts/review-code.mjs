@@ -19,7 +19,7 @@ import { askClaude } from './claude.mjs';
 import { image, locked } from './container.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
 import { onlyText } from './quiet.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fixedTitle, fixesSchema, fixPrompt, isLessonWork, joinSame, lastSeen, linesIn, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePrompt, sameSchema, searchNotes, sinceNote, stillPrompt, stillSchema, unsettled, verdict, whichStill } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fitting, fixedTitle, fixesSchema, fixPrompt, isLessonWork, joinSame, lastSeen, linesIn, matchFixes, mayMerge, mergesByItself, minor, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePrompt, sameSchema, searchNotes, sinceNote, stillPrompt, stillSchema, unsettled, verdict, whichStill } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -27,6 +27,8 @@ const fixes = `${folder}/fixes.bundle`;
 const rounds = 3;
 /** Tries to get the checks green again after a round of fixes. The checks stop at the first that fails, so a second one may show only then. */
 const repairs = 3;
+/** With less time left than this, in milliseconds, no repair starts, because the checks have to run again after it. */
+const repairTime = 20 * 60_000;
 /** What a push adds to a pull request is searched only once, unless it has more lines than this. */
 const bigPush = 200;
 const bot = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
@@ -65,7 +67,8 @@ async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = 
 async function review(range, paths, nits, notes = ['']) {
   const target = paths ? `${range} -- ${paths.join(' ')}` : range;
   const rules = fileAt('origin/main', 'REVIEW.md');
-  const search = (note) => ask({
+  const search = (note, i) => ask({
+    name: `Search ${i + 1}`,
     prompt: `/code-review high${nits ? ' --include-nits' : ''} --max-findings all ${target}`,
     append: [rules && `These are this repository's own rules for a code review. Follow them, and pass them on to every agent that you start for the review.\n\n${rules}`, note].filter(Boolean).join('\n\n'),
     tools: 'Read,Grep,Glob,Bash,Agent,Skill',
@@ -83,13 +86,23 @@ async function review(range, paths, nits, notes = ['']) {
   if (failed) throw failed.reason;
   const found = lists.flatMap((l) => l.value);
   console.log(`Searches: ${lists.map((l) => l.value.length).join(' + ')} found`);
-  if (notes.length === 1 || found.length < 2) return found;
-  return joinSame(found, (await ask({ prompt: samePrompt(found), schema: sameSchema })).groups);
+  return notes.length === 1 || found.length < 2 ? found : grouped(found);
 }
-/** Those of the last review's open problems that the pull request still has. */
+/** Makes one problem of those that were found twice. If that gets no answer, they all stay as they are. */
+async function grouped(found) {
+  try {
+    return joinSame(found, (await ask({ name: 'Same problems', prompt: samePrompt(found), schema: sameSchema })).groups);
+  } catch (error) {
+    console.log(`Not grouped: ${error.message}`);
+    return found;
+  }
+}
+/** Known problems and new ones. A search may have found a known one again. */
+const together = async (known, found) => (known.length && found.length ? grouped([...known, ...found]) : [...known, ...found]);
+/** Those of the problems, left open or fixed before, that the pull request still has. */
 async function stillOpen(problems) {
   if (!problems.length) return [];
-  return ask({ prompt: stillPrompt(problems), schema: stillSchema, tools: 'Read,Grep,Glob', allow: ['Read', 'Grep', 'Glob'], cwd: process.cwd() }, ({ results }) => whichStill(problems, results));
+  return ask({ name: 'What is still there', prompt: stillPrompt(problems), schema: stillSchema, tools: 'Read,Grep,Glob', allow: ['Read', 'Grep', 'Glob'], cwd: process.cwd() }, ({ results }) => whichStill(problems, results));
 }
 /**
  * Where this review starts. That is the last commit that a review read to the end, with what main got since merged into it, so that a merge
@@ -106,9 +119,9 @@ function startOf(base, commit) {
 async function attend(base) {
   const paths = changedSince(base).map((c) => c.path);
   const text = diff(base, '--', ...codeIn(paths), ':!package-lock.json');
-  return ask({ prompt: attentionPrompt(process.env.TITLE ?? '', process.env.BODY ?? '', paths, text.slice(0, 400_000)), schema: attentionSchema });
+  return ask({ name: 'What needs a person', prompt: attentionPrompt(process.env.TITLE ?? '', process.env.BODY ?? '', paths, text.slice(0, 400_000)), schema: attentionSchema });
 }
-const edit = (prompt, schema, use, again) => ask({ prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30 }, use, again);
+const edit = (name, prompt, schema, use, again) => ask({ name, prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30 }, use, again);
 /** Throws away everything since the last commit. */
 function undo() {
   git('reset', '--hard');
@@ -151,6 +164,8 @@ function failedChecks(base) {
 }
 
 const withoutTest = (todo) => ({ file: 'tests/browser', line: 1, severity: 'Important', summary: 'This adds a new feature, and no test uses it in a real browser.', failure_scenario: todo });
+/** `attend` looks for this one afresh each time. */
+const isUntested = (f) => f.summary === withoutTest('').summary;
 
 async function run() {
   onlyText();
@@ -169,12 +184,12 @@ async function run() {
   const outcome = { fixed: [], disputed: [], open: [], person: [], ...(again && { since: seen.commit }) };
   const person = [];
   /** The problems to fix. Small ones that weren't asked for may come up anyway, and are only listed in the report. */
-  const look = async (range, paths, small, notes) => {
-    const all = await review(range, paths, small, notes);
+  const settle = (all, small) => {
     if (small) return all;
     outcome.disputed.push(...onlyListed(all));
     return all.filter((f) => !minor(f));
   };
+  const look = async (range, paths, small, notes) => settle(await review(range, paths, small, notes), small);
   /** Problems that aren't settled yet. Whatever is in here at the end is left open. */
   let found = [];
   try {
@@ -184,11 +199,12 @@ async function run() {
     const read = codeIn(fresh.map((c) => c.path));
     const notes = !again ? searchNotes : linesIn(fresh) > bigPush ? searchNotes.map((note) => `${sinceNote}\n\n${note}`) : [sinceNote];
     console.log(again ? `Reads what is new since ${seen.commit}: ${read.length} files, ${linesIn(fresh)} lines` : 'Reads the whole pull request');
-    const old = again ? stillOpen(seen.open.filter((f) => f.summary !== withoutTest('').summary)) : [];
+    // Also after the branch was rewritten, when all of it is read again.
+    const old = stillOpen((seen.open ?? []).filter((f) => !isUntested(f)));
     // Its failure is dealt with below, too.
-    Promise.resolve(old).catch(() => {});
+    old.catch(() => {});
     if (read.length) found = await look(`${start}..HEAD`, read.length < fresh.length ? read : undefined, true, notes);
-    found = [...await old, ...found];
+    found = await together(await old, found);
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
@@ -200,18 +216,23 @@ async function run() {
       found = found.filter((f) => !outOfReach(f.file));
       if (round === rounds || !found.length) break;
       const before = git('rev-parse', 'HEAD');
-      const judged = await edit(fixPrompt(found), fixesSchema, ({ results }) => matchFixes(found, results), undo);
+      const judged = await edit('Fixes', fixPrompt(found), fixesSchema, ({ results }) => matchFixes(found, results), undo);
       let dropped = stage();
-      let from = before;
+      let repaired = false;
       if (git('diff', '--cached', '--name-only')) {
         let failed = failedChecks(base);
-        for (let repair = 1; failed && repair <= repairs; repair++) {
+        for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > repairTime; repair++) {
           console.log(failed.output);
-          await edit(repairPrompt(failed.output), repairSchema);
-          // The repair may have taken a fix out again, so all that this run read is reviewed once more.
-          from = start;
-          dropped = stage() || dropped;
-          failed = failedChecks(base);
+          try {
+            await edit('Repair', repairPrompt(failed.output), repairSchema);
+            repaired = true;
+            dropped = stage() || dropped;
+            failed = failedChecks(base);
+          } catch (error) {
+            // The check that failed before is still the reason why the fixes can't be kept, so the report names it.
+            console.error(error);
+            break;
+          }
         }
         if (failed) {
           console.log(failed.output);
@@ -229,7 +250,16 @@ async function run() {
       outcome.disputed.push(...judged.filter((f) => !f.fixed && !f.needsPerson));
       found = [];
       if (!committed) break;
-      found = await look(`${from}..HEAD`, undefined, from === start);
+      // Small problems count only until the first fixes are done. After that they are only listed.
+      const small = repaired && round === 1;
+      // The repair may have taken a fix out again, so all that this run read is reviewed once more.
+      found = await look(`${repaired ? start : before}..HEAD`, undefined, small);
+      if (repaired) {
+        // A problem from an earlier review may be in code that this run didn't read, so each one is looked at by itself too.
+        const back = await stillOpen(outcome.fixed.filter((f) => !isUntested(f)));
+        outcome.fixed = outcome.fixed.filter((f) => !back.includes(f));
+        found = await together(settle(back.map(({ fixed, needsPerson, note, ...f }) => f), small), found);
+      }
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
@@ -331,10 +361,11 @@ async function publish() {
     }
   }
   const merging = event === 'APPROVE' && !noChecks && mergingIsOn();
-  // GitHub refuses a review longer than 65,536 characters.
-  let body = readFileSync(`${folder}/report.md`, 'utf8').slice(0, 60_000);
+  let body = fitting(readFileSync(`${folder}/report.md`, 'utf8'));
+  // Right under the title, because the end of a long report may be cut off inside a part that is folded up.
+  const noted = (text, note) => text.replace('\n', `\n\n${note}\n`);
   if (!merging) body = body.replace(mergesByItself, noChecks ? 'Nothing is left to fix, but a person must start the checks and merge this.' : 'Merging by itself is turned off, so this waits for a person to merge it.');
-  if (noChecks) body += '\nGitHub did not start the checks for the fixes. Start **Actions > Checks** by hand, on the branch of this pull request and with its number.\n';
+  if (noChecks) body = noted(body, 'GitHub did not start the checks for the fixes. Start **Actions > Checks** by hand, on the branch of this pull request and with its number.');
   const post = (as, text) => patiently(() => github('POST', `pulls/${number}/reviews`, { commit_id: sha, event: as, body: text }));
   try {
     await post(event, body);
@@ -342,7 +373,7 @@ async function publish() {
     if (event !== 'APPROVE') throw error;
     event = 'COMMENT';
     body = body.replace(mergesByItself, 'Nothing is left to fix.');
-    await post(event, `${body}\nGitHub refused the approval, so this waits for a person to merge it. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.\n`);
+    await post(event, noted(body, 'GitHub refused the approval, so this waits for a person to merge it. To allow it, turn on **Allow GitHub Actions to create and approve pull requests** in the repository settings, under **Actions > General**.'));
   }
   if (event !== 'REQUEST_CHANGES') dismissOld('CHANGES_REQUESTED', 'A later code review found nothing left to fix.');
   // A comment doesn't replace an earlier approval, which would go on showing on the pull request.

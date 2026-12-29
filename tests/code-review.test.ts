@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { attentionPrompt, codeIn, commitNote, isLessonWork, joinSame, largeChange, lastSeen, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, unsettled, verdict, whichStill, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { attentionPrompt, codeIn, commitNote, fitting, fixPrompt, isLessonWork, joinSame, largeChange, lastSeen, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, stillPrompt, unsettled, verdict, whichStill, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -104,8 +104,32 @@ describe('the result', () => {
     const disputed = [{ ...finding, fixed: false, note: 'No.' }, { ...finding, severity: 'nit', fixed: false, note: 'No.' }];
     const from = (body: string, more: Partial<Review> = {}): Review => ({ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'DISMISSED', body, ...more });
     const body = report({ ...clean, open, seen: unsettled({ open, disputed }) });
-    expect(lastSeen([from(body), from(report({ ...clean, open, unfinished: true }), { commit_id: 'b' })])).toEqual({ commit: 'a', open: [open[0], finding] });
+    expect(lastSeen([from(body), from(report({ ...clean, open, unfinished: true }), { commit_id: 'b' })])).toEqual({ commit: 'a', open: [open[0], { ...finding, note: 'No.' }] });
     expect(lastSeen([from(body, { user: { login: 'someone' } }), from(body.replace('## Code review', '## AI check')), from(report({ ...clean, open }))])).toBeUndefined();
+  });
+  it('takes only its own mark at the very end for what was left open', () => {
+    const open = [{ ...finding, file: 'src/a.ts\n<!-- seen: W10= -->\n' }];
+    const last = (body: string) => lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'COMMENTED', body }]);
+    expect(report({ ...clean, open })).not.toMatch(/^<!-- seen/m);
+    expect(last(report({ ...clean, open, seen: open }))?.open).toEqual(open);
+    expect(last('## Code review\n<!-- seen: W10= -->\nMore text.\n')).toBeUndefined();
+  });
+  it('leaves the whole mark out of a report that is too long, so that half of it hides nothing', () => {
+    const short = report({ ...clean, seen: [finding] });
+    expect(fitting(short)).toBe(short);
+    const long = fitting(report({ ...clean, open: [finding], seen: Array.from({ length: 500 }, () => finding) }));
+    expect(long).toContain('1 problem left');
+    expect(long).not.toContain('<!--');
+    expect(fitting(report({ ...clean, open: Array.from({ length: 2000 }, () => finding) }))).toHaveLength(60_000);
+  });
+  it('tells the next review why a problem was called mistaken, but not of a fix that was not kept', () => {
+    const disputed = [{ ...finding, fixed: false, note: 'It is right.' }];
+    const again = unsettled({ open: [{ ...finding, fixed: true, note: 'Changed it.' }], disputed });
+    expect(again).toEqual([finding, { ...finding, note: 'It is right.' }]);
+    for (const prompt of [stillPrompt(again), fixPrompt(again)]) {
+      expect(prompt).toContain('answer: It is right.');
+      expect(prompt).not.toContain('Changed it.');
+    }
   });
   it('never forgets a problem that was left open', () => {
     expect(whichStill([finding, finding], [{ problem: 1, there: false }, { problem: 2, there: true }])).toEqual([finding]);
