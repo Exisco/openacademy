@@ -126,7 +126,16 @@ describe('the result', () => {
     expect(last(report({ ...clean, open, seen: open }))?.open).toEqual(open);
     expect(last('## Code review\n<!-- seen: W10= -->\nMore text.\n')).toBeUndefined();
   });
-  it('leaves the whole mark out of a report that is too long, so that half of it hides nothing', () => {
+  it('shortens the text of a long report, and keeps what the next review has to look at', () => {
+    const open = Array.from({ length: 25 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(100) }));
+    const long = report({ ...clean, open, seen: open });
+    expect(long.length).toBeGreaterThan(60_000);
+    const body = fitting(long);
+    expect(body).toHaveLength(60_000);
+    expect(body).toContain('25 problems left');
+    expect(lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }])).toEqual({ commit: 'a', open });
+  });
+  it('leaves out a mark that is too long by itself, so that half of it hides nothing', () => {
     const short = report({ ...clean, seen: [finding] });
     expect(fitting(short)).toBe(short);
     const long = fitting(report({ ...clean, open: [finding], seen: Array.from({ length: 500 }, () => finding) }));

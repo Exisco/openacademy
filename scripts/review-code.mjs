@@ -190,6 +190,8 @@ async function run() {
   const look = async (range, paths, small, notes) => settle(await review(range, paths, small, notes), small);
   /** Problems that aren't settled yet. Whatever is in here at the end is left open. */
   let found = [];
+  /** The last commit that was read to the end. */
+  let readTo;
   try {
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
@@ -206,7 +208,7 @@ async function run() {
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
-    outcome.searched = true;
+    readTo = original;
 
     for (let round = 1; found.length; round++) {
       console.log(`Round ${round}: ${found.length} to fix\n${found.map((f) => `- ${f.severity} ${f.file}:${f.line} ${f.summary}`).join('\n')}`);
@@ -258,6 +260,7 @@ async function run() {
         outcome.fixed = outcome.fixed.filter((f) => !back.includes(f));
         found = await together(settle(back.map(({ fixed, needsPerson, note, ...f }) => f), small), found);
       }
+      readTo = git('rev-parse', 'HEAD');
     }
     // Asked again, because the fixes are part of the change now.
     if (git('rev-parse', 'HEAD') !== original) {
@@ -278,7 +281,7 @@ async function run() {
   }
   outcome.open.push(...found);
   // The next review starts from here, unless this one left fixes that nobody read.
-  if (outcome.searched && (!outcome.unfinished || git('rev-parse', 'HEAD') === original)) outcome.seen = unsettled(outcome);
+  if (git('rev-parse', 'HEAD') === readTo) outcome.seen = unsettled(outcome);
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {

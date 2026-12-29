@@ -223,8 +223,6 @@ export interface Outcome {
   person: string[];
   /** The commit that the last review read, if this one read only what is new since then. */
   since?: string;
-  /** The search for problems came to its end, whatever became of the fixes. */
-  searched?: boolean;
   /** What the next review has to look at again. Nothing if it must read the whole pull request. */
   seen?: Finding[];
 }
@@ -233,8 +231,13 @@ export const unsettled = ({ open, disputed }: Pick<Outcome, 'open' | 'disputed'>
   .map(({ file, line, severity, summary, failure_scenario, fixed, note }) => ({ file, line, severity, summary, failure_scenario, ...(note && !fixed && { note }) }));
 /** Only at the very end, where `report` puts it, so that nothing in the text passes for it. */
 const seenMark = /\n<!-- seen: ([A-Za-z0-9+/=]+) -->\s*$/;
-/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. Half a mark would hide what comes after it, so a long report loses all of it, and the next review starts from an earlier one. */
-export const fitting = (body: string) => (body.length > 60_000 ? body.replace(seenMark, '\n').slice(0, 60_000) : body);
+/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. A long report loses the end of its text and keeps the mark, because the next review needs that. A mark that leaves too little room for the text goes as a whole, since half of it is of no use, and the next review then starts from an earlier one. */
+export function fitting(body: string): string {
+  if (body.length <= 60_000) return body;
+  const mark = seenMark.exec(body)?.[0] ?? '';
+  const text = body.slice(0, body.length - mark.length);
+  return mark.length > 55_000 ? text.slice(0, 60_000) : text.slice(0, 60_000 - mark.length) + mark;
+}
 /** The last commit that a review read to the end, and what it left open. GitHub names the commit, so nothing in the text can change it. */
 export function lastSeen(reviews: Review[]): { commit: string; open: Finding[] } | undefined {
   const last = reviews.findLast((r) => r.user?.login === 'github-actions[bot]' && r.body.startsWith(reportTitle) && seenMark.test(r.body));
