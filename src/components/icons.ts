@@ -5,6 +5,8 @@ export const icons = {
   'search': { viewBox: '0 0 24 24', body: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>' },
   'check': { viewBox: '0 0 24 24', body: '<path d="M20 6 9 17l-5-5"/>' },
   'speaker': { viewBox: '0 0 24 24', body: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/>' },
+  'voice': { viewBox: '0 0 24 24', body: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3.200A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/>' },
+  'music': { viewBox: '0 0 24 24', body: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
   'play': { viewBox: '0 0 24 24', body: '<path d="M6 4v16l14-8z"/>' },
   'stop': { viewBox: '0 0 24 24', body: '<path d="M6 6h12v12H6z"/>' },
   'x': { viewBox: '0 0 24 24', body: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>' },

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { addReviewer, approve, latestApproval, pathOf, questions, readForm, readReviewers, type Reviewer } from '../src/review/approvals';
+import { addReviewer, approve, inGame, latestApproval, pathOf, questions, readForm, readReviewers, type Reviewer } from '../src/review/approvals';
 import { planOf } from '../src/review/ai-check';
 
 const template = parse(readFileSync('.github/ISSUE_TEMPLATE/2-review.yml', 'utf8')) as { body: { id?: string; attributes: { label?: string; options?: string[] } }[] };
@@ -271,6 +271,18 @@ console.log(JSON.stringify(out));
     say('/fix', 21, 7);
     run();
     expect(labels()).toEqual(['mistake', 'fix it']);
+  });
+
+  it('knows the choice for a game in the form for a mistake', () => {
+    const { body } = parse(readFileSync('.github/ISSUE_TEMPLATE/1-mistake.yml', 'utf8')) as { body: { attributes: { label?: string; options?: string[] } }[] };
+    expect(body.find((f) => f.attributes.label === inGame.question)!.attributes.options).toContain(inGame.answer);
+  });
+
+  it.each([['Make It Squeak!', inGame.answer], ['Make It Squeak! (/games/washing-the-dishes/)', 'Somewhere else']])('asks a person to look at a report about a game: %s, %s', (game, where) => {
+    send(`### Which lesson?\n\n${game}\n\n### Where is the mistake?\n\n${where}`);
+    setState((s) => { s.issue.labels = [{ name: 'mistake' }]; });
+    expect(run()).toBe('#1: about a game');
+    expect(labels()).toEqual(['mistake', 'needs a look']);
   });
 
   it('tells the teacher who wrote the lesson once, unless they report it themselves', () => {

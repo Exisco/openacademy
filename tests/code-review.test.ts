@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { attentionPrompt, codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { attentionPrompt, codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -13,6 +13,10 @@ describe('which files the code review reads', () => {
   it('leaves lessons, recordings, videos and posts alone, but not the code that makes them', () => {
     const code = ['src/lessons/scenes.ts', 'scripts/full/kit.js', 'scripts/thumbnail/look.css', 'scripts/posts/kit.mjs', 'README.md'];
     expect(codeIn(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3', 'src/curriculum/catalogue.ts', 'scripts/full/talas-snack.js', 'scripts/posts/ang-bibe-ni-abe.md', 'scripts/video-dates.json', ...code])).toEqual(code);
+  });
+  it('has a new game played in a browser, but not a new lesson', () => {
+    expect(needsBrowser(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3'])).toBe(false);
+    for (const path of ['src/content/games/new-game.yaml', 'public/voice/games/1.mp3', 'src/games/engine/play.ts']) expect(needsBrowser([path]), path).toBe(true);
   });
   it('starts the workflow for the same files', () => {
     const { paths } = parse(readFileSync('.github/workflows/code-review.yml', 'utf8')).on.pull_request as { paths: string[] };
@@ -27,6 +31,7 @@ describe('which files the code review reads', () => {
   it('names the workflows that GitHub does not start for the fixes', () => {
     expect(notStarted(['src/pages/about.astro', 'src/content/contributors/mulat.yaml'])).toEqual([]);
     expect(notStarted(['scripts/full/kit.js', 'src/content/exams/grade-1/mathematics/count-to-100.yaml'])).toEqual(['AI lesson check', 'Lesson video']);
+    for (const path of ['src/content/games/new-game.yaml', 'src/games/voice.ts', 'src/games/format.ts', 'scripts/game-voice.mjs', 'scripts/record-voice.mjs']) expect(notStarted([path]), path).toEqual(['Game voice']);
     expect(report({ ...clean, person: ['Lessons'], notStarted: ['Lesson video'] })).toContain('did not start **Lesson video**');
   });
 });
@@ -35,7 +40,7 @@ describe('what a person must merge', () => {
   it('lets small changes to pages, looks, tests and documents through', () => {
     expect(personReasons(['src/pages/about.astro', 'src/components/Icon.astro', 'src/styles/global.css', 'tests/site/build.test.ts', 'tests/browser/lesson.spec.ts', 'docs/DESIGN.md', 'src/lessons/scenes.ts'].map((path) => ({ path, lines: 10 })), owner)).toEqual([]);
   });
-  it.each(['src/api/auth.ts', 'src/teachers/x.ts', 'src/usage/count.ts', 'src/review/reviewers.yaml', 'src/review/approvals.ts', 'src/review/corrections.ts', 'src/submit/issue.ts', 'src/exams/device-memory.ts', 'src/pages/teachers.astro', 'scripts/writers.mjs', 'src/components/SiteFooter.astro', 'src/pages/submit-lesson/index.astro', 'src/pages/exams/[id].astro', 'tests/code-review.test.ts', 'tests/ai-check.test.ts', 'tests/outside.test.ts', 'migrations/0008_new.sql', '.github/workflows/checks.yml', 'wrangler.jsonc', 'public/_headers', 'package.json', 'package-lock.json', 'LICENSE-LESSONS', 'src/pages/fil/privacy.astro', 'src/pages/what-we-count.astro', 'REVIEW.md', 'scripts/review-code.mjs', 'scripts/check-lessons-apart.mjs', 'scripts/check-outside.mjs', 'scripts/container.mjs', 'scripts/quiet.mjs', 'src/review/code-review.ts', 'src/review/outside.ts', 'scripts/facebook.mjs', 'scripts/full/kit.js', 'src/content/lessons/grade-1/mathematics/count-to-100.md', 'src/curriculum/catalogue.ts'])('waits for a person when %s changes', (path) => {
+  it.each(['src/api/auth.ts', 'src/teachers/x.ts', 'src/usage/count.ts', 'src/review/reviewers.yaml', 'src/review/approvals.ts', 'src/review/corrections.ts', 'src/submit/issue.ts', 'src/exams/device-memory.ts', 'src/pages/teachers.astro', 'scripts/writers.mjs', 'src/components/SiteFooter.astro', 'src/pages/submit-lesson/index.astro', 'src/pages/exams/[id].astro', 'tests/code-review.test.ts', 'tests/ai-check.test.ts', 'tests/outside.test.ts', 'migrations/0008_new.sql', '.github/workflows/checks.yml', 'wrangler.jsonc', 'public/_headers', 'package.json', 'package-lock.json', 'LICENSE-LESSONS', 'src/pages/fil/privacy.astro', 'src/pages/what-we-count.astro', 'REVIEW.md', 'scripts/review-code.mjs', 'scripts/check-lessons-apart.mjs', 'scripts/check-outside.mjs', 'scripts/container.mjs', 'scripts/quiet.mjs', 'src/review/code-review.ts', 'src/review/outside.ts', 'scripts/facebook.mjs', 'scripts/record-voice.mjs', 'scripts/game-voice.mjs', 'scripts/full/kit.js', 'src/content/lessons/grade-1/mathematics/count-to-100.md', 'src/curriculum/catalogue.ts'])('waits for a person when %s changes', (path) => {
     expect(personReasons([...small, { path, lines: 1 }], owner)).toHaveLength(1);
   });
   it('waits for a person when a picture or a font changes, because the AI can\'t read it', () => {

@@ -1,5 +1,5 @@
 /**
- * Finds lessons and mixed exams for the words someone typed. It runs on the reader's device, so what
+ * Finds lessons, mixed exams and games for the words someone typed. It runs on the reader's device, so what
  * they look for is never sent anywhere. "Grade 2" and "Term 1" choose a grade and a term. Every other
  * word is looked up, and a word found nowhere is taken as a misspelling.
  */
@@ -10,8 +10,9 @@ export interface Item {
   /** The language of the title and the description, for screen readers. */
   language: string;
   about?: string;
-  /** 0 for Kindergarten. */
-  grade: number;
+  /** 0 for Kindergarten. A game has ages instead, in `gradeName`, and the `grades` that they fit. */
+  grade?: number;
+  grades?: number[];
   gradeName: string;
   /** Missing for our own topics, which belong to no term. */
   term?: number;
@@ -21,6 +22,7 @@ export interface Item {
   exam?: string;
   /** Set when this is an exam that mixes several lessons. */
   isExam?: true;
+  isGame?: true;
   /** Set when the lesson or its exam is ready for a teacher's review. /review-lessons/ lists these. */
   toReview?: true;
   /** Where words are looked up, from what matters most to least. */
@@ -83,7 +85,7 @@ export function searchIn(items: Item[]) {
     const wanted = [...new Set(useful.length || grade || term ? useful : typed)];
     if (!wanted.length && !grade && !term) return { items: [], close: false };
 
-    const here = all.filter(({ item }) => (!grade || item.grade === grade) && (!term || item.term === term));
+    const here = all.filter(({ item }) => (!grade || item.grade === grade || item.grades?.includes(grade)) && (!term || item.term === term));
     const scores = here.map(() => ({ words: 0, points: 0 }));
     for (const word of wanted) {
       const test = all.some(({ fields }) => fields.some((field) => field.some((w) => fit(word, w)))) ? fit : nearly;

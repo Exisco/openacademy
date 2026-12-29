@@ -15,12 +15,14 @@ const published = [
 ];
 export const isLessonWork = (path: string) => published.some((p) => p.test(path));
 export const codeIn = (paths: string[]) => paths.filter((path) => !isLessonWork(path));
+/** Whether a change has to be tried in a browser. Every game is played there from start to end, so a new one counts too. */
+export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonWork(path) || /^(src\/content|public\/voice)\/games\//.test(path));
 
 /** Chosen by the owner on 28 December 2026: these changes always wait for a person. */
 const personRules: [reason: string, path: RegExp][] = [
   ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors)\/|firestore\.rules$|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|reviews|submissions|results|writers)\.mjs$|tests\/rules\/)/],
   ['The database', /^(migrations\/|scripts\/(database|test-undo)\.mjs$)/],
-  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|firebase\.json$|public\/_|\.env|\.npmrc$)/],
+  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|firebase\.json$|public\/_|\.env|\.npmrc$|scripts\/(record|game)-voice\.mjs$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
   ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count)\.astro$|src\/components\/SiteFooter\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$)/],
   ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|check-lessons-apart|check-outside|claude|container|github|quiet)\.mjs$|src\/review\/(code-review|ai-check|outside)\.ts$|tests\/(code-review|ai-check|outside)\.test\.ts$)/],
@@ -53,6 +55,7 @@ export const readNumstat = (out: string): Changed[] => out.split('\0').filter(Bo
 const otherWorkflows: [name: string, path: RegExp][] = [
   ['AI lesson check', /^src\/content\/(lessons|exams|kindergarten)\//],
   ['Lesson video', /^scripts\/(full|short|thumbnail)\//],
+  ['Game voice', /^(src\/content\/games\/|src\/games\/(voice|format)\.ts$|scripts\/(game|record)-voice\.mjs$)/],
 ];
 export const notStarted = (paths: string[]) => otherWorkflows.filter(([, rule]) => paths.some((path) => rule.test(path))).map(([name]) => name);
 

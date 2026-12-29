@@ -1,6 +1,7 @@
-/** The real contributors, joined to the published lessons and exams. */
+/** The real contributors, joined to the published lessons, exams and games. */
 import { getCollection } from 'astro:content';
 import { examUrl, getExams } from '../exams/library';
+import { gameUrl, getGames } from '../games/library';
 import { getPictureBooks } from '../kindergarten/library';
 import { getLessons, lessonUrl } from '../lessons/library';
 import { profilesFrom, type Contributor, type Work } from './credits';
@@ -20,5 +21,8 @@ export async function getProfiles() {
   const exams = (await getExams()).map((exam): Work => ({
     kind: 'exam', lesson: exam.lesson?.id, title: exam.title, language: exam.language, level: exam.level, subject: exam.subject, href: examUrl(exam.id), credits: exam.facts,
   }));
-  return profilesFrom([...books, ...lessons, ...exams], await getContributors());
+  const games = (await getGames()).map(({ id, facts }): Work => ({
+    kind: 'game', title: facts.title, language: 'en', ages: facts.ages, subject: 'life-skills', href: gameUrl(id), credits: facts,
+  }));
+  return profilesFrom([...books, ...lessons, ...exams, ...games], await getContributors());
 }

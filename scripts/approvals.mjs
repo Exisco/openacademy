@@ -54,7 +54,7 @@ function handle(number) {
     if (!slipped) return 'closed';
     github('PATCH', `issues/${number}`, { state: 'open' });
   }
-  const { plan, wantsChanges } = readForm(issue.body ?? '');
+  const { plan, aboutGame, wantsChanges } = readForm(issue.body ?? '');
   const fix = github('GET', `pulls?state=open&head=${owner}:${branchFor(number)}`)[0];
   const done = [];
   if (fix) done.push(announce({ issue, comments, plan, fix, review: has('review') }));
@@ -65,6 +65,11 @@ function handle(number) {
     if (cleared) unlabel(issue, 'needs a look');
     if (cleared || !comments.length) label(number, cleared ? 'fix it' : 'needs a look');
     done.push(cleared ? 'cleared by a confirmed teacher' : 'waits for a go-ahead');
+  }
+  // The daily run corrects only lessons and exams, so a person answers a report about a game.
+  else if (only && !plan && aboutGame && has('mistake') && !comments.length) {
+    label(number, 'needs a look');
+    done.push('about a game');
   }
   if (!fix && tellWriter(issue, comments)) done.push('told the writer');
   if (has('review')) done.push(approve(issue, comments));

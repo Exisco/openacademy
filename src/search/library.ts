@@ -4,6 +4,7 @@ import { getLevel, siteLanguages, type SiteLanguage } from '../curriculum/levels
 import { areaIn, groupIn, scienceIdeaIn, subjectIn, termIn } from '../curriculum/names';
 import { topics } from '../curriculum/topics';
 import { examUrl, getExams } from '../exams/library';
+import { agesIn, gameUrl, getGames, gradesFor } from '../games/library';
 import { getPictureBooks } from '../kindergarten/library';
 import { getLessons, lessonUrl } from '../lessons/library';
 import type { Item } from './match';
@@ -65,5 +66,16 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
       words: [`${plan.title.en} ${plan.title.fil}`, 'kinder kindergarten preschool picture book', siteLanguages.map((each) => areaIn(each, 'kinder', plan.group)).join(' '), [plan.aim, facts.about.en, facts.about.fil, ...goals.map((goal) => goal.text)].join(' ')],
     };
   });
-  return [...books, ...found, ...mixed];
+  const games = (await getGames()).map(({ id, facts }): Item => ({
+    path: fromHome(gameUrl(id)),
+    title: facts.title,
+    language: 'en',
+    about: facts.about,
+    grades: gradesFor(facts.ages),
+    gradeName: agesIn(language, facts.ages),
+    subject: subjectIn(language, 'life-skills').name,
+    isGame: true,
+    words: [facts.title, `${facts.skill} game games play laro dula${gradesFor(facts.ages).includes(0) ? ' kinder kindergarten preschool' : ''}`, subjectWords('life-skills'), [facts.about, ...facts.learn].join(' ')],
+  }));
+  return [...books, ...found, ...mixed, ...games];
 }

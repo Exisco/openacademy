@@ -1,0 +1,15 @@
+---
+/** Something for the grown-up, which a button on the game's page opens over it. Without a script and on paper, it stands open on the page. */
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; lang?: string }
+const { id, title, lang = 'en' } = Astro.props;
+---
+<dialog class="game-note" id={id} aria-labelledby={`${id}-title`} lang={lang}>
+  <div class="game-note-inside">
+    <div class="game-note-top">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <button class="no-print" type="button" data-closes aria-label="Close" lang="en"><Icon name="x" /></button>
+    </div>
+    <slot />
+  </div>
+</dialog>

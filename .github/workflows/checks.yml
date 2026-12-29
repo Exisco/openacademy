@@ -28,7 +28,8 @@ jobs:
   check:
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # The browser check takes about 7. The rest is for days when its downloads are slow.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -46,7 +47,7 @@ jobs:
           - name: Undo
             run: npm run test:undo -- HEAD^1
           - name: Browser
-            run: npx playwright install --with-deps chromium && npx astro build && npm run test:browser
+            run: npx playwright install --with-deps chromium webkit && npx astro build && npm run test:browser
             codeOnly: true
     steps:
       - uses: actions/checkout@v7
@@ -69,7 +70,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: npm ci
-      # Lessons don't change how the site works, so they skip the browser.
+      # Lessons don't change how the site works, so they skip the browser. Games are played in it, so they don't.
       - id: scope
         if: matrix.codeOnly
         run: |

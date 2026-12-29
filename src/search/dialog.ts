@@ -5,21 +5,21 @@ import { searchIn, type Found, type Item } from './match';
 
 const words = {
   en: {
-    label: 'Search lessons', close: 'Close', exam: 'Practice exam', loading: 'Getting the lessons ready…',
+    label: 'Search lessons', close: 'Close', exam: 'Practice exam', game: 'Game', loading: 'Getting the lessons ready…',
     hint: 'Type a topic, a subject, a grade or a term. For example: shapes, or Grade 3 science.',
     none: 'Try another word, such as a topic, a subject or a grade. For example: shapes, or Grade 3 science.',
     offline: 'Connect to the internet, then type again to search.',
     found: (n: number) => (n === 1 ? '1 result' : `${n} results`), near: (n: number) => (n === 1 ? '1 close match' : `${n} close matches`),
   },
   fil: {
-    label: 'Maghanap ng aralin', close: 'Isara', exam: 'Pagsusulit', loading: 'Inihahanda ang mga aralin…',
+    label: 'Maghanap ng aralin', close: 'Isara', exam: 'Pagsusulit', game: 'Laro', loading: 'Inihahanda ang mga aralin…',
     hint: 'Mag-type ng paksa, asignatura, grade o termino. Halimbawa: shapes, o Grade 3 agham.',
     none: 'Subukan ang ibang salita, tulad ng paksa, asignatura o grade. Halimbawa: shapes, o Grade 3 agham.',
     offline: 'Kumonekta sa internet, saka mag-type ulit para maghanap.',
     found: (n: number) => `${n} resulta`, near: (n: number) => `${n} malapit na resulta`,
   },
   ceb: {
-    label: 'Pangita og leksyon', close: 'Isira', exam: 'Pasulit', loading: 'Giandam ang mga leksyon…',
+    label: 'Pangita og leksyon', close: 'Isira', exam: 'Pasulit', game: 'Dula', loading: 'Giandam ang mga leksyon…',
     hint: 'Pag-type og hilisgutan, asignatura, grade o termino. Pananglitan: shapes, o Grade 3 siyensya.',
     none: 'Sulayi ang laing pulong, sama sa hilisgutan, asignatura o grade. Pananglitan: shapes, o Grade 3 siyensya.',
     offline: 'Pagkonek sa internet, unya pag-type pag-usab aron mangita.',
@@ -53,7 +53,7 @@ document.body.append(dialog);
 
 function row(item: Item) {
   const link = make('a', { className: 'card-link', href: address(item.path), lang: item.language }, item.title);
-  const places = [item.gradeName, item.termName, item.subject, item.isExam && words.exam].filter((place) => !!place) as string[];
+  const places = [item.gradeName, item.termName, item.subject, item.isExam && words.exam, item.isGame && words.game].filter((place) => !!place) as string[];
   const li = make('li', {}, make('h2', { className: 'card-title' }, link), make('p', { className: 'search-place' }, ...places.map((place) => make('span', { className: 'flag' }, place))));
   if (item.about) li.append(make('p', { className: 'card-desc', lang: item.language }, item.about));
   if (item.exam) {

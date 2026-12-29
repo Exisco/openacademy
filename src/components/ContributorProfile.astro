@@ -1,7 +1,8 @@
 ---
-/** One contributor's page: what they wrote, what they reviewed, and what they helped improve. The AI's lists each grade, which has a page of its own. */
+/** One contributor's page: what they wrote, what they reviewed, and what they helped improve. The AI's lists each grade, which has a page of its own, and its games. */
 import { byGrade, byOneTeacher, countWorks, isoDate, longDate, type CreditedWork, type Profile } from '../contributors/credits';
 import { speak } from '../config/language';
+import { agesIn } from '../games/library';
 import { getLevel } from '../curriculum/levels';
 import { areaIn } from '../curriculum/names';
 interface Props { profile: Profile; all: string }
@@ -9,7 +10,7 @@ const { profile: { person, wrote, reviewed, helped }, all } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    exam: ', practice exam', assisted: 'Written with AI assistance. ', draftedByAi: 'Drafted by AI. ',
+    exam: ', practice exam', game: 'Game', assisted: 'Written with AI assistance. ', draftedByAi: 'Drafted by AI. ',
     drafted: 'Drafted', wrote: 'Wrote', reviewed: 'Reviewed', helped: 'Helped improve',
     all: 'All contributors',
     picture: 'Mulat, a green tarsier with big yellow eyes, an antenna, a screen on its chest and a pencil',
@@ -22,7 +23,7 @@ const words = say({
     },
   },
   fil: {
-    exam: ', pagsusulit', assisted: 'Isinulat sa tulong ng AI. ', draftedByAi: 'AI ang gumawa ng draft. ',
+    exam: ', pagsusulit', game: 'Laro', assisted: 'Isinulat sa tulong ng AI. ', draftedByAi: 'AI ang gumawa ng draft. ',
     drafted: 'Mga ginawang draft', wrote: 'Mga isinulat', reviewed: 'Mga sinuri', helped: 'Mga tinulungang mapahusay',
     all: 'Lahat ng kontribyutor',
     picture: 'Si Mulat, isang berdeng tarsier na may malalaking dilaw na mata, antena, screen sa dibdib at lapis',
@@ -35,7 +36,7 @@ const words = say({
     },
   },
   ceb: {
-    exam: ', pasulit', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
+    exam: ', pasulit', game: 'Dula', assisted: 'Gisulat sa tabang sa AI. ', draftedByAi: 'AI ang naghimo sa draft. ',
     drafted: 'Mga gihimong draft', wrote: 'Mga gisulat', reviewed: 'Mga gisusi', helped: 'Mga gitabangan nga mapaayo',
     all: 'Tanang kontribyutor',
     picture: 'Si Mulat, usa ka berde nga tarsier nga adunay dagkong dalag nga mga mata, antena, screen sa dughan ug lapis',
@@ -48,7 +49,7 @@ const words = say({
     },
   },
 });
-const place = (work: CreditedWork) => `${getLevel(work.level).name}, ${areaIn(language, work.level, work.subject)}${work.kind === 'exam' ? words.exam : ''}`;
+const place = (work: CreditedWork) => !work.level ? [words.game, work.ages && agesIn(language, work.ages)].filter(Boolean).join(' · ') : `${getLevel(work.level).name}, ${areaIn(language, work.level, work.subject)}${work.kind === 'exam' ? words.exam : ''}`;
 const aiUse = { none: '', assisted: words.assisted, drafted: words.draftedByAi };
 const sections = [
   {
@@ -89,42 +90,38 @@ const sections = [
         <h2 id={`${id}-title`} class="text-section font-semibold">{title}</h2>
         <p class="mt-1 text-small text-ink-3">{count}</p>
       </div>
-      {person.ai ? (
-        <ul class="divide-y divide-rule border-y border-rule">
-          {byGrade(rows.map((r) => r.work)).map(({ level, works }) => {
-            const toReview = works.filter((w) => !w.reviewers.length);
-            const checked = works.filter((w) => w.reviewers.length);
-            return (
-              <li class="grid gap-1 py-4 md:grid-cols-[1fr_2fr] md:gap-6">
-                <h3 class="text-title font-semibold"><a class="link inline-block py-1" href={to(`${person.href}${level.id}/`)}>{level.name}</a></h3>
-                <p class="text-small md:pt-1.5">
-                  {words.draftedByAi}
-                  {toReview.length > 0 && <>{words.toReview} {countWorks(toReview, language)}. </>}
-                  {checked.length > 0 && <>{words.checked} {countWorks(checked, language)}.</>}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <ul class="divide-y divide-rule border-y border-rule">
-          {rows.map(({ work, date, did }) => (
-            <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
-              <div>
-                <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={to(work.href)}>{work.title}</a></h3>
-                <p class="text-ui text-ink-3">{place(work)}</p>
-              </div>
+      <ul class="divide-y divide-rule border-y border-rule">
+        {person.ai && byGrade(rows.map((r) => r.work)).map(({ level, works }) => {
+          const toReview = works.filter((w) => !w.reviewers.length);
+          const checked = works.filter((w) => w.reviewers.length);
+          return (
+            <li class="grid gap-1 py-4 md:grid-cols-[1fr_2fr] md:gap-6">
+              <h3 class="text-title font-semibold"><a class="link inline-block py-1" href={to(`${person.href}${level.id}/`)}>{level.name}</a></h3>
               <p class="text-small md:pt-1.5">
-                {did ? words.did[did](longDate(date, language)) : date ? (
-                  <>{words.reviewedOn} <time datetime={isoDate(date)}>{longDate(date, language)}</time>. {work.author.ai ? words.draftedBy : words.writtenBy} <a class="link" href={to(work.author.href)}>{work.author.name}</a>.</>
-                ) : (
-                  <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? (byOneTeacher(work.author) ? words.another : words.notReviewed) : <>{words.reviewedBy} {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={to(r.person.href)}>{r.person.name}</a></>)}.</>}</>
-                )}
+                {words.draftedByAi}
+                {toReview.length > 0 && <>{words.toReview} {countWorks(toReview, language)}. </>}
+                {checked.length > 0 && <>{words.checked} {countWorks(checked, language)}.</>}
               </p>
             </li>
-          ))}
-        </ul>
-      )}
+          );
+        })}
+        {/* A game is for ages, not for a grade, so the AI's games are here too. */}
+        {rows.filter(({ work }) => !person.ai || !work.level).map(({ work, date, did }) => (
+          <li class="grid gap-1 py-4 md:grid-cols-[1fr_1fr] md:gap-6">
+            <div>
+              <h3 class="text-title font-semibold" lang={work.language}><a class="link inline-block py-1" href={to(work.href)}>{work.title}</a></h3>
+              <p class="text-ui text-ink-3">{place(work)}</p>
+            </div>
+            <p class="text-small md:pt-1.5">
+              {did ? words.did[did](longDate(date, language)) : date ? (
+                <>{words.reviewedOn} <time datetime={isoDate(date)}>{longDate(date, language)}</time>. {work.author.ai ? words.draftedBy : words.writtenBy} <a class="link" href={to(work.author.href)}>{work.author.name}</a>.</>
+              ) : (
+                <>{aiUse[work.credits.aiUse]}{work.reviewers.length === 0 ? (byOneTeacher(work.author) ? words.another : words.notReviewed) : <>{words.reviewedBy} {work.reviewers.map((r, i) => <>{i > 0 && ', '}<a class="link" href={to(r.person.href)}>{r.person.name}</a></>)}.</>}</>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 ))}

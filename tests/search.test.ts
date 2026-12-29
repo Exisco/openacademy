@@ -27,6 +27,10 @@ describe('search', () => {
     expect(titles('math term 1 grade 3')).toEqual(['Area with tiles']);
     expect(titles('grade 9')).toEqual([]);
   });
+  it('finds a game in every grade that it fits', () => {
+    const game = item('Squeak', 0, 'Life Skills', 'Wash a plate.', { grade: undefined, grades: [2, 3, 4], isGame: true });
+    expect(['grade 1 plate', 'grade 2 plate', 'grade 4 plate', 'plate'].map((query) => searchIn([game])(query).items.length)).toEqual([0, 1, 1, 1]);
+  });
   it('finds subjects by their Filipino names, and ignores accents', () => {
     expect(titles('agham')).toEqual(['Roots and shoots']);
     expect(titles('salita')).toEqual(['Mga pantig']);
