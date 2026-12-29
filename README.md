@@ -226,6 +226,8 @@ Every mathematics lesson goes from real things to a drawing to numbers. DepEd's 
 | `row 5 3` | A row of 5 shaded and 3 white boxes |
 | `bar 18 ? = 52` | One bar with its parts, and the whole under it. Write `?` for the number to find |
 | `compare Ana 45 Ben 28 = ?` | Two bars from the same starting line, and the difference |
+| `shapes rhombus kite` | One shape, or several with letters. The names are in `src/lessons/pictures.ts` |
+| `protractor 60` | A protractor on an angle that opens from the right, so the child reads the inner numbers. With `protractor 60 left`, it opens from the left and the child reads the outer ones |
 
 Use our own stories and drawings, never those of a textbook, and name no method or brand on the page.
 
