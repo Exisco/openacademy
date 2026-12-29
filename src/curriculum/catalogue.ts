@@ -284,7 +284,7 @@ export const plannedLessons: PlannedLesson[] = [
   story(5, 'the-happy-prince-1', 'The Happy Prince 1: The swallow stays', 'Follow the first part of a story by Oscar Wilde, and compare the prince and the swallow.'),
   story(5, 'the-happy-prince-2', 'The Happy Prince 2: The two best things', 'Follow the last part of a story by Oscar Wilde, and explain what it says is precious.'),
   kuwento(6, 'noli-ang-pag-uwi-ni-ibarra', 'Noli Me Tangere: Ang pag-uwi ni Ibarra', 'See a dinner scene by José Rizal from more than one side, and connect it to its time.'),
-  kuwento(6, 'noli-si-sisa-at-ang-mga-anak', 'Noli Me Tangere: Si Sisa at ang kanyang mga anak', 'Explain what Sisa and her sons face in scenes by José Rizal, and connect it to their time.'),
+  kuwento(6, 'noli-si-sisa-at-ang-mga-anak', 'Noli Me Tangere: Si Sisa at ang kaniyang mga anak', 'Explain what Sisa and her sons face in scenes by José Rizal, and connect it to their time.'),
   kuwento(6, 'noli-ang-guro-ng-bayan', 'Noli Me Tangere: Ang guro ng bayan', 'See schooling through the eyes of a town teacher in a scene by José Rizal, and compare it with today.'),
   kuwento(6, 'fili-sa-bapor-tabo', 'El Filibusterismo: Sa Bapor Tabo', 'Explain what the upper and lower decks of a ship say about society in a scene by José Rizal.'),
   kuwento(6, 'fili-ang-klase-sa-pisika', 'El Filibusterismo: Ang klase sa pisika', 'See a classroom scene by José Rizal from the side of the student and of the teacher.'),

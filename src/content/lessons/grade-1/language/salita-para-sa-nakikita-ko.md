@@ -26,7 +26,7 @@ count ball 1
 
 Ano ito? **Bola**! Ano ang ginagawa nito kapag inihagis? **Tumatalbog**! Ano ang hugis nito? **Bilog**!
 
-May tatlong uri ng salita tayo ngayon.
+Tatlong uri ng salita ang pag-aaralan natin ngayon.
 
 **1. Ngalan**
 
@@ -45,7 +45,7 @@ Ito ang **ginagawa** o nangyayari.
 
 **3. Katangian**
 
-Sinasabi nito **kung ano ang hitsura o pakiramdam**.
+Sinasabi nito **kung ano ang hitsura, lasa o pakiramdam**.
 
 *malaki, pula, mainit, masaya, matamis*
 

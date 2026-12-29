@@ -24,7 +24,7 @@ Basahin natin ang kuwento.
 
 Gagawa ng malaking guhit ang klase ni Titser Lina.
 
-Tahimik si Amir. Mahilig siyang gumuhit. Iginuhit niya ang bundok.
+Tahimik si Amir. Mahilig siyang gumuhit. Iginuhit niya ang puno, bahay at araw.
 
 Masayahin si Bea. Mahilig siyang magkuwento. Siya ang nagsabi kung ano ang ilalagay.
 
@@ -42,7 +42,7 @@ words tree house sun
 
 **Paano natin ipinakikitang mahalaga ang bawat tao?**
 
-1. **Tawagin siya sa pangalan niya.** Huwag gumamit ng panunukso.
+1. **Tawagin siya sa pangalan niya.** Huwag siyang tawagin sa pangalang panukso.
 2. **Makinig** kapag nagsasalita siya.
 3. **Isali siya** sa laro at gawain.
 4. **Purihin ang mabuti** niyang ginawa: "Ang ganda ng guhit mo!"
@@ -99,7 +99,7 @@ Puwede niyang sabihin: "**Mahalaga ako. Kaya ko ring matuto.**"
 1. Ituro ang sarili at sabihin: "Ako si ___. Mahalaga ako. Mahilig ako sa ___."
 2. Magsabi ng isang magandang bagay tungkol sa kasama mo sa bahay.
 3. May bagong kaklaseng iba ang wika. Ano ang gagawin mo?
-4. Tinawag ang kaklase mo sa pangalang ayaw niya. Ano ang tama?
+4. Tinawag ang kaklase mo sa pangalang ayaw niya. Ano ang dapat itawag sa kaniya?
 5. Gumuhit ng dalawang batang magkaiba pero magkasamang naglalaro.
 
 ## Self-check

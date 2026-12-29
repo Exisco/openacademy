@@ -41,6 +41,8 @@ Pakinggan ang dulo ng mga linya.
 2. Pakinggan ang **huling pantig**.
 3. Pareho ba ang tunog mula sa patinig hanggang sa dulo? Kung oo, magkatugma sila.
 
+Minsan, patinig ang dulo: ba-s**o**, la-s**o**. Pareho ang **o**. Magkatugma sila!
+
 **Isang pantig**
 
 May maiikling salitang isang palakpak lang: **bus**, **krus**. Pareho ang dulo: **us**. Magkatugma sila!
@@ -112,6 +114,7 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 3. Alin ang hindi katugma: **sanga, bunga, sibol**?
 4. Magsulat ng isang salitang katugma ng **kulay**.
 5. Buuin ang tugma: *Malinaw ang batis, / ang tubig ay ___.* (malinis, marumi)
+6. Isang pantig lang ang **jam**. Alin ang katugma nito: *ham* o *bus*?
 
 ## Self-check
 
@@ -121,15 +124,16 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 
 ## Answer key
 
-**Pagsasanay**
+**Ikaw naman!**
 
 1. Oo. Pareho silang nagtatapos sa ong.
 2. mais
 3. sibol
 4. Halimbawa: gulay, tulay, suklay, bahay.
 5. malinis
+6. ham
 
-**Subukin ang sarili**
+**Kaya mo na ba?**
 
 1. Hindi. Magkaiba ang dulo nila, kahit pareho ang simula.
 2. Halimbawa: araw at sitaw, ulan at buwan.
@@ -139,6 +143,6 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 
 Sabihin nang malakas ang mga salita. Tainga ang ginagamit sa tugma, hindi lang mata. Kung nahihirapan ang bata, pahabain ang dulo: "gulaaay, bahaaay."
 
-Sa ilang tulang Filipino, itinuturing na ring magkatugma ang mga salitang pareho lang ang huling patinig, tulad ng *bola* at *mesa*. Sa araling ito, mga salitang mas malinaw ang pagkakapareho ang ginagamit natin. Kung magbigay ang bata ng tulad ng *bola* at *mesa*, sabihing magandang simula iyon, at maghanap pa kayo ng mas magkahawig.
+Sa tulang Filipino, magkatugma rin ang mga salitang nagtatapos sa parehong patinig at parehong bigkas, tulad ng *bola* at *mesa*. Kung ito ang ibigay ng bata, tama siya. Sa araling ito, mas madalas nating gamitin ang mga salitang mas marami ang magkaparehong tunog sa dulo, dahil mas madali itong marinig.
 
 Maglaro habang naglalakad o nagliligpit. Magsabi ng isang salita at hayaang humanap ang bata ng katugma. Puwede ang nakakatawa.

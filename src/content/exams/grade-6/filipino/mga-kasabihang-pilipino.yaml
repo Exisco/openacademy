@@ -40,7 +40,7 @@ concepts:
         why: "Ang *laman ng dibdib* ay larawan ng damdamin. Lumalabas ito sa mga salita."
       - ask: "\"Ang bayaning nasugatan, nag-iibayo ang tapang.\" Ang *nag-iibayo* ay lalong lumalakas. Ano ang ipinahihiwatig nito?"
         level: hard
-        choices: ["Dapat saktan ang sarili para maging matapang", "Lalong nagsisikap ang matatag na tao pagkatapos mabigo", "Mga sundalo lang ang matapang"]
+        choices: ["Dapat umiwas sa lahat ng mahirap na gawain", "Lalong nagsisikap ang matatag na tao pagkatapos mabigo", "Mga sundalo lang ang matapang"]
         answer: "Lalong nagsisikap ang matatag na tao pagkatapos mabigo"
         why: "Larawan ng kabiguan o pagsubok ang sugat. Lalong tumitibay ang loob ng taong matatag."
       - ask: "Sabi ni Gio, \"Ang *Kung may tiyaga, may nilaga* ay payo lang sa mga kusinero.\" Ano ang kulang sa pagsusuri niya?"
@@ -53,7 +53,7 @@ concepts:
         choices: ["\"Daig ng maagap ang masipag\" at \"Ang sakit ng kalingkingan, ramdam ng buong katawan\"", "\"Kapag may isinuksok, may madudukot\" at \"Matalino man ang matsing, napaglalalangan din\"", "\"Kung may itinanim, may aanihin\" at \"Kung may tiyaga, may nilaga\""]
         answer: "\"Kung may itinanim, may aanihin\" at \"Kung may tiyaga, may nilaga\""
         why: "Parehong sinasabi ng dalawa na may magandang bunga ang pagsisikap."
-      - ask: "\"Kung ano ang puno, siya ang bunga.\" Alin ang **pinakamabuting** pagsusuri dito?"
+      - ask: "\"Kung ano ang puno, siya ang bunga.\" Alin ang **pinakamabuting** pagsusuri rito?"
         level: hard
         choices: ["Tungkol lang ito sa pagtatanim ng prutas", "Madalas may katotohanan, pero may sariling kakayahan ang bawat anak", "Laging totoo, kaya hindi magbabago ang anak"]
         answer: "Madalas may katotohanan, pero may sariling kakayahan ang bawat anak"

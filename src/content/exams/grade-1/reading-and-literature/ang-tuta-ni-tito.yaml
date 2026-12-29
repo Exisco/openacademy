@@ -53,11 +53,11 @@ concepts:
         choices: ["bata", "basa", "mesa"]
         answer: "bata"
         why: "/b/ /a/ /t/ /a/ ... bata."
-      - ask: "Ang salita ay **tubo**. Palitan ng /k/ ang unang tunog. Ano ang bagong salita?"
+      - ask: "Ang salita ay **basa**. Palitan ng /t/ ang unang tunog. Ano ang bagong salita?"
         level: hard
-        choices: ["kubo", "kuko", "tuko"]
-        answer: "kubo"
-        why: "/k/ /u/ /b/ /o/ ... kubo."
+        choices: ["tasa", "taba", "mesa"]
+        answer: "tasa"
+        why: "/t/ /a/ /s/ /a/ ... tasa."
   - name: "Basahin ang pangungusap"
     questions:
       - ask: "Alin ang may salitang **tuta**?"
@@ -85,11 +85,11 @@ concepts:
         choices: ["si Tuti", "si Mimi", "si Tito"]
         answer: "si Tito"
         why: "Sabi sa pangungusap: basa si Tito."
-      - ask: "Basahin: \"Sa bus si Tita.\" Nasaan si Tita?"
+      - ask: "Basahin: \"May bata sa bus. May tabo sa mesa.\" Ano ang nasa mesa?"
         level: hard
-        choices: ["sa butas", "sa bus", "sa mesa"]
-        answer: "sa bus"
-        why: "Sabi sa pangungusap: sa bus."
+        choices: ["bata", "tabo", "bus"]
+        answer: "tabo"
+        why: "Sabi sa pangungusap: may tabo sa mesa. Nasa bus ang bata."
       - ask: "Basahin: \"May butas ang tabo.\" Ano ang may butas?"
         level: hard
         choices: ["ang tabo", "ang tubo", "ang bota"]
@@ -105,11 +105,11 @@ concepts:
         choices: ["mata", "pareho", "buto"]
         answer: "mata"
         why: "Mata ang ginagamit natin sa pagtingin."
-      - ask: "Basahin: \"Isa ang tuta. Tatlo ang bibe.\" Alin ang mas marami?"
+      - ask: "Basahin: \"Basa si Tuti. Umubo si Tito.\" Sino ang basa?"
         level: hard
-        choices: ["ang bibe", "pareho lang", "ang tuta"]
-        answer: "ang bibe"
-        why: "Mas marami ang tatlo kaysa isa."
+        choices: ["si Tuti", "si Tito", "si Mimi"]
+        answer: "si Tuti"
+        why: "Sabi sa pangungusap: basa si Tuti."
   - name: "Ang munting aklat"
     questions:
       - ask: "Ano si Tuti?"

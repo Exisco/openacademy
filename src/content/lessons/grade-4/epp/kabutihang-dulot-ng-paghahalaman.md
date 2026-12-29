@@ -26,7 +26,7 @@ Maraming sagot si Aling Nena. Hatiin natin ang mga ito sa tatlo.
 
 - **Pagkain.** Sariwang gulay at prutas ang naaani, tulad ng malunggay at talong.
 - **Tipid at dagdag na kita.** Nababawasan ang gastos sa ulam. Puwedeng ibenta ang sobra.
-- **Ehersisyo at ginhawa.** Gumagalaw ang katawan sa pagbubungkal at pagdidilig. Marami ang gumiginhawa ang pakiramdam kapag nag-aalaga ng halaman.
+- **Ehersisyo at ginhawa.** Gumagalaw ang katawan sa pagbubungkal at pagdidilig. Gumiginhawa ang pakiramdam ng marami kapag nag-aalaga sila ng halaman.
 - **Pagkakaisa.** Nagtutulungan ang pamilya at magkakapitbahay.
 
 **2. Para sa hayop**
@@ -51,7 +51,7 @@ Tinutulungan din ng hayop ang halaman. Kapag lumilipat ang bubuyog sa mga bulakl
 
 Isang halaman, marami ang nakikinabang!
 
-**Tandaan:** Nakatutulong ang halaman, pero hindi nito kayang lutasin ang lahat. Kailangan pa rin ang tamang pagtatapon ng basura at pag-iingat sa kagubatan.
+**Tandaan:** Nakatutulong ang halaman, pero hindi nito kayang lutasin ang lahat. Kailangan pa rin ang tamang pagtatapon ng basura at pangangalaga sa kagubatan.
 
 ## Worked examples
 

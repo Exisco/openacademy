@@ -15,7 +15,7 @@ concepts:
         why: "Nagpapatunog sila ng kampana sa tore ng simbahan bilang mga sakristan."
       - ask: "Ano ang ibinibintang kay Crispin?"
         level: easy
-        choices: ["Sinira raw niya ang kampana", "Nagnakaw raw siya ng ginto", "Tumakas raw siya sa paaralan"]
+        choices: ["Sinira raw niya ang kampana", "Nagnakaw raw siya ng ginto", "Tumakas daw siya sa paaralan"]
         answer: "Nagnakaw raw siya ng ginto"
         why: "Pinagbintangan siyang kumuha ng dalawang pirasong ginto ng simbahan."
       - ask: "Sino ang kumain ng halos lahat ng handa ni Sisa?"
@@ -48,11 +48,11 @@ concepts:
         choices: ["Para bigyan siya ng pagkain", "Para hindi siya pagalitan dahil sa pag-akyat", "Para hindi siya hulihin dahil sa pagtakas"]
         answer: "Para hindi siya hulihin dahil sa pagtakas"
         why: "Natatakot siyang malaman ng mga guwardiya sibil na siya ang tumakbo."
-      - ask: "Ano ang itinago ni Basilio sa ina para hindi ito lalong mag-alala?"
+      - ask: "Alin ang nagpapakitang inaalala ni Basilio ang nararamdaman ng ina?"
         level: hard
-        choices: ["Sinasaktan si Crispin", "Nawawala ang ginto", "Naiwan si Crispin"]
-        answer: "Sinasaktan si Crispin"
-        why: "Sinabi niya ang tungkol sa ginto, pero hindi ang pananakit sa kapatid."
+        choices: ["Hindi niya sinabing sinasaktan si Crispin", "Tumakbo siya mula sa mga guwardiya", "Bumaba siya mula sa tore gamit ang lubid"]
+        answer: "Hindi niya sinabing sinasaktan si Crispin"
+        why: "Ayaw niyang lalong mag-alala ang ina, kaya hindi niya ito sinabi."
       - ask: "Alin ang **pinakamagandang** buod ng mga eksena?"
         level: hard
         choices: ["Nagluto si Sisa ng kanin, isda at kamatis para sa hapunan.", "Pinagbintangan at pinigil si Crispin, nakatakas si Basilio, at nagdusa ang naghihintay na ina.", "Nagpatunog ng kampana ang dalawang sakristan habang umuulan."]
@@ -65,7 +65,7 @@ concepts:
         choices: ["pagkainis", "pagmamahal", "pagmamataas"]
         answer: "pagmamahal"
         why: "Inuna niya ang mga anak bago ang sarili."
-      - ask: "Sino ang may sakop sa Pilipinas noong panahon ng kuwento?"
+      - ask: "Aling bansa ang sumasakop sa Pilipinas noong panahon ng kuwento?"
         level: easy
         choices: ["Amerika", "Hapon", "Espanya"]
         answer: "Espanya"
@@ -92,15 +92,15 @@ concepts:
         why: "Walang ipinakitang patunay, pero hindi na siya pinauwi."
       - ask: "Bakit halos walang malapitan si Sisa?"
         level: hard
-        choices: ["Ang mga dapat tumulong ang siya mismong kinatatakutan", "Ayaw niyang makipag-usap sa ibang tao", "Malayo ang kubo niya sa lahat ng bahay sa Pilipinas"]
-        answer: "Ang mga dapat tumulong ang siya mismong kinatatakutan"
+        choices: ["Ang mga dapat tumulong ang mismong kinatatakutan niya", "Ayaw niyang makipag-usap sa ibang tao", "Malayo ang kubo niya sa lahat ng bahay sa Pilipinas"]
+        answer: "Ang mga dapat tumulong ang mismong kinatatakutan niya"
         why: "Malaki noon ang kapangyarihan ng simbahan at ng guwardiya sibil sa mahihirap."
       - ask: "Hindi binanggit ni Basilio ang ama sa plano niya. Ano ang **pinakamalamang** na dahilan?"
         level: hard
         choices: ["Kasama na nito si Crispin", "Hindi ito maaasahan ng pamilya", "Nakalimutan niyang may ama siya"]
         answer: "Hindi ito maaasahan ng pamilya"
         why: "Sugarol ang ama, bihirang umuwi, at inubos pa ang handa para sa mga anak."
-      - ask: "Ngayon, pinagbintangan ang isang batang nagnakaw. Alin ang makatarungang unang hakbang?"
+      - ask: "Ngayon, may isang batang pinagbintangang nagnakaw. Alin ang makatarungang unang hakbang?"
         level: hard
         choices: ["Ikulong siya hanggang umamin", "Bawasan ang baon niya bilang multa", "Pakinggan siya at alamin ang totoo"]
         answer: "Pakinggan siya at alamin ang totoo"

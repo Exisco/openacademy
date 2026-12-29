@@ -33,31 +33,31 @@ concepts:
         choices: ["a fish louse", "a bacterium", "a virus"]
         answer: "a fish louse"
         why: "Fish lice are small and flat, but large enough to see."
-      - ask: "A fish has a wound with gray, cotton-like tufts. What is the most likely cause?"
+      - ask: "Fish A has ragged fins that get shorter. Fish B has small white dots and rubs against a post. What are the most likely causes?"
         level: hard
-        choices: ["too much oxygen", "a fungus-like water mold", "a fish louse"]
-        answer: "a fungus-like water mold"
-        why: "Cotton-like tufts on a wound fit a fungus-like water mold."
+        choices: ["A: a parasite. B: bacteria.", "A: bacteria. B: a parasite.", "Bacteria in both"]
+        answer: "A: bacteria. B: a parasite."
+        why: "Ragged fins fit fin rot, from bacteria. White dots with rubbing fit white spot, from a parasite."
       - ask: "Two ponds have the same bacteria in the water. Only the crowded, dirty pond has sick fish. Why?"
         level: hard
         choices: ["Bacteria live only in dirty ponds", "Clean ponds have no living things", "The fish there are weak from stress"]
         answer: "The fish there are weak from stress"
         why: "Disease often starts when a cause meets weak fish in a bad pond."
-      - ask: "A fish raiser checks 50 fish, and 5 have sores. What percent have sores?"
+      - ask: "A fish raiser sees 1 fish with sores on Monday and 5 on Wednesday. What should the fish raiser do first?"
         level: hard
-        choices: ["45%", "5%", "10%"]
-        answer: "10%"
-        why: "5/50 = 10/100, so it is 10%."
+        choices: ["wait one more week", "add more fish to the pond", "tell the fisheries office and separate the sick fish"]
+        answer: "tell the fisheries office and separate the sick fish"
+        why: "The number is growing, so the disease may be spreading. Act early."
       - ask: "Many fish gasp at the surface early in the morning. None of them has sores, dots or torn fins. What should be checked first?"
         level: hard
         choices: ["the oxygen in the water", "the price of feed", "the color of the nets"]
         answer: "the oxygen in the water"
         why: "Gasping often means low oxygen, and there are no other signs of disease here."
-      - ask: "Why can't a fish raiser be sure of the disease just by looking?"
+      - ask: "A fish swims in circles and won't eat. Mang Isko says, \"I'm sure that it is streptococcosis.\" What is the best answer to him?"
         level: hard
-        choices: ["Sick fish never show signs", "Different diseases can look alike", "Only big fish get sick"]
-        answer: "Different diseases can look alike"
-        why: "Signs help you guess, but an expert needs tests to be sure."
+        choices: ["\"Yes, those signs are enough to be sure.\"", "\"It may be, but a trained person has to test it.\"", "\"No, sick fish never swim in circles.\""]
+        answer: "\"It may be, but a trained person has to test it.\""
+        why: "The signs fit, but different diseases can look alike. Only tests can tell for sure."
   - name: "Prevention and control"
     questions:
       - ask: "What is quarantine?"
@@ -77,7 +77,7 @@ concepts:
         why: "Dead fish can spread disease and spoil the water."
       - ask: "Who can give good advice about sick fish?"
         level: easy
-        choices: ["the municipal fisheries office or BFAR", "a jeepney driver", "a net maker"]
+        choices: ["the municipal fisheries office or BFAR", "the post office", "the public library"]
         answer: "the municipal fisheries office or BFAR"
         why: "Fisheries officers are trained to help fish raisers."
       - ask: "What do antibiotics work against?"

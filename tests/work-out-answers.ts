@@ -714,7 +714,6 @@ const solvers: Record<string, Solver> = {
       return a.length === b.length && differ(a, b).join() === String(/unang/.test(ask) ? 0 : a.length - 1);
     });
     if (/^Aling salita/.test(ask)) return pick(choices, (c) => c.length === word.length && differ(c, word).join() === '0');
-    if (/ipinalit/.test(ask)) return `/${boldWords(ask)[1][0]}/`;
     if (!/Ano ang bagong salita/.test(ask)) return undefined;
     // One instruction at a time: "Palitan ng /b/ ang unang tunog.", or "ang tunog na /s/"
     return [...ask.matchAll(/Palitan (?:naman )?ng \/(\w)\/ ang (?:(\*\*)?(unang|huling) tunog|tunog na \/(\w)\/)/g)]
@@ -730,14 +729,6 @@ const solvers: Record<string, Solver> = {
     if (/bubuo/.test(ask)) return pick(choices, (c) => rhyme(c) === rhyme(/(\p{L}+),/u.exec(ask)![1]));
     if (/dapat sumunod/.test(ask)) return pick(choices, (c) => rhyme(/(\p{L}+)\.$/u.exec(c)![1]) === rhyme(/(\p{L}+),/u.exec(ask)![1]));
     return /magkatugmang\*\* dulo/.test(ask) ? pick(choices, (c) => same([...c.matchAll(/(\p{L}+)[,.]/gu)].map((m) => m[1]))) : undefined;
-  },
-  'kabutihang-dulot-ng-paghahalaman': (ask) => {
-    const [before, now] = wholeNumbers(ask);
-    return /Magkano ang natipid/.test(ask) ? `₱${(before - now) * 2}` : undefined;
-  },
-  'keep-fish-healthy': (ask) => {
-    const [all, sick] = wholeNumbers(ask);
-    return /What percent/.test(ask) ? `${(sick / all) * 100}%` : undefined;
   },
   'ang-tuta-ni-tito': (ask) => {
     const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);

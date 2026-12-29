@@ -14,7 +14,7 @@ Susuriin natin ang kahulugan ng mga kasabihang Pilipino at iuugnay ang mga ito s
 
 ## Prior knowledge
 
-Alam mo na ang salita ay may tuwirang kahulugan at may ipinahihiwatig. May naririnig ka bang kasabihan mula sa lolo, lola o guro mo? Ano iyon?
+Alam mo nang may tuwirang kahulugan at may ipinahihiwatig ang mga salita. May naririnig ka bang kasabihan mula sa lolo, lola o guro mo? Ano iyon?
 
 ## Explanation
 
@@ -55,7 +55,7 @@ Kung tuwiran ang basa, tungkol ito sa pagsusuksok ng isang bagay at pagdukot nit
 
 ### Halimbawa 2
 
-**Alin ang mas maagap?**
+**Sino ang mas maagap?**
 
 Masipag mag-aral si Aya, pero nagsisimula siya sa gabi bago ang pagsusulit. Si Omar ay nag-aaral nang kaunti araw-araw, dalawang linggo bago ito.
 
@@ -69,13 +69,13 @@ Si **Omar** ang maagap. Kaya babagay sa kaniya ang "Daig ng maagap ang masipag."
 
 Hindi sapat ang maikling kumot sa buong katawan. Larawan ito ng **kakulangan**, gaya ng kaunting pera.
 
-Ang *mamaluktot* ay pagtiklop ng katawan para magkasya. Ang ipinahihiwatig ay **pagkasyahin muna ang mayroon**. Sinasabi ng salitang *habang* na pansamantala lang ito. Puwede pa ring magsikap at humingi ng tulong.
+Ang ibig sabihin ng *mamaluktot* ay ibaluktot ang katawan para magkasya sa kumot. Ang ipinahihiwatig ay **pagkasyahin muna ang mayroon**. Sinasabi ng salitang *habang* na pansamantala lang ito. Puwede pa ring magsikap at humingi ng tulong.
 
 ### Halimbawa 4
 
 **Pumili ng kasabihan para sa sitwasyon.**
 
-Nagmadali si Rina sa pagtawid ng putik. Nadulas siya, at natagalan pa siya dahil nagpalit ng damit.
+Nagmadali si Rina sa pagtawid sa putikan. Nadulas siya, at natagalan pa siya dahil nagpalit ng damit.
 
 Ang problema ay ang pagmamadali. Babagay ang "**Ang lumalakad nang matulin, kung matinik ay malalim.**"
 
@@ -133,4 +133,4 @@ Ikuwento sa bata ang isang kasabihang madalas marinig sa inyong pamilya, at kung
 
 May ilang kasabihang nagkakaiba-iba ang salita sa bawat lugar. Tama ang mga iyon kung pareho ang diwa. May mga libro ring pinag-iiba ang *kasabihan* at *salawikain*. Dito, ginagamit namin ang *kasabihan* para sa dalawa.
 
-Hayaan ang bata na magtanong o hindi sumang-ayon sa isang kasabihan, basta may dahilan at may paggalang. Iwasang gamitin ang kasabihan para manisi sa taong naghihirap. Kathang-isip ang mga tauhan sa aralin.
+Hayaan ang bata na magtanong o hindi sumang-ayon sa isang kasabihan, basta may dahilan at may paggalang. Iwasang gamitin ang kasabihan para sisihin ang taong naghihirap. Kathang-isip ang mga tauhan sa aralin.

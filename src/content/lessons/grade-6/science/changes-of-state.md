@@ -1,7 +1,7 @@
 ---
 plan: changes-of-state
 minutes: 30
-materials: "Two ice cubes, two small plates, a glass, cold water, paper and pencil"
+materials: "Two ice cubes, two small plates, a glass, cold water, a clock or watch, paper and pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -29,7 +29,7 @@ Leave a glass of ice water on the table. After a while, the ice is gone and the 
 | **Condensation** | gas → liquid | given off | drops form on a cold glass |
 | **Freezing** | liquid → solid | given off | water becomes ice |
 
-**Heat decides the direction.** When matter takes in enough heat, its particles move more freely. When it gives off heat, its particles slow down and stay closer together.
+**Heat decides the direction.** When matter takes in enough heat, its particles move more freely. When it gives off heat, its particles slow down and move less freely.
 
 **A diagram** shows all the changes at once:
 
@@ -60,11 +60,11 @@ Read the first line with **heat taken in**. Read the second line with **heat giv
 
 **Look closely**
 
-- **Water vapor is invisible.** The white cloud above a hot pot is made of tiny drops of water. The vapor has already condensed there.
+- **Water vapor is invisible.** The white cloud above a hot pot is made of tiny drops of water. The vapor has already condensed there. Steam can burn you, so stay away from hot pots, and look only from a distance with an adult.
 - **Evaporation needs no boiling.** A puddle dries at any temperature, from its surface. Boiling is fast evaporation that happens all through the liquid.
 - **Not only water changes state.** Candle wax and chocolate melt. Cooking oil can turn solid in a cold place.
 
-**Try it.** Put one ice cube on a plate in the shade and one in the sun. Which melts first? Draw a flowchart for each. Write the time beside each arrow.
+**Try it.** Put one ice cube on a plate in the shade and one in the sun. Go on with the lesson while you wait, and check them every five minutes. Which melts first? Draw a flowchart for each. Beside the melting arrow, write how many minutes the ice took to melt.
 
 ## Worked examples
 

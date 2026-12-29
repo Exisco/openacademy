@@ -155,8 +155,8 @@ concepts:
         choices: ["145°", "35°", "180°"]
         answer: "145°"
         why: "Wider than a right angle means more than 90, so it is 145°."
-      - ask: "You drew a line and put the protractor on it. What do you do next, to draw an angle of 40°?"
+      - ask: "Ben draws a line. It points at the 0 on the left of the protractor. He wants an angle of 40°. Where does he make the dot?"
         level: hard
-        choices: ["Make a dot at 40, then join it to the point", "Write 40° and stop", "Join the two ends of the line"]
-        answer: "Make a dot at 40, then join it to the point"
-        why: "The dot shows where the second line must go. Then you join it to the point."
+        choices: ["at 40 in the row that starts at 0 on the left", "at 140 in the row that starts at 0 on the left", "at 40 in the row that starts at 0 on the right"]
+        answer: "at 40 in the row that starts at 0 on the left"
+        why: "Start at the 0 on the line, and count up to 40 in that same row."

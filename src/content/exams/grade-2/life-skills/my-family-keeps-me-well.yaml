@@ -33,7 +33,7 @@ concepts:
         choices: ["with a grown-up", "with your eyes closed", "by running fast"]
         answer: "with a grown-up"
         why: "A grown-up helps you stop, look and cross safely."
-      - ask: "Ben used the toilet. Then Mama calls him to eat. What should he do?"
+      - ask: "Ben used the toilet. Then Mama called him to eat. What should he do?"
         level: hard
         choices: ["eat, then wash his hands", "wash his hands, then eat", "wipe his hands on his shorts, then eat"]
         answer: "wash his hands, then eat"
@@ -53,7 +53,7 @@ concepts:
         choices: ["watch in the dark so that no one knows", "sleep now, and watch the rest tomorrow", "watch all night"]
         answer: "sleep now, and watch the rest tomorrow"
         why: "Your body and mind need sleep. The show can wait."
-      - ask: "A bottle in the kitchen has no name on it. It smells sweet. What should Leo do?"
+      - ask: "A closed bottle in the kitchen has no name on it. It looks like juice. What should Leo do?"
         level: hard
         choices: ["taste a little", "leave it closed and tell a grown-up", "pour it into his cup"]
         answer: "leave it closed and tell a grown-up"

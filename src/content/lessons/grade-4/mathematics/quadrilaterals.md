@@ -1,7 +1,7 @@
 ---
 plan: quadrilaterals
 minutes: 30
-materials: "Four sticks of the same length and two shorter ones, two strips of paper, child-safe scissors, a ruler and a pencil"
+materials: "Four sticks of the same length and two shorter ones, a strip of paper, two sheets of paper, child-safe scissors, a ruler and a pencil"
 author: mulat
 aiUse: drafted
 review:
@@ -27,9 +27,9 @@ Some quadrilaterals have **parallel** sides. Parallel sides always stay the same
 Put your sticks on a table. Let their ends touch.
 
 1. Use the **four equal sticks**. Make every corner a right angle. You have a **square**.
-2. Push one corner gently, so that the shape leans. The sides are still equal, but the corners are not right angles. You have a **rhombus**.
+2. Slide the top stick a little to one side. Tilt the two side sticks, so that all the ends touch again. The sides are still equal, but the corners are not right angles. You have a **rhombus**.
 3. Now use **two long and two short sticks**. Put equal sticks across from each other, with right angles. You have a **rectangle**.
-4. Push one corner so that it leans. You have a **parallelogram**.
+4. Slide the top stick to one side again, and tilt the side sticks. You have a **parallelogram**.
 5. Use the same four sticks, but let the two short ones touch each other. Let the two long ones touch too. You have a **kite**.
 6. Cut a slanted piece off each end of a paper strip, so that the top edge becomes shorter than the bottom edge. You have a **trapezoid**.
 
@@ -54,7 +54,7 @@ A is a square, B is a rhombus, C is a rectangle, D is a parallelogram, E is a ki
 | **Trapezoid** | only 1 pair | any |
 | **Kite** | any | 2 pairs, touching |
 
-*Any* means that the shape does not need it to have that name.
+*Any* means that there is no rule about this for the shape.
 
 **Now check the corners.** Rectangles and squares always have 4 right angles. The other shapes don't need any.
 

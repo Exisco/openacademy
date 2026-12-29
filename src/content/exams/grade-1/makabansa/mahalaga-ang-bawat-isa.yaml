@@ -12,7 +12,7 @@ concepts:
         level: easy
         choices: ["laging mag-isa", "pinakamabilis sa lahat", "walang ibang katulad na katulad mo"]
         answer: "walang ibang katulad na katulad mo"
-        why: "Nag-iisa ka lang sa mundo. Natatangi ka."
+        why: "Walang ibang taong katulad na katulad mo. Kaya natatangi ka."
       - ask: "Sino ang mahalaga?"
         level: easy
         choices: ["ang bawat tao", "ang mga matatangkad lang", "ang mga nananalo lang"]
@@ -32,13 +32,13 @@ concepts:
         level: easy
         choices: ["para magalit siya", "para ipakita ang paggalang", "para matakot siya"]
         answer: "para ipakita ang paggalang"
-        why: "Sariling kaniya ang pangalan. Paggalang ang paggamit nito."
+        why: "May sariling pangalan ang bawat tao. Iginagalang natin siya kapag ginagamit natin ito."
       - ask: "Natalo si Tess sa takbuhan. Ano ang totoo?"
         level: hard
         choices: ["Mahalaga pa rin siya", "Mas mahalaga na ang nanalo", "Hindi na siya dapat maglaro"]
         answer: "Mahalaga pa rin siya"
         why: "Hindi nababawasan ang halaga ng tao kapag natalo."
-      - ask: "Ayaw na ni Ivan ng krayola niya, dahil iba ang gamit ng mga kaklase. Gusto niya lang silang gayahin. Ano ang masasabi mo?"
+      - ask: "Ayaw na ni Ivan ng krayola niya, dahil iba ang gamit ng mga kaklase. Gusto lang niya silang gayahin. Ano ang masasabi mo?"
         level: hard
         choices: ["Kunin mo ang sa kanila.", "Itapon mo na iyan.", "Ayos lang na iba ang gamit mo."]
         answer: "Ayos lang na iba ang gamit mo."
@@ -95,7 +95,7 @@ concepts:
         choices: ["Sabihing manood na lang siya", "Itanong kay Rey kung anong laro ang gusto niya", "Itulak ang wheelchair nang walang paalam"]
         answer: "Itanong kay Rey kung anong laro ang gusto niya"
         why: "Siya ang mas nakaaalam ng gusto at kaya niya. Magtanong muna."
-      - ask: "Hindi sinasadyang natawa ka sa damit ng kaklase mo. Nalungkot siya. Ano ang gagawin mo?"
+      - ask: "Natawa ka sa damit ng kaklase mo, pero hindi mo sinasadya. Nalungkot siya. Ano ang gagawin mo?"
         level: hard
         choices: ["Tatawa ulit ako", "Hihingi ako ng paumanhin", "Sasabihin kong kasalanan niya"]
         answer: "Hihingi ako ng paumanhin"

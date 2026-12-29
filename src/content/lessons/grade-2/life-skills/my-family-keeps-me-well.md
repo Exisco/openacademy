@@ -72,7 +72,7 @@ He **washes his hands with soap** first.
 
 ### Example 2
 
-**Lara feels sleepy and cross in class. She watched videos until late at night. What can help?**
+**Lara feels sleepy and grumpy in class. She watched videos until late at night. What can help?**
 
 Her body and mind did not get enough rest.
 
@@ -122,7 +122,7 @@ Our hands touch many things all day. Jay needs to wash them **each time** before
 
 1. When do you wash your hands? Name two times.
 2. Why does your family have safety rules?
-3. Which habit will you try to do better this week?
+3. Which habit will you try to do better this week? How does it show that you value yourself?
 
 ## Answer key
 
@@ -146,6 +146,6 @@ Children copy what they see. Choose one habit and do it together for a week. Dra
 
 Families have different means. Plain rice with vegetables, egg or dried fish is good food. If clean water is short, use a small cup or a *tabo* to pour it over soapy hands. Never blame a child for being sick or hungry.
 
-Keep medicine, bleach, gas and sharp things out of reach. Go over the last part of the lesson calmly, and tell your child that you will always listen. If your child tells you about a bad touch, stay calm, believe them and get help from the barangay, the school or a health center.
+Keep medicine, bleach, gas and sharp things out of reach. Go over the part called "Your body is yours" calmly, and tell your child that you will always listen. If your child tells you about a bad touch, stay calm, believe them and get help from the barangay, the school or a health center.
 
 The people in this lesson are made up.

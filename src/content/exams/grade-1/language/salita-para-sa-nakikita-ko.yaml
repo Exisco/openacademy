@@ -32,7 +32,7 @@ concepts:
         level: easy
         choices: ["tumatakbo", "mabigat", "sapatos"]
         answer: "tumatakbo"
-        why: "Ginagawa natin ang tumakbo."
+        why: "Kilos ang tumatakbo. Ginagawa natin ito."
       - ask: "Alin ang nagsasabi ng **katangian**?"
         level: easy
         choices: ["umaakyat", "mangga", "matamis"]
@@ -69,7 +69,7 @@ concepts:
         level: easy
         choices: ["bahay", "malaki", "tumatahol"]
         answer: "tumatahol"
-        why: "Tumatahol ang ginagawa ng aso."
+        why: "Tumatahol ang aso. Ito ang ginagawa niya."
       - ask: "Aling salita ang bubuo sa pangungusap? \"Ang yelo ay ___.\" Sabihin ang pakiramdam nito."
         level: easy
         choices: ["baso", "natutunaw", "malamig"]
@@ -100,18 +100,18 @@ concepts:
         choices: ["umiiyak", "bahay", "maliit"]
         answer: "maliit"
         why: "Umiiyak ang **maliit** na bata. Sinasabi ng maliit ang hitsura."
-      - ask: "Kaarawan ni Ana. May cake, at kumakanta ang lahat. Alin ang pinakamagandang magsabi ng nangyari?"
+      - ask: "Kaarawan ni Ana. May cake, at kumakanta ang lahat. Alin ang may ngalan, kilos at katangian na nagsasabi ng nangyayari?"
         level: hard
-        choices: ["Kumakanta ang masasayang bisita kay Ana.", "Masaya.", "Cake."]
-        answer: "Kumakanta ang masasayang bisita kay Ana."
+        choices: ["Kumakanta ang masasayang bisita para kay Ana.", "Masaya.", "Cake."]
+        answer: "Kumakanta ang masasayang bisita para kay Ana."
         why: "Kumpleto ito: may ngalan, kilos at katangian."
-      - ask: "Tinanong ni Rio, \"**Nasaan** ang bola?\" Alin ang sagot?"
+      - ask: "\"Kumakain ang matabang baboy sa bakuran.\" Aling salita ang **kilos**, at alin ang **katangian**?"
         level: hard
-        choices: ["Tumatalbog.", "Bilog.", "Sa bakuran."]
-        answer: "Sa bakuran."
-        why: "Lugar ang hinahanap ng *nasaan*."
-      - ask: "\"Mabilis tumakbo si Kiko.\" Ano ang sinasabi ng **mabilis**?"
+        choices: ["mataba, tapos kumakain", "baboy, tapos bakuran", "kumakain, tapos mataba"]
+        answer: "kumakain, tapos mataba"
+        why: "Kumakain ang ginagawa ng baboy. Mataba ang hitsura nito."
+      - ask: "\"Mataas ang puno ng niyog.\" Ano ang sinasabi ng **mataas**?"
         level: hard
-        choices: ["kung paano siya tumakbo", "kung sino ang tumakbo", "kung saan siya tumakbo"]
-        answer: "kung paano siya tumakbo"
-        why: "Si Kiko ang sino. Sinasabi ng mabilis kung paano siya tumakbo."
+        choices: ["ang hitsura ng puno", "ang ginagawa ng puno", "ang lugar ng puno"]
+        answer: "ang hitsura ng puno"
+        why: "Puno ang ngalan. Sinasabi ng mataas kung ano ang hitsura nito."

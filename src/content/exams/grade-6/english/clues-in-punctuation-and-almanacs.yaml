@@ -129,7 +129,7 @@ concepts:
       - ask: |
           Fact: *February is the shortest month.*
 
-          > My patience was February that day.
+          > My patience was as short as February that day.
 
           What does the writer imply?
         level: hard
@@ -138,8 +138,8 @@ concepts:
         why: "February is short, so the writer's patience was short too."
       - ask: "Two websites give different heights for the same mountain. What is the best thing to do?"
         level: hard
-        choices: ["check who made each page and compare a third source you trust", "choose the page with more pictures", "choose the larger number"]
-        answer: "check who made each page and compare a third source you trust"
+        choices: ["check who made each page and compare them with a third source you trust", "choose the page with more pictures", "choose the larger number"]
+        answer: "check who made each page and compare them with a third source you trust"
         why: "Facts online can be old or wrong, so check who made the page and compare sources."
       - ask: "Fact: *The Pacific Ocean is the largest and deepest ocean.* Which sentence uses \"ocean\" with an **implied** meaning?"
         level: hard

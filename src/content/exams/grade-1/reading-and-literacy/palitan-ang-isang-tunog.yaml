@@ -33,11 +33,11 @@ concepts:
         choices: ["luto", "lupa", "buko"]
         answer: "luto"
         why: "/l/ ang ilagay sa unahan: **l**u-to ... luto."
-      - ask: "Ang **talon** ay naging **balon**. Anong tunog ang ipinalit sa /t/?"
+      - ask: "Aling salita ang mabubuo mula sa **talon** kapag unang tunog lang ang pinalitan?"
         level: hard
-        choices: ["/n/", "/l/", "/b/"]
-        answer: "/b/"
-        why: "**t**a-lon, **b**a-lon. Ang /t/ ay naging /b/."
+        choices: ["talong", "tulong", "balon"]
+        answer: "balon"
+        why: "**t**a-lon, **b**a-lon. Ang /t/ lang ang naging /b/."
       - ask: "Aling pares ang magkaiba lang sa **unang tunog**?"
         level: hard
         choices: ["dila at pila", "pila at pili", "dila at dala"]
@@ -105,8 +105,8 @@ concepts:
         choices: ["ulan at ulap", "ulap at alat", "ulan at ilan"]
         answer: "ulan at ulap"
         why: "ula**n**, ula**p**. Sa *ulan* at *ilan*, unang tunog ang iba."
-      - ask: "Ang salita ay **sili**. Palitan ng /a/ ang huling tunog. Kailan natin ginagamit ang bagong salita?"
+      - ask: "Ang salita ay **sili**. Palitan ng /a/ ang huling tunog. Ano ang bagong salita?"
         level: hard
-        choices: ["kapag marami ang tinutukoy", "kapag maanghang ang pagkain", "kapag sarili ang tinutukoy"]
-        answer: "kapag marami ang tinutukoy"
-        why: "si-l**a** ... sila. Sinasabi natin ang *sila* kapag higit sa isa ang tinutukoy."
+        choices: ["sila", "sala", "silo"]
+        answer: "sila"
+        why: "si-l**i**, si-l**a** ... sila."

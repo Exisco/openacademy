@@ -18,13 +18,15 @@ Alam mo na isinulat ni José Rizal ang **Noli Me Tangere** noong sakop pa ng Esp
 
 ## Explanation
 
-Ang **sakristan** ay katulong sa simbahan. Noong panahon ng kuwento, may mga batang mahirap na nagtatrabaho bilang sakristan. Ang **guwardiya sibil** ay mga armadong tagapagbantay noon. Ang **multa** ay perang ibinabawas o ibinabayad bilang parusa.
+Ang **sakristan** ay katulong sa simbahan. Noong panahon ng kuwento, may mga batang mahirap na nagtatrabaho bilang sakristan. Ang **guwardiya sibil** ay mga armadong tagapagbantay noon. Ang **multa** ay perang ibinabawas o ibinabayad bilang parusa. Ang **kumbento** rito ay ang bahay ng pari sa tabi ng simbahan. Ang **kundiman** ay awit ng pag-ibig.
+
+Si **Pilosopo Tasyo** ay matandang palaaral sa bayan. Si **Don Crisostomo** ay mayamang binatang kababalik lang sa bayan.
 
 Malungkot ang ilang bahagi ng kuwentong ito. Puwede kang huminto at makipag-usap sa kasama mo anumang oras.
 
 Narito ang mga eksena mula sa Kabanata 15 hanggang 17, sa sarili naming salita.
 
-**Si Sisa at ang kanyang mga anak**
+**Si Sisa at ang kaniyang mga anak**
 
 ```book
 storm: tower 50
@@ -48,7 +50,7 @@ Biglang dumating ang sakristan mayor, ang pinuno ng mga sakristan. Minultahan ni
 dark: man-angry 24, child-sad 44, child-scared 80 flip
 Nakiusap si Basilio, pero hindi siya pinakinggan. Hinila ng lalaki si Crispin pababa ng hagdan. Unti-unting nawala sa dilim ang iyak ng bata.
 
-Nag-iisang naiwan si Basilio. Pagtila ng ulan, itinali niya ang lubid ng kampana at bumaba siya mula sa tore.
+Naiwang mag-isa si Basilio. Pagtila ng ulan, itinali niya ang lubid ng kampana at bumaba siya mula sa tore.
 ---
 night: hut 50
 Samantala, sa isang maliit na kubo sa labas ng bayan, naghihintay ang ina nilang si Sisa. Minsan lang sa isang linggo niya nakikita ang mga anak.
@@ -167,7 +169,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 3. Bakit nag-iisang umuwi si Basilio, at bakit may sugat siya?
 4. Ano ang **hindi** sinabi ni Basilio sa ina? Bakit?
 5. Ilarawan si Sisa sa dalawang pangungusap. Gumamit ng patunay mula sa kuwento.
-6. Pumili ng isang problema sa eksena. Paano ito dapat hinarap nang makatarungan?
+6. Pumili ng isang problema sa eksena. Ano sa panahon ng Espanya ang naging dahilan nito? Paano ito dapat hinarap nang makatarungan?
 
 ## Self-check
 
@@ -184,7 +186,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 3. Pinigil si Crispin sa kumbento. Nadaplisan ng bala si Basilio nang tumakbo siya mula sa mga guwardiya sibil.
 4. Hindi niya sinabing sinasaktan si Crispin. Ayaw niyang lalong mag-alala ang ina.
 5. Halimbawa: Mapagmahal si Sisa, dahil hindi siya kumain para may matira sa mga anak. Matiisin din siya, dahil naghintay siya hanggang malalim ang gabi.
-6. Halimbawa: Dapat munang inalam kung sino talaga ang kumuha ng ginto. Dapat ding pinakinggan si Crispin at pinauwi sa ina.
+6. Halimbawa: Pinarusahan si Crispin nang walang patunay. Malaki noon ang kapangyarihan ng simbahan, at walang mapagsumbungan ang mahihirap. Dapat munang inalam kung sino talaga ang kumuha ng ginto. Dapat ding pinakinggan si Crispin at pinauwi sa ina.
 
 **Subukin ang sarili**
 
@@ -194,7 +196,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 
 ## Note for the parent or facilitator
 
-May pananakit, takot at pagpapabaya sa mga eksenang ito. Basahin muna ito bago ibigay sa bata, at samahan siya sa pagbasa. Huminto pagkatapos ng bawat pahina at itanong, "Ano ang nararamdaman mo?" Ayos lang na ituloy sa ibang araw.
+May pananakit, takot at pagpapabaya sa mga eksenang ito. Basahin muna ito bago ibigay sa bata, at samahan siya sa pagbasa. Huminto pagkatapos ng bawat pahina at itanong, "Ano ang nararamdaman mo?" Mas mabuting hatiin ito sa dalawang araw: ang kuwento sa unang araw, at ang mga halimbawa at tanong sa ikalawa.
 
 Kung magkuwento ang bata na may nananakit sa kaniya, makinig nang mahinahon, maniwala, at sabihing hindi niya kasalanan. Humingi ng tulong sa barangay, sa paaralan, sa DSWD, o sa pulisya. Kung may panganib ngayon, tumawag sa 911.
 

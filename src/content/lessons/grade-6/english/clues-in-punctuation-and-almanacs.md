@@ -127,6 +127,9 @@ What does the word in bold mean or suggest? Name the punctuation that helped you
 Use the fact to explain the implied meaning.
 
 4. Fact: *Laguna de Bay is the largest lake in the Philippines.* Sentence: "After the pipe broke, our kitchen was **Laguna de Bay**."
+
+Now write your own sentences.
+
 5. Write one sentence with the literal meaning of **anchor**, and one that implies something. (An anchor is a heavy object that keeps a ship in place.)
 
 ## Self-check

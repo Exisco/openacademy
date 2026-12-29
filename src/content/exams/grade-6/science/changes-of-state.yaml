@@ -79,11 +79,11 @@ concepts:
       - ask: |
           Which word completes the flowchart?
 
-          > gelatin mix (liquid) → heat given off, set in the cold → gelatin (___)
+          > soup (liquid) → freezing → block of soup (___)
         level: easy
         choices: ["gas", "solid", "liquid"]
         answer: "solid"
-        why: "The gelatin became firm, so the last box says solid."
+        why: "Freezing turns a liquid into a solid, so the last box says solid."
       - ask: "What does an arrow in a flowchart tell you?"
         level: easy
         choices: ["which color to use", "what happens next", "how heavy something is"]

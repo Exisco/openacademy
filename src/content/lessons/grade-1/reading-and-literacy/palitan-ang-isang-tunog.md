@@ -49,7 +49,7 @@ Puwedeng palitan ang tunog sa **unahan**, sa **gitna** o sa **dulo**.
 3. Ilagay ang bagong tunog. Huwag baguhin ang iba.
 4. Sabihin nang tuloy-tuloy ang bagong salita.
 
-**Subukin.** Maglatag ng dalawang tansan para sa **la-ta**. Sabihin ang **la** sa una at ang **ta** sa ikalawa. Itulak palayo ang una at maglagay ng bagong tansan. Ito naman ang **ba**. Ano na ang salita? **Bata**!
+**Subukin.** Maglatag ng dalawang tansan para sa **la-ta**. Sabihin ang **la** sa una at ang **ta** sa ikalawa. Itulak palayo ang una at maglagay ng bagong tansan. Ang /l/ lang ang papalitan natin ng /b/. Pareho pa rin ang /a/. Ang **la** ay naging **ba**. Ano na ang salita? **Bata**!
 
 ## Worked examples
 
@@ -143,6 +143,6 @@ Basahin nang malakas ang mga salita. Hindi kailangang marunong nang bumasa ang b
 
 Minsan, walang kahulugan ang nabubuong salita. Ayos lang iyon. Itanong: "Totoong salita ba iyan?" Magtawanan kayo at sumubok ng iba.
 
-May mga salitang nagbabago ang diin kapag pinalitan ang tunog, tulad ng *puno* at *puso*. Sabihin lang ang bagong salita sa karaniwang bigkas nito.
+May mga salitang nagbabago ang diin kapag pinalitan ang tunog, tulad ng *pula* (pulá) at *pila* (píla). Sabihin lang ang bagong salita sa karaniwang bigkas nito.
 
 Pumili ng malinis na tansan na walang matalim na gilid. Bantayan ang bata, at huwag hayaang isubo ang tansan o bato. Ilayo ang mga ito sa mga sanggol at maliliit na bata.

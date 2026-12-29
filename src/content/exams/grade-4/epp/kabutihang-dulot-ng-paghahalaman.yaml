@@ -43,21 +43,21 @@ concepts:
         choices: ["Ibinebenta ni Tatay ang sobrang sili.", "Nasisilungan ng mga tao at kalabaw ang punong akasya.", "Pinag-aaralan ni Ate ang tamang pagdidilig."]
         answer: "Nasisilungan ng mga tao at kalabaw ang punong akasya."
         why: "Parehong nakikinabang sa lilim ang mga tao at ang kalabaw."
-      - ask: "₱60 ang gastos sa gulay bawat linggo. Dahil sa taniman, ₱35 na lang. Magkano ang natipid sa **dalawang** linggo?"
+      - ask: "Dati, ₱60 ang gastos ng pamilya sa gulay bawat linggo. Dahil sa taniman, ₱35 na lang. Anong kabutihan ng paghahalaman ang ipinakikita nito?"
         level: hard
-        choices: ["₱25", "₱50", "₱70"]
-        answer: "₱50"
-        why: "60 − 35 = 25 bawat linggo. 25 + 25 = 50 sa dalawang linggo."
+        choices: ["may tirahan ang mga ibon", "nakatitipid ang pamilya", "naiiwasan ang erosyon"]
+        answer: "nakatitipid ang pamilya"
+        why: "Mas mababa ang ₱35 kaysa sa ₱60, kaya may natitipid ang pamilya."
       - ask: "Naging kompost ang balat ng gulay, at inilagay ito sa taniman. Alin ang dalawang kabutihan nito?"
         level: hard
         choices: ["nawala ang mga ugat at tumigas ang lupa", "nabawasan ang basura at tumaba ang lupa", "dumami ang basura at lumamig ang lupa"]
         answer: "nabawasan ang basura at tumaba ang lupa"
         why: "Hindi na itinapon ang balat, at naging pampataba ito ng lupa."
-      - ask: "Alin ang **pinakamagandang** dahilan para magtanim sa komunidad?"
+      - ask: "Totoo ang lahat ng ito. Alin ang dahilan na sumasaklaw sa **tatlong** nakikinabang sa paghahalaman?"
         level: hard
-        choices: ["Nakatutulong ito sa tao, hayop at kapaligiran", "Nagiging magkakamukha ang mga bahay", "Hindi na kailangang magtapon ng basura nang tama"]
+        choices: ["Nakatutulong ito sa tao, hayop at kapaligiran", "Nakatitipid ang mga pamilya sa ulam", "May masisilungan ang mga hayop"]
         answer: "Nakatutulong ito sa tao, hayop at kapaligiran"
-        why: "Saklaw nito ang tatlong nakikinabang sa paghahalaman."
+        why: "Tao, hayop at kapaligiran ang tatlong nakikinabang. Isa lang ang binabanggit ng ibang dahilan."
   - name: "Bakit mahalaga?"
     questions:
       - ask: "Ano ang **erosyon**?"
@@ -87,7 +87,7 @@ concepts:
         why: "Kailangan ng maraming halaman ang polen para magkabunga."
       - ask: "Pinutol ang lahat ng puno sa burol. Ano ang maaaring mangyari kapag malakas ang ulan?"
         level: hard
-        choices: ["Mas kakapit ang lupa", "Mas madaling matatangay ang lupa", "Hindi na babasa ang lupa"]
+        choices: ["Mas kakapit ang lupa", "Mas madaling matatangay ang lupa", "Hindi na mababasa ang lupa"]
         answer: "Mas madaling matatangay ang lupa"
         why: "Wala nang mga ugat na kumakapit sa lupa."
       - ask: "Naubos ang mga bulaklak sa isang lugar. Ano ang **unang** epekto nito sa mga paruparo?"

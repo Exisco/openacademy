@@ -24,7 +24,7 @@ One morning, Mang Isko sees that some of his tilapia did not come up to eat. Two
 
 Three things often come together:
 
-1. **A cause of disease** is in the water, such as bacteria, a fungus or a parasite.
+1. **A cause of disease** is in the water, such as bacteria, a fungus or a parasite. A **parasite** is a living thing that lives on or in the fish and feeds on it.
 2. **The fish is weak.** It is stressed, hurt or poorly fed.
 3. **The pond is in bad condition.** It is dirty, crowded, too hot or low in oxygen.
 
@@ -64,11 +64,13 @@ Different diseases can look alike. A sign tells you that something is wrong. Onl
 **Control: when fish look sick**
 
 1. **Tell** the owner or an adult in charge, and call the municipal fisheries office or BFAR (the Bureau of Fisheries and Aquatic Resources).
-2. **Separate** the sick fish if you can.
+2. **Separate** the sick fish. An adult does this, with gloves and a net.
 3. **Check the water** and improve it. Reduce the feed.
-4. **Remove dead fish** every day. An adult buries them away from the pond and any well.
+4. **Remove dead fish** every day. An adult takes them out with gloves, and buries them away from the pond and any well.
 5. **Keep** nets, water and fish from the sick pond out of other ponds.
 6. **Write down** the date, the signs and how many fish are sick.
+
+**Stay safe.** Don't touch sick or dead fish, and don't go near a pond without an adult. Some germs from fish can enter a cut and make you sick. Wash your hands with soap after you touch fish, nets or pond water.
 
 **Medicine is for experts.** Antibiotics work only against bacteria, not against parasites or fungi. If they are used the wrong way, bacteria can become harder to kill. Only an adult uses medicine, with advice from a veterinarian or fisheries officer. Never sell or eat fish that look sick or were found dead.
 
@@ -80,7 +82,7 @@ Different diseases can look alike. A sign tells you that something is wrong. Onl
 
 Torn fins are part of the body. Gasping is something that the fish **does**.
 
-**Gasping at the surface** is a sign in behavior. It often means that the water is low in oxygen.
+**Gasping at the surface** is the sign about behavior. It often means that the water is low in oxygen.
 
 ### Example 2
 
@@ -120,7 +122,7 @@ Mang Isko checks 40 fish. 10 have red sores.
 | Water | clear green | dark, bad smell |
 | Leftover feed | none | a lot at the bottom |
 
-Which pond has the higher risk of disease? **Pond B**. It is crowded and dirty, so the fish are stressed. Mang Isko should have the fish thinned out, remove the waste and improve the water.
+Which pond has the higher risk of disease? **Pond B**. It is crowded and dirty, so the fish are stressed. Mang Isko should move some of the healthy fish to another clean pond, remove the waste and improve the water.
 
 ### Example 6
 
@@ -130,7 +132,7 @@ Nilo sees cotton-like tufts on one fish. He says, "Let's pour antibiotics into t
 
 The tufts point to a fungus-like mold, and antibiotics work only against **bacteria**. Medicine poured into a pond can also harm other living things.
 
-Nilo should **separate the fish, tell an adult and call the fisheries office**.
+Nilo should **tell an adult first**. The adult can separate the fish and call the fisheries office.
 
 ## Practice
 

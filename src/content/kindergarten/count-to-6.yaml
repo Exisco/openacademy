@@ -72,16 +72,16 @@ screens:
       - Magdagdag ng *isa pa*. Ilan na?
     tip:
       en: "Put the screen down and play. Count each spoon as it lands on the plate. When there are six, spread them out in a long line and count again. It is still six! Then clap six times together, or take six big steps."
-      fil: "Itabi muna ang cellphone o tablet at maglaro. Bilangin ang bawat kutsara paglapag nito sa plato. Kapag anim na, ihanay ang mga ito nang mahaba at bilangin ulit. Anim pa rin! Pagkatapos, sabay na pumalakpak nang anim na beses, o humakbang nang anim na malalaking hakbang."
+      fil: "Itabi muna ang cellphone o tablet at maglaro. Bilangin ang bawat kutsara paglapag nito sa plato. Kapag anim na, paglayu-layuin ang mga ito sa isang mahabang hanay at bilangin ulit. Anim pa rin! Pagkatapos, sabay na pumalakpak nang anim na beses, o humakbang nang malaki nang anim na beses."
   - kind: tap
     ask:
       en: Which picture has four?
       fil: Aling larawan ang may apat?
     right: 1
     pictures:
-      - scene: "day: ball 34 big, ball 66 big"
-        en: Two balls.
-        fil: Dalawang bola.
+      - scene: "day: ball 10, ball 26, ball 42, ball 58, ball 74, ball 90"
+        en: Six balls.
+        fil: Anim na bola.
       - scene: "day: ball 14, ball 38, ball 62, ball 86"
         en: Four balls.
         fil: Apat na bola.

@@ -40,7 +40,15 @@ If you folded with care, the other edge is at 45. Half of 90 is 45.
 
 ### 2. Draw it
 
-This angle opens from the right. The line on the right points at the 0 of the **inner** row. So we read the inner row.
+Here is your folded corner on a protractor. It opens from the right. The line on the right points at the 0 of the **inner** row. So we read the inner row.
+
+```picture
+protractor 45
+```
+
+The other line is halfway between 40 and 50. The angle is **45°**.
+
+Here is a wider angle. It opens from the right too.
 
 ```picture
 protractor 60
@@ -65,9 +73,11 @@ The other line points at 60 in the outer row. This angle is also **60°**.
 3. Start at the 0 on your line. Count up to 60 in that row, and make a small dot.
 4. Take the protractor away. Join the point and the dot with your ruler.
 
+Is a line too short to reach the numbers? Make it longer with your ruler. The size of the angle stays the same.
+
 ### 3. Write it
 
-Write the size with the degree sign: **60°**.
+Write the size with the degree sign. Your folded corner is **45°**, and your drawing is **60°**.
 
 Then check it with what you know:
 
@@ -197,10 +207,10 @@ If one is different, find the 0 on the line first. Then count up slowly in that 
 
 ## Note for the parent or facilitator
 
-No protractor at home? Print this page, cut out one of the drawn protractors, and lay it on the angle. You can also borrow one from a neighbor or the school.
+No protractor at home? Borrow one from a neighbor, a classmate or the school. If you can print this page, you can also cut out one of the drawn protractors and use it.
 
 The two rows of numbers cause most mistakes. Before your child reads a number, ask, "Is this angle smaller or wider than the corner of a sheet of paper?" That question catches the wrong row at once.
 
 When your child draws, one or two degrees more or less is fine at this age. The lines of an angle can be longer than they are on paper, and the size stays the same.
 
-It is fine to use two days for this lesson: measuring on the first day, and drawing on the second.
+This lesson may take more than 30 minutes, so it is fine to use two days. On the first day, do the measuring parts and Practice 1 to 3. On the second day, do the drawing parts, Practice 4 and 5, and Check yourself.
