@@ -136,7 +136,7 @@ Palitan ng /a/ ang tunog na /u/.
 
 Hanapin ang mali.
 
-Nakita ni Omi ang salitang **bata**. Binigkas niya ito na "bato".
+Nakita ni Omi ang salitang **bata**. Ang basa niya rito ay "bato".
 
 Tingnan ang huling letra. Ito ay **a**. Ang tunog ay /a/.
 
@@ -159,7 +159,7 @@ Gumawa ng sarili mong munting aklat.
 
 1. Basahin nang malakas: **buto**, **butas**, **ubo**.
 2. Sino si Tuti?
-3. Sino ang akala ni Tito na si Tuti?
+3. Sino ang inakala ni Tito na si Tuti?
 4. Saan nagtago si Tuti? Tingnan ang larawan.
 
 ## Answer key

@@ -212,6 +212,6 @@ No protractor at home? Borrow one from a neighbor, a classmate or the school. If
 
 The two rows of numbers cause most mistakes. Before your child reads a number, ask, "Is this angle smaller or wider than the corner of a sheet of paper?" That question catches the wrong row at once.
 
-When your child draws, one or two degrees more or less is fine at this age. The lines of an angle can be longer than they are on paper, and the size stays the same.
+When your child draws, one or two degrees more or less is fine at this age. If a line is too short to reach the numbers, your child can make it longer with a ruler. The size of the angle stays the same.
 
 This lesson may take more than 30 minutes, so it is fine to use two days, about 30 minutes each. On the first day, do the measuring parts and Practice 1 to 3. On the second day, do the drawing parts, Practice 4 and 5, and Check yourself.

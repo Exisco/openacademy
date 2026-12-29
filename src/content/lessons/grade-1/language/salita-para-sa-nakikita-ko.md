@@ -111,7 +111,7 @@ words house umbrella
 
 Umuulan. May dalang payong si Lola.
 
-"**Umuulan** (kilos) kaya binuksan ni **Lola** (ngalan) ang **malaking** (katangian) payong."
+"**Naglalakad** (kilos) ang **masayang** (katangian) **lola** (ngalan)."
 
 ### Halimbawa 6
 
@@ -150,7 +150,7 @@ Sagutin nang malakas.
 
 **Kaya mo na ba?**
 
-1. Tama ang anumang guhit tungkol sa araw mo.
+1. Tama ang anumang guhit ng pangyayaring nagpasaya sa iyo.
 2. Halimbawa: Si Tatay at ako. Nasa parke kami.
 3. Halimbawa: Naglalaro kami.
 4. Halimbawa: Asul ang bola.

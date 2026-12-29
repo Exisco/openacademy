@@ -23,13 +23,13 @@ May laro tayo. Isang tunog lang ang papalitan, at iba na ang salita!
 Sabihin: **mata**.
 
 ```picture
-boxes ma-ta
+boxes m-a-t-a
 ```
 
 Ang unang tunog ay **/m/**. Alisin ito. Ilagay ang **/l/**.
 
 ```picture
-boxes la-ta
+boxes l-a-t-a
 ```
 
 **Lata** na ito!
@@ -40,7 +40,7 @@ Puwedeng palitan ang tunog sa **unahan**, sa **gitna** o sa **dulo**.
 | --- | --- | --- |
 | **m**ata | /m/ ng /l/ | **l**ata |
 | pi**s**o | /s/ ng /t/ | pi**t**o |
-| bat**a** | /a/ sa dulo ng /o/ | bat**o** |
+| bat**a** | huling /a/ ng /o/ | bat**o** |
 
 **Ganito ang gawin:**
 

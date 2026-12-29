@@ -35,7 +35,7 @@ Maraming sagot si Aling Nena. Hatiin natin ang mga ito sa tatlo.
 - **Tirahan.** Namumugad ang mga ibon sa puno. Nagtatago ang mga kulisap sa mga dahon.
 - **Lilim.** Sumisilong ang mga hayop kapag mainit.
 
-Tinutulungan din ng hayop ang halaman. Kapag lumilipat ang bubuyog sa mga bulaklak, naililipat nito ang **polen**. Kailangan ito ng maraming halaman para magkabunga.
+Tinutulungan din ng hayop ang halaman. Kapag lumilipat ang bubuyog sa mga bulaklak, naililipat nito ang **polen**, ang pinong pulbos sa loob ng bulaklak. Kailangan ito ng maraming halaman para magkabunga.
 
 **3. Para sa kapaligiran**
 
@@ -43,7 +43,7 @@ Tinutulungan din ng hayop ang halaman. Kapag lumilipat ang bubuyog sa mga bulakl
 - **Lupa.** Kinakapitan ng mga ugat ang lupa, kaya hindi ito madaling maanod ng ulan. **Erosyon** o pagguho ng lupa ang tawag sa pagkaanod nito.
 - **Baha.** Tinutulungan ng mga halaman ang lupa na sumipsip ng tubig-ulan.
 - **Init.** Mas malamig sa lilim ng mga puno.
-- **Basura.** Puwedeng gawing kompost ang balat ng gulay at tuyong dahon, sa halip na itapon.
+- **Basura.** Puwedeng gawing **kompost**, o patabang mula sa nabulok na halaman, ang balat ng gulay at tuyong dahon, sa halip na itapon.
 
 **Magkakaugnay ang tatlo**
 

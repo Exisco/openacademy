@@ -87,8 +87,8 @@ concepts:
         why: "Kailangan ng maraming halaman ang polen para magkabunga."
       - ask: "Pinutol ang lahat ng puno sa burol. Ano ang maaaring mangyari kapag malakas ang ulan?"
         level: hard
-        choices: ["Mas kakapit ang lupa", "Mas madaling matatangay ang lupa", "Hindi na mababasa ang lupa"]
-        answer: "Mas madaling matatangay ang lupa"
+        choices: ["Mas kakapit ang lupa", "Mas madaling matangay ang lupa", "Hindi na mababasa ang lupa"]
+        answer: "Mas madaling matangay ang lupa"
         why: "Wala nang mga ugat na kumakapit sa lupa."
       - ask: "Naubos ang mga bulaklak sa isang lugar. Ano ang **unang** epekto nito sa mga paruparo?"
         level: hard

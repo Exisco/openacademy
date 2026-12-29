@@ -143,6 +143,6 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 
 Sabihin nang malakas ang mga salita. Tainga ang ginagamit sa tugma, hindi lang mata. Kung nahihirapan ang bata, pahabain ang dulo: "gulaaay, bahaaay."
 
-Sa tulang Filipino, magkatugma rin ang mga salitang nagtatapos sa parehong patinig at parehong bigkas, tulad ng *bola* at *mesa*. Kung ito ang ibigay ng bata, tama siya. Sa araling ito, mas madalas nating gamitin ang mga salitang mas marami ang magkaparehong tunog sa dulo, dahil mas madali itong marinig.
+Sa tulang Filipino, magkatugma rin ang mga salitang nagtatapos sa parehong patinig at parehong bigkas, tulad ng *bola* at *mesa*. Kung ito ang ibigay ng bata, tama siya. Sa araling ito, madalas nating gamitin ang mga salitang tulad ng *gulay* at *bahay*. Dalawang tunog sa dulo ang pareho, kaya mas madaling marinig ang tugma.
 
 Maglaro habang naglalakad o nagliligpit. Magsabi ng isang salita at hayaang humanap ang bata ng katugma. Puwede ang nakakatawa.

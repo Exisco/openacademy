@@ -50,8 +50,8 @@ concepts:
         why: "Magkaiba ang kakayahan nila, pero pareho silang mahalaga."
       - ask: "Magkakaiba ang gawa ng apat na bata para sa isang dula. Bakit mabuti ito?"
         level: hard
-        choices: ["Mas mabilis silang mag-aaway", "Nagtutulungan ang iba-ibang kakayahan", "Isa lang ang kailangang gumawa"]
-        answer: "Nagtutulungan ang iba-ibang kakayahan"
+        choices: ["Mas mabilis silang mag-aaway", "Nakatutulong ang kakayahan ng bawat isa", "Isa lang ang kailangang gumawa"]
+        answer: "Nakatutulong ang kakayahan ng bawat isa"
         why: "Mas maganda ang nabubuo kapag may naiaambag ang bawat isa."
       - ask: "Kambal sina Ara at Ana. Magkamukha sila. Natatangi ba ang bawat isa?"
         level: hard
@@ -75,7 +75,7 @@ concepts:
         choices: ["\"Mas maganda ang sa akin.\"", "\"Ang ganda ng gawa mo!\"", "\"Pangit iyan.\""]
         answer: "\"Ang ganda ng gawa mo!\""
         why: "Pinupuri natin ang mabuting ginawa ng iba."
-      - ask: "Iba ang wika ng bagong kapitbahay. Ano ang tama?"
+      - ask: "May bagong batang kapitbahay. Iba ang wika niya. Kasama mo si Nanay. Ano ang tama?"
         level: easy
         choices: ["Ngumiti at makipagkilala", "Pagtawanan ang salita niya", "Huwag siyang pansinin"]
         answer: "Ngumiti at makipagkilala"

@@ -166,7 +166,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 
 1. Ano ang ibinibintang kay Crispin? Ano ang sagot niya?
 2. Ano ang nangyari sa handa ni Sisa?
-3. Bakit nag-iisang umuwi si Basilio, at bakit may sugat siya?
+3. Bakit mag-isang umuwi si Basilio, at bakit may sugat siya?
 4. Ano ang **hindi** sinabi ni Basilio sa ina? Bakit?
 5. Ilarawan si Sisa sa dalawang pangungusap. Gumamit ng patunay mula sa kuwento.
 6. Pumili ng isang problema sa eksena. Anong kalagayan noong panahon ng Espanya ang naging dahilan nito? Paano ito dapat hinarap nang makatarungan?

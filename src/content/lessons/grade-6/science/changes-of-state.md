@@ -55,7 +55,7 @@ Read the first line with **heat taken in**. Read the second line with **heat giv
 
 1. Write the first state in a box.
 2. Ask, "Is heat taken in or given off?"
-3. Draw an arrow. Write the name of the change beside it.
+3. Draw an arrow. Write the name of the change beside it. On one line, put the name between two arrows, like this: ice (solid) → melting → water (liquid).
 4. Write the new state in the next box. Repeat until the story ends.
 
 **Look closely**
@@ -64,7 +64,9 @@ Read the first line with **heat taken in**. Read the second line with **heat giv
 - **Evaporation needs no boiling.** A puddle dries at any temperature, from its surface. Boiling is fast evaporation that happens all through the liquid.
 - **Not only water changes state.** Candle wax and chocolate melt. Cooking oil can turn solid in a cold place.
 
-**Try it.** Put one ice cube on a plate in the shade and one in the sun. Go on with the lesson while you wait, and check them every five minutes. Which melts first? Draw a flowchart for each. Beside the melting arrow, write how many minutes the ice took to melt. If some ice is left at the end of the lesson, write "not all melted yet" and the minutes so far.
+**Try it.** Pour cold water into a dry glass. After five minutes, touch the outside. Is it wet?
+
+**Try this too.** Put one ice cube on a plate in the shade and one in the sun. Go on with the lesson while you wait, and check them every five minutes. Which melts first? Draw a flowchart for each. Beside the melting arrow, write how many minutes the ice took to melt. If some ice is left at the end of the lesson, write "not all melted yet" and the minutes so far.
 
 ## Worked examples
 

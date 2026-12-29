@@ -53,7 +53,7 @@ concepts:
         choices: ["malamig, yelo, tumutulo", "malamig, mahaba, berde", "ahas, mahaba, gumagapang"]
         answer: "malamig, mahaba, berde"
         why: "Sinasabi ng tatlong salita ang hitsura o pakiramdam."
-      - ask: "\"Puti ang pusa na natutulog sa silya.\" Aling salita ang **katangian**?"
+      - ask: "\"Puti ang pusang natutulog sa silya.\" Aling salita ang **katangian**?"
         level: hard
         choices: ["pusa", "puti", "natutulog"]
         answer: "puti"
@@ -107,8 +107,8 @@ concepts:
         why: "Kumpleto ito: may ngalan, kilos at katangian."
       - ask: "\"Kumakain ang matabang baboy sa bakuran.\" Aling salita ang **kilos**, at alin ang **katangian**?"
         level: hard
-        choices: ["mataba, tapos kumakain", "baboy, tapos bakuran", "kumakain, tapos mataba"]
-        answer: "kumakain, tapos mataba"
+        choices: ["Kilos ang mataba. Katangian ang kumakain.", "Kilos ang baboy. Katangian ang bakuran.", "Kilos ang kumakain. Katangian ang mataba."]
+        answer: "Kilos ang kumakain. Katangian ang mataba."
         why: "Kumakain ang ginagawa ng baboy. Mataba ang hitsura nito."
       - ask: "\"Mataas ang puno ng niyog.\" Ano ang sinasabi ng **mataas**?"
         level: hard

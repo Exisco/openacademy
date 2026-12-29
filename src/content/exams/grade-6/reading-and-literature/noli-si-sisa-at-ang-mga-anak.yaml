@@ -60,7 +60,7 @@ concepts:
         why: "Kasama rito ang mahahalagang pangyayari sa magkapatid at sa ina."
   - name: "Ipaliwanag at iugnay sa panahon"
     questions:
-      - ask: "Ano ang ipinakikita ng hindi pagkain ni Sisa para may matira sa mga anak?"
+      - ask: "Hindi kumain si Sisa para may matira sa mga anak. Ano ang ipinakikita nito?"
         level: easy
         choices: ["pagkainis", "pagmamahal", "pagmamataas"]
         answer: "pagmamahal"
