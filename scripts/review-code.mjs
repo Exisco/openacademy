@@ -27,8 +27,10 @@ const fixes = `${folder}/fixes.bundle`;
 const rounds = 3;
 /** Tries to get the checks green again after a round of fixes. The checks stop at the first that fails, so a second one may show only then. */
 const repairs = 3;
-/** With less time left than this, in milliseconds, no repair starts, because the checks have to run again after it. */
-const repairTime = 20 * 60_000;
+/** What has to fit in after a repair, in milliseconds: all the checks, and then a review of everything that was read, which may take 40 minutes. */
+const afterRepair = 50 * 60_000;
+/** With less time left than this, no repair starts. */
+const repairTime = afterRepair + 10 * 60_000;
 /** What a push adds to a pull request is searched only once, unless it has more lines than this. */
 const bigPush = 200;
 const bot = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
@@ -40,16 +42,16 @@ const intoMain = (process.env.GITHUB_BASE_REF || 'main') === 'main';
 
 /** No question or check starts or goes on after this, so that the result is still posted before the workflow's own time limit. */
 const stopAt = Date.now() + 110 * 60_000;
-/** In milliseconds. Throws when it is used up, which leaves the review unfinished. */
-function timeLeft() {
-  const left = stopAt - Date.now();
+/** In milliseconds, without what is kept for later. Throws when it is used up, which leaves the review unfinished. */
+function timeLeft(keep = 0) {
+  const left = stopAt - Date.now() - keep;
   if (left < 60_000) throw new Error('The code review ran out of time');
   return left;
 }
-/** Asks once, and once more if there is no usable answer. `use` throws for an incomplete answer, and `again` runs before the second try. */
-async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = () => {}) {
+/** Asks once, and once more if there is no usable answer. `use` throws for an incomplete answer, and `again` runs before the second try. Both tries leave the time in `keep` for later. */
+async function ask({ minutes = 10, keep, ...task }, use = (answer) => answer, again = () => {}) {
   for (let attempt = 1; ; attempt++) {
-    const left = Math.floor(timeLeft() / 60_000);
+    const left = Math.floor(timeLeft(keep) / 60_000);
     try {
       return use(await askClaude({ ...task, minutes: Math.min(minutes, left) }));
     } catch (error) {
@@ -80,13 +82,14 @@ async function review(range, paths, nits, notes = ['']) {
     console.log(reply);
     return readFindings(reply).map((f) => ({ ...f, file: f.file.replace(`${process.cwd()}/`, '') })).filter((f) => !isLessonWork(f.file));
   });
-  // All of them must finish. A search that broke off may have missed what only it was told to look for.
+  // All of them must finish. A search that broke off may have missed what only it was told to look for. The error carries what the others found.
   const lists = await Promise.allSettled(notes.map(search));
   const failed = lists.find((l) => l.status === 'rejected');
-  if (failed) throw failed.reason;
-  const found = lists.flatMap((l) => l.value);
-  console.log(`Searches: ${lists.map((l) => l.value.length).join(' + ')} found`);
-  return notes.length === 1 || found.length < 2 ? found : grouped(found);
+  const all = lists.flatMap((l) => l.value ?? []);
+  console.log(`Searches: ${lists.map((l) => l.value?.length ?? 'unfinished').join(' + ')} found`);
+  const found = notes.length === 1 || all.length < 2 ? all : await grouped(all);
+  if (failed) throw Object.assign(failed.reason, { found });
+  return found;
 }
 /** Makes one problem of those that were found twice. If that gets no answer, they all stay as they are. */
 async function grouped(found) {
@@ -121,7 +124,7 @@ async function attend(base) {
   const text = diff(base, '--', ...codeIn(paths), ':!package-lock.json');
   return ask({ name: 'What needs a person', prompt: attentionPrompt(process.env.TITLE ?? '', process.env.BODY ?? '', paths, text.slice(0, 400_000)), schema: attentionSchema });
 }
-const edit = (name, prompt, schema, use, again) => ask({ name, prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30 }, use, again);
+const edit = (name, prompt, schema, use, again, keep) => ask({ name, prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30, keep }, use, again);
 /** Throws away everything since the last commit. */
 function undo() {
   git('reset', '--hard');
@@ -203,8 +206,18 @@ async function run() {
     const old = stillOpen((seen.open ?? []).filter((f) => !isUntested(f)));
     // Its failure is dealt with below, too.
     old.catch(() => {});
-    if (read.length) found = await look(`${start}..HEAD`, read.length < fresh.length ? read : undefined, true, notes);
+    let failure;
+    if (read.length) {
+      try {
+        found = await look(`${start}..HEAD`, read.length < fresh.length ? read : undefined, true, notes);
+      } catch (error) {
+        failure = error;
+        found = error.found ?? [];
+      }
+    }
     found = await together(await old, found);
+    // Only now, so that the report lists what the other searches found and what is still open.
+    if (failure) throw failure;
     const attention = await attending;
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
@@ -224,7 +237,7 @@ async function run() {
         for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > repairTime; repair++) {
           console.log(failed.output);
           try {
-            await edit('Repair', repairPrompt(failed.output), repairSchema);
+            await edit('Repair', repairPrompt(failed.output), repairSchema, undefined, undefined, afterRepair);
             repaired = true;
             dropped = stage() || dropped;
             failed = failedChecks(base);
