@@ -104,6 +104,15 @@ describe('the result', () => {
     expect(joinSame([a, b, c], [[1], [2, 2], [9, 0, 3]])).toEqual([a, b, c]);
     expect(joinSame([a, b, c], [[1, 2], [2, 3]])).toMatchObject([{ summary: 'One' }, { summary: 'Three' }]);
   });
+  it('gives a joined problem a place that the fixer can change, if there is one', () => {
+    const workflow = { ...finding, file: '.github/workflows/a.yml', line: 7, summary: 'In the workflow', note: 'No.' };
+    const code = { ...finding, file: 'src/a.ts', line: 8, summary: 'In the code' };
+    const [joined, ...rest] = joinSame([workflow, code], [[1, 2]]);
+    expect(rest).toEqual([]);
+    expect(joined).toMatchObject({ file: 'src/a.ts', line: 8, summary: 'In the code', note: 'No.' });
+    expect(joined.failure_scenario).toContain('.github/workflows/a.yml:7: In the workflow');
+    expect(joinSame([workflow, workflow], [[1, 2]])).toMatchObject([{ file: '.github/workflows/a.yml' }]);
+  });
   it('tells the next review where to start, and what was left open', () => {
     const open = [{ ...finding, summary: 'Ang ñ at “ito” --> <!-- seen: W10= -->' }];
     const disputed = [{ ...finding, fixed: false, note: 'No.' }, { ...finding, severity: 'nit', fixed: false, note: 'No.' }];

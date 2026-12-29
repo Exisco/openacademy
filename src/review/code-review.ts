@@ -98,15 +98,19 @@ Give "groups": for each problem that is there more than once, a list of its numb
 ${listed(findings)}
 </problems>`;
 export const sameSchema = object({ groups: { type: 'array', items: numbers } });
-/** Makes one problem of each group. It keeps the words of all of them, so that the fixer still sees a problem that was grouped by mistake. */
+/** GitHub lets no workflow change a workflow, so problems there are left for a person. */
+export const outOfReach = (path: string) => path.startsWith('.github/');
+/** Makes one problem of each group, at a place that the fixer can change if there is one. It keeps the words of all of them, so that the fixer still sees a problem that was grouped by mistake. */
 export function joinSame(findings: Finding[], groups: number[][]): Finding[] {
   const gone = new Set<number>();
   const joined = [...findings];
   for (const group of groups) {
     const [first, ...others] = [...new Set(group)].filter((n) => findings[n - 1] && !gone.has(n)).sort((a, b) => a - b);
     if (!others.length) continue;
-    const all = [first, ...others].map((n) => findings[n - 1]);
+    const all = [first, ...others].map((n) => findings[n - 1]).sort((a, b) => Number(outOfReach(a.file)) - Number(outOfReach(b.file)));
     joined[first - 1] = {
+      // The first one may have an earlier fixer's note.
+      ...findings[first - 1],
       ...all[0],
       severity: (all.find((f) => !minor(f)) ?? all[0]).severity,
       failure_scenario: [all[0].failure_scenario, ...all.slice(1).map((f) => `Another reviewer, at ${f.file}:${f.line}: ${f.summary} ${f.failure_scenario}`)].join(' '),

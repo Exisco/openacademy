@@ -19,7 +19,7 @@ import { askClaude } from './claude.mjs';
 import { image, locked } from './container.mjs';
 import { all, fileAt, git, github, repository } from './github.mjs';
 import { onlyText } from './quiet.mjs';
-import { attentionPrompt, attentionSchema, codeIn, commitNote, fitting, fixedTitle, fixesSchema, fixPrompt, isLessonWork, joinSame, lastSeen, linesIn, matchFixes, mayMerge, mergesByItself, minor, needsBrowser, notStarted, onlyListed, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePrompt, sameSchema, searchNotes, sinceNote, stillPrompt, stillSchema, unsettled, verdict, whichStill } from '../src/review/code-review.ts';
+import { attentionPrompt, attentionSchema, codeIn, commitNote, fitting, fixedTitle, fixesSchema, fixPrompt, isLessonWork, joinSame, lastSeen, linesIn, matchFixes, mayMerge, mergesByItself, minor, needsBrowser, notStarted, onlyListed, outOfReach, personReasons, readFindings, readNumstat, repairPrompt, repairSchema, report, reportTitle, samePrompt, sameSchema, searchNotes, sinceNote, stillPrompt, stillSchema, unsettled, verdict, whichStill } from '../src/review/code-review.ts';
 
 const folder = '.code-review';
 const fixes = `${folder}/fixes.bundle`;
@@ -127,8 +127,6 @@ function undo() {
   git('reset', '--hard');
   git('clean', '-fd');
 }
-/** GitHub lets no workflow change a workflow, so problems there are left for a person. */
-const outOfReach = (path) => path.startsWith('.github/');
 /** Says whether it had to throw away changes to `.github/`. */
 function stage() {
   git('add', '--all');
