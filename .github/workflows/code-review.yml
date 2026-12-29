@@ -84,7 +84,7 @@ jobs:
       - if: steps.script.outputs.ready
         working-directory: main
         run: npm ci --ignore-scripts && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
-      # Without an answer, the whole pull request is read again.
+      # Without an answer, the review ends as not finished, so that no problem that was left open gets lost.
       - id: last
         if: steps.script.outputs.ready
         continue-on-error: true

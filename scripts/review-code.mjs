@@ -177,6 +177,8 @@ async function run() {
 
   // Every new look at the same code finds something else. So all of it is searched several times at first, and later only what is new.
   const seen = JSON.parse(process.env.SEEN || '{}');
+  /** The step before this one always gives an answer, so GitHub didn't tell it what the last review left open. */
+  const forgotten = process.env.SEEN === '';
   const start = startOf(base, seen.commit);
   const again = start !== base;
   const fresh = again ? changedSince(start) : changed;
@@ -194,6 +196,7 @@ async function run() {
   /** The last commit that was read to the end. */
   let readTo;
   try {
+    if (forgotten) throw new Error('GitHub did not say what the last review left open');
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
@@ -299,7 +302,7 @@ async function run() {
   // The next review starts from here, unless this one broke off before it read everything, or left fixes that nobody read.
   outcome.unread = git('rev-parse', 'HEAD') !== readTo;
   // Without the missing browser test, because a long mark cuts off words, and `isUntested` wouldn't know it any more.
-  outcome.seen = unsettled(outcome).filter((f) => !isUntested(f));
+  if (!forgotten) outcome.seen = unsettled(outcome).filter((f) => !isUntested(f));
   const now = changedSince(base);
   outcome.person = [...new Set([...personReasons(now, process.env.AUTHOR ?? ''), ...person])];
   if (git('rev-parse', 'HEAD') !== original) {
@@ -335,10 +338,10 @@ function mergingIsOn() {
 }
 
 /** For the next step of the workflow, because `run` has no sign-in to GitHub. */
-function seen() {
-  const last = lastSeen(all(`pulls/${process.env.PULL}/reviews`));
+async function seen() {
+  const last = await patiently(() => lastSeen(all(`pulls/${process.env.PULL}/reviews`)));
   console.log(`${last?.commit ? `A review read ${last.commit} to the end` : 'No review has read this pull request to the end yet'}. Problems left open: ${last?.open.length ?? 0}`);
-  if (last) appendFileSync(process.env.GITHUB_OUTPUT, `seen=${JSON.stringify(last)}\n`);
+  appendFileSync(process.env.GITHUB_OUTPUT, `seen=${JSON.stringify(last ?? {})}\n`);
 }
 
 async function publish() {
@@ -430,7 +433,7 @@ async function merge(number, sha) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === 'scope') console.log(needsBrowser(changedSince(args[0]).map((c) => c.path)) ? 'code' : 'lessons');
-else if (command === 'seen') seen();
+else if (command === 'seen') await seen();
 else if (command === 'run') await run();
 else if (command === 'publish' && existsSync(`${folder}/event`)) await publish();
 else if (command === 'merge' && /^\d+$/.test(args[0]) && /^[0-9a-f]{40}$/.test(args[1])) await merge(args[0], args[1]);
