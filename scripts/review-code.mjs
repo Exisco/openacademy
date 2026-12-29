@@ -103,7 +103,7 @@ const together = async (known, found) => (known.length && found.length ? grouped
 /** Those of the problems, left open or fixed before, that the pull request still has. */
 async function stillOpen(problems) {
   if (!problems.length) return [];
-  return ask({ name: 'What is still there', prompt: stillPrompt(problems), schema: stillSchema, tools: 'Read,Grep,Glob', allow: ['Read', 'Grep', 'Glob'], cwd: process.cwd() }, ({ results }) => whichStill(problems, results));
+  return ask({ name: 'What is still there', prompt: stillPrompt(problems), schema: stillSchema, tools: 'Read,Grep,Glob', allow: ['Read', 'Grep', 'Glob'], cwd: process.cwd(), minutes: 30 }, ({ results }) => whichStill(problems, results));
 }
 /**
  * Where this review starts. That is the last commit that a review read to the end, with what main got since merged into it, so that a merge
