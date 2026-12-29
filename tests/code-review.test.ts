@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -127,20 +128,23 @@ describe('the result', () => {
     expect(last('## Code review\n<!-- seen: W10= -->\nMore text.\n')).toBeUndefined();
   });
   it('shortens the text of a long report, and keeps what the next review has to look at', () => {
-    const open = Array.from({ length: 25 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(100) }));
+    const open = Array.from({ length: 75 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(100) }));
     const long = report({ ...clean, open, seen: open });
     expect(long.length).toBeGreaterThan(60_000);
     const body = fitting(long);
     expect(body).toHaveLength(60_000);
-    expect(body).toContain('25 problems left');
+    expect(body).toMatch(/^## Code review: 75 problems left\n\n\*\*This report is too long for GitHub/);
     expect(lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }])).toEqual({ commit: 'a', open });
   });
   it('leaves out a mark that is too long by itself, so that half of it hides nothing', () => {
     const short = report({ ...clean, seen: [finding] });
     expect(fitting(short)).toBe(short);
-    const long = fitting(report({ ...clean, open: [finding], seen: Array.from({ length: 500 }, () => finding) }));
-    expect(long).toContain('1 problem left');
-    expect(long).not.toContain('<!--');
+    // Random letters, because a mark of the same words over and over is packed into very little.
+    const open = Array.from({ length: 20 }, () => ({ ...finding, failure_scenario: randomBytes(1000).toString('hex') }));
+    const long = report({ ...clean, open, seen: open });
+    expect(long.length).toBeGreaterThan(60_000);
+    // The text fits without the mark, so all of it stays.
+    expect(fitting(long).trimEnd()).toBe(report({ ...clean, open }).trimEnd());
     expect(fitting(report({ ...clean, open: Array.from({ length: 2000 }, () => finding) }))).toHaveLength(60_000);
   });
   it('tells the next review why a problem was called mistaken, but not of a fix that was not kept', () => {

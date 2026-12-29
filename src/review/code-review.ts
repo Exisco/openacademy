@@ -2,6 +2,7 @@
  * The AI code review of pull requests: which files it reads, which changes a person must merge, and what it reports.
  * `scripts/review-code.mjs` runs it. Lessons have their own check, in `ai-check.ts`.
  */
+import { deflateSync, inflateSync } from 'node:zlib';
 import { lessonWork } from './ai-check.ts';
 
 /** Files that say something to children or the public. People look at these before the merge, so the code review leaves them alone. */
@@ -231,17 +232,20 @@ export const unsettled = ({ open, disputed }: Pick<Outcome, 'open' | 'disputed'>
   .map(({ file, line, severity, summary, failure_scenario, fixed, note }) => ({ file, line, severity, summary, failure_scenario, ...(note && !fixed && { note }) }));
 /** Only at the very end, where `report` puts it, so that nothing in the text passes for it. */
 const seenMark = /\n<!-- seen: ([A-Za-z0-9+/=]+) -->\s*$/;
-/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. A long report loses the end of its text and keeps the mark, because the next review needs that. A mark that leaves too little room for the text goes as a whole, since half of it is of no use, and the next review then starts from an earlier one. */
+const shortened = '**This report is too long for GitHub, so its end is missing here.** All of it is in the log of the code review, and in the artifact `code-review` of the same run.';
+/** GitHub refuses a review longer than 65,536 characters, and `publish` may add a note. A long report loses the end of its text, says so under its title, and keeps the mark, because the next review needs that. A mark that leaves too little room for the text goes as a whole, since half of it is of no use, and the next review then starts from an earlier one. */
 export function fitting(body: string): string {
   if (body.length <= 60_000) return body;
-  const mark = seenMark.exec(body)?.[0] ?? '';
-  const text = body.slice(0, body.length - mark.length);
-  return mark.length > 55_000 ? text.slice(0, 60_000) : text.slice(0, 60_000 - mark.length) + mark;
+  const found = seenMark.exec(body)?.[0] ?? '';
+  const text = body.slice(0, body.length - found.length);
+  const mark = found.length > 20_000 ? '' : found;
+  const room = 60_000 - mark.length;
+  return (text.length > room ? text.replace('\n', `\n\n${shortened}\n`).slice(0, room) : text) + mark;
 }
 /** The last commit that a review read to the end, and what it left open. GitHub names the commit, so nothing in the text can change it. */
 export function lastSeen(reviews: Review[]): { commit: string; open: Finding[] } | undefined {
   const last = reviews.findLast((r) => r.user?.login === 'github-actions[bot]' && r.body.startsWith(reportTitle) && seenMark.test(r.body));
-  return last && { commit: last.commit_id, open: JSON.parse(Buffer.from(seenMark.exec(last.body)![1], 'base64').toString('utf8')) };
+  return last && { commit: last.commit_id, open: JSON.parse(inflateSync(Buffer.from(seenMark.exec(last.body)![1], 'base64')).toString('utf8')) };
 }
 /** `approve` lets the pull request merge by itself. */
 export function verdict({ open, disputed, broken, unfinished, person }: Outcome): 'APPROVE' | 'COMMENT' | 'REQUEST_CHANGES' {
@@ -280,7 +284,7 @@ export function report(outcome: Outcome): string {
     ...group('Looked at and left as it is', disputed.map((f) => `${entry(f)}\n  - ${plain(f.note)}`)),
     ...(fixed.length ? [`<details><summary>${many(fixed.length, 'problem')} fixed here</summary>\n\nThe fixes passed the other checks before they were pushed. **Access rules** runs only now, on GitHub.\n\n${fixed.map((f) => `- ${inShort(f)}\n  - ${plain(f.note)}`).join('\n')}\n</details>`] : []),
     // Hidden on GitHub. It must stay the last part: see `seenMark`.
-    ...(outcome.seen ? [`<!-- seen: ${Buffer.from(JSON.stringify(outcome.seen)).toString('base64')} -->`] : []),
+    ...(outcome.seen ? [`<!-- seen: ${deflateSync(JSON.stringify(outcome.seen)).toString('base64')} -->`] : []),
   ].join('\n\n') + '\n';
 }
 
