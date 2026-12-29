@@ -114,7 +114,7 @@ async function read() {
       try {
         // The stranger can't know this name, so nothing in the text can end the part that is theirs.
         const mark = `theirs-${randomBytes(8).toString('hex')}`;
-        const answer = readReading(await askClaude({ prompt: outsidePrompt(pull, parts.map((p) => p.path), group, rules, mark), schema: outsideSchema, minutes: Math.min(20, Math.floor(timeLeft() / 60_000)), system: 'You are a careful reviewer of code and school lessons. Answer only in the format asked for.' }));
+        const answer = readReading(await askClaude({ name: `Question ${groups.indexOf(group) + 1} of ${groups.length}`, prompt: outsidePrompt(pull, parts.map((p) => p.path), group, rules, mark), schema: outsideSchema, minutes: Math.min(20, Math.floor(timeLeft() / 60_000)), system: 'You are a careful reviewer of code and school lessons. Answer only in the format asked for.' }));
         reading.problems.push(...answer.problems);
         reading.dangers.push(...answer.dangers);
         answers++;

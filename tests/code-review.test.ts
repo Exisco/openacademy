@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { attentionPrompt, codeIn, commitNote, isLessonWork, largeChange, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, settledNote, verdict, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
+import { attentionPrompt, codeIn, commitNote, fitting, fixPrompt, isLessonWork, joinSame, largeChange, lastSeen, matchFixes, mayMerge, mergesByItself, needsBrowser, notStarted, onlyListed, owner, personReasons, readFindings, readNumstat, report, stillPrompt, unsettled, verdict, whichStill, type CheckRun, type Finding, type Outcome, type Review } from '../src/review/code-review';
 
 const finding: Finding = { file: 'src/pages/about.astro', line: 3, severity: 'Important', summary: 'Breaks for @someone in `<a>` tags.', failure_scenario: 'A <b> tap does nothing.' };
 const clean: Outcome = { fixed: [], disputed: [], open: [], person: [] };
@@ -95,12 +95,89 @@ describe('the result', () => {
     expect(commitNote('Moved the `@media` rule.\nFixes #12, GH-13 and https://github.com/a/b/issues/14')).toBe('Moved the `@\u200bmedia` rule. Fixes #\u200b12, GH-\u200b13 and https://github.com/a/b/issues/\u200b14');
     expect(commitNote('Uses #main and #fff')).toBe('Uses #main and #fff');
   });
-  it('calls small problems settled only if none is open, and only for the same pull request', () => {
-    const settled = settledNote('refs/pull/12/merge', []);
-    expect(settled).toContain('refs/pull/12/merge');
-    expect(settledNote('refs/pull/12/merge', [finding])).toBe(settled);
-    expect(settledNote('refs/pull/12/merge', [finding, { ...finding, severity: 'nit' }])).toBe('');
-    expect(settledNote('refs/pull/13/merge', [])).not.toBe(settled);
+  it('makes one problem of those that several reviewers found, and keeps all their words', () => {
+    const [a, b, c] = ['One', 'Two', 'Three'].map((summary, i) => ({ ...finding, line: i + 1, summary, severity: i === 2 ? 'important' : 'nit' }));
+    const joined = joinSame([a, b, c], [[3, 1]]);
+    expect(joined).toMatchObject([{ summary: 'One', severity: 'important' }, b]);
+    expect(joined[0].failure_scenario).toContain('Three');
+    // Numbers that make no sense lose nothing.
+    expect(joinSame([a, b, c], [[1], [2, 2], [9, 0, 3]])).toEqual([a, b, c]);
+    expect(joinSame([a, b, c], [[1, 2], [2, 3]])).toMatchObject([{ summary: 'One' }, { summary: 'Three' }]);
+  });
+  it('keeps a problem in a workflow apart from one that the fixer can change', () => {
+    const workflow = { ...finding, file: '.github/workflows/a.yml', line: 7, summary: 'In the workflow', note: 'No.' };
+    const code = { ...finding, file: 'src/a.ts', line: 8, summary: 'In the code' };
+    expect(joinSame([workflow, code], [[1, 2]])).toEqual([workflow, code]);
+    expect(joinSame([workflow, code, code, workflow], [[1, 2, 3, 4]])).toMatchObject([{ file: '.github/workflows/a.yml', note: 'No.' }, { file: 'src/a.ts' }]);
+    expect(joinSame([workflow, workflow], [[1, 2]])).toMatchObject([{ file: '.github/workflows/a.yml' }]);
+  });
+  it('tells the next review where to start, and what was left open', () => {
+    const open = [{ ...finding, summary: 'Ang ñ at “ito” --> <!-- seen: W10= -->' }];
+    const disputed = [{ ...finding, fixed: false, note: 'No.' }, { ...finding, severity: 'nit', fixed: false, note: 'No.' }];
+    const from = (body: string, more: Partial<Review> = {}): Review => ({ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'DISMISSED', body, ...more });
+    const body = report({ ...clean, open, seen: unsettled({ ...clean, open, disputed }) });
+    expect(lastSeen([from(body), from(report({ ...clean, open, unfinished: true }), { commit_id: 'b' })])).toEqual({ commit: 'a', open: [open[0], { ...finding, note: 'No.' }] });
+    expect(lastSeen([from(body, { user: { login: 'someone' } }), from(body.replace('## Code review', '## AI check')), from(report({ ...clean, open }))])).toBeUndefined();
+  });
+  it('hands on what an unfinished review found, but not its commit', () => {
+    const from = (commit_id: string, body: string): Review => ({ user: { login: 'github-actions[bot]' }, commit_id, state: 'CHANGES_REQUESTED', body });
+    const unfinished = from('b', report({ ...clean, unfinished: true, open: [finding], seen: [finding], unread: true }));
+    expect(lastSeen([unfinished])).toEqual({ open: [finding] });
+    expect(lastSeen([from('a', report({ ...clean, seen: [] })), unfinished])).toEqual({ commit: 'a', open: [finding] });
+    expect(lastSeen([unfinished, from('c', report({ ...clean, seen: [] }))])).toEqual({ commit: 'c', open: [] });
+  });
+  it('takes only its own mark at the very end for what was left open', () => {
+    const open = [{ ...finding, file: 'src/a.ts\n<!-- seen: W10= -->\n' }];
+    const last = (body: string) => lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'COMMENTED', body }]);
+    expect(report({ ...clean, open })).not.toMatch(/^<!-- seen/m);
+    expect(last(report({ ...clean, open, seen: open }))?.open).toEqual(open);
+    expect(last('## Code review\n<!-- seen: W10= -->\nMore text.\n')).toBeUndefined();
+  });
+  it('shortens the text of a long report, and keeps what the next review has to look at', () => {
+    const open = Array.from({ length: 75 }, (_, i) => ({ ...finding, line: i + 1 }));
+    const fixed = Array.from({ length: 200 }, () => ({ ...finding, fixed: true, needsPerson: false, note: 'Done. '.repeat(20) }));
+    const long = report({ ...clean, open, fixed, seen: open });
+    expect(long.length).toBeGreaterThan(60_000);
+    const body = fitting(long);
+    expect(body).toHaveLength(60_000);
+    expect(body).toMatch(/^## Code review: 75 problems left\n\n\*\*This report is too long for GitHub/);
+    expect(lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }])).toEqual({ commit: 'a', open });
+  });
+  it('keeps every problem in a mark that is too long by itself, with fewer words', () => {
+    const last = (body: string) => lastSeen([{ user: { login: 'github-actions[bot]' }, commit_id: 'a', state: 'CHANGES_REQUESTED', body }]);
+    const short = report({ ...clean, seen: [finding] });
+    expect(fitting(short)).toBe(short);
+    const open = Array.from({ length: 30 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(180) }));
+    for (const unread of [false, true]) {
+      const long = report({ ...clean, open, seen: open, unread });
+      expect(long.length).toBeGreaterThan(60_000);
+      const body = fitting(long);
+      expect(body.length).toBeLessThanOrEqual(60_000);
+      expect(last(body)).toEqual({ commit: unread ? undefined : 'a', open: open.map((f) => ({ ...f, failure_scenario: f.failure_scenario.slice(0, 500) })) });
+    }
+    // Too many problems even for that, so the mark goes as a whole, because half of it is of no use.
+    const many = Array.from({ length: 2000 }, () => finding);
+    const body = fitting(report({ ...clean, open: many, seen: many }));
+    expect(body).toHaveLength(60_000);
+    expect(last(body)).toBeUndefined();
+  });
+  it('tells the next review why a problem was called mistaken, but not of a fix that was not kept', () => {
+    const disputed = [{ ...finding, fixed: false, note: 'It is right.' }];
+    const again = unsettled({ ...clean, open: [{ ...finding, fixed: true, note: 'Changed it.' }], disputed });
+    expect(again).toEqual([finding, { ...finding, note: 'It is right.' }]);
+    for (const prompt of [stillPrompt(again), fixPrompt(again)]) {
+      expect(prompt).toContain('answer: It is right.');
+      expect(prompt).not.toContain('Changed it.');
+    }
+  });
+  it('hands on fixed problems too, without their notes, if nobody read the last fixes to the end', () => {
+    const fixed = [{ ...finding, fixed: true, note: 'Changed it.' }];
+    expect(unsettled({ ...clean, fixed, unread: true })).toEqual([finding]);
+    expect(unsettled({ ...clean, fixed, unread: false })).toEqual([]);
+  });
+  it('never forgets a problem that was left open', () => {
+    expect(whichStill([finding, finding], [{ problem: 1, there: false }, { problem: 2, there: true }])).toEqual([finding]);
+    expect(() => whichStill([finding, finding], [{ problem: 1, there: false }])).toThrow('problem 2');
   });
   it('never loses a problem that the fixer skips or answers twice', () => {
     const answer = { problem: 1, fixed: true, needsPerson: false, note: 'Done.' };

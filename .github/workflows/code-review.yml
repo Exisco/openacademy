@@ -40,6 +40,9 @@ jobs:
     if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    permissions:
+      contents: read
+      pull-requests: read
     env:
       ASTRO_TELEMETRY_DISABLED: 1
       CLAUDE_CODE_VERSION: 2.1.358
@@ -81,6 +84,15 @@ jobs:
       - if: steps.script.outputs.ready
         working-directory: main
         run: npm ci --ignore-scripts && npm install --global "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION"
+      # Without an answer, the review ends as not finished, so that no problem that was left open gets lost.
+      - id: last
+        if: steps.script.outputs.ready
+        continue-on-error: true
+        working-directory: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+        run: node scripts/review-code.mjs seen
       # This job can't change anything on GitHub.
       - if: steps.script.outputs.ready
         working-directory: pull
@@ -89,6 +101,7 @@ jobs:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
+          SEEN: ${{ steps.last.outputs.seen }}
         run: node ../main/scripts/review-code.mjs run
       - if: steps.script.outputs.ready
         uses: actions/upload-artifact@v7

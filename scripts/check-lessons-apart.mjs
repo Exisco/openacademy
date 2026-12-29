@@ -52,7 +52,8 @@ function next() {
   // The time limit only ends Docker's own command. The code in the container could ignore a gentler signal and go on.
   spawnSync('docker', ['rm', '--force', box]);
   if (stderr) console.error(stderr.slice(-20_000));
-  if (error) throw error;
+  // EPIPE only says that it ended before it read all the answers. What it printed, or how it ended, says more.
+  if (error && error.code !== 'EPIPE') throw error;
   try {
     return JSON.parse(stdout.trim().split('\n').at(-1));
   } catch {
@@ -71,7 +72,7 @@ async function answer({ id, checker, unit, prompt, schema, refused }) {
   let reply;
   while (!reply) {
     try {
-      reply = await askChecker({ checker, prompt, schema });
+      reply = await askChecker({ unit, checker, prompt, schema });
     } catch (error) {
       if (asked[name]++ >= 2) throw new Error(`${unit}: ${checker}: ${error.message}`);
     }
@@ -97,7 +98,8 @@ async function result() {
 
 try {
   const { event, body } = await result();
-  if (!['APPROVE', 'COMMENT', 'REQUEST_CHANGES', 'SKIP'].includes(event) || typeof body !== 'string') throw new Error('The pull request\'s check gave no usable result');
+  // The code review posts under the same name and trusts its own earlier reports, so this one must never pass for one of those.
+  if (!['APPROVE', 'COMMENT', 'REQUEST_CHANGES', 'SKIP'].includes(event) || typeof body !== 'string' || !body.startsWith('## AI check')) throw new Error('The pull request\'s check gave no usable result');
   // The pull request's own code said so, and it could be wrong about itself. Main decides what the AI may approve.
   const others = execFileSync('git', ['-C', pull, 'diff', '--name-only', '--no-renames', '-z', base, 'HEAD'], big).split('\0').filter((path) => path && !approvable.test(path));
   if (event === 'APPROVE' && others.length) throw new Error(`The check approved a pull request that also changes ${others.join(', ')}`);
