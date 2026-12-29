@@ -138,7 +138,7 @@ Our hands touch many things all day. Jay needs to wash them **each time** before
 
 1. Any two: before I eat, after I use the toilet, after I play.
 2. They want to keep me from getting hurt.
-3. Any habit is right. Example: I will brush my teeth before bed.
+3. Any habit is right. Example: I will brush my teeth before bed. It shows that I value myself, because I take care of my body.
 
 ## Note for the parent or facilitator
 

@@ -90,7 +90,7 @@ concepts:
         choices: ["bata", "tabo", "bus"]
         answer: "tabo"
         why: "Sabi sa pangungusap: may tabo sa mesa. Nasa bus ang bata."
-      - ask: "Basahin: \"May butas ang tabo.\" Ano ang may butas?"
+      - ask: "Basahin: \"May butas ang tabo. Nasa mesa ang tubo.\" Ano ang may butas?"
         level: hard
         choices: ["ang tabo", "ang tubo", "ang bota"]
         answer: "ang tabo"

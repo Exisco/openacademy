@@ -105,13 +105,13 @@ Sabi ni Mark, "Pampaganda lang ng bakuran ang halaman."
 
 Maganda nga ang halaman, pero marami pa itong naitutulong: pagkain, tirahan ng hayop, oxygen at pagkapit sa lupa.
 
-Mas tama ito: "**Nagpapaganda ang halaman, at nakatutulong din ito sa tao, hayop at kapaligiran.**"
+Mas tama ito: "**Nakapagpapaganda ng bakuran ang halaman, at nakatutulong din ito sa tao, hayop at kapaligiran.**"
 
 ## Practice
 
 1. Gumawa ng tatlong hanay: **Tao, Hayop, Kapaligiran**. Sumulat ng dalawang kabutihan sa bawat isa.
 2. Tingnan ang isang halaman sa paligid mo. Sino o ano ang nakikinabang dito? Paano?
-3. Bakit makatutulong ang mga halaman kapag malakas ang ulan?
+3. Paano nakatutulong ang mga halaman kapag malakas ang ulan?
 4. Ano ang mangyayari sa mga ibon kung puputulin ang lahat ng puno sa isang lugar?
 5. Sumulat ng dalawang pangungusap para hikayatin ang kapitbahay na magtanim.
 

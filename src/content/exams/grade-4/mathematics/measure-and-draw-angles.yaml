@@ -139,7 +139,7 @@ concepts:
         level: hard
         choices: ["She pressed too hard with her pencil", "She used the wrong row of numbers", "She drew her lines too long"]
         answer: "She used the wrong row of numbers"
-        why: "110° must be wider than a right angle. In the other row, 110 is where 70° should be."
+        why: "110° must be wider than a right angle. If she puts the dot at 110 in the wrong row, her angle is only 70°."
       - ask: "An angle is 85°. Nena makes both lines twice as long. How large is the angle now?"
         level: hard
         choices: ["170°", "95°", "85°"]

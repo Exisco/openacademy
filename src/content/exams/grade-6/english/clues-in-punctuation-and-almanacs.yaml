@@ -46,13 +46,13 @@ concepts:
         answer: "birds"
         why: "The meaning comes right after the comma: the study of birds."
       - ask: |
-          > My "helper" ate all the snacks and left.
+          > My "helpful" cousin ate all the snacks and left.
 
           What does the writer imply?
         level: hard
-        choices: ["The person did not help", "The person helped very well", "The person was paid to help"]
-        answer: "The person did not help"
-        why: "The quotation marks and the clue about the snacks show that \"helper\" means the opposite here."
+        choices: ["The cousin did not help", "The cousin helped very well", "The cousin cooked the snacks"]
+        answer: "The cousin did not help"
+        why: "The quotation marks and the clue about the snacks show that \"helpful\" means the opposite here."
       - ask: |
           > Tina is frugal — she plans every peso and wastes nothing.
 

@@ -27,6 +27,7 @@ Look at your protractor. Find these parts:
 - the **center mark**, in the middle of the straight side
 - the **zero line**, which goes through the center mark to a 0 on each side
 - **two rows of numbers**: one row starts at 0 on the right, and the other row starts at 0 on the left
+- the **small marks** between the numbers: on most protractors, each small mark is 1 degree, so 45 is five small marks after 40
 
 Take a sheet of paper. Its corner is a right angle. Now fold the corner so that its two edges meet. You have made half of a right angle.
 
@@ -213,4 +214,4 @@ The two rows of numbers cause most mistakes. Before your child reads a number, a
 
 When your child draws, one or two degrees more or less is fine at this age. The lines of an angle can be longer than they are on paper, and the size stays the same.
 
-This lesson may take more than 30 minutes, so it is fine to use two days. On the first day, do the measuring parts and Practice 1 to 3. On the second day, do the drawing parts, Practice 4 and 5, and Check yourself.
+This lesson may take more than 30 minutes, so it is fine to use two days, about 30 minutes each. On the first day, do the measuring parts and Practice 1 to 3. On the second day, do the drawing parts, Practice 4 and 5, and Check yourself.

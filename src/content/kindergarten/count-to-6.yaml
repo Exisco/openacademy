@@ -72,7 +72,7 @@ screens:
       - Magdagdag ng *isa pa*. Ilan na?
     tip:
       en: "Put the screen down and play. Count each spoon as it lands on the plate. When there are six, spread them out in a long line and count again. It is still six! Then clap six times together, or take six big steps."
-      fil: "Itabi muna ang cellphone o tablet at maglaro. Bilangin ang bawat kutsara paglapag nito sa plato. Kapag anim na, paglayu-layuin ang mga ito sa isang mahabang hanay at bilangin ulit. Anim pa rin! Pagkatapos, sabay na pumalakpak nang anim na beses, o humakbang nang malaki nang anim na beses."
+      fil: "Itabi muna ang cellphone o tablet at maglaro. Bilangin ang bawat kutsara paglapag nito sa plato. Kapag anim na, paglayo-layuin ang mga ito sa isang mahabang hanay at bilangin ulit. Anim pa rin! Pagkatapos, sabay na pumalakpak nang anim na beses, o humakbang nang malaki nang anim na beses."
   - kind: tap
     ask:
       en: Which picture has four?
@@ -97,9 +97,9 @@ screens:
       - scene: "day: chick 20 big, chick 50 big, chick 80 big"
         en: Three chicks.
         fil: Tatlong sisiw.
-      - scene: "day: chick 50 big"
-        en: One chick.
-        fil: Isang sisiw.
+      - scene: "day: chick 10 small, chick 26 small, chick 42 small, chick 58 small, chick 74 small, chick 90 small"
+        en: Six chicks.
+        fil: Anim na sisiw.
   - kind: tap
     ask:
       en: Which picture has six?
@@ -109,9 +109,9 @@ screens:
       - scene: "day: ball 14, ball 38, ball 62, ball 86"
         en: Four balls.
         fil: Apat na bola.
-      - scene: "day: ball 34 big, ball 66 big"
-        en: Two balls.
-        fil: Dalawang bola.
+      - scene: "day: ball 10, ball 30, ball 50, ball 70, ball 90"
+        en: Five balls.
+        fil: Limang bola.
       - scene: "day: ball 10, ball 26, ball 42, ball 58, ball 74, ball 90"
         en: Six balls.
         fil: Anim na bola.
@@ -136,7 +136,7 @@ screens:
       - Today, count the plates or the slippers at home with your grown-up.
     fil:
       - Nakabilang ka hanggang anim!
-      - Ngayong araw, bilangin ninyo ng nakatatanda ang mga plato o tsinelas sa bahay.
+      - Ngayong araw, bilangin ninyo ng kasama mo ang mga plato o tsinelas sa bahay.
 signs:
   en:
     - Counts to six, one number for each thing

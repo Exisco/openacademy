@@ -133,7 +133,7 @@ Sagutin nang malakas.
 
 ## Self-check
 
-1. Iguhit ang isang masayang araw mo.
+1. Iguhit ang isang pangyayaring nagpasaya sa iyo. Isama ang mga taong kasama mo.
 2. Sabihin kung sino ang nasa larawan at nasaan kayo.
 3. Sabihin kung ano ang ginagawa ninyo.
 4. Magsabi ng isang salita para sa katangian ng isang bagay sa larawan.

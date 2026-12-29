@@ -50,7 +50,7 @@ Biglang dumating ang sakristan mayor, ang pinuno ng mga sakristan. Minultahan ni
 dark: man-angry 24, child-sad 44, child-scared 80 flip
 Nakiusap si Basilio, pero hindi siya pinakinggan. Hinila ng lalaki si Crispin pababa ng hagdan. Unti-unting nawala sa dilim ang iyak ng bata.
 
-Naiwang mag-isa si Basilio. Pagtila ng ulan, itinali niya ang lubid ng kampana at bumaba siya mula sa tore.
+Naiwang mag-isa si Basilio. Pagtila ng ulan, itinali niya sa itaas ang lubid ng kampana, at dito siya bumaba mula sa tore.
 ---
 night: hut 50
 Samantala, sa isang maliit na kubo sa labas ng bayan, naghihintay ang ina nilang si Sisa. Minsan lang sa isang linggo niya nakikita ang mga anak.
@@ -104,7 +104,7 @@ Tumango si Sisa. Napansin niyang hindi binanggit ng anak ang ama nito. Tahimik s
 
 Ipinakita ni Rizal ang isang pamilya para makita ng mambabasa ang hirap ng **maraming** pamilya noon.
 
-**Kung may nananakit sa iyo o sa kakilala mo,** hindi ito kasalanan ng sinasaktan. Magsabi agad sa nakatatandang pinagkakatiwalaan mo. Kung hindi siya makatulong, magsabi sa iba pa, hanggang may tumulong.
+**Kung may nananakit sa iyo o sa kakilala mo,** hindi ito kasalanan ng sinasaktan. Magsabi agad sa nakatatandang pinagkakatiwalaan mo. Inilihim ni Basilio ang pananakit para hindi mag-alala ang ina niya, pero hindi mo kailangang ilihim ang ganito. Magsabi ka kahit sa tingin mo ay mag-aalala sila. Kung hindi siya makatulong, magsabi sa iba pa, hanggang may tumulong.
 
 ## Worked examples
 
@@ -169,7 +169,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 3. Bakit nag-iisang umuwi si Basilio, at bakit may sugat siya?
 4. Ano ang **hindi** sinabi ni Basilio sa ina? Bakit?
 5. Ilarawan si Sisa sa dalawang pangungusap. Gumamit ng patunay mula sa kuwento.
-6. Pumili ng isang problema sa eksena. Ano sa panahon ng Espanya ang naging dahilan nito? Paano ito dapat hinarap nang makatarungan?
+6. Pumili ng isang problema sa eksena. Anong kalagayan noong panahon ng Espanya ang naging dahilan nito? Paano ito dapat hinarap nang makatarungan?
 
 ## Self-check
 
@@ -196,7 +196,7 @@ Mas tama ito: "**Pinagbintangan si Crispin, pero walang ipinakitang patunay.**"
 
 ## Note for the parent or facilitator
 
-May pananakit, takot at pagpapabaya sa mga eksenang ito. Basahin muna ito bago ibigay sa bata, at samahan siya sa pagbasa. Huminto pagkatapos ng bawat pahina at itanong, "Ano ang nararamdaman mo?" Mas mabuting hatiin ito sa dalawang araw: ang kuwento sa unang araw, at ang mga halimbawa at tanong sa ikalawa.
+May pananakit, takot at pagpapabaya sa mga eksenang ito. Basahin muna ito bago ibigay sa bata, at samahan siya sa pagbasa. Huminto pagkatapos ng bawat pahina at itanong, "Ano ang nararamdaman mo?" Mas mabuting hatiin ito sa dalawang araw, mga 30 minuto bawat isa: ang kuwento sa unang araw, at ang mga halimbawa at tanong sa ikalawa.
 
 Kung magkuwento ang bata na may nananakit sa kaniya, makinig nang mahinahon, maniwala, at sabihing hindi niya kasalanan. Humingi ng tulong sa barangay, sa paaralan, sa DSWD, o sa pulisya. Kung may panganib ngayon, tumawag sa 911.
 

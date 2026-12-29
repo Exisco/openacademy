@@ -27,7 +27,7 @@ concepts:
         level: easy
         choices: ["walis", "isda", "laso"]
         answer: "laso"
-        why: "ba-**so**, la-**so**. Pareho ang dulo: so."
+        why: "ba-s**o**, la-s**o**. Pareho ang patinig sa dulo: o."
       - ask: "Alin ang katugma ng **ngipin**?"
         level: easy
         choices: ["kanin", "sapa", "bola"]
@@ -45,9 +45,9 @@ concepts:
         why: "suk-l**ay**, tu-l**ay**. Sa ibang pares, simula lang ang magkahawig."
       - ask: "Aling tatlong salita ang magkakatugma?"
         level: hard
-        choices: ["basa, baso, bus", "mesa, medyas, tasa", "mesa, tasa, basa"]
-        answer: "mesa, tasa, basa"
-        why: "me-**sa**, ta-**sa**, ba-**sa**. Pareho ang dulo ng tatlo."
+        choices: ["basa, baso, bus", "mesa, medyas, tasa", "mesa, tasa, misa"]
+        answer: "mesa, tasa, misa"
+        why: "me-**sa**, ta-**sa**, mi-**sa**. Pareho ang dulo ng tatlo."
       - ask: "Magkatugma ba ang **sipon** at **sipa**?"
         level: hard
         choices: ["Hindi, dahil magkaiba ang dulo", "Oo, dahil pareho ang simula", "Oo, dahil pareho silang may **p**"]
@@ -113,7 +113,7 @@ concepts:
       - ask: |
           Aling salita ang bubuo sa tugma?
 
-          > Maaga akong gising,
+          > Maaga ang aking gising,
           >
           > kumain ako ng ___.
         level: hard

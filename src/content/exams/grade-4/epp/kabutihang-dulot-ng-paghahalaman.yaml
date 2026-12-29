@@ -53,11 +53,11 @@ concepts:
         choices: ["nawala ang mga ugat at tumigas ang lupa", "nabawasan ang basura at tumaba ang lupa", "dumami ang basura at lumamig ang lupa"]
         answer: "nabawasan ang basura at tumaba ang lupa"
         why: "Hindi na itinapon ang balat, at naging pampataba ito ng lupa."
-      - ask: "Totoo ang lahat ng ito. Alin ang dahilan na sumasaklaw sa **tatlong** nakikinabang sa paghahalaman?"
+      - ask: "Nagtanim ng punong mangga ang barangay sa gilid ng burol. Alin ang nagpapakita ng kabutihan sa tao, hayop **at** kapaligiran?"
         level: hard
-        choices: ["Nakatutulong ito sa tao, hayop at kapaligiran", "Nakatitipid ang mga pamilya sa ulam", "May masisilungan ang mga hayop"]
-        answer: "Nakatutulong ito sa tao, hayop at kapaligiran"
-        why: "Tao, hayop at kapaligiran ang tatlong nakikinabang. Isa lang ang binabanggit ng ibang dahilan."
+        choices: ["May bungang makakain, may mapupugaran ang ibon, at may ugat na kumakapit sa lupa", "May bungang makakain, may maibebenta, at may lilim sa mga naglalaro", "May mapupugaran ang ibon, may masisilungan ang aso, at may nektar ang bubuyog"]
+        answer: "May bungang makakain, may mapupugaran ang ibon, at may ugat na kumakapit sa lupa"
+        why: "Para sa tao ang bunga, para sa hayop ang pugad, at para sa kapaligiran ang ugat."
   - name: "Bakit mahalaga?"
     questions:
       - ask: "Ano ang **erosyon**?"

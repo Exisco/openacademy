@@ -18,7 +18,7 @@ You know that matter can be a solid, a liquid or a gas. You know that a change o
 
 ## Explanation
 
-Leave a glass of ice water on the table. After a while, the ice is gone and the outside of the glass is wet. Two different changes happened. Can you name them?
+Imagine a glass of ice water on the table. After a while, the ice is gone and the outside of the glass is wet. Two different changes happened. Can you name them?
 
 **Four changes of state**
 
@@ -64,7 +64,7 @@ Read the first line with **heat taken in**. Read the second line with **heat giv
 - **Evaporation needs no boiling.** A puddle dries at any temperature, from its surface. Boiling is fast evaporation that happens all through the liquid.
 - **Not only water changes state.** Candle wax and chocolate melt. Cooking oil can turn solid in a cold place.
 
-**Try it.** Put one ice cube on a plate in the shade and one in the sun. Go on with the lesson while you wait, and check them every five minutes. Which melts first? Draw a flowchart for each. Beside the melting arrow, write how many minutes the ice took to melt.
+**Try it.** Put one ice cube on a plate in the shade and one in the sun. Go on with the lesson while you wait, and check them every five minutes. Which melts first? Draw a flowchart for each. Beside the melting arrow, write how many minutes the ice took to melt. If some ice is left at the end of the lesson, write "not all melted yet" and the minutes so far.
 
 ## Worked examples
 

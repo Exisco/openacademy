@@ -1,7 +1,7 @@
 ---
 plan: palitan-ang-isang-tunog
 minutes: 20
-materials: "Tatlong tansan o maliliit na bato"
+materials: "Limang tansan o maliliit na bato"
 author: mulat
 aiUse: drafted
 review:
@@ -49,7 +49,7 @@ Puwedeng palitan ang tunog sa **unahan**, sa **gitna** o sa **dulo**.
 3. Ilagay ang bagong tunog. Huwag baguhin ang iba.
 4. Sabihin nang tuloy-tuloy ang bagong salita.
 
-**Subukin.** Maglatag ng dalawang tansan para sa **la-ta**. Sabihin ang **la** sa una at ang **ta** sa ikalawa. Itulak palayo ang una at maglagay ng bagong tansan. Ang /l/ lang ang papalitan natin ng /b/. Pareho pa rin ang /a/. Ang **la** ay naging **ba**. Ano na ang salita? **Bata**!
+**Subukin.** Maglatag ng apat na tansan para sa /l/, /a/, /t/, /a/. Ituro ang bawat isa habang sinasabi ang tunog. Itulak palayo ang una, ang /l/. Maglagay ng bagong tansan para sa /b/. Hindi nagbago ang iba. Ano na ang salita? **Bata**!
 
 ## Worked examples
 

@@ -53,7 +53,7 @@ concepts:
         choices: ["malamig, yelo, tumutulo", "malamig, mahaba, berde", "ahas, mahaba, gumagapang"]
         answer: "malamig, mahaba, berde"
         why: "Sinasabi ng tatlong salita ang hitsura o pakiramdam."
-      - ask: "\"Natutulog ang puting pusa sa silya.\" Aling salita ang **katangian**?"
+      - ask: "\"Puti ang pusa na natutulog sa silya.\" Aling salita ang **katangian**?"
         level: hard
         choices: ["pusa", "puti", "natutulog"]
         answer: "puti"
@@ -70,7 +70,7 @@ concepts:
         choices: ["bahay", "malaki", "tumatahol"]
         answer: "tumatahol"
         why: "Tumatahol ang aso. Ito ang ginagawa niya."
-      - ask: "Aling salita ang bubuo sa pangungusap? \"Ang yelo ay ___.\" Sabihin ang pakiramdam nito."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Ang yelo ay ___.\" Sabihin kung ano ang pakiramdam kapag hinawakan ito."
         level: easy
         choices: ["baso", "natutunaw", "malamig"]
         answer: "malamig"
@@ -100,7 +100,7 @@ concepts:
         choices: ["umiiyak", "bahay", "maliit"]
         answer: "maliit"
         why: "Umiiyak ang **maliit** na bata. Sinasabi ng maliit ang hitsura."
-      - ask: "Kaarawan ni Ana. May cake, at kumakanta ang lahat. Alin ang may ngalan, kilos at katangian na nagsasabi ng nangyayari?"
+      - ask: "Kaarawan ni Ana. May cake, at kumakanta ang lahat. Alin ang nagsasabi ng nangyayari, at may ngalan, kilos at katangian?"
         level: hard
         choices: ["Kumakanta ang masasayang bisita para kay Ana.", "Masaya.", "Cake."]
         answer: "Kumakanta ang masasayang bisita para kay Ana."

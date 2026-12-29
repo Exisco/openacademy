@@ -72,7 +72,7 @@ Different diseases can look alike. A sign tells you that something is wrong. Onl
 
 **Stay safe.** Don't touch sick or dead fish, and don't go near a pond without an adult. Some germs from fish can enter a cut and make you sick. Wash your hands with soap after you touch fish, nets or pond water.
 
-**Medicine is for experts.** Antibiotics work only against bacteria, not against parasites or fungi. If they are used the wrong way, bacteria can become harder to kill. Only an adult uses medicine, with advice from a veterinarian or fisheries officer. Never sell or eat fish that look sick or were found dead.
+**Medicine is for experts.** **Antibiotics** are medicines that kill bacteria or stop them from growing. They do not work against parasites or fungi. If they are used the wrong way, bacteria can become harder to kill. Only an adult uses medicine, with advice from a veterinarian or fisheries officer. Never sell or eat fish that look sick or were found dead.
 
 ## Worked examples
 
@@ -110,7 +110,7 @@ Mang Isko checks 40 fish. 10 have red sores.
 
 10/40 = 1/4 = 25/100
 
-**25%** of the fish he checked have sores. He writes it down for the fisheries officer.
+**25%** of the fish he checked have sores. Red sores are a warning sign, so Mang Isko calls the fisheries office, separates the sick fish and checks the water. He counts again the next day, to see if the disease is spreading.
 
 ### Example 5
 
@@ -122,7 +122,7 @@ Mang Isko checks 40 fish. 10 have red sores.
 | Water | clear green | dark, bad smell |
 | Leftover feed | none | a lot at the bottom |
 
-Which pond has the higher risk of disease? **Pond B**. It is crowded and dirty, so the fish are stressed. Mang Isko should move some of the healthy fish to another clean pond, remove the waste and improve the water.
+Which pond has the higher risk of disease? **Pond B**. It is crowded and dirty, so the fish are stressed. Mang Isko should remove the waste, improve the water and put fewer fish in the pond. If he moves some healthy-looking fish, he should keep them apart and watch them first, before they join other fish.
 
 ### Example 6
 

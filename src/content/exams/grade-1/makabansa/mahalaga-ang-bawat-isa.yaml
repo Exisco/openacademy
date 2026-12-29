@@ -28,7 +28,7 @@ concepts:
         choices: ["Wala akong silbi.", "Dapat pareho ako ng iba.", "Mahalaga ako."]
         answer: "Mahalaga ako."
         why: "Pinahahalagahan mo ang sarili kapag sinasabi mong mahalaga ka."
-      - ask: "Bakit tinatawag natin ang tao sa pangalan niya?"
+      - ask: "Bakit natin tinatawag ang tao sa pangalan niya?"
         level: easy
         choices: ["para magalit siya", "para ipakita ang paggalang", "para matakot siya"]
         answer: "para ipakita ang paggalang"
@@ -100,7 +100,7 @@ concepts:
         choices: ["Tatawa ulit ako", "Hihingi ako ng paumanhin", "Sasabihin kong kasalanan niya"]
         answer: "Hihingi ako ng paumanhin"
         why: "Kapag nakasakit tayo, humihingi tayo ng paumanhin."
-      - ask: "Magkaiba ang paraan ng pagdarasal nina Sari at Joy. Ano ang ipinakikita ng paggalang?"
+      - ask: "Magkaiba ang paraan ng pagdarasal nina Sari at Joy. Alin ang nagpapakita ng paggalang?"
         level: hard
         choices: ["Tahimik na paghihintay habang nagdarasal ang isa", "Pagtawa sa dasal ng isa", "Pagpilit sa isa na magpalit"]
         answer: "Tahimik na paghihintay habang nagdarasal ang isa"

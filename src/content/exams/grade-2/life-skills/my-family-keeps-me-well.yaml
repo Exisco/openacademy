@@ -90,7 +90,7 @@ concepts:
         choices: ["She ate too many vegetables", "Her mind did not get enough rest", "She washed her hands"]
         answer: "Her mind did not get enough rest"
         why: "Children need 9 to 12 hours of sleep. Rest helps the mind."
-      - ask: "Tito cooks fish and vegetables, and teaches Rosa how to wash them. How does he show love?"
+      - ask: "Tito teaches Rosa how to wash vegetables. Then he cooks them with fish. How does he show love?"
         level: hard
         choices: ["He gives her more work to do", "He helps her learn to stay healthy", "He wants her to be afraid"]
         answer: "He helps her learn to stay healthy"

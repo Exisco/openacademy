@@ -180,7 +180,7 @@ Gumawa ng sarili mong munting aklat.
 
 ## Note for the parent or facilitator
 
-Bago magbasa, ikuwento ito: "May tuta ang batang si Tito. Isang araw, hindi niya ito makita. Nasaan kaya?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng mga panuto at mga tanong. Hayaang ang bata ang bumasa ng mga salitang may m, s, a, i, o, b, e, t at u lang. Basahin mo ang ibang pagpipilian.
+Bago magbasa, ikuwento ito: "May tuta ang batang si Tito. Isang araw, hindi niya ito makita. Nasaan kaya?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng mga panuto at mga tanong. Hayaang ang bata ang bumasa ng mga salitang may m, s, a, i, o, b, e, t at u lang. Sa pagsusulit, basahin mo sa bata ang mga pagpipiliang may ibang letra.
 
 Mga letrang m, s, a, i, o, b, e, t at u lang ang nasa munting aklat. Nasa araling ito ang buong kuwento, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento.
 

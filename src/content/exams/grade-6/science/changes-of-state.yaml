@@ -57,7 +57,7 @@ concepts:
         level: hard
         choices: ["nothing at all", "water vapor", "tiny drops of water"]
         answer: "water vapor"
-        why: "Water vapor is a gas that we can't see. Higher up, it cools and condenses into tiny drops, and those make the white cloud."
+        why: "Water vapor is a gas that we can't see. Higher up, it cools and condenses into tiny drops, and those make the white cloud. The clear gap is very hot and can burn you, so never go near the spout."
   - name: "Read and complete flowcharts"
     questions:
       - ask: |

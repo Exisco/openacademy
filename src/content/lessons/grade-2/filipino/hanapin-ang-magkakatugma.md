@@ -93,7 +93,7 @@ Iba ang dulo ng papel. **Papel** ang sagot.
 >
 > hinabol ang ___.
 
-Hanapin ang salitang nagtatapos sa **ing**. Puwede ba ang *singsing* o ang *bola*?
+Hanapin ang salitang nagtatapos sa **ing**. Alin ang bagay sa patlang: *singsing* o *bola*?
 
 sing-s**ing**! Katugma ito ng ku-t**ing**.
 
@@ -113,14 +113,14 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 2. Alin ang katugma ng **walis**: *mais* o *baso*?
 3. Alin ang hindi katugma: **sanga, bunga, sibol**?
 4. Magsulat ng isang salitang katugma ng **kulay**.
-5. Buuin ang tugma: *Malinaw ang batis, / ang tubig ay ___.* (malinis, marumi)
+5. Buuin ang tugma: *Maliwanag ang buwan, / tumigil na ang ___.* (ulan, hangin)
 6. Isang pantig lang ang **jam**. Alin ang katugma nito: *ham* o *bus*?
 
 ## Self-check
 
 1. Magkatugma ba ang **pusa** at **pusod**? Bakit?
 2. Magbigay ng dalawang salitang magkatugma na may dalawang pantig.
-3. Sumulat ng dalawang maikling linya na magkatugma ang dulo.
+3. Alin ang magkatugma sa mga salitang ito: **araw, sabaw, bato**?
 
 ## Answer key
 
@@ -130,14 +130,14 @@ Simula ang tiningnan niya. Dulo ang dapat pakinggan: ba-l**on**, ba-l**at**.
 2. mais
 3. sibol
 4. Halimbawa: gulay, tulay, suklay, bahay.
-5. malinis
+5. ulan
 6. ham
 
 **Kaya mo na ba?**
 
 1. Hindi. Magkaiba ang dulo nila, kahit pareho ang simula.
 2. Halimbawa: araw at sitaw, ulan at buwan.
-3. Halimbawa: Mataas ang araw, / malamig ang sabaw.
+3. araw at sabaw
 
 ## Note for the parent or facilitator
 

@@ -105,8 +105,8 @@ concepts:
         choices: ["ulan at ulap", "ulap at alat", "ulan at ilan"]
         answer: "ulan at ulap"
         why: "ula**n**, ula**p**. Sa *ulan* at *ilan*, unang tunog ang iba."
-      - ask: "Ang salita ay **sili**. Palitan ng /a/ ang huling tunog. Ano ang bagong salita?"
+      - ask: "Ang salita ay **sili**. Palitan ng /p/ ang unang tunog. Palitan naman ng /a/ ang huling tunog. Ano ang bagong salita?"
         level: hard
-        choices: ["sila", "sala", "silo"]
-        answer: "sila"
-        why: "si-l**i**, si-l**a** ... sila."
+        choices: ["pila", "pili", "sila"]
+        answer: "pila"
+        why: "Una, **p**ili. Saka pil**a**. Dalawang tunog ang pinalitan."

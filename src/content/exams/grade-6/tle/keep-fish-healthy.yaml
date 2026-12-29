@@ -28,7 +28,7 @@ concepts:
         choices: ["flat creatures on the skin", "ragged fins that get shorter", "white dots all over"]
         answer: "ragged fins that get shorter"
         why: "In fin rot, the edges of the fins break down."
-      - ask: "Which living thing can you often see on the skin without a microscope?"
+      - ask: "Which living thing can you often see on a sick fish's skin without a microscope?"
         level: easy
         choices: ["a fish louse", "a bacterium", "a virus"]
         answer: "a fish louse"
