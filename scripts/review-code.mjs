@@ -27,8 +27,8 @@ const fixes = `${folder}/fixes.bundle`;
 const rounds = 3;
 /** Tries to get the checks green again after a round of fixes. The checks stop at the first that fails, so a second one may show only then. */
 const repairs = 3;
-/** What has to fit in after a repair besides reading everything again, in milliseconds: all the checks, and the short questions at the end. */
-const checkTime = 25 * 60_000;
+/** With less time left than this, in milliseconds, no repair starts, because the checks and a review have to run again after it. */
+const repairTime = 45 * 60_000;
 /** What a push adds to a pull request is searched only once, unless it has more lines than this. */
 const bigPush = 200;
 const bot = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
@@ -40,16 +40,16 @@ const intoMain = (process.env.GITHUB_BASE_REF || 'main') === 'main';
 
 /** No question or check starts or goes on after this, so that the result is still posted before the workflow's own time limit. */
 const stopAt = Date.now() + 110 * 60_000;
-/** In milliseconds, without what is kept for later. Throws when it is used up, which leaves the review unfinished. */
-function timeLeft(keep = 0) {
-  const left = stopAt - Date.now() - keep;
+/** In milliseconds. Throws when it is used up, which leaves the review unfinished. */
+function timeLeft() {
+  const left = stopAt - Date.now();
   if (left < 60_000) throw new Error('The code review ran out of time');
   return left;
 }
-/** Asks once, and once more if there is no usable answer. `use` throws for an incomplete answer, and `again` runs before the second try. Both tries leave the time in `keep` for later. */
-async function ask({ minutes = 10, keep, ...task }, use = (answer) => answer, again = () => {}) {
+/** Asks once, and once more if there is no usable answer. `use` throws for an incomplete answer, and `again` runs before the second try. */
+async function ask({ minutes = 10, ...task }, use = (answer) => answer, again = () => {}) {
   for (let attempt = 1; ; attempt++) {
-    const left = Math.floor(timeLeft(keep) / 60_000);
+    const left = Math.floor(timeLeft() / 60_000);
     try {
       return use(await askClaude({ ...task, minutes: Math.min(minutes, left) }));
     } catch (error) {
@@ -122,7 +122,7 @@ async function attend(base) {
   const text = diff(base, '--', ...codeIn(paths), ':!package-lock.json');
   return ask({ name: 'What needs a person', prompt: attentionPrompt(process.env.TITLE ?? '', process.env.BODY ?? '', paths, text.slice(0, 400_000)), schema: attentionSchema });
 }
-const edit = (name, prompt, schema, use, again, keep) => ask({ name, prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30, keep }, use, again);
+const edit = (name, prompt, schema, use, again) => ask({ name, prompt, schema, tools: 'Read,Grep,Glob,Edit,Write', allow: ['Read', 'Grep', 'Glob', 'Edit', 'Write'], cwd: process.cwd(), minutes: 30 }, use, again);
 /** Throws away everything since the last commit. */
 function undo() {
   git('reset', '--hard');
@@ -194,7 +194,6 @@ async function run() {
   /** The last commit that was read to the end. */
   let readTo;
   try {
-    const began = Date.now();
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
@@ -221,8 +220,6 @@ async function run() {
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
     readTo = original;
-    // After a repair all of it is read again, which takes about as long as the first time. The fixes need a while even if little was read before.
-    const afterRepair = checkTime + Math.max(10 * 60_000, Date.now() - began);
 
     for (let round = 1; found.length; round++) {
       console.log(`Round ${round}: ${found.length} to fix\n${found.map((f) => `- ${f.severity} ${f.file}:${f.line} ${f.summary}`).join('\n')}`);
@@ -235,11 +232,10 @@ async function run() {
       let repaired = false;
       if (git('diff', '--cached', '--name-only')) {
         let failed = failedChecks(base);
-        // The repair itself needs some minutes too.
-        for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > afterRepair + 10 * 60_000; repair++) {
+        for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > repairTime; repair++) {
           console.log(failed.output);
           try {
-            await edit('Repair', repairPrompt(failed.output), repairSchema, undefined, undefined, afterRepair);
+            await edit('Repair', repairPrompt(failed.output), repairSchema);
             repaired = true;
             dropped = stage() || dropped;
             failed = failedChecks(base);
@@ -272,7 +268,7 @@ async function run() {
       // Its failure is dealt with below, once the review is done.
       checking.catch(() => {});
       // The repair may have taken a fix out again, so all that this run read is reviewed once more.
-      found = await look(`${repaired ? start : before}..HEAD`, undefined, small);
+      found = await look(`${repaired ? start : before}..HEAD`, repaired ? codeIn(changedSince(start).map((c) => c.path)) : undefined, small);
       if (repaired) {
         const back = await checking;
         outcome.fixed = outcome.fixed.filter((f) => !back.includes(f));
