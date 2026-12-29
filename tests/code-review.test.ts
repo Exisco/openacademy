@@ -1,5 +1,4 @@
 import { spawnSync } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { matchesGlob } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -128,8 +127,9 @@ describe('the result', () => {
     expect(last('## Code review\n<!-- seen: W10= -->\nMore text.\n')).toBeUndefined();
   });
   it('shortens the text of a long report, and keeps what the next review has to look at', () => {
-    const open = Array.from({ length: 75 }, (_, i) => ({ ...finding, line: i + 1, failure_scenario: 'It breaks. '.repeat(100) }));
-    const long = report({ ...clean, open, seen: open });
+    const open = Array.from({ length: 75 }, (_, i) => ({ ...finding, line: i + 1 }));
+    const fixed = Array.from({ length: 200 }, () => ({ ...finding, fixed: true, needsPerson: false, note: 'Done. '.repeat(20) }));
+    const long = report({ ...clean, open, fixed, seen: open });
     expect(long.length).toBeGreaterThan(60_000);
     const body = fitting(long);
     expect(body).toHaveLength(60_000);
@@ -139,8 +139,7 @@ describe('the result', () => {
   it('leaves out a mark that is too long by itself, so that half of it hides nothing', () => {
     const short = report({ ...clean, seen: [finding] });
     expect(fitting(short)).toBe(short);
-    // Random letters, because a mark of the same words over and over is packed into very little.
-    const open = Array.from({ length: 20 }, () => ({ ...finding, failure_scenario: randomBytes(1000).toString('hex') }));
+    const open = Array.from({ length: 20 }, () => ({ ...finding, failure_scenario: 'It breaks. '.repeat(180) }));
     const long = report({ ...clean, open, seen: open });
     expect(long.length).toBeGreaterThan(60_000);
     // The text fits without the mark, so all of it stays.

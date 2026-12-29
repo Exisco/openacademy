@@ -2,7 +2,6 @@
  * The AI code review of pull requests: which files it reads, which changes a person must merge, and what it reports.
  * `scripts/review-code.mjs` runs it. Lessons have their own check, in `ai-check.ts`.
  */
-import { deflateSync, inflateSync } from 'node:zlib';
 import { lessonWork } from './ai-check.ts';
 
 /** Files that say something to children or the public. People look at these before the merge, so the code review leaves them alone. */
@@ -238,14 +237,14 @@ export function fitting(body: string): string {
   if (body.length <= 60_000) return body;
   const found = seenMark.exec(body)?.[0] ?? '';
   const text = body.slice(0, body.length - found.length);
-  const mark = found.length > 20_000 ? '' : found;
+  const mark = found.length > 30_000 ? '' : found;
   const room = 60_000 - mark.length;
   return (text.length > room ? text.replace('\n', `\n\n${shortened}\n`).slice(0, room) : text) + mark;
 }
 /** The last commit that a review read to the end, and what it left open. GitHub names the commit, so nothing in the text can change it. */
 export function lastSeen(reviews: Review[]): { commit: string; open: Finding[] } | undefined {
   const last = reviews.findLast((r) => r.user?.login === 'github-actions[bot]' && r.body.startsWith(reportTitle) && seenMark.test(r.body));
-  return last && { commit: last.commit_id, open: JSON.parse(inflateSync(Buffer.from(seenMark.exec(last.body)![1], 'base64')).toString('utf8')) };
+  return last && { commit: last.commit_id, open: JSON.parse(Buffer.from(seenMark.exec(last.body)![1], 'base64').toString('utf8')) };
 }
 /** `approve` lets the pull request merge by itself. */
 export function verdict({ open, disputed, broken, unfinished, person }: Outcome): 'APPROVE' | 'COMMENT' | 'REQUEST_CHANGES' {
@@ -284,7 +283,7 @@ export function report(outcome: Outcome): string {
     ...group('Looked at and left as it is', disputed.map((f) => `${entry(f)}\n  - ${plain(f.note)}`)),
     ...(fixed.length ? [`<details><summary>${many(fixed.length, 'problem')} fixed here</summary>\n\nThe fixes passed the other checks before they were pushed. **Access rules** runs only now, on GitHub.\n\n${fixed.map((f) => `- ${inShort(f)}\n  - ${plain(f.note)}`).join('\n')}\n</details>`] : []),
     // Hidden on GitHub. It must stay the last part: see `seenMark`.
-    ...(outcome.seen ? [`<!-- seen: ${deflateSync(JSON.stringify(outcome.seen)).toString('base64')} -->`] : []),
+    ...(outcome.seen ? [`<!-- seen: ${Buffer.from(JSON.stringify(outcome.seen)).toString('base64')} -->`] : []),
   ].join('\n\n') + '\n';
 }
 
