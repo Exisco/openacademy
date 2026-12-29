@@ -17,7 +17,7 @@ steps:
   - place: kitchen
     say: First, tap the one that a grown-up washes.
     done: Yes, the knife!
-    why: A knife is sharp. Leave it beside the sink, where your grown-up can see it.
+    why: A knife is sharp. If you find one, or broken glass, stop. Leave it there, and call your grown-up.
     tip: Take out knives, hot pans and broken things before you start together.
     things:
       - { id: cup, name: Cup, art: cup, at: [74, 236], reply: "A cup is safe for you to wash. Look for the sharp one." }
