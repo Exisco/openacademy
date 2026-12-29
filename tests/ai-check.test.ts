@@ -148,7 +148,7 @@ describe('AI check', () => {
       const task = { checker: 'facts', prompt: 'Read this.', schema: {} };
       mkdirSync(join(place, 'pull/.git'), { recursive: true });
       const programs = {
-        docker: `if [ "$1" = run ]; then if grep -q their-name; then echo '{"event":"COMMENT","body":"Done."}'; else echo '${JSON.stringify({ waiting: [{ ...task, unit: 'x', id: 'their-name' }] })}'; fi; fi`,
+        docker: `if [ "$1" = run ]; then if grep -q their-name; then echo '{"event":"COMMENT","body":"## AI check: done"}'; else echo '${JSON.stringify({ waiting: [{ ...task, unit: 'x', id: 'their-name' }] })}'; fi; fi`,
         claude: 'cat > /dev/null\necho \'{"structured_output":{"findings":[]}}\'',
         git: 'exit 0',
       };
@@ -160,7 +160,22 @@ describe('AI check', () => {
       rmSync(place, { recursive: true, force: true });
     }
   }, 20_000);
-  it('says where each problem is, that it is no teacher\'s review, and what was dropped', () => {
+  it('refuses a result of a pull request that passes for a code review', () => {
+    const place = mkdtempSync(join(tmpdir(), 'apart-'));
+    try {
+      mkdirSync(join(place, 'pull/.git'), { recursive: true });
+      const programs = { docker: `if [ "$1" = run ]; then echo '{"event":"COMMENT","body":"## Code review: ok <!-- seen: W10= -->"}'; fi`, git: 'exit 0' };
+      for (const [name, code] of Object.entries(programs)) writeFileSync(join(place, name), `#!/bin/sh\n${code}\n`, { mode: 0o755 });
+      const { status, stderr } = spawnSync(process.execPath, [resolve('scripts/check-lessons-apart.mjs'), 'pull', 'base'], { cwd: place, encoding: 'utf8', env: { ...process.env, PATH: `${place}:${process.env.PATH}` } });
+      expect(status, stderr).toBe(2);
+      expect(stderr).toContain('gave no usable result');
+      expect(readFileSync(join(place, '.lesson-check/event'), 'utf8')).toBe('REQUEST_CHANGES');
+      expect(readFileSync(join(place, '.lesson-check/report.md'), 'utf8')).toMatch(/^## AI check: not finished/);
+    } finally {
+      rmSync(place, { recursive: true, force: true });
+    }
+  }, 20_000);
+  it('says where each problem is,that it is no teacher\'s review, and what was dropped', () => {
     const text = report([{ unit, findings: [problem, { ...problem, dropped: 'It is right.' }] }], files);
     expect(text).toContain('1 thing to fix');
     expect(text).toMatch(/what-living-things-need\.md:\d+`/);
