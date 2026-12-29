@@ -27,10 +27,8 @@ const fixes = `${folder}/fixes.bundle`;
 const rounds = 3;
 /** Tries to get the checks green again after a round of fixes. The checks stop at the first that fails, so a second one may show only then. */
 const repairs = 3;
-/** What has to fit in after a repair, in milliseconds: all the checks, and then a review of everything that was read, which may take 40 minutes. */
-const afterRepair = 50 * 60_000;
-/** With less time left than this, no repair starts. */
-const repairTime = afterRepair + 10 * 60_000;
+/** What has to fit in after a repair besides reading everything again, in milliseconds: all the checks, and the short questions at the end. */
+const checkTime = 25 * 60_000;
 /** What a push adds to a pull request is searched only once, unless it has more lines than this. */
 const bigPush = 200;
 const bot = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com'];
@@ -196,6 +194,7 @@ async function run() {
   /** The last commit that was read to the end. */
   let readTo;
   try {
+    const began = Date.now();
     const attending = attend(base);
     // Its failure is dealt with below, once the review is done.
     attending.catch(() => {});
@@ -222,6 +221,8 @@ async function run() {
     person.push(...attention.person);
     if (attention.untested) found.push(withoutTest(attention.untested));
     readTo = original;
+    // After a repair all of it is read again, which takes about as long as the first time. The fixes need a while even if little was read before.
+    const afterRepair = checkTime + Math.max(10 * 60_000, Date.now() - began);
 
     for (let round = 1; found.length; round++) {
       console.log(`Round ${round}: ${found.length} to fix\n${found.map((f) => `- ${f.severity} ${f.file}:${f.line} ${f.summary}`).join('\n')}`);
@@ -234,7 +235,8 @@ async function run() {
       let repaired = false;
       if (git('diff', '--cached', '--name-only')) {
         let failed = failedChecks(base);
-        for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > repairTime; repair++) {
+        // The repair itself needs some minutes too.
+        for (let repair = 1; failed && repair <= repairs && stopAt - Date.now() > afterRepair + 10 * 60_000; repair++) {
           console.log(failed.output);
           try {
             await edit('Repair', repairPrompt(failed.output), repairSchema, undefined, undefined, afterRepair);
@@ -265,11 +267,14 @@ async function run() {
       if (!committed) break;
       // Small problems count only until the first fixes are done. After that they are only listed.
       const small = repaired && round === 1;
+      // A problem from an earlier review may be in code that this run didn't read, so after a repair each one is looked at by itself too.
+      const checking = stillOpen(repaired ? outcome.fixed.filter((f) => !isUntested(f)) : []);
+      // Its failure is dealt with below, once the review is done.
+      checking.catch(() => {});
       // The repair may have taken a fix out again, so all that this run read is reviewed once more.
       found = await look(`${repaired ? start : before}..HEAD`, undefined, small);
       if (repaired) {
-        // A problem from an earlier review may be in code that this run didn't read, so each one is looked at by itself too.
-        const back = await stillOpen(outcome.fixed.filter((f) => !isUntested(f)));
+        const back = await checking;
         outcome.fixed = outcome.fixed.filter((f) => !back.includes(f));
         found = await together(settle(back.map(({ fixed, needsPerson, note, ...f }) => f), small), found);
       }
