@@ -100,9 +100,9 @@ export const lessonFile = ({ level, subject, id }: PlannedLesson) => `src/conten
 const settings = { selfDeclaredMadeForKids: true, embeddable: true };
 interface Status { selfDeclaredMadeForKids: boolean; embeddable: boolean; privacyStatus: 'unlisted' | 'private'; publishAt?: string }
 
-const words: Record<Language, { read: string; madeWith: string }> = {
-  en: { read: 'Read the full lesson and try the practice exam', madeWith: 'Made with Mulat.' },
-  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', madeWith: 'Ginawa sa tulong ni Mulat.' },
+const words: Record<Language, { read: string; madeWith: string; voice: string }> = {
+  en: { read: 'Read the full lesson and try the practice exam', madeWith: 'Made with Mulat.', voice: 'A computer made the voice.' },
+  fil: { read: 'Basahin ang buong aralin at subukan ang pagsusulit', madeWith: 'Ginawa sa tulong ni Mulat.', voice: 'Computer ang gumawa ng boses.' },
 };
 
 /** The lesson's video, or its Short: a puzzle about the same idea, upright for phones. Each is named on a line of the lesson's file. */
@@ -118,7 +118,7 @@ export function kindOf(width: number, height: number, seconds: number): Kind {
 /** What YouTube is told about a lesson's video. `objective` is that part of the lesson, as Markdown. */
 export function describeVideo(planId: string, objective: string, site: string, siteName: string, kind: Kind = 'youtube') {
   const plan = getPlannedLesson(planId);
-  const { read, madeWith } = words[plan.language];
+  const { read, madeWith, voice } = words[plan.language];
   const title = `${plan.title} | ${getLevel(plan.level).name} ${getSubject(plan.subject).name} ${kind === 'short' ? '#Shorts' : `| ${siteName}`}`;
   // YouTube refuses these two signs in both, and longer titles.
   const plain = (text: string) => text.replace(/[<>]/g, '');
@@ -126,7 +126,7 @@ export function describeVideo(planId: string, objective: string, site: string, s
   return {
     snippet: {
       title: plain(title),
-      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${madeWith}`),
+      description: plain(`${objective.replace(/[*_`]/g, '').trim()}\n\n${read}: ${new URL(`/lessons/${plan.id}/`, site)}\n\n${madeWith} ${voice}`),
       // Education
       categoryId: '27',
       defaultLanguage: plan.language,

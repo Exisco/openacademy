@@ -33,7 +33,7 @@ describe('what YouTube is told', () => {
   it('is unlisted, made for kids and playable on our pages', () => {
     expect(details.status).toEqual({ privacyStatus: 'unlisted', selfDeclaredMadeForKids: true, embeddable: true });
     expect(details.snippet.title).toBe('Which has more? | Grade 1 Mathematics | OpenAcademy');
-    expect(details.snippet.description).toMatch(/^We tell which has more\.\n\n.*https:\/\/example\.org\/lessons\/which-has-more\/\n\n.*Mulat/);
+    expect(details.snippet.description).toMatch(/^We tell which has more\.\n\n.*https:\/\/example\.org\/lessons\/which-has-more\/\n\n.*Mulat\. A computer made the voice\.$/);
   });
   it.each(plannedLessons.map((p) => p.id))('has a title that fits for %s', (id) => {
     for (const kind of ['youtube', 'short'] as const) {
