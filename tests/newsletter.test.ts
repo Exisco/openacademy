@@ -205,14 +205,17 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 2, offOurList: 0, unclear: 0 });
     expect(people).toEqual({});
   });
-  it('takes a parent with no grade left off our list only, if they still get a topic that everyone gets', async () => {
+  it('keeps a parent with no grade left who still gets a topic that everyone gets, and forgets them once they stop', async () => {
     const segments = ['segments-Parents'];
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Teacher news'], segments }, 'ben@example.com': { unsubscribed: false, topics: ['topics-Teacher news', 'topics-Kinder'], segments } });
     // Ben's grade counts, even if the owner made its topic by hand.
     named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', default_subscription: 'opt_in' }, { id: 'topics-Kinder', name: 'Kinder', default_subscription: 'opt_in' });
     await resend('key').setUp();
-    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 1, unclear: 0 });
-    expect(people).toMatchObject({ 'ana@example.com': { topics: ['topics-Teacher news'], segments: [] }, 'ben@example.com': { segments } });
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 0, unclear: 0 });
+    expect(people).toMatchObject({ 'ana@example.com': { topics: ['topics-Teacher news'], segments: ['segments-Parents'] }, 'ben@example.com': { segments: ['segments-Parents'] } });
+    people['ana@example.com'].unsubscribed = true;
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 1, offOurList: 0, unclear: 0 });
+    expect(Object.keys(people)).toEqual(['ben@example.com']);
   });
   it('knows the grade of a parent who stopped, whatever its name is now', async () => {
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: ['topics-Kinder'], segments: [] } });
@@ -265,6 +268,35 @@ describe('the list in Resend', () => {
     });
     expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 0, unclear: 0 });
     expect(Object.keys(people)).toHaveLength(2);
+  });
+  it('puts a parent back who chooses a grade just as it takes them off our list', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Parents', 'segments-Other'] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'DELETE') people['ana@example.com'].topics = ['topics-Grade 2'];
+      return answer(url, options);
+    });
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 0, unclear: 0 });
+    expect(people['ana@example.com']).toEqual({ unsubscribed: false, topics: ['topics-Grade 2'], segments: ['segments-Other', 'segments-Parents'] });
+  });
+  it('puts a parent back also when Resend fails just after it took them off our list', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Parents', 'segments-Other'] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    const failing = new Set<string>();
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      const request = `${options.method} ${new URL(url).pathname.split('/')[3]}`;
+      if (failing.delete(request)) return new Response(null, { status: 500 });
+      if (options.method === 'DELETE') {
+        people['ana@example.com'].topics = ['topics-Grade 2'];
+        for (const each of ['GET topics', 'POST segments']) failing.add(each);
+      }
+      return answer(url, options);
+    });
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 0, unclear: 0 });
+    expect(failing.size).toBe(0);
+    expect(people['ana@example.com']).toEqual({ unsubscribed: false, topics: ['topics-Grade 2'], segments: ['segments-Other', 'segments-Parents'] });
   });
   it('keeps the other grades going while a new grade has no topic', async () => {
     const segments = ['segments-Parents'];
