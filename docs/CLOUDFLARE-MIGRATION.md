@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. Phase 5 is done in this repository: no Firebase code, settings or packages are left. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -107,7 +107,7 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 
 ## Security rules to keep
 
-`firestore.rules` protects all data today. D1 has no such rules, so the Worker must enforce each one.
+`firestore.rules` protected all data on Firebase. D1 has no such rules, so the Worker must enforce each one. The file and its tests are deleted, and `tests/site/teachers.test.ts` and `tests/site/count.test.ts` test the same rules on the Worker. One is still to come: `GET /api/teachers/counts/:kind` isn't built, and when it is, only approvers may read it.
 
 - Take the user ID from the session. Never accept it from the request body.
 - Teachers read and change only their own drafts.
@@ -122,7 +122,7 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - A failed code returns the same message for every cause.
 - Asking for a login link returns the same message for known and unknown email addresses.
 - A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute.
-- Keep every length and value limit from the rules file.
+- Keep every length and value limit that the rules file had.
 - Accept only known lesson and exam IDs in `/api/count`, and add exactly 1.
 
 Also add these controls:
@@ -198,7 +198,7 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 2. Build the remaining routes with their permission checks.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
 4. Keep the forms in `Account.tsx`, without the passwords. (Done.)
-5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
+5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime. (Done, in `tests/site/`. The numbers page needs its own test when its route is built.)
 6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. (Done. `return` now needs a note, and `read` is new.) The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
@@ -219,10 +219,10 @@ To undo the switch, point the domain back to Firebase. Changes made in D1 after 
 
 ### Phase 5: remove Firebase
 
-1. Delete `firebase.json` and `firestore.rules`.
-2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`.
-3. Update `README.md`, `.env.example` and the privacy page.
-4. Delete the service account key, then the Firebase project.
+1. Delete `firebase.json` and `firestore.rules`. (Done.)
+2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`. (Done.)
+3. Update `README.md`, `.env.example` and the privacy page. (Done.)
+4. If there ever was a Firebase project, delete its service account key, then the project. This repository does not show one.
 
 ### Phase 6: email invitations
 
