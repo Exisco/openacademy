@@ -20,9 +20,9 @@ export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonW
 
 /** Chosen by the owner on 28 December 2026: these changes always wait for a person. */
 const personRules: [reason: string, path: RegExp][] = [
-  ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors)\/|firestore\.rules$|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|reviews|submissions|results|writers)\.mjs$|tests\/rules\/)/],
+  ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors)\/|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|reviews|submissions|results|writers)\.mjs$|tests\/site\/(teachers|count)\.test\.ts$)/],
   ['The database', /^(migrations\/|scripts\/(database|test-undo)\.mjs$)/],
-  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|firebase\.json$|public\/_|\.env|\.npmrc$|scripts\/(record|game)-voice\.mjs$)/],
+  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|public\/_|\.env|\.npmrc$|scripts\/(record|game)-voice\.mjs$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
   ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count)\.astro$|src\/components\/SiteFooter\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$)/],
   ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|check-lessons-apart|check-outside|claude|container|github|quiet)\.mjs$|src\/review\/(code-review|ai-check|outside)\.ts$|tests\/(code-review|ai-check|outside)\.test\.ts$)/],
@@ -296,7 +296,7 @@ export function report(outcome: Outcome): string {
     ...group('Why a person merges this', person.map(plain)),
     ...group('Left to fix', open.map((f) => `${entry(f)}\n  - ${plain(f.failure_scenario)}${f.needsPerson && f.note ? `\n  - ${plain(f.note)}` : ''}`)),
     ...group('Looked at and left as it is', disputed.map((f) => `${entry(f)}\n  - ${plain(f.note)}`)),
-    ...(fixed.length ? [`<details><summary>${many(fixed.length, 'problem')} fixed here</summary>\n\nThe fixes passed the other checks before they were pushed. **Access rules** runs only now, on GitHub.\n\n${fixed.map((f) => `- ${inShort(f)}\n  - ${plain(f.note)}`).join('\n')}\n</details>`] : []),
+    ...(fixed.length ? [`<details><summary>${many(fixed.length, 'problem')} fixed here</summary>\n\nThe fixes passed the checks before they were pushed.\n\n${fixed.map((f) => `- ${inShort(f)}\n  - ${plain(f.note)}`).join('\n')}\n</details>`] : []),
     // Hidden on GitHub. It must stay the last part: see `seenMark`.
     ...(outcome.seen ? [markOf(outcome.unread ? 'open' : 'seen', outcome.seen)] : []),
   ].join('\n\n') + '\n';

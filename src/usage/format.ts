@@ -15,9 +15,6 @@ export type Kind = keyof typeof totals;
 export type Total<K extends Kind> = (typeof totals)[K][number];
 export type Counts<K extends Kind> = Record<Total<K>, number>;
 
-/** Where the teacher area still looks for each kind in Firestore, until Phase 3 of docs/CLOUDFLARE-MIGRATION.md. */
-export const collections: Record<Kind, string> = { lesson: 'lessonCounts', exam: 'examCounts' };
-
 /** Percent of answers needed to pass. A change applies to new tries only, because old marks aren't kept. */
 export const passMark = 75;
 
