@@ -131,6 +131,7 @@ Also add these controls:
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
 - Limit `requests`, `join`, `login-links` and `login` for each internet connection, login links for each account, and requests from everyone together. (Done, in `src/api/limits.ts`.) We count in D1 and not with Cloudflare's rate limiting binding: that one counts for a minute at most, separately in each location, and its page does not say if the free plan includes it.
+- Limit `/api/count`, `/api/exam` and any later address that anyone can write to: messages in a minute from each internet connection and from each kind of browser on it, their length, and rows written by all of them in a day. A child who finishes a lesson and its exam writes about 13 rows, so the day's 80,000 are enough for about 6,000 children. (Done, in `src/api/worker.ts` and `src/api/limits.ts`.) The first uses Cloudflare's binding, because `/what-we-count/` promises that we keep no internet addresses. It is approximate and a script can use many connections, so the daily total is what protects the database.
 - Store the session secret and the Resend key as Worker secrets.
 
 ## Privacy

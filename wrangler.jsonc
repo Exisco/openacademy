@@ -16,6 +16,13 @@
   },
   // Found by its name in the owner's account, so no ID is needed here. Tables are in migrations/.
   "d1_databases": [{ "binding": "DB", "database_name": "openacademy" }],
+  // How many messages of one kind may arrive in a minute at /api/count, /api/exam and others like them (src/api/limits.ts).
+  // A pupil sends one at a time, and a school can share one connection. Its tablets often name the same browser, so 120 lets two classes of 60
+  // press the same button in the same minute, and 300 five classes. The IDs are ours: any number that no other limit in the account uses.
+  "ratelimits": [
+    { "name": "PER_BROWSER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "PER_CONNECTION", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
+  ],
   // Once a day, just after 3 AM in the Philippines, src/api/cleanup.ts deletes old details.
   "triggers": { "crons": ["7 19 * * *"] },
   // Who our emails come from.

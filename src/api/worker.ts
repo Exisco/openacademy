@@ -2,15 +2,19 @@
  * The only code that runs on the server. Cloudflare sends it `/api/*`, the videos and one daily call (wrangler.jsonc),
  * so lessons and exams still open if this or the database fails.
  */
-import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
+import type { D1Database, ExecutionContext, RateLimit } from '@cloudflare/workers-types';
 import { addOne } from './count';
 import { addTry } from './exam';
+import { isFlood, readShort } from './limits';
 import { sendVideo } from './video';
 
 export interface Env {
   /** The built site. */
   ASSETS: { fetch: typeof fetch };
   DB: D1Database;
+  /** These two limits are in wrangler.jsonc. */
+  PER_BROWSER: RateLimit;
+  PER_CONNECTION: RateLimit;
   /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see docs/MAINTAINING.md. */
   BETTER_AUTH_SECRET?: string;
   /** Lets us send email. */
@@ -26,6 +30,7 @@ const safely = (response: Response) => {
 };
 const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
+/** What anyone may send. Each gets a body that is short enough, from a connection that hasn't sent too many, and must ask `isDayFull` before it writes. */
 const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry };
 
 export default {
@@ -39,7 +44,9 @@ export default {
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });
     // Browsers always name the site that a write comes from, so another site can't use its visitors to add to our totals.
     if (request.headers.get('Origin') !== origin) return answer(403);
-    return answer(await action(request, env));
+    if (await isFlood(env, request, pathname)) return answer(429);
+    const body = await readShort(request);
+    return answer(body === null ? 413 : await action(body, request, env));
   },
   async scheduled(_: unknown, env: Env): Promise<void> {
     await (await import('./cleanup')).cleanUp(env);
