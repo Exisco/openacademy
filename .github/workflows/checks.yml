@@ -38,9 +38,6 @@ jobs:
             run: npm run check
           - name: Lessons and exams
             run: npm test
-          - name: Access rules
-            run: npm run test:rules
-            java: true
           - name: Page weight
             run: npm run test:site
           # HEAD^1 is main as it was before this change, which is the release an undo would bring back.
@@ -63,12 +60,6 @@ jobs:
         with:
           node-version: ^22.23.4
           cache: npm
-      # The local copy of Firestore needs Java 25 or newer.
-      - if: matrix.java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 25
       - run: npm ci
       # Lessons don't change how the site works, so they skip the browser. Games are played in it, so they don't.
       - id: scope

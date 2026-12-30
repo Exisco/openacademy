@@ -43,7 +43,7 @@ Each row is one ticket. "Ready" means that work can start today. "Needs Ian" mea
 | No. | Story | Done when | Status | Waits on |
 | --- | --- | --- | --- | --- |
 | 1.1 | As the owner, I choose where the site is hosted, so nothing is set up twice. | The choice is written in [`docs/PRODUCT.md`](PRODUCT.md). | Done |  |
-| 1.2 | As a developer, I see on every pull request whether the checks pass. | GitHub runs the type, lesson, access-rule and page-weight checks on each pull request. A failing check blocks the merge. | Needs Ian | Merge of [pull request 8](https://github.com/Exisco/openacademy/pull/8), then a rule that requires it |
+| 1.2 | As a developer, I see on every pull request whether the checks pass. | GitHub runs the type, lesson and page-weight checks on each pull request. "Page weight" also tests who may read and write what. A failing check blocks the merge. | Needs Ian | Merge of [pull request 8](https://github.com/Exisco/openacademy/pull/8), then a rule that requires it |
 | 1.3 | As the owner, I hold the hosting account and the web address myself. | Both are in the owner's name, and a developer has been invited. | Needs Ian |  |
 | 1.4 | As a parent, I can open the public pages at a web address. | A lesson, an exam and a missing page all work, with the same security settings as today. | Ready | Only going live waits on 1.3 |
 | 1.5 | As a developer, I publish by merging to main. | Main goes live after its checks pass, and one step brings back the previous version. | Waiting | 1.2, 1.3, 1.4 |
