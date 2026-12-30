@@ -21,5 +21,11 @@ export function newIn(before: string[], after: string[]) {
   return after.map(idOf).filter((id) => !old.has(id));
 }
 
+/** The grades with a new lesson that is still in our files but not on the live site, such as when putting it online failed. */
+export function gradesNotLive(added: string[], live: { has(id: string): boolean }, files: string[]) {
+  const late = files.filter((path) => added.includes(idOf(path)) && !live.has(idOf(path)));
+  return new Set(late.map((path) => (path.includes('/kindergarten/') ? 'kinder' : path.split('/').at(-3)!)));
+}
+
 /** Resend's name for the broadcast of one grade and week. Only we see it, and a second run knows by it what is done. */
 export const broadcastName = (gradeId: string, week: string) => `${gradeId} ${week}`;

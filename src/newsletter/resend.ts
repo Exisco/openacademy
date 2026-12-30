@@ -11,6 +11,7 @@ export const segmentName = 'Parents';
 export const broadcastSender = 'Mulat <lessons@news.mulat.ph>';
 
 interface Contact { id: string; email: string; unsubscribed: boolean }
+interface Choice { id: string; subscription: 'opt_in' | 'opt_out' }
 interface Named { id: string; name: string }
 interface Page<T> { data: T[]; has_more: boolean }
 
@@ -23,16 +24,26 @@ export class Refused extends Error {
   }
 }
 
+const wait = (seconds: number) => new Promise((done) => setTimeout(done, seconds * 1000));
+
 export function resend(key: string) {
   async function ask<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const answer = await fetch(`https://api.resend.com/${path}`, {
-      method,
-      // Resend refuses a request that doesn't name its program.
-      headers: { Authorization: `Bearer ${key}`, 'User-Agent': 'openacademy', ...(body !== undefined && { 'Content-Type': 'application/json' }) },
-      ...(body !== undefined && { body: JSON.stringify(body) }),
-    });
-    if (!answer.ok) throw new Refused(`${method} ${path.split(/[/?]/)[0]}`, answer.status);
-    return answer.json() as Promise<T>;
+    for (let turn = 1; ; turn++) {
+      const answer = await fetch(`https://api.resend.com/${path}`, {
+        method,
+        // Resend refuses a request that doesn't name its program.
+        headers: { Authorization: `Bearer ${key}`, 'User-Agent': 'openacademy', ...(body !== undefined && { 'Content-Type': 'application/json' }) },
+        ...(body !== undefined && { body: JSON.stringify(body) }),
+      });
+      // Resend takes only a few requests a second. A longer pause means that something else is used up.
+      const pause = Number(answer.headers.get('retry-after')) || 1;
+      if (answer.status === 429 && turn < 5 && pause <= 5) {
+        await wait(pause);
+        continue;
+      }
+      if (!answer.ok) throw new Refused(`${method} ${path.split(/[/?]/)[0]}`, answer.status);
+      return answer.json() as Promise<T>;
+    }
   }
   async function all<T extends { id: string }>(path: string): Promise<T[]> {
     const found: T[] = [];
@@ -69,26 +80,36 @@ export function resend(key: string) {
       }
       return made;
     },
-    /** Adds these grades to those that the address already gets. */
+    /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. */
     async subscribe(email: string, gradeIds: string[]) {
       const { segment, topics } = await this.places();
       const chosen = gradeIds.map((id) => ({ id: topics[id], subscription: 'opt_in' }));
       const contact = `contacts/${encodeURIComponent(email)}`;
+      let known: Contact;
       try {
-        await ask('GET', contact);
+        known = await ask<Contact>('GET', contact);
       } catch (error) {
         if (!(error instanceof Refused && error.status === 404)) throw error;
         await ask('POST', 'contacts', { email, unsubscribed: false, segments: [{ id: segment }], topics: chosen });
         return;
       }
-      await ask('PATCH', `${contact}/topics`, chosen);
+      const old = known.unsubscribed ? grades.filter(({ id }) => !gradeIds.includes(id)).map(({ id }) => ({ id: topics[id], subscription: 'opt_out' })) : [];
+      await ask('PATCH', `${contact}/topics`, [...chosen, ...old]);
+      // Missing if the owner added the address by hand, or made the segment again.
+      if (!(await all<Named>(`${contact}/segments`)).some(({ id }) => id === segment)) await ask('POST', `${contact}/segments/${segment}`);
       await ask('PATCH', contact, { unsubscribed: false });
     },
-    /** Deletes everyone who stopped all emails. Returns how many. */
+    /** Deletes everyone who stopped all emails, at once or by taking the tick off each grade. Returns how many. */
     async forgetUnsubscribed() {
-      const gone = (await all<Contact>('contacts')).filter((contact) => contact.unsubscribed);
-      for (const { id } of gone) await ask('DELETE', `contacts/${id}`);
-      return gone.length;
+      let gone = 0;
+      for (const { id, unsubscribed } of await all<Contact>('contacts')) {
+        // Leaves room for the parents who sign up meanwhile: see `ask`.
+        await wait(0.25);
+        if (!unsubscribed && (await all<Choice>(`contacts/${id}/topics`)).some(({ subscription }) => subscription === 'opt_in')) continue;
+        await ask('DELETE', `contacts/${id}`);
+        gone++;
+      }
+      return gone;
     },
   };
 }

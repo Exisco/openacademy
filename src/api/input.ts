@@ -9,5 +9,6 @@ export const oneLine = (value: unknown, longest: number) => {
 };
 export const readEmail = (value: unknown) => {
   const email = oneLine(value, 200)?.toLowerCase();
-  return email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null;
+  // No brackets, quotes or commas: "x<ana@example.com>" reaches Ana too, and would count as another address.
+  return email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !/[<>()[\]\\,;:"]/.test(email) ? email : null;
 };

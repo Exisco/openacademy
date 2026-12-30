@@ -58,8 +58,10 @@ export function start(root: HTMLElement | null) {
     event.preventDefault();
     say(confirm);
     const failed = await send(confirm, 'confirm', { token });
+    if (failed && failed !== 'old') return say(confirm, failed);
+    // It holds the email address, so it leaves the address bar once it is used. Until then, a reload or another language needs it there.
+    history.replaceState(null, '', location.pathname);
     if (!failed) return show('done');
-    if (failed !== 'old') return say(confirm, failed);
     show('ask');
     say(ask, failed);
   });
@@ -73,10 +75,10 @@ export function start(root: HTMLElement | null) {
       return;
     }
     token = mark.slice('confirm-'.length);
-    // It holds the email address, so it doesn't stay in the address bar.
-    history.replaceState(null, '', location.pathname);
     show('confirm');
   }
   addEventListener('hashchange', readAddress);
   readAddress();
+  // Locked until now, because without this script the browser would send the form by itself.
+  ask.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
 }

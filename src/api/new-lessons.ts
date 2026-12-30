@@ -9,13 +9,15 @@ import { confirmEmail, confirmHours } from '../newsletter/emails';
 import { grades, resend } from '../newsletter/resend';
 import { sendEmail } from './email';
 import { readEmail } from './input';
-import { isTooMany, sourceOf } from './limits';
+import { giveBack, isTooMany, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
 const sender = 'Mulat <lessons@mulat.ph>';
 /** From one internet connection, which many homes can share. */
 const triesAnHour = 20;
+/** For one connection, so that nobody can use up everyone's emails alone. */
+const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
 const emailsToOneADay = 3;
 /** To everyone together. Resend's free plan sends 100 a day, and the rest is for teachers' login links. */
@@ -55,17 +57,35 @@ function readWish({ email, grades: wanted }: Record<string, unknown>): Wish | nu
 }
 
 /** The status says only what the visitor can do about it, and never if an address is on the list. */
-async function ask(env: Env, secret: string, body: Record<string, unknown>) {
+async function ask(env: Env, secret: string, source: string, body: Record<string, unknown>) {
   const wish = readWish(body);
   if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
   const language = body.language as SiteLanguage;
   const counting = { DB: env.DB, BETTER_AUTH_SECRET: secret };
-  if (await isTooMany(counting, 'new lessons to', wish.email, emailsToOneADay, 24)) return 204;
-  if (await isTooMany(counting, 'new lessons', 'everyone', emailsADay, 24)) return 503;
-  const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
-  const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
-  await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
-  return 204;
+  const now = Date.now();
+  const limits: [what: string, who: string, most: number, status: number][] = [
+    ['new lessons from', source, emailsFromOneADay, 503],
+    // ana+school@example.com goes to the mailbox of ana@example.com.
+    ['new lessons to', wish.email.replace(/\+[^@]*/, ''), emailsToOneADay, 204],
+    ['new lessons', 'everyone', emailsADay, 503],
+  ];
+  const counted: typeof limits = [];
+  let sent = false;
+  try {
+    for (const limit of limits) {
+      const [what, who, most, status] = limit;
+      if (await isTooMany(counting, what, who, most, 24, now)) return status;
+      counted.push(limit);
+    }
+    const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
+    const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
+    await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
+    sent = true;
+    return 204;
+  } finally {
+    // Only an email that went out counts. Otherwise a parent could reach the limit, and be told to check their inbox, without one.
+    if (!sent) for (const [what, who] of counted) await giveBack(counting, what, who, 24, now);
+  }
 }
 
 async function confirm(secret: string, body: Record<string, unknown>) {
@@ -92,7 +112,7 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
     return 400;
   }
   try {
-    return await (action === 'ask' ? ask(env, secret, body) : confirm(secret, body));
+    return await (action === 'ask' ? ask(env, secret, sourceOf(request), body) : confirm(secret, body));
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');
