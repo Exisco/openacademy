@@ -408,13 +408,25 @@ describe('floods', () => {
     for (const { key } of rows) expect(key).toMatch(/^([0-9a-f]{64}|forms \d+)$/);
   });
 
-  it('from many connections stop before they use up the database for the day', async () => {
+  it('from many connections neither use up the database for the day nor keep teachers out', async () => {
+    const { tokens: [token] } = await ask('ana@example.com');
+    await invite('GOODCODE22', flor.email);
     const today = Math.floor(Date.now() / 86_400_000);
-    await sql('INSERT INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay - 2, (today + 1) * 86_400_000);
+    await sql('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay - 2, (today + 1) * 86_400_000);
     expect(await from('203.0.113.1', 'login')).toBe(400);
-    const before = await count('tries');
-    expect(await from('203.0.113.2', 'login')).toBe(503);
-    expect(await count('tries')).toBe(before);
+    const before = await sql('SELECT * FROM tries ORDER BY key');
+    const links = await count('verification');
+    for (const path of ['login', 'join', 'login-links', 'requests']) expect(await from('203.0.113.2', path), path).toBe(400);
+    expect(await from('203.0.113.2', 'login', { token: 'made-up' })).toBe(410);
+    expect(await from('203.0.113.2', 'join', { ...details, code: 'NOSUCHCODE' })).toBe(410);
+    expect(await from('203.0.113.2', 'login-links', { email: 'eva@example.com' })).toBe(204);
+    expect(await sql('SELECT * FROM tries ORDER BY key')).toEqual(before);
+    expect(await count('verification')).toBe(links);
+
+    expect(await from('203.0.113.2', 'login', { token })).toBe(204);
+    expect(await from('203.0.113.2', 'join', { ...details, code: 'GOODCODE22' })).toBe(204);
+    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+    expect(await from('203.0.113.2', 'requests', flor)).toBe(204);
   });
 
   it('of text are not read', async () => {

@@ -5,7 +5,7 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isTooMany, longestBody, readShort, refuseForm, sourceOf } from './limits';
+import { isFormFlood, isTooMany, longestBody, readShort, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
@@ -289,8 +289,7 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   if (!open && !teachersOnly && !approversOnly) return refuse(404);
   if (request.method !== 'GET' && request.headers.get('Origin') !== origin) return refuse(403);
 
-  const refused = route in triesAnHour && (await refuseForm(env, route, sourceOf(request), triesAnHour[route]));
-  if (refused) return refuse(refused);
+  if (route in triesAnHour && (await isFormFlood(env, route, sourceOf(request), triesAnHour[route]))) return refuse(429);
 
   const body = await readBody(request, route === 'POST drafts' ? longestDraft : longestBody);
   if (!body) return refuse(413);

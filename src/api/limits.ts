@@ -77,11 +77,16 @@ export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), tot
   return !kept;
 }
 
-/** Counts one more try of a public form in the teacher area. Returns the HTTP status to refuse it with, or null. */
-export async function refuseForm(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
+/**
+ * Counts one more try of a public form in the teacher area. True if this connection sent too many in this hour.
+ * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. The forms are safe without it:
+ * links and codes are too long to guess, a wrong one adds no rows, and links to one person and requests from everyone have daily limits of their own.
+ */
+export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
   // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.
   const today = await env.DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`forms ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
-  if (today && today.n + 2 > formRowsADay) return 503;
-  if (await isTooMany(env, form, who, anHour, 1, now)) return 429;
-  return (await isDayFull(env, 1, now, 'forms')) ? 503 : null;
+  if (today && today.n + 2 > formRowsADay) return false;
+  if (await isTooMany(env, form, who, anHour, 1, now)) return true;
+  await isDayFull(env, 1, now, 'forms');
+  return false;
 }
