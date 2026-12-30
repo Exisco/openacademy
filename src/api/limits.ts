@@ -1,21 +1,37 @@
 /** Slows down floods of counts, requests, codes and logins, without keeping anyone's internet address. */
 import type { Env } from './worker';
 
+/** A scrambled form of some words, so that a row of `tries` names nobody. */
+async function scramble({ BETTER_AUTH_SECRET }: Env, ...words: (string | number)[]) {
+  const text = new TextEncoder();
+  const secret = await crypto.subtle.importKey('raw', text.encode(BETTER_AUTH_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mixed = new Uint8Array(await crypto.subtle.sign('HMAC', secret, text.encode(JSON.stringify(words))));
+  return [...mixed].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 /**
  * Counts one more try. True if `who` already did `what` `most` times in this hour or day.
  * One statement, so tries at the same moment all count. Past the limit it writes nothing, so a flood can't use up the database's daily writes.
  */
-export async function isTooMany({ DB, BETTER_AUTH_SECRET }: Env, what: string, who: string, most: number, hours: number, now = Date.now()) {
+export async function isTooMany(env: Env, what: string, who: string, most: number, hours: number, now = Date.now()) {
   const length = hours * 3_600_000;
   const turn = Math.floor(now / length);
-  const text = new TextEncoder();
-  const secret = await crypto.subtle.importKey('raw', text.encode(BETTER_AUTH_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   // The hour or day is part of it, so the same person's rows can't be matched with each other.
-  const mixed = new Uint8Array(await crypto.subtle.sign('HMAC', secret, text.encode(JSON.stringify([what, who, hours, turn]))));
-  const key = [...mixed].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  const counted = await DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?, 1, ?) ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
+  const key = await scramble(env, what, who, hours, turn);
+  const counted = await env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?, 1, ?) ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
     .bind(key, (turn + 1) * length, most).first();
   return !counted;
+}
+
+/** True if `who` did `what` less than its wait ago. */
+export async function mustWait(env: Env, what: string, who: string, now = Date.now()) {
+  return Boolean(await env.DB.prepare('SELECT 1 FROM tries WHERE key = ? AND ends_at > ?').bind(await scramble(env, what, who), now).first());
+}
+
+/** Starts the wait. False if one is running already. One statement, so of several at the same moment only one gets true. */
+export async function startWait(env: Env, what: string, who: string, seconds: number, now = Date.now()) {
+  return Boolean(await env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?1, 1, ?2) ON CONFLICT (key) DO UPDATE SET ends_at = ?2 WHERE ends_at <= ?3 RETURNING n')
+    .bind(await scramble(env, what, who), now + seconds * 1000, now).first());
 }
 
 /** The internet connection a request comes from. A school or a phone network can share one between many people, so limits on it must be generous. */
@@ -79,8 +95,8 @@ export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), tot
 
 /**
  * Counts one more try of a public form in the teacher area. True if this connection sent too many in this hour.
- * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. The forms are safe without it:
- * links and codes are too long to guess, a wrong one adds no rows, and links to one person and requests from everyone have daily limits of their own.
+ * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. Without it,
+ * links and codes are still too long to guess, a wrong one adds no rows, and links and requests have daily limits of their own.
  */
 export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
   // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.

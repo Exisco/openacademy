@@ -120,6 +120,8 @@ People log in with a link that we email them, so there are no passwords. [Resend
 
 Cloudflare's free plan allows 10 ms of computing time for each request. Check under the Worker's **Metrics** that logins stay below it, because nobody has measured them there yet.
 
+Login links have daily limits for each person and each internet connection, but someone with many connections who knows teachers' emails could still use up Resend's daily emails, and then nobody gets a link until the next day. A total of our own would stop teachers just the same, so we accept this. If it happens, move to a Resend plan with more emails.
+
 To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
 
 To try it on your computer first, see [Try the teacher area](../README.md#try-the-teacher-area).
@@ -437,6 +439,7 @@ Counting starts when the site goes online. To see the numbers, run `npx wrangler
 
 - The numbers count tries, not children.
 - Anyone can add to the totals, because children don't log in. The server refuses everything else, and limits how many messages one internet connection sends in a minute (`wrangler.jsonc`). Someone can still send made-up tries below that limit, and one connection can use up the day's 80,000 rows in about half an hour. Counting then stops until midnight UTC, 8 AM in the Philippines, and pages still open. We accept this, because a daily limit for each connection would mean storing something about its address.
+- A message that the limits refuse still uses one of the 100,000 requests a day that Cloudflare's free plan gives our server code. When they are gone, counting, the teacher area and the videos in `public/videos/` stop until midnight UTC, and lessons and exams still open. Code can't prevent this. In the Cloudflare dashboard, under the domain's **Security** settings, add a rate limiting rule: when the path starts with `/api/`, block an IP address that sends more than 50 requests in 10 seconds, for 10 seconds. It makes such a flood take hours instead of minutes. Pages send a refused count again after 1 to 5 minutes, so a busy school loses little. The rule doesn't cover the workers.dev address, which we keep for old links, and we accept that. The paid Workers plan has no daily limit, but charges for requests above 10 million a month.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
 
 ## Do the lessons help?

@@ -7,7 +7,7 @@ import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
-import { formRowsADay, isTooMany, sourceOf } from '../../src/api/limits';
+import { formRowsADay, isTooMany, mustWait, sourceOf, startWait } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
@@ -56,7 +56,7 @@ beforeEach(async () => {
  * Asks for login links with the same code and database, but run here, so the emails can be caught instead of sent.
  * Returns the answer and what would have reached Resend.
  */
-async function ask(...emails: unknown[]) {
+async function askFrom(address: string, ...emails: unknown[]) {
   const sent: { url: string; headers: Record<string, string>; body: { from: string; to: string[]; subject: string; text: string } }[] = [];
   const later: Promise<unknown>[] = [];
   vi.stubGlobal('fetch', async (url: string, { headers, body }: { headers: Record<string, string>; body: string }) => {
@@ -66,7 +66,7 @@ async function ask(...emails: unknown[]) {
   const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Mulat <hello@example.org>' } as Env;
   const answers = [];
   for (const email of emails) {
-    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org' }, body: JSON.stringify({ email }) });
+    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify({ email }) });
     const answer = await teacherArea(request, env, (work) => void later.push(work));
     answers.push([answer.status, await answer.text()]);
     await Promise.all(later);
@@ -74,6 +74,9 @@ async function ask(...emails: unknown[]) {
   vi.unstubAllGlobals();
   return { answers, sent, tokens: sent.map(({ body }) => /#enter-(\w+)/.exec(body.text)![1]) };
 }
+const ask = (...emails: unknown[]) => askFrom('203.0.113.50', ...emails);
+/** The wait between two links is tested by itself. */
+const endWaits = () => sql('UPDATE tries SET ends_at = 0');
 afterEach(() => vi.unstubAllGlobals());
 
 /** A browser: it keeps the cookie it was given. */
@@ -95,8 +98,7 @@ function visitor() {
 }
 async function loggedIn(uid: string) {
   const browser = visitor();
-  // The wait between two links is tested by itself.
-  await sql('DELETE FROM verification');
+  await endWaits();
   const { tokens } = await ask(`${uid}@example.com`);
   expect(await browser.post('login', { token: tokens[0] })).toBe(204);
   return browser;
@@ -121,8 +123,18 @@ describe('asking for a login link', () => {
 
   it('sends one link a minute at most', async () => {
     expect((await ask('ana@example.com', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com', 'cora@example.com']);
-    await sql('UPDATE verification SET createdAt = ?', new Date(Date.now() - 61_000).toISOString());
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
+    expect(await mustWait(env, 'link', 'ana@example.com', Date.now() + 59_000)).toBe(true);
+    expect(await mustWait(env, 'link', 'ana@example.com', Date.now() + 61_000)).toBe(false);
+    await endWaits();
     expect((await ask('ana@example.com')).sent).toHaveLength(1);
+  });
+
+  it('sends one link to many who ask at the same moment', async () => {
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
+    const started = await Promise.all(Array.from({ length: 8 }, () => startWait(env, 'link', 'ana@example.com', 60)));
+    expect(started.filter(Boolean)).toHaveLength(1);
+    expect((await ask('ana@example.com')).sent).toEqual([]);
   });
 
   it('answers the same if the email cannot be sent, and logs no address', async () => {
@@ -378,18 +390,34 @@ describe('floods', () => {
     expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_600_000)).toBe(false);
   });
 
-  it('of links to one person stop at 10 a day, and look the same from outside', async () => {
-    const answers = [];
-    let sent = 0;
-    for (let i = 0; i < 12; i++) {
-      await sql('DELETE FROM verification');
-      const asked = await ask('ana@example.com');
-      answers.push(...asked.answers);
-      sent += asked.sent.length;
-    }
-    expect(sent).toBe(10);
-    expect(answers).toEqual(Array(12).fill([204, '']));
-    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+  it('of links stop at a daily limit that a stranger on one connection cannot use up for a teacher', async () => {
+    const answers: unknown[] = [];
+    const many = async (address: string, times: number, email = 'ana@example.com') => {
+      let sent = 0;
+      for (let i = 0; i < times; i++) {
+        await endWaits();
+        const asked = await askFrom(address, email);
+        answers.push(...asked.answers);
+        sent += asked.sent.length;
+      }
+      return sent;
+    };
+    expect(await many('203.0.113.1', 12)).toBe(10);
+    // Someone past their limit doesn't start the wait again, so Ana can ask at once.
+    expect((await askFrom('203.0.113.2', 'ana@example.com')).sent).toHaveLength(1);
+    expect(await many('203.0.113.2', 11)).toBe(9);
+    expect(await many('203.0.113.3', 12)).toBe(10);
+    expect(await many('203.0.113.4', 2)).toBe(0);
+    expect((await askFrom('203.0.113.4', 'cora@example.com')).sent).toHaveLength(1);
+    // From outside, all of it looks the same.
+    expect(answers).toEqual(Array(answers.length).fill([204, '']));
+  });
+
+  it('of links from one connection stop at 40 a day, for everyone', async () => {
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
+    for (let i = 0; i < 39; i++) await isTooMany(env, 'links from here', '203.0.113.1', 40, 24);
+    expect((await askFrom('203.0.113.1', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com']);
+    expect((await askFrom('203.0.113.2', 'cora@example.com')).sent).toHaveLength(1);
   });
 
   it('of requests from many connections stop at 200 a day', async () => {
@@ -636,7 +664,7 @@ it('closing an account deletes everything about that person, and nothing else', 
     await invite(`${uid}UNUSED`, `${uid}@example.com`);
     await invite(`${uid}USED`, `${uid}@example.com`);
     await sql('UPDATE invites SET used_by = ?, used_at = 0 WHERE code = ?', uid, `${uid}USED`);
-    await sql("DELETE FROM verification WHERE json_extract(value, '$.email') = ?", `${uid}@example.com`);
+    await endWaits();
     await ask(`${uid}@example.com`);
   }
   // Every table, so one that is added later can't be forgotten.

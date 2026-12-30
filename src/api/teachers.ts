@@ -5,12 +5,16 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isFormFlood, isTooMany, longestBody, readShort, sourceOf } from './limits';
+import { isFormFlood, isTooMany, longestBody, mustWait, readShort, sourceOf, startWait } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
 const secondsBetweenLinks = 60;
-const linksADay = 10;
+/**
+ * To one person from one connection, to one person, and from one connection, which a school can share. So a stranger on one connection can't
+ * use up a teacher's links or all our emails for the day. One with many connections still can: see "Open the teacher area" in docs/MAINTAINING.md.
+ */
+const linksADay = { personFromHere: 10, person: 30, fromHere: 40 };
 /** From everyone together. More than approvers can read, so most would be fake. */
 const requestsADay = 200;
 /** From one internet connection, which a whole school can share. */
@@ -68,10 +72,10 @@ async function session(call: Call) {
 }
 
 /** Answers the same, and as fast, for an unknown email, so this can't be used to find out who has an account. */
-async function askForLink({ env, origin, waitUntil, body: { email } }: Call) {
+async function askForLink({ env, request, origin, waitUntil, body: { email } }: Call) {
   if (!isText(email)) return refuse(400);
   waitUntil(
-    sendLink(env, origin, email.trim().toLowerCase()).catch((error: unknown) => console.error('A login link was not sent.', error instanceof Error ? error.message : '')),
+    sendLink(env, origin, email.trim().toLowerCase(), sourceOf(request)).catch((error: unknown) => console.error('A login link was not sent.', error instanceof Error ? error.message : '')),
   );
   return done();
 }
@@ -83,14 +87,15 @@ async function makeLoginToken(env: Env, origin: string, email: string) {
   return token;
 }
 
-async function sendLink(env: Env, origin: string, email: string) {
-  const now = Date.now();
-  // A record here is one link that still works. Its value names the email.
-  const person = await env.DB.prepare(
-    `SELECT name FROM user WHERE email = ?1 AND NOT EXISTS (
-      SELECT 1 FROM verification WHERE identifier LIKE 'magic-link:%' AND json_extract(value, '$.email') = ?1 AND createdAt > ?2)`,
-  ).bind(email, new Date(now - secondsBetweenLinks * 1000).toISOString()).first<{ name: string }>();
-  if (!person || (await isTooMany(env, 'links', email, linksADay, 24))) return;
+async function sendLink(env: Env, origin: string, email: string, source: string) {
+  const person = await env.DB.prepare('SELECT name FROM user WHERE email = ?').bind(email).first<{ name: string }>();
+  // Looked at first, so that asking again too soon doesn't use up the day's links.
+  if (!person || (await mustWait(env, 'link', email))) return;
+  if (await isTooMany(env, 'links to them from here', `${email} ${source}`, linksADay.personFromHere, 24)) return;
+  if (await isTooMany(env, 'links from here', source, linksADay.fromHere, 24)) return;
+  if (await isTooMany(env, 'links', email, linksADay.person, 24)) return;
+  // Last, so that someone past their limit can't keep the wait going for the teacher.
+  if (!(await startWait(env, 'link', email, secondsBetweenLinks))) return;
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {
     to: email,
