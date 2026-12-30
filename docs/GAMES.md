@@ -20,9 +20,9 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 
 | Ages | Pictures and background | Voice | Music |
 | --- | --- | --- | --- |
-| 5 to 7 | Big, round shapes in bright colours, and very few things | Slow and warm, in very short sentences | Simple and bouncy, like a nursery tune |
-| 7 to 10 | True proportions and real details, with playful things behind | Friendly, at a normal pace | Quick and cheerful |
-| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact | A steady beat, as in a song they would choose |
+| 5 to 7 | Big, round shapes in bright colours, and very few things | Slow, in very short sentences | Simple and bouncy, like a nursery tune |
+| 7 to 10 | True proportions and real details, with playful things behind | A little slower than its own pace | Quick and cheerful |
+| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | At its own pace | A steady beat, as in a song they would choose |
 
 [How games look](DESIGN.md#games) has the details of the design.
 

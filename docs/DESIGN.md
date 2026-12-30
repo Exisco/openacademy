@@ -419,9 +419,9 @@ Each game is made for one age group and has one look. There is no switch between
 
 | Ages | Pictures | Words and voice |
 | --- | --- | --- |
-| 5 to 7 | Big, round shapes in bright colours, very few things, large places to tap | Almost no text. Very short sentences, said slowly and warmly |
-| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short line at a time, said at a normal pace, as a friend would |
-| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact, with more of the why |
+| 5 to 7 | Big, round shapes in bright colours, very few things, large places to tap | Almost no text. Very short, warm sentences, said slowly |
+| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short, friendly line at a time, said a little slower than the voice's own pace |
+| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact words, with more of the why, said at the voice's own pace |
 
 - **On the page:** one screen without scrolling, like an app on an iPad: the kitchen fills one side, and the title, a big Play and three buttons stand beside it, or below it when the screen is upright. The buttons open white sheets over the page: what to know before, the real task, and who made the game. The site's header and footer stay away, and **All games** leads back. Without a script and on paper, the same page is one column with every step as a card.
 - **While playing** (`src/styles/games.css`): one step at a time over the whole window. There is no Back or Next: when a step is done and its words are said, the next one comes. Without the voice, it waits long enough to read them. Every step can be done with single taps, so nobody is stuck. On wide screens the words stand beside the picture. Only the end has buttons, on a green ledge.

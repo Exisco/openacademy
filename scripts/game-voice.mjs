@@ -31,9 +31,10 @@ if (missing.length) {
   if (!folder) throw new Error('Say which folder has the voice, for example: npm run game-voice -- ~/kokoro');
   const list = join(mkdtempSync(join(tmpdir(), 'voice-')), 'lines.json');
   writeFileSync(list, JSON.stringify(missing.map(([file, { line, speed }]) => [file.replace('.mp3', ''), line, speed])));
-  const { status } = spawnSync('python3', ['scripts/kindergarten-voice.py', folder, list, voices, voiceModel, gameVoice], { stdio: 'inherit' });
+  const { status, error } = spawnSync('python3', ['scripts/kindergarten-voice.py', folder, list, voices, voiceModel, gameVoice], { stdio: 'inherit' });
+  if (error) throw new Error(`Install python3 first: ${error.message}`);
   if (status !== 0) process.exit(1);
 }
-// Only now, because recording can fail.
-for (const file of unused) rmSync(join(voices, file));
+// Only now, because recording can fail. A half file from a run that stopped may be gone already.
+for (const file of unused) rmSync(join(voices, file), { force: true });
 console.log(`Recorded ${missing.length} lines and deleted ${unused.length} old ones.`);

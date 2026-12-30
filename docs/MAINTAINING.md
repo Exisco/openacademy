@@ -391,7 +391,7 @@ Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named
 
 1. Get the voice, with steps 1 and 2 [above](#record-the-kindergarten-voice).
 2. Run `npm run game-voice -- <folder>`. It records only new lines, and deletes recordings that no game uses. `npm run game-voice -- --check` only says what is missing.
-3. Listen to the new ones. To hear a line said differently, change its words, because browsers keep a recording for a year.
+3. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again. Once a recording is on the site, change the line's words instead, because browsers keep a recording for a year.
 
 ## The videos for teachers
 

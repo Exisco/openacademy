@@ -26,8 +26,11 @@ with tempfile.TemporaryDirectory() as scratch:
         samples, rate = kokoro.create(text, voice=speaker, speed=speed[0] if speed else 0.82, lang="en-us")
         wav = os.path.join(scratch, "line.wav")
         soundfile.write(wav, samples, rate)
+        mp3 = os.path.join(recordings, f"{name}.mp3")
+        # It gets its name only when it is whole, because a recording that is there is never made again.
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-17:TP=-2", "-ar", "24000", "-ac", "1", "-b:a", "48k", os.path.join(recordings, f"{name}.mp3")],
+            ["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-17:TP=-2", "-ar", "24000", "-ac", "1", "-b:a", "48k", "-f", "mp3", f"{mp3}.part"],
             check=True,
         )
+        os.replace(f"{mp3}.part", mp3)
         print(f"{name}  {len(samples) / rate:.1f} s  {line}")
