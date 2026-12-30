@@ -7,7 +7,7 @@ import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
-import { formRowsADay, isTooMany, mustWait, sourceOf, startWait } from '../../src/api/limits';
+import { formRowsADay, isTooMany, sourceOf, startWait } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
@@ -124,8 +124,8 @@ describe('asking for a login link', () => {
   it('sends one link a minute at most', async () => {
     expect((await ask('ana@example.com', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com', 'cora@example.com']);
     const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
-    expect(await mustWait(env, 'link', 'ana@example.com', Date.now() + 59_000)).toBe(true);
-    expect(await mustWait(env, 'link', 'ana@example.com', Date.now() + 61_000)).toBe(false);
+    expect(await startWait(env, 'link', 'ana@example.com', 60, Date.now() + 50_000)).toBe(false);
+    expect(await startWait(env, 'link', 'ana@example.com', 60, Date.now() + 61_000)).toBe(true);
     await endWaits();
     expect((await ask('ana@example.com')).sent).toHaveLength(1);
   });
@@ -411,13 +411,26 @@ describe('floods', () => {
     expect((await askFrom('203.0.113.4', 'cora@example.com')).sent).toHaveLength(1);
     // From outside, all of it looks the same.
     expect(answers).toEqual(Array(answers.length).fill([204, '']));
+
+    // With the forms' rows for the day used up too, asking from new connections writes nothing, whether Ana's links are used up or Cora must wait.
+    await endWaits();
+    const today = Math.floor(Date.now() / 86_400_000);
+    await sql('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay, (today + 1) * 86_400_000);
+    expect((await askFrom('203.0.113.5', 'cora@example.com')).sent).toHaveLength(1);
+    const before = await sql('SELECT * FROM tries ORDER BY key');
+    for (const address of ['203.0.113.6', '203.0.113.7']) expect((await askFrom(address, 'ana@example.com', 'cora@example.com')).sent).toEqual([]);
+    expect(await sql('SELECT * FROM tries ORDER BY key')).toEqual(before);
   });
 
-  it('of links from one connection stop at 40 a day, for everyone', async () => {
-    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
-    for (let i = 0; i < 39; i++) await isTooMany(env, 'links from here', '203.0.113.1', 40, 24);
-    expect((await askFrom('203.0.113.1', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com']);
-    expect((await askFrom('203.0.113.2', 'cora@example.com')).sent).toHaveLength(1);
+  it('of links for some people do not stop links for others on the same connection', async () => {
+    await addPerson('flor', 'teacher');
+    for (const uid of ['ana', 'dan', 'ian', 'flor']) {
+      for (let i = 0; i < 10; i++) {
+        await endWaits();
+        expect((await askFrom('203.0.113.1', `${uid}@example.com`)).sent).toHaveLength(1);
+      }
+    }
+    expect((await askFrom('203.0.113.1', 'cora@example.com')).sent).toHaveLength(1);
   });
 
   it('of requests from many connections stop at 200 a day', async () => {

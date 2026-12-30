@@ -5,16 +5,17 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isFormFlood, isTooMany, longestBody, mustWait, readShort, sourceOf, startWait } from './limits';
+import { isFormFlood, isTooMany, isUsedUp, longestBody, readShort, sourceOf, startWait } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
 const secondsBetweenLinks = 60;
 /**
- * To one person from one connection, to one person, and from one connection, which a school can share. So a stranger on one connection can't
- * use up a teacher's links or all our emails for the day. One with many connections still can: see "Open the teacher area" in docs/MAINTAINING.md.
+ * To one person from one connection, and to one person. So a stranger on one connection can't use up a teacher's links for the day, but one with
+ * three can: see "Open the teacher area" in docs/MAINTAINING.md. No limit is shared between people: colleagues on one connection would lock
+ * each other out, and could find out who has an account.
  */
-const linksADay = { personFromHere: 10, person: 30, fromHere: 40 };
+const linksADay = { personFromHere: 10, person: 30 };
 /** From everyone together. More than approvers can read, so most would be fake. */
 const requestsADay = 200;
 /** From one internet connection, which a whole school can share. */
@@ -89,13 +90,13 @@ async function makeLoginToken(env: Env, origin: string, email: string) {
 
 async function sendLink(env: Env, origin: string, email: string, source: string) {
   const person = await env.DB.prepare('SELECT name FROM user WHERE email = ?').bind(email).first<{ name: string }>();
-  // Looked at first, so that asking again too soon doesn't use up the day's links.
-  if (!person || (await mustWait(env, 'link', email))) return;
-  if (await isTooMany(env, 'links to them from here', `${email} ${source}`, linksADay.personFromHere, 24)) return;
-  if (await isTooMany(env, 'links from here', source, linksADay.fromHere, 24)) return;
-  if (await isTooMany(env, 'links', email, linksADay.person, 24)) return;
-  // Last, so that someone past their limit can't keep the wait going for the teacher.
+  if (!person) return;
+  const limits = [['links to them from here', `${email} ${source}`, linksADay.personFromHere], ['links', email, linksADay.person]] as const;
+  // Only looked at before the wait starts, so that someone past their limit can't keep it going for the teacher.
+  for (const [what, who, most] of limits) if (await isUsedUp(env, what, who, most, 24)) return;
   if (!(await startWait(env, 'link', email, secondsBetweenLinks))) return;
+  // Counted only for a link that is sent, so a flood from many connections can't use up the database's daily writes.
+  for (const [what, who, most] of limits) await isTooMany(env, what, who, most, 24);
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {
     to: email,

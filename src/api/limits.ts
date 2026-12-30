@@ -9,26 +9,32 @@ async function scramble({ BETTER_AUTH_SECRET }: Env, ...words: (string | number)
   return [...mixed].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/** The row that counts `what` for `who` in this hour or day, and when that ends. */
+async function rowFor(env: Env, what: string, who: string, hours: number, now: number) {
+  const length = hours * 3_600_000;
+  const turn = Math.floor(now / length);
+  // The hour or day is part of it, so the same person's rows can't be matched with each other.
+  return { key: await scramble(env, what, who, hours, turn), endsAt: (turn + 1) * length };
+}
+
 /**
  * Counts one more try. True if `who` already did `what` `most` times in this hour or day.
  * One statement, so tries at the same moment all count. Past the limit it writes nothing, so a flood can't use up the database's daily writes.
  */
 export async function isTooMany(env: Env, what: string, who: string, most: number, hours: number, now = Date.now()) {
-  const length = hours * 3_600_000;
-  const turn = Math.floor(now / length);
-  // The hour or day is part of it, so the same person's rows can't be matched with each other.
-  const key = await scramble(env, what, who, hours, turn);
+  const { key, endsAt } = await rowFor(env, what, who, hours, now);
   const counted = await env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?, 1, ?) ON CONFLICT (key) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
-    .bind(key, (turn + 1) * length, most).first();
+    .bind(key, endsAt, most).first();
   return !counted;
 }
 
-/** True if `who` did `what` less than its wait ago. */
-export async function mustWait(env: Env, what: string, who: string, now = Date.now()) {
-  return Boolean(await env.DB.prepare('SELECT 1 FROM tries WHERE key = ? AND ends_at > ?').bind(await scramble(env, what, who), now).first());
+/** The same question, but it only looks and never writes. */
+export async function isUsedUp(env: Env, what: string, who: string, most: number, hours: number, now = Date.now()) {
+  const { key } = await rowFor(env, what, who, hours, now);
+  return Boolean(await env.DB.prepare('SELECT 1 FROM tries WHERE key = ? AND n >= ?').bind(key, most).first());
 }
 
-/** Starts the wait. False if one is running already. One statement, so of several at the same moment only one gets true. */
+/** Starts the wait. False if one is running already, and then it writes nothing. One statement, so of several at the same moment only one gets true. */
 export async function startWait(env: Env, what: string, who: string, seconds: number, now = Date.now()) {
   return Boolean(await env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?1, 1, ?2) ON CONFLICT (key) DO UPDATE SET ends_at = ?2 WHERE ends_at <= ?3 RETURNING n')
     .bind(await scramble(env, what, who), now + seconds * 1000, now).first());
