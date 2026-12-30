@@ -28,3 +28,11 @@ test('a parent asks for new lessons by email and confirms', async ({ page }) => 
     ['/api/new-lessons/confirm', { token: 'made.up' }],
   ]);
 });
+
+test('a parent whose link has run out lands in the form', async ({ page }) => {
+  await page.route('**/api/new-lessons/**', (route) => route.fulfill({ status: 410 }));
+  await page.goto('/new-lessons/#confirm-made.up');
+  await page.getByRole('button', { name: 'Yes, send me new lessons' }).press('Enter');
+  await expect(page.getByText('This link has run out.')).toBeVisible();
+  await expect(page.getByRole('checkbox').first()).toBeFocused();
+});

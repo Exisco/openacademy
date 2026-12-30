@@ -8,7 +8,7 @@ import { dataContact, lessonEmailsOpen, postalAddress } from '../src/config/cont
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
 import { lessonsEmail, manageLink } from '../src/newsletter/emails.ts';
 import { broadcastSender, grades, resend } from '../src/newsletter/resend.ts';
-import { broadcastName, gradesNotLive, isTimeToSend, lastWeek, newIn } from '../src/newsletter/week.ts';
+import { broadcastName, gradesNotLive, isLastTry, isTimeToSend,lastWeek, newIn } from '../src/newsletter/week.ts';
 
 const help = `npm run newsletter -- <command>
 
@@ -65,15 +65,16 @@ async function send(service) {
   if (!lessonEmailsOpen) return notOpen();
   const now = Date.now();
   if (!isTimeToSend(now)) return console.log('The next emails go out on Saturday.');
-  if (!(await service.all('contacts')).length) return console.log('Nobody has subscribed yet.');
+  const { segment, topicOf } = await service.places();
+  if (!(await service.parents(segment)).length) return console.log('Nobody has subscribed yet.');
   const week = lastWeek(now);
-  const { segment, topics } = await service.places();
+  const lastTry = isLastTry(now);
   const done = new Set((await service.all('broadcasts')).filter(({ status }) => status !== 'draft').map(({ name }) => name));
   const { emails, late } = await makeEmails(week, postalAddress);
   for (const id of late) {
     if (done.has(broadcastName(id, week.name))) continue;
-    // Sent now, the email would never name the lesson that is late. The next run on this weekend tries again.
-    console.error(`${id}: not sent, because a new lesson isn't on the live site yet.`);
+    // Sent on Saturday, the email would never name the lesson that is late. Sunday's run is the last one for this week, so it leaves that lesson out.
+    console.error(`${id}: a new lesson isn't on the live site yet. ${lastTry ? 'It is left out.' : 'Not sent: Sunday\'s run tries again.'}`);
     process.exitCode = 1;
   }
   for (const { grade, count, email } of emails) {
@@ -82,9 +83,9 @@ async function send(service) {
       console.log(`${grade.name}: already sent.`);
       continue;
     }
-    if (late.has(grade.id)) continue;
+    if (late.has(grade.id) && !lastTry) continue;
     try {
-      await service.ask('POST', 'broadcasts', { name, segment_id: segment, topic_id: topics[grade.id], from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
+      await service.ask('POST', 'broadcasts', { name, segment_id: segment, topic_id: topicOf(grade.name), from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
       console.log(`${grade.name}: sent, with ${count} new lessons.`);
     } catch (error) {
       // One grade's trouble shouldn't keep the others waiting. Tomorrow's run tries it again.

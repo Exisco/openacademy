@@ -16,6 +16,8 @@ import type { Env } from './worker';
 const sender = 'Mulat <lessons@mulat.ph>';
 /** From one internet connection, which many homes can share. */
 const triesAnHour = 20;
+/** More, because it needs a link that we signed and sends no email. */
+const confirmsAnHour = 100;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
@@ -56,6 +58,12 @@ function readWish({ email, grades: wanted }: Record<string, unknown>): Wish | nu
   return chosen.length && chosen.length === wanted.length ? { email: address, grades: chosen } : null;
 }
 
+/** ana+school@example.com goes to the mailbox of ana@example.com. Gmail also ignores dots, and has two names. */
+function mailboxOf(email: string) {
+  const [name, domain] = email.replace(/\+[^@]*/, '').split('@');
+  return /^(gmail|googlemail)\.com$/.test(domain) ? `${name.replaceAll('.', '')}@gmail.com` : `${name}@${domain}`;
+}
+
 /** The status says only what the visitor can do about it, and never if an address is on the list. */
 async function ask(env: Env, secret: string, source: string, body: Record<string, unknown>) {
   const wish = readWish(body);
@@ -65,8 +73,7 @@ async function ask(env: Env, secret: string, source: string, body: Record<string
   const now = Date.now();
   const limits: [what: string, who: string, most: number, status: number][] = [
     ['new lessons from', source, emailsFromOneADay, 503],
-    // ana+school@example.com goes to the mailbox of ana@example.com.
-    ['new lessons to', wish.email.replace(/\+[^@]*/, ''), emailsToOneADay, 204],
+    ['new lessons to', mailboxOf(wish.email),emailsToOneADay, 204],
     ['new lessons', 'everyone', emailsADay, 503],
   ];
   const counted: typeof limits = [];
@@ -104,7 +111,8 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
   if (request.method !== 'POST') return 405;
   if (request.headers.get('Origin') !== origin) return 403;
   if (Number(request.headers.get('Content-Length')) > 5000) return 413;
-  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, 'new lessons from', sourceOf(request), triesAnHour, 1)) return 429;
+  const [what, most] = action === 'ask' ? ['new lessons from', triesAnHour] as const : ['new lessons confirmed from', confirmsAnHour] as const;
+  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, what, sourceOf(request), most, 1)) return 429;
   let body: Record<string, unknown>;
   try {
     body = Object(await request.json());

@@ -62,11 +62,12 @@ export function resend(key: string) {
   return {
     all,
     ask,
-    /** The segment's id, and each grade's topic by the grade's id. */
+    /** The segment's id, and the topics. Only `topicOf` a grade without one is an error, so a new grade doesn't stop the others. */
     async places() {
       const [segments, topics] = [await all<Named>('segments'), await all<Named>('topics')];
-      return { segment: idOf(segments, segmentName), topics: Object.fromEntries(grades.map(({ id, name }) => [id, idOf(topics, name)])) };
+      return { segment: idOf(segments, segmentName), topics, topicOf: (name: string) => idOf(topics, name) };
     },
+    parents: (segment: string) => all<Contact>(`segments/${segment}/contacts`),
     /** Makes what is missing, and leaves the rest alone. */
     async setUp() {
       const made: string[] = [];
@@ -82,8 +83,8 @@ export function resend(key: string) {
     },
     /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. */
     async subscribe(email: string, gradeIds: string[]) {
-      const { segment, topics } = await this.places();
-      const chosen = gradeIds.map((id) => ({ id: topics[id], subscription: 'opt_in' }));
+      const { segment, topics, topicOf } = await this.places();
+      const chosen = grades.filter(({ id }) => gradeIds.includes(id)).map(({ name }) => ({ id: topicOf(name), subscription: 'opt_in' }));
       const contact = `contacts/${encodeURIComponent(email)}`;
       let known: Contact;
       try {
@@ -93,19 +94,26 @@ export function resend(key: string) {
         await ask('POST', 'contacts', { email, unsubscribed: false, segments: [{ id: segment }], topics: chosen });
         return;
       }
-      const old = known.unsubscribed ? grades.filter(({ id }) => !gradeIds.includes(id)).map(({ id }) => ({ id: topics[id], subscription: 'opt_out' })) : [];
+      const others = topics.filter(({ name }) => grades.some((grade) => grade.name === name && !gradeIds.includes(grade.id)));
+      const old = known.unsubscribed ? others.map(({ id }) => ({ id, subscription: 'opt_out' })) : [];
       await ask('PATCH', `${contact}/topics`, [...chosen, ...old]);
       // Missing if the owner added the address by hand, or made the segment again.
       if (!(await all<Named>(`${contact}/segments`)).some(({ id }) => id === segment)) await ask('POST', `${contact}/segments/${segment}`);
       await ask('PATCH', contact, { unsubscribed: false });
     },
-    /** Deletes everyone who stopped all emails, at once or by taking the tick off each grade. Returns how many. */
+    /** Deletes every parent who stopped all emails, at once or by taking the tick off each grade. Returns how many. */
     async forgetUnsubscribed() {
+      const { segment, topics } = await this.places();
+      const ours = topics.filter(({ name }) => grades.some((grade) => grade.name === name)).map(({ id }) => id);
+      // If a topic was renamed, its parents would seem to have no grade left. So any topic counts while a grade has none.
+      const anyCounts = !grades.every(({ name }) => topics.some((topic) => topic.name === name));
       let gone = 0;
-      for (const { id, unsubscribed } of await all<Contact>('contacts')) {
+      for (const { id, unsubscribed } of await this.parents(segment)) {
         // Leaves room for the parents who sign up meanwhile: see `ask`.
         await wait(0.25);
-        if (!unsubscribed && (await all<Choice>(`contacts/${id}/topics`)).some(({ subscription }) => subscription === 'opt_in')) continue;
+        // The list can be minutes old by now, and the parent may have signed up again since.
+        const stopped = unsubscribed && (await ask<Contact>('GET', `contacts/${id}`)).unsubscribed;
+        if (!stopped && (await all<Choice>(`contacts/${id}/topics`)).some((topic) => topic.subscription === 'opt_in' && (anyCounts || ours.includes(topic.id)))) continue;
         await ask('DELETE', `contacts/${id}`);
         gone++;
       }

@@ -4,9 +4,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { speak } from '../config/language';
 import { lessonEmailsOpen } from '../config/contact';
+import { isDemo } from '../config/site';
 import { grades } from '../newsletter/resend';
 
 const { to, language, say } = speak(Astro.url);
+// The clickable preview has no server to send the form to.
+const open = lessonEmailsOpen && !isDemo;
 const words = say({
   en: {
     title: 'New lessons in your inbox', description: 'Get one email a week for each grade you choose, with its new lessons. Free, and you can stop at any time.',
@@ -61,13 +64,13 @@ const words = say({
   },
 });
 ---
-<Base title={words.title} description={words.description} noindex={!lessonEmailsOpen}>
+<Base title={words.title} description={words.description} noindex={!open}>
   <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">{words.title}</h1>
     <p class="masthead-lede">{words.lede}</p>
   </div></div>
   <div class="container-narrow py-10 md:py-12">
-    {!lessonEmailsOpen ? (
+    {!open ? (
       <Fragment>
       <h2 class="text-section font-semibold">{words.soon}</h2>
       <p class="mt-3 text-body">{words.soonText}</p>

@@ -64,6 +64,8 @@ export function start(root: HTMLElement | null) {
     if (!failed) return show('done');
     show('ask');
     say(ask, failed);
+    // This part has no heading for `show` to focus, and the button that had the focus is gone.
+    ask.querySelector<HTMLElement>('[name=grades]')!.focus();
   });
 
   /** "#grade-2" ticks that grade, and "#confirm-…" is the link in our email. */

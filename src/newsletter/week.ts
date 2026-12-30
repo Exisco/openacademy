@@ -14,7 +14,10 @@ export function lastWeek(now: number) {
 /** On Saturday, and on Sunday for what failed the day before. */
 export const isTimeToSend = (now: number) => now - lastWeek(now).end < 2 * day;
 
-const idOf = (path: string) => path.split('/').at(-1)!.replace(/\.\w+$/, '');
+/** On Sunday. No later run covers that week. */
+export const isLastTry = (now: number) => isTimeToSend(now) && !isTimeToSend(now + day);
+
+const idOf =(path: string) => path.split('/').at(-1)!.replace(/\.\w+$/, '');
 /** The ids of the lessons that are in the second list of files only. A lesson that moved to another folder isn't new. */
 export function newIn(before: string[], after: string[]) {
   const old = new Set(before.map(idOf));

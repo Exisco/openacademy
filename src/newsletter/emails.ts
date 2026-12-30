@@ -100,7 +100,7 @@ export function lessonsEmail(grade: { id: string; name: string }, found: NewLess
     return `<tr><td style="padding:24px 24px 4px"><h2 style="margin:0 0 12px;${font('Figtree')};font-size:15px;line-height:20px;font-weight:700"><span style="display:inline-block;padding:5px 12px;border-radius:8px;background:${colourOf(own[0])};color:#ffffff">${escape(name)}</span></h2>${table('', rows)}</td></tr>`;
   }).join('') + (rest.length ? `<tr><td style="padding:24px"><h2 style="margin:0;${font('Figtree')};font-size:20px;line-height:26px;font-weight:700;color:${colours.ink}">Also new this week</h2>${bySubject(rest).map(({ name, lessons: own }) =>
     `<p style="margin:16px 0 0;${font('Figtree')};font-size:15px;line-height:20px;font-weight:700;color:${colourOf(own[0])}">${escape(name)}</p>${own.map((lesson) => `<p lang="${lesson.language}" style="margin:0;${font('Inter')};font-size:16px;line-height:22px"><a href="${lesson.url}" style="display:block;padding:7px 0;color:${colours.leaf};text-decoration:underline">${escape(lesson.title)}</a></p>`).join('')}`).join('')}</td></tr>` : '');
-  const why = `You get this email because you asked for new ${grade.name} lessons at mulat.ph.`;
+  const why = `You get this email because you asked for new ${grade.name} lessons at ${new URL(siteAddress).host}.`;
   const draft = 'Our AI helper drafts many of the lessons. Each lesson page says who wrote it and if a teacher has reviewed it.';
   return {
     subject,

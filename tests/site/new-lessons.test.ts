@@ -96,6 +96,22 @@ it("can't fill a stranger's mailbox, and says nothing about it", async () => {
   expect(sent).toHaveLength(3);
 });
 
+it('counts every spelling of one Gmail address together', async () => {
+  for (const email of ['anacruz@gmail.com', 'ana.cruz@gmail.com', 'a.na.cruz+x@gmail.com', 'an.acruz@googlemail.com']) expect(await post('ask', { ...wish, email })).toBe(204);
+  expect(sent).toHaveLength(3);
+  // Elsewhere a dot can make it another person's address.
+  for (const email of ['anacruz@example.com', 'ana.cruz@example.com', 'a.na.cruz@example.com', 'an.acruz@example.com']) await post('ask', { ...wish, email });
+  expect(sent).toHaveLength(7);
+});
+
+it('lets parents confirm on a connection that has used up its requests', async () => {
+  for (let n = 0; n < 20; n++) await post('ask', { ...wish, email: `${n}@example.com` });
+  expect(await post('ask', wish)).toBe(429);
+  const emails = [...sent];
+  expect(emails).toHaveLength(20);
+  for (const email of emails) expect(await post('confirm', { token: tokenIn(email) })).toBe(204);
+});
+
 it('lets one connection use up only a part of the emails of a day', async () => {
   const hour = 3_600_000;
   const midnight = Math.floor(Date.now() / (24 * hour)) * 24 * hour;
