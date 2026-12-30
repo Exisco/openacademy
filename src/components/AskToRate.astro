@@ -1,0 +1,19 @@
+---
+/**
+ * Asks an adult to score Mulat, at the end of a lesson. Up to Grade 2 a parent reads along, so it's a clear invitation.
+ * From Grade 3 the child often reads alone, so it's one small link that names who it is for.
+ */
+import { speak } from '../config/language';
+interface Props { invite: boolean }
+const { invite } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const words = say({
+  en: { ask: 'Parents and teachers: is Mulat helping? Two quick questions, with no name.', rate: 'Rate Mulat', link: 'For parents and teachers: rate Mulat' },
+  fil: { ask: 'Mga magulang at guro: nakatutulong ba ang Mulat? Dalawang mabilis na tanong, walang pangalan.', rate: 'I-rate ang Mulat', link: 'Para sa mga magulang at guro: i-rate ang Mulat' },
+  ceb: { ask: 'Mga ginikanan ug magtutudlo: nakatabang ba ang Mulat? Duha ka dali nga pangutana, walay ngalan.', rate: 'Hatagi og score ang Mulat', link: 'Para sa mga ginikanan ug magtutudlo: hatagi og score ang Mulat' },
+});
+const href = to('/rate-mulat/');
+---
+{invite
+  ? <div class="no-print mt-6 border-t border-rule pt-4 text-body" lang={language}><p>{words.ask}</p><p class="mt-3"><a class="btn btn-ghost" href={href}>{words.rate}</a></p></div>
+  : <p class="no-print mt-3 text-ui" lang={language}><a class="link" href={href}>{words.link}</a></p>}

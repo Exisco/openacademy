@@ -1,8 +1,9 @@
 /**
- * Tells the server that a lesson was started or finished, or how one finished exam went.
+ * Tells the server that a lesson was started or finished, how one finished exam went, or the score an adult gave Mulat.
  * It sends no name, visitor id, cookie or time, and nothing that ties two messages to the same child.
  * src/api/ receives it and keeps totals only.
  */
+import type { Rating } from './feedback';
 import type { Total } from './format';
 import type { Try } from './results';
 
@@ -27,5 +28,15 @@ function add(address: string, message: object) {
 
 export const countLesson = (id: string, total: Total<'lesson'>) => add('/api/count', { kind: 'lesson', id, total });
 export const sendTry = (done: Try) => add('/api/exam', done);
+
+/** Whether the score arrived. It isn't sent again by itself, because the person is still there to press the button. */
+export async function sendRating({ who, score }: Rating): Promise<boolean> {
+  if (!counting) return true;
+  try {
+    return (await fetch('/api/feedback', { method: 'POST', body: JSON.stringify({ who, score }), credentials: 'omit' })).ok;
+  } catch {
+    return false;
+  }
+}
 
 if (counting) addEventListener('online', send);
