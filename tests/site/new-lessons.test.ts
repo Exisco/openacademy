@@ -290,6 +290,26 @@ it('lets a parent confirm once Resend works again, also after more failed tries 
   expect(await post('subscriptions', { token })).toBe(201);
 });
 
+it('takes one link only 30 times a day while Resend is down', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const clock = vi.spyOn(Date, 'now');
+  const midnight = Math.ceil(Date.now() / 86_400_000) * 86_400_000;
+  clock.mockReturnValue(midnight);
+  await post('subscription-requests', wish);
+  const token = tokenIn(sent[0]);
+  const working = resendAnswers;
+  resendAnswers = () => new Response('down', { status: 500 });
+  const answers: number[] = [];
+  for (let n = 0; n < 31; n++) {
+    clock.mockReturnValue(midnight + Math.floor(n / 10) * 3_600_000);
+    answers.push(await post('subscriptions', { token }));
+  }
+  resendAnswers = working;
+  clock.mockRestore();
+  log.mockRestore();
+  expect(answers).toEqual([...Array(30).fill(502), 503]);
+});
+
 it('is closed until the owner has filled in who answers for the list, and added the key', async () => {
   expect(await post('subscription-requests', wish, { open: false })).toBe(404);
   const { RESEND_API_KEY: _, ...without } = env;

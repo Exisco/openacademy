@@ -20,6 +20,8 @@ const triesAnHour = 20;
 const confirmsADay = 5;
 /** The same, but it also counts the tries that failed. For an hour only, so that a parent can try again soon after Resend was down. */
 const confirmTriesAnHour = 10;
+/** The same for a day, so that a link can't be sent all day to use up the database's daily writes. */
+const confirmTriesADay = 30;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
@@ -106,8 +108,9 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
   const now = Date.now();
-  // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesAnHour` keep those few.
+  // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesADay` keep those few.
   if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesAnHour, 1, now)) return 429;
+  if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
   if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
   try {
     await resend(secret).subscribe(wish.email, wish.grades);
