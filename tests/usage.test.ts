@@ -67,7 +67,7 @@ describe('counting', () => {
     const { sendRating } = await load();
     expect(await sendRating({ who: 'parent', score: 9, name: 'Ana' } as never)).toBe(true);
     const [address, options] = request.mock.calls[0];
-    expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/feedback', 'omit', { who: 'parent', score: 9 }]);
+    expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/ratings', 'omit', { who: 'parent', score: 9 }]);
     expect(options!.signal).toBeInstanceOf(AbortSignal);
     request.mockResolvedValueOnce(new Response(null, { status: 500 }));
     expect(await sendRating({ who: 'parent', score: 9 })).toBe(false);

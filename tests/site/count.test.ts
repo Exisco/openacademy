@@ -93,12 +93,12 @@ it('refuses other sites, other methods and text that is not JSON', async () => {
 });
 
 describe('a score from a parent or teacher', () => {
-  const rate = (sent: unknown) => send(JSON.stringify(sent), {}, '/api/feedback');
+  const rate = (sent: unknown) => send(JSON.stringify(sent), {}, '/api/ratings');
 
   it('adds 1 to a total for the month, and nothing else is kept', async () => {
     const before = monthOf(Date.now());
     const [first] = await Promise.all([rate({ who: 'parent', score: 9, name: 'Ana' }), rate({ who: 'parent', score: 9 }), rate({ who: 'teacher', score: 0 })]);
-    expect([first.status, first.headers.get('set-cookie')]).toEqual([204, null]);
+    expect([first.status, first.headers.get('set-cookie')]).toEqual([201, null]);
     const kept = await rows('feedback_scores');
     // A new month may start while this runs.
     if (before === monthOf(Date.now())) expect(kept).toEqual([{ month: before, who: 'parent', score: 9, answers: 2 }, { month: before, who: 'teacher', score: 0, answers: 1 }]);
@@ -107,6 +107,12 @@ describe('a score from a parent or teacher', () => {
   it.each([[{ who: 'child', score: 9 }], [{ who: 'parent', score: 11 }], [{ who: 'parent', score: -1 }], [{ who: 'parent', score: '9' }], [null], [{ who: 'parent', score: 9, more: 'a'.repeat(200) }]])('refuses %j', async (sent) => {
     expect((await rate(sent)).status).toBe(400);
     expect(await rows('feedback_scores')).toEqual([]);
+  });
+
+  it('gives the scores to nobody', async () => {
+    await rate({ who: 'parent', score: 9 });
+    const answer = await fetch(new URL('/api/ratings', site));
+    expect([answer.status, answer.headers.get('allow'), await answer.text()]).toEqual([405, 'POST', '']);
   });
 });
 

@@ -63,7 +63,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts` and `src/api/exam.ts`, tested in `tests/site/count.test.ts` |
+| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts`, `src/api/exam.ts` and `src/api/ratings.ts`, tested in `tests/site/count.test.ts` |
 | Design system and product documents | `docs/` |
 | How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Ideas for learning games | `docs/GAME-IDEAS.md` |
@@ -346,6 +346,18 @@ Each lesson has a total for started and finished, and each exam for not passed, 
 Parents and teachers can score Mulat from 0 to 10 on `/rate-mulat/`. Each score has a total for each month, for parents and for teachers. The questions are for adults, so every link to them says so. Up to Grade 2, where a parent reads along, a lesson ends with a clear invitation, which "Not now" hides on that device for a week, and a score for three months (`src/usage/asked.ts`). From Grade 3 it has one small link (`src/components/AskToRate.astro`).
 
 The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
+
+### Add an address to the API
+
+New addresses under `/api/` are RESTful, like `POST /api/ratings`:
+
+- The address names a thing, in the plural. It has no verb: `/api/ratings`, not `/api/rate` or `/api/ratings/send`.
+- The HTTP method says the action: `GET` reads, `POST` adds, `PUT` or `PATCH` changes and `DELETE` removes. A method that the address doesn't have gets 405.
+- The status code says the result, such as 201 for added, 400 for a message we can't use, 401 or 403 for someone who may not, 404 for something that isn't there and 429 for too many tries.
+- What is sent and answered is JSON, or nothing.
+- What nobody may read has no `GET`. The totals have none, so the scores and exam results stay with us.
+
+Addresses from before this rule keep their names: `/api/count`, `/api/exam` and those under `/api/teachers/`. Pages that people already have open still use them.
 
 ## Check it
 

@@ -38,7 +38,7 @@ export async function sendRating({ who, score }: Rating): Promise<boolean> {
   try {
     // An old browser has no time limit to give, and must still send.
     const signal = AbortSignal.timeout?.(20_000);
-    return (await fetch('/api/feedback', { method: 'POST', body: JSON.stringify({ who, score }), credentials: 'omit', signal })).ok;
+    return (await fetch('/api/ratings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ who, score }), credentials: 'omit', signal })).ok;
   } catch {
     return false;
   }

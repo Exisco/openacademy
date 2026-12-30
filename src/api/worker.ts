@@ -5,7 +5,7 @@
 import type { D1Database, ExecutionContext } from '@cloudflare/workers-types';
 import { addOne } from './count';
 import { addTry } from './exam';
-import { addScore } from './feedback';
+import { addRating } from './ratings';
 import { sendVideo } from './video';
 
 export interface Env {
@@ -27,7 +27,7 @@ const safely = (response: Response) => {
 };
 const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
-const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry, '/api/feedback': addScore };
+const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry, '/api/ratings': addRating };
 
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {

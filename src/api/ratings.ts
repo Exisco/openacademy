@@ -3,7 +3,7 @@ import { isRating, monthOf } from '../usage/feedback';
 import type { Env } from './worker';
 
 /** Returns the HTTP status to answer with. */
-export async function addScore(request: Request, { DB }: Env): Promise<number> {
+export async function addRating(request: Request, { DB }: Env): Promise<number> {
   const body = await request.text();
   // A real score is under 40 characters.
   if (body.length > 100) return 400;
@@ -17,5 +17,5 @@ export async function addScore(request: Request, { DB }: Env): Promise<number> {
   await DB.prepare('INSERT INTO feedback_scores (month, who, score, answers) VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET answers = answers + 1')
     .bind(monthOf(Date.now()), sent.who, sent.score)
     .run();
-  return 204;
+  return 201;
 }

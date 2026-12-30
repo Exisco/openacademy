@@ -4,7 +4,7 @@ test('a parent can send a score, and is then left alone for three months', async
   let sent: unknown;
   let status = 500;
   // Stands in for the server, whose own test is in tests/site/count.test.ts.
-  await page.route('**/api/feedback', (route) => {
+  await page.route('**/api/ratings', (route) => {
     sent = route.request().postDataJSON();
     return route.fulfill({ status });
   });
@@ -18,7 +18,7 @@ test('a parent can send a score, and is then left alone for three months', async
   await page.getByRole('radio', { name: '9', exact: true }).check();
   await button.click();
   await expect(page.getByRole('alert')).toContainText("can't tell if your score reached us");
-  status = 204;
+  status = 201;
   await button.click();
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
   await expect(button).toBeHidden();
@@ -86,9 +86,9 @@ test('the invitation fits a small phone, and "Not now" keeps the place in the st
 test('says that a score is on its way', async ({ page }) => {
   let answer = () => {};
   const answered = new Promise<void>((done) => { answer = done; });
-  await page.route('**/api/feedback', async (route) => {
+  await page.route('**/api/ratings', async (route) => {
     await answered;
-    await route.fulfill({ status: 204 });
+    await route.fulfill({ status: 201 });
   });
   await page.goto('/rate-mulat/');
   await page.getByRole('radio', { name: /teacher/ }).check();
