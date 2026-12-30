@@ -366,7 +366,10 @@ export async function addToPlaylist(planId: string, videos: Map<string, string>,
     // YouTube may not show what this run added yet.
     for (const one of list.added) if (!inside.includes(one)) inside.splice(placeOf(one, inside), 0, one);
     list.inside = inside;
-    if (list.inside.includes(video)) break;
+    if (list.inside.includes(video)) {
+      list.added.push(video);
+      break;
+    }
   }
   return { title, id, added: true };
 }

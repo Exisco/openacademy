@@ -213,6 +213,10 @@ describe('a grade\'s playlist', () => {
     const kept = await runWith(late, second, isPublic, refused(), inside(), {});
     expect(kept.made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
     expect(late.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // Also one that went in although YouTube refused it.
+    const tookIt = new Map<string, Playlist>();
+    await runWith(tookIt, first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect((await runWith(tookIt, second, isPublic, refused(), inside(), {})).made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
   });
   it('is looked up and made once in a run, because YouTube can show it late', async () => {
     const lists = new Map<string, Playlist>();
