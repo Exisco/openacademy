@@ -16,7 +16,10 @@ function send() {
   const now = waiting;
   waiting = [];
   for (const message of now)
-    fetch(message.address, { method: 'POST', body: message.body, keepalive: true, credentials: 'omit' }).catch(() => waiting.push(message));
+    fetch(message.address, { method: 'POST', body: message.body, keepalive: true, credentials: 'omit' }).then(({ status }) => {
+      // Too many came from this connection in one minute, such as a whole school's. Each page waits 1 to 5 minutes, so they don't all come back at once.
+      if (status === 429) setTimeout(() => (waiting.push(message), send()), 60_000 * (1 + 4 * Math.random()));
+    }, () => waiting.push(message));
 }
 
 function add(address: string, message: object) {

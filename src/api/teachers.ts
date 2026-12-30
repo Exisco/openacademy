@@ -5,7 +5,7 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isTooMany, sourceOf } from './limits';
+import { isTooMany, longestBody, readShort, refuseForm, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
@@ -263,10 +263,15 @@ const forApprovers: ForPeople = {
   'POST status': setStatus,
 };
 
-async function readBody(request: Request): Promise<Call['body']> {
+/** In bytes. A character takes up to three. */
+const longestDraft = parts.length * longestPart * 3 + longestBody;
+
+/** Null if it is too long. */
+async function readBody(request: Request, longest: number): Promise<Call['body'] | null> {
   if (request.method === 'GET') return {};
   try {
-    return Object(await request.json());
+    const text = await readShort(request, longest);
+    return text === null ? null : Object(JSON.parse(text));
   } catch {
     return {};
   }
@@ -284,9 +289,12 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   if (!open && !teachersOnly && !approversOnly) return refuse(404);
   if (request.method !== 'GET' && request.headers.get('Origin') !== origin) return refuse(403);
 
-  if (route in triesAnHour && (await isTooMany(env, route, sourceOf(request), triesAnHour[route], 1))) return refuse(429);
+  const refused = route in triesAnHour && (await refuseForm(env, route, sourceOf(request), triesAnHour[route]));
+  if (refused) return refuse(refused);
 
-  const call: Call = { env, request, origin, waitUntil, auth: createAuth(env, origin), body: await readBody(request) };
+  const body = await readBody(request, route === 'POST drafts' ? longestDraft : longestBody);
+  if (!body) return refuse(413);
+  const call: Call = { env, request, origin, waitUntil, auth: createAuth(env, origin), body };
   if (open) return open(call);
   const { person } = await whoIs(call);
   if (!person) return refuse(401);

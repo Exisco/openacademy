@@ -7,7 +7,7 @@ import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
-import { isTooMany, sourceOf } from '../../src/api/limits';
+import { formRowsADay, isTooMany, sourceOf } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
@@ -404,7 +404,23 @@ describe('floods', () => {
     await ask('ana@example.com');
     const rows = await sql('SELECT * FROM tries');
     expect(rows.length).toBeGreaterThan(1);
-    for (const { key } of rows) expect(key).toMatch(/^[0-9a-f]{64}$/);
+    // The day's total for everyone together is the only key that can be read.
+    for (const { key } of rows) expect(key).toMatch(/^([0-9a-f]{64}|forms \d+)$/);
+  });
+
+  it('from many connections stop before they use up the database for the day', async () => {
+    const today = Math.floor(Date.now() / 86_400_000);
+    await sql('INSERT INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay - 2, (today + 1) * 86_400_000);
+    expect(await from('203.0.113.1', 'login')).toBe(400);
+    const before = await count('tries');
+    expect(await from('203.0.113.2', 'login')).toBe(503);
+    expect(await count('tries')).toBe(before);
+  });
+
+  it('of text are not read', async () => {
+    expect(await from('203.0.113.7', 'login', { token: 'x'.repeat(5000) })).toBe(413);
+    expect(await from('203.0.113.7', 'drafts', { parts: 'x'.repeat(500_000) })).toBe(413);
+    expect(await from('203.0.113.7', 'drafts', { parts: 'x'.repeat(5000) })).toBe(401);
   });
 
   it('see one home as one connection', () => {

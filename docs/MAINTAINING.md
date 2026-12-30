@@ -436,7 +436,7 @@ The AI reads code and lessons as text, and nothing from the pull request runs. L
 Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.
 
 - The numbers count tries, not children.
-- Anyone can add to the totals, because children don't log in. The server refuses everything else, but can't stop someone sending made-up tries again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
+- Anyone can add to the totals, because children don't log in. The server refuses everything else, and limits how many messages one internet connection sends in a minute (`wrangler.jsonc`). Someone can still send made-up tries below that limit, and one connection can use up the day's 80,000 rows in about half an hour. Counting then stops until midnight UTC, 8 AM in the Philippines, and pages still open. We accept this, because a daily limit for each connection would mean storing something about its address.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
 
 ## Do the lessons help?
@@ -455,7 +455,7 @@ Read it with care:
 - "Not opened" means not on that device. A child may have read the lesson in class or on another phone, and children who share a device look like one.
 - A difference shows only from 30 tries on each side, and "no clear difference" means that it could be luck. With many exams, a few will still look clear by chance.
 - "Practise more" rounds and exams with no answers aren't kept.
-- A finished exam writes about 10 rows, and Cloudflare's free plan allows 100,000 a day, so about 10,000 finished exams a day are free.
+- A finished exam uses about 10 rows, and a lesson's start and finish use 2 each. Counting stops at 80,000 rows a day, so there is room for about 8,000 finished exams, or about 6,000 children who also do the lesson. Cloudflare's free plan allows 100,000, and the rest is for teachers. On a paid plan, raise `rowsADay` in `src/api/limits.ts`.
 
 The tables are `exam_results` and `answer_results`, explained in `migrations/0002_exam_results.sql`.
 

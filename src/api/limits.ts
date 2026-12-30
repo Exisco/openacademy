@@ -29,18 +29,18 @@ export function sourceOf(request: Request) {
   return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, '')).join(':');
 }
 
-/** More bytes than any count or exam needs. */
-const longestBody = 5000;
+/** More bytes than any message needs, apart from a teacher's draft. */
+export const longestBody = 5000;
 
 /** The body as text, or null if it is too long. It stops reading there, so a huge one can't fill the server's memory. */
-export async function readShort(request: Request) {
+export async function readShort(request: Request, longest = longestBody) {
   const parts = new TextDecoder();
   let text = '';
   let size = 0;
   // Leaving the loop early also stops the sender.
   for await (const part of (request.body ?? []) as AsyncIterable<Uint8Array>) {
     size += part.length;
-    if (size > longestBody) return null;
+    if (size > longest) return null;
     text += parts.decode(part, { stream: true });
   }
   return text + parts.decode();
@@ -59,18 +59,29 @@ export async function isFlood({ PER_BROWSER, PER_CONNECTION }: Env, request: Req
 }
 
 /**
- * How many rows the public addresses may write in a day, all together. The free plan stops the whole database after 100,000,
+ * How many rows counts and exams may write in a day, all together. The free plan stops the whole database after 100,000,
  * until midnight UTC, so this leaves the rest for teachers and the daily cleanup. Raise it on a paid plan.
  */
 export const rowsADay = 80_000;
+/** The same for counting tries of the teacher area's public forms. It is apart, so a flood of counts can't keep teachers out, or the other way round. */
+export const formRowsADay = 10_000;
 
 /**
  * Sets aside `rows` of today's writes, and one for this note itself. True if too few are left: then write nothing.
  * It keeps one number for the day, about nobody, and src/api/cleanup.ts deletes it afterwards.
  */
-export async function isDayFull({ DB }: Env, rows: number, now = Date.now()) {
+export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), total: 'rows' | 'forms' = 'rows') {
   const day = Math.floor(now / 86_400_000);
   const kept = await DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?1, ?2, ?3) ON CONFLICT (key) DO UPDATE SET n = n + ?2 WHERE n + ?2 <= ?4 RETURNING n')
-    .bind(`rows ${day}`, rows + 1, (day + 1) * 86_400_000, rowsADay).first();
+    .bind(`${total} ${day}`, rows + 1, (day + 1) * 86_400_000, total === 'rows' ? rowsADay : formRowsADay).first();
   return !kept;
+}
+
+/** Counts one more try of a public form in the teacher area. Returns the HTTP status to refuse it with, or null. */
+export async function refuseForm(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
+  // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.
+  const today = await env.DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`forms ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
+  if (today && today.n + 2 > formRowsADay) return 503;
+  if (await isTooMany(env, form, who, anHour, 1, now)) return 429;
+  return (await isDayFull(env, 1, now, 'forms')) ? 503 : null;
 }

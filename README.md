@@ -343,7 +343,7 @@ The language a reader picks is kept on their device only.
 
 Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor or of one try, and none may be added: `/what-we-count/` promises that to families, so change that page, its translations, the exam pages' own words, `src/usage/` and `src/api/` together.
 
-An address that anyone can write to goes in the `actions` of `src/api/worker.ts`, which limits floods and long messages. Before it writes, it asks `isDayFull` in `src/api/limits.ts`, with the number of rows, so that all of them together can't use up the database for the day.
+An address that anyone can write to goes in the `actions` of `src/api/worker.ts`, which limits floods and long messages. Before it writes, it asks `isDayFull` in `src/api/limits.ts`, with the number of rows, so that all of them together can't use up the database for the day. The teacher area's public forms have a daily total of their own, in `refuseForm`.
 
 The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
 

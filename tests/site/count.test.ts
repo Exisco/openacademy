@@ -128,7 +128,7 @@ describe('floods', () => {
 
   it('from everywhere stop before they use up the database for the day', async () => {
     const today = Math.floor(Date.now() / 86_400_000);
-    const room = (left: number) => database.env.DB.prepare('INSERT OR REPLACE INTO tries VALUES (?, ?, ?)').bind(`rows ${today}`, rowsADay - left, (today + 1) * 86_400_000).run();
+    const room = (left: number) => database.env.DB.prepare('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)').bind(`rows ${today}`, rowsADay - left, (today + 1) * 86_400_000).run();
     await room(2);
     expect((await send(started)).status).toBe(204);
     expect((await send(started)).status).toBe(503);
