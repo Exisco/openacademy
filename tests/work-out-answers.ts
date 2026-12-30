@@ -673,6 +673,70 @@ const solvers: Record<string, Solver> = {
     if (/Which stone takes up more/.test(ask)) return c - b > b - a ? 'the second stone' : 'the first stone';
     return /mass of the water/.test(ask) ? `${b - a} g` : undefined;
   },
+  quadrilaterals: (ask, choices) => {
+    const about: Record<string, { parallel: number; equal: number; right: number }> = {
+      square: { parallel: 2, equal: 4, right: 4 },
+      rectangle: { parallel: 2, equal: 2, right: 4 },
+      rhombus: { parallel: 2, equal: 4, right: 0 },
+      parallelogram: { parallel: 2, equal: 2, right: 0 },
+      trapezoid: { parallel: 1, equal: 0, right: 0 },
+      kite: { parallel: 0, equal: 2, right: 0 },
+    };
+    const drawn = picture(ask).slice(1).map(kindOf);
+    if (drawn.length === 1) return drawn[0];
+    if (drawn.length) {
+      const test = /only one pair/.test(ask) ? (s: string) => about[s].parallel === 1
+        : /four equal sides but no right/.test(ask) ? (s: string) => about[s].equal === 4 && !about[s].right
+        : /no parallel/.test(ask) ? (s: string) => !about[s].parallel
+        : /two pairs of parallel/.test(ask) ? (s: string) => about[s].parallel === 2
+        : (s: string) => about[s].parallel !== 2;
+      return pick(choices, (c) => test(drawn[c.charCodeAt(0) - 65]));
+    }
+    if (/How many pairs of parallel sides does a trapezoid/.test(ask)) return about.trapezoid.parallel;
+    if (/How many right angles does a rectangle/.test(ask)) return about.rectangle.right;
+    return /four sticks of the same length/.test(ask) ? pick(choices, (c) => about[c].equal === 4 && !about[c].right) : undefined;
+  },
+  'measure-and-draw-angles': (ask, choices) => {
+    const [kind, degrees] = picture(ask);
+    if (kind && /size and the kind/.test(ask)) return `${degrees}°, ${kindOfAngle(Number(degrees))}`;
+    if (kind) return /How large/.test(ask) ? `${degrees}°` : undefined;
+    const [a, b] = wholeNumbers(ask);
+    if (/twice as long/.test(ask)) return `${a}°`;
+    if (/points at \d+\. The other/.test(ask)) return `${b - a}°`;
+    return /wider than a right angle\. The line/.test(ask) ? pick(choices, (c) => parseInt(c) > 90 && parseInt(c) < 180) : undefined;
+  },
+  'palitan-ang-isang-tunog': (ask, choices) => {
+    const [word] = boldWords(ask);
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const differ = (a: string, b: string) => [...a].flatMap((letter, i) => (letter === b[i] ? [] : [i]));
+    if (/^Aling pares/.test(ask)) return pick(choices, (c) => {
+      const [a, b] = c.split(' at ');
+      return a.length === b.length && differ(a, b).join() === String(/unang/.test(ask) ? 0 : a.length - 1);
+    });
+    if (/^Aling salita/.test(ask)) return pick(choices, (c) => c.length === word.length && differ(c, word).join() === '0');
+    if (!/Ano ang bagong salita/.test(ask)) return undefined;
+    // One instruction at a time: "Palitan ng /b/ ang unang tunog.", or "ang tunog na /s/"
+    return [...ask.matchAll(/Palitan (?:naman )?ng \/(\w)\/ ang (?:(\*\*)?(unang|huling) tunog|tunog na \/(\w)\/)/g)]
+      .reduce((made, [, put, , where, out]) => (where === 'unang' ? put + made.slice(1) : where ? made.slice(0, -1) + put : made.replace(out, put)), sounds.length ? word : '');
+  },
+  'hanapin-ang-magkakatugma': (ask, choices) => {
+    const same = (words: string[]) => new Set(words.map(rhyme)).size === 1;
+    const [bold] = boldWords(ask);
+    if (/\*\*hindi\*\* katugma ng \*\*/.test(ask)) return pick(choices, (c) => rhyme(c) !== rhyme(boldWords(ask)[1]));
+    if (/^Alin ang katugma/.test(ask)) return pick(choices, (c) => rhyme(c) === rhyme(bold));
+    if (/^Aling pares|dalawang salita/.test(ask)) return pick(choices, (c) => same(c.toLowerCase().split(' at ')));
+    if (/tatlong salita/.test(ask)) return pick(choices, (c) => same(c.split(', ')));
+    if (/bubuo/.test(ask)) return pick(choices, (c) => rhyme(c) === rhyme(/(\p{L}+),/u.exec(ask)![1]));
+    if (/dapat sumunod/.test(ask)) return pick(choices, (c) => rhyme(/(\p{L}+)\.$/u.exec(c)![1]) === rhyme(/(\p{L}+),/u.exec(ask)![1]));
+    return /magkatugmang\*\* dulo/.test(ask) ? pick(choices, (c) => same([...c.matchAll(/(\p{L}+)[,.]/gu)].map((m) => m[1]))) : undefined;
+  },
+  'ang-tuta-ni-tito': (ask) => {
+    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+    const [word] = boldWords(ask);
+    if (/Pagsamahin/.test(ask)) return sounds.join('');
+    if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
+    return /Palitan/.test(ask) ? word.replace(sounds[1], sounds[0]) : undefined;
+  },
 };
 
 export function workOut(plan: string, ask: string, choices: string[]): string | undefined {

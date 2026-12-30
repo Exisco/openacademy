@@ -1,0 +1,148 @@
+plan: clues-in-punctuation-and-almanacs
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Use punctuation as a clue"
+    questions:
+      - ask: |
+          > The archipelago, a large group of islands, has many beaches.
+
+          What is an archipelago?
+        level: easy
+        choices: ["a deep sea", "a large group of islands", "a long beach"]
+        answer: "a large group of islands"
+        why: "The meaning is set between the two commas."
+      - ask: |
+          > He is a novice (a person who is new to an activity) at chess.
+
+          What does "novice" mean?
+        level: easy
+        choices: ["a person who always wins", "a person who is new to an activity", "a person who teaches"]
+        answer: "a person who is new to an activity"
+        why: "The parentheses hold the meaning."
+      - ask: |
+          > The room was immaculate — not one speck of dust was left.
+
+          What does "immaculate" mean?
+        level: easy
+        choices: ["very small", "very dark", "very clean"]
+        answer: "very clean"
+        why: "The dash leads to a clue: not one speck of dust was left."
+      - ask: "Which punctuation mark can warn you that a word does **not** have its usual meaning?"
+        level: easy
+        choices: ["quotation marks", "a question mark", "a period"]
+        answer: "quotation marks"
+        why: "Quotation marks around a word can show that the writer implies something else."
+      - ask: |
+          > She has one hobby: ornithology, the study of birds.
+
+          What does she study?
+        level: easy
+        choices: ["stars", "rocks", "birds"]
+        answer: "birds"
+        why: "The meaning comes right after the comma: the study of birds."
+      - ask: |
+          > My "helpful" cousin ate all the snacks and left.
+
+          What does the writer imply?
+        level: hard
+        choices: ["The cousin did not help", "The cousin helped very well", "The cousin cooked the snacks"]
+        answer: "The cousin did not help"
+        why: "The quotation marks and the clue about the snacks show that \"helpful\" means the opposite here."
+      - ask: |
+          > Tina is frugal — she plans every peso and wastes nothing.
+
+          Does "frugal" suggest something good or bad here?
+        level: hard
+        choices: ["bad: she is lazy", "bad: she never shares", "good: she is careful with money"]
+        answer: "good: she is careful with money"
+        why: "After the dash, the writer says that she plans and wastes nothing. That is praise."
+      - ask: "In which sentence do the quotation marks show an **implied** meaning?"
+        level: hard
+        choices: ["\"Dinner is ready,\" said Papa.", "We read the poem \"Trees\" in class.", "The \"feast\" was one dry biscuit."]
+        answer: "The \"feast\" was one dry biscuit."
+        why: "One dry biscuit is no feast. In the other two, the marks show someone's words and a title."
+      - ask: "Which sentence uses punctuation to give the **literal** meaning of \"nocturnal\"?"
+        level: hard
+        choices: ["Owls are nocturnal (active at night).", "Are owls nocturnal?", "Our \"nocturnal\" baby slept until noon."]
+        answer: "Owls are nocturnal (active at night)."
+        why: "The parentheses hold the exact meaning: active at night."
+      - ask: |
+          > The boxer's "gentle" tap knocked over the bag.
+
+          What was the tap really like?
+        level: hard
+        choices: ["soft", "strong", "slow"]
+        answer: "strong"
+        why: "The quotation marks show that \"gentle\" is not meant literally. The tap knocked over the bag."
+  - name: "Use facts from an almanac"
+    questions:
+      - ask: "What is an almanac?"
+        level: easy
+        choices: ["a book or website of facts, often updated every year", "a book of maps only", "a list of words with their meanings"]
+        answer: "a book or website of facts, often updated every year"
+        why: "An almanac holds facts such as dates, records and tide times."
+      - ask: "You want to know the time of sunrise on a certain date. Which reference is best?"
+        level: easy
+        choices: ["a dictionary", "an almanac", "a thesaurus"]
+        answer: "an almanac"
+        why: "An almanac lists times of sunrise and sunset."
+      - ask: "You want to know how to spell and pronounce a word. Which reference is best?"
+        level: easy
+        choices: ["an almanac", "a dictionary", "an atlas"]
+        answer: "a dictionary"
+        why: "A dictionary shows the spelling and pronunciation of words."
+      - ask: "Fact: *Luzon is the largest island in the Philippines.* Which reference gives this kind of record?"
+        level: easy
+        choices: ["a book of poems", "an almanac", "a thesaurus"]
+        answer: "an almanac"
+        why: "Records such as the largest and the longest are in an almanac."
+      - ask: "What should you check first when you look up a record in an old almanac?"
+        level: easy
+        choices: ["the year that it was made", "the number of pictures", "the color of the cover"]
+        answer: "the year that it was made"
+        why: "Records and numbers can change, so the year matters."
+      - ask: |
+          Fact: *The whale shark is the largest fish in the world.*
+
+          > Among the small shops, the new mall is a whale shark.
+
+          What does the writer imply?
+        level: hard
+        choices: ["The mall sells fish", "The mall is dangerous", "The mall is much bigger than the shops"]
+        answer: "The mall is much bigger than the shops"
+        why: "The fact is about size, so the writer suggests that the mall is very big."
+      - ask: |
+          Fact: *Baguio is known for its cool weather.*
+
+          > With the new fan on, our room is Baguio!
+
+          What does the writer imply?
+        level: hard
+        choices: ["The room is full of visitors", "The room is on a mountain", "The room feels cool"]
+        answer: "The room feels cool"
+        why: "The fact is about cool weather, so the writer suggests that the room is cool now."
+      - ask: |
+          Fact: *February is the shortest month.*
+
+          > My patience was as short as February that day.
+
+          What does the writer imply?
+        level: hard
+        choices: ["I was patient for a month", "I was feeling cold", "I became impatient quickly"]
+        answer: "I became impatient quickly"
+        why: "February is short, so the writer's patience was short too."
+      - ask: "Two websites give different heights for the same mountain. What is the best thing to do?"
+        level: hard
+        choices: ["check who made each page and compare them with a third source you trust", "choose the page with more pictures", "choose the larger number"]
+        answer: "check who made each page and compare them with a third source you trust"
+        why: "Facts online can be old or wrong, so check who made the page and compare sources."
+      - ask: "Fact: *The Pacific Ocean is the largest and deepest ocean.* Which sentence uses \"ocean\" with an **implied** meaning?"
+        level: hard
+        choices: ["Lola has an ocean of stories.", "The ship crossed the ocean in ten days.", "The Pacific is the largest ocean."]
+        answer: "Lola has an ocean of stories."
+        why: "Stories are not water. The writer suggests that Lola has very many stories."

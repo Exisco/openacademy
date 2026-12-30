@@ -1,0 +1,112 @@
+plan: kabutihang-dulot-ng-paghahalaman
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sino ang nakikinabang?"
+    questions:
+      - ask: "Alin ang kabutihang dulot ng paghahalaman sa **tao**?"
+        level: easy
+        choices: ["may sariwang gulay para sa ulam", "may nektar ang mga paruparo", "may pugad ang mga ibon"]
+        answer: "may sariwang gulay para sa ulam"
+        why: "Tao ang kumakain ng gulay na ulam."
+      - ask: "Alin ang kabutihang dulot ng paghahalaman sa **hayop**?"
+        level: easy
+        choices: ["may ehersisyo ang nagdidilig", "may tirahan ang mga ibon", "may naibebentang gulay"]
+        answer: "may tirahan ang mga ibon"
+        why: "Namumugad ang mga ibon sa mga puno."
+      - ask: "Alin ang kabutihang dulot ng paghahalaman sa **kapaligiran**?"
+        level: easy
+        choices: ["kinakapitan ng ugat ang lupa", "nakatitipid ang pamilya", "may ulam sa hapunan"]
+        answer: "kinakapitan ng ugat ang lupa"
+        why: "Hindi madaling maanod ang lupa kapag may mga ugat."
+      - ask: "Ano ang kinukuha ng mga bubuyog sa bulaklak?"
+        level: easy
+        choices: ["nektar", "oxygen", "kompost"]
+        answer: "nektar"
+        why: "Matamis na katas ng bulaklak ang nektar, at pagkain ito ng mga bubuyog."
+      - ask: "Ano ang inilalabas ng halaman sa liwanag ng araw na kailangan natin sa paghinga?"
+        level: easy
+        choices: ["carbon dioxide", "polen", "oxygen"]
+        answer: "oxygen"
+        why: "Kumukuha ng carbon dioxide ang halaman, at naglalabas ng oxygen."
+      - ask: "Nagtanim ng santan at gulay ang paaralan. Dumami ang paruparo, at may gulay ang kantina. Sino ang nakinabang?"
+        level: hard
+        choices: ["ang mga tao lang", "ang mga hayop lang", "ang mga hayop at ang mga tao"]
+        answer: "ang mga hayop at ang mga tao"
+        why: "Nektar ang nakuha ng mga paruparo, at pagkain ang nakuha ng mga tao."
+      - ask: "Aling halimbawa ang kabutihan sa tao **at** sa hayop nang sabay?"
+        level: hard
+        choices: ["Ibinebenta ni Tatay ang sobrang sili.", "Nasisilungan ng mga tao at kalabaw ang punong akasya.", "Pinag-aaralan ni Ate ang tamang pagdidilig."]
+        answer: "Nasisilungan ng mga tao at kalabaw ang punong akasya."
+        why: "Parehong nakikinabang sa lilim ang mga tao at ang kalabaw."
+      - ask: "Dati, ₱60 ang gastos ng pamilya sa gulay bawat linggo. Dahil sa taniman, ₱35 na lang. Anong kabutihan ng paghahalaman ang ipinakikita nito?"
+        level: hard
+        choices: ["may tirahan ang mga ibon", "nakatitipid ang pamilya", "naiiwasan ang erosyon"]
+        answer: "nakatitipid ang pamilya"
+        why: "Mas mababa ang ₱35 kaysa sa ₱60, kaya may natitipid ang pamilya."
+      - ask: "Naging kompost ang balat ng gulay, at inilagay ito sa taniman. Alin ang dalawang kabutihan nito?"
+        level: hard
+        choices: ["nawala ang mga ugat at tumigas ang lupa", "nabawasan ang basura at tumaba ang lupa", "dumami ang basura at lumamig ang lupa"]
+        answer: "nabawasan ang basura at tumaba ang lupa"
+        why: "Hindi na itinapon ang balat, at naging pampataba ito ng lupa."
+      - ask: "Nagtanim ng punong mangga ang barangay sa gilid ng burol. Alin ang nagpapakita ng kabutihan sa tao, hayop **at** kapaligiran?"
+        level: hard
+        choices: ["May bungang makakain, may mapupugaran ang ibon, at may ugat na kumakapit sa lupa", "May bungang makakain, may maibebenta, at may lilim sa mga naglalaro", "May mapupugaran ang ibon, may masisilungan ang aso, at may nektar ang bubuyog"]
+        answer: "May bungang makakain, may mapupugaran ang ibon, at may ugat na kumakapit sa lupa"
+        why: "Para sa tao ang bunga, para sa hayop ang pugad, at para sa kapaligiran ang ugat."
+  - name: "Bakit mahalaga?"
+    questions:
+      - ask: "Ano ang **erosyon**?"
+        level: easy
+        choices: ["pagkaanod o pagguho ng lupa", "pagdami ng bubuyog", "pagtubo ng buto"]
+        answer: "pagkaanod o pagguho ng lupa"
+        why: "Erosyon ang tawag kapag natatangay ang lupa."
+      - ask: "Anong bahagi ng halaman ang kumakapit sa lupa?"
+        level: easy
+        choices: ["bulaklak", "ugat", "bunga"]
+        answer: "ugat"
+        why: "Nasa ilalim ng lupa ang mga ugat, at kumakapit sila rito."
+      - ask: "Bakit mas malamig sa ilalim ng puno?"
+        level: easy
+        choices: ["may lilim", "may polen", "may kompost"]
+        answer: "may lilim"
+        why: "Hinaharangan ng mga dahon ang init ng araw."
+      - ask: "Paano nakatitipid ang pamilyang may tanim na gulay?"
+        level: easy
+        choices: ["Mas marami ang binibiling gulay", "Mas kaunti ang binibiling gulay", "Hindi na sila kumakain ng gulay"]
+        answer: "Mas kaunti ang binibiling gulay"
+        why: "May naaani sila, kaya mas kaunti ang binibili."
+      - ask: "Ano ang naililipat ng bubuyog mula sa isang bulaklak papunta sa iba?"
+        level: easy
+        choices: ["ugat", "lupa", "polen"]
+        answer: "polen"
+        why: "Kailangan ng maraming halaman ang polen para magkabunga."
+      - ask: "Pinutol ang lahat ng puno sa burol. Ano ang maaaring mangyari kapag malakas ang ulan?"
+        level: hard
+        choices: ["Mas kakapit ang lupa", "Mas madaling matangay ang lupa", "Hindi na mababasa ang lupa"]
+        answer: "Mas madaling matangay ang lupa"
+        why: "Wala nang mga ugat na kumakapit sa lupa."
+      - ask: "Naubos ang mga bulaklak sa isang lugar. Ano ang **unang** epekto nito sa mga paruparo?"
+        level: hard
+        choices: ["Magiging ibon sila", "Mababawasan ang pagkain nila", "Mas dadami ang pagkain nila"]
+        answer: "Mababawasan ang pagkain nila"
+        why: "Nektar ng bulaklak ang pagkain ng mga paruparo."
+      - ask: "May dalawang bakuran. Sementado ang una. May damo at halaman ang ikalawa. Saan mas masisipsip ang tubig-ulan?"
+        level: hard
+        choices: ["sa ikalawa", "pareho lang", "sa una"]
+        answer: "sa ikalawa"
+        why: "Nakapapasok ang tubig sa lupang may halaman. Dumadaloy lang ito sa semento."
+      - ask: "Dumami ang bubuyog sa taniman ng kalabasa. Ano ang maaaring mangyari sa ani?"
+        level: hard
+        choices: ["Dadami ang bunga", "Titigil ang pagtubo", "Mawawala ang mga ugat"]
+        answer: "Dadami ang bunga"
+        why: "Mas maraming polen ang naililipat, kaya mas maraming bulaklak ang nagkakabunga."
+      - ask: "Sabi ni Lea, \"May mga halaman na kami, kaya puwede nang magkalat.\" Bakit mali siya?"
+        level: hard
+        choices: ["Kailangan pa rin ang tamang pagtatapon ng basura", "Nakasasama ang mga halaman sa hangin", "Kumakain ng plastik ang mga halaman"]
+        answer: "Kailangan pa rin ang tamang pagtatapon ng basura"
+        why: "Nakatutulong ang mga halaman, pero hindi nila nalulutas ang problema sa basura."

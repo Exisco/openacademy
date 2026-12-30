@@ -1,0 +1,162 @@
+plan: quadrilaterals
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the shape"
+    questions:
+      - ask: |
+          What is the name of this shape? 
+
+          ```picture
+          shapes trapezoid
+          ```
+        level: easy
+        choices: ["rhombus", "kite", "trapezoid"]
+        answer: "trapezoid"
+        why: "It has only one pair of parallel sides, so it is a trapezoid."
+      - ask: |
+          What is the name of this shape? 
+
+          ```picture
+          shapes rhombus
+          ```
+        level: easy
+        choices: ["rhombus", "trapezoid", "rectangle"]
+        answer: "rhombus"
+        why: "It has four equal sides and no right angles, so it is a rhombus."
+      - ask: |
+          What is the name of this shape? 
+
+          ```picture
+          shapes parallelogram
+          ```
+        level: easy
+        choices: ["kite", "square", "parallelogram"]
+        answer: "parallelogram"
+        why: "It has two pairs of parallel sides and no right angles, so it is a parallelogram."
+      - ask: |
+          What is the name of this shape? 
+
+          ```picture
+          shapes kite
+          ```
+        level: easy
+        choices: ["kite", "rectangle", "parallelogram"]
+        answer: "kite"
+        why: "The two short sides touch each other, and so do the two long sides. It is a kite."
+      - ask: |
+          What is the name of this shape? 
+
+          ```picture
+          shapes rectangle
+          ```
+        level: easy
+        choices: ["rhombus", "trapezoid", "rectangle"]
+        answer: "rectangle"
+        why: "It has four right angles, and its opposite sides are equal. It is a rectangle."
+      - ask: |
+          Which shape has only one pair of parallel sides? 
+
+          ```picture
+          shapes kite trapezoid-turned square
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B has one pair of parallel sides, on the left and the right. A has none, and C has two pairs."
+      - ask: |
+          Which shape has four equal sides but no right angles? 
+
+          ```picture
+          shapes rhombus square rectangle
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "A"
+        why: "A is a rhombus. B has equal sides too, but its corners are right angles."
+      - ask: |
+          Which shape has no parallel sides? 
+
+          ```picture
+          shapes parallelogram trapezoid kite
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: "C is a kite. A has two pairs of parallel sides, and B has one pair."
+      - ask: |
+          Which shape has two pairs of parallel sides? 
+
+          ```picture
+          shapes trapezoid parallelogram kite
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B is a parallelogram. A has one pair, and C has none."
+      - ask: |
+          Which shape is **not** a special parallelogram? 
+
+          ```picture
+          shapes square rhombus trapezoid
+          ```
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "C"
+        why: "A and B have two pairs of parallel sides. C has only one pair, so it is not a parallelogram."
+  - name: "Use the sides and angles"
+    questions:
+      - ask: "How many sides does every quadrilateral have?"
+        level: easy
+        choices: ["3", "4", "5"]
+        answer: "4"
+        why: "A quadrilateral always has four sides. Quad means four."
+      - ask: "A shape has four equal sides and four right angles. Which name tells the most?"
+        level: easy
+        choices: ["square", "rhombus", "trapezoid"]
+        answer: "square"
+        why: "Only a square has both four equal sides and four right angles."
+      - ask: "How many pairs of parallel sides does a trapezoid have?"
+        level: easy
+        choices: ["2", "1", "0"]
+        answer: "1"
+        why: "In this lesson, a trapezoid has only one pair of parallel sides."
+      - ask: "What are parallel sides?"
+        level: easy
+        choices: ["sides that have the same color", "sides that always stay the same distance apart", "sides that touch at a corner"]
+        answer: "sides that always stay the same distance apart"
+        why: "Parallel sides stay the same distance apart, like the rails of a train track."
+      - ask: "How many right angles does a rectangle have?"
+        level: easy
+        choices: ["2", "1", "4"]
+        answer: "4"
+        why: "All four corners of a rectangle are right angles."
+      - ask: "Ana joins four sticks of the same length. None of the corners is a right angle. What shape does she make?"
+        level: hard
+        choices: ["rhombus", "trapezoid", "square"]
+        answer: "rhombus"
+        why: "Four equal sides without right angles make a rhombus."
+      - ask: "Ben has sticks of 5 cm, 5 cm, 9 cm and 9 cm. The two 5 cm sticks touch each other, and so do the two 9 cm sticks. What shape does he make?"
+        level: hard
+        choices: ["rectangle", "rhombus", "kite"]
+        answer: "kite"
+        why: "The equal sides are side by side, so it is a kite. In a rectangle, equal sides are across from each other."
+      - ask: "A rectangle and a leaning parallelogram both have two pairs of parallel sides. What is different?"
+        level: hard
+        choices: ["Only the rectangle has equal opposite sides", "Only the rectangle has right angles", "Only the rectangle has four sides"]
+        answer: "Only the rectangle has right angles"
+        why: "Both have four sides and equal opposite sides. Only the rectangle has four right angles."
+      - ask: "Why is a square a special rhombus?"
+        level: hard
+        choices: ["It has two long and two short sides", "It has only one pair of parallel sides", "It has four equal sides"]
+        answer: "It has four equal sides"
+        why: "A rhombus needs four equal sides, and a square has them."
+      - ask: "My opposite sides are parallel and equal. My sides are not all equal, and I have no right angles. What am I?"
+        level: hard
+        choices: ["parallelogram", "rhombus", "rectangle"]
+        answer: "parallelogram"
+        why: "A rectangle has right angles, and a rhombus has four equal sides. So I am a parallelogram."

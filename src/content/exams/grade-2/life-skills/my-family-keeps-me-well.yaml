@@ -1,0 +1,112 @@
+plan: my-family-keeps-me-well
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Healthy and safe habits"
+    questions:
+      - ask: "What do you use to wash away germs?"
+        level: easy
+        choices: ["a dry shirt", "soap and water", "your hair"]
+        answer: "soap and water"
+        why: "Soap and water take germs off your hands."
+      - ask: "How many times a day should you brush your teeth?"
+        level: easy
+        choices: ["never", "once a week", "two times"]
+        answer: "two times"
+        why: "Brush your teeth two times a day."
+      - ask: "What should you do before you eat?"
+        level: easy
+        choices: ["wash your hands", "put on a hat", "go to bed"]
+        answer: "wash your hands"
+        why: "Germs on your hands can go into your food."
+      - ask: "Who should give you medicine?"
+        level: easy
+        choices: ["yourself", "a grown-up you trust", "a classmate"]
+        answer: "a grown-up you trust"
+        why: "Medicine can hurt you if you take it the wrong way."
+      - ask: "How do you cross the road?"
+        level: easy
+        choices: ["with a grown-up", "with your eyes closed", "by running fast"]
+        answer: "with a grown-up"
+        why: "A grown-up helps you stop, look and cross safely."
+      - ask: "Ben used the toilet. Then Mama called him to eat. What should he do?"
+        level: hard
+        choices: ["eat, then wash his hands", "wash his hands, then eat", "wipe his hands on his shorts, then eat"]
+        answer: "wash his hands, then eat"
+        why: "He washes his hands after the toilet and before he eats."
+      - ask: "Which list has only **healthy** habits?"
+        level: hard
+        choices: ["bathe, sleep early, eat fruit", "bathe, skip meals, sleep late", "eat fruit, never drink water, bathe"]
+        answer: "bathe, sleep early, eat fruit"
+        why: "Bathing, sleeping early and eating fruit all keep you well."
+      - ask: "Mia wants to swim in the river. Only her little brother is with her. What should she do?"
+        level: hard
+        choices: ["wait until a grown-up can come", "let her brother go first", "swim near the edge"]
+        answer: "wait until a grown-up can come"
+        why: "Go near a river only with a grown-up."
+      - ask: "It is your bedtime. Your show is not finished. What is the healthy choice?"
+        level: hard
+        choices: ["watch in the dark so that no one knows", "sleep now, and watch the rest tomorrow", "watch all night"]
+        answer: "sleep now, and watch the rest tomorrow"
+        why: "Your body and mind need sleep. The show can wait."
+      - ask: "A closed bottle in the kitchen has no name on it. It looks like juice. What should Leo do?"
+        level: hard
+        choices: ["taste a little", "leave it closed and tell a grown-up", "pour it into his cup"]
+        answer: "leave it closed and tell a grown-up"
+        why: "It may be something that can hurt him. A grown-up should check it."
+  - name: "Why they matter"
+    questions:
+      - ask: "Why does your family remind you to eat vegetables?"
+        level: easy
+        choices: ["to make you sad", "to make you late", "to help your body stay strong"]
+        answer: "to help your body stay strong"
+        why: "Vegetables help your body grow and stay well."
+      - ask: "What does good sleep help?"
+        level: easy
+        choices: ["only your toys", "only your shoes", "your body and your mind"]
+        answer: "your body and your mind"
+        why: "Sleep helps your body rest and helps you think."
+      - ask: "What do you show when you take care of yourself?"
+        level: easy
+        choices: ["I value myself", "I am better than others", "I don't need anyone"]
+        answer: "I value myself"
+        why: "You are important, so you take care of yourself."
+      - ask: "Why do we stay away from a hot pot?"
+        level: easy
+        choices: ["It can burn us", "It is too small", "It is not pretty"]
+        answer: "It can burn us"
+        why: "A hot pot can burn your skin."
+      - ask: "A touch makes you feel scared. What do you do?"
+        level: easy
+        choices: ["keep it a secret", "say no, and tell a grown-up you trust", "think that it is your fault"]
+        answer: "say no, and tell a grown-up you trust"
+        why: "Your body is yours. A grown-up you trust can help you."
+      - ask: "Ana slept for only five hours. Why is it hard for her to listen in class?"
+        level: hard
+        choices: ["She ate too many vegetables", "Her mind did not get enough rest", "She washed her hands"]
+        answer: "Her mind did not get enough rest"
+        why: "Children need 9 to 12 hours of sleep. Rest helps the mind."
+      - ask: "Tito teaches Rosa how to wash vegetables. Then he cooks them with fish. How does he show love?"
+        level: hard
+        choices: ["He gives her more work to do", "He helps her learn to stay healthy", "He wants her to be afraid"]
+        answer: "He helps her learn to stay healthy"
+        why: "Families show love when they guide us to take care of our health."
+      - ask: "Dan brushes his teeth only when Mama is looking. What does he need to learn?"
+        level: hard
+        choices: ["The habit is for his own health", "Brushing is a game", "Mama likes to look at teeth"]
+        answer: "The habit is for his own health"
+        why: "Healthy habits help him, even when no one is looking."
+      - ask: "Your little sister asks, \"Why do I have to wash my hands? They look clean.\" What is a good answer?"
+        level: hard
+        choices: ["Clean hands look pretty", "Germs are too small to see", "You are right, don't wash"]
+        answer: "Germs are too small to see"
+        why: "Hands can have germs even when they look clean."
+      - ask: "Sam is sick. His family tells him to rest and drink water. He wants to play in the rain. What is best for him?"
+        level: hard
+        choices: ["play in the rain for a short time", "play now and drink water next week", "rest, so that his body can get better"]
+        answer: "rest, so that his body can get better"
+        why: "Rest and water help his body get well again."
