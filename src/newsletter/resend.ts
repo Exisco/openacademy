@@ -15,7 +15,7 @@ export const broadcastSender = 'Mulat <lessons@news.mulat.ph>';
 interface Contact { id: string; email: string; unsubscribed: boolean }
 interface Choice { id: string; subscription: 'opt_in' | 'opt_out' }
 interface Named { id: string; name: string }
-interface Topic extends Named { description?: string | null }
+interface Topic extends Named { description?: string | null; default_subscription?: Choice['subscription'] }
 interface Page<T> { data: T[]; has_more: boolean }
 
 /** Its explanation can repeat an address, so an error keeps only the number. */
@@ -123,7 +123,9 @@ export function resend(key: string) {
       // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
       const isGrade = ({ name, description }: Topic) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '');
       const ours = new Set(topics.filter(isGrade).map(({ id }) => id));
-      const chosenBy = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
+      // Everyone gets the owner's own "opt_in" topics without choosing them, so those don't show that a parent wants anything.
+      const unasked = new Set(topics.filter((topic) => topic.default_subscription === 'opt_in' && !isGrade(topic)).map(({ id }) => id));
+      const chosenBy = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter((topic) => topic.subscription === 'opt_in' && !unasked.has(topic.id)).map((topic) => topic.id);
       const count = { deleted: 0, offOurList: 0, unclear: 0 };
       // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
@@ -145,7 +147,7 @@ export function resend(key: string) {
       for (const { id, unsubscribed } of await this.parents(segment)) {
         if (unsubscribed) continue;
         await wait(0.25);
-        // Any topic counts, because it can be a grade's that we don't know any more. Our segment also shows that they are a parent, once they unsubscribe.
+        // Any topic that they chose counts, because it can be a grade's that we don't know any more. Our segment also shows that they are a parent, once they unsubscribe.
         if ((await chosenBy(id)).length) continue;
         const lists = await listsOf(id);
         // Nobody else is touched, whatever the list above held.
