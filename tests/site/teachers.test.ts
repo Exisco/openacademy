@@ -433,6 +433,12 @@ describe('floods', () => {
     expect((await askFrom('203.0.113.1', 'cora@example.com')).sent).toHaveLength(1);
   });
 
+  it('of links from one connection stop at 80 a day, before they use up our emails', async () => {
+    for (let i = 0; i < 79; i++) await isTooMany(env(), 'links from here', '203.0.113.1', 80, 24);
+    expect((await askFrom('203.0.113.1', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com']);
+    expect((await askFrom('203.0.113.2', 'cora@example.com')).sent).toHaveLength(1);
+  });
+
   it('of requests from many connections stop at 200 a day', async () => {
     for (let i = 0; i < 199; i++) await isTooMany(env(), 'requests', 'everyone', 200, 24);
     expect(await from('203.0.113.1', 'requests', flor)).toBe(204);
@@ -479,10 +485,11 @@ describe('floods', () => {
   it('see one home as one connection', () => {
     const source = (address: string) => sourceOf(new Request('https://example.org', { headers: { 'CF-Connecting-IP': address } }));
     expect(source('203.0.113.7')).toBe('203.0.113.7');
-    for (const same of ['2001:db8:0:12::1', '2001:DB8::12:a:b:c:d', '2001:0db8:0000:0012:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
-    expect(source('2001:db8:0:13::1')).toBe('2001:db8:0:13');
-    expect(source('2001:db8::1')).toBe('2001:db8:0:0');
-    expect(source('::1')).toBe('0:0:0:0');
+    for (const same of ['2001:db8:0:1200::1', '2001:DB8::1201:a:b:c:d', '2001:0db8:0000:12ff:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
+    expect(source('2001:db8:0:1300::1')).toBe('2001:db8:0:13');
+    expect(source('2001:db8:0:0123::1')).toBe('2001:db8:0:1');
+    for (const same of ['2001:db8::1', '2001:db8:0:12::1', '2001:db8:0:0012::1']) expect(source(same), same).toBe('2001:db8:0:');
+    expect(source('::1')).toBe('0:0:0:');
   });
 });
 

@@ -44,7 +44,7 @@ const [lesson] = readdirSync('dist/lessons', { withFileTypes: true }).filter((f)
 /** Each message comes from a connection of its own unless a test names one, so the tests don't reach the limit. */
 let connections = 0;
 const send = (body: string, { headers, ...options }: Omit<RequestInit, 'headers'> & { headers?: Record<string, string> } = {}, address = '/api/count') =>
-  fetch(new URL(address, site), { method: 'POST', body, headers: { 'CF-Connecting-IP': `2001:db8:0:${(++connections).toString(16)}::1`, ...(headers ?? { Origin: site.origin }) }, ...options });
+  fetch(new URL(address, site), { method: 'POST', body, headers: { 'CF-Connecting-IP': `2001:db8:${(++connections).toString(16)}::1`, ...(headers ?? { Origin: site.origin }) }, ...options });
 const add = (kind: string, id: string, total: string) => send(JSON.stringify({ kind, id, total }));
 
 it('a lesson adds 1 to one total, and nothing else is kept', async () => {

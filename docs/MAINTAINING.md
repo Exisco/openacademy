@@ -120,10 +120,11 @@ People log in with a link that we email them, so there are no passwords. [Resend
 
 Cloudflare's free plan allows 10 ms of computing time for each request. Check under the Worker's **Metrics** that logins stay below it, because nobody has measured them there yet.
 
-One person gets at most 30 login links a day, of which 10 asked for from one internet connection. Someone who knows teachers' emails can still do harm until midnight UTC, 8 AM in the Philippines, and we accept both of these, because stricter limits would stop teachers just the same:
+One person gets at most 30 login links a day, of which 10 asked for from one internet connection. One connection gets at most 80 for everyone on it. Someone who knows teachers' emails can still do harm until midnight UTC, 8 AM in the Philippines, and we accept all of these, because stricter limits would stop teachers just the same:
 
-- With three or more connections, they can use up one teacher's links for the day. Make that teacher a link with `npm run accounts -- login-link <email>`.
-- With the emails of ten or more teachers, even one connection can use up Resend's 100 emails a day, and then nobody gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
+- On the same school or phone network as a teacher, they can use up that teacher's 10 links there with one connection. The teacher can ask from another network, or you can make them a link with `npm run accounts -- login-link <email>`.
+- From elsewhere, with three or more connections, they can use up one teacher's links for the day everywhere. Make that teacher a link with the same command. We count new-style (IPv6) addresses in blocks of the size many homes get (/56), so someone whose provider gives a larger block needs only one connection.
+- With the emails of several teachers, they can use up the 80 links of the network they are on, and with two or more connections Resend's 100 emails a day. Then nobody there, or nobody at all, gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
 
 To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
 

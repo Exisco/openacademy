@@ -44,11 +44,12 @@ export async function startWait(env: Env, what: string, who: string, seconds: nu
 export function sourceOf(request: Request) {
   const address = request.headers.get('CF-Connecting-IP') ?? '';
   if (!address.includes(':')) return address;
-  // One home gets a whole block of new-style addresses, and could use a new one for each try. The block is the first four groups.
+  // One home gets a whole block of new-style addresses, and could use a new one for each try. We count by the first 56 bits: three groups and
+  // half of the fourth. Some providers give a home less than that, and a few give more.
   const [start, end] = address.toLowerCase().split('::');
   const groups = start ? start.split(':') : [];
   if (end !== undefined) groups.push(...Array<string>(Math.max(0, 8 - groups.length - (end ? end.split(':').length : 0))).fill('0'), ...(end ? end.split(':') : []));
-  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, '')).join(':');
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, '')).join(':').replace(/[^:]{1,2}$/, '');
 }
 
 /** More bytes than any message needs, apart from a teacher's draft. */
