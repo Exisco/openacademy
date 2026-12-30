@@ -207,6 +207,12 @@ describe('a grade\'s playlist', () => {
     const moved = await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-', 'removed'), refused(), inside('video-of-1-'), {});
     expect(moved.made.map(({ body }) => body.snippet.position)).toEqual([2, 1]);
     expect(lists.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // But YouTube can be late to show what this run added.
+    const late = new Map<string, Playlist>();
+    await runWith(late, first, isPublic, { items: [] }, list, {});
+    const kept = await runWith(late, second, isPublic, refused(), inside(), {});
+    expect(kept.made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
+    expect(late.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
   });
   it('is looked up and made once in a run, because YouTube can show it late', async () => {
     const lists = new Map<string, Playlist>();

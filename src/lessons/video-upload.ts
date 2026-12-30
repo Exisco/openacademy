@@ -315,8 +315,8 @@ async function create(address: string, body: object, token: string, get: Fetch) 
 export const gradeOrder = (level: string) =>
   subjects.flatMap((subject) => plannedLessons.filter((plan) => plan.level === level && plan.subject === subject.id).map((plan) => plan.id));
 
-/** A playlist, and the videos inside, in order. */
-export interface Playlist { id: string; inside: string[] }
+/** A playlist, the videos inside, in order, and those that this run added. */
+export interface Playlist { id: string; inside: string[]; added: string[] }
 
 /**
  * Puts a lesson's video in its grade's public playlist, between the lessons before and after it. Makes the playlist if it's missing.
@@ -338,27 +338,34 @@ export async function addToPlaylist(planId: string, videos: Map<string, string>,
   if (!list) {
     const found = (await listAll(`${playlistsAddress}?part=snippet&mine=true`, token, get)).find((one) => one.snippet.title === title);
     list = found
-      ? { id: found.id, inside: await look(found.id) }
-      : { id: (await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get)).id, inside: [] };
+      ? { id: found.id, inside: await look(found.id), added: [] }
+      : { id: (await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get)).id, inside: [], added: [] };
     lists.set(title, list);
   }
   const { id } = list;
   if (list.inside.includes(video)) return { title, id, added: false };
-  const order = gradeOrder(level);
-  const later = new Set(order.slice(order.indexOf(planId) + 1).map((other) => videos.get(other)));
+  const order = gradeOrder(level).map((other) => videos.get(other));
+  const placeOf = (one: string, inside: string[]) => {
+    const later = new Set(order.slice(order.indexOf(one) + 1));
+    const next = inside.findIndex((other) => later.has(other));
+    return next < 0 ? inside.length : next;
+  };
   for (let tries = 1; ; tries++) {
-    const next = list.inside.findIndex((other) => later.has(other));
-    const position = next < 0 ? list.inside.length : next;
+    const position = placeOf(video, list.inside);
     const answer = await get(`${playlistItemsAddress}?part=snippet`, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify({ snippet: { playlistId: id, position, resourceId: { kind: 'youtube#video', videoId: video } } }) });
     if (answer.ok) {
       list.inside.splice(position, 0, video);
+      list.added.push(video);
       break;
     }
     const refused = await refusal(answer);
     if (refused instanceof LimitReached || refused instanceof Unclear) throw refused;
     if (answer.status !== 409 || tries === 4) throw new Stop(`${refused.message}. The playlist "${title}" is there, but https://youtu.be/${video} isn't in it yet.`);
     await wait(5000 * tries);
-    list.inside = await look(id);
+    const inside = await look(id);
+    // YouTube may not show what this run added yet.
+    for (const one of list.added) if (!inside.includes(one)) inside.splice(placeOf(one, inside), 0, one);
+    list.inside = inside;
     if (list.inside.includes(video)) break;
   }
   return { title, id, added: true };
