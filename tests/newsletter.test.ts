@@ -205,14 +205,14 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 2, offOurList: 0, unclear: 0 });
     expect(people).toEqual({});
   });
-  it('forgets a parent with no grade left, also if the owner has a topic that everyone gets', async () => {
+  it('takes a parent with no grade left off our list only, if they still get a topic that everyone gets', async () => {
     const segments = ['segments-Parents'];
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Teacher news'], segments }, 'ben@example.com': { unsubscribed: false, topics: ['topics-Teacher news', 'topics-Kinder'], segments } });
     // Ben's grade counts, even if the owner made its topic by hand.
     named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', default_subscription: 'opt_in' }, { id: 'topics-Kinder', name: 'Kinder', default_subscription: 'opt_in' });
     await resend('key').setUp();
-    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 1, offOurList: 0, unclear: 0 });
-    expect(Object.keys(people)).toEqual(['ben@example.com']);
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, offOurList: 1, unclear: 0 });
+    expect(people).toMatchObject({ 'ana@example.com': { topics: ['topics-Teacher news'], segments: [] }, 'ben@example.com': { segments } });
   });
   it('knows the grade of a parent who stopped, whatever its name is now', async () => {
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: ['topics-Kinder'], segments: [] } });

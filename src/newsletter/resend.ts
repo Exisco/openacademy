@@ -125,7 +125,8 @@ export function resend(key: string) {
       const ours = new Set(topics.filter(isGrade).map(({ id }) => id));
       // Everyone gets the owner's own "opt_in" topics without choosing them, so those don't show that a parent wants anything.
       const unasked = new Set(topics.filter((topic) => topic.default_subscription === 'opt_in' && !isGrade(topic)).map(({ id }) => id));
-      const chosenBy = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter((topic) => topic.subscription === 'opt_in' && !unasked.has(topic.id)).map((topic) => topic.id);
+      const topicsOf = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
+      const choseSome = (topics: string[]) => topics.some((topic) => !unasked.has(topic));
       const count = { deleted: 0, offOurList: 0, unclear: 0 };
       // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
@@ -133,7 +134,7 @@ export function resend(key: string) {
         // Leaves room for the parents who sign up meanwhile: see `ask`.
         await wait(0.25);
         const lists = await listsOf(id);
-        if (!lists.includes(segment) && !(await chosenBy(id)).some((topic) => ours.has(topic))) {
+        if (!lists.includes(segment) && !(await topicsOf(id)).some((topic) => ours.has(topic))) {
           // Perhaps a parent from a "Parents" that was deleted, or a contact of the owner's. Only the owner can tell.
           if (!lists.length) count.unclear++;
           continue;
@@ -148,14 +149,15 @@ export function resend(key: string) {
         if (unsubscribed) continue;
         await wait(0.25);
         // Any topic that they chose counts, because it can be a grade's that we don't know any more. Our segment also shows that they are a parent, once they unsubscribe.
-        if ((await chosenBy(id)).length) continue;
+        if (choseSome(await topicsOf(id))) continue;
         const lists = await listsOf(id);
         // Nobody else is touched, whatever the list above held.
         if (!lists.includes(segment)) continue;
         // Asked again, because the parent may have chosen a grade since.
-        if ((await chosenBy(id)).length) continue;
-        // Someone who is also on another list only leaves ours.
-        const elsewhere = lists.length > 1;
+        const still = await topicsOf(id);
+        if (choseSome(still)) continue;
+        // Someone who is also on another list, or still gets a topic of the owner's, only leaves ours.
+        const elsewhere = lists.length > 1 || still.length > 0;
         await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
         count[elsewhere ? 'offOurList' : 'deleted']++;
       }
