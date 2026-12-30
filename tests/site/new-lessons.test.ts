@@ -236,6 +236,18 @@ it('says so when Resend has a problem, and logs no address', async () => {
   expect(sent).toHaveLength(1);
 });
 
+it('lets a parent confirm once Resend works again, however often they tried before', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  await post('subscription-requests', wish);
+  const token = tokenIn(sent[0]);
+  const working = resendAnswers;
+  resendAnswers = () => new Response('down', { status: 500 });
+  for (let n = 0; n < 6; n++) expect(await post('subscriptions', { token })).toBe(502);
+  resendAnswers = working;
+  log.mockRestore();
+  expect(await post('subscriptions', { token })).toBe(201);
+});
+
 it('is closed until the owner has filled in who answers for the list, and added the key', async () => {
   expect(await post('subscription-requests', wish, { open: false })).toBe(404);
   const { RESEND_API_KEY: _, ...without } = env;

@@ -103,9 +103,16 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
 async function addSubscription(env: Env, secret: string, _: string, body: Record<string, unknown>): Promise<number> {
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
+  const now = Date.now();
   // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmsADay` keep those few.
-  if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24)) return 503;
-  await resend(secret).subscribe(wish.email, wish.grades);
+  if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
+  try {
+    await resend(secret).subscribe(wish.email, wish.grades);
+  } catch (error) {
+    // Only a confirm that worked counts. Otherwise a parent who tries again while Resend is down would be shut out for the day.
+    await giveBack(env, 'new lessons confirmed', mailboxOf(wish.email), 24, now);
+    throw error;
+  }
   return 201;
 }
 

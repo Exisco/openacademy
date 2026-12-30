@@ -59,3 +59,7 @@ it.each(translations)('names the same companies in "%s" as in the English of wha
   const [en, other] = [read('what-we-count/index.html'), read(`${language}/what-we-count/index.html`)];
   for (const company of ['Google', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
 });
+
+it.each([['', 'the forms in the teacher area.'], ['fil', 'ang mga form sa bahagi para sa mga guro.'], ['ceb', 'ang mga form sa bahin para sa mga magtutudlo.']])('says in what we count ("%s") that the teacher forms keep something of an internet address, also while the emails are closed', (language, words) => {
+  expect(read(join(language, 'what-we-count/index.html'))).toContain(words);
+});
