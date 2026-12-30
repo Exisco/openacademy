@@ -168,12 +168,12 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toBe(0);
     expect(Object.keys(people)).toHaveLength(2);
   });
-  it('leaves someone who stopped alone if nothing shows that they are a parent', async () => {
+  it('forgets someone who stopped and has no list or topic, but not someone with another topic', async () => {
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: [] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Teacher news'], segments: [] } });
     await resend('key').setUp();
     named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', description: 'For teachers' });
-    expect(await resend('key').forgetUnsubscribed()).toBe(0);
-    expect(Object.keys(people)).toHaveLength(2);
+    expect(await resend('key').forgetUnsubscribed()).toBe(1);
+    expect(Object.keys(people)).toEqual(['ben@example.com']);
   });
   it('forgets a parent who stopped all emails, also on another list or in an old segment', async () => {
     const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: ['segments-Parents', 'segments-Other'] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Grade 1'], segments: ['segments-Old parents'] } });
@@ -181,14 +181,21 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toBe(2);
     expect(people).toEqual({});
   });
-  it('counts only the topics of grades, whatever their name is now', async () => {
+  it('keeps a parent who still gets another topic, or a grade whose name and description are new', async () => {
     const segments = ['segments-Parents'];
     const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Teacher news'], segments }, 'ben@example.com': { unsubscribed: false, topics: ['topics-Kinder'], segments } });
     await resend('key').setUp();
-    named.topics.find(({ name }) => name === 'Kinder')!.name = 'Kindergarten';
+    Object.assign(named.topics.find(({ name }) => name === 'Kinder')!, { name: 'Kindergarten', description: null });
     named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', description: 'For teachers' });
+    expect(await resend('key').forgetUnsubscribed()).toBe(0);
+    expect(people).toMatchObject({ 'ana@example.com': { segments }, 'ben@example.com': { segments } });
+  });
+  it('knows the grade of a parent who stopped, whatever its name is now', async () => {
+    const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: ['topics-Kinder'], segments: [] } });
+    await resend('key').setUp();
+    named.topics.find(({ name }) => name === 'Kinder')!.name = 'Kindergarten';
     expect(await resend('key').forgetUnsubscribed()).toBe(1);
-    expect(Object.keys(people)).toEqual(['ben@example.com']);
+    expect(people).toEqual({});
   });
   it('takes a parent who is also on another list off ours only', async () => {
     const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Parents', 'segments-Other'] } });
