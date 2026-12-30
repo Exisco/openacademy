@@ -1,6 +1,6 @@
 ---
 /**
- * Asks an adult to score Mulat, at the end of a lesson. The questions open in a window over the lesson, so nobody loses their place.
+ * Asks an adult about the lesson, at its end. The answer says who they are, and then the question about Mulat opens in a window over the lesson, so nobody loses their place.
  * Up to Grade 2 a parent reads along, so the card is large. From Grade 3 the child often reads alone, so it's smaller, and both say who they are for.
  * "Not now" puts it away for a week. It starts hidden, because the questions need a script too.
  */
@@ -13,19 +13,19 @@ const { large } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'Rate this lesson', later: 'Not now', close: 'Close',
-    parent: { who: 'Parents', ask: 'Did this lesson help your child?', rate: 'Rate as a parent' },
-    teacher: { who: 'Teachers', ask: 'Would you use this lesson in class?', rate: 'Rate as a teacher' },
+    title: 'How was this lesson?', later: 'Not now', close: 'Close', sorry: 'Thanks for telling us',
+    parent: { who: 'Parents', ask: 'Did this lesson help your child?', glad: "We're glad it helped!", yes: 'Yes, it did', no: 'Not really' },
+    teacher: { who: 'Teachers', ask: 'Would you use this lesson in class?', glad: 'Great to hear!', yes: 'Yes, I would', no: 'Not yet' },
   },
   fil: {
-    title: 'I-rate ang araling ito', later: 'Hindi muna', close: 'Isara',
-    parent: { who: 'Mga magulang', ask: 'Nakatulong ba ang araling ito sa anak mo?', rate: 'Mag-rate bilang magulang' },
-    teacher: { who: 'Mga guro', ask: 'Gagamitin mo ba ang araling ito sa klase?', rate: 'Mag-rate bilang guro' },
+    title: 'Kumusta ang araling ito?', later: 'Hindi muna', close: 'Isara', sorry: 'Salamat sa pagsabi',
+    parent: { who: 'Mga magulang', ask: 'Nakatulong ba ang araling ito sa anak mo?', glad: 'Masaya kaming nakatulong ito!', yes: 'Oo, nakatulong', no: 'Hindi masyado' },
+    teacher: { who: 'Mga guro', ask: 'Gagamitin mo ba ang araling ito sa klase?', glad: 'Magandang balita iyan!', yes: 'Oo, gagamitin ko', no: 'Hindi pa' },
   },
   ceb: {
-    title: 'Hatagi og score kining leksyon', later: 'Dili sa karon', close: 'Sirad-i',
-    parent: { who: 'Mga ginikanan', ask: 'Nakatabang ba kining leksyon sa imong anak?', rate: 'Paghatag og score isip ginikanan' },
-    teacher: { who: 'Mga magtutudlo', ask: 'Gamiton ba nimo kining leksyon sa klase?', rate: 'Paghatag og score isip magtutudlo' },
+    title: 'Kumusta kining leksyon?', later: 'Dili sa karon', close: 'Sirad-i', sorry: 'Salamat sa pagsulti',
+    parent: { who: 'Mga ginikanan', ask: 'Nakatabang ba kining leksyon sa imong anak?', glad: 'Nalipay mi nga nakatabang kini!', yes: 'Oo, nakatabang', no: 'Dili kaayo' },
+    teacher: { who: 'Mga magtutudlo', ask: 'Gamiton ba nimo kining leksyon sa klase?', glad: 'Maayong balita kana!', yes: 'Oo, gamiton nako', no: 'Dili pa' },
   },
 });
 ---
@@ -35,12 +35,15 @@ const words = say({
     <div class="ask-who">
       <p class="ask-name">{words[who].who}</p>
       <p class="ask-what">{words[who].ask}</p>
-      <a class:list={['btn', { 'btn-ghost': !large }]} href={to('/rate-mulat/')} data-who={who}>{words[who].rate}</a>
+      {/* Both answers look the same, so that the card doesn't push anyone to say yes. */}
+      <p class="ask-answers">
+        {(['yes', 'no'] as const).map((answer) => <a class:list={['btn', { 'btn-ghost': !large }]} href={to('/rate-mulat/')} data-who={who} data-answer={answer} data-reply={answer === 'yes' ? words[who].glad : words.sorry}>{words[who][answer]}</a>)}
+      </p>
     </div>
   ))}
 </section>
 <dialog class="rate-window no-print" lang={language} aria-labelledby="rate-window-title">
-  <div class="rate-top"><h2 id="rate-window-title">{words.title}</h2><button type="button" data-closes aria-label={words.close}><Icon name="x" /></button></div>
+  <div class="rate-top"><h2 id="rate-window-title"></h2><button type="button" data-closes aria-label={words.close}><Icon name="x" /></button></div>
   <div class="rate-body"><RateForm overLesson /></div>
 </dialog>
 <script>
@@ -67,6 +70,8 @@ const words = say({
       if (event.ctrlKey || event.metaKey || event.shiftKey || !rateWindow.showModal) return;
       event.preventDefault();
       rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${link.dataset.who}"]`)!.checked = true;
+      // The window answers what they said, and doesn't ask it again.
+      rateWindow.querySelector('h2')!.textContent = link.dataset.reply!;
       rateWindow.showModal();
     });
     // The lesson under it moves on with the arrow keys and closes with Escape. In here they choose a score and close the window.
@@ -88,7 +93,8 @@ const words = say({
   .ask-who { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-white); }
   .ask-name { font: 600 var(--text-ui)/1.4 var(--font-sans); color: var(--color-leaf-dark); }
   .ask-what { margin-bottom: 0.75rem; font: 600 1.0625rem/1.4 var(--font-display); color: var(--color-ink); }
-  .ask-who .btn { width: 100%; height: auto; min-height: 2.75rem; margin-top: auto; padding-block: 0.5rem; white-space: normal; }
+  .ask-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; margin-top: auto; }
+  .ask-who .btn { height: auto; min-height: 2.75rem; padding: 0.5rem; text-align: center; white-space: normal; }
   .large { padding: 1.5rem; background: var(--color-leaf-tint); }
   .large .ask-top img { width: 4rem; height: 4rem; }
   .large h2 { font-size: 1.5rem; }
