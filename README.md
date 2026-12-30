@@ -352,10 +352,10 @@ The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new 
 New addresses under `/api/` are RESTful, like `POST /api/ratings`:
 
 - The address names a thing, in the plural. It has no verb: `/api/ratings`, not `/api/rate` or `/api/ratings/send`.
-- The HTTP method says the action: `GET` reads, `POST` adds, `PUT` or `PATCH` changes and `DELETE` removes. A method that the address doesn't have gets 405.
+- The HTTP method says the action: `GET` reads, `POST` adds, `PUT` or `PATCH` changes and `DELETE` removes. A method that the address doesn't have gets 405, or 404 under `/api/teachers/`.
 - The status code says the result, such as 201 for added, 400 for a message we can't use, 401 or 403 for someone who may not, 404 for something that isn't there and 429 for too many tries.
 - What is sent and answered is JSON, or nothing.
-- What nobody may read has no `GET`. The totals have none, so the scores and exam results stay with us.
+- What nobody may read has no `GET`. The totals have no public one, so the scores and exam results stay with us. Approvers will read the lesson and exam totals in the teacher area.
 
 Addresses from before this rule keep their names: `/api/count`, `/api/exam` and those under `/api/teachers/`. Pages that people already have open still use them.
 
