@@ -15,15 +15,16 @@ const lessons = 'src/content/kindergarten';
 const voices = 'public/voice';
 const lines = new Map(readdirSync(lessons).flatMap((file) =>
   spokenLines(getPictureBook(file.replace('.yaml', '')).title.en, parse(readFileSync(join(lessons, file), 'utf8'))).map((line) => [voiceOf(line), line])));
-const here = readdirSync(voices).filter((file) => file.endsWith('.mp3')).map((file) => file.replace('.mp3', ''));
-const missing = [...lines].filter(([name]) => !here.includes(name));
-const unused = here.filter((name) => !lines.has(name));
+// The games keep their own folder in here. A half file from a run that stopped counts as unused.
+const here = readdirSync(voices).filter((file) => file !== 'games');
+const missing = [...lines].filter(([name]) => !here.includes(`${name}.mp3`));
+const unused = here.filter((file) => !lines.has(file.replace('.mp3', '')));
 
 if (process.argv.includes('--check')) {
   console.log(`${lines.size} lines, ${missing.length} without a recording, ${unused.length} recordings that no lesson uses`);
   process.exit(missing.length + unused.length ? 1 : 0);
 }
-for (const name of unused) rmSync(join(voices, `${name}.mp3`));
+for (const file of unused) rmSync(join(voices, file));
 if (missing.length) {
   const folder = process.argv[2];
   if (!folder) throw new Error('Say which folder has the voice, for example: npm run kindergarten-voice -- ~/kokoro');
