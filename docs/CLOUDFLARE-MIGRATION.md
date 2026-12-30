@@ -18,7 +18,7 @@ Browser
 
 ## What replaces what
 
-| Today | On Cloudflare |
+| Before | On Cloudflare |
 | --- | --- |
 | Firebase Hosting | Workers Static Assets |
 | Headers in `firebase.json` | `public/_headers` for pages, Worker code for `/api/*` |
@@ -103,7 +103,7 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 | `GET /api/teachers/counts/:kind` | Approver | `readCounts` |
 | `POST /api/count` | Anyone | `count` |
 
-`watchSession` gets live updates today. The new version asks for the session at page load and at each return to the page. The Worker still checks status on every write, so a paused teacher is blocked immediately.
+`watchSession` got live updates from Firebase. The new version asks for the session at page load and at each return to the page. The Worker still checks status on every write, so a paused teacher is blocked immediately.
 
 ## Security rules to keep
 
@@ -142,7 +142,7 @@ Also add these controls:
 - D1 can restore the database to any minute of the last 7 days, or 30 on the paid plan. It holds totals only, and the "What we count" page says that older copies exist.
 - Never log names, email addresses, codes or draft text.
 - Leave Cloudflare Web Analytics off.
-- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host.
+- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host. (Done.)
 
 ### What the privacy notice promises
 
@@ -215,7 +215,7 @@ If there is no live Firebase project, skip steps 1 to 3.
 6. Connect the GitHub repository to Workers Builds. Run the tests before each deployment.
 7. Give branch previews their own D1 database, so that tests never change live data.
 
-To undo the switch, point the domain back to Firebase. Changes made in D1 after the switch do not copy back. Keep Firebase unchanged for 30 days.
+If the new site fails, `npm run undo` brings back the version of the Worker before it. Only if a Firebase project was live, you can point the domain back to it instead. Changes made in D1 after the switch do not copy back. Keep that project unchanged for 30 days.
 
 ### Phase 5: remove Firebase
 
@@ -250,7 +250,7 @@ The owner holds the Cloudflare account and the domain. The owner can invite a de
 3. Point the domain to the Worker.
 4. Test a lesson, an exam, a login and an approval on the real domain.
 
-If the new site fails, point the domain back to Firebase. Changes made in D1 after the switch do not copy back.
+If the new site fails, undo it as at the end of Phase 4.
 
 ### After the switch
 

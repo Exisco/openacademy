@@ -15,6 +15,7 @@
     "check": "astro check",
     "test": "vitest run tests/*.test.ts",
     "test:site": "astro build && vitest run tests/site",
+    "test:rules": "echo Only for pull requests from before these tests moved to test:site",
     "test:browser": "playwright test",
     "test:undo": "node scripts/test-undo.mjs",
     "reviews": "node scripts/reviews.mjs",

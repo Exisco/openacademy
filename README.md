@@ -63,7 +63,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts` |
+| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts` and `src/api/exam.ts`, tested in `tests/site/count.test.ts` |
 | Design system and product documents | `docs/` |
 | How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Ideas for learning games | `docs/GAME-IDEAS.md` |
