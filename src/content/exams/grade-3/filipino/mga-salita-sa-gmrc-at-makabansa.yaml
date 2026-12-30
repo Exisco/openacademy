@@ -33,7 +33,7 @@ concepts:
         choices: ["pag-iipon ng maraming laruan", "pagkukuwento ng nakaraan", "pagdama at pagtulong sa pangangailangan ng iba"]
         answer: "pagdama at pagtulong sa pangangailangan ng iba"
         why: "May malasakit ang taong tumutulong sa nangangailangan."
-      - ask: "Nakita ni Bea na walang baon ang kaklase niya. Hinati niya ang tinapay niya. Aling salita ang **pinakabagay**?"
+      - ask: "Nakita ni Bea na walang baon ang kaklase niya. Hinati niya ang tinapay niya at ibinigay ang kalahati sa kaklase. Aling salita ang **pinakabagay**?"
         level: hard
         choices: ["malasakit", "pagtitipid", "sagisag"]
         answer: "malasakit"
@@ -100,7 +100,7 @@ concepts:
         choices: ["Kasaysayan ang ipinakita niya nang magsabi siya ng totoo.", "Kasaysayan ko ang maghugas ng pinggan gabi-gabi.", "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."]
         answer: "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."
         why: "Tungkol sa nakaraan ng bayan ang binasa."
-      - ask: "Alin ang **hindi** kabilang sa mga salita sa Makabansa? kultura, pamana, pagtitipid"
+      - ask: "Alin ang **hindi** kabilang sa mga salita sa Makabansa?"
         level: hard
         choices: ["pamana", "pagtitipid", "kultura"]
         answer: "pagtitipid"

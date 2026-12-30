@@ -14,7 +14,7 @@ Gagamit tayo ng mga salita tungkol sa sarili, pamilya, paaralan, komunidad, at k
 
 ## Prior knowledge
 
-Kaya mo nang basahin ang ilang maiikling salita. Tumingin sa paligid. Ano-ano ang alam mong pangalan ng mga bagay?
+Kaya mo nang basahin ang ilang maiikling salita. Tumingin sa paligid. Ano-ano ang nakikita mo? Sabihin ang pangalan ng mga ito.
 
 ## Explanation
 
@@ -145,7 +145,7 @@ Sagutin nang malakas.
 ## Self-check
 
 1. Pumili ng dalawa: sarili, pamilya, paaralan, komunidad o kapaligiran. Gumuhit ng isang tao o bagay para sa bawat isa.
-2. Ituro ang bawat guhit at sabihin ang salita. Magsabi rin ng isang salita para sa tatlong hindi mo iginuhit.
+2. Ituro ang bawat guhit at sabihin ang salita. May tatlong pangkat na hindi mo iginuhit. Magsabi rin ng tig-isang salita para sa bawat pangkat.
 3. Pumili ng dalawang salita. Gamitin ang bawat isa sa pangungusap.
 
 ## Answer key
@@ -170,6 +170,6 @@ Hindi kailangang mabasa ng bata ang lahat ng salita. Basahin mo ang mga ito, at 
 
 Iba-iba ang pamilya. Kung lola, tiya o ibang tao ang nag-aalaga sa bata, iyon ang gamiting salita. Kung iba ang wika ninyo sa bahay, sabihin din ang salita sa wikang iyon.
 
-Kapag naglalakad kayo, maglaro ng "Ano ang nakikita ko?" Sabihin mo ang isang bagay, at sasabihin ng bata kung sa paaralan, komunidad o kapaligiran ito. Magkasama kayong lumabas, lalo na malapit sa kalsada o ilog.
+Kapag naglalakad kayo, maglaro ng "Ano ang nakikita ko?" Sabihin mo ang isang bagay, at sasabihin ng bata kung sa paaralan, komunidad o kapaligiran ito. Magkasama kayong lumabas, lalo na kung malapit sa kalsada o ilog.
 
 Kathang-isip sina Nena, Nene at Tino.

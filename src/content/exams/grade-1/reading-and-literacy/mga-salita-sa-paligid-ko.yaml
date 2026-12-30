@@ -48,7 +48,7 @@ concepts:
         choices: ["sa langit", "sa katawan", "sa komunidad"]
         answer: "sa komunidad"
         why: "Mga tao at lugar ito sa ating barangay."
-      - ask: "Saan tungkol sa pamilya ang **lahat** ng salita?"
+      - ask: "Aling pangkat ang may mga salitang **lahat** ay tungkol sa pamilya?"
         level: hard
         choices: ["tatay, lolo, ate", "tatay, lapis, ate", "lolo, puno, kuya"]
         answer: "tatay, lolo, ate"

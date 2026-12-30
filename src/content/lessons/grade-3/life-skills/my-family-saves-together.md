@@ -54,10 +54,10 @@ After three months, the electric bill is lower. The family uses the money in the
 | **Money** | Make a list before you buy. Put a little in a jar when you can |
 | **Water** | Close the faucet. Use a cup when you brush your teeth |
 | **Electricity** | Turn off lights and fans when no one needs them |
-| **Food** | Take just enough. Ask a grown-up to keep what is left in the refrigerator |
+| **Food** | Take just enough. Ask a grown-up to put what is left in the refrigerator. No refrigerator? Plan just enough food for one meal |
 | **Things** | Mend, reuse and take good care of them |
 
-**Stay safe.** Dry your hands before you touch a switch. Never touch a wire or a broken plug.
+**Stay safe.** Dry your hands before you touch a switch. Never touch a wire or a broken plug. Tell a grown-up right away.
 
 **How does a habit grow stronger?**
 
@@ -98,7 +98,7 @@ They **reuse** them, so they don't need to buy a new pad yet.
 
 They can put all of it, or a part of it, in the jar. They decide **together**.
 
-Even a small amount helps when they do it again and again.
+Even a small amount helps when they do it again and again. Later, a neighbor is sick. The family uses a part of the savings to bring her some food. Saving helped them **care for someone**.
 
 ### Example 4
 

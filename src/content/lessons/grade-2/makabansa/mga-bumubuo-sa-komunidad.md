@@ -14,7 +14,7 @@ Makikilala natin ang mga bumubuo sa ating komunidad: ang mga tao at ang mga inst
 
 ## Prior knowledge
 
-Alam mo na kung nasaan ang komunidad mo at ano ang hitsura nito. Sino-sino ang nakikilala mo roon?
+Alam mo na kung nasaan ang komunidad mo at kung ano ang hitsura nito. Sino-sino ang nakikilala mo roon?
 
 ## Explanation
 
@@ -46,12 +46,12 @@ Ang **institusyon** ay samahan ng mga taong nagtutulungan para sa isang mahalaga
 | **Paaralan** | tumutulong sa atin na matuto |
 | **Barangay** | namumuno at tumutulong na maging maayos at ligtas ang lugar |
 | **Health center** | tumutulong na maging malusog ang mga tao |
-| **Pamilihan** | dito bumibili at nagtitinda ng mga kailangan |
+| **Pamilihan**, tulad ng palengke | dito bumibili at nagtitinda ng mga kailangan |
 | **Pook-sambahan** | dito nagdarasal ang mga tao, tulad ng simbahan at moske |
 
 **Kailangan natin ang isa't isa**
 
-Kung walang magsasaka, walang ititinda sa palengke. Kung walang guro, sino ang magtuturo? Mahalaga ang ambag ng bawat isa.
+Kung walang magsasaka, walang ititindang bigas at gulay sa palengke. Kung walang guro, sino ang magtuturo? Mahalaga ang ambag ng bawat isa.
 
 May komunidad na walang sariling palengke o health center. Pumupunta ang mga tao sa kalapit na lugar.
 
@@ -120,7 +120,7 @@ Sino ang nakatira sa mga bahay? Sino ang nagtatrabaho sa mga gusali?
 ## Self-check
 
 1. Ano ang dalawang bumubuo sa komunidad?
-2. Gumuhit ng mapa o larawan ng komunidad mo. Ilagay ang pamilya mo, dalawang institusyon at dalawang taong tumutulong.
+2. Gumuhit ng mapa o larawan ng komunidad mo. Ilagay ang pamilya mo, dalawa pang institusyon at dalawang taong tumutulong.
 3. Ikuwento ang guhit mo. Sabihin kung bakit mahalaga ang bawat isa.
 
 ## Answer key
@@ -136,7 +136,7 @@ Sino ang nakatira sa mga bahay? Sino ang nagtatrabaho sa mga gusali?
 **Kaya mo na ba?**
 
 1. Mga tao at mga institusyon
-2. Tama kung may pamilya, dalawang institusyon at dalawang tao.
+2. Tama kung may pamilya, dalawa pang institusyon at dalawang tao.
 3. Tama kung nasabi ang ginagawa ng bawat isa.
 
 ## Note for the parent or facilitator

@@ -18,7 +18,7 @@ Area is the space that a flat shape covers. You know the rules: length × width 
 
 ## Explanation
 
-You can do this lesson in two days: square centimeters first, and square meters on the second day.
+You can do this lesson in two days, about 30 minutes each day: square centimeters first, and square meters on the second day.
 
 Liza counts tiles on her floor and gets 24. Marco counts tiles on a floor of the same size and gets 96. How can that be? Their tiles are not the same size! To compare, people everywhere use squares of the **same size**.
 
@@ -141,7 +141,7 @@ The area is **54 sq. cm**.
 ## Practice
 
 1. Draw a rectangle that is 5 cm long and 3 cm wide. Mark the centimeters and draw the squares. What is its area?
-2. Measure the length and width of a small box or card, to the nearest cm. Find its area.
+2. Measure the length and width of a card or the top of a small box, to the nearest cm. Find the area of the card or the top.
 3. A square handkerchief has sides 10 cm long. What is its area?
 4. A classroom is 9 m long and 7 m wide. What is its area?
 5. Write **sq. cm** or **sq. m** for each: a stamp, a basketball court, a page of a book, the floor of a house.

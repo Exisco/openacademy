@@ -38,11 +38,11 @@ concepts:
         choices: ["Mawawala ang lahat ng gulay sa bukid.", "Kaunti ang isdang mabibili.", "Dadami ang isdang mabibili."]
         answer: "Kaunti ang isdang mabibili."
         why: "Galing sa mangingisda ang isda sa palengke."
-      - ask: "Aling gawain ang ambag ng isang **bata** sa komunidad?"
+      - ask: "May bagong kaklase si Ana na wala pang kakilala. Ano ang maitutulong ni Ana bilang bahagi ng komunidad?"
         level: hard
-        choices: ["Itinatapon niya ang basura sa tamang lalagyan.", "Nagbabakuna siya ng mga sanggol.", "Nagmamaneho siya ng jeep."]
-        answer: "Itinatapon niya ang basura sa tamang lalagyan."
-        why: "Kaya ito ng bata, at nakatutulong ito sa lahat."
+        choices: ["Batiin siya at samahang maglaro.", "Sabihin sa iba na huwag siyang kausapin.", "Hintaying may ibang bumati sa kaniya."]
+        answer: "Batiin siya at samahang maglaro."
+        why: "Kaya rin ng mga bata na tumulong sa kapuwa."
       - ask: "Nagdala si Mang Tino ng gulay mula sa bukid. Ibinenta ito ni Aling Nita. Niluto ito ni Lola. Ilang tao ang tumulong bago ka nakakain?"
         level: hard
         choices: ["1", "2", "3"]

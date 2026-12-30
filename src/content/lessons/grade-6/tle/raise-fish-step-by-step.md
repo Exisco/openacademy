@@ -33,7 +33,7 @@ In **natural fish raising**, fish live in a pond and eat natural food that grows
 | **5. Feed them** | Gives feed in the morning and in the afternoon. Checks if the fish finish it |
 | **6. Take care of the pond** | Checks the fish, water, screen and dikes every day. Writes down what he sees |
 
-**Lime** is a white powder made from limestone. It makes soil and water less sour, or *acidic*. An adult adds it only if a test shows that the pond needs it.
+**Lime** is a white powder made from limestone. It makes soil and water less sour, or *acidic*. If a test shows that the pond needs it, a trained adult adds it in Step 1, after the bottom dries and before the pond is filled.
 
 **Let the fish get used to the water**
 

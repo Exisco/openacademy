@@ -95,11 +95,11 @@ concepts:
         choices: ["Masyado itong mahaba.", "Ginamit niya ang sariling salita.", "May idinagdag siyang hindi nangyari."]
         answer: "May idinagdag siyang hindi nangyari."
         why: "Humiga lang si Juan. Hindi siya umakyat."
-      - ask: "Alin ang pinakamabuting salaysay ng **gitna** ng kuwento?"
+      - ask: "Alin ang pinakamabuting salaysay ng **ginawa** ni Juan noong unang araw?"
         level: hard
         choices: ["Napuno ni Juan ang basket niya kinabukasan.", "Humiga si Juan at hinintay ang bayabas, pero wala siyang nakain.", "Tinawag ni Nanay si Juan."]
         answer: "Humiga si Juan at hinintay ang bayabas, pero wala siyang nakain."
-        why: "Nasa simula ang utos ni Nanay, at nasa wakas ang punong basket."
+        why: "Humiga lang siya at naghintay noong unang araw. Kinabukasan pa napuno ang basket niya."
       - ask: "\"Napayuko si Juan.\" Alin ang mabuting salaysay nito sa ibang salita, ayon sa nangyari?"
         level: hard
         choices: ["Nahiya si Juan, dahil wala siyang dalang bayabas.", "Inantok si Juan sa ilalim ng puno.", "Natuwa si Juan, dahil marami siyang dala."]

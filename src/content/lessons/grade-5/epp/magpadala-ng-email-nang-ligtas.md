@@ -50,7 +50,7 @@ Ang **email address** ay may tatlong bahagi: pangalan ng gumagamit, ang simbolon
 **Limang hakbang**
 
 1. **Magpaalam.** Gamitin ang account ng magulang, o ang account na siya ang nagbabantay.
-2. **Isulat** ang address, paksa at mensahe. Maging magalang. HUWAG ISULAT NANG GANITO, dahil parang sumisigaw.
+2. **Isulat** ang address, paksa at mensahe. Maging magalang. Huwag gumamit ng puro malalaking titik, GAYA NITO, dahil parang sumisigaw ka.
 3. **Suriin.** Tama ba ang address? Malinaw ba? Tamang file ba ang nakakabit?
 4. **Ipabasa** sa nakatatanda.
 5. **Ipadala.** Pindutin ang Send. Mag-isip muna, dahil mahirap nang bawiin ang naipadala na.
@@ -60,6 +60,7 @@ Ang **email address** ay may tatlong bahagi: pangalan ng gumagamit, ang simbolon
 - Huwag ibigay ang **password** kahit kanino, maliban sa magulang o tagapag-alaga.
 - Huwag ibigay ang tirahan, numero ng telepono o larawan mo sa hindi mo kilala.
 - Huwag buksan ang **link o attachment** mula sa hindi mo kilala. Baka may virus ito, o baka nakawin nito ang impormasyon mo.
+- Mag-ingat din kahit pangalan ng **kakilala** mo ang nakasulat, dahil puwedeng may nagpapanggap lang. Kung kakaiba ang email, magpatulong sa nakatatanda na tanungin ang totoong tao.
 - Mag-ingat sa **phishing**. Ito ay pekeng mensahe na nanloloko para makuha ang password o pera mo. Madalas itong nagmamadali: "Ngayon na! Kung hindi, mawawala ang account mo!"
 - Mag-**log out** pagkatapos, lalo na kung hiniram lang ang computer.
 - Kung may email na nakatatakot o kakaiba, **huwag sumagot. Ipakita ito agad sa nakatatanda.** Hindi mo ito kasalanan.

@@ -132,11 +132,11 @@ concepts:
         choices: ["dog", "dot", "dig"]
         answer: "dog"
         why: "A dog barks."
-      - ask: "Which word fits? \"We ride a ___ to school.\""
+      - ask: "Which word fits? \"Many people ride in a ___.\""
         level: easy
         choices: ["bus", "bug", "bun"]
         answer: "bus"
-        why: "A bus takes us to school."
+        why: "A bus can carry many people."
       - ask: "Which word fits? \"I have a ___. It is a cat, and I feed it every day.\""
         level: hard
         choices: ["pit", "pet", "pot"]

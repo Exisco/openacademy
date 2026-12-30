@@ -32,7 +32,7 @@ concepts:
         level: easy
         choices: ["ko", "si", "ang"]
         answer: "ang"
-        why: "Ang ang nasa harap ng ngalan ng hayop, tulad ng aso."
+        why: "Ginagamit ang salitang \"ang\" sa harap ng ngalan ng hayop, tulad ng aso."
       - ask: "Dalawa ang payong, pula at asul. Kay Ana ang pula. Ano ang sasabihin ni Ana?"
         level: hard
         choices: ["Sa akin ang pula.", "Ko ang pula.", "Sa ako ang pula."]
@@ -90,7 +90,7 @@ concepts:
         choices: ["pula", "dilaw", "asul"]
         answer: "asul"
         why: "Paborito ang pinakagusto, at iyon ay asul."
-      - ask: "Anim na taon si Bea ngayon. Bukas ang kaarawan niya. Ilang taon na siya bukas?"
+      - ask: "Anim na taong gulang si Bea ngayon. Bukas ang kaarawan niya. Ilang taon na siya bukas?"
         level: hard
         choices: ["lima", "anim", "pito"]
         answer: "pito"

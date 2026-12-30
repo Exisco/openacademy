@@ -109,4 +109,4 @@ concepts:
         level: hard
         choices: ["thread", "weave", "loom"]
         answer: "thread"
-        why: "The three words are about weaving. Thread is what has a color and becomes cloth."
+        why: "All three words are about weaving. The weaver chooses colors of thread to make the blanket."

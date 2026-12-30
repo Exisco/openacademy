@@ -93,6 +93,8 @@ The middle sound is **/i/**. It is the vowel.
 
 **Change the last sound.** Read **cup**. Change /p/ to /t/.
 
+In **cup**, the letter **c** makes the sound /k/.
+
 /k/ /u/ /t/ ... **cut**!
 
 The first two sounds stay the same.

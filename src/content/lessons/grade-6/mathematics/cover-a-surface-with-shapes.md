@@ -26,7 +26,7 @@ Kuya Nilo makes trays with tiled tops. He has square tiles, rectangle tiles and 
 2. From another sheet, cut 4 squares with 4 cm sides. These are your tiles.
 3. Start in one corner of the tray. Trace a square. **Slide** it until its side touches the last one, and trace again. Finish the row, then start the next row.
 4. Put two square tiles side by side. A rectangle tile is as big as both: 8 cm long and 4 cm wide. Cut one, and trace a few on the tray.
-5. Cut one square from corner to corner. You have two triangles. Put them back together. One is a **half turn** of the other.
+5. Cut one square from corner to corner. You have two triangles. Put them back together. One is a **half turn** of the other. Trace one triangle on another sheet, give it a half turn, and trace it again beside the first. Go on until you finish one row.
 
 ### 2. Draw it
 

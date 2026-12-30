@@ -94,7 +94,7 @@ concepts:
         level: hard
         choices: ["In this test, fewer folds held more caps", "The folds made no difference", "In this test, more folds held more caps"]
         answer: "In this test, more folds held more caps"
-        why: "The number of caps goes up from 2 to 7 to 14 as the folds go up."
+        why: "The number of caps goes up from 2 to 7 to 14 as the number of folds goes up."
       - ask: "Leo tests the same folded bridge three times. It holds 9, 10 and 9 caps. What can he say?"
         level: hard
         choices: ["The bridge gets much stronger each time", "It holds exactly 20 caps", "It holds about 9 caps"]

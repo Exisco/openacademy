@@ -45,7 +45,9 @@ Take a new sheet of the same paper. Fold it back and forth, like a fan. Lay it a
 
 Keep the rest the same: the same kind of paper, the same space between the books, the same caps, and the same place in the middle.
 
-**Why change only one thing?** If you change the folds *and* move the books, you can't tell which one made the difference.
+**Why change only one thing?** If you change the folds *and* move the books, you can't tell which one made the difference. When you change only one thing and keep the rest the same, it is a **fair test**.
+
+**Why test again?** Test each bridge two or three times. The numbers may be a little different, such as 6, 7 and 6. Then you can say, "It holds about 6 caps."
 
 **5. Look and record**
 
@@ -58,7 +60,7 @@ What did you find? A folded sheet usually holds many more caps. The folds stand 
 
 **6. Ask again**
 
-A good answer gives you a new question. *What if the folds are smaller? What if I roll the paper into tubes?* Choose one, and try it.
+A good answer gives you a new question. *What if the folds are smaller? What if I roll the paper into tubes?* Choose one. You will try it in Practice.
 
 A bridge that falls isn't a failure. It tells you what to change next.
 

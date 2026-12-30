@@ -146,8 +146,8 @@ Choose the right word: **coast, crop, weave, tradition, product**.
 
 Start with your own place. Ask, "What do people here grow, make or celebrate?" If your child knows the word in Filipino or in your home language, say that word first, then the English one.
 
-Make a small word book. Write one word on each page, draw it, and add a sentence. Five words in a day are enough.
+Make a small word book. Write one word on each page, draw it, and add a sentence. Five words a day is enough.
 
-*T'nalak* is woven by T'boli women from abaca, and its patterns are part of their culture. Talk about it and about every community's work with respect. People in these groups live today, not only long ago.
+*T'nalak* is woven by T'boli women from abaca, and its patterns are part of their culture. Talk about it and about every community's work with respect. These communities are still here today. They are not only part of the past.
 
 Aya, Danilo, Fatima and Paolo are made up.

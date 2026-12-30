@@ -60,16 +60,16 @@ screens:
     en:
       - "Let’s stack and guess!"
       - Put one thing on top of another.
-      - Stop. Will the next one fall?
+      - Stop. Will it all fall if we add one more?
       - Say your guess. Then try it!
     fil:
-      - Magpatong tayo at manghula!
+      - Magpatong tayo at hulaan ang susunod!
       - Magpatong ng isang bagay sa isa pa.
       - Tigil muna. Matutumba na kaya kung magdadagdag pa tayo ng isa?
       - Sabihin ang hula mo. Pagkatapos, subukan!
     tip:
       en: Put the screen down. Use light things that don’t break, such as plastic cups, and stack them on the floor. Take turns, and ask for the guess and the reason each time.
-      fil: Ibaba ang screen. Gumamit ng magagaan na bagay na hindi nababasag, tulad ng plastik na baso, at magpatong sa sahig. Maghalinhinan, at itanong ang hula at ang dahilan bawat pagkakataon.
+      fil: Ibaba ang screen. Gumamit ng magagaan na bagay na hindi nababasag, tulad ng plastik na baso, at magpatong sa sahig. Maghalinhinan, at sa bawat patong, itanong ang hula at ang dahilan.
   - kind: look
     scene: "home: child-looking 30, pot-wilted 66 big"
     en:
@@ -103,7 +103,7 @@ screens:
       - Now you give me a clue.
     fil:
       - Hulaan mo naman ang gagawin ko!
-      - Ibinaluktot ko ang mga tuhod ko. Ano ang susunod?
+      - Ibinabaluktot ko ang mga tuhod ko. Ano kaya ang susunod?
       - Talon!
       - Ikaw naman ang magbigay ng palatandaan.
     tip:
