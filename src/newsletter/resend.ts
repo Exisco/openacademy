@@ -116,15 +116,15 @@ export function resend(key: string) {
     },
     /**
      * Forgets every parent who stopped all emails, at once or by taking the tick off each grade. One without a grade
-     * stays while they still get another topic, and only leaves our list if they are on another one. Returns how many it deleted,
-     * how many only left our list, and how many unsubscribed but don't show whether they were a parent.
+     * stays while they still get another topic or are on another list, so that we know they were a parent once they stop that too.
+     * Returns how many it deleted, and how many unsubscribed but don't show whether they were a parent.
      */
     async forgetUnsubscribed() {
       const { segment, topics } = await this.places();
       // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
       const ours = new Set(topics.filter(({ name, description }) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '')).map(({ id }) => id));
       const topicsOf = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
-      const count = { deleted: 0, offOurList: 0, unclear: 0 };
+      const count = { deleted: 0, unclear: 0 };
       // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
         if (!unsubscribed) continue;
@@ -149,27 +149,11 @@ export function resend(key: string) {
         if ((await topicsOf(id)).length) continue;
         const lists = await listsOf(id);
         // Nobody else is touched, whatever the list above held.
-        if (!lists.includes(segment)) continue;
+        if (lists.length !== 1 || lists[0] !== segment) continue;
         // Asked again, because the parent may have chosen a grade since.
         if ((await topicsOf(id)).length) continue;
-        // Someone who is also on another list only leaves ours.
-        const elsewhere = lists.length > 1;
-        await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
-        // `subscribe` may have chosen a grade and still seen our segment just before it went. If Resend can't tell, they go back too, and the next run looks again.
-        if (elsewhere && await topicsOf(id).then((chosen) => chosen.length > 0, () => true)) {
-          // Tried a few times, because no later run would find them.
-          for (let turn = 1; ; turn++) {
-            try {
-              await ask('POST', `contacts/${id}/segments/${segment}`);
-              break;
-            } catch (error) {
-              if (turn === 5) throw error;
-              await wait(turn);
-            }
-          }
-          continue;
-        }
-        count[elsewhere ? 'offOurList' : 'deleted']++;
+        await ask('DELETE', `contacts/${id}`);
+        count.deleted++;
       }
       return count;
     },

@@ -60,8 +60,8 @@ async function daily(service) {
 }
 
 async function forget(service) {
-  const { deleted, offOurList, unclear } = await service.forgetUnsubscribed();
-  console.log(`Deleted ${deleted} who unsubscribed or had nothing chosen. Took ${offOurList} only off our list, because they are on another list too.`);
+  const { deleted, unclear } = await service.forgetUnsubscribed();
+  console.log(`Deleted ${deleted} who unsubscribed or had nothing chosen.`);
   if (unclear) console.warn(`Kept ${unclear} who unsubscribed and have no segment and no grade. Delete those who were parents: see docs/MAINTAINING.md.`);
 }
 
