@@ -33,12 +33,12 @@ concepts:
         choices: ["tainga", "bunso", "palengke"]
         answer: "palengke"
         why: "Sa palengke tayo bumibili ng isda at gulay."
-      - ask: "Alin ang **hindi** kabilang sa iba? guro, kaklase, ulap"
+      - ask: "Alin ang **hindi** kasama sa pangkat? guro, kaklase, ulap"
         level: hard
         choices: ["ulap", "kaklase", "guro"]
         answer: "ulap"
         why: "Mga tao sa paaralan ang guro at kaklase. Nasa langit ang ulap."
-      - ask: "Alin ang **hindi** kabilang sa iba? ate, ilog, bunso"
+      - ask: "Alin ang **hindi** kasama sa pangkat? ate, ilog, bunso"
         level: hard
         choices: ["bunso", "ilog", "ate"]
         answer: "ilog"
@@ -48,11 +48,11 @@ concepts:
         choices: ["sa langit", "sa katawan", "sa komunidad"]
         answer: "sa komunidad"
         why: "Mga tao at lugar ito sa ating barangay."
-      - ask: "Aling tatlong salita ang **lahat** ay tungkol sa pamilya?"
+      - ask: "Saan tungkol sa pamilya ang **lahat** ng salita?"
         level: hard
         choices: ["tatay, lolo, ate", "tatay, lapis, ate", "lolo, puno, kuya"]
         answer: "tatay, lolo, ate"
-        why: "Kasapi ng pamilya sina tatay, lolo at ate."
+        why: "Kasapi ng pamilya ang tatay, lolo at ate."
       - ask: "Aling pares ang parehong tungkol sa kapaligiran?"
         level: hard
         choices: ["mata at ilog", "puno at ilog", "puno at guro"]
@@ -110,7 +110,7 @@ concepts:
         choices: ["sa health center", "sa palengke", "sa tindahan"]
         answer: "sa health center"
         why: "Sa health center may nars o doktor na tumitingin sa maysakit."
-      - ask: "Aling pangungusap ang tama ang gamit ng salita?"
+      - ask: "Sa aling pangungusap tama ang gamit ng salita?"
         level: hard
         choices: ["Umaagos ang tubig sa lapis.", "Umaagos ang tubig sa ilog.", "Umaagos ang tubig sa pisara."]
         answer: "Umaagos ang tubig sa ilog."

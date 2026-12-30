@@ -1,7 +1,7 @@
 ---
 plan: cover-a-surface-with-shapes
 minutes: 30
-materials: "Two sheets of scrap paper, scissors, ruler, pencil and crayons"
+materials: "Five or six sheets of scrap paper, scissors, ruler, pencil and crayons"
 author: mulat
 aiUse: drafted
 review:
@@ -23,7 +23,7 @@ Kuya Nilo makes trays with tiled tops. He has square tiles, rectangle tiles and 
 ### 1. Do it
 
 1. On scrap paper, draw a tray that is 24 cm long and 16 cm wide.
-2. From the other sheet, cut 4 squares with 4 cm sides. These are your tiles.
+2. From another sheet, cut 4 squares with 4 cm sides. These are your tiles.
 3. Start in one corner of the tray. Trace a square. **Slide** it until its side touches the last one, and trace again. Finish the row, then start the next row.
 4. Put two square tiles side by side. A rectangle tile is as big as both: 8 cm long and 4 cm wide. Cut one, and trace a few on the tray.
 5. Cut one square from corner to corner. You have two triangles. Put them back together. One is a **half turn** of the other.
@@ -38,7 +38,7 @@ tiles 4 6
 
 Draw it on paper. Then try these changes:
 
-- **Rectangles:** erase the line between every two squares.
+- **Rectangles:** in each row, group the squares in pairs. Erase only the line inside each pair. You get 3 rectangles in each row.
 - **Bricks:** move every second row by half a brick. Each end of that row then needs half a brick.
 - **Triangles:** draw a line from corner to corner in every square.
 - **A mix:** draw the slanted line in only some of the squares. Color your pattern.

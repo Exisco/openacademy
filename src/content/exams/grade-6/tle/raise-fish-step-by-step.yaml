@@ -38,21 +38,21 @@ concepts:
         choices: ["dry the bottom, fill the pond, stock the fish, feed the fish", "stock the fish, dry the bottom, feed the fish, fill the pond", "fill the pond, stock the fish, dry the bottom, feed the fish"]
         answer: "dry the bottom, fill the pond, stock the fish, feed the fish"
         why: "The bottom dries while the pond is empty. Fish go in only after the pond is filled."
-      - ask: "A bag of fingerlings has floated on the pond for 15 minutes. What is the next step?"
+      - ask: "Berto floats a bag of fingerlings on the pond for 15 minutes. He opens it and tips out all the fish at once. What did he forget to do?"
         level: hard
-        choices: ["Pour all the fish out quickly", "Open the bag and add a little pond water", "Take the bag back to the house"]
-        answer: "Open the bag and add a little pond water"
-        why: "The fish get used to the new water slowly."
+        choices: ["Put feed in the bag", "Add pond water to the bag, a little at a time", "Shake the bag to wake up the fish"]
+        answer: "Add pond water to the bag, a little at a time"
+        why: "The fish need time to get used to the new water before they swim out."
       - ask: "Tilapia leave feed at the bottom every day. What should the fish raiser do?"
         level: hard
         choices: ["Give more feed", "Add more fish to finish it", "Give less feed and check the fish"]
         answer: "Give less feed and check the fish"
         why: "Leftover feed rots and makes the water dirty."
-      - ask: "Before sunrise, many fish gasp at the surface. What should the fish raiser do?"
+      - ask: "In Pond A, the fish swim deep and eat fast. In Pond B, the fish gasp before sunrise and leave their feed. What should the fish raiser do?"
         level: hard
-        choices: ["Stop the feed and fertilizer, and let in clean water", "Give twice as much feed", "Add more fertilizer"]
-        answer: "Stop the feed and fertilizer, and let in clean water"
-        why: "Gasping can mean that oxygen is low. More feed or fertilizer would make it worse."
+        choices: ["Stop the feed in Pond B, and let in clean water there", "Add fertilizer to Pond B", "Stop the feed in Pond A, and let in clean water there"]
+        answer: "Stop the feed in Pond B, and let in clean water there"
+        why: "Gasping can mean that oxygen is low. More feed or fertilizer would make it worse. Pond A shows no sign of danger."
       - ask: "Wild fish were found in a pond that was just filled. Which two steps were most likely skipped or done badly?"
         level: hard
         choices: ["feeding and writing records", "draining the pond and screening the inlet", "floating the bag and tipping it"]
@@ -142,11 +142,11 @@ concepts:
         choices: ["300", "600", "70"]
         answer: "600"
         why: "20 × 15 = 300 square meters. 300 × 2 = 600."
-      - ask: "All the fish weigh 40 kg. The feed is 5% of their weight. How much feed is needed for one day?"
+      - ask: "There are 200 tilapia. Each weighs 200 g. The feed is 5% of their weight. How much feed is needed for one day?"
         level: hard
-        choices: ["2 kg", "20 kg", "8 kg"]
+        choices: ["2 kg", "20 kg", "40 kg"]
         answer: "2 kg"
-        why: "5% of 40 kg is 2 kg."
+        why: "200 fish of 200 g weigh 40 kg. 5% of 40 kg is 2 kg."
       - ask: "A pond is 120 square meters. It has 480 fish. The plan was 2 fish for each square meter. How many fish are too many?"
         level: hard
         choices: ["360", "240", "4"]

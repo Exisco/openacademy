@@ -42,7 +42,7 @@ concepts:
         level: hard
         choices: ["They turn off the fan and let the faucet drip", "They close the faucet and leave the fan on", "They close the faucet and turn off the fan when they go out"]
         answer: "They close the faucet and turn off the fan when they go out"
-        why: "The first family does one thing for water and one for electricity."
+        why: "Closing the faucet saves water, and turning off the fan saves electricity. This family does both."
       - ask: "Marco wants to help his family save, but he has no money. What can he do?"
         level: hard
         choices: ["Nothing, because only money can be saved", "Take coins from his sister's jar", "Take care of his things and turn off lights that no one needs"]
@@ -55,9 +55,9 @@ concepts:
         why: "One small habit is easier to keep, and kind reminders help."
       - ask: "Which plan is thrifty **and** safe?"
         level: hard
-        choices: ["Eat the leftover rice even if it smells sour", "Keep the leftover rice covered in a cool place, and check it before eating", "Leave the rice open on the table all night"]
-        answer: "Keep the leftover rice covered in a cool place, and check it before eating"
-        why: "Don't waste food, but never eat food that has gone bad."
+        choices: ["Eat the leftover rice even if it smells sour", "Ask a grown-up to put the leftover rice in a covered container in the refrigerator soon after the meal", "Leave the rice open on the table all night"]
+        answer: "Ask a grown-up to put the leftover rice in a covered container in the refrigerator soon after the meal"
+        why: "Cold keeps the rice safe for longer. Food left out too long can make you sick, even if it smells fine."
   - name: "Why it matters"
     questions:
       - ask: "Why do families save some money when they can?"
@@ -90,16 +90,16 @@ concepts:
         choices: ["She will know the price of everything", "She will know how to plan and manage more money", "She will never have to work"]
         answer: "She will know how to plan and manage more money"
         why: "Planning a little money now is practice for managing more."
-      - ask: "Rico has saved 50 pesos for a toy. His family needs help to buy rice, and his mother asks him what he thinks. Which answer shows **both** saving and caring?"
+      - ask: "Rico has saved 50 pesos for a toy. His classmate lost her pencil and has nothing to write with. Which answer shows **both** saving and caring?"
         level: hard
-        choices: ["\"Let's use it for rice. I can save for the toy again.\"", "\"I will hide my money, so no one can ask.\"", "\"I will spend it all now on candy.\""]
-        answer: "\"Let's use it for rice. I can save for the toy again.\""
-        why: "His savings helped the family, and he plans to save again."
-      - ask: "\"I skip lunch every day to save money,\" says Paolo. Why is this **not** a good habit?"
+        choices: ["\"I will use a little to buy her a pencil, and keep saving the rest.\"", "\"I will hide my money, so no one can ask.\"", "\"I will spend all of it now on candy.\""]
+        answer: "\"I will use a little to buy her a pencil, and keep saving the rest.\""
+        why: "He helps his classmate, and he still saves for later."
+      - ask: "Paolo feels sick, but he hides it so that his family can save money. Why is this **not** a good way to save?"
         level: hard
-        choices: ["Saving money is always bad", "Lunch is always free", "His body needs food to grow and learn"]
-        answer: "His body needs food to grow and learn"
-        why: "We save after our needs are met."
+        choices: ["Only grown-ups get sick", "Saving money is always bad", "His health is a need, so his family should know"]
+        answer: "His health is a need, so his family should know"
+        why: "We never save by going without the care that we need."
       - ask: "Two families have the same money. The first plans together and saves a little. The second buys without a plan. A strong storm comes. Which family is more likely to be ready?"
         level: hard
         choices: ["Both are ready in the same way", "the first family, because it has some savings", "the second family, because it has no plan"]

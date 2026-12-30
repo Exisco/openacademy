@@ -48,11 +48,11 @@ concepts:
         choices: ["He should add 9 and 5", "The unit should be sq. m", "The unit should be sq. cm"]
         answer: "The unit should be sq. cm"
         why: "9 × 5 = 45 is right. Area is measured in squares, so the answer is 45 sq. cm."
-      - ask: "Which covers more space?"
+      - ask: "Which covers more space: 2 sq. m or 100 sq. cm?"
         level: hard
-        choices: ["They are the same", "2 sq. cm", "2 sq. m"]
+        choices: ["They are the same", "100 sq. cm", "2 sq. m"]
         answer: "2 sq. m"
-        why: "The number is the same, but a square meter is much bigger than a square centimeter."
+        why: "100 is a bigger number, but a square centimeter is only as big as a fingernail. A 100 sq. cm paper is just 10 cm by 10 cm."
       - ask: "Which list has **only** things that we measure in sq. m?"
         level: hard
         choices: ["a garden, a road, a classroom floor", "a stamp, a coin, a leaf", "a card, a road, a photo"]

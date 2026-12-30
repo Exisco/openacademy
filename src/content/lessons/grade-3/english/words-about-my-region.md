@@ -46,7 +46,7 @@ Some words help us talk about one kind of work or subject.
 | --- | --- |
 | **Farming** | **crop**: plants that farmers grow, such as rice; **harvest**: to gather crops when they are ready |
 | **Fishing** | **net**: used to catch fish; **catch**: all the fish caught in one trip |
-| **Weaving** | **thread**: thin string; **loom**: a tool that holds the threads; **weave**: to cross threads over and under to make cloth |
+| **Weaving** | **thread**: thin string; **loom**: a tool that holds the threads; **weave**: to cross threads over and under to make cloth; **pattern**: lines, shapes or colors that repeat |
 
 **How to choose the right word**
 
@@ -112,7 +112,7 @@ The topic is weaving. Threads go on a **loom**.
 
 Choose the right word: **coast, crop, weave, tradition, product**.
 
-1. Sweet mangoes are a famous ___ of our province.
+1. Woven baskets are a famous ___ of our province.
 2. We can hear the waves because we live on the ___.
 3. The women ___ mats from dried leaves.
 4. Every year we cook rice cakes together. Lola learned it from her lola. It is a family ___.

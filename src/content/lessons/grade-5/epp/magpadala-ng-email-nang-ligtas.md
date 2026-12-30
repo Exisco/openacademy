@@ -31,7 +31,7 @@ Absent si Lea dahil may lagnat siya. Gusto niyang itanong kay Gng. Cruz ang takd
 | **Attach** | larawan o file na ikakabit |
 | **Send** | pipindutin para ipadala |
 
-Ang **email address** ay may tatlong bahagi: pangalan ng gumagamit, ang simbolong **@** (binabasang *at*), at ang serbisyo. Isang maling letra lang, sa ibang tao na ito mapupunta.
+Ang **email address** ay may tatlong bahagi: pangalan ng gumagamit, ang simbolong **@** (binabasang *at*), at ang serbisyo. Kahit isang maling letra lang, puwede itong mapunta sa ibang tao o hindi makarating.
 
 **Ganito ang email ni Lea**
 
@@ -58,8 +58,8 @@ Ang **email address** ay may tatlong bahagi: pangalan ng gumagamit, ang simbolon
 **Manatiling ligtas**
 
 - Huwag ibigay ang **password** kahit kanino, maliban sa magulang o tagapag-alaga.
-- Huwag isulat ang tirahan, numero ng telepono o larawan mo para sa hindi mo kilala.
-- Huwag buksan ang **link o attachment** mula sa hindi mo kilala. Puwede itong may virus, o magnakaw ng impormasyon.
+- Huwag ibigay ang tirahan, numero ng telepono o larawan mo sa hindi mo kilala.
+- Huwag buksan ang **link o attachment** mula sa hindi mo kilala. Baka may virus ito, o baka nakawin nito ang impormasyon mo.
 - Mag-ingat sa **phishing**. Ito ay pekeng mensahe na nanloloko para makuha ang password o pera mo. Madalas itong nagmamadali: "Ngayon na! Kung hindi, mawawala ang account mo!"
 - Mag-**log out** pagkatapos, lalo na kung hiniram lang ang computer.
 - Kung may email na nakatatakot o kakaiba, **huwag sumagot. Ipakita ito agad sa nakatatanda.** Hindi mo ito kasalanan.
@@ -129,7 +129,7 @@ Dapat ay **nag-log out muna si Paolo**.
 
 ## Practice
 
-1. Hatiin ang papel sa apat na bahagi: **To**, **Subject**, **Mensahe** at **Attach**. Sumulat ng email sa guro para humingi ng kopya ng aralin.
+1. Hatiin ang papel sa apat na bahagi: **To**, **Subject**, **Mensahe** at **Attach**. Sumulat ng email sa guro para ipadala ang larawan ng tanim mo sa EPP.
 2. Alin ang mas malinaw na paksa: "Tanong" o "Tanong tungkol sa pagsusulit sa Lunes"?
 3. Ano ang tatlong bagay na susuriin bago pindutin ang Send?
 4. May email mula sa hindi mo kilala. May nakakabit na file na "PREMYO MO." Ano ang gagawin mo?
@@ -145,7 +145,7 @@ Dapat ay **nag-log out muna si Paolo**.
 
 **Pagsasanay**
 
-1. Halimbawang mensahe: Magandang umaga po. Puwede po ba akong humingi ng kopya ng aralin kahapon? Maraming salamat po. Ana
+1. Halimbawa. To: address ng guro. Subject: Larawan ng tanim ni Ana sa EPP. Mensahe: Magandang umaga po. Nakakabit po ang larawan ng tanim ko. Maraming salamat po. Ana. Attach: larawan ng tanim
 2. Tanong tungkol sa pagsusulit sa Lunes
 3. Halimbawa: ang address, ang mensahe at ang attachment
 4. Huwag itong buksan. Ipakita ito sa nakatatanda.
@@ -161,9 +161,9 @@ Dapat ay **nag-log out muna si Paolo**.
 
 Matututuhan ang lahat ng ito gamit lang ang papel. Kung may internet kayo, gamitin ang account mo at magpadala ng isang totoong email sa kamag-anak o guro. Ikaw ang huling pipindot ng Send.
 
-May takdang edad ang mga serbisyo ng email. Sa Google, halimbawa, 13 taon ang karaniwang edad para sa sariling account. Mas bata rito, puwedeng gumawa ang magulang ng account na siya ang namamahala.
+May takdang edad ang mga serbisyo ng email. Sa Google, halimbawa, 13 taon ang karaniwang edad para sa sariling account. Kung mas bata pa rito ang anak mo, puwede kang gumawa ng account para sa kaniya na ikaw ang namamahala.
 
-Alamin ang password ng bata, at i-on ang two-step verification kung mayroon. Ipaliwanag na hindi humihingi ng password sa email ang totoong bangko, paaralan o kompanya.
+Alamin ang password ng bata, at i-on ang two-step verification kung mayroon. Dagdag na proteksiyon ito: bukod sa password, may hihinging code na ipadadala sa cellphone mo. Ipaliwanag na hindi humihingi ng password sa email ang totoong bangko, paaralan o kompanya.
 
 Kung may nakapindot ng kahina-hinalang link, huwag siyang pagalitan. Palitan agad ang password gamit ang ibang device kung mayroon. Kung may nananakot o nanghihingi ng larawan, itago ang mensahe at i-report ito sa pulisya o barangay.
 

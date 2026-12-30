@@ -56,7 +56,7 @@ Tungkol ang mga ito sa ating lugar, mga tao at nakaraan.
 
 1. Itanong: Tungkol ba ito sa **ugali**, o sa **lugar at nakaraan**?
 2. Hanapin ang palatandaan sa pangungusap.
-3. Ilagay ang salita at basahin ang buong pangungusap. May kahulugan ba?
+3. Ilagay ang salita at basahin ang buong pangungusap. Bagay ba ang salita sa pangungusap?
 
 ## Worked examples
 
@@ -74,7 +74,7 @@ Ang sagot ay **paggalang**.
 
 Pumili: **ninuno**, **tungkulin**.
 
-**Diligan ang mga halaman tuwing hapon. Ito ang ___ ko sa bahay.**
+**Dinidiligan ko ang mga halaman tuwing hapon. Ito ang ___ ko sa bahay.**
 
 Gawain ito na dapat gampanan.
 
@@ -154,7 +154,7 @@ Gamitin ang mga salita sa totoong pangyayari sa bahay. Kapag nagsabi ng totoo an
 
 Isulat ang bawat salita sa maliit na papel, at sa ibang papel naman ang kahulugan. Paghaluin, saka pagtambalin. Sapat na ang limang salita sa isang araw.
 
-Magkaiba ang kultura ng bawat pangkat, at pare-parehong mahalaga ang mga ito. Kung may katumbas na salita sa wika ninyo sa bahay, sabihin din iyon.
+Magkakaiba ang kultura ng mga pangkat, at pare-parehong mahalaga ang mga ito. Kung may katumbas na salita sa wika ninyo sa bahay, sabihin din iyon.
 
 Kung may mapulot na pitaka ang bata, ibigay muna niya ito sa magulang o guro, at sila ang magsasauli.
 

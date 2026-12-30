@@ -1,7 +1,7 @@
 ---
 plan: area-in-sq-cm-and-sq-m
 minutes: 30
-materials: "Ruler, pencil, paper, old newspapers, tape, and a tape measure if you have one"
+materials: "Ruler, pencil, paper, old newspapers, tape, a small box or card, and a tape measure if you have one"
 author: mulat
 aiUse: drafted
 review:
@@ -18,6 +18,8 @@ Area is the space that a flat shape covers. You know the rules: length × width 
 
 ## Explanation
 
+You can do this lesson in two days: square centimeters first, and square meters on the second day.
+
 Liza counts tiles on her floor and gets 24. Marco counts tiles on a floor of the same size and gets 96. How can that be? Their tiles are not the same size! To compare, people everywhere use squares of the **same size**.
 
 ### 1. Do it
@@ -30,7 +32,7 @@ Liza counts tiles on her floor and gets 24. Marco counts tiles on a floor of the
 **A big square**
 
 1. Tape newspapers together. With a grown-up, measure and fold them into a square with sides 1 m long. Its area is **1 square meter**, or **1 sq. m**.
-2. Stand on it. How many people can stand on it with you?
+2. Ask the grown-up to tape it flat to the floor, so it does not slip. Stand on it carefully. How many people can stand on it with you? Do not push or jump.
 
 ### 2. Draw it
 
@@ -42,15 +44,23 @@ tiles 4 6
 
 There are 4 rows, with 6 squares in each row. That is 24 squares.
 
+Now draw a floor that is 3 m long and 2 m wide. Let 1 cm on paper stand for 1 m. Each small square stands for one newspaper square, or 1 sq. m.
+
 ### 3. Write it
 
 Area of a rectangle = length × width
 
 6 cm × 4 cm = **24 sq. cm**
 
+3 m × 2 m = **6 sq. m**
+
 Area of a square = side × side
 
 For a square with 5 cm sides: 5 cm × 5 cm = **25 sq. cm**
+
+**Find a missing side.** A rug has an area of 15 sq. m. It is 5 m long. How wide is it? Think: 5 × ___ = 15. It is **3 m** wide.
+
+For a square, both sides are the same. If the area is 16 sq. m, think: 4 × 4 = 16. Each side is **4 m**.
 
 **Which unit do I use?**
 

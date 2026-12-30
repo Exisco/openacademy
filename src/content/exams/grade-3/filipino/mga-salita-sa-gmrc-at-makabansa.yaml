@@ -40,7 +40,7 @@ concepts:
         why: "Naramdaman niya ang kailangan ng iba, at tumulong siya."
       - ask: "Aling pangungusap ang wasto ang gamit ng **katapatan**?"
         level: hard
-        choices: ["Kumain siya ng mainit na katapatan.", "Mataas ang katapatan sa tabi ng ilog.", "Isinauli niya ang sobrang sukli dahil sa kaniyang katapatan."]
+        choices: ["Katapatan niya ang itago ang sobrang sukli.", "Katapatan ang tawag sa mga ninuno namin.", "Isinauli niya ang sobrang sukli dahil sa kaniyang katapatan."]
         answer: "Isinauli niya ang sobrang sukli dahil sa kaniyang katapatan."
         why: "Hindi niya kinuha ang hindi sa kaniya."
       - ask: "Nabasag ni Rey ang baso. Sinabi niya ito agad kay Nanay. Ano ang ipinakita niya?"
@@ -97,10 +97,10 @@ concepts:
         why: "Ipinasa ito mula sa matatanda hanggang sa mga bata."
       - ask: "Aling pangungusap ang wasto ang gamit ng **kasaysayan**?"
         level: hard
-        choices: ["Itinabi ko ang kasaysayan sa bag kasama ng lapis.", "Uminom ako ng malamig na kasaysayan.", "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."]
+        choices: ["Kasaysayan ang ipinakita niya nang magsabi siya ng totoo.", "Kasaysayan ko ang maghugas ng pinggan gabi-gabi.", "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."]
         answer: "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."
         why: "Tungkol sa nakaraan ng bayan ang binasa."
-      - ask: "Alin ang **hindi** kabilang sa iba? kultura, pamana, pagtitipid"
+      - ask: "Alin ang **hindi** kabilang sa mga salita sa Makabansa? kultura, pamana, pagtitipid"
         level: hard
         choices: ["pamana", "pagtitipid", "kultura"]
         answer: "pagtitipid"

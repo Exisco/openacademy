@@ -53,11 +53,11 @@ concepts:
         choices: ["ten and men", "ten and tan", "men and met"]
         answer: "ten and men"
         why: "Both end with /e/ /n/."
-      - ask: "Which word has the sounds /t/ /e/ /n/, in this order?"
+      - ask: "Which word starts like **bed** and ends like **leg**?"
         level: hard
-        choices: ["net", "tan", "ten"]
-        answer: "ten"
-        why: "The first sound is /t/ and the last sound is /n/."
+        choices: ["bet", "peg", "beg"]
+        answer: "beg"
+        why: "The first sound is /b/, as in bed. The last sound is /g/, as in leg."
   - name: "Is it a or e?"
     questions:
       - ask: "Change the middle sound in **pan** to /e/. What is the new word?"

@@ -38,7 +38,7 @@ concepts:
         choices: ["Cc", "Subject", "Attach"]
         answer: "Cc"
         why: "Ang nasa Cc ay tumatanggap din, at nakikita ito ng lahat."
-      - ask: "\"Heto po ang ulat ko,\" sulat ni Dan. Pero walang natanggap na ulat ang guro. Ano ang malamang na nakalimutan ni Dan?"
+      - ask: "\"Heto po ang ulat ko,\" sulat ni Dan. Natanggap ng guro ang email, pero walang kasamang file. Ano ang malamang na nakalimutan ni Dan?"
         level: hard
         choices: ["ikabit ang file", "pindutin ang Send", "isulat ang address"]
         answer: "ikabit ang file"
@@ -47,17 +47,17 @@ concepts:
         level: hard
         choices: ["masyadong mahaba ang paksa", "walang pasasalamat sa dulo", "may maling letra sa address"]
         answer: "may maling letra sa address"
-        why: "Isang maling letra lang sa address, sa iba na ito mapupunta."
+        why: "Kahit isang maling letra lang sa address, puwede na itong mapunta sa iba."
       - ask: "Tatlong email ang dumating sa guro. Aling paksa ang pinakamadaling maintindihan?"
         level: hard
         choices: ["Basahin po ninyo", "Liham ng pagliban ni Ana, Hunyo 5", "Mahalaga ito!!!"]
         answer: "Liham ng pagliban ni Ana, Hunyo 5"
         why: "Sinasabi nito kung tungkol saan, kanino at kailan."
-      - ask: "Alin ang tamang ayos ng mensahe?"
+      - ask: "Sumulat si Ben sa guro: \"Magandang umaga po. Ano po ang takdang-aralin natin? Maraming salamat po.\" Ano ang kulang sa mensahe niya?"
         level: hard
-        choices: ["pasasalamat, sasabihin, pangalan, pagbati", "pagbati, sasabihin, pasasalamat, pangalan", "pangalan, pasasalamat, pagbati, sasabihin"]
-        answer: "pagbati, sasabihin, pasasalamat, pangalan"
-        why: "Tulad ng liham, nagsisimula sa pagbati at nagtatapos sa pangalan."
+        choices: ["ang pasasalamat", "ang pangalan niya", "ang pagbati"]
+        answer: "ang pangalan niya"
+        why: "Hindi malalaman ng guro kung sino ang sumulat."
   - name: "Ligtas at responsable"
     questions:
       - ask: "Humihingi ng password mo ang isang email. Ano ang gagawin mo?"
@@ -84,11 +84,11 @@ concepts:
         level: easy
         choices: ["Buksan ito agad.", "Huwag itong buksan, at ipakita sa nakatatanda.", "Ipadala ito sa guro."]
         answer: "Huwag itong buksan, at ipakita sa nakatatanda."
-        why: "Puwede itong may virus."
+        why: "Baka may virus ito."
       - ask: "\"Ako ito, ang pinsan mo. Bagong email ko ito. Ipadala mo ang password mo, bilis!\" Ano ang pinakamabuting gawin?"
         level: hard
-        choices: ["Ipadala ang password, dahil pinsan mo siya.", "Magpadala ng ibang password para subukan siya.", "Huwag sumagot, at ipatanong sa nakatatanda ang totoong pinsan."]
-        answer: "Huwag sumagot, at ipatanong sa nakatatanda ang totoong pinsan."
+        choices: ["Ipadala ang password, dahil pinsan mo siya.", "Magpadala ng ibang password para subukan siya.", "Huwag sumagot, at magpatulong sa nakatatanda na tanungin ang totoong pinsan."]
+        answer: "Huwag sumagot, at magpatulong sa nakatatanda na tanungin ang totoong pinsan."
         why: "Puwedeng magpanggap ang iba. Nagmamadali ito at humihingi ng password."
       - ask: "Galit si Jun sa kaklase niya. Nakasulat na siya ng masakit na email. Ano ang pinakamabuting gawin?"
         level: hard
@@ -105,8 +105,8 @@ concepts:
         choices: ["\"Magandang umaga. Bukas ang miting sa paaralan. Gng. Cruz\"", "\"Salamat sa tulong mo sa proyekto. Kita tayo sa klase. Ana\"", "\"Nanalo ka! Pindutin ang link at ilagay ang password mo ngayon din.\""]
         answer: "\"Nanalo ka! Pindutin ang link at ilagay ang password mo ngayon din.\""
         why: "May link, nagmamadali, at humihingi ito ng password."
-      - ask: "Alin ang tamang pagkakasunod-sunod?"
+      - ask: "Nagpaalam si Carla kay Nanay. Isinulat niya ang email, sinuri ang address, at pinindot agad ang Send. Aling hakbang ang nalaktawan niya?"
         level: hard
-        choices: ["isulat, ipadala, suriin, magpaalam, ipabasa", "magpaalam, isulat, suriin, ipabasa, ipadala", "ipadala, magpaalam, isulat, ipabasa, suriin"]
-        answer: "magpaalam, isulat, suriin, ipabasa, ipadala"
-        why: "Huli ang pagpapadala, dahil mahirap na itong bawiin."
+        choices: ["magpaalam sa magulang", "ipabasa ito sa nakatatanda", "suriin ang address"]
+        answer: "ipabasa ito sa nakatatanda"
+        why: "Bago ipadala, may nakatatandang babasa muna ng email."

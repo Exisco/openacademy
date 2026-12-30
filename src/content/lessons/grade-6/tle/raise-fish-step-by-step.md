@@ -20,15 +20,17 @@ You know what a pond needs: soil that holds water, a clean supply of water, and 
 
 Mang Isko's pond is dug, and his permits are ready. Today he starts to raise tilapia. What does he do first?
 
+In **natural fish raising**, fish live in a pond and eat natural food that grows in the water. The fish raiser may add some feed.
+
 **The six steps**
 
 | Step | What the fish raiser does |
 | --- | --- |
 | **1. Prepare the pond** | Drains it, takes out wild fish and trash, fixes the *dikes* (the walls of the pond), and lets the bottom dry until it cracks |
-| **2. Fill it** | Puts a fine screen on the water inlet to keep out wild fish, then lets in clean water |
+| **2. Fill it** | Puts a fine screen on the *inlet* (the opening where water enters the pond) to keep out wild fish, then lets in clean water |
 | **3. Grow natural food** | Adds fertilizer, such as dried manure, in the right amount. Tiny green *plankton* grow, and the water turns light green |
 | **4. Stock the fish** | Puts in healthy *fingerlings*, or young fish, early in the morning or late in the day, when it is cool |
-| **5. Feed them** | Gives feed in the morning and in the afternoon. Watches if the fish finish it |
+| **5. Feed them** | Gives feed in the morning and in the afternoon. Checks if the fish finish it |
 | **6. Take care of the pond** | Checks the fish, water, screen and dikes every day. Writes down what he sees |
 
 **Lime** is a white powder made from limestone. It makes soil and water less sour, or *acidic*. An adult adds it only if a test shows that the pond needs it.
@@ -57,7 +59,7 @@ If feed is left over, give less. Leftover feed makes the water dirty.
 - **Lime burns skin and eyes.** Only a trained adult handles it, with gloves, a mask and goggles, on a day without strong wind.
 - Keep **electric wires and pumps** away from water and wet hands.
 - **Stop work** in a storm, a flood or lightning.
-- Cover cuts, and **wash with soap** afterward.
+- Adults with **open cuts stay out** of mud and pond water. Everyone **washes with soap** afterward.
 
 **Watch for danger**
 
@@ -65,7 +67,7 @@ Fish that gasp at the surface before sunrise may need oxygen. The fish raiser st
 
 **Practice: the float test**
 
-With an adult, use a bowl as your pond. Put paper fish and a little water in a small clear container. Float it. Count slowly to 15, one count for each minute. Add pond water with a cup, a little at a time. Then tip the container gently. Say each step as you do it.
+With an adult, use a bowl as your pond. Put paper fish and a little water in a small clear container. Float it. Count slowly from 1 to 15. Each count stands for one minute at a real pond, so you don't need to wait 15 minutes. Add pond water with a cup, a little at a time. Then tip the container gently. Say each step as you do it.
 
 ## Worked examples
 
@@ -134,7 +136,7 @@ The fish raiser should **give less feed**, and check if the fish are well.
 
 ## Self-check
 
-1. Draw the six steps as a comic, with one box for each step.
+1. Choose three of the six steps. Draw them in order as a comic, with one box for each step.
 2. Add one safety precaution to each box.
 3. Explain to someone why new fish must not be poured straight into the pond.
 
@@ -151,7 +153,7 @@ The fish raiser should **give less feed**, and check if the fish are well.
 
 **Check yourself**
 
-1. Prepare, fill, grow natural food, stock, feed, take care
+1. Any three, in this order: prepare, fill, grow natural food, stock, feed, take care
 2. Examples: work with a partner, wear boots, wash hands with soap, keep wires away from water
 3. A sudden change of temperature can hurt or kill them.
 

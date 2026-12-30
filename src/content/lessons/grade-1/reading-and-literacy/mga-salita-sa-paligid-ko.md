@@ -20,7 +20,7 @@ Kaya mo nang basahin ang ilang maiikling salita. Tumingin sa paligid. Ano-ano an
 
 Makinig sa kuwento ni Nena.
 
-> Ako si Nena. May dalawa akong **kamay** na masipag.
+> Ako si Nena. May dalawa akong masisipag na **kamay**.
 >
 > Kasama ko sa bahay sina **Nanay**, **Lolo** at **Kuya**.
 >
@@ -30,7 +30,7 @@ Makinig sa kuwento ni Nena.
 >
 > Sa daan, may malaking **puno**. Malamig sa ilalim nito!
 
-Saan natin gagamitin ang bawat salita? Isipin ang limang bilog. Nasa gitna ka!
+May limang pangkat ang mga salita. Magsimula tayo sa iyo!
 
 **1. Ako (sarili)**
 
@@ -144,9 +144,9 @@ Sagutin nang malakas.
 
 ## Self-check
 
-1. Gumuhit ng limang bilog sa papel, para sa sarili, pamilya, paaralan, komunidad at kapaligiran. Gumuhit ng isang bagay o tao sa bawat bilog.
-2. Ituro ang bawat guhit at sabihin ang salita.
-3. Pumili ng dalawa. Gamitin ang bawat isa sa pangungusap.
+1. Pumili ng dalawa: sarili, pamilya, paaralan, komunidad o kapaligiran. Gumuhit ng isang tao o bagay para sa bawat isa.
+2. Ituro ang bawat guhit at sabihin ang salita. Magsabi rin ng isang salita para sa tatlong hindi mo iginuhit.
+3. Pumili ng dalawang salita. Gamitin ang bawat isa sa pangungusap.
 
 ## Answer key
 
@@ -160,8 +160,8 @@ Sagutin nang malakas.
 
 **Kaya mo na ba?**
 
-1. Tama kung may guhit ang bawat bilog, at bagay ito roon.
-2. Tama kung nasabi ang salita para sa bawat guhit.
+1. Tama kung bagay ang guhit sa napili ng bata.
+2. Halimbawa: Paa, para sa sarili. Lapis, para sa paaralan. Ulap, para sa kapaligiran.
 3. Halimbawa: Masaya si Lolo. Mataas ang bundok.
 
 ## Note for the parent or facilitator

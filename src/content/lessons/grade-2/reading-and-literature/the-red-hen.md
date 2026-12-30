@@ -38,7 +38,9 @@ Now put the sounds together.
 
 Two letters, one sound: the **gg** in **egg** is just /g/. /e/ /g/ ... **egg**.
 
-A hen is a mother chicken. You are ready! Point to each word as you read.
+Words **rhyme** when they end with the same sounds. **Pen** and **hen** rhyme. Both end with /e/ /n/.
+
+A hen is a grown-up girl chicken. Hens lay eggs. You are ready! Point to each word as you read.
 
 **The red hen**
 
@@ -132,7 +134,7 @@ Look at the middle letter. It is **e**. Its sound is /e/.
 
 ## Practice
 
-1. Read these words aloud: **net**, **beg**, **jet**, **fell**, **web**.
+1. Read these words aloud: **net**, **beg**, **jet**, **fed**, **web**.
 2. Change the /p/ in **pet** to /w/. What word do you get?
 3. Play "a or e?" A grown-up says **pan** or **pen**. Open your mouth wide for a, or a little for e.
 4. Read the book again to someone at home. Point to each word.

@@ -18,7 +18,7 @@ May narinig ka na bang kuwento tungkol kay Juan Tamad? Ano ang ginagawa mo kapag
 
 ## Explanation
 
-Ang **kuwentong-bayan** ay lumang kuwento na ipinasa ng matatanda sa mga bata. Marami nito ang nakatatawa. May napupulot din tayo sa mga ito.
+Ang **kuwentong-bayan** ay lumang kuwento na ipinasa ng matatanda sa mga bata. Marami sa mga ito ang nakatatawa. May napupulot din tayong aral sa mga ito.
 
 Basahin muna ang kuwento nang tahimik. Pagkatapos, basahin ito nang malakas.
 
@@ -65,10 +65,10 @@ Lumubog ang araw. Kumakalam na ang tiyan ni Juan. Umuwi siyang walang dala.
 day: guava-tree 30, basket 53, child-pole 78 flip
 Kinabukasan, maagang gumising si Juan. Humiram siya ng panungkit kay Neneng. Ilang saglit lang, puno na ang basket niya.
 
-"Naku!" tawa niya. "Mas nakapapagod pala ang maghintay!"
+"Naku!" natatawang sabi niya. "Mas nakapapagod pala ang maghintay!"
 ```
 
-**Huwag gayahin si Juan!** Puwede kang mabulunan o masaktan kapag may nahulog na bunga.
+**Huwag gayahin si Juan!** Puwede kang mabulunan o masaktan kapag may nahulog na bunga. Kung gusto mong mamitas, magpatulong sa nakatatanda. Siya ang gagamit ng panungkit, malayo sa kawad ng kuryente.
 
 **Paano magsalaysay muli?**
 
@@ -100,7 +100,7 @@ Basahin ito nang **mabagal at parang inaantok**.
 
 Nakita ni Juan na kinakain ng ibon ang bayabas. May tandang padamdam ang pangungusap.
 
-Basahin ito nang **malakas at nagugulat**.
+Basahin ito nang **malakas at parang nagulat**.
 
 ### Halimbawa 3
 

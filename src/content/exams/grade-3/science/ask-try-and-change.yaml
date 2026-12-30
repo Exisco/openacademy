@@ -33,7 +33,7 @@ concepts:
         choices: ["two", "one", "all of them"]
         answer: "one"
         why: "If only one thing changes, you know what made the difference."
-      - ask: "Dani wants to know if a big paper ball falls faster than a flat sheet. Both are made from the same kind of paper. What should stay the same?"
+      - ask: "Dani wants to know if a paper ball falls faster than a flat sheet. Each is made from one sheet of the same paper. What else should stay the same?"
         level: hard
         choices: ["the height they fall from", "the shape of the paper", "the guess of each child"]
         answer: "the height they fall from"
@@ -85,11 +85,11 @@ concepts:
         choices: ["what to change next", "that you should stop", "that your test was bad"]
         answer: "what to change next"
         why: "Look at where it fell or bent, and change that."
-      - ask: "A flat bridge held 4 caps. A folded one held 15. How many **more** did the folded one hold?"
+      - ask: "A flat bridge held 4 caps. A folded one held 15. A bridge with smaller folds held 6 more than the folded one. How many **more** caps did it hold than the flat one?"
         level: hard
-        choices: ["19", "11", "4"]
-        answer: "11"
-        why: "15 − 4 = 11."
+        choices: ["11", "17", "21"]
+        answer: "17"
+        why: "The bridge with smaller folds held 15 + 6 = 21. Then 21 − 4 = 17."
       - ask: "Three bridges held these caps. Flat: 2. Two folds: 7. Six folds: 14. What does the record show?"
         level: hard
         choices: ["In this test, fewer folds held more caps", "The folds made no difference", "In this test, more folds held more caps"]

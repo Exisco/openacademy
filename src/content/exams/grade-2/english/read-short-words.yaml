@@ -53,11 +53,11 @@ concepts:
         choices: ["sit and win", "sit and set", "win and pan"]
         answer: "sit and win"
         why: "Both have /i/ in the middle."
-      - ask: "Which word has the sounds /p/ /o/ /t/, in this order?"
+      - ask: "Which word starts like **pen** and ends like **hat**?"
         level: hard
-        choices: ["top", "pat", "pot"]
+        choices: ["top", "pan", "pot"]
         answer: "pot"
-        why: "The first sound is /p/ and the last sound is /t/."
+        why: "The first sound is /p/, as in pen. The last sound is /t/, as in hat."
   - name: "Read and make words"
     questions:
       - ask: "Put the sounds together: /r/ /e/ /d/. What is the word?"
@@ -65,11 +65,11 @@ concepts:
         choices: ["rid", "red", "rod"]
         answer: "red"
         why: "/r/ /e/ /d/ ... red."
-      - ask: "Put the sounds together: /c/ /u/ /p/. What is the word?"
+      - ask: "Put the sounds together: /k/ /u/ /p/. What is the word?"
         level: easy
         choices: ["cut", "cup", "cap"]
         answer: "cup"
-        why: "/c/ /u/ /p/ ... cup."
+        why: "/k/ /u/ /p/ ... cup."
       - ask: "Put the sounds together: /f/ /i/ /n/. What is the word?"
         level: easy
         choices: ["fit", "fin", "fan"]

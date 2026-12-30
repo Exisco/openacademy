@@ -36,7 +36,7 @@ May dalawang uri ng salita rito.
 - **ko**: kapag sa iyo ang isang bagay. "Lapis **ko** ito."
 - **akin**: kapag sa iyo ang isang bagay, at sinasagot mo kung kanino ito. "Kanino ito? Sa **akin**."
 - **si**: bago ang pangalan ng tao. "Ako **si** Tala."
-- **ang**: madalas nasa harap ng ngalan. "Masaya **ang** bata."
+- **ang**: madalas nasa harap ng salitang tumutukoy sa tao, hayop o bagay. "Masaya **ang** bata."
 
 Minsan, ang **ako** ay nagiging **akong**, at ang **ko** ay nagiging **kong**: "Marunong **akong** lumangoy."
 
@@ -55,7 +55,7 @@ Minsan, ang **ako** ay nagiging **akong**, at ang **ko** ay nagiging **kong**: "
 
 **Tapusin: "___ si Marko."**
 
-Sarili ni Marko ang pinag-uusapan.
+Si Marko ang nagsasalita. Ipinakikilala niya ang sarili niya.
 
 "**Ako** si Marko."
 
@@ -105,7 +105,7 @@ Ika-3 ng Mayo ang **kaarawan** ni Ben.
 
 **Hanapin ang mali.**
 
-Sabi ni Rosa, "Pangalan ko ay anim na taon."
+Sabi ni Rosa, "Ang pangalan ko ay anim na taon."
 
 Ilang taon na siya? **Edad** iyon, hindi pangalan.
 
@@ -116,10 +116,11 @@ Ito ang tama: "Anim na taong gulang na **ako**."
 Sagutin nang malakas.
 
 1. Tapusin: "Ako si ___."
-2. Tapusin: "___ na taong gulang na ako."
+2. Ilang taon ka na? Tapusin: "___ na ako."
 3. Tapusin: "Ang paborito kong pagkain ay ___."
 4. Kumuha ng isang gamit mo. Sabihin: "___ ko ito."
-5. Magsabi ng isang bagay na marunong kang gawin.
+5. Ituro ang isang gamit mo. Kanino ito? Tapusin: "Sa ___."
+6. Magsabi ng isang bagay na marunong kang gawin.
 
 ## Self-check
 
@@ -133,10 +134,11 @@ Sagutin nang malakas.
 **Ikaw naman!**
 
 1. Sariling pangalan ng bata
-2. Tamang edad ng bata. Halimbawa: Anim na taong gulang na ako.
+2. Tamang edad ng bata. Halimbawa: Anim na ako. O kaya: Pito na ako.
 3. Anumang pagkaing gusto niya
 4. Halimbawa: Tsinelas ko ito.
-5. Halimbawa: Marunong akong sumayaw.
+5. Sa akin.
+6. Halimbawa: Marunong akong sumayaw.
 
 **Kaya mo na ba?**
 

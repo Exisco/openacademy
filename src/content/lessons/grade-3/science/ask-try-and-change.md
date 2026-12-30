@@ -1,7 +1,7 @@
 ---
 plan: ask-try-and-change
 minutes: 30
-materials: "Four sheets of used paper of the same size, two books or boxes of the same height, and about 20 bottle caps or small stones"
+materials: "Four sheets of used paper of the same size, two books or boxes of the same height, about 20 bottle caps or small stones, pencil and notebook"
 author: mulat
 aiUse: drafted
 review:
@@ -104,7 +104,7 @@ Look at a paper cup and some water. What could you change?
 
 "**What if** I put the cup in the sun? Will the water get warmer than in the shade?"
 
-You can test it. Put the same amount of water in two cups that are the same. Put one in the sun and one in the shade.
+You can test it. Ask an adult first, and don't drink the water you test. Put the same amount of water in two cups that are the same. Put one in the sun and one in the shade.
 
 ### Example 5
 
@@ -126,7 +126,7 @@ A guess can be different from what happens. That is fine! The record must show *
 
 ## Practice
 
-1. Do the flat bridge and the folded bridge. Fill in the record.
+1. Look at your record of the flat bridge and the folded bridge. If you haven't tested them yet, do it now. Fill in any empty boxes.
 2. Which bridge held more? How many more?
 3. Why must the space between the books stay the same?
 4. Make a "What if?" question about your bridge.

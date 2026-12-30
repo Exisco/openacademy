@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-We will name ways to save and avoid waste with our family, explain why these habits help us in the future, and practice one at home.
+We will name ways to save and avoid waste with our family, explain how these habits help us care for others and get ready for the future, and practice one at home.
 
 ## Prior knowledge
 
@@ -54,7 +54,7 @@ After three months, the electric bill is lower. The family uses the money in the
 | **Money** | Make a list before you buy. Put a little in a jar when you can |
 | **Water** | Close the faucet. Use a cup when you brush your teeth |
 | **Electricity** | Turn off lights and fans when no one needs them |
-| **Food** | Take just enough. Keep what is left in a safe way |
+| **Food** | Take just enough. Ask a grown-up to keep what is left in the refrigerator |
 | **Things** | Mend, reuse and take good care of them |
 
 **Stay safe.** Dry your hands before you touch a switch. Never touch a wire or a broken plug.
@@ -94,7 +94,7 @@ They **reuse** them, so they don't need to buy a new pad yet.
 
 ### Example 3
 
-**The family has 20 pesos left after buying food. They want to be ready for a rainy day. What can they do?**
+**The family has 20 pesos left after buying food. They want to be ready in case they need money later. What can they do?**
 
 They can put all of it, or a part of it, in the jar. They decide **together**.
 
@@ -132,7 +132,8 @@ He can save a little **after his needs are met**, and ask his family to help him
 2. Look around with a grown-up. Find one thing that you can mend or reuse.
 3. Your cousin says, "It is only one light. It doesn't matter." What can you say?
 4. Why is it good to plan and save as a family, not alone?
-5. Make a family saving plan. Write or draw one job for each person.
+5. How can what your family saves help someone in need?
+6. Make a family saving plan. Write or draw one job for each person.
 
 ## Self-check
 
@@ -148,7 +149,8 @@ He can save a little **after his needs are met**, and ask his family to help him
 2. Examples: mend a shirt, or use a jar as a pencil holder
 3. Example: One light every day adds up. Small habits help our family.
 4. Example: Everyone helps, we remind each other, and we agree on what the savings are for.
-5. It is right if each person has a job that they can do.
+5. Example: We can share food, or give clothes that we took good care of.
+6. It is right if each person has a job that they can do.
 
 **Check yourself**
 
@@ -162,6 +164,6 @@ Do one habit together for a week. Draw seven boxes and let your child mark one e
 
 Some weeks there is no money to save, and that is no one's fault. Water, light, food, things and time are worth saving too. Don't make your child feel that the family's money is their problem.
 
-If you use a jar for coins, keep it away from babies and toddlers. Children should not touch plugs, wires or switches with wet hands. Store leftover food covered and cool, and throw it away if it smells or looks bad. Close water containers tightly, to keep mosquitoes out and small children safe.
+If you use a jar for coins, keep it away from babies and toddlers. Children should not touch plugs, wires or switches with wet hands. Put leftover food in a covered container in the refrigerator within 2 hours. If you have no refrigerator, cook just enough for one meal. Throw away food that was left out too long, even if it smells fine. Close water containers tightly, to keep mosquitoes out and small children safe.
 
 The family in the story is made up.

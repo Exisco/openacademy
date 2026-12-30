@@ -80,7 +80,7 @@ const shortWords: Solver = (ask, choices) => {
   const [first, second] = boldWords(ask);
   const at = (where: string) => ['first', 'middle', 'last'].indexOf(where);
   if (/\*\*rhymes\*\* with it/.test(ask)) return pick(choices, (c) => c.slice(1) === sounds.slice(1).join(''));
-  if (/Put the sounds together|has the sounds/.test(ask)) return sounds.join('');
+  if (/Put the sounds together|has the sounds/.test(ask)) return pick(choices, (c) => c.replace(/^c/, 'k') === sounds.join('')); // cup starts with /k/
   if (/^What is the \*\*(first|middle|last)\*\* sound/.test(ask)) return `/${second[at(first)]}/`;
   if (/has the same \*\*(middle|last)\*\* sound as/.test(ask)) return pick(choices, (c) => c[at(first)] === second[at(first)]);
   if (/two words have the same \*\*middle/.test(ask)) return pick(choices, (c) => new Set(c.split(' and ').map((w) => w[1])).size === 1);
@@ -793,7 +793,7 @@ const solvers: Record<string, Solver> = {
   },
   'ask-try-and-change': (ask) => {
     const n = wholeNumbers(ask);
-    if (/How many \*\*more/.test(ask)) return n[1] - n[0];
+    if (/How many \*\*more/.test(ask)) return n[1] + n[2] - n[0];
     return /Which held more\?/.test(ask) ? (n[0] > n[1] ? 'the flat bridge' : 'the folded bridge') : undefined;
   },
   'raise-fish-step-by-step': (ask) => {
@@ -802,6 +802,7 @@ const solvers: Record<string, Solver> = {
     if (/fish are too many/.test(ask)) return n[1] - n[0] * n[2];
     if (/How many fingerlings/.test(ask)) return n[0] * n[1];
     if (/two equal parts/.test(ask)) return `${n[0] / 2} g`;
+    if (/tilapia\. .*The feed is/.test(ask)) return `${(n[0] * n[1] * n[2]) / 100_000} kg`;
     if (/weight of all the fish\?/.test(ask)) return `${(n[0] * n[1]) / 1000} kg`;
     // n[2] is the number of days, where the question gives one.
     return /The feed is \d+%/.test(ask) ? `${(n[0] * n[1] * (n[2] ?? 1)) / 100} kg` : undefined;

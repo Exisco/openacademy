@@ -55,8 +55,8 @@ concepts:
         why: "Nagbabantay ang pulis, at pumapatay ng sunog ang bumbero."
       - ask: "Sabi ni Ben, \"Hindi mahalaga ang nangongolekta ng basura.\" Ano ang mabuting isagot?"
         level: hard
-        choices: ["\"Tama ka, dahil madali ang trabaho niya.\"", "\"Mas mahalaga ang mga gusali kaysa sa mga tao.\"", "\"Mahalaga siya, dahil malinis at ligtas sa sakit ang lugar natin.\""]
-        answer: "\"Mahalaga siya, dahil malinis at ligtas sa sakit ang lugar natin.\""
+        choices: ["\"Tama ka, dahil madali ang trabaho niya.\"", "\"Mas mahalaga ang mga gusali kaysa sa mga tao.\"", "\"Mahalaga siya, dahil tumutulong siyang maging malinis at ligtas sa sakit ang lugar natin.\""]
+        answer: "\"Mahalaga siya, dahil tumutulong siyang maging malinis at ligtas sa sakit ang lugar natin.\""
         why: "May mahalagang ambag ang bawat manggagawa."
   - name: "Mga institusyon sa komunidad"
     questions:
@@ -95,14 +95,14 @@ concepts:
         choices: ["health center", "pamilihan", "paaralan"]
         answer: "health center"
         why: "Kalusugan ang gawain ng health center."
-      - ask: "Aling tambalan ang tama?"
+      - ask: "Alin ang tamang magkapares na manggagawa at lugar kung saan siya nagtatrabaho?"
         level: hard
         choices: ["nars at pamilihan", "tindera at health center", "guro at paaralan"]
         answer: "guro at paaralan"
         why: "Sa paaralan nagtatrabaho ang guro."
       - ask: "Walang health center sa Barangay Uno. Ano ang puwedeng gawin ng mga nakatira roon?"
         level: hard
-        choices: ["Hintaying gumaling ang lahat nang mag-isa.", "Magpagamot sa palengke.", "Pumunta sa health center ng kalapit na lugar."]
+        choices: ["Hintayin na lang na kusang gumaling ang mga maysakit.", "Magpagamot sa palengke.", "Pumunta sa health center ng kalapit na lugar."]
         answer: "Pumunta sa health center ng kalapit na lugar."
         why: "May mga komunidad na umaasa sa institusyon ng kalapit na lugar."
       - ask: "Alin sa mga ito ang may **isang tao** at **isang institusyon**?"

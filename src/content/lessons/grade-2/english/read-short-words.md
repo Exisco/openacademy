@@ -24,6 +24,8 @@ Put three cards in a row: **p e n**.
 
 Touch each card and say its sound. Then slide your finger under all three and read the word.
 
+When you see /p/, say the sound of the letter, not its name.
+
 /p/ ... /e/ ... /n/ ... **pen**!
 
 **The pattern**
@@ -97,11 +99,11 @@ The first two sounds stay the same.
 
 ### Example 5
 
-**Which word fits? "I sleep in my ___." (bad, bed)**
+**Which word fits? "The cat naps on the ___." (bad, bed)**
 
 Only the middle is different.
 
-We sleep in a **bed**. The middle sound is /e/.
+The cat naps on the **bed**. The middle sound is /e/.
 
 ### Example 6
 

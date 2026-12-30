@@ -103,7 +103,7 @@ Kaya **mahalaga ang mga nangongolekta ng basura** sa komunidad.
 
 **Hanapin ang mali.**
 
-Sabi ni Dina, "Bahay lang at mga gusali ang bumubuo sa komunidad."
+Sabi ni Dina, "Mga bahay at gusali lang ang bumubuo sa komunidad."
 
 Sino ang nakatira sa mga bahay? Sino ang nagtatrabaho sa mga gusali?
 

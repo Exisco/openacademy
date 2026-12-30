@@ -8,7 +8,7 @@ review:
 concepts:
   - name: "Ako, ko o akin?"
     questions:
-      - ask: "___ si Lito."
+      - ask: "Nagpapakilala si Lito. Ano ang sasabihin niya? \"___ si Lito.\""
         level: easy
         choices: ["Akin", "Ako", "Ko"]
         answer: "Ako"
@@ -33,11 +33,11 @@ concepts:
         choices: ["ko", "si", "ang"]
         answer: "ang"
         why: "Ang ang nasa harap ng ngalan ng hayop, tulad ng aso."
-      - ask: "Aling pangungusap ang tama?"
+      - ask: "Dalawa ang payong, pula at asul. Kay Ana ang pula. Ano ang sasabihin ni Ana?"
         level: hard
-        choices: ["Tsinelas ko ito.", "Tsinelas si ito.", "Tsinelas ako ito."]
-        answer: "Tsinelas ko ito."
-        why: "Ko ang nagsasabi na sa iyo ang tsinelas."
+        choices: ["Sa akin ang pula.", "Ko ang pula.", "Sa ako ang pula."]
+        answer: "Sa akin ang pula."
+        why: "Akin ang ginagamit kapag sinasabi kung kanino ang isang bagay. Kay Ana ang pula."
       - ask: "Aling pangungusap ang tama?"
         level: hard
         choices: ["Marunong akin kumanta.", "Marunong kong kumanta.", "Marunong akong kumanta."]

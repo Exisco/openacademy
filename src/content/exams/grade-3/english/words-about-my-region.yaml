@@ -33,11 +33,11 @@ concepts:
         choices: ["coast", "region", "product"]
         answer: "product"
         why: "A product is something that people grow or make to use or sell."
-      - ask: "Which word fits? \"Our land is flat and low, so water stays in the rice fields. We live in the ___.\""
+      - ask: "Which word fits? \"There are no hills here. Our rice fields are wide, and floods come easily. We live in the ___.\""
         level: hard
         choices: ["highlands", "festival", "lowlands"]
         answer: "lowlands"
-        why: "The clues are flat and low."
+        why: "No hills and easy floods are clues. The land is low and flat."
       - ask: "Grandmother taught Mother a song, and Mother taught it to us. We sing it at every wedding. What word tells about the song?"
         level: hard
         choices: ["tradition", "harvest", "lowlands"]
@@ -107,6 +107,6 @@ concepts:
         why: "Corn is a crop, and crops are harvested."
       - ask: "Which word fits? \"The weaver chose red and black ___ for the blanket.\""
         level: hard
-        choices: ["thread", "coast", "crops"]
+        choices: ["thread", "weave", "loom"]
         answer: "thread"
-        why: "A blanket is woven from thread."
+        why: "The three words are about weaving. Thread is what has a color and becomes cloth."

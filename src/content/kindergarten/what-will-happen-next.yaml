@@ -65,7 +65,7 @@ screens:
     fil:
       - Magpatong tayo at manghula!
       - Magpatong ng isang bagay sa isa pa.
-      - Tigil muna. Matutumba na ba sa susunod?
+      - Tigil muna. Matutumba na kaya kung magdadagdag pa tayo ng isa?
       - Sabihin ang hula mo. Pagkatapos, subukan!
     tip:
       en: Put the screen down. Use light things that don’t break, such as plastic cups, and stack them on the floor. Take turns, and ask for the guess and the reason each time.
@@ -82,7 +82,7 @@ screens:
       en: "Ask: “How do you feel when you are thirsty and you drink?” Then let your child guess."
       fil: "Itanong: “Ano ang pakiramdam mo kapag nauuhaw ka at nakainom ka na?” Saka pahulain ang bata."
   - kind: look
-    scene: "home: child-waving 30, pot-sprout 66 big"
+    scene: "home: child-waving 30, pot-green 66 big"
     en:
       - The plant stands up again!
       - It was thirsty. Now it has water.
@@ -138,8 +138,8 @@ screens:
         fil: Uulan.
   - kind: tap
     ask:
-      en: Miso rolls in the mud. What will happen next?
-      fil: Gugulong si Miso sa putik. Ano kaya ang susunod?
+      en: Miso the dog rolls in the mud. What will happen next?
+      fil: Gumugulong sa putik ang asong si Miso. Ano kaya ang susunod?
     right: 2
     pictures:
       - scene: "night: tree 50"
@@ -150,7 +150,7 @@ screens:
         fil: Lilipad ang isang lobo.
       - scene: "day: dog-muddy 50 big"
         en: Miso gets muddy.
-        fil: Magiging maputik si Miso.
+        fil: Mapuputikan si Miso.
   - kind: say
     scene: "home: dog 28, child-feeding 68 flip"
     en:

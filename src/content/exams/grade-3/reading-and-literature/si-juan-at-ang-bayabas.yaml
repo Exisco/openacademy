@@ -42,7 +42,7 @@ concepts:
         level: hard
         choices: ["Ayaw na niya ng bayabas.", "Handa na siyang kumilos.", "Gusto niyang asarin si Neneng."]
         answer: "Handa na siyang kumilos."
-        why: "Natuto siya kahapon, kaya kumilos na siya."
+        why: "Natuto siya noong unang araw, kaya kumilos na siya."
       - ask: "Alin ang nangyari **pagkatapos** mapuno ang basket ni Neneng?"
         level: hard
         choices: ["Humiga si Juan sa ilalim ng puno.", "Inutusan ni Nanay si Juan.", "Umuwi si Juan na walang dala."]
@@ -50,7 +50,7 @@ concepts:
         why: "Dumaan si Neneng habang nakahiga si Juan. Umuwi si Juan nang lumubog ang araw."
       - ask: "Bakit sinabi ni Juan na mas nakapapagod ang maghintay?"
         level: hard
-        choices: ["Mabigat ang panungkit kaysa sa puno.", "Buong araw siyang naghintay at nagutom, pero sandali lang ang panunungkit.", "Pinatakbo siya ni Nanay sa ilalim ng puno."]
+        choices: ["Mas mabigat ang panungkit kaysa sa puno.", "Buong araw siyang naghintay at nagutom, pero sandali lang ang panunungkit.", "Pinatakbo siya ni Nanay sa ilalim ng puno."]
         answer: "Buong araw siyang naghintay at nagutom, pero sandali lang ang panunungkit."
         why: "Napuno ang basket sa ilang saglit nang kumilos siya."
       - ask: "Alin ang tamang pagkakasunod-sunod?"
@@ -87,9 +87,9 @@ concepts:
         why: "Sino ang tanong para sa tao."
       - ask: "Aling pangyayari ang **hindi** dapat laktawan sa pagsasalaysay?"
         level: hard
-        choices: ["Naghintay lang si Juan na mahulog ang bunga.", "Humikab si Juan.", "Tumunog ng \"plok\" ang bayabas."]
-        answer: "Naghintay lang si Juan na mahulog ang bunga."
-        why: "Ito ang dahilan kung bakit wala siyang naiuwi."
+        choices: ["Humiram si Juan ng panungkit kay Neneng.", "Maagang gumising si Juan.", "Tumunog ng \"plok\" ang bayabas."]
+        answer: "Humiram si Juan ng panungkit kay Neneng."
+        why: "Ito ang dahilan kung bakit napuno ang basket niya."
       - ask: "Sabi ni Lia: \"Umakyat si Juan at nahulog sa puno.\" Ano ang mali sa salaysay niya?"
         level: hard
         choices: ["Masyado itong mahaba.", "Ginamit niya ang sariling salita.", "May idinagdag siyang hindi nangyari."]
