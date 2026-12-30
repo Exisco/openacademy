@@ -7,7 +7,7 @@
 
 | To | You need |
 | --- | --- |
-| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
+| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers), [scores from parents and teachers](#what-parents-and-teachers-think) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
 | [Open the teacher area](#open-the-teacher-area) | That account, a Resend account and a domain |
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
@@ -284,7 +284,7 @@ For a video made another way, `watermark <video>` adds Mulat, and `short` and `t
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day, but may stop a new channel after far fewer.
 
-To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged, `unlist` takes the old one off the channel's page. Its links still work.
+To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged and the new one is public, `unlist` takes the old one off the channel's page. Its links still work. Then take the old one out of its grade's playlist by hand in YouTube Studio. Before those steps, the daily run could put it back.
 
 **The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, the lesson's name, and the end. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
@@ -292,7 +292,7 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 
 **To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. `reschedule` moves it to another time, and `status` says what YouTube has now. Videos go out on Mondays, Wednesdays and Fridays at 5 PM Philippine time, and each one's Short the day after: at 5 PM, or at 10 AM on a Saturday.
 
-**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public and its `youtube:` line is merged, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. Shorts stay out.
+**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. It never takes one out, so do that by hand when you replace a video, as the last of the steps above. Shorts stay out. `playlist --public` does it for every public lesson video, and [GitHub can run that each day](#let-github-make-and-post-the-videos).
 
 **The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
@@ -319,16 +319,18 @@ Two workflows do this, so no computer of ours has to be on:
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
 5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
 6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
+7. Every run, at least once a day, puts each lesson video that has gone public in its grade's playlist, if the secret `YOUTUBE_PLAYLIST_SIGN_IN` is there. It adds no unlisted videos, but one that is already in a playlist stays there until you take it out by hand.
 
 It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
 
-Unlisted videos can't be made public from GitHub, because its sign-in may only add videos. Use `publish` on your own computer.
+Unlisted videos can't be made public from GitHub, because the sign-in for uploads may only add videos. Use `publish` on your own computer.
 
 **The sign-ins** are secrets of the environment `lesson-videos`, which gives them only to runs of `main`. No npm package runs beside them, and GitHub's own actions there are pinned to exact versions. Anyone who can merge into `main` could still use them, so keep that list short.
 
 | Secret | What it can do | To take it back |
 | --- | --- | --- |
 | `YOUTUBE_SIGN_IN` | Add videos and thumbnails, and see the channel with its private videos. It can't change or delete a video | Remove the app from your [Google account](https://myaccount.google.com/connections). That ends the sign-in on your computer too |
+| `YOUTUBE_PLAYLIST_SIGN_IN` (optional) | Fill the playlists. YouTube has no smaller permission for that, so it could also change or delete videos. Only the playlist step gets it | The same as above |
 | `FACEBOOK_SIGN_IN` | Post and comment on the Mulat Page, read its comments, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
 
 Set it up once, on the Mac that has the sign-ins:
@@ -337,9 +339,10 @@ Set it up once, on the Mac that has the sign-ins:
 2. Under **Deployment branches and tags**, pick the option for selected branches, and add a rule for the branch `main`. Do this before you add a secret.
 3. Run `npm run video -- login --for-github`. Pick the account and the channel, and tick every box. This copies a new sign-in, smaller than the one on your computer. Under **Environment secrets**, add it as `YOUTUBE_SIGN_IN`.
 4. Run `npm run facebook -- copy-for-github`, and add what it copies as `FACEBOOK_SIGN_IN`.
-5. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
+5. For the playlists, run `npm run video -- login --for-playlists` the same way, and add what it copies as `YOUTUBE_PLAYLIST_SIGN_IN`. Without it, only the playlists wait: fill them with `playlist --public` on your own computer.
+6. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
 
-Until both are there, the workflow posts nothing and says so.
+Until `YOUTUBE_SIGN_IN` and `FACEBOOK_SIGN_IN` are there, the workflow posts nothing and says so.
 
 ## Post Shorts on Facebook
 
@@ -469,6 +472,25 @@ Counting starts when the site goes online. To see the numbers, run `npx wrangler
 - The numbers count tries, not children.
 - Anyone can add to the totals, because children don't log in. The server refuses everything else, but can't stop someone sending made-up tries again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
+
+## What parents and teachers think
+
+`/rate-mulat/` asks parents and teachers how likely they are to recommend Mulat to a friend, from 0 to 10. To see the answers, run `npm run feedback`. It shows the Net Promoter Score (NPS) for each month: the percent who gave 9 or 10, less the percent who gave 0 to 6. It goes from -100 to 100.
+
+You can also paste this into the console of the `openacademy` database in the Cloudflare dashboard:
+
+```sql
+SELECT month, who, SUM(answers) AS answers,
+  ROUND(100.0 * SUM(CASE WHEN score >= 9 THEN answers WHEN score <= 6 THEN -answers ELSE 0 END) / SUM(answers)) AS nps
+FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
+```
+
+- With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
+- A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
+- People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
+
+The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
 
 ## Do the lessons help?
 
