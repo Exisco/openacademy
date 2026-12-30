@@ -9,7 +9,7 @@ import { confirmEmail, confirmHours } from '../newsletter/emails';
 import { grades, resend } from '../newsletter/resend';
 import { sendEmail } from './email';
 import { readEmail } from './input';
-import { giveBack, isTooMany, sourceOf } from './limits';
+import { giveBack, isDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
@@ -69,8 +69,9 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
   const wish = readWish(body);
   if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
   const language = body.language as SiteLanguage;
-  const counting = { DB: env.DB, BETTER_AUTH_SECRET: secret };
   const now = Date.now();
+  // Before anything is written, so a flood from many connections can't use up the database's daily writes. What follows writes up to 6 rows.
+  if (await isUsedUp(env, 'new lessons', 'everyone', emailsADay, 24, now) || await isDayFull(env, 6, now, 'forms')) return 503;
   const limits: [what: string, who: string, most: number, status: number][] = [
     ['new lessons from', source, emailsFromOneADay, 503],
     ['new lessons to', mailboxOf(wish.email), emailsToOneADay, 202],
@@ -81,7 +82,7 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
   try {
     for (const limit of limits) {
       const [what, who, most, status] = limit;
-      if (await isTooMany(counting, what, who, most, 24, now)) return status;
+      if (await isTooMany(env, what, who, most, 24, now)) return status;
       counted.push(limit);
     }
     const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
@@ -91,7 +92,7 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
     return 202;
   } finally {
     // Only an email that went out counts. Otherwise a parent could reach the limit, and be told to check their inbox, without one.
-    if (!sent) for (const [what, who] of counted) await giveBack(counting, what, who, 24, now);
+    if (!sent) for (const [what, who] of counted) await giveBack(env, what, who, 24, now);
   }
 }
 
@@ -117,17 +118,20 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
   if (!open || !secret || !env.DB || !address) return 404;
   if (request.method !== 'POST') return 405;
   if (request.headers.get('Origin') !== origin) return 403;
-  if (Number(request.headers.get('Content-Length')) > 5000) return 413;
   const source = sourceOf(request);
-  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, address.what, source, address.most, 1)) return 429;
+  // The limits need a secret, and this one is always here. Without the teacher area's, the site can still send these emails.
+  const counting = { ...env, BETTER_AUTH_SECRET: secret };
+  if (await isFormFlood(counting, address.what, source, address.most)) return 429;
+  const sent = await readShort(request);
+  if (sent === null) return 413;
   let body: Record<string, unknown>;
   try {
-    body = Object(await request.json());
+    body = Object(JSON.parse(sent));
   } catch {
     return 400;
   }
   try {
-    return await address.add(env, secret, source, body);
+    return await address.add(counting, secret, source, body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');

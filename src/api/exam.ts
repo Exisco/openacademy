@@ -2,6 +2,7 @@
 import type { ExamKey } from '../exams/key';
 import { resultOf } from '../usage/format';
 import { lessonStates, together, type Try } from '../usage/results';
+import { isDayFull } from './limits';
 import type { Env } from './worker';
 
 const columns = { notPassed: 'not_passed', passed: 'passed', perfect: 'perfect' } as const;
@@ -9,7 +10,6 @@ const isPlace = (value: unknown, count: number): value is number => Number.isInt
 
 /** Only the ID is checked here. The rest needs the exam's key. */
 function read(body: string): Partial<Record<keyof Try, unknown>> & { exam: string } | null {
-  if (body.length > 5000) return null;
   try {
     const sent = JSON.parse(body);
     return typeof sent?.exam === 'string' && /^[a-z0-9-]{1,80}$/.test(sent.exam) ? sent : null;
@@ -31,8 +31,9 @@ function fits(sent: Partial<Record<keyof Try, unknown>>, { lessons, questions, e
 }
 
 /** Returns the HTTP status to answer with. */
-export async function addTry(request: Request, { ASSETS, DB }: Env): Promise<number> {
-  const sent = read(await request.text());
+export async function addTry(body: string, request: Request, env: Env): Promise<number> {
+  const { ASSETS, DB } = env;
+  const sent = read(body);
   if (!sent) return 400;
   const file = await ASSETS.fetch(new URL(`/exams/${sent.exam}/key.json`, request.url));
   if (!file.ok) return 404;
@@ -42,6 +43,8 @@ export async function addTry(request: Request, { ASSETS, DB }: Env): Promise<num
   if (!fits(sent, key)) return 400;
 
   const { exam, lessons, answers } = sent;
+  // One row for each answer, and one in each of the other two tables.
+  if (await isDayFull(env, answers.length + 2)) return 503;
   const right = answers.filter(([place, choice]) => choice === key.questions[place].right).length;
   const first = sent.before === null ? 1 : 0;
   const column = columns[resultOf(right, answers.length)];

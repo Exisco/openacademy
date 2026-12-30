@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
 import { newLessons } from '../../src/api/new-lessons';
+import { formRowsADay } from '../../src/api/limits';
 import worker, { type Env } from '../../src/api/worker';
 import { lessonEmailsOpen } from '../../src/config/contact';
 import { grades } from '../../src/newsletter/resend';
@@ -66,7 +67,8 @@ it('emails a link first, and puts the parent on the list only after it is used',
 it('keeps no address, not even the ones that never confirm', async () => {
   await post('subscription-requests', wish);
   const { results } = await database.env.DB.prepare('SELECT * FROM tries').all();
-  expect(results).toHaveLength(4);
+  // Three limits for a day and one for an hour, and the day's rows.
+  expect(results).toHaveLength(5);
   expect(JSON.stringify(results)).not.toMatch(/ana|example|192\.0/i);
 });
 
@@ -152,6 +154,19 @@ it('stops one connection after 20 tries an hour, and everyone after 80 emails a 
   for (let n = 21; n <= 80; n++) expect(await post('subscription-requests', { ...wish, email: `${n}@example.com` }, { headers: { 'CF-Connecting-IP': `198.51.100.${n}` } })).toBe(202);
   expect(await post('subscription-requests', { ...wish, email: 'late@example.com' }, { headers: { 'CF-Connecting-IP': '203.0.113.1' } })).toBe(503);
   expect(sent).toHaveLength(80);
+});
+
+it('writes nothing more once the emails or the rows of the day are used up', async () => {
+  const day = Math.floor(Date.now() / 86_400_000);
+  const rows = async () => (await database.env.DB.prepare('SELECT SUM(n) AS n FROM tries').first<{ n: number }>())!.n;
+  await database.env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?, ?, ?)').bind(`forms ${day}`, formRowsADay, (day + 1) * 86_400_000).run();
+  expect(await post('subscription-requests', wish)).toBe(503);
+  expect(await rows()).toBe(formRowsADay);
+  expect(sent).toEqual([]);
+});
+
+it('refuses a message that is too long', async () => {
+  expect(await post('subscription-requests', { ...wish, more: 'x'.repeat(5000) })).toBe(413);
 });
 
 it('says so when Resend has a problem, and logs no address', async () => {
