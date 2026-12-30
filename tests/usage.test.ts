@@ -42,6 +42,7 @@ describe('counting', () => {
     vi.stubEnv('PUBLIC_DEMO', '');
   });
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
   });
@@ -62,6 +63,18 @@ describe('counting', () => {
     page.dispatchEvent(new Event('online'));
     page.dispatchEvent(new Event('online'));
     expect(request).toHaveBeenCalledTimes(2);
+  });
+  it('waits more than a minute if too many came at once, then sends once', async () => {
+    const { countLesson } = await load();
+    vi.useFakeTimers();
+    request.mockResolvedValueOnce(new Response(null, { status: 429 }));
+    countLesson('numbers', 'finished');
+    await vi.advanceTimersByTimeAsync(59_999);
+    page.dispatchEvent(new Event('online'));
+    expect(request).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(600_000);
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
   });
   it('sends a score with nothing else, and says if it arrived', async () => {
     const { sendRating } = await load();

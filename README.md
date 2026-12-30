@@ -343,6 +343,8 @@ The language a reader picks is kept on their device only.
 
 Each lesson has a total for started and finished, and each exam for not passed, passed and perfect. There is no record of a visitor or of one try, and none may be added: `/what-we-count/` promises that to families, so change that page, its translations, the exam pages' own words, `src/usage/` and `src/api/` together.
 
+An address that anyone can write to goes in the `actions` of `src/api/worker.ts`, which limits floods and long messages. Before it writes, it asks `isDayFull` in `src/api/limits.ts`, with the number of rows, so that all of them together can't use up the database for the day. The teacher area's public forms have a daily total of their own, in `isFormFlood`. When it is used up, their tries are no longer counted, but teachers can still log in.
+
 Parents and teachers can score Mulat from 0 to 10 on `/rate-mulat/`. Each score has a total for each month, for parents and for teachers. The questions are for adults, so every link to them says so. Up to Grade 2, where a parent reads along, a lesson ends with a clear invitation, which "Not now" hides on that device for a week, and a score for three months (`src/usage/asked.ts`). From Grade 3 it has one small link (`src/components/AskToRate.astro`).
 
 The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
