@@ -155,9 +155,18 @@ export function resend(key: string) {
         // Someone who is also on another list only leaves ours.
         const elsewhere = lists.length > 1;
         await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
-        // `subscribe` may have chosen a grade and still seen our segment just before it went.
-        if (elsewhere && (await topicsOf(id)).length) {
-          await ask('POST', `contacts/${id}/segments/${segment}`);
+        // `subscribe` may have chosen a grade and still seen our segment just before it went. If Resend can't tell, they go back too, and the next run looks again.
+        if (elsewhere && await topicsOf(id).then((chosen) => chosen.length > 0, () => true)) {
+          // Tried a few times, because no later run would find them.
+          for (let turn = 1; ; turn++) {
+            try {
+              await ask('POST', `contacts/${id}/segments/${segment}`);
+              break;
+            } catch (error) {
+              if (turn === 5) throw error;
+              await wait(turn);
+            }
+          }
           continue;
         }
         count[elsewhere ? 'offOurList' : 'deleted']++;
