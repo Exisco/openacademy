@@ -421,7 +421,7 @@ Parents choose grades at `/new-lessons/`, and open a link that we email them to 
 
    Wait until both say **Verified**.
 2. Create an API key with **Full access**. One that can only send can't add anyone to the list. Never put it in this repository, chat or email.
-3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segment "Parents" and a topic for each grade. Don't rename them in Resend, because we find them by name. Run it again each time a new grade opens on the site: until then nobody can sign up for that grade, and it gets no email.
+3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segment "Parents" and a topic for each grade. Don't rename them or change a topic's description in Resend, because we find them by those. Run it again each time a new grade opens on the site: until then nobody can sign up for that grade, and it gets no email.
 4. Run `npx wrangler secret put RESEND_API_KEY` and paste the key.
 5. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
 6. Have a lawyer read the [privacy notice](#privacy-notice). Then change the note at the top of `src/pages/privacy.astro`, so that it calls only the part about teachers a draft, and fill in both lines of `src/config/contact.ts`: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. Merging that opens the sign-up.
@@ -431,7 +431,7 @@ Parents choose grades at `/new-lessons/`, and open a link that we email them to 
 - **Opens and clicks** are in Resend, under **Broadcasts**. Trust the clicks more: some mail apps open every email by themselves, and others block the picture that counts it.
 - **The free plan** covers 1,000 parents, and 100 single emails a day. We stop at 80 confirm emails a day, 30 of them from one internet connection, and ask later parents to come back tomorrow.
 - **If Saturday's run fails**, Sunday's sends what is missing. You can also start it by hand on either day. It never sends the same grade and week twice. If a new lesson isn't on the live site, the run fails, so check that the site was put online. On Saturday that grade waits. On Sunday its email goes out without the missing lesson, which no later email names.
-- **To forget someone** who writes to us, delete them in Resend under **Contacts**. Each day the workflow deletes those in the segment "Parents" who unsubscribed from everything or have no grade left.
+- **To forget someone** who writes to us, delete them in Resend under **Contacts**. Each day the workflow deletes everyone who unsubscribed from everything and is in the segment "Parents" or has a grade, also if they are on another list of yours. It also deletes those in "Parents" who have no grade left, but takes them only out of "Parents" if they are on another list. It leaves your other contacts alone.
 - **To stop**, set `postalAddress` back to `null`. Leave the workflow on, because it still deletes those who unsubscribe. If you stop for good, delete everyone in Resend under **Contacts** first, because the privacy notice then no longer tells parents what we keep.
 
 ## Turn on the AI check

@@ -7,12 +7,15 @@ import { levels } from '../curriculum/levels.ts';
 
 export const grades = levels.filter((level) => level.open).map(({ id, name }) => ({ id, name }));
 export const segmentName = 'Parents';
+/** The description that `setUp` gives each grade's topic. */
+const topicText = /^New .+ lessons, once a week$/;
 /** Its opens and clicks are counted, which Resend sets for a whole domain. So it isn't the domain that sends login and confirm links. */
 export const broadcastSender = 'Mulat <lessons@news.mulat.ph>';
 
 interface Contact { id: string; email: string; unsubscribed: boolean }
 interface Choice { id: string; subscription: 'opt_in' | 'opt_out' }
 interface Named { id: string; name: string }
+interface Topic extends Named { description?: string | null }
 interface Page<T> { data: T[]; has_more: boolean }
 
 /** Its explanation can repeat an address, so an error keeps only the number. */
@@ -64,10 +67,10 @@ export function resend(key: string) {
     ask,
     /** The segment's id, and the topics. Only `topicOf` a grade without one is an error, so a new grade doesn't stop the others. */
     async places() {
-      const [segments, topics] = [await all<Named>('segments'), await all<Named>('topics')];
+      const [segments, topics] = [await all<Named>('segments'), await all<Topic>('topics')];
       return { segment: idOf(segments, segmentName), topics, topicOf: (name: string) => idOf(topics, name) };
     },
-    parents: (segment: string) => all<Contact>(`contacts?segment_id=${segment}`),
+    parents: (segment: string) => all<Contact>(`segments/${segment}/contacts`),
     /** Makes what is missing, and leaves the rest alone. */
     async setUp() {
       const made: string[] = [];
@@ -103,29 +106,38 @@ export function resend(key: string) {
     },
     /** Forgets every parent who stopped all emails, at once or by taking the tick off everything. Returns how many. */
     async forgetUnsubscribed() {
-      const { segment } = await this.places();
+      const { segment, topics } = await this.places();
+      // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
+      const isGrade = ({ name, description }: Topic) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '');
+      const ours = new Set(topics.filter(isGrade).map(({ id }) => id));
+      // One that Resend tells us too little about isn't here, so nobody is deleted by mistake.
+      const others = new Set(topics.filter((topic) => !isGrade(topic) && topic.description !== undefined).map(({ id }) => id));
+      const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
+      const chosenBy = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
+      const hasGrade = async (id: string) => (await chosenBy(id)).some((topic) => !others.has(topic));
       let gone = 0;
-      /** Someone on another list of this account only leaves ours. */
-      const forget = async (id: string) => {
-        const lists = (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
-        const elsewhere = lists.some((list) => list !== segment);
-        if (elsewhere && !lists.includes(segment)) return;
-        await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
-        gone++;
-      };
-      // Everyone, because a parent isn't in "Parents" if the owner has made it again since.
+      // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then only a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
         if (!unsubscribed) continue;
         // Leaves room for the parents who sign up meanwhile: see `ask`.
         await wait(0.25);
-        // The list can be minutes old by now, and the parent may have signed up again since.
-        if ((await ask<Contact>('GET', `contacts/${id}`)).unsubscribed) await forget(id);
+        if (!(await listsOf(id)).includes(segment) && !(await chosenBy(id)).some((topic) => ours.has(topic))) continue;
+        // Asked last, because the parent may have signed up again since.
+        if (!(await ask<Contact>('GET', `contacts/${id}`)).unsubscribed) continue;
+        await ask('DELETE', `contacts/${id}`);
+        gone++;
       }
-      // Comes last, because it asks about each parent. Any topic counts, because the owner can have given a grade's topic another name.
+      // Comes last, because it asks about each parent.
       for (const { id, unsubscribed } of await this.parents(segment)) {
         if (unsubscribed) continue;
         await wait(0.25);
-        if (!(await all<Choice>(`contacts/${id}/topics`)).some(({ subscription }) => subscription === 'opt_in')) await forget(id);
+        if (await hasGrade(id)) continue;
+        // Someone who still gets the emails of another list only leaves ours.
+        const elsewhere = (await listsOf(id)).some((list) => list !== segment);
+        // Asked again, because the parent may have chosen a grade since.
+        if (await hasGrade(id)) continue;
+        await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
+        gone++;
       }
       return gone;
     },

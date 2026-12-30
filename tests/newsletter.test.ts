@@ -91,7 +91,7 @@ describe('the link that confirms an address', () => {
 
 /** A small copy of what we use of Resend. */
 function fakeResend(people: Record<string, { unsubscribed: boolean; topics: string[]; segments: string[] }> = {}) {
-  const named: Record<string, { id: string; name: string }[]> = { segments: [], topics: [] };
+  const named: Record<string, { id: string; name: string; description?: string }[]> = { segments: [], topics: [] };
   const calls: string[] = [];
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
     const [kind, who, what, which] = new URL(url).pathname.slice(1).split('/').map(decodeURIComponent);
@@ -99,13 +99,13 @@ function fakeResend(people: Record<string, { unsubscribed: boolean; topics: stri
     calls.push(`${method} ${kind}`);
     const optedIn = (topics: { id: string; subscription: string }[]) => topics.filter((t) => t.subscription === 'opt_in').map((t) => t.id);
     if (kind in named && !what) {
-      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name }), Response.json({});
+      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name, description: sent.description }), Response.json({});
       return Response.json({ data: named[kind], has_more: false });
     }
     if (method === 'POST' && !who) people[sent.email] = { unsubscribed: sent.unsubscribed, topics: optedIn(sent.topics), segments: sent.segments.map(({ id }: { id: string }) => id) };
-    else if (method === 'GET' && kind === 'contacts' && !who) {
-      const [after, segment] = ['after', 'segment_id'].map((name) => new URL(url).searchParams.get(name));
-      const all = Object.entries(people).filter(([, { segments }]) => !segment || segments.includes(segment)).map(([email, { unsubscribed }]) => ({ id: email, email, unsubscribed }));
+    else if (method === 'GET' && (what === 'contacts' || (kind === 'contacts' && !who))) {
+      const after = new URL(url).searchParams.get('after');
+      const all = Object.entries(people).filter(([, { segments }]) => !who || segments.includes(who)).map(([email, { unsubscribed }]) => ({ id: email, email, unsubscribed }));
       const from = after ? all.findIndex(({ id }) => id === after) + 1 : 0;
       return Response.json({ data: all.slice(from, from + 2), has_more: all.length > from + 2 });
     } else if (!people[who]) return new Response(`no contact ${who}`, { status: 404 });
@@ -168,6 +168,28 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toBe(0);
     expect(Object.keys(people)).toHaveLength(2);
   });
+  it('leaves someone who stopped alone if nothing shows that they are a parent', async () => {
+    const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: [] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Teacher news'], segments: [] } });
+    await resend('key').setUp();
+    named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', description: 'For teachers' });
+    expect(await resend('key').forgetUnsubscribed()).toBe(0);
+    expect(Object.keys(people)).toHaveLength(2);
+  });
+  it('forgets a parent who stopped all emails, also on another list or in an old segment', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: ['segments-Parents', 'segments-Other'] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Grade 1'], segments: ['segments-Old parents'] } });
+    await resend('key').setUp();
+    expect(await resend('key').forgetUnsubscribed()).toBe(2);
+    expect(people).toEqual({});
+  });
+  it('counts only the topics of grades, whatever their name is now', async () => {
+    const segments = ['segments-Parents'];
+    const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Teacher news'], segments }, 'ben@example.com': { unsubscribed: false, topics: ['topics-Kinder'], segments } });
+    await resend('key').setUp();
+    named.topics.find(({ name }) => name === 'Kinder')!.name = 'Kindergarten';
+    named.topics.push({ id: 'topics-Teacher news', name: 'Teacher news', description: 'For teachers' });
+    expect(await resend('key').forgetUnsubscribed()).toBe(1);
+    expect(Object.keys(people)).toEqual(['ben@example.com']);
+  });
   it('takes a parent who is also on another list off ours only', async () => {
     const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Parents', 'segments-Other'] } });
     await resend('key').setUp();
@@ -197,6 +219,19 @@ describe('the list in Resend', () => {
     });
     expect(await resend('key').forgetUnsubscribed()).toBe(1);
     expect(Object.keys(people)).toEqual(['ben@example.com']);
+  });
+  it('keeps a parent who signs up again while it looks at their lists', async () => {
+    const segments = ['segments-Parents'];
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: ['topics-Grade 1'], segments }, 'ben@example.com': { unsubscribed: false, topics: [], segments } });
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      const who = /\/contacts\/([^/]+)\/segments/.exec(url)?.[1];
+      if (who) Object.assign(people[who], { unsubscribed: false, topics: ['topics-Grade 1'] });
+      return answer(url, options);
+    });
+    expect(await resend('key').forgetUnsubscribed()).toBe(0);
+    expect(Object.keys(people)).toHaveLength(2);
   });
   it('keeps the other grades going while a new grade has no topic', async () => {
     const segments = ['segments-Parents'];
