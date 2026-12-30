@@ -18,9 +18,9 @@ const sender = 'Mulat <lessons@mulat.ph>';
 const triesAnHour = 20;
 /** For one mailbox, so that a link can't be sent again and again to use up Resend's requests. Low, because someone can have many mailboxes. */
 const confirmsADay = 5;
-/** The same, but it also counts the tries that failed. For an hour only, so that a parent can try again soon after Resend was down. */
+/** The same, but it also counts the tries that failed. Low only for an hour, so that a parent can usually try again soon after Resend was down. */
 const confirmTriesAnHour = 10;
-/** The same for a day, so that a link can't be sent all day to use up the database's daily writes. */
+/** The same for a day, so that a link can't be sent all day to use up the database's daily writes. A parent who fails this often must wait until midnight UTC. */
 const confirmTriesADay = 30;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
@@ -109,6 +109,9 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   if (!wish) return 410;
   const now = Date.now();
   // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesADay` keep those few.
+  // The limits for a day are looked at before anything is written, so that tries past them don't add to the hour's row.
+  if (await isUsedUp(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
+  if (await isUsedUp(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
   if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesAnHour, 1, now)) return 429;
   if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
   if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;

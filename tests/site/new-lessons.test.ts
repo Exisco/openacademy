@@ -208,6 +208,7 @@ it('takes one link only 5 times a day, also when the rows of the day are used up
   for (let n = 0; n < 6; n++) answers.push(await post('subscriptions', { token }, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } }));
   expect(answers).toEqual([...Array(5).fill(201), 503]);
   const before = await allTries();
+  expect(await post('subscriptions', { token })).toBe(503);
   expect(await post('subscriptions', { token: 'made.up' })).toBe(410);
   expect(await allTries()).toEqual(before);
 });
@@ -300,14 +301,19 @@ it('takes one link only 30 times a day while Resend is down', async () => {
   const working = resendAnswers;
   resendAnswers = () => new Response('down', { status: 500 });
   const answers: number[] = [];
-  for (let n = 0; n < 31; n++) {
+  for (let n = 0; n < 30; n++) {
     clock.mockReturnValue(midnight + Math.floor(n / 10) * 3_600_000);
     answers.push(await post('subscriptions', { token }));
   }
+  // In a new hour, where a try that counts would write a new row.
+  clock.mockReturnValue(midnight + 3 * 3_600_000);
+  const before = await allTries();
+  answers.push(await post('subscriptions', { token }));
   resendAnswers = working;
   clock.mockRestore();
   log.mockRestore();
   expect(answers).toEqual([...Array(30).fill(502), 503]);
+  expect(await allTries()).toEqual(before);
 });
 
 it('is closed until the owner has filled in who answers for the list, and added the key', async () => {
