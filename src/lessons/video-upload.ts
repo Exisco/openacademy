@@ -11,6 +11,8 @@ type Fetch = typeof fetch;
 export class Stop extends Error {}
 /** YouTube takes no more videos today. */
 export class LimitReached extends Stop {}
+/** YouTube had an error of its own, so a change may have arrived or not. */
+export class Unclear extends Stop {}
 
 /** Our channel, where every lesson video goes. YouTube Studio shows this id under Settings > Channel > Advanced settings. */
 export const channelId = 'UCxHLyXVF7cPj0gWIJAeFqkg';
@@ -169,7 +171,7 @@ async function refusal(answer: Response): Promise<Stop> {
   if (reason === 'insufficientPermissions') return new Stop(`The saved sign-in is too old for this. ${signInAgain}`);
   if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
   if (reason === 'uploadLimitExceeded' || reason === 'quotaExceeded' || reason === 'rateLimitExceeded') return new LimitReached(`YouTube takes no more videos today: ${error.message}`);
-  return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
+  return new (answer.status < 500 ? Stop : Unclear)(`YouTube refused: ${error?.message ?? answer.status}`);
 }
 
 export interface Uploaded { id: string; channel?: string; privacy?: string; publishAt?: string; madeForKids?: boolean }
@@ -320,7 +322,7 @@ export interface Playlist { id: string; inside: string[] }
  * Puts a lesson's video in its grade's public playlist, between the lessons before and after it. Makes the playlist if it's missing.
  * `videos` gives the video of each lesson that has one.
  * `lists` keeps the playlists by title. Give the same one for a whole run, because YouTube can take a while to show what was just made or added.
- * After an error, end the run: a change may have arrived without an answer, and the next run looks again.
+ * After an unclear answer or a broken connection, end the run: a change may have arrived, and the next run looks again.
  * Right after a playlist is made, YouTube can refuse its first video with 409, "already exists". So look inside, and add the video if it isn't there.
  */
 export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, lists: Map<string, Playlist>, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<{ title: string; id: string; added: boolean }> {
@@ -340,22 +342,25 @@ export async function addToPlaylist(planId: string, videos: Map<string, string>,
       : { id: (await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get)).id, inside: [] };
     lists.set(title, list);
   }
-  const { id, inside } = list;
-  if (inside.includes(video)) return { title, id, added: false };
+  const { id } = list;
+  if (list.inside.includes(video)) return { title, id, added: false };
   const order = gradeOrder(level);
   const later = new Set(order.slice(order.indexOf(planId) + 1).map((other) => videos.get(other)));
-  const next = inside.findIndex((other) => later.has(other));
-  const position = next < 0 ? inside.length : next;
   for (let tries = 1; ; tries++) {
+    const next = list.inside.findIndex((other) => later.has(other));
+    const position = next < 0 ? list.inside.length : next;
     const answer = await get(`${playlistItemsAddress}?part=snippet`, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify({ snippet: { playlistId: id, position, resourceId: { kind: 'youtube#video', videoId: video } } }) });
-    if (answer.ok) break;
+    if (answer.ok) {
+      list.inside.splice(position, 0, video);
+      break;
+    }
     const refused = await refusal(answer);
-    if (refused instanceof LimitReached) throw refused;
+    if (refused instanceof LimitReached || refused instanceof Unclear) throw refused;
     if (answer.status !== 409 || tries === 4) throw new Stop(`${refused.message}. The playlist "${title}" is there, but https://youtu.be/${video} isn't in it yet.`);
     await wait(5000 * tries);
-    if ((await look(id)).includes(video)) break;
+    list.inside = await look(id);
+    if (list.inside.includes(video)) break;
   }
-  inside.splice(position, 0, video);
   return { title, id, added: true };
 }
 

@@ -281,7 +281,7 @@ For a video made another way, `watermark <video>` adds Mulat, and `short` and `t
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day, but may stop a new channel after far fewer.
 
-To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged, `unlist` takes the old one off the channel's page. Its links still work.
+To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged and the new one is public, `unlist` takes the old one off the channel's page. Its links still work. Then take the old one out of its grade's playlist by hand in YouTube Studio. Before those steps, the daily run could put it back.
 
 **The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, the lesson's name, and the end. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
@@ -289,7 +289,7 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 
 **To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. `reschedule` moves it to another time, and `status` says what YouTube has now. Videos go out on Mondays, Wednesdays and Fridays at 5 PM Philippine time, and each one's Short the day after: at 5 PM, or at 10 AM on a Saturday.
 
-**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. If a new video replaces one that is in the playlist, take the old one out by hand in YouTube Studio. Shorts stay out. `playlist --public` does it for every public lesson video, and [GitHub can run that each day](#let-github-make-and-post-the-videos).
+**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. It never takes one out, so do that by hand when you replace a video, as the last of the steps above. Shorts stay out. `playlist --public` does it for every public lesson video, and [GitHub can run that each day](#let-github-make-and-post-the-videos).
 
 **The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
@@ -316,7 +316,7 @@ Two workflows do this, so no computer of ours has to be on:
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
 5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
 6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
-7. Every run, at least once a day, puts each lesson video that has gone public in its grade's playlist, if the secret `YOUTUBE_PLAYLIST_SIGN_IN` is there. Unlisted videos stay out.
+7. Every run, at least once a day, puts each lesson video that has gone public in its grade's playlist, if the secret `YOUTUBE_PLAYLIST_SIGN_IN` is there. It adds no unlisted videos, but one that is already in a playlist stays there until you take it out by hand.
 
 It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
 

@@ -202,6 +202,11 @@ describe('a grade\'s playlist', () => {
     expect(there.result.added).toBe(true);
     expect(there.made).toHaveLength(2);
     await expect(run(first, isPublic, { items: [list] }, inside(), refused(), inside(), refused(), inside(), refused(), inside(), refused())).rejects.toThrow("isn't in it yet");
+    // What it sees then decides the place, also for later lessons.
+    const lists = new Map<string, Playlist>();
+    const moved = await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-', 'removed'), refused(), inside('video-of-1-'), {});
+    expect(moved.made.map(({ body }) => body.snippet.position)).toEqual([2, 1]);
+    expect(lists.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
   });
   it('is looked up and made once in a run, because YouTube can show it late', async () => {
     const lists = new Map<string, Playlist>();

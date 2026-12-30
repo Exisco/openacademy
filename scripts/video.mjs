@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
@@ -486,23 +486,35 @@ const commands = {
   async playlist(...ids) {
     if (ids.length === 0) throw new Stop('Name the lessons, or --public for all of them.');
     const all = ids[0] === '--public';
-    if (!all) ids.forEach(readLesson);
+    const named = all ? [] : ids.map((id) => [id, videoOf(readLesson(id).text)]);
     const access = await signedIn();
     const lists = new Map();
+    const problems = [];
     try {
       await checkChannel(access);
       const videos = publicLessonVideos(await channelUploads(access));
+      // Never another video than the one on the lesson's page. addToPlaylist asks YouTube whether it's public.
+      for (const [id, video] of named) if (video) videos.set(id, video);
       const missing = all ? [] : ids.filter((id) => !videos.has(id));
       if (missing.length) throw new Stop(`These have no public video yet: ${missing.join(', ')}.`);
       for (const id of all ? videos.keys() : ids) {
-        const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access, lists);
-        if (added || !all) console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
+        try {
+          const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access, lists);
+          if (added || !all) console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
+        } catch (error) {
+          if (error instanceof LimitReached) throw error;
+          problems.push(`${id}: ${error.message}`);
+          // A change may have arrived without a clear answer, so only a new run knows what is there.
+          if (error instanceof Unclear || !(error instanceof Stop)) break;
+        }
       }
-      if (all) console.log(`All ${videos.size} public lesson videos are in their playlists.`);
+      if (all && !problems.length) console.log(`All ${videos.size} public lesson videos are in their playlists.`);
     } catch (error) {
-      if (!all || !(error instanceof LimitReached)) throw error;
-      console.log(`${error.message} The rest waits for the next run.`);
+      if (!(error instanceof LimitReached)) throw error;
+      if (all) console.log(`${error.message} The rest waits for the next run.`);
+      else problems.push(error.message);
     }
+    if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
   },
 
   async unlist(...given) {
