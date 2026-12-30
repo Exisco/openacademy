@@ -24,8 +24,13 @@ test('a parent can send a score, and is then left alone for three months', async
   await expect(button).toBeHidden();
   expect(sent).toEqual({ who: 'parent', score: 9 });
   // Someone else on the same device can still rate, and isn't thanked for a score they never gave.
+  await page.goto('/');
+  await page.goBack();
+  await expect(button).toBeVisible();
+  await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
   await page.reload();
   await expect(button).toBeVisible();
+  await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeHidden();
   await page.clock.setFixedTime(Date.now() + 80 * 86_400_000);
   await page.goto('/lessons/count-to-100/');

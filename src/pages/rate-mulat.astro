@@ -44,7 +44,8 @@ const words = say({
   </div></div>
   <div class="container-narrow py-10 md:py-12">
     <noscript><p class="mb-8 text-body">{words.script}</p></noscript>
-    <form id="rate-form">
+    {/* No autocomplete, or the browser brings back the last person's answers on reload or Back. */}
+    <form id="rate-form" autocomplete="off">
       <fieldset>
         <legend class="text-title font-semibold text-ink">{words.who}</legend>
         <div class="mt-4 grid gap-3 sm:grid-cols-2">
