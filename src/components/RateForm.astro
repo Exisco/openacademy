@@ -1,0 +1,120 @@
+---
+/** The two questions about Mulat, on /rate-mulat/ and in the window that AskToRate.astro opens over a lesson. A page can have it once. */
+import Icon from './Icon.astro';
+import { speak } from '../config/language';
+import { siteAddress } from '../config/address';
+import { isDemo } from '../config/site';
+import { raters, scores } from '../usage/feedback';
+interface Props { overLesson?: boolean }
+const { overLesson = false } = Astro.props;
+const { to, say } = speak(Astro.url);
+const address = siteAddress + to('/');
+const words = say({
+  en: {
+    helped: 'Did this lesson help your child?', use: 'Would you use this lesson in class?', no: 'No', some: 'A little', yes: 'Yes, a lot', maybe: 'Maybe', sure: 'Yes',
+    who: 'Who are you?', parent: 'A parent, or someone who cares for a child', teacher: 'A teacher or tutor',
+    score: 'How likely are you to recommend Mulat to a friend?', low: '0 is not likely at all', high: '10 is very likely',
+    send: 'Send my rating', sending: 'Sending your score.', problem: "We can't tell if your score reached us. Check your internet and press the button again, or try again tomorrow.",
+    privacy: "We don't ask for your name. We only add your score to this month's total for parents or for teachers.", count: 'What we count',
+    thanks: 'Thank you!', thanksText: 'We added your score.', preview: 'This is a preview, so nothing was sent.', mistake: 'Did you see a mistake in a lesson? The link at the end of each lesson tells us about it.', lessons: 'Go to the lessons',
+    back: 'Back to the lesson',
+    share: { parent: 'Tell other parents about Mulat', teacher: 'Tell other teachers about Mulat' }, facebook: 'Share on Facebook', copy: 'Copy the link', copied: 'Copied',
+  },
+  fil: {
+    helped: 'Nakatulong ba ang araling ito sa anak mo?', use: 'Gagamitin mo ba ang araling ito sa klase?', no: 'Hindi', some: 'Kaunti', yes: 'Oo, malaki', maybe: 'Siguro', sure: 'Oo',
+    who: 'Sino ka?', parent: 'Magulang, o nag-aalaga ng bata', teacher: 'Guro o tutor',
+    score: 'Gaano kalamang na irerekomenda mo ang Mulat sa isang kaibigan?', low: '0 kung hinding-hindi', high: '10 kung siguradong oo',
+    send: 'Ipadala ang rating ko', sending: 'Ipinadadala ang score mo.', problem: 'Hindi namin matiyak kung nakarating sa amin ang score mo. Tingnan ang internet mo at pindutin ulit ang button, o subukan ulit bukas.',
+    privacy: 'Hindi namin hinihingi ang pangalan mo. Idinaragdag lang namin ang score mo sa kabuoan ng mga magulang o ng mga guro para sa buwang ito.', count: 'Ang binibilang namin',
+    thanks: 'Salamat!', thanksText: 'Naidagdag na namin ang score mo.', preview: 'Preview lang ito, kaya walang naipadala.', mistake: 'May nakita ka bang mali sa isang aralin? Masasabi mo ito sa amin sa link sa dulo ng bawat aralin.', lessons: 'Pumunta sa mga aralin',
+    back: 'Bumalik sa aralin',
+    share: { parent: 'Ikuwento ang Mulat sa ibang magulang', teacher: 'Ikuwento ang Mulat sa ibang guro' }, facebook: 'I-share sa Facebook', copy: 'Kopyahin ang link', copied: 'Nakopya na',
+  },
+  ceb: {
+    helped: 'Nakatabang ba kining leksyon sa imong anak?', use: 'Gamiton ba nimo kining leksyon sa klase?', no: 'Wala', some: 'Gamay', yes: 'Oo, dako', maybe: 'Tingali', sure: 'Oo',
+    who: 'Kinsa ka?', parent: 'Ginikanan, o nag-atiman og bata', teacher: 'Magtutudlo o tutor',
+    score: 'Unsa ka posible nga imong irekomenda ang Mulat sa usa ka higala?', low: '0 kon dili gayod', high: '10 kon sigurado gayod',
+    send: 'Ipadala ang akong rating', sending: 'Ginapadala pa ang imong score.', problem: 'Dili mi sigurado kon miabot ba kanamo ang imong score. Tan-awa ang imong internet ug pislita pag-usab ang button, o sulayi pag-usab ugma.',
+    privacy: 'Dili namo pangayoon ang imong ngalan. Idugang lang namo ang imong score sa kinatibuk-an sa mga ginikanan o sa mga magtutudlo niining bulana.', count: 'Ang among giihap',
+    thanks: 'Salamat!', thanksText: 'Nadugang na namo ang imong score.', preview: 'Preview lang kini, busa walay napadala.', mistake: 'Aduna ka bay nakitang sayop sa usa ka leksyon? Masulti nimo kini kanamo sa link sa katapusan sa matag leksyon.', lessons: 'Adto sa mga leksyon',
+    back: 'Balik sa leksyon',
+    share: { parent: 'Isulti ang Mulat sa ubang ginikanan', teacher: 'Isulti ang Mulat sa ubang magtutudlo' }, facebook: 'I-share sa Facebook', copy: 'Kopyaha ang link', copied: 'Nakopya na',
+  },
+});
+---
+{/* No autocomplete, or the browser brings back the last person's answers on reload or Back. */}
+<form id="rate-form" autocomplete="off">
+  <fieldset class:list={{ 'rate-known': overLesson }}>
+    <legend class="text-title font-semibold text-ink">{words.who}</legend>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      {raters.map((who) => (
+        <label class="rate-choice rate-who"><input class="check" type="radio" name="who" value={who} required /><span>{words[who]}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  {overLesson && [[raters[0], words.helped, [words.no, words.some, words.yes]] as const, [raters[1], words.use, [words.no, words.maybe, words.sure]] as const].map(([who, ask, choices]) => (
+    <fieldset class="rate-lesson" data-for={who}>
+      <legend class="text-title font-semibold text-ink">{ask}</legend>
+      <div class="rate-three">
+        {choices.map((choice, place) => <label class="rate-choice rate-score"><input type="radio" name={`lesson-${who}`} value={place} /><span>{choice}</span></label>)}
+      </div>
+    </fieldset>
+  ))}
+  <fieldset class="mt-10" aria-describedby="rate-ends">
+    <legend class="text-title font-semibold text-ink">{words.score}</legend>
+    <p id="rate-ends" class="mt-2 text-small"><span>{words.low}</span><span>{words.high}</span></p>
+    <div class="rate-scores">
+      {scores.map((score) => (
+        <label class="rate-choice rate-score"><input type="radio" name="score" value={score} required /><span>{score}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <button type="submit" class="btn mt-8" disabled>{words.send}</button>
+  <div role="status"><p id="rate-sending" class="mt-3 text-ui" hidden>{words.sending}</p></div>
+  <div role="alert"><p id="rate-problem" class="field-error mt-3" hidden><Icon name="alert" /><span>{words.problem}</span></p></div>
+  <p class="mt-6 text-small">{words.privacy} <a class="link" href={to('/what-we-count/')} target={overLesson ? '_blank' : undefined}>{words.count}</a></p>
+</form>
+<section id="rate-thanks" class="max-w-[60ch]" tabindex="-1" aria-labelledby="rate-thanks-title" hidden>
+  <h2 id="rate-thanks-title" class="text-section font-semibold">{words.thanks}</h2>
+  <p class="mt-3 text-body">{isDemo ? words.preview : words.thanksText}</p>
+  {/* Only after a 9 or 10. Plain links, so nothing loads from Facebook until someone presses one. */}
+  <div id="rate-share" hidden>
+    {raters.map((who) => <h3 class="text-title font-semibold" data-share={who}>{words.share[who]}</h3>)}
+    <p class="rate-share-ways">
+      <a class="btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(address)}`} target="_blank" rel="noopener">{words.facebook}</a>
+      <button type="button" class="btn btn-ghost" data-copy={address}>{words.copy}</button>
+      <span role="status" data-copied hidden>{words.copied}</span>
+    </p>
+    <p class="mt-2 text-small">{address}</p>
+  </div>
+  <p class="mt-3 text-body">{words.mistake}</p>
+  <p class="mt-6">{overLesson ? <button type="button" class="btn" data-closes>{words.back}</button> : <a class="btn" href={to('/')}>{words.lessons}</a>}</p>
+</section>
+<script>
+  import '../usage/rate';
+</script>
+{/* Here and not in global.css, because every page loads that one and the games are close to the weight limit. */}
+<style>
+  #rate-form { max-width: 44rem; }
+  #rate-ends { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1.5rem; }
+  .rate-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+  #rate-share { margin-block: 1.25rem; padding: 1.25rem; border-radius: var(--radius-control); background: var(--color-leaf-tint); }
+  .rate-share-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+  .rate-known { display: none; }
+  /* Each adult gets the question that fits them. */
+  #rate-form:has([value="parent"]:checked) [data-for="teacher"], #rate-form:has([value="teacher"]:checked) [data-for="parent"] { display: none; }
+  .rate-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+  .rate-three span { text-align: center; }
+  .rate-choice { position: relative; display: flex; align-items: center; border: 2px solid var(--color-ink-4); border-radius: var(--radius-control); background: var(--color-white); color: var(--color-ink); font-size: var(--text-body); cursor: pointer; }
+  .rate-choice:hover { border-color: var(--color-leaf); }
+  .rate-choice:has(:checked) { border-color: var(--color-ink); background: var(--color-pencil-tint); box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .rate-choice:has(:focus-visible) { outline: 3px solid var(--color-beam-dark); outline-offset: 2px; }
+  .rate-choice :focus-visible { outline: none; }
+  .rate-who { gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 1rem; }
+  .rate-who .check { margin-top: 0; }
+  .rate-score { justify-content: center; height: 3rem; font-weight: 600; }
+  .rate-score input { position: absolute; inset: 0; appearance: none; cursor: pointer; }
+  @media (width >= 40rem) { .rate-scores { grid-template-columns: repeat(11, 1fr); } }
+  /* High contrast takes away the colours and the shadow that mark the choice. */
+  @media (forced-colors: active) { .rate-choice:has(:checked) { border: 6px solid Highlight; } }
+</style>
