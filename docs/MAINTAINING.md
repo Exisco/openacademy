@@ -124,7 +124,8 @@ One person gets at most 30 login links a day, of which 10 asked for from one int
 
 - On the same school or phone network as a teacher, they can use up that teacher's 10 links there with one connection. The teacher can ask from another network, or you can make them a link with `npm run accounts -- login-link <email>`.
 - From elsewhere, with three or more connections, they can use up one teacher's links for the day everywhere. Make that teacher a link with the same command. We count new-style (IPv6) addresses in blocks of the size many homes get (/56), so someone whose provider gives a larger block needs only one connection.
-- With the emails of several teachers, they can use up the 80 links of the network they are on, and with two or more connections Resend's 100 emails a day. Then nobody there, or nobody at all, gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
+- On a network they share with teachers, they can use up its 80 links, even with made-up emails. Those count too, so that nobody can find out who has an account.
+- With the emails of several teachers and two or more connections, they can use up Resend's 100 emails a day. A home with both an old-style (IPv4) and a new-style address counts as two. Then nobody gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
 
 To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
 

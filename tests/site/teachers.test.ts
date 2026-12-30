@@ -439,6 +439,18 @@ describe('floods', () => {
     expect((await askFrom('203.0.113.2', 'cora@example.com')).sent).toHaveLength(1);
   });
 
+  it('of links from one connection do not show whether someone else has an account', async () => {
+    for (const other of ['cora@example.com', 'nobody@example.com']) {
+      await sql('DELETE FROM tries');
+      for (let i = 0; i < 78; i++) await isTooMany(env(), 'links from here', '203.0.113.1', 80, 24);
+      // Asked twice within the minute, it counts once, with or without an account.
+      await askFrom('203.0.113.1', other, other);
+      expect((await askFrom('203.0.113.1', 'ana@example.com')).sent, other).toHaveLength(1);
+      await endWaits();
+      expect((await askFrom('203.0.113.1', 'ana@example.com')).sent, other).toHaveLength(0);
+    }
+  });
+
   it('of requests from many connections stop at 200 a day', async () => {
     for (let i = 0; i < 199; i++) await isTooMany(env(), 'requests', 'everyone', 200, 24);
     expect(await from('203.0.113.1', 'requests', flor)).toBe(204);
