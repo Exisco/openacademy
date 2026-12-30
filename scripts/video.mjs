@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
@@ -153,26 +153,38 @@ function findMade(name) {
   return artifacts.find(({ expired, workflow_run: run }) => !expired && run.head_repository_id === run.repository_id);
 }
 
-/** Puts every public lesson video in its grade's playlist. Those that are there already stay as they are. */
-async function fillPlaylists() {
-  const access = await signedIn();
-  await checkChannel(access);
+/** The public video of each lesson that has one. */
+async function publicLessonVideos(access) {
   const lessons = plannedLessons.filter((plan) => existsSync(lessonFile(plan))).map(({ id }) => {
     const { text, details } = readLesson(id);
     return { id, title: details('youtube').snippet.title, named: videoOf(text) };
   });
-  const videos = publicVideos(lessons, await channelVideos(access));
-  const problems = [];
-  for (const [id, video] of videos) {
-    try {
-      const { title, added } = await addToPlaylist(id, videos, siteName, access);
-      if (added) console.log(`Added to "${title}": https://youtu.be/${video}`);
-    } catch (error) {
-      if (!(error instanceof Stop)) throw error;
-      problems.push(`${id}: ${error.message}`);
+  return publicVideos(lessons, await channelUploads(access));
+}
+
+/** Puts every public lesson video in its grade's playlist, in place of the video that it replaced. */
+async function fillPlaylists() {
+  const access = await signedIn();
+  const problems = [], lists = new Map();
+  try {
+    await checkChannel(access);
+    const videos = await publicLessonVideos(access);
+    for (const [id, video] of videos) {
+      try {
+        const { title, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
+        if (added) console.log(`Added to "${title}": https://youtu.be/${video}`);
+        for (const old of removed) console.log(`Took the replaced video out of "${title}": https://youtu.be/${old}`);
+      } catch (error) {
+        if (error instanceof LimitReached) throw error;
+        // A broken connection too, so that it doesn't hide the other problems.
+        problems.push(`${id}: ${error.message}`);
+      }
     }
+    console.log(`${videos.size - problems.length} of ${videos.size} public lesson videos are in their playlists.`);
+  } catch (error) {
+    if (!(error instanceof LimitReached)) throw error;
+    console.log(`${error.message} The rest waits for the next run.`);
   }
-  console.log(`${videos.size - problems.length} of ${videos.size} public lesson videos are in their playlists.`);
   if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
 }
 
@@ -503,15 +515,15 @@ const commands = {
     if (ids[0] === '--public') return fillPlaylists();
     const lessons = ids.map(readLesson);
     for (const { path, text } of lessons) if (!videoOf(text)) throw new Stop(`${path} names no video.`);
-    const videos = new Map(plannedLessons.filter((plan) => existsSync(lessonFile(plan))).flatMap((plan) => {
-      const video = videoOf(read(lessonFile(plan)));
-      return video ? [[plan.id, video]] : [];
-    }));
     const access = await signedIn();
     await checkChannel(access);
+    const videos = await publicLessonVideos(access), lists = new Map();
+    // The named ones, also if they aren't public, so that addToPlaylist says so.
+    ids.forEach((id, i) => videos.set(id, videoOf(lessons[i].text)));
     for (const id of ids) {
-      const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access);
+      const { title, id: list, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
       console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
+      for (const old of removed) console.log(`Took the replaced video out: https://youtu.be/${old}`);
     }
   },
 

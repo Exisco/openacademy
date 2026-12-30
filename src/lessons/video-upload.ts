@@ -64,10 +64,12 @@ export const signInUrl = (client: Client, redirect: string, state: string, chall
     prompt: 'select_account consent',
   })}`;
 
+const signInAgain = 'Run: npm run video -- login. For a secret on GitHub, add --for-github (YOUTUBE_SIGN_IN) or --for-playlists (YOUTUBE_PLAYLIST_SIGN_IN), and paste the new sign-in there.';
+
 async function askForToken(client: Client, more: Record<string, string>, get: Fetch) {
   const answer = await get(tokenAddress, { method: 'POST', body: new URLSearchParams({ client_id: client.id, client_secret: client.secret, ...more }) });
   const reply = await answer.json().catch(() => ({}));
-  if (reply.error === 'invalid_grant') throw new Stop('Google no longer accepts the saved sign-in. Run: npm run video -- login');
+  if (reply.error === 'invalid_grant') throw new Stop(`Google no longer accepts the saved sign-in. ${signInAgain}`);
   if (!answer.ok) throw new Stop(`Google refused the sign-in: ${reply.error_description ?? reply.error ?? answer.status}`);
   return reply;
 }
@@ -90,7 +92,7 @@ export async function checkChannel(access: string, get: Fetch = fetch): Promise<
   if (!answer.ok) throw await refusal(answer);
   const [found] = (await answer.json()).items ?? [];
   if (!found) throw new Stop(noChannel);
-  if (found.id !== channelId) throw new Stop(`This sign-in is for the channel "${found.snippet.title}" (${found.id}), but lesson videos go to ${channelId}. Run npm run video -- login and pick that channel.`);
+  if (found.id !== channelId) throw new Stop(`This sign-in is for the channel "${found.snippet.title}" (${found.id}), but lesson videos go to ${channelId}. Sign in again and pick that channel. ${signInAgain}`);
   return found.snippet.title;
 }
 
@@ -164,7 +166,7 @@ async function refusal(answer: Response): Promise<Stop> {
   const { error } = await answer.json().catch(() => ({}));
   const reason = error?.errors?.[0]?.reason;
   if (reason === 'youtubeSignupRequired') return new Stop(noChannel);
-  if (reason === 'insufficientPermissions') return new Stop('The saved sign-in is too old for this. Run: npm run video -- login');
+  if (reason === 'insufficientPermissions') return new Stop(`The saved sign-in is too old for this. ${signInAgain}`);
   if (reason === 'accessNotConfigured' || reason === 'SERVICE_DISABLED') return new Stop('The YouTube Data API v3 isn\'t turned on in your Google Cloud project. Turn it on, wait a few minutes and try again.');
   if (reason === 'uploadLimitExceeded' || reason === 'quotaExceeded' || reason === 'rateLimitExceeded') return new LimitReached(`YouTube takes no more videos today: ${error.message}`);
   return new Stop(`YouTube refused: ${error?.message ?? answer.status}`);
@@ -276,22 +278,27 @@ async function listAll(address: string, token: string, get: Fetch) {
 
 export interface OnChannel { id: string; privacy: string }
 
-/** Every video on our channel by its title, private ones too. The newest wins if two have the same title. */
-export async function channelVideos(token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> {
+/** Every video on our channel, newest first, private ones too. */
+export async function channelUploads(token: string, get: Fetch = fetch): Promise<(OnChannel & { title: string })[]> {
   // YouTube keeps all of a channel's uploads in a list with the channel's own id, newest first.
   const items = await listAll(`${playlistItemsAddress}?part=snippet,status&playlistId=UU${channelId.slice(2)}`, token, get);
-  return new Map(items.reverse().map(({ snippet, status }) => [snippet.title, { id: snippet.resourceId.videoId, privacy: status.privacyStatus }]));
+  return items.map(({ snippet, status }) => ({ title: snippet.title, id: snippet.resourceId.videoId, privacy: status.privacyStatus }));
 }
+
+/** Those videos by title. The newest wins if two have the same title. */
+export const channelVideos = async (token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> =>
+  new Map((await channelUploads(token, get)).reverse().map(({ title, id, privacy }) => [title, { id, privacy }]));
 
 /**
  * The public video of each lesson, for its grade's playlist. `lessons` gives the title of each lesson's video, and the video that its page names.
  * A video can be public before a pull request names it on the page, so the channel's title counts too.
+ * `uploads` has every video, because a replacement that isn't public yet has the same title as the public one.
  */
-export function publicVideos(lessons: { id: string; title: string; named?: string }[], channel: Map<string, OnChannel>): Map<string, string> {
-  const open = new Set([...channel.values()].filter(({ privacy }) => privacy === 'public').map(({ id }) => id));
+export function publicVideos(lessons: { id: string; title: string; named?: string }[], uploads: (OnChannel & { title: string })[]): Map<string, string> {
+  const open = uploads.filter(({ privacy }) => privacy === 'public');
   return new Map(lessons.flatMap(({ id, title, named }) => {
-    const video = [named, channel.get(title)?.id].find((one) => one && open.has(one));
-    return video ? [[id, video] as const] : [];
+    const video = open.find((one) => one.id === named) ?? open.find((one) => one.title === title);
+    return video ? [[id, video.id] as const] : [];
   }));
 }
 
@@ -305,36 +312,64 @@ async function create(address: string, body: object, token: string, get: Fetch) 
 export const gradeOrder = (level: string) =>
   subjects.flatMap((subject) => plannedLessons.filter((plan) => plan.level === level && plan.subject === subject.id).map((plan) => plan.id));
 
+/** A playlist and what is inside, in order. `item` is the video's place in the playlist, which YouTube needs to take it out. */
+export interface Playlist { id: string; inside: { item: string; video: string; title?: string }[] }
+
+const lookInside = async (id: string, token: string, get: Fetch): Promise<Playlist['inside']> =>
+  (await listAll(`${playlistItemsAddress}?part=snippet&playlistId=${id}`, token, get)).map((item) => ({ item: item.id, video: item.snippet.resourceId.videoId, title: item.snippet.title }));
+
+/** Our public playlist with that title. Makes it if it's missing. */
+async function openPlaylist(title: string, token: string, get: Fetch): Promise<Playlist> {
+  const found = (await listAll(`${playlistsAddress}?part=snippet&mine=true`, token, get)).find((list) => list.snippet.title === title);
+  if (found) return { id: found.id, inside: await lookInside(found.id, token, get) };
+  const { id } = await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get);
+  return { id, inside: [] };
+}
+
 /**
  * Puts a lesson's video in its grade's public playlist, between the lessons before and after it. Makes the playlist if it's missing.
+ * Takes out videos with the same title, which this one replaced. They stay on the channel.
  * `videos` gives the video of each lesson that has one.
+ * `lists` keeps the playlists by title. Give the same one for a whole run, because YouTube can take a while to show what was just made or added.
  * Right after a playlist is made, YouTube can refuse its first video with 409, "already exists". So look inside, and add the video if it isn't there.
  */
-export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<{ title: string; id: string; added: boolean }> {
+export async function addToPlaylist(planId: string, videos: Map<string, string>, siteName: string, token: string, lists: Map<string, Playlist>, get: Fetch = fetch, wait = (ms: number) => new Promise((done) => setTimeout(done, ms))): Promise<{ title: string; id: string; added: boolean; removed: string[] }> {
   const { level } = getPlannedLesson(planId);
   const video = videos.get(planId);
   if (!video) throw new Stop('This lesson has no video yet.');
   // People would see a gap in the playlist.
-  const { status } = await findVideo(video, token, get);
+  const { title: videoTitle, status } = await findVideo(video, token, get);
   if (status.privacyStatus !== 'public') throw new Stop(`https://youtu.be/${video} isn't public yet. Add it once it is.`);
   const title = `${getLevel(level).name} lessons | ${siteName}`;
-  const found = (await listAll(`${playlistsAddress}?part=snippet&mine=true`, token, get)).find((list) => list.snippet.title === title);
-  const { id } = found ?? await create(`${playlistsAddress}?part=snippet,status`, { snippet: { title }, status: { privacyStatus: 'public' } }, token, get);
-  const look = async (): Promise<string[]> => (await listAll(`${playlistItemsAddress}?part=snippet&playlistId=${id}`, token, get)).map((item) => item.snippet.resourceId.videoId);
-  let inside = found ? await look() : [];
-  if (inside.includes(video)) return { title, id, added: false };
+  const list = lists.get(title) ?? await openPlaylist(title, token, get);
+  lists.set(title, list);
+  const { id } = list;
+  const isInside = () => list.inside.some((one) => one.video === video);
+  const added = !isInside();
   const order = gradeOrder(level);
   const later = new Set(order.slice(order.indexOf(planId) + 1).map((other) => videos.get(other)));
-  for (let tries = 1; ; tries++) {
-    const next = inside.findIndex((other) => later.has(other));
-    const answer = await get(`${playlistItemsAddress}?part=snippet`, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify({ snippet: { playlistId: id, position: next < 0 ? inside.length : next, resourceId: { kind: 'youtube#video', videoId: video } } }) });
-    if (answer.ok) return { title, id, added: true };
-    const { message } = await refusal(answer);
-    if (answer.status !== 409 || tries === 4) throw new Stop(`${message}. The playlist "${title}" is there, but https://youtu.be/${video} isn't in it yet.`);
+  for (let tries = 1; !isInside(); tries++) {
+    const next = list.inside.findIndex((one) => later.has(one.video));
+    const position = next < 0 ? list.inside.length : next;
+    const answer = await get(`${playlistItemsAddress}?part=snippet`, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify({ snippet: { playlistId: id, position, resourceId: { kind: 'youtube#video', videoId: video } } }) });
+    if (answer.ok) {
+      list.inside.splice(position, 0, { item: (await answer.json()).id, video, title: videoTitle });
+      break;
+    }
+    const refused = await refusal(answer);
+    if (refused instanceof LimitReached) throw refused;
+    if (answer.status !== 409 || tries === 4) throw new Stop(`${refused.message}. The playlist "${title}" is there, but https://youtu.be/${video} isn't in it yet.`);
     await wait(5000 * tries);
-    inside = await look();
-    if (inside.includes(video)) return { title, id, added: true };
+    list.inside = await lookInside(id, token, get);
   }
+  const removed = [];
+  for (const old of list.inside.filter((one) => one.video !== video && one.title === videoTitle)) {
+    const answer = await get(`${playlistItemsAddress}?id=${old.item}`, { method: 'DELETE', headers: jsonHeaders(token) });
+    if (!answer.ok) throw await refusal(answer);
+    list.inside.splice(list.inside.indexOf(old), 1);
+    removed.push(old.video);
+  }
+  return { title, id, added, removed };
 }
 
 /** The id in a video's address, or the id itself. */

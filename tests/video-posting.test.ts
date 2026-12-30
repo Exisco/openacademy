@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
+import { channelId, channelVideos, describeVideo, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -61,9 +61,35 @@ it('finds what the channel has,the newest of two with the same title', async () 
   expect(found.get('A')).toEqual({ id: 'new', privacy: 'private' });
 });
 it('picks only public videos for the playlists, also before a lesson\'s page names them', () => {
-  const channel = new Map([['A', { id: 'a', privacy: 'public' }], ['B', { id: 'b', privacy: 'private' }], ['C', { id: 'c', privacy: 'unlisted' }], ['Old title', { id: 'd', privacy: 'public' }], ['E', { id: 'new-e', privacy: 'public' }]]);
-  const lessons = [{ id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'renamed', title: 'New title', named: 'd' }, { id: 'replaced', title: 'E', named: 'unlisted-e' }, { id: 'no-video', title: 'F' }];
-  expect([...publicVideos(lessons, channel)]).toEqual([['just-public', 'a'], ['renamed', 'd'], ['replaced', 'new-e']]);
+  const uploads = [
+    { title: 'G', id: 'new-g', privacy: 'unlisted' }, { title: 'A', id: 'a', privacy: 'public' }, { title: 'B', id: 'b', privacy: 'private' }, { title: 'C', id: 'c', privacy: 'unlisted' },
+    { title: 'Old title', id: 'd', privacy: 'public' }, { title: 'E', id: 'new-e', privacy: 'public' }, { title: 'E', id: 'unlisted-e', privacy: 'unlisted' }, { title: 'G', id: 'g', privacy: 'public' },
+  ];
+  const lessons = [{ id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'renamed', title: 'New title', named: 'd' }, { id: 'replaced', title: 'E', named: 'unlisted-e' }, { id: 'no-video', title: 'F' }, { id: 'replaced-soon', title: 'G', named: 'g' }];
+  expect([...publicVideos(lessons, uploads)]).toEqual([['just-public', 'a'], ['renamed', 'd'], ['replaced', 'new-e'], ['replaced-soon', 'g']]);
+});
+it('fills the playlists until YouTube\'s daily limit, and still tells the problems before it', { timeout: 30_000 }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'playlists-'));
+  try {
+    const items = ['which-has-more', 'talas-snack'].map((id, i) => ({ snippet: { title: describeVideo(id, 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId: `video-${i}` } }, status: { privacyStatus: 'public' } }));
+    // `videos` is what happens when the script asks about each video, one after another.
+    const fill = (...videos: ('broken' | 'limit')[]) => {
+      writeFileSync(join(folder, 'youtube.mjs'), `const videos = ${JSON.stringify(videos)};
+        const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+        globalThis.fetch = async (url) => {
+          if (url.includes('/token')) return json({ access_token: 'x' });
+          if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
+          if (url.includes('/playlistItems?')) return json(${JSON.stringify({ items })});
+          if (videos.shift() === 'broken') throw new TypeError('fetch failed');
+          return json({ error: { message: 'Quota.', errors: [{ reason: 'quotaExceeded' }] } }, 403);
+        };`);
+      return spawnSync('node', ['--import', join(folder, 'youtube.mjs'), 'scripts/video.mjs', 'playlist', '--public'], { encoding: 'utf8', env: { ...process.env, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
+    };
+    expect(fill('limit')).toMatchObject({ status: 0, stdout: expect.stringContaining('The rest waits for the next run.') });
+    expect(fill('broken', 'limit')).toMatchObject({ status: 1, stdout: expect.stringContaining('The rest waits for the next run.'), stderr: expect.stringMatching(/These need a look:\n- .*: fetch failed/) });
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 it('knows YouTube\'s daily limit from other refusals', async () => {
   const refuse = (reason: string) => uploadVideo(new Uint8Array([1]), {} as never, 'token', (async () => json({ error: { message: 'No', errors: [{ reason }] } }, 400)) as unknown as typeof fetch);
