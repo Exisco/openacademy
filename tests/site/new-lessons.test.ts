@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { getPlatformProxy } from 'wrangler';
 import { newLessons } from '../../src/api/new-lessons';
-import { formRowsADay } from '../../src/api/limits';
+import { formRowsADay, signUpRowsADay } from '../../src/api/limits';
 import worker, { type Env } from '../../src/api/worker';
 import { lessonEmailsOpen } from '../../src/config/contact';
 import { grades } from '../../src/newsletter/resend';
@@ -156,17 +156,70 @@ it('stops one connection after 20 tries an hour, and everyone after 80 emails a 
   expect(sent).toHaveLength(80);
 });
 
-it('writes nothing more once the emails or the rows of the day are used up', async () => {
+const allTries = async () => (await database.env.DB.prepare('SELECT * FROM tries ORDER BY key').all()).results;
+const useUp = (total: string, rows: number) => {
   const day = Math.floor(Date.now() / 86_400_000);
-  const rows = async () => (await database.env.DB.prepare('SELECT SUM(n) AS n FROM tries').first<{ n: number }>())!.n;
-  await database.env.DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?, ?, ?)').bind(`forms ${day}`, formRowsADay, (day + 1) * 86_400_000).run();
+  return database.env.DB.prepare('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)').bind(`${total} ${day}`, rows, (day + 1) * 86_400_000).run();
+};
+
+it('writes nothing more once the emails or the rows of the day are used up', async () => {
+  await useUp('sign-up', signUpRowsADay);
+  const full = await allTries();
   expect(await post('subscription-requests', wish)).toBe(503);
-  expect(await rows()).toBe(formRowsADay);
+  expect(await allTries()).toEqual(full);
   expect(sent).toEqual([]);
+
+  await database.env.DB.exec('DELETE FROM tries');
+  for (let n = 0; n < 80; n++) await post('subscription-requests', { ...wish, email: `${n}@example.com` }, { headers: { 'CF-Connecting-IP': `198.51.100.${n}` } });
+  expect(sent).toHaveLength(80);
+  const before = await allTries();
+  expect(await post('subscription-requests', wish)).toBe(503);
+  expect(await allTries()).toEqual(before);
+});
+
+it('writes nothing for a mailbox or a connection that is past its limit', async () => {
+  for (let n = 0; n < 3; n++) await post('subscription-requests', wish);
+  const before = await allTries();
+  expect(await post('subscription-requests', wish)).toBe(202);
+  expect(await allTries()).toEqual(before);
+  const clock = vi.spyOn(Date, 'now');
+  const midnight = Math.floor(Date.now() / 86_400_000) * 86_400_000;
+  await database.env.DB.exec('DELETE FROM tries');
+  for (let n = 0; n < 30; n++) {
+    clock.mockReturnValue(midnight + Math.floor(n / 15) * 3_600_000);
+    await post('subscription-requests', { ...wish, email: `${n}@example.com` });
+  }
+  const used = await allTries();
+  expect(await post('subscription-requests', wish)).toBe(503);
+  clock.mockRestore();
+  expect(await allTries()).toEqual(used);
+});
+
+it('stays open when the rows for the forms of the teacher area are used up', async () => {
+  await useUp('forms', formRowsADay);
+  expect(await post('subscription-requests', wish)).toBe(202);
+});
+
+it('takes one link only 20 times a day, also when the rows of the day are used up', async () => {
+  await post('subscription-requests', wish);
+  const token = tokenIn(sent[0]);
+  await useUp('sign-up', signUpRowsADay);
+  const answers: number[] = [];
+  for (let n = 0; n < 21; n++) answers.push(await post('subscriptions', { token }, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } }));
+  expect(answers).toEqual([...Array(20).fill(201), 503]);
+  const before = await allTries();
+  expect(await post('subscriptions', { token: 'made.up' })).toBe(410);
+  expect(await allTries()).toEqual(before);
 });
 
 it('refuses a message that is too long', async () => {
   expect(await post('subscription-requests', { ...wish, more: 'x'.repeat(5000) })).toBe(413);
+});
+
+it('refuses a message that breaks off', async () => {
+  const body = new ReadableStream({ start: (stream) => stream.error(new Error('The connection was lost.')) });
+  const request = new Request(`${site}/api/subscription-requests`, { method: 'POST', body, headers: { Origin: site }, duplex: 'half' } as RequestInit);
+  expect(await newLessons(request, env, true)).toBe(400);
 });
 
 it('says so when Resend has a problem, and logs no address', async () => {

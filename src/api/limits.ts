@@ -92,35 +92,39 @@ export async function isFlood({ PER_BROWSER, PER_CONNECTION }: Env, request: Req
  * until midnight UTC, so this leaves the rest for teachers and the daily cleanup. Raise it on a paid plan.
  */
 export const rowsADay = 80_000;
-/** The same for counting tries of the teacher area's public forms and of the sign-up for emails. It is apart, so a flood of counts can't keep teachers out, or the other way round. */
+/** The same for counting tries of the teacher area's public forms. It is apart, so a flood of counts can't keep teachers out, or the other way round. */
 export const formRowsADay = 10_000;
+/** The same for asking for new lessons by email. The 80 emails of a day need about 700. */
+export const signUpRowsADay = 5_000;
+const dayTotals = { rows: rowsADay, forms: formRowsADay, 'sign-up': signUpRowsADay };
 
 /**
  * Sets aside `rows` of today's writes, and one for this note itself. True if too few are left: then write nothing.
  * It keeps one number for the day, about nobody, and src/api/cleanup.ts deletes it afterwards.
  */
-export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), total: 'rows' | 'forms' = 'rows') {
+export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), total: keyof typeof dayTotals = 'rows') {
   const day = Math.floor(now / 86_400_000);
   const kept = await DB.prepare('INSERT INTO tries (key, n, ends_at) VALUES (?1, ?2, ?3) ON CONFLICT (key) DO UPDATE SET n = n + ?2 WHERE n + ?2 <= ?4 RETURNING n')
-    .bind(`${total} ${day}`, rows + 1, (day + 1) * 86_400_000, total === 'rows' ? rowsADay : formRowsADay).first();
+    .bind(`${total} ${day}`, rows + 1, (day + 1) * 86_400_000, dayTotals[total]).first();
   return !kept;
 }
 
 /** The same question about those forms, but it only looks and never writes. */
-export async function isFormDayFull({ DB }: Env, rows: number, now = Date.now()) {
-  const today = await DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`forms ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
-  return Boolean(today && today.n + rows + 1 > formRowsADay);
+export async function isFormDayFull({ DB }: Env, rows: number, now = Date.now(), total: 'forms' | 'sign-up' = 'forms') {
+  const today = await DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`${total} ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
+  return Boolean(today && today.n + rows + 1 > dayTotals[total]);
 }
 
 /**
- * Counts one more try of a public form in the teacher area, or of the sign-up for emails. True if this connection sent too many in this hour.
+ * Counts one more try of a public form in the teacher area, or of asking for new lessons by email. True if this connection sent too many in this hour.
  * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. Without it,
  * links and codes are still too long to guess, a wrong one adds no rows, and links and requests have daily limits of their own.
+ * Asking for new lessons then stops at `isDayFull`: see new-lessons.ts.
  */
-export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
+export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now(), total: 'forms' | 'sign-up' = 'forms') {
   // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.
-  if (await isFormDayFull(env, 1, now)) return false;
+  if (await isFormDayFull(env, 1, now, total)) return false;
   if (await isTooMany(env, form, who, anHour, 1, now)) return true;
-  await isDayFull(env, 1, now, 'forms');
+  await isDayFull(env, 1, now, total);
   return false;
 }

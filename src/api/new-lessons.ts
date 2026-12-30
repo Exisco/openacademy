@@ -16,8 +16,8 @@ import type { Env } from './worker';
 const sender = 'Mulat <lessons@mulat.ph>';
 /** From one internet connection, which many homes can share. */
 const triesAnHour = 20;
-/** More, because it needs a link that we signed and sends no email. */
-const confirmsAnHour = 100;
+/** For one mailbox, so that a link can't be sent again and again to use up Resend's requests. */
+const confirmsADay = 20;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
@@ -70,13 +70,16 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
   if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
   const language = body.language as SiteLanguage;
   const now = Date.now();
-  // Before anything is written, so a flood from many connections can't use up the database's daily writes. What follows writes up to 6 rows.
-  if (await isUsedUp(env, 'new lessons', 'everyone', emailsADay, 24, now) || await isDayFull(env, 6, now, 'forms')) return 503;
   const limits: [what: string, who: string, most: number, status: number][] = [
     ['new lessons from', source, emailsFromOneADay, 503],
     ['new lessons to', mailboxOf(wish.email), emailsToOneADay, 202],
     ['new lessons', 'everyone', emailsADay, 503],
   ];
+  // Only looked at before anything is written, so that requests past a limit can't use up the day's rows for every parent.
+  for (const [what, who, most, status] of limits) if (await isUsedUp(env, what, who, most, 24, now)) return status;
+  if (await isFormFlood(env, 'new lessons from', source, triesAnHour, now, 'sign-up')) return 429;
+  // So a flood from many connections can't use up the database's daily writes. What follows writes up to 6 rows.
+  if (await isDayFull(env, 6, now, 'sign-up')) return 503;
   const counted: typeof limits = [];
   let sent = false;
   try {
@@ -97,41 +100,38 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
 }
 
 /** `POST /api/subscriptions`: the page sends it when the parent presses the button. Opening the link is only a visit, so a mail app that checks links confirms nobody. */
-async function addSubscription(_: Env, secret: string, __: string, body: Record<string, unknown>): Promise<number> {
+async function addSubscription(env: Env, secret: string, _: string, body: Record<string, unknown>): Promise<number> {
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
+  // Needs no total for the day: only a link that we sent gets this far, and those are few.
+  if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24)) return 503;
   await resend(secret).subscribe(wish.email, wish.grades);
   return 201;
 }
 
-/** Each has its own count of tries, so parents can still confirm on a connection that has used up its requests. */
-const addresses: Record<string, { add: typeof addRequest; what: string; most: number }> = {
-  '/api/subscription-requests': { add: addRequest, what: 'new lessons from', most: triesAnHour },
-  '/api/subscriptions': { add: addSubscription, what: 'new lessons confirmed from', most: confirmsAnHour },
-};
+/** Each has its own limits, so parents can still confirm on a connection that has used up its requests. */
+const addresses: Record<string, typeof addRequest> = { '/api/subscription-requests': addRequest, '/api/subscriptions': addSubscription };
 
 export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
   const { origin, pathname } = new URL(request.url);
-  const address = Object.hasOwn(addresses, pathname) && addresses[pathname];
+  const add = Object.hasOwn(addresses, pathname) && addresses[pathname];
   const secret = env.RESEND_API_KEY;
   // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
-  if (!open || !secret || !env.DB || !address) return 404;
+  if (!open || !secret || !env.DB || !add) return 404;
   if (request.method !== 'POST') return 405;
   if (request.headers.get('Origin') !== origin) return 403;
-  const source = sourceOf(request);
-  // The limits need a secret, and this one is always here. Without the teacher area's, the site can still send these emails.
-  const counting = { ...env, BETTER_AUTH_SECRET: secret };
-  if (await isFormFlood(counting, address.what, source, address.most)) return 429;
-  const sent = await readShort(request);
-  if (sent === null) return 413;
   let body: Record<string, unknown>;
   try {
+    const sent = await readShort(request);
+    if (sent === null) return 413;
     body = Object(JSON.parse(sent));
   } catch {
     return 400;
   }
+  // The limits need a secret, and this one is always here. Without the teacher area's, the site can still send these emails.
+  const counting = { ...env, BETTER_AUTH_SECRET: secret };
   try {
-    return await address.add(counting, secret, source, body);
+    return await add(counting, secret, sourceOf(request), body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');

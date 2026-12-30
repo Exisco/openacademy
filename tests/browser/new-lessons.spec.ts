@@ -29,6 +29,13 @@ test('a parent asks for new lessons by email and confirms', async ({ page }) => 
   ]);
 });
 
+test('what we count says in every language what the form keeps of an internet address', async ({ page }) => {
+  for (const [path, words] of [['', 'There is one exception: the form that asks for new lessons by email.'], ['/fil', 'May isang eksepsiyon: ang form'], ['/ceb', 'Adunay usa ka eksepsiyon: ang form']]) {
+    await page.goto(`${path}/what-we-count/`);
+    await expect(page.getByText(words)).toBeVisible();
+  }
+});
+
 test('a parent whose link has run out lands in the form', async ({ page }) => {
   await page.route('**/api/subscription*', (route) => route.fulfill({ status: 410 }));
   await page.goto('/new-lessons/#confirm-made.up');
