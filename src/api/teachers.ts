@@ -90,7 +90,8 @@ async function makeLoginToken(env: Env, origin: string, email: string) {
 
 async function sendLink(env: Env, origin: string, email: string, source: string) {
   const person = await env.DB.prepare('SELECT name FROM user WHERE email = ?').bind(email).first<{ name: string }>();
-  // Apart, so that what was asked for before someone joined doesn't use up their links.
+  // Apart, so that what was asked for before someone joined doesn't use up their links. Their limits start again when they join, so for the rest of
+  // that day the first limit could tell someone who used them up before that they joined, and we accept it: see docs/MAINTAINING.md.
   const who = person ? email : `no account ${email}`;
   const limits = [['links from here', source, linksADay.fromHere], ['links to them from here', `${who} ${source}`, linksADay.personFromHere], ['links', who, linksADay.person]] as const;
   // Only looked at before the wait starts, so that someone past their limit can't keep it going for the teacher.
