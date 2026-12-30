@@ -137,7 +137,7 @@ function stage() {
 }
 
 /**
- * Runs the same checks as GitHub on the fixes, apart from the access rules, which need Java. Gives back what failed, or nothing.
+ * Runs the same checks as GitHub on the fixes. Gives back what failed, or nothing.
  * The pull request's code and packages run here, so they get a container of their own, a copy of the files and none of our
  * environment. The key to Claude is in this process, where they can't see it. Only the result and the printed text come back.
  */

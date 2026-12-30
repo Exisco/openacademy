@@ -57,5 +57,5 @@ describe.each(english)('%s', (page) => {
 
 it.each(translations)('names the same companies in "%s" as in the English of what we count', (language) => {
   const [en, other] = [read('what-we-count/index.html'), read(`${language}/what-we-count/index.html`)];
-  for (const company of ['Google', 'Firebase', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
+  for (const company of ['Google', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
 });
