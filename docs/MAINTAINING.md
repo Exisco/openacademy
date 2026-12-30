@@ -387,13 +387,11 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 
 ## Record the voice of a game
 
-Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words, the voice and the way it speaks. The voice comes from ElevenLabs. `src/games/voice.ts` names it, for the games only, and sets how it speaks to each age. A change of voice gives every recording a new name, so all of them are made again. Each recording is paid for once, about 1,500 characters for a whole game, so finish the words first.
+Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words, the voice and its speed. The voice is the one that reads the Kindergarten lessons, so it is free too. `src/games/voice.ts` sets how fast it speaks to each age. A change there gives the recordings new names, so they are made again.
 
-1. Open a draft pull request with the game. **Game voice** records the lines that have no recording, and keeps them with its run for 7 days as `game-voice`. It uses main's `scripts/record-voice.mjs`, because the key is beside it, so a change to that script counts after its merge.
-2. Download them, listen to them, and put them in `public/voice/games/`. Delete the recordings there that no game uses any more. **Lessons and exams** stays red until then.
-3. If a line sounds wrong, delete this pull request's `game-voice` caches under **Actions > Caches**, and then push the good recordings without that one. **Game voice** records it again. With the cache still there, the same recording would come back.
-
-On your own computer, with the key in `.env` and `ffmpeg` installed, `node --env-file=.env scripts/game-voice.mjs` does the same, and deletes recordings that no game uses. With `--check` it only says what is missing. To hear a line said differently, delete its recording and run it again, but only before it is on the site: browsers keep a recording for a year.
+1. Get the voice, with steps 1 and 2 [above](#record-the-kindergarten-voice).
+2. Run `npm run game-voice -- <folder>`. It records only new lines, and deletes recordings that no game uses. `npm run game-voice -- --check` only says what is missing.
+3. Listen to the new ones. To hear a line said differently, change its words, because browsers keep a recording for a year.
 
 ## The videos for teachers
 
@@ -415,7 +413,7 @@ Without the token, the check says so and stops.
 
 [The code review](../README.md#the-code-review) uses the same token and the same setting. To stop it from merging by itself, open **Actions > Merge** on GitHub and choose **Disable workflow** in the menu. Reviews and fixes go on, and the review then says that a person merges. To stop those too, disable **Code review**. If a change that merged by itself breaks the site, [undo the release](#undo-a-release).
 
-When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check**, **Lesson video** or **Game voice**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
+When the code review pushes fixes, GitHub may offer **Approve workflows to run** on the pull request. The code review has already started **Checks** itself, but not **AI lesson check** or **Lesson video**. If its report names one of those, press the button and wait for the result before you merge. Otherwise you can leave it.
 
 An approved pull request stops waiting to merge when a check fails. If the check passes on a second run, open **Actions > Merge > Run workflow** and enter the number of the pull request and the full id of its last commit.
 

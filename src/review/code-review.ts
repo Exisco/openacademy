@@ -56,7 +56,6 @@ export const readNumstat = (out: string): Changed[] => out.split('\0').filter(Bo
 const otherWorkflows: [name: string, path: RegExp][] = [
   ['AI lesson check', /^src\/content\/(lessons|exams|kindergarten)\//],
   ['Lesson video', /^scripts\/(full|short|thumbnail)\//],
-  ['Game voice', /^(src\/content\/games\/|src\/games\/(voice|format)\.ts$|scripts\/(game|record)-voice\.mjs$)/],
 ];
 export const notStarted = (paths: string[]) => otherWorkflows.filter(([, rule]) => paths.some((path) => rule.test(path))).map(([name]) => name);
 

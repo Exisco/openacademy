@@ -1,20 +1,15 @@
-/** The voice of the games, from ElevenLabs. Lesson videos have a voice of their own, and don't use this. */
+/** The voice of the games: Kokoro's, the same free one that reads the Kindergarten books. Lesson videos have a voice of their own. */
 
 /** How old the children are, for the way that the voice speaks and for the music. */
 export type AgeGroup = 'young' | 'middle' | 'older';
 
-/** Whose voice it is. This only names it: the key that pays for it stays secret. */
-export const gameVoice = 'sXcl1NoQHcU7NRh6Na5D';
+/** scripts/game-voice.mjs has every line said with this voice of this model. */
+export const gameVoice = 'af_heart';
+export const voiceModel = 'kokoro-v1.0.int8';
 
-export const voiceModel = 'eleven_multilingual_v2';
-
-/**
- * ElevenLabs' `voice_settings`. Speed goes from 0.7 to 1.2. A lower stability gives the voice more feeling, and a higher one makes it plainer.
- * 1.05 is the normal pace, chosen by ear for ages 7 to 10. What isn't set here stays as ElevenLabs has it.
- * These suit `voiceModel`. ElevenLabs' v3 has no speed, and takes a stability of only 0, 0.5 or 1.
- */
-export const delivery: Record<AgeGroup, { speed: number; stability?: number }> = {
-  young: { speed: 0.9, stability: 0.45 },
-  middle: { speed: 1.05 },
-  older: { speed: 1.05, stability: 0.7 },
+/** How fast it speaks to each age. 1 is the voice's own pace, and the Kindergarten books have 0.82. */
+export const delivery: Record<AgeGroup, { speed: number }> = {
+  young: { speed: 0.82 },
+  middle: { speed: 0.92 },
+  older: { speed: 1 },
 };

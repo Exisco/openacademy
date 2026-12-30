@@ -10,7 +10,7 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 2. **A playful title.** It makes a child of that age want to play. The skill stands beside it in plain words for the grown-up.
 3. **Rich 2D pictures.** They are warmer and more detailed than the drawings in our lessons. Everything is true to life in the Philippines.
 4. **A fun background, never a plain colour.** Each game has its own, about what the game is about. Words stand on white over it, so that they stay easy to read. It moves slowly or not at all.
-5. **A voice for every step.** All games have the same male voice, which speaks slower and warmer to the youngest, and plainer to the oldest. Lesson videos have a different voice.
+5. **A voice for every step.** All games have the same voice as the Kindergarten books. It speaks slower to the youngest, and at its own pace to the oldest. Lesson videos have a different voice.
 6. **Natural sounds, and lively music that suits the age.** The music stays quiet, and quieter still while the voice speaks. Voice, sounds and music each have a switch.
 7. **One screen, like an app on an iPad,** and on phones too, without scrolling. Anything else opens in a sheet over it. **All games** always leads back.
 8. **Steps lead on by themselves.** There is no Back or Next: the next step comes when the child has done this one and the voice has finished.

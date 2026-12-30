@@ -1,31 +1,39 @@
 /**
- * Records the lines of the games that have no recording yet, with ElevenLabs, and deletes the recordings that no game uses:
- * `node --env-file=.env scripts/game-voice.mjs`. It pays for each new line once.
+ * Records the lines of the games that have no recording yet, and deletes the recordings that no game uses:
+ * `npm run game-voice -- <folder>`. docs/MAINTAINING.md says how to fill the folder. It costs nothing and runs offline.
  * Add `--check` to only say what is missing.
  */
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parse } from 'yaml';
 import { deliveryOf, gameSchema, spokenLines, voiceFile } from '../src/games/format.ts';
 import { delivery as settings, gameVoice, voiceModel } from '../src/games/voice.ts';
-import { record } from './record-voice.mjs';
 
 const games = 'src/content/games';
 const voices = 'public/voice/games';
 const lines = new Map(readdirSync(games).flatMap((name) => {
-  const game = gameSchema.parse(parse(readFileSync(`${games}/${name}`, 'utf8')));
+  const game = gameSchema.parse(parse(readFileSync(join(games, name), 'utf8')));
   const delivery = deliveryOf(game);
-  return spokenLines(game).map((line) => [voiceFile(line, delivery), { line, voice: gameVoice, model: voiceModel, settings: settings[delivery] }]);
+  return spokenLines(game).map((line) => [voiceFile(line, delivery), { line, speed: settings[delivery].speed }]);
 }));
 mkdirSync(voices, { recursive: true });
-const missing = [...lines].filter(([file]) => !existsSync(`${voices}/${file}`)).map(([file, line]) => ({ file, ...line }));
+const missing = [...lines].filter(([file]) => !existsSync(join(voices, file)));
 const unused = readdirSync(voices).filter((file) => !lines.has(file));
-const letters = missing.reduce((sum, { line }) => sum + line.length, 0);
-console.log(`${lines.size} lines, ${missing.length} without a recording (${letters} characters), ${unused.length} recordings that no game uses`);
 
 if (process.argv.includes('--check')) {
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `missing=${JSON.stringify(missing)}\n`);
-} else {
-  if (missing.length) await record(voices, missing);
-  // Only now, because recording can fail. It may have used up a half file that was left here.
-  for (const file of unused) rmSync(`${voices}/${file}`, { force: true });
+  console.log(`${lines.size} lines, ${missing.length} without a recording, ${unused.length} recordings that no game uses`);
+  process.exit(missing.length + unused.length ? 1 : 0);
 }
+if (missing.length) {
+  const folder = process.argv[2];
+  if (!folder) throw new Error('Say which folder has the voice, for example: npm run game-voice -- ~/kokoro');
+  const list = join(mkdtempSync(join(tmpdir(), 'voice-')), 'lines.json');
+  writeFileSync(list, JSON.stringify(missing.map(([file, { line, speed }]) => [file.replace('.mp3', ''), line, speed])));
+  const { status } = spawnSync('python3', ['scripts/kindergarten-voice.py', folder, list, voices, voiceModel, gameVoice], { stdio: 'inherit' });
+  if (status !== 0) process.exit(1);
+}
+// Only now, because recording can fail.
+for (const file of unused) rmSync(join(voices, file));
+console.log(`Recorded ${missing.length} lines and deleted ${unused.length} old ones.`);
