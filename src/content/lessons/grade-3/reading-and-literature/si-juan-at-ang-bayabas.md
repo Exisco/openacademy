@@ -54,7 +54,7 @@ day: guava-tree 56, child-lying 50, guava 66
 
 "Ang layo naman," bulong ni Juan. Hindi pa rin siya bumangon.
 ---
-day: child-pole 24, guava-tree 70, basket 48
+day: guava-tree 70, basket 56, child-pigtails-pole 36
 Dumaan ang kaibigan niyang si Neneng. May dala siyang panungkit at basket. Sungkit dito, sungkit doon. Napuno agad ang basket!
 ---
 night: house 78, child-sad 34
@@ -62,7 +62,7 @@ Lumubog ang araw. Kumakalam na ang tiyan ni Juan. Umuwi siyang walang dala.
 
 "Nasaan ang bayabas, anak?" tanong ni Nanay. Napayuko si Juan.
 ---
-day: guava-tree 30, basket 53, child-pole 78 flip
+day: guava-tree 30, basket 44, child-pole 64 flip
 Kinabukasan, maagang gumising si Juan. Humiram siya ng panungkit kay Neneng. Ilang saglit lang, puno na ang basket niya.
 
 "Naku!" natatawang sabi niya. "Mas nakapapagod pala ang maghintay!"

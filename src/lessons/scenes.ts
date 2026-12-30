@@ -111,6 +111,11 @@ const handInHand = (arm: string) =>
 /** A ripe guava around 0, 0, with the little crown at its end. */
 const guava = `<circle cx="0" cy="0" r="6.500" fill="#dbe06a"/>${line('M-2 6l2-2 2 2', 1.4)}`;
 
+/** The hook ends just above a low guava when the tree stands 34 further across than the child. */
+const childWithPole = `${child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l15-4', SKIN, 4), openSmile)}${limb('M12-14L38-58', '#e9cfa4', 2.5)}${line('M38-58q0-8 8-6', 2.4)}`;
+const henBody = `<path d="M-14-16c-14 0-17-14-13-24 4 4 9 6 14 6z" fill="#b8402f"/><path d="M-20-22C-20-4 18-4 20-24L20-42H7C6-30-4-30-20-28z" fill="${RED}"/><path d="M8-48c-1-6 4-8 6-3 2-5 7-3 5 3z" fill="#b8402f"/><circle cx="13" cy="-41" r="8.500" fill="${RED}"/><path d="M21-44l9 3-9 4z" fill="${YELLOW}"/>${dots([14, -43])}${line('M-10-21q9 9 17-1')}`;
+const heavyCloud = (color: string) => `<path d="M-26 0c-16 0-16-19-1-19 2-17 28-17 31-4 15-6 27 2 25 13 6 9-2 10-10 10z" fill="${color}"/>`;
+
 /** Each one stands on 0, 0 and faces right. Names are for screen readers. */
 const cast = {
   child: { en: 'a child', fil: 'isang bata', art: child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l7 13', SKIN, 4)) },
@@ -191,8 +196,8 @@ const cast = {
   boat: { en: 'a boat', fil: 'isang bangka', art: `${line('M0-20V-74', 3)}<path d="M4-74C34-62 36-40 34-26H4z" fill="#fff"/><path d="M-4-66C-24-54-26-38-25-26h21z" fill="${YELLOW}"/><path d="M-50-20H52C44-2 34 0 28 0h-54c-10 0-18-8-24-20z" fill="${BROWN}"/>${line('M-44-12h88')}` },
   plane: { en: 'an airplane', fil: 'isang eroplano', art: `<path d="M-42-24l-13-22h13l14 17z" fill="${BLUE}"/><path d="M-46-25C-46-38 26-42 46-32 60-25 54-14 42-13H-28c-12 0-18-6-18-12z" fill="#fff"/><path d="M2-20l-22 20h15l31-20z" fill="${BLUE}"/><path d="M38-32c6 1 10 4 12 8H36z" fill="${WATER}"/>${line('M-26-28h.1M-14-29h.1M-2-30h.1M10-30h.1M22-30h.1', 5)}` },
   tricycle: { en: 'a tricycle', fil: 'isang traysikel', art: `<path d="M-42-50h50v7h-50z" fill="${LEAFY}"/><path d="M-40-43h4v30h-4zM0-43h4v30H0z" fill="${METAL}"/><path d="M-42-24H6v16h-48z" fill="${LEAFY}"/><path d="M-32-43h28v17h-28z" fill="#e8f5fc"/>${limb('M10-9L22-30 36-9', INK, 2)}${line('M20-36l9-3M23-30l3-8', 3)}<path d="M4-27h15v6H4z" fill="${DARK_BROWN}"/>${wheel(-26, 8)}${wheel(12, 9)}${wheel(38, 9)}` },
-  'rain-cloud': { en: 'a rain cloud', fil: 'isang ulap na may ulan', art: `<path d="M-26 0c-16 0-16-19-1-19 2-17 28-17 31-4 15-6 27 2 25 13 6 9-2 10-10 10z" fill="#9fb2c8"/>${drop(-18, 6)}${drop(-2, 10)}${drop(14, 6)}${drop(-10, 22)}${drop(8, 24)}` },
-  'dark-cloud': { en: 'a dark cloud', fil: 'isang maitim na ulap', art: `<path d="M-26 0c-16 0-16-19-1-19 2-17 28-17 31-4 15-6 27 2 25 13 6 9-2 10-10 10z" fill="#9fb2c8"/>` },
+  'rain-cloud': { en: 'a rain cloud', fil: 'isang ulap na may ulan', art: `${heavyCloud('#9fb2c8')}${drop(-18, 6)}${drop(-2, 10)}${drop(14, 6)}${drop(-10, 22)}${drop(8, 24)}` },
+  'dark-cloud': { en: 'a dark cloud', fil: 'isang maitim na ulap', art: heavyCloud('#5a6f9e') },
   'sun-big': { en: 'the sun', fil: 'ang araw', art: `<circle cx="0" cy="0" r="17" fill="${YELLOW}"/>${line('M0-24v-8M0 24v8M-24 0h-8M24 0h8M-17-17l-6-6M17-17l6-6M-17 17l-6 6M17 17l6 6', 3)}` },
   'pot-seed': { en: 'a seed in a pot of soil', fil: 'isang buto sa paso na may lupa', art: `${pot}${soil}<ellipse cx="0" cy="-33" rx="4" ry="6" fill="#e9cfa4"/>` },
   'pot-watered': { en: 'a pot of soil being watered', fil: 'isang paso ng lupa na dinidiligan', art: `${pot}${soil}<path d="M22-72h20v17H22z" fill="${WATER}"/><path d="M22-60L6-72l-3 4 19 17z" fill="${WATER}"/>${line('M42-69c8 0 8 10 0 10')}${drop(2, -62)}${drop(-5, -52)}${drop(4, -46)}` },
@@ -243,14 +248,16 @@ const cast = {
   'hut-fallen': { en: 'a small hut that has fallen over', fil: 'isang munting kubong natumba', art: `<g transform="translate(-20 -26) rotate(78)">${hut}</g><g fill="#fff"><circle cx="-34" cy="-6" r="7"/><circle cx="-24" cy="-3" r="6"/><circle cx="58" cy="-5" r="7"/><circle cx="48" cy="-2" r="5"/></g>` },
   'gold-ship': { en: 'a golden ship', fil: 'isang gintong barko', art: `${line('M-18-22V-78M20-22V-70', 3)}<path d="M-14-76C10-66 12-44 8-30h-22zM24-68C44-58 46-42 42-30H24z" fill="#fff"/><path d="M-60-34l14 8H46l14-8C56-8 44 0 34 0h-68c-12 0-22-8-26-34z" fill="${YELLOW}"/>${line('M-48-16h96')}<g fill="#fff4c9"><circle cx="-26" cy="-9" r="3"/><circle cx="0" cy="-9" r="3"/><circle cx="26" cy="-9" r="3"/></g>` },
   // For the tiny book about Meg's red hen, and the folk tale of Juan Tamad.
-  hen: { en: 'a red hen', fil: 'isang pulang inahin', art: `${line('M-5-8V0M5-8V0M-10 0h9M1 0h9', 2.4)}<path d="M-14-16c-14 0-17-14-13-24 4 4 9 6 14 6z" fill="#b8402f"/><path d="M-20-22C-20-4 18-4 20-24L20-42H7C6-30-4-30-20-28z" fill="${RED}"/><path d="M8-48c-1-6 4-8 6-3 2-5 7-3 5 3z" fill="#b8402f"/><circle cx="13" cy="-41" r="8.500" fill="${RED}"/><path d="M21-44l9 3-9 4z" fill="${YELLOW}"/>${dots([14, -43])}${line('M-10-21q9 9 17-1')}` },
+  hen: { en: 'a red hen', fil: 'isang pulang inahin', art: `${line('M-5-8V0M5-8V0M-10 0h9M1 0h9', 2.4)}${henBody}` },
+  'hen-sitting': { en: 'a red hen sitting', fil: 'isang nakaupong pulang inahin', art: move(0, 8, henBody) },
   'hen-pen': { en: 'a pen with a fence', fil: 'isang kulungang may bakod', art: `<g fill="${BROWN}">${[-42, -21, 0, 21, 42].map((x) => `<path d="M${x - 3} 4v-30l3-5 3 5V4z"/>`).join('')}<path d="M-48-21h96v5h-96zM-48-8h96v5h-96z"/></g>` },
   bed: { en: 'a bed', fil: 'isang kama', art: `<path d="M-48-44h7V0h-7zM41-32h7V0h-7z" fill="${BROWN}"/><path d="M-41-24h82v16h-82z" fill="${YELLOW}"/><path d="M-39-31q11-5 22 0v7h-22z" fill="#fff"/>` },
   egg: { en: 'an egg', fil: 'isang itlog', art: `<path d="M0-14c5 0 7 6 7 9 0 7-14 7-14 0 0-3 2-9 7-9z" fill="#fff"/>` },
   'guava-tree': { en: 'a guava tree with ripe fruit', fil: 'isang puno ng bayabas na may hinog na bunga', art: `<path d="M-6-44H6L9 0H-9z" fill="${BROWN}"/><path d="M-38-42C-58-46-54-70-38-70-40-94-10-104 2-92 18-104 44-92 40-70 56-68 58-46 38-42 20-34-20-34-38-42z" fill="${LEAFY}"/>${[[-34, -54], [-16, -76], [-6, -50], [14, -66], [34, -54], [18, -86]].map(([x, y]) => move(x, y, guava)).join('')}` },
   guava: { en: 'a guava', fil: 'isang bayabas', art: move(0, -7, guava) },
   'child-lying': { en: 'a child lying down with an open mouth', fil: 'isang batang nakahiga at nakanganga', art: `<g transform="translate(26 -11) rotate(-90)">${childBody}${limb('M9-33l5 12', SKIN, 4)}${childHead(`${dots([-5, -48], [5, -48])}<ellipse cx="0" cy="-40" rx="5" ry="4.500" fill="${INK}"/>`)}</g>` },
-  'child-pole': { en: 'a child with a long pole for picking fruit', fil: 'isang batang may panungkit', art: `${child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l10-5', SKIN, 4), openSmile)}${limb('M12-14L48-88', '#e9cfa4', 2.5)}${line('M48-88q-2-9 6-9', 2.4)}` },
+  'child-pole': { en: 'a child with a long pole for picking fruit', fil: 'isang batang may panungkit', art: childWithPole },
+  'child-pigtails-pole': { en: 'a child with pigtails and a long pole for picking fruit', fil: 'isang batang nakapusod at may panungkit', art: `<g fill="${INK}"><circle cx="-17" cy="-47" r="6"/><circle cx="17" cy="-47" r="6"/></g>${childWithPole.replace(YELLOW, '#c79bd0')}` },
   basket: { en: 'a basket full of guavas', fil: 'isang basket na puno ng bayabas', art: `${[[-11, -21], [0, -24], [11, -21], [-5, -18], [6, -18]].map(([x, y]) => move(x, y, guava)).join('')}<path d="M-19-18h38l-5 18h-28z" fill="${BROWN}"/>${line('M-17-12h34M-15-6h30M-8-18l2 18M8-18l-2 18')}` },
 } as const;
 

@@ -62,13 +62,13 @@ Wet Meg ran.
 home: child-looking 26, pan 72
 Can Meg get the hen?
 ---
-home: bed 58, hen 62 17, child-waving 16
+home: bed 58, hen-sitting 62 17, child-waving 16
 The red hen sat.
 ---
-home: bed 54, hen 48 17, egg 65 18 big
+home: bed 54, hen-sitting 48 17, egg 65 18 big
 An egg!
 ---
-home: child-feeding 17, bed 64, hen 62 17, egg 75 18
+home: child-feeding 17, bed 64, hen-sitting 62 17, egg 75 18
 Meg fed the hen.
 
 The hen had the bed!
