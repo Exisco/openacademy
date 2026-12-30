@@ -7,7 +7,7 @@
 
 | To | You need |
 | --- | --- |
-| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
+| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers), [scores from parents and teachers](#what-parents-and-teachers-think) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
 | [Open the teacher area](#open-the-teacher-area) | That account, a Resend account and a domain |
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
@@ -441,6 +441,25 @@ Counting starts when the site goes online. To see the numbers, run `npx wrangler
 - The numbers count tries, not children.
 - Anyone can add to the totals, because children don't log in. The server refuses everything else, but can't stop someone sending made-up tries again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
+
+## What parents and teachers think
+
+`/rate-mulat/` asks parents and teachers how likely they are to recommend Mulat to a friend, from 0 to 10. To see the answers, run `npm run feedback`. It shows the Net Promoter Score (NPS) for each month: the percent who gave 9 or 10, less the percent who gave 0 to 6. It goes from -100 to 100.
+
+You can also paste this into the console of the `openacademy` database in the Cloudflare dashboard:
+
+```sql
+SELECT month, who, SUM(answers) AS answers,
+  ROUND(100.0 * SUM(CASE WHEN score >= 9 THEN answers WHEN score <= 6 THEN -answers ELSE 0 END) / SUM(answers)) AS nps
+FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
+```
+
+- With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
+- A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
+- People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
+
+The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
 
 ## Do the lessons help?
 

@@ -11,6 +11,7 @@ Mulat is a free lesson site for children in the Philippines, mostly on cheap pho
 **The server and the database**
 
 - Every write in `src/api/` checks on the server who is asking and what they send.
+- A new address under `/api/` is RESTful: a plural thing and no verb, the HTTP method for the action, and a status code for the result. "Add an address to the API" in `README.md` has the details. Leave the older addresses it lists as they are.
 - A file in `migrations/` that is on `main` never changes. The last release must still work with the new tables: a new column has a default or allows `NULL`, and removing something takes two releases.
 - A workflow never runs a pull request's code beside a sign-in, and puts text from titles, branches and comments into variables, not into the script.
 
