@@ -7,7 +7,6 @@ dist-preview/
 .dev.vars
 !.env.example
 *-debug.log
-.firebase/
 service-account*.json
 .DS_Store
 .wrangler/
