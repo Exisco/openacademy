@@ -16,8 +16,8 @@ import type { Env } from './worker';
 const sender = 'Mulat <lessons@mulat.ph>';
 /** From one internet connection, which many homes can share. */
 const triesAnHour = 20;
-/** For one mailbox, so that a link can't be sent again and again to use up Resend's requests. */
-const confirmsADay = 20;
+/** For one mailbox, so that a link can't be sent again and again to use up Resend's requests. Low, because someone can have many mailboxes. */
+const confirmsADay = 5;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
@@ -103,7 +103,7 @@ async function addRequest(env: Env, secret: string, source: string, body: Record
 async function addSubscription(env: Env, secret: string, _: string, body: Record<string, unknown>): Promise<number> {
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
-  // Needs no total for the day: only a link that we sent gets this far, and those are few.
+  // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmsADay` keep those few.
   if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24)) return 503;
   await resend(secret).subscribe(wish.email, wish.grades);
   return 201;

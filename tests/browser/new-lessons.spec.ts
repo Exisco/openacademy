@@ -29,8 +29,8 @@ test('a parent asks for new lessons by email and confirms', async ({ page }) => 
   ]);
 });
 
-test('what we count says in every language what the form keeps of an internet address', async ({ page }) => {
-  for (const [path, words] of [['', 'There is one exception: the form that asks for new lessons by email.'], ['/fil', 'May isang eksepsiyon: ang form'], ['/ceb', 'Adunay usa ka eksepsiyon: ang form']]) {
+test('what we count says in every language which forms keep something of an internet address', async ({ page }) => {
+  for (const [path, words] of [['', 'the form that asks for new lessons by email, and the forms in the teacher area.'], ['/fil', 'at ang mga form sa bahagi para sa mga guro.'], ['/ceb', 'ug ang mga form sa bahin para sa mga magtutudlo.']]) {
     await page.goto(`${path}/what-we-count/`);
     await expect(page.getByText(words)).toBeVisible();
   }

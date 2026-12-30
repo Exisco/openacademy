@@ -89,9 +89,9 @@ export async function isFlood({ PER_BROWSER, PER_CONNECTION }: Env, request: Req
 
 /**
  * How many rows counts, exams and ratings may write in a day, all together. The free plan stops the whole database after 100,000,
- * until midnight UTC, so this leaves the rest for teachers and the daily cleanup. Raise it on a paid plan.
+ * until midnight UTC, so this leaves the rest for the two totals below, teachers and the daily cleanup. Raise it on a paid plan.
  */
-export const rowsADay = 80_000;
+export const rowsADay = 75_000;
 /** The same for counting tries of the teacher area's public forms. It is apart, so a flood of counts can't keep teachers out, or the other way round. */
 export const formRowsADay = 10_000;
 /** The same for asking for new lessons by email. The 80 emails of a day need about 700. */

@@ -478,7 +478,7 @@ The AI reads code and lessons as text, and nothing from the pull request runs. L
 Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.
 
 - The numbers count tries, not children.
-- Anyone can add to the totals, because children don't log in. The server refuses everything else, and limits how many messages one internet connection sends in a minute (`wrangler.jsonc`). Someone can still send made-up tries below that limit, and one connection can use up the day's 80,000 rows in about half an hour. Counting then stops until midnight UTC, 8 AM in the Philippines, and pages still open. We accept this, because a daily limit for each connection would mean storing something about its address.
+- Anyone can add to the totals, because children don't log in. The server refuses everything else, and limits how many messages one internet connection sends in a minute (`wrangler.jsonc`). Someone can still send made-up tries below that limit, and one connection can use up the day's 75,000 rows in about half an hour. Counting then stops until midnight UTC, 8 AM in the Philippines, and pages still open. We accept this, because a daily limit for each connection would mean storing something about its address.
 - A message that the limits refuse still uses one of the 100,000 requests a day that Cloudflare's free plan gives our server code. When they are gone, counting, the teacher area and the videos in `public/videos/` stop until midnight UTC, and lessons and exams still open. Code can't prevent this. In the Cloudflare dashboard, under the domain's **Security** settings, add a rate limiting rule: when the path starts with `/api/` or `/videos/`, block an IP address that sends more than 200 requests in 10 seconds, for 10 seconds. It makes such a flood from one address take more than an hour instead of minutes. Don't go much lower: a school can share one address, and two classes of 60 may finish an exam in the same 10 seconds. While an address is blocked, its teachers can't log in or save, and a page sends a refused count again after 1 to 5 minutes only if it is still open. Afterwards, play the video on `/submit-lesson/` and jump around in it, to check that the rule doesn't stop it. The rule doesn't cover the workers.dev address, which we keep for old links, and we accept that. The paid Workers plan has no daily limit, but charges for requests above 10 million a month.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
 
@@ -497,7 +497,7 @@ FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
 - With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
 - A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
 - On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
-- Scores share the day's 80,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.
+- Scores share the day's 75,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.
 - People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
 
 The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
@@ -518,7 +518,7 @@ Read it with care:
 - "Not opened" means not on that device. A child may have read the lesson in class or on another phone, and children who share a device look like one.
 - A difference shows only from 30 tries on each side, and "no clear difference" means that it could be luck. With many exams, a few will still look clear by chance.
 - "Practise more" rounds and exams with no answers aren't kept.
-- A finished exam uses about 10 rows, and a lesson's start and finish use 2 each. Counting stops at 80,000 rows a day, so there is room for about 8,000 finished exams, or about 6,000 children who also do the lesson. Cloudflare's free plan allows 100,000, and the rest is for teachers. On a paid plan, raise `rowsADay` in `src/api/limits.ts`.
+- A finished exam uses about 10 rows, and a lesson's start and finish use 2 each. Counting stops at 75,000 rows a day, so there is room for about 7,500 finished exams, or about 5,500 children who also do the lesson. Cloudflare's free plan allows 100,000, and the rest is for teachers, the parents' sign-up for emails and the daily cleanup. On a paid plan, raise `rowsADay` in `src/api/limits.ts`.
 
 The tables are `exam_results` and `answer_results`, explained in `migrations/0002_exam_results.sql`.
 

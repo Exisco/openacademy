@@ -200,13 +200,13 @@ it('stays open when the rows for the forms of the teacher area are used up', asy
   expect(await post('subscription-requests', wish)).toBe(202);
 });
 
-it('takes one link only 20 times a day, also when the rows of the day are used up', async () => {
+it('takes one link only 5 times a day, also when the rows of the day are used up', async () => {
   await post('subscription-requests', wish);
   const token = tokenIn(sent[0]);
   await useUp('sign-up', signUpRowsADay);
   const answers: number[] = [];
-  for (let n = 0; n < 21; n++) answers.push(await post('subscriptions', { token }, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } }));
-  expect(answers).toEqual([...Array(20).fill(201), 503]);
+  for (let n = 0; n < 6; n++) answers.push(await post('subscriptions', { token }, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } }));
+  expect(answers).toEqual([...Array(5).fill(201), 503]);
   const before = await allTries();
   expect(await post('subscriptions', { token: 'made.up' })).toBe(410);
   expect(await allTries()).toEqual(before);
