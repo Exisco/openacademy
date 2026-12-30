@@ -23,14 +23,14 @@ export function start(root: HTMLElement | null) {
     if (form === ask) email.setAttribute('aria-invalid', String(problem === 'email'));
   }
   /** Sends one request, with the button locked meanwhile. Undefined if it arrived. */
-  async function send(form: HTMLFormElement, action: string, body: object): Promise<Problem | undefined> {
+  async function send(form: HTMLFormElement, things: 'subscription-requests' | 'subscriptions', body: object): Promise<Problem | undefined> {
     const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
     const words = [...button.childNodes];
     button.disabled = true;
     button.ariaBusy = 'true';
     button.textContent = busy!;
     try {
-      const answer = await fetch(`/api/new-lessons/${action}`, { method: 'POST', body: JSON.stringify(body), credentials: 'omit' });
+      const answer = await fetch(`/api/${things}`, { method: 'POST', body: JSON.stringify(body), credentials: 'omit' });
       return answer.ok ? undefined : (known[answer.status] ?? 'other');
     } catch {
       return 'offline';
@@ -47,7 +47,7 @@ export function start(root: HTMLElement | null) {
     const problem = !grades.length ? 'grades' : !email.value.trim() || !email.validity.valid ? 'email' : undefined;
     say(ask, problem);
     if (problem) return problem === 'email' ? email.focus() : ask.querySelector<HTMLElement>('[name=grades]')!.focus();
-    const failed = await send(ask, 'ask', { email: email.value, grades, language });
+    const failed = await send(ask, 'subscription-requests', { email: email.value, grades, language });
     if (failed) say(ask, failed);
     else show('sent');
   });
@@ -57,7 +57,7 @@ export function start(root: HTMLElement | null) {
   confirm.addEventListener('submit', async (event) => {
     event.preventDefault();
     say(confirm);
-    const failed = await send(confirm, 'confirm', { token });
+    const failed = await send(confirm, 'subscriptions', { token });
     if (!failed) return show('done');
     if (failed !== 'old') return say(confirm, failed);
     show('ask');

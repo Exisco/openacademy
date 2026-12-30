@@ -34,7 +34,10 @@ export default {
     if (pathname.startsWith('/videos/')) return sendVideo(request, env.ASSETS);
     // Loaded only when a teacher needs it, so counting stays quick.
     if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
-    if (pathname.startsWith('/api/new-lessons/')) return answer(await (await import('./new-lessons')).newLessons(request, env));
+    if (pathname === '/api/subscription-requests' || pathname === '/api/subscriptions') {
+      const status = await (await import('./new-lessons')).newLessons(request, env);
+      return answer(status, status === 405 ? { Allow: 'POST' } : {});
+    }
     const action = Object.hasOwn(actions, pathname) && actions[pathname];
     if (!action) return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });

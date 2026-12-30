@@ -54,33 +54,36 @@ function readWish({ email, grades: wanted }: Record<string, unknown>): Wish | nu
   return chosen.length && chosen.length === wanted.length ? { email: address, grades: chosen } : null;
 }
 
-/** The status says only what the visitor can do about it, and never if an address is on the list. */
-async function ask(env: Env, secret: string, body: Record<string, unknown>) {
+/** `POST /api/subscription-requests`: emails the link, so 202. The status says only what the visitor can do about it, and never if an address is on the list. */
+async function addRequest(env: Env, secret: string, body: Record<string, unknown>): Promise<number> {
   const wish = readWish(body);
   if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
   const language = body.language as SiteLanguage;
   const counting = { DB: env.DB, BETTER_AUTH_SECRET: secret };
-  if (await isTooMany(counting, 'new lessons to', wish.email, emailsToOneADay, 24)) return 204;
+  if (await isTooMany(counting, 'new lessons to', wish.email, emailsToOneADay, 24)) return 202;
   if (await isTooMany(counting, 'new lessons', 'everyone', emailsADay, 24)) return 503;
   const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
   const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
   await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
-  return 204;
+  return 202;
 }
 
-async function confirm(secret: string, body: Record<string, unknown>) {
+/** `POST /api/subscriptions`: the page sends it when the parent presses the button. Opening the link is only a visit, so a mail app that checks links confirms nobody. */
+async function addSubscription(_: Env, secret: string, body: Record<string, unknown>): Promise<number> {
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
   await resend(secret).subscribe(wish.email, wish.grades);
-  return 204;
+  return 201;
 }
+
+const actions: Record<string, typeof addRequest> = { '/api/subscription-requests': addRequest, '/api/subscriptions': addSubscription };
 
 export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
   const { origin, pathname } = new URL(request.url);
-  const action = pathname.slice('/api/new-lessons/'.length);
+  const action = Object.hasOwn(actions, pathname) && actions[pathname];
   const secret = env.RESEND_API_KEY;
   // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
-  if (!open || !secret || !env.DB || !['ask', 'confirm'].includes(action)) return 404;
+  if (!open || !secret || !env.DB || !action) return 404;
   if (request.method !== 'POST') return 405;
   if (request.headers.get('Origin') !== origin) return 403;
   if (Number(request.headers.get('Content-Length')) > 5000) return 413;
@@ -92,7 +95,7 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
     return 400;
   }
   try {
-    return await (action === 'ask' ? ask(env, secret, body) : confirm(secret, body));
+    return await action(env, secret, body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');

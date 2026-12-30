@@ -46,17 +46,17 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 const site = 'https://example.org';
-const post = (action: string, body: unknown, { headers = {}, open = true, method = 'POST' }: { headers?: Record<string, string>; open?: boolean; method?: string } = {}) =>
-  newLessons(new Request(`${site}/api/new-lessons/${action}`, { method, ...(method === 'POST' && { body: typeof body === 'string' ? body : JSON.stringify(body) }), headers: { Origin: site, 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, open);
+const post = (things: string, body: unknown, { headers = {}, open = true, method = 'POST' }: { headers?: Record<string, string>; open?: boolean; method?: string } = {}) =>
+  newLessons(new Request(`${site}/api/${things}`, { method, ...(method === 'POST' && { body: typeof body === 'string' ? body : JSON.stringify(body) }), headers: { Origin: site, 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, open);
 const wish = { email: ' Ana@Example.com ', grades: ['grade-1', 'kinder'], language: 'en' };
 const tokenIn = ({ body }: Sent) => /https:\/\/mulat\.ph\/(?:\w+\/)?new-lessons\/#confirm-(\S+)/.exec(body.text as string)![1];
 
 it('emails a link first, and puts the parent on the list only after it is used', async () => {
-  expect(await post('ask', wish)).toBe(204);
+  expect(await post('subscription-requests', wish)).toBe(202);
   expect(sent).toHaveLength(1);
   expect(sent[0]).toMatchObject({ path: 'emails', body: { from: 'Mulat <lessons@mulat.ph>', to: ['ana@example.com'], subject: 'Confirm: new lessons from Mulat' } });
   expect(sent[0].body.html).toContain(tokenIn(sent[0]));
-  expect(await post('confirm', { token: tokenIn(sent[0]) })).toBe(204);
+  expect(await post('subscriptions', { token: tokenIn(sent[0]) })).toBe(201);
   expect(sent.slice(1)).toEqual([{ method: 'POST', path: 'contacts', body: {
     email: 'ana@example.com', unsubscribed: false, segments: [{ id: 'id of Parents' }],
     topics: [{ id: 'id of Kinder', subscription: 'opt_in' }, { id: 'id of Grade 1', subscription: 'opt_in' }],
@@ -64,7 +64,7 @@ it('emails a link first, and puts the parent on the list only after it is used',
 });
 
 it('keeps no address, not even the ones that never confirm', async () => {
-  await post('ask', wish);
+  await post('subscription-requests', wish);
   const { results } = await database.env.DB.prepare('SELECT * FROM tries').all();
   expect(results).toHaveLength(3);
   expect(JSON.stringify(results)).not.toMatch(/ana|example|192\.0/i);
@@ -74,49 +74,51 @@ it.each([
   ['no grade', { ...wish, grades: [] }], ['a made-up grade', { ...wish, grades: ['grade-1', 'grade-7'] }], ['the same grade twice', { ...wish, grades: ['grade-1', 'grade-1'] }],
   ['no address', { ...wish, email: '' }], ['two lines as an address', { ...wish, email: 'ana@example.com\nbcc: eva@example.com' }], ['a made-up language', { ...wish, language: 'constructor' }], ['nothing', null], ['no JSON', 'grades'],
 ])('refuses %s', async (_, body) => {
-  expect(await post('ask', body)).toBe(400);
+  expect(await post('subscription-requests', body)).toBe(400);
   expect(sent).toEqual([]);
 });
 
 it('refuses a link that we did not make', async () => {
-  expect(await post('confirm', { token: 'made.up' })).toBe(410);
+  expect(await post('subscriptions', { token: 'made.up' })).toBe(410);
   expect(sent).toEqual([]);
 });
 
 it('refuses other sites, other methods and other addresses', async () => {
-  expect(await post('ask', wish, { headers: { Origin: 'https://example.com' } })).toBe(403);
-  expect(await post('ask', wish, { method: 'GET' })).toBe(405);
-  expect(await post('list', wish)).toBe(404);
+  expect(await post('subscription-requests', wish, { headers: { Origin: 'https://example.com' } })).toBe(403);
+  expect(await post('subscription-requests', wish, { method: 'GET' })).toBe(405);
+  // Opening an address is never enough to join: mail apps open links to check them.
+  expect(await post('subscriptions', wish, { method: 'GET' })).toBe(405);
+  expect(await post('subscribers', wish)).toBe(404);
   expect(sent).toEqual([]);
 });
 
 it("can't fill a stranger's mailbox, and says nothing about it", async () => {
-  for (let n = 0; n < 5; n++) expect(await post('ask', wish, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } })).toBe(204);
+  for (let n = 0; n < 5; n++) expect(await post('subscription-requests', wish, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } })).toBe(202);
   expect(sent).toHaveLength(3);
 });
 
 it('stops one connection after 20 tries an hour, and everyone after 80 emails a day', async () => {
   const answers: number[] = [];
-  for (let n = 0; n < 21; n++) answers.push(await post('ask', { ...wish, email: `${n}@example.com` }));
-  expect(answers.filter((status) => status === 204)).toHaveLength(20);
+  for (let n = 0; n < 21; n++) answers.push(await post('subscription-requests', { ...wish, email: `${n}@example.com` }));
+  expect(answers.filter((status) => status === 202)).toHaveLength(20);
   expect(answers.at(-1)).toBe(429);
-  for (let n = 21; n <= 80; n++) expect(await post('ask', { ...wish, email: `${n}@example.com` }, { headers: { 'CF-Connecting-IP': `198.51.100.${n}` } })).toBe(204);
-  expect(await post('ask', { ...wish, email: 'late@example.com' }, { headers: { 'CF-Connecting-IP': '203.0.113.1' } })).toBe(503);
+  for (let n = 21; n <= 80; n++) expect(await post('subscription-requests', { ...wish, email: `${n}@example.com` }, { headers: { 'CF-Connecting-IP': `198.51.100.${n}` } })).toBe(202);
+  expect(await post('subscription-requests', { ...wish, email: 'late@example.com' }, { headers: { 'CF-Connecting-IP': '203.0.113.1' } })).toBe(503);
   expect(sent).toHaveLength(80);
 });
 
 it('says so when Resend has a problem, and logs no address', async () => {
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
   resendAnswers = () => new Response('no such address: ana@example.com', { status: 403 });
-  expect(await post('ask', wish)).toBe(502);
+  expect(await post('subscription-requests', wish)).toBe(502);
   expect(JSON.stringify(log.mock.calls)).not.toContain('ana');
   log.mockRestore();
 });
 
 it('is closed until the owner has filled in who answers for the list, and added the key', async () => {
-  expect(await post('ask', wish, { open: false })).toBe(404);
+  expect(await post('subscription-requests', wish, { open: false })).toBe(404);
   const { RESEND_API_KEY: _, ...without } = env;
-  expect(await newLessons(new Request(`${site}/api/new-lessons/ask`, { method: 'POST' }), without as Env, true)).toBe(404);
-  if (!lessonEmailsOpen) expect((await worker.fetch(new Request(`${site}/api/new-lessons/ask`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  expect(await newLessons(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), without as Env, true)).toBe(404);
+  if (!lessonEmailsOpen) expect((await worker.fetch(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), env, {} as never)).status).toBe(404);
   expect(sent).toEqual([]);
 });
