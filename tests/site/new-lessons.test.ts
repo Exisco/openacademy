@@ -236,19 +236,27 @@ it('says so when Resend has a problem, and logs no address', async () => {
   expect(sent).toHaveLength(1);
 });
 
-it('stops asking Resend after 10 tries of one link that failed', async () => {
+it('stops asking Resend after 10 tries of one link that failed, until the next hour', async () => {
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const midnight = Math.floor(Date.now() / 86_400_000) * 86_400_000;
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(midnight);
   await post('subscription-requests', wish);
   const token = tokenIn(sent[0]);
+  const working = resendAnswers;
   let asked = 0;
   resendAnswers = () => (asked++, new Response('down', { status: 500 }));
   for (let n = 0; n < 10; n++) expect(await post('subscriptions', { token })).toBe(502);
   expect(asked).toBe(10);
   const before = await allTries();
-  expect(await post('subscriptions', { token })).toBe(503);
+  expect(await post('subscriptions', { token })).toBe(429);
   log.mockRestore();
   expect(asked).toBe(10);
   expect(await allTries()).toEqual(before);
+  resendAnswers = working;
+  clock.mockReturnValue(midnight + 3_600_000);
+  const later = await post('subscriptions', { token });
+  clock.mockRestore();
+  expect(later).toBe(201);
 });
 
 it('still logs what Resend answered when the database fails right after', async () => {

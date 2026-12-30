@@ -36,6 +36,13 @@ test('what we count says in every language which forms keep something of an inte
   }
 });
 
+test('a parent who pressed the confirm button too often reads when to try again', async ({ page }) => {
+  await page.route('**/api/subscription*', (route) => route.fulfill({ status: 429 }));
+  await page.goto('/new-lessons/#confirm-made.up');
+  await page.getByRole('button', { name: 'Yes, send me new lessons' }).click();
+  await expect(page.getByText('We\'ve had many requests from you or your internet connection. Try again in an hour.')).toBeVisible();
+});
+
 test('a parent whose link has run out lands in the form', async ({ page }) => {
   await page.route('**/api/subscription*', (route) => route.fulfill({ status: 410 }));
   await page.goto('/new-lessons/#confirm-made.up');

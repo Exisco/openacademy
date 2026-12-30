@@ -18,8 +18,8 @@ const sender = 'Mulat <lessons@mulat.ph>';
 const triesAnHour = 20;
 /** For one mailbox, so that a link can't be sent again and again to use up Resend's requests. Low, because someone can have many mailboxes. */
 const confirmsADay = 5;
-/** The same, but it also counts the tries that failed. More, so that a parent can try again when Resend is down for a moment. */
-const confirmTriesADay = 10;
+/** The same, but it also counts the tries that failed. For an hour only, so that a parent can try again soon after Resend was down. */
+const confirmTriesAnHour = 10;
 /** For one connection, so that nobody can use up everyone's emails alone. */
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
@@ -106,8 +106,8 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
   const now = Date.now();
-  // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesADay` keep those few.
-  if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
+  // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesAnHour` keep those few.
+  if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesAnHour, 1, now)) return 429;
   if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
   try {
     await resend(secret).subscribe(wish.email, wish.grades);
