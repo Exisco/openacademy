@@ -1,6 +1,6 @@
 /** The form at /new-lessons/. It has four parts and shows one: the form, "check your inbox", the confirm button, and "you're on the list". */
-type Problem = 'grades' | 'email' | 'old' | 'many' | 'full' | 'offline' | 'other';
-const known: Record<number, Problem> = { 400: 'email', 410: 'old', 429: 'many', 503: 'full' };
+type Problem = 'grades' | 'email' | 'old' | 'many' | 'locked' | 'full' | 'offline' | 'other';
+const known: Record<number, Problem> = { 400: 'email', 410: 'old', 423: 'locked', 429: 'many', 503: 'full' };
 
 export function start(root: HTMLElement | null) {
   if (!root) return; // Not open yet.

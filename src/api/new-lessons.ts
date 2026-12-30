@@ -110,11 +110,12 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   const now = Date.now();
   // Needs no total for the day: only a link that we sent gets this far, and `emailsADay` and `confirmTriesADay` keep those few.
   // The limits for a day are looked at before anything is written, so that tries past them don't add to the hour's row.
-  if (await isUsedUp(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
-  if (await isUsedUp(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
+  // They answer 423, not 503, because they are about this mailbox and not about how many parents signed up.
+  if (await isUsedUp(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 423;
+  if (await isUsedUp(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 423;
   if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesAnHour, 1, now)) return 429;
-  if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 503;
-  if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 503;
+  if (await isTooMany(env, 'new lessons confirm tries', mailboxOf(wish.email), confirmTriesADay, 24, now)) return 423;
+  if (await isTooMany(env, 'new lessons confirmed', mailboxOf(wish.email), confirmsADay, 24, now)) return 423;
   try {
     await resend(secret).subscribe(wish.email, wish.grades);
   } catch (error) {

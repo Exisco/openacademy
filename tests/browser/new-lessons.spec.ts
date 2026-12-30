@@ -43,6 +43,13 @@ test('a parent who pressed the confirm button too often reads when to try again'
   await expect(page.getByText('We\'ve had many requests from you or your internet connection. Try again in an hour.')).toBeVisible();
 });
 
+test('a parent whose address is locked for the day reads when to try again, and that a new link will not help', async ({ page }) => {
+  await page.route('**/api/subscription*', (route) => route.fulfill({ status: 423 }));
+  await page.goto('/new-lessons/#confirm-made.up');
+  await page.getByRole('button', { name: 'Yes, send me new lessons' }).click();
+  await expect(page.getByText('This email address was confirmed or tried too often today. Try again after the next 8 AM, Philippine time. A new link won\'t work before then either.')).toBeVisible();
+});
+
 test('a parent whose link has run out lands in the form', async ({ page }) => {
   await page.route('**/api/subscription*', (route) => route.fulfill({ status: 410 }));
   await page.goto('/new-lessons/#confirm-made.up');
