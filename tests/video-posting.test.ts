@@ -1,11 +1,10 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { getPlannedLesson } from '../src/curriculum/catalogue';
 import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, describeVideo, lessonFile, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
+import { channelId, channelVideos, describeVideo, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -62,65 +61,34 @@ it('finds what the channel has,the newest of two with the same title', async () 
   expect(found.get('A')).toEqual({ id: 'new', privacy: 'private' });
 });
 it('picks only public videos for the playlists, also before a lesson\'s page names them', () => {
-  const uploads = [
-    { title: 'G', id: 'new-g', privacy: 'unlisted' }, { title: 'A', id: 'a', privacy: 'public' }, { title: 'B', id: 'b', privacy: 'private' }, { title: 'C', id: 'c', privacy: 'unlisted' },
-    { title: 'Old title', id: 'd', privacy: 'public' }, { title: 'E', id: 'new-e', privacy: 'public' }, { title: 'E', id: 'unlisted-e', privacy: 'unlisted' }, { title: 'G', id: 'g', privacy: 'public' },
+  const uploads = [['G', 'g-later', 'private'], ['A', 'a', 'public'], ['B', 'b', 'private'], ['C', 'c', 'unlisted'], ['D', 'd', 'public'], ['E', 'e-new', 'public'], ['E', 'e-old', 'unlisted'], ['G', 'g', 'public']]
+    .map(([title, id, privacy]) => ({ title, id, privacy }));
+  const lessons = [
+    { id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'replaced', title: 'E', named: 'e-old' }, { id: 'replaced-later', title: 'G', named: 'g' },
+    // The first of these had the title D when its video was made. The second has that title now, and no video.
+    { id: 'renamed', title: 'New', named: 'd' }, { id: 'same-title', title: 'D' },
   ];
-  const lessons = [{ id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'renamed', title: 'New title', named: 'd' }, { id: 'replaced', title: 'E', named: 'unlisted-e' }, { id: 'no-video', title: 'F' }, { id: 'replaced-soon', title: 'G', named: 'g' }];
-  expect([...publicVideos(lessons, uploads)]).toEqual([['just-public', 'a'], ['renamed', 'd'], ['replaced', 'new-e'], ['replaced-soon', 'g']]);
+  expect([...publicVideos(lessons, uploads)]).toEqual([['just-public', 'a'], ['replaced', 'e-new'], ['replaced-later', 'g'], ['renamed', 'd']]);
 });
-it('picks the newer of two public videos, also when the page still names the older one', () => {
-  const uploads = [{ title: 'A', id: 'new-a', privacy: 'public' }, { title: 'A', id: 'a', privacy: 'public' }, { title: 'Old title', id: 'new-b', privacy: 'public' }, { title: 'Old title', id: 'b', privacy: 'public' }];
-  expect([...publicVideos([{ id: 'replaced', title: 'A', named: 'a' }, { id: 'renamed', title: 'New title', named: 'b' }], uploads)]).toEqual([['replaced', 'new-a'], ['renamed', 'new-b']]);
-});
-it('keeps the newer video in the playlist of a named lesson, also while another lesson is half-written', { timeout: 30_000 }, () => {
-  const folder = mkdtempSync(join(tmpdir(), 'playlist-'));
-  try {
-    const write = (path: string, text: string) => {
-      mkdirSync(dirname(join(folder, path)), { recursive: true });
-      writeFileSync(join(folder, path), text);
-    };
-    write('src/config/site.ts', readFileSync('src/config/site.ts', 'utf8'));
-    write(lessonFile(getPlannedLesson('which-has-more')), '---\nplan: which-has-more\nyoutube: "old-video-1"\n---\n');
-    write(lessonFile(getPlannedLesson('talas-snack')), '---\nplan: talas-snack\n---\n\n## Objective\n');
-    const { title } = describeVideo('which-has-more', 'x', 'https://example.org', 'Mulat').snippet;
-    const status = { privacyStatus: 'public' };
-    // The same answer for the channel's uploads and for what is in the playlist.
-    const items = ['new-video-1', 'old-video-1'].map((videoId) => ({ id: `item-${videoId}`, snippet: { title, resourceId: { videoId } }, status }));
-    write('youtube.mjs', `const json = (body) => new Response(JSON.stringify(body));
-      globalThis.fetch = async (url) => {
-        if (url.includes('/token')) return json({ access_token: 'x' });
-        if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-        if (url.includes('/playlists?')) return json({ items: [{ id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } }] });
-        if (url.includes('/playlistItems?')) return json(${JSON.stringify({ items })});
-        return json(${JSON.stringify({ items: [{ snippet: { title }, status }] })});
-      };`);
-    const { stdout, stderr } = spawnSync('node', ['--import', join(folder, 'youtube.mjs'), resolve('scripts/video.mjs'), 'playlist', 'which-has-more'], { cwd: folder, encoding: 'utf8', env: { ...process.env, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
-    expect(stdout, stderr).toContain('Already in "Grade 1 lessons | Mulat": https://youtu.be/new-video-1');
-    expect(stdout).toContain('Took the replaced video out: https://youtu.be/old-video-1');
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
-  }
-});
-it('fills the playlists until YouTube\'s daily limit, and still tells the problems before it', { timeout: 30_000 }, () => {
+it('fills the playlists, and leaves the rest for the next run after YouTube\'s daily limit', { timeout: 30_000 }, () => {
   const folder = mkdtempSync(join(tmpdir(), 'playlists-'));
   try {
-    const items = ['which-has-more', 'talas-snack'].map((id, i) => ({ snippet: { title: describeVideo(id, 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId: `video-${i}` } }, status: { privacyStatus: 'public' } }));
-    // `videos` is what happens when the script asks about each video, one after another.
-    const fill = (...videos: ('broken' | 'limit')[]) => {
-      writeFileSync(join(folder, 'youtube.mjs'), `const videos = ${JSON.stringify(videos)};
-        const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
-        globalThis.fetch = async (url) => {
+    const { title } = describeVideo('which-has-more', 'x', 'https://example.org', 'Mulat').snippet;
+    const fill = (insert: string) => {
+      writeFileSync(join(folder, 'youtube.mjs'), `const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+        globalThis.fetch = async (url, { method } = {}) => {
           if (url.includes('/token')) return json({ access_token: 'x' });
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-          if (url.includes('/playlistItems?')) return json(${JSON.stringify({ items })});
-          if (videos.shift() === 'broken') throw new TypeError('fetch failed');
-          return json({ error: { message: 'Quota.', errors: [{ reason: 'quotaExceeded' }] } }, 403);
+          if (url.includes('/playlists?')) return json({ items: [{ id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } }] });
+          if (method === 'POST') return ${insert};
+          if (url.includes('playlistId=list')) return json({ items: [] });
+          return json({ items: [{ snippet: { title: ${JSON.stringify(title)}, resourceId: { videoId: 'the-video-1' } }, status: { privacyStatus: 'public' } }] });
         };`);
       return spawnSync('node', ['--import', join(folder, 'youtube.mjs'), 'scripts/video.mjs', 'playlist', '--public'], { encoding: 'utf8', env: { ...process.env, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
     };
-    expect(fill('limit')).toMatchObject({ status: 0, stdout: expect.stringContaining('The rest waits for the next run.') });
-    expect(fill('broken', 'limit')).toMatchObject({ status: 1, stdout: expect.stringContaining('The rest waits for the next run.'), stderr: expect.stringMatching(/These need a look:\n- .*: fetch failed/) });
+    expect(fill('json({})')).toMatchObject({ status: 0, stdout: expect.stringMatching(/^Added to "Grade 1 lessons \| Mulat": https:\/\/youtu.be\/the-video-1\n[^]*All 1 public/) });
+    expect(fill("json({ error: { message: 'Quota.', errors: [{ reason: 'quotaExceeded' }] } }, 403)")).toMatchObject({ status: 0, stdout: expect.stringContaining('The rest waits for the next run.') });
+    expect(fill("json({ error: { message: 'No.' } }, 400)")).toMatchObject({ status: 1, stderr: expect.stringContaining("isn't in it yet") });
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

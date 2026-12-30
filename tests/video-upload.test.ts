@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf, type Playlist } from '../src/lessons/video-upload';
+import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf, type Playlist } from '../src/lessons/video-upload';
 import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -86,7 +86,7 @@ describe('signing in', () => {
   it('needs that permission, and says when to sign in again', async () => {
     expect(await finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope, refresh_token: 'lasting' }))).toBe('lasting');
     await expect(finishSignIn(client, 'code', 'verifier', 'http://127.0.0.1:1', reply({ scope: 'openid', refresh_token: 'lasting' }))).rejects.toThrow('no permission');
-    await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow(/npm run video -- login.*--for-playlists \(YOUTUBE_PLAYLIST_SIGN_IN\)/);
+    await expect(accessToken(client, 'old', reply({ error: 'invalid_grant' }, 400))).rejects.toThrow('npm run video -- login');
   });
   it('takes only the file of a desktop client', () => {
     expect(readClient('{"installed":{"client_id":"an-id","client_secret":"a-secret"}}')).toEqual(client);
@@ -167,14 +167,13 @@ describe('a grade\'s playlist', () => {
     const result = await addToPlaylist(planId, videos, 'Mulat', 'token', lists, (async (url: string, init: RequestInit) => {
       asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
       const answer = answers.shift()!;
-      if (answer instanceof Error) throw answer;
       return answer instanceof Response ? answer : json(answer);
     }) as unknown as typeof fetch, async () => {});
-    return { result, asked, made: asked.filter(({ method }) => method === 'POST') };
+    return { result, made: asked.filter(({ method }) => method === 'POST') };
   };
   const isPublic = { items: [{ status: { privacyStatus: 'public' } }] };
   const list = { id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } };
-  const inside = (...ids: string[]) => ({ items: ids.map((videoId) => ({ id: `item-${videoId}`, snippet: { title: `Title of ${videoId}`, resourceId: { videoId } } })) });
+  const inside = (...ids: string[]) => ({ items: ids.map((videoId) => ({ snippet: { resourceId: { videoId } } })) });
   it('holds every lesson of the grade, one subject after another', () => {
     const order = gradeOrder('grade-1').map((id) => plannedLessons.find((plan) => plan.id === id)!);
     expect(order).toHaveLength(plannedLessons.filter((plan) => plan.level === 'grade-1').length);
@@ -183,7 +182,7 @@ describe('a grade\'s playlist', () => {
   });
   it('is made for the first video', async () => {
     const { result, made } = await run(first, isPublic, { items: [] }, list, {});
-    expect(result).toEqual({ title: 'Grade 1 lessons | Mulat', id: 'list', added: true, removed: [] });
+    expect(result).toEqual({ title: 'Grade 1 lessons | Mulat', id: 'list', added: true });
     expect(made.map(({ body }) => body)).toEqual([
       { snippet: { title: 'Grade 1 lessons | Mulat' }, status: { privacyStatus: 'public' } },
       { snippet: { playlistId: 'list', position: 0, resourceId: { kind: 'youtube#video', videoId: 'video-of-1-' } } },
@@ -206,37 +205,10 @@ describe('a grade\'s playlist', () => {
   });
   it('is looked up and made once in a run, because YouTube can show it late', async () => {
     const lists = new Map<string, Playlist>();
-    const named = (title: string) => ({ items: [{ snippet: { title }, status: { privacyStatus: 'public' } }] });
-    await runWith(lists, first, named('One'), { items: [] }, list, {});
-    await runWith(lists, third, named('Three'), {});
-    const { asked, made } = await runWith(lists, second, named('Two'), {});
-    expect(asked).toHaveLength(2);
-    expect(made[0].body.snippet).toMatchObject({ playlistId: 'list', position: 1 });
-  });
-  it('is read again after a change without a clear answer, because the change may have arrived', async () => {
-    for (const lost of [new TypeError('fetch failed'), json({}, 503)]) {
-      const lists = new Map<string, Playlist>();
-      await expect(runWith(lists, first, isPublic, { items: [list] }, inside('video-of-3-'), lost)).rejects.toThrow();
-      const { made } = await runWith(lists, second, isPublic, inside('video-of-1-', 'video-of-3-'), {});
-      expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
-    }
-  });
-  it('is not made a second time in a run when the answer was lost', async () => {
-    const lists = new Map<string, Playlist>();
-    await expect(runWith(lists, first, isPublic, { items: [] }, new TypeError('fetch failed'))).rejects.toThrow('fetch failed');
-    await expect(runWith(lists, second, isPublic, { items: [] })).rejects.toThrow('may have made the playlist');
-    expect((await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet).toMatchObject({ playlistId: 'list', position: 1 });
-  });
-  it('loses the video that a new one replaced, also when the new one is there already', async () => {
-    const named = { items: [{ snippet: { title: 'Title of old-video-1' }, status: { privacyStatus: 'public' } }] };
-    const { result, asked } = await run(first, named, { items: [list] }, inside('old-video-1', 'video-of-2-'), {}, {});
-    expect(result).toMatchObject({ added: true, removed: ['old-video-1'] });
-    expect(asked.at(-1)).toMatchObject({ method: 'DELETE', url: expect.stringMatching(/playlistItems\?id=item-old-video-1$/) });
-    expect((await run(first, named, { items: [list] }, inside('old-video-1', 'video-of-1-'), {})).result).toMatchObject({ added: false, removed: ['old-video-1'] });
-  });
-  it('waits for another day after YouTube\'s daily limit', async () => {
-    const full = json({ error: { message: 'Quota', errors: [{ reason: 'quotaExceeded' }] } }, 403);
-    await expect(run(first, isPublic, { items: [list] }, inside(), full)).rejects.toBeInstanceOf(LimitReached);
+    await runWith(lists, first, isPublic, { items: [] }, list, {});
+    await runWith(lists, third, isPublic, {});
+    const { made } = await runWith(lists, second, isPublic, {});
+    expect(made.map(({ body }) => body.snippet)).toEqual([{ playlistId: 'list', position: 1, resourceId: { kind: 'youtube#video', videoId: 'video-of-2-' } }]);
   });
   it('takes a video once, and only a public one', async () => {
     const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));

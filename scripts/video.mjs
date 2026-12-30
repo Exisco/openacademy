@@ -161,32 +161,6 @@ function publicLessonVideos(uploads) {
   return publicVideos(lessons, uploads);
 }
 
-/** Puts every public lesson video in its grade's playlist, in place of the video that it replaced. */
-async function fillPlaylists() {
-  const access = await signedIn();
-  const problems = [], lists = new Map();
-  try {
-    await checkChannel(access);
-    const videos = publicLessonVideos(await channelUploads(access));
-    for (const [id, video] of videos) {
-      try {
-        const { title, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
-        if (added) console.log(`Added to "${title}": https://youtu.be/${video}`);
-        for (const old of removed) console.log(`Took the replaced video out of "${title}": https://youtu.be/${old}`);
-      } catch (error) {
-        if (error instanceof LimitReached) throw error;
-        // A broken connection too, so that it doesn't hide the other problems.
-        problems.push(`${id}: ${error.message}`);
-      }
-    }
-    console.log(`${videos.size - problems.length} of ${videos.size} public lesson videos are in their playlists.`);
-  } catch (error) {
-    if (!(error instanceof LimitReached)) throw error;
-    console.log(`${error.message} The rest waits for the next run.`);
-  }
-  if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
-}
-
 const commands = {
   async login(file) {
     const secret = { '--for-github': 'YOUTUBE_SIGN_IN', '--for-playlists': 'YOUTUBE_PLAYLIST_SIGN_IN' }[file];
@@ -510,23 +484,24 @@ const commands = {
   },
 
   async playlist(...ids) {
-    if (ids.length === 0) throw new Stop('Name the lessons.');
-    if (ids[0] === '--public') return fillPlaylists();
-    const lessons = ids.map(readLesson);
-    for (const { path, text } of lessons) if (!videoOf(text)) throw new Stop(`${path} names no video.`);
+    if (ids.length === 0) throw new Stop('Name the lessons, or --public for all of them.');
+    const all = ids[0] === '--public';
+    if (!all) ids.forEach(readLesson);
     const access = await signedIn();
-    await checkChannel(access);
-    const uploads = await channelUploads(access);
-    const videos = publicLessonVideos(uploads), lists = new Map();
-    // The named ones that aren't public, so that addToPlaylist says so.
-    ids.forEach((id, i) => {
-      const named = videoOf(lessons[i].text);
-      if (!uploads.some((one) => one.id === named && one.privacy === 'public')) videos.set(id, named);
-    });
-    for (const id of ids) {
-      const { title, id: list, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
-      console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
-      for (const old of removed) console.log(`Took the replaced video out: https://youtu.be/${old}`);
+    const lists = new Map();
+    try {
+      await checkChannel(access);
+      const videos = publicLessonVideos(await channelUploads(access));
+      const missing = all ? [] : ids.filter((id) => !videos.has(id));
+      if (missing.length) throw new Stop(`These have no public video yet: ${missing.join(', ')}.`);
+      for (const id of all ? videos.keys() : ids) {
+        const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access, lists);
+        if (added || !all) console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
+      }
+      if (all) console.log(`All ${videos.size} public lesson videos are in their playlists.`);
+    } catch (error) {
+      if (!all || !(error instanceof LimitReached)) throw error;
+      console.log(`${error.message} The rest waits for the next run.`);
     }
   },
 

@@ -26,7 +26,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # Holds the two sign-ins. Its settings give them only to runs of main.
+    # Holds the sign-ins, also the one for playlists, which could delete videos. Its settings give them only to runs of main.
     environment:
       name: lesson-videos
       deployment: false
@@ -44,9 +44,9 @@ jobs:
         env:
           YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_SIGN_IN }}
           FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
-          PLAYLIST_SIGN_IN: ${{ secrets.YOUTUBE_PLAYLIST_SIGN_IN }}
+          HAS_PLAYLIST_SIGN_IN: ${{ secrets.YOUTUBE_PLAYLIST_SIGN_IN != '' }}
         run: |
-          if [ -n "$PLAYLIST_SIGN_IN" ]; then echo playlists=true >> "$GITHUB_OUTPUT"
+          if [ "$HAS_PLAYLIST_SIGN_IN" = true ]; then echo playlists=true >> "$GITHUB_OUTPUT"
           else echo "::notice::The playlists were left as they are, because the environment lesson-videos has no YOUTUBE_PLAYLIST_SIGN_IN. See docs/MAINTAINING.md, Let GitHub make and post the videos."; fi
           missing=
           [ -n "$YOUTUBE_SIGN_IN" ] || missing="$missing YOUTUBE_SIGN_IN"
