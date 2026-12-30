@@ -92,7 +92,23 @@ it('refuses other sites, other methods and other addresses', async () => {
   expect(sent).toEqual([]);
 });
 
-it("can't fill a stranger's mailbox, and says nothing about it", async () => {
+it('is reached through the Worker at both addresses', async () => {
+  const contact = '../../src/config/contact';
+  vi.resetModules();
+  vi.doMock(contact, async (original) => ({ ...(await original<typeof import('../../src/config/contact')>()), lessonEmailsOpen: true }));
+  try {
+    const { default: open } = await import('../../src/api/worker');
+    for (const things of ['subscription-requests', 'subscriptions']) {
+      const answer = await open.fetch(new Request(`${site}/api/${things}`), env, {} as never);
+      expect([answer.status, answer.headers.get('Allow')], things).toEqual([405, 'POST']);
+    }
+  } finally {
+    vi.doUnmock(contact);
+    vi.resetModules();
+  }
+});
+
+it("can't fill a stranger's mailbox,and says nothing about it", async () => {
   for (let n = 0; n < 5; n++) expect(await post('subscription-requests', wish, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } })).toBe(202);
   expect(await post('subscription-requests', { ...wish, email: 'ana+more@example.com' })).toBe(202);
   expect(sent).toHaveLength(3);

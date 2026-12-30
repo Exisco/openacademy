@@ -20,7 +20,7 @@ export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonW
 
 /** Chosen by the owner on 28 December 2026: these changes always wait for a person. */
 const personRules: [reason: string, path: RegExp][] = [
-  ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors|newsletter)\/|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|feedback|reviews|submissions|results|writers|newsletter)\.mjs$|tests\/site\/(teachers|count|new-lessons)\.test\.ts$)/],
+  ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors|newsletter)\/|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|feedback|reviews|submissions|results|writers|newsletter)\.mjs$|tests\/(newsletter|site\/(teachers|count|new-lessons))\.test\.ts$)/],
   ['The database', /^(migrations\/|scripts\/(database|test-undo)\.mjs$)/],
   ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|public\/_|\.env|\.npmrc$|scripts\/(record|game)-voice\.mjs$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
