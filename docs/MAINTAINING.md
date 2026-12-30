@@ -15,6 +15,7 @@
 | [Let GitHub make and post the videos](#let-github-make-and-post-the-videos) | Both sign-ins, and admin rights on the GitHub repository |
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
 | [Invite parents with lesson posts](#invite-parents-with-lesson-posts) | The same sign-in, as a secret on GitHub |
+| [Email new lessons to parents](#email-new-lessons-to-parents) | That Cloudflare account, a Resend account, the domain, and admin rights on the GitHub repository |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 | [Check pull requests from other people](#pull-requests-from-other-people) | Write access to the GitHub repository |
 
@@ -34,7 +35,8 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
 | The GitHub account that writes to new reviewers | `iyanski` in `src/pages/help-review.astro` and `.github/ISSUE_TEMPLATE/3-reviewer.yml` |
-| The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
+| The person responsible for the details of teachers and parents, and the postal address in emails | `src/config/contact.ts` |
+| The senders of the emails to parents | `sender` in `src/api/new-lessons.ts` and `broadcastSender` in `src/newsletter/resend.ts` |
 
 ## Put the site online
 
@@ -110,9 +112,9 @@ The teacher area is on hold, because teachers review lessons on GitHub. If you o
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
-1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
+1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off for it, because tracking sends each login link through Resend first. Wait until it says **Verified**.
 2. Check that `EMAIL_FROM` in `wrangler.jsonc` is an address at that domain. It is `login@mulat.ph` now.
-3. In Resend, create an API key with **Sending access** to that domain only.
+3. In Resend, create an API key with **Sending access** to that domain only. If [the emails to parents](#email-new-lessons-to-parents) are on, the Worker has a key already, so keep that one and skip step 4's `RESEND_API_KEY`.
 4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
 5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
 6. Run `openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET`. The teacher area opens at once. Nobody needs to know this secret, so don't save it anywhere.
@@ -403,6 +405,34 @@ Two videos play on `/help-review/`: one invites teachers, and one shows how to s
 2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.
 3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page plays our own copy, so it needs an `.mp4`, a `.vtt` and a `.webp` in `public/videos/`. Once the video plays from YouTube, delete them. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
 
+## Email new lessons to parents
+
+Parents choose grades at `/new-lessons/`, and open a link that we email them to confirm. On Saturday at about 8:43 AM in the Philippines, the workflow **Emails to parents** sends one email for each grade that got new lessons that week: five lessons in full, and links to the rest. [Resend](https://resend.com) keeps the list, sends the emails and handles who stops. We keep no address ourselves.
+
+**It is closed until you do all of this.** Until then the site doesn't offer it, and nothing is sent.
+
+1. In Resend, open **Domains** and add two, with the records that each one shows:
+
+   | Domain | Sends | Open and click tracking |
+   | --- | --- | --- |
+   | `mulat.ph` | The link that confirms an address, and teachers' login links | Off |
+   | `news.mulat.ph` | The weekly emails | On, under **Configuration**. It asks for a subdomain, such as `links`, and one more record |
+
+   Wait until both say **Verified**.
+2. Create an API key with **Full access**. One that can only send can't add anyone to the list. Never put it in this repository, chat or email.
+3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segment "Parents" and a topic for each grade. Don't rename them in Resend, because we find them by name.
+4. Run `npx wrangler secret put RESEND_API_KEY` and paste the key.
+5. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
+6. Have a lawyer read the [privacy notice](#privacy-notice). Then fill in both lines of `src/config/contact.ts`: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. Merging that opens the sign-up.
+7. Sign up yourself, with an address of your own, and check that the first email arrives and its button works.
+
+- **To see the emails first**, run `npm run newsletter -- preview`. It saves last week's as web pages in `dist-emails/`, and sends nothing.
+- **Opens and clicks** are in Resend, under **Broadcasts**. Trust the clicks more: some mail apps open every email by themselves, and others block the picture that counts it.
+- **The free plan** covers 1,000 parents, and 100 single emails a day. We stop at 80 confirm emails a day and ask later parents to come back tomorrow.
+- **If Saturday's run fails**, Sunday's sends what is missing. You can also start it by hand on either day. It never sends the same grade and week twice.
+- **To forget someone** who writes to us, delete them in Resend under **Contacts**. The workflow deletes those who unsubscribed from everything each day.
+- **To stop**, set `postalAddress` back to `null`. To send nothing right away, disable the workflow too.
+
 ## Turn on the AI check
 
 What it does is in [the README](../README.md#the-ai-check). To turn it on, once:
@@ -461,7 +491,7 @@ The tables are `exam_results` and `answer_results`, explained in `migrations/000
 
 ## Privacy notice
 
-`/privacy/` (`src/pages/privacy.astro`) tells teachers what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
+`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
 
-- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/site.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
+- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/contact.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
 - Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.

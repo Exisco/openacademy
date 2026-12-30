@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import ClassroomArt from '../components/ClassroomArt.astro';
 import Contribute from '../components/Contribute.astro';
 import Icon from '../components/Icon.astro';
+import NewLessons from '../components/NewLessons.astro';
 import PictureBookCard from '../components/PictureBookCard.astro';
 import { roomColours } from '../components/subject-looks';
 import { speak } from '../config/language';
@@ -89,5 +90,6 @@ const tilts = [-2, 2, 1.5, -1.5];
       </div>
     </section>
   ))}
+  <NewLessons level={level} />
   <Contribute level={level} />
 </Base>

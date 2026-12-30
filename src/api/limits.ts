@@ -5,7 +5,7 @@ import type { Env } from './worker';
  * Counts one more try. True if `who` already did `what` `most` times in this hour or day.
  * One statement, so tries at the same moment all count. Past the limit it writes nothing, so a flood can't use up the database's daily writes.
  */
-export async function isTooMany({ DB, BETTER_AUTH_SECRET }: Env, what: string, who: string, most: number, hours: number, now = Date.now()) {
+export async function isTooMany({ DB, BETTER_AUTH_SECRET }: Pick<Env, 'DB' | 'BETTER_AUTH_SECRET'>, what: string, who: string, most: number, hours: number, now = Date.now()) {
   const length = hours * 3_600_000;
   const turn = Math.floor(now / length);
   const text = new TextEncoder();

@@ -1,0 +1,135 @@
+---
+/** Where a parent asks for new lessons by email, and where the link in our first email leads. src/newsletter/page.ts runs it. */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { speak } from '../config/language';
+import { lessonEmailsOpen } from '../config/contact';
+import { grades } from '../newsletter/resend';
+
+const { to, language, say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'New lessons in your inbox', description: 'Get an email once a week with the new lessons for your child\'s grade. Free, and you can stop at any time.',
+    lede: 'Choose your child\'s grade, and once a week we\'ll email you what\'s new. It\'s free, and you can stop at any time.',
+    grades: 'Which grades?', email: 'Your email address', button: 'Email me new lessons', busy: 'Please wait',
+    adults: 'For parents, guardians and teachers. If you\'re a learner, ask a grown-up to do this for you.',
+    kept: 'What we do with your address', facts: [
+      'Mulat, which Exisco operates, keeps your email address and the grades you choose, only to send you new lessons. Please don\'t give us your child\'s name or age.',
+      'Resend, a company outside the Philippines, keeps the list and sends the emails. It records which emails were opened and which links were tapped, so we can see what helps. Cloudflare runs our website.',
+      'Every email has a link to change your grades or stop. When you stop all emails, we delete your address within 7 days.',
+    ], privacy: 'Read the privacy notice',
+    sent: 'Check your inbox', sentText: 'We sent you an email. Open the link in it within 48 hours to confirm. If you can\'t find it, look in your spam folder.',
+    confirm: 'Confirm your email', confirmText: 'Tap the button and you\'re on the list.', confirmButton: 'Yes, send me new lessons',
+    done: 'You\'re on the list', doneText: 'Your first email comes on a Saturday, when there are new lessons for your grades.', look: 'See the lessons we have now',
+    soon: 'This opens soon', soonText: 'Until then, every lesson is here on the site.',
+    script: 'This page needs JavaScript to send your request.',
+    problems: { grades: 'Choose at least one grade.', email: 'Type your email address, such as ana@example.com.', old: 'This link has run out. Fill in the form again and we\'ll send you a new one.', many: 'We\'ve had many requests from your internet connection. Try again in an hour.', full: 'Many parents signed up today. Please try again tomorrow.', offline: 'Connect to the internet, then try again.', other: 'Something went wrong on our side. Please try again in a few minutes.' },
+  },
+  fil: {
+    title: 'Mga bagong aralin sa email mo', description: 'Tumanggap ng email minsan sa isang linggo na may mga bagong aralin para sa grade ng anak mo. Libre ito, at puwede mong itigil anumang oras.',
+    lede: 'Piliin ang grade ng anak mo, at minsan sa isang linggo ay ie-email namin sa iyo ang mga bagong aralin. Libre ito, at puwede mong itigil anumang oras.',
+    grades: 'Aling mga grade?', email: 'Ang email address mo', button: 'I-email sa akin ang mga bagong aralin', busy: 'Sandali lang',
+    adults: 'Para ito sa mga magulang, tagapag-alaga at guro. Kung mag-aaral ka, magpatulong sa nakatatanda. Nasa Ingles ang lingguhang email.',
+    kept: 'Ano ang gagawin namin sa address mo', facts: [
+      'Itatago ng Mulat, na pinapatakbo ng Exisco, ang email address mo at ang mga grade na pinili mo para lang maipadala ang mga bagong aralin. Huwag ibigay ang pangalan o edad ng anak mo.',
+      'Ang Resend, isang kompanyang nasa labas ng Pilipinas, ang nag-iingat ng listahan at nagpapadala ng mga email. Itinatala nito kung aling email ang binuksan at aling link ang pinindot, para makita namin kung ano ang nakatutulong. Cloudflare ang nagpapatakbo ng website namin.',
+      'May link sa bawat email para palitan ang mga grade o itigil ito. Kapag itinigil mo ang lahat ng email, buburahin namin ang address mo sa loob ng 7 araw.',
+    ], privacy: 'Basahin ang abiso sa privacy (sa Ingles)',
+    sent: 'Tingnan ang inbox mo', sentText: 'Nagpadala kami ng email sa iyo. Buksan ang link doon sa loob ng 48 oras para kumpirmahin. Kung hindi mo ito makita, tingnan ang spam folder.',
+    confirm: 'Kumpirmahin ang email mo', confirmText: 'Pindutin ang button at kasama ka na sa listahan.', confirmButton: 'Oo, padalhan ako ng mga bagong aralin',
+    done: 'Kasama ka na sa listahan', doneText: 'Darating ang una mong email sa araw ng Sabado, kapag may bagong aralin para sa mga grade mo.', look: 'Tingnan ang mga aralin ngayon',
+    soon: 'Malapit na itong magbukas', soonText: 'Sa ngayon, nandito sa site ang lahat ng aralin.',
+    script: 'Kailangan ng pahinang ito ang JavaScript para maipadala ang hiling mo.',
+    problems: { grades: 'Pumili ng kahit isang grade.', email: 'I-type ang email address mo, tulad ng ana@example.com.', old: 'Lampas na sa oras ang link na ito. Sagutan ulit ang form at padadalhan ka namin ng bago.', many: 'Marami nang hiling mula sa koneksiyon mo sa internet. Subukan ulit pagkalipas ng isang oras.', full: 'Maraming magulang ang nag-sign up ngayong araw. Subukan ulit bukas.', offline: 'Kumonekta sa internet, saka subukan ulit.', other: 'Nagkaproblema sa panig namin. Subukan ulit pagkalipas ng ilang minuto.' },
+  },
+  ceb: {
+    title: 'Mga bag-ong leksyon sa imong email', description: 'Pagdawat og email kausa sa usa ka semana nga adunay mga bag-ong leksyon para sa grade sa imong anak. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
+    lede: 'Pilia ang grade sa imong anak, ug kausa sa usa ka semana i-email namo kanimo ang mga bag-ong leksyon. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
+    grades: 'Unsang mga grade?', email: 'Imong email address', button: 'I-email kanako ang mga bag-ong leksyon', busy: 'Paghulat lang',
+    adults: 'Para kini sa mga ginikanan, tig-atiman ug magtutudlo. Kon estudyante ka, pagpatabang sa hamtong. Iningles ang email kada semana.',
+    kept: 'Unsay buhaton namo sa imong address', facts: [
+      'Tipigan sa Mulat, nga gipadagan sa Exisco, ang imong email address ug ang mga grade nga imong gipili aron lang ipadala ang mga bag-ong leksyon. Ayaw ihatag ang ngalan o edad sa imong anak.',
+      'Ang Resend, usa ka kompanya sa gawas sa Pilipinas, ang nagtipig sa listahan ug nagpadala sa mga email. Gitala niini kon unsang email ang giablihan ug unsang link ang gipislit, aron makita namo kon unsa ang makatabang. Cloudflare ang nagpadagan sa among website.',
+      'Adunay link sa matag email aron usbon ang mga grade o hunongon kini. Kon hunongon nimo ang tanang email, papason namo ang imong address sulod sa 7 ka adlaw.',
+    ], privacy: 'Basaha ang pahibalo sa privacy (sa Iningles)',
+    sent: 'Tan-awa ang imong inbox', sentText: 'Nagpadala mi og email kanimo. Ablihi ang link didto sulod sa 48 ka oras aron kumpirmahon. Kon dili nimo makita, tan-awa ang spam folder.',
+    confirm: 'Kumpirmaha ang imong email', confirmText: 'Pislita ang button ug apil ka na sa listahan.', confirmButton: 'Oo, padad-i ko og mga bag-ong leksyon',
+    done: 'Apil ka na sa listahan', doneText: 'Moabot ang imong unang email sa adlaw nga Sabado, kon adunay bag-ong leksyon para sa imong mga grade.', look: 'Tan-awa ang mga leksyon karon',
+    soon: 'Hapit na kini moabli', soonText: 'Sa pagkakaron, ania sa site ang tanang leksyon.',
+    script: 'Kinahanglan og JavaScript kining panid aron mapadala ang imong hangyo.',
+    problems: { grades: 'Pagpili og bisan usa ka grade.', email: 'I-type ang imong email address, sama sa ana@example.com.', old: 'Lapas na sa oras kining link. Tubaga pag-usab ang form ug padad-an ka namo og bag-o.', many: 'Daghan na ang hangyo gikan sa imong koneksyon sa internet. Sulayi pag-usab human sa usa ka oras.', full: 'Daghang ginikanan ang nagpalista karong adlawa. Sulayi pag-usab ugma.', offline: 'Pagkonek sa internet, unya sulayi pag-usab.', other: 'Nagkaproblema sa among bahin. Sulayi pag-usab human sa pipila ka minuto.' },
+  },
+});
+---
+<Base title={words.title} description={words.description} noindex={!lessonEmailsOpen}>
+  <div class="masthead"><div class="container-narrow">
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="masthead-lede">{words.lede}</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12">
+    {!lessonEmailsOpen ? (
+      <Fragment>
+      <h2 class="text-section font-semibold">{words.soon}</h2>
+      <p class="mt-3 text-body">{words.soonText}</p>
+      <p class="mt-6"><a class="btn" href={to('/#grades')}>{words.look}</a></p>
+      </Fragment>
+    ) : (
+      <div id="new-lessons" class="max-w-(--container-prose)" data-language={language} data-problems={JSON.stringify(words.problems)} data-busy={words.busy}>
+        <noscript><p class="mb-6 text-body">{words.script}</p></noscript>
+        <form data-part="ask" class="grid gap-8" novalidate>
+          <fieldset>
+            <legend class="font-display text-section font-semibold text-ink">{words.grades}</legend>
+            <ul class="grade-picks">
+              {grades.map(({ id, name }) => (
+                <li><label class="grade-pick">
+                  <input class="check" type="checkbox" name="grades" value={id} />{name}
+                </label></li>
+              ))}
+            </ul>
+          </fieldset>
+          <div class="max-w-md">
+            <label class="field-label" for="new-lessons-email">{words.email}</label>
+            <input class="input mt-2" id="new-lessons-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="new-lessons-adults" />
+            <p class="field-hint mt-2" id="new-lessons-adults">{words.adults}</p>
+          </div>
+          <p class="field-error" data-problem role="alert" hidden></p>
+          <div><button class="btn" type="submit">{words.button}</button></div>
+          <div class="border-t border-rule pt-6">
+            <h2 class="text-sub font-semibold">{words.kept}</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-6 text-small">{words.facts.map((fact) => <li>{fact}</li>)}</ul>
+            <p class="mt-3 text-small"><a class="link" href="/privacy/">{words.privacy}</a></p>
+          </div>
+        </form>
+        <section data-part="sent" hidden>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.sent}</h2>
+          <p class="mt-3 text-body">{words.sentText}</p>
+        </section>
+        <form data-part="confirm" hidden>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.confirm}</h2>
+          <p class="mt-3 text-body">{words.confirmText}</p>
+          <p class="field-error mt-4" data-problem role="alert" hidden></p>
+          <button class="btn mt-6" type="submit"><Icon name="check" />{words.confirmButton}</button>
+        </form>
+        <section data-part="done" hidden>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.done}</h2>
+          <p class="mt-3 text-body">{words.doneText}</p>
+          <a class="btn mt-6" href={to('/#grades')}>{words.look}</a>
+        </section>
+      </div>
+    )}
+  </div>
+</Base>
+<style>
+  /* Here and not as Tailwind classes, because those add to every page's style sheet. */
+  .grade-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+  .grade-pick { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 1rem; border: 2px solid var(--color-rule-strong); border-radius: var(--radius-control); color: var(--color-ink); font-weight: 500; cursor: pointer; }
+  .grade-pick .check { margin-top: 0; }
+  .grade-pick:hover { border-color: var(--color-leaf); }
+  .grade-pick:has(:checked) { border-color: var(--color-leaf); background: var(--color-leaf-tint); }
+  .grade-pick:has(:focus-visible) { outline: 3px solid var(--color-beam-dark); outline-offset: 2px; }
+  .grade-pick :focus-visible { outline: none; }
+</style>
+<script>
+  import { start } from '../newsletter/page';
+  start(document.getElementById('new-lessons'));
+</script>

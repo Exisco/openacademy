@@ -1,0 +1,39 @@
+name: Emails to parents
+
+# Sends parents the week's new lessons on Saturday morning in the Philippines, and deletes the addresses of those who stopped.
+# See "Email new lessons to parents" in docs/MAINTAINING.md.
+on:
+  schedule:
+    # 8:43 AM in the Philippines, after the last merges of the week are online. Sunday's run sends what failed on Saturday.
+    - cron: '43 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+
+jobs:
+  emails:
+    name: Send and tidy up
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Holds the key. Its settings give it only to runs of main.
+    environment:
+      name: newsletter
+      deployment: false
+    steps:
+      # Exact versions, and no npm packages: nobody else's code runs beside the key.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ^22.23.4
+          package-manager-cache: false
+      - env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: node scripts/newsletter.mjs daily

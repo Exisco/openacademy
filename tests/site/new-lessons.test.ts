@@ -1,0 +1,122 @@
+/** Runs the sign-up for emails with Cloudflare's own database on this computer. Nothing reaches Resend. */
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
+import { getPlatformProxy } from 'wrangler';
+import { newLessons } from '../../src/api/new-lessons';
+import worker, { type Env } from '../../src/api/worker';
+import { lessonEmailsOpen } from '../../src/config/contact';
+import { grades } from '../../src/newsletter/resend';
+
+vi.setConfig({ testTimeout: 60_000 });
+
+const state = mkdtempSync(join(tmpdir(), 'openacademy-'));
+let database: Awaited<ReturnType<typeof getPlatformProxy<Pick<Env, 'DB'>>>>;
+let env: Env;
+beforeAll(async () => {
+  execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'openacademy', '--local', '--persist-to', state], { stdio: 'pipe' });
+  database = await getPlatformProxy({ configPath: 'wrangler.jsonc', persist: { path: join(state, 'v3') } });
+  env = { ...database.env, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Mulat <login@example.org>' } as Env;
+}, 60_000);
+afterAll(async () => {
+  await database?.dispose();
+  rmSync(state, { recursive: true, force: true });
+});
+
+interface Sent { method: string; path: string; body: Record<string, unknown> }
+let sent: Sent[];
+let resendAnswers: (path: string, method: string) => Response;
+beforeEach(async () => {
+  await database.env.DB.exec('DELETE FROM tries');
+  sent = [];
+  const list = (names: string[]) => Response.json({ data: names.map((name) => ({ id: `id of ${name}`, name })), has_more: false });
+  resendAnswers = (path, method) => {
+    if (path === 'segments') return list(['Parents']);
+    if (path === 'topics') return list(grades.map(({ name }) => name));
+    return path.startsWith('contacts/') && method === 'GET' ? new Response('no such contact: ana@example.com', { status: 404 }) : Response.json({});
+  };
+  vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
+    const path = new URL(url).pathname.slice(1);
+    if (method !== 'GET') sent.push({ method, path, body: JSON.parse(body!) });
+    return resendAnswers(path, method);
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const site = 'https://example.org';
+const post = (action: string, body: unknown, { headers = {}, open = true, method = 'POST' }: { headers?: Record<string, string>; open?: boolean; method?: string } = {}) =>
+  newLessons(new Request(`${site}/api/new-lessons/${action}`, { method, ...(method === 'POST' && { body: typeof body === 'string' ? body : JSON.stringify(body) }), headers: { Origin: site, 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, open);
+const wish = { email: ' Ana@Example.com ', grades: ['grade-1', 'kinder'], language: 'en' };
+const tokenIn = ({ body }: Sent) => /https:\/\/mulat\.ph\/(?:\w+\/)?new-lessons\/#confirm-(\S+)/.exec(body.text as string)![1];
+
+it('emails a link first, and puts the parent on the list only after it is used', async () => {
+  expect(await post('ask', wish)).toBe(204);
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatchObject({ path: 'emails', body: { from: 'Mulat <lessons@mulat.ph>', to: ['ana@example.com'], subject: 'Confirm: new lessons from Mulat' } });
+  expect(sent[0].body.html).toContain(tokenIn(sent[0]));
+  expect(await post('confirm', { token: tokenIn(sent[0]) })).toBe(204);
+  expect(sent.slice(1)).toEqual([{ method: 'POST', path: 'contacts', body: {
+    email: 'ana@example.com', unsubscribed: false, segments: [{ id: 'id of Parents' }],
+    topics: [{ id: 'id of Kinder', subscription: 'opt_in' }, { id: 'id of Grade 1', subscription: 'opt_in' }],
+  } }]);
+});
+
+it('keeps no address, not even the ones that never confirm', async () => {
+  await post('ask', wish);
+  const { results } = await database.env.DB.prepare('SELECT * FROM tries').all();
+  expect(results).toHaveLength(3);
+  expect(JSON.stringify(results)).not.toMatch(/ana|example|192\.0/i);
+});
+
+it.each([
+  ['no grade', { ...wish, grades: [] }], ['a made-up grade', { ...wish, grades: ['grade-1', 'grade-7'] }], ['the same grade twice', { ...wish, grades: ['grade-1', 'grade-1'] }],
+  ['no address', { ...wish, email: '' }], ['two lines as an address', { ...wish, email: 'ana@example.com\nbcc: eva@example.com' }], ['a made-up language', { ...wish, language: 'constructor' }], ['nothing', null], ['no JSON', 'grades'],
+])('refuses %s', async (_, body) => {
+  expect(await post('ask', body)).toBe(400);
+  expect(sent).toEqual([]);
+});
+
+it('refuses a link that we did not make', async () => {
+  expect(await post('confirm', { token: 'made.up' })).toBe(410);
+  expect(sent).toEqual([]);
+});
+
+it('refuses other sites, other methods and other addresses', async () => {
+  expect(await post('ask', wish, { headers: { Origin: 'https://example.com' } })).toBe(403);
+  expect(await post('ask', wish, { method: 'GET' })).toBe(405);
+  expect(await post('list', wish)).toBe(404);
+  expect(sent).toEqual([]);
+});
+
+it("can't fill a stranger's mailbox, and says nothing about it", async () => {
+  for (let n = 0; n < 5; n++) expect(await post('ask', wish, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } })).toBe(204);
+  expect(sent).toHaveLength(3);
+});
+
+it('stops one connection after 20 tries an hour, and everyone after 80 emails a day', async () => {
+  const answers: number[] = [];
+  for (let n = 0; n < 21; n++) answers.push(await post('ask', { ...wish, email: `${n}@example.com` }));
+  expect(answers.filter((status) => status === 204)).toHaveLength(20);
+  expect(answers.at(-1)).toBe(429);
+  for (let n = 21; n <= 80; n++) expect(await post('ask', { ...wish, email: `${n}@example.com` }, { headers: { 'CF-Connecting-IP': `198.51.100.${n}` } })).toBe(204);
+  expect(await post('ask', { ...wish, email: 'late@example.com' }, { headers: { 'CF-Connecting-IP': '203.0.113.1' } })).toBe(503);
+  expect(sent).toHaveLength(80);
+});
+
+it('says so when Resend has a problem, and logs no address', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  resendAnswers = () => new Response('no such address: ana@example.com', { status: 403 });
+  expect(await post('ask', wish)).toBe(502);
+  expect(JSON.stringify(log.mock.calls)).not.toContain('ana');
+  log.mockRestore();
+});
+
+it('is closed until the owner has filled in who answers for the list, and added the key', async () => {
+  expect(await post('ask', wish, { open: false })).toBe(404);
+  const { RESEND_API_KEY: _, ...without } = env;
+  expect(await newLessons(new Request(`${site}/api/new-lessons/ask`, { method: 'POST' }), without as Env, true)).toBe(404);
+  if (!lessonEmailsOpen) expect((await worker.fetch(new Request(`${site}/api/new-lessons/ask`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  expect(sent).toEqual([]);
+});

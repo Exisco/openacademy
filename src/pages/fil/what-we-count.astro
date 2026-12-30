@@ -1,6 +1,7 @@
 ---
 /** The Filipino of ../what-we-count.astro. Both must say the same things and stay true to src/usage/ and src/api/count.ts. */
 import Base from '../../layouts/Base.astro';
+import { lessonEmailsOpen } from '../../config/contact';
 import { passMark } from '../../usage/format';
 ---
 <Base title="Ang binibilang namin" description="Binibilang namin kung paano ginagamit ang mga aralin at pagsusulit at kung ano ang resulta, at hindi kung sino ang gumamit.">
@@ -30,7 +31,7 @@ import { passMark } from '../../usage/format';
       <h2>Ang nananatili sa device mo</h2>
       <p>Natatandaan ng telepono o computer mo ang mga sagot mo hanggang isara mo ang tab. Natatandaan din nito ang mga huli mong marka, kung aling mga aralin ang binuksan mo at kung kailan, kung paano mo gustong magbasa, ang wikang pinili mo at kung isinara mo ang paalala tungkol sa pag-install ng Mulat. Hindi kailanman umaalis sa device mo ang mga oras. Mabubura mo ang mga marka at aralin mo sa <a class="link" href="/fil/exams/">pahina ng mga pagsusulit</a>. Kung nagsusuri ka ng aralin, nananatili sa device mo ang mga sagot mo hanggang pindutin mo ang "Create" sa GitHub. Mabubura mo ang mga ito sa tabi ng aralin.</p>
       <h2>Sino pa ang kasangkot</h2>
-      <p>Cloudflare ang naghahatid ng aming mga pahina at nag-iimbak ng aming mga bilang. Gaya ng sa kahit anong website, nakararating ang internet address mo sa kompanyang naghahatid ng pahina. Hindi namin ito idinaragdag sa aming mga bilang. Nagtatabi ang Cloudflare ng mga lumang kopya ng mga bilang nang hanggang 30 araw, para maitama namin kung may pagkakamali. Wala kaming ginagamit na patalastas o anumang pansubaybay.</p>
+      <p>Cloudflare ang naghahatid ng aming mga pahina at nag-iimbak ng aming mga bilang. Gaya ng sa kahit anong website, nakararating ang internet address mo sa kompanyang naghahatid ng pahina. Hindi namin ito idinaragdag sa aming mga bilang. Nagtatabi ang Cloudflare ng mga lumang kopya ng mga bilang nang hanggang 30 araw, para maitama namin kung may pagkakamali. Wala kaming ginagamit na patalastas o anumang pansubaybay sa site.{lessonEmailsOpen && <Fragment> Kung humiling ka ng mga bagong aralin sa email, binibilang ng Resend kung aling email ang binuksan at aling link ang pinindot: tingnan ang <a class="link" href="/privacy/">abiso sa privacy (sa Ingles)</a>.</Fragment>}</p>
       <p>May video ang ilang aralin at ang gabay para sa mga gurong nagsusuri, na mula sa YouTube, isang kompanya ng Google. Walang ipinapadala sa YouTube hangga't hindi mo pinipindot ang video. Kapag pinindot mo ito, makikita nito ang internet address mo at kung aling site ang binubuksan mo, at maaari itong magtabi ng impormasyon sa device mo at magpakita ng patalastas. Hindi namin binibilang kung sino ang nanonood. Magagawa mo ang buong aralin kahit wala ang video.</p>
     </div>
   </div>

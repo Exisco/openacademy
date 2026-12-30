@@ -1,0 +1,20 @@
+---
+/** One kind of detail that we keep, on the privacy notice. */
+interface Props { title: string; kept: string[]; why: string; howLong: string; who: string }
+const { title, kept, why, howLong, who } = Astro.props;
+---
+<section class="mt-8 max-w-(--container-prose)">
+  <h3 class="text-title font-semibold">{title}</h3>
+  <dl class="mt-3 divide-y divide-rule border-y border-rule text-body">
+    <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+      <dt class="font-semibold text-ink">What we keep</dt>
+      <dd><ul class="list-disc space-y-1 pl-5">{kept.map((item) => <li>{item}</li>)}</ul></dd>
+    </div>
+    {[['Why', why], ['How long', howLong], ['Who can see it', who]].map(([name, text]) => (
+      <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+        <dt class="font-semibold text-ink">{name}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

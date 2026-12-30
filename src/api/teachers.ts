@@ -5,6 +5,7 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
+import { oneLine, readEmail, tidy } from './input';
 import { isTooMany, sourceOf } from './limits';
 import type { Env } from './worker';
 
@@ -30,17 +31,6 @@ interface Call {
 
 const done = () => new Response(null, { status: 204 });
 const refuse = (status: number) => new Response(null, { status });
-/** Null unless it's text of the right length once the spaces around it are gone. */
-const tidy = (value: unknown, longest: number) => (typeof value === 'string' && value.length <= longest && value.trim()) || null;
-/** For a name or an email, which go into messages we send. */
-const oneLine = (value: unknown, longest: number) => {
-  const text = tidy(value, longest);
-  return text && !/\p{Cc}/u.test(text) ? text : null;
-};
-const readEmail = (value: unknown) => {
-  const email = oneLine(value, 200)?.toLowerCase();
-  return email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null;
-};
 const isOneOf = <T extends string>(allowed: readonly T[], value: unknown): value is T => (allowed as readonly unknown[]).includes(value);
 const isText = (value: unknown, longest = 200): value is string => typeof value === 'string' && value.length > 0 && value.length <= longest;
 

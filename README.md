@@ -62,6 +62,8 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | The AI check that a maintainer starts for a pull request from a fork | `src/review/outside.ts`, `scripts/check-outside.mjs`, `.github/workflows/outside-check.yml` |
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
+| New lessons by email for parents: the form, the emails, the list in Resend and the weekly run | `src/pages/new-lessons.astro`, `src/newsletter/`, `src/api/new-lessons.ts`, `scripts/newsletter.mjs`, `.github/workflows/newsletter.yml` |
+| Who answers for people's details, and the postal address in emails | `src/config/contact.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
 | Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
 | Design system and product documents | `docs/` |

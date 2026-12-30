@@ -13,7 +13,7 @@ export interface Env {
   DB: D1Database;
   /** Protects teachers' logins. Until the owner adds this and the next one, the teacher area is closed: see docs/MAINTAINING.md. */
   BETTER_AUTH_SECRET?: string;
-  /** Lets us send email. */
+  /** Lets us send email, and keeps the list of parents who asked for new lessons. */
   RESEND_API_KEY?: string;
   EMAIL_FROM: string;
 }
@@ -34,6 +34,7 @@ export default {
     if (pathname.startsWith('/videos/')) return sendVideo(request, env.ASSETS);
     // Loaded only when a teacher needs it, so counting stays quick.
     if (pathname.startsWith('/api/teachers/')) return safely(await (await import('./teachers')).teacherArea(request, env, (work) => context.waitUntil(work)));
+    if (pathname.startsWith('/api/new-lessons/')) return answer(await (await import('./new-lessons')).newLessons(request, env));
     const action = Object.hasOwn(actions, pathname) && actions[pathname];
     if (!action) return answer(404);
     if (request.method !== 'POST') return answer(405, { Allow: 'POST' });

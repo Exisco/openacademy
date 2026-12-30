@@ -1,0 +1,101 @@
+/**
+ * Lets a parent ask for new lessons by email. We keep nothing until they open the link in the email that we send and confirm there:
+ * what they asked for travels inside that link, signed so that nobody can change it. Then Resend keeps it (src/newsletter/resend.ts).
+ */
+import { siteAddress } from '../config/address';
+import { lessonEmailsOpen } from '../config/contact';
+import { siteLanguages, type SiteLanguage } from '../curriculum/levels';
+import { confirmEmail, confirmHours } from '../newsletter/emails';
+import { grades, resend } from '../newsletter/resend';
+import { sendEmail } from './email';
+import { readEmail } from './input';
+import { isTooMany, sourceOf } from './limits';
+import type { Env } from './worker';
+
+/** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
+const sender = 'Mulat <lessons@mulat.ph>';
+/** From one internet connection, which many homes can share. */
+const triesAnHour = 20;
+/** To one address, so that nobody can fill a stranger's mailbox. */
+const emailsToOneADay = 3;
+/** To everyone together. Resend's free plan sends 100 a day, and the rest is for teachers' login links. */
+const emailsADay = 80;
+
+export interface Wish { email: string; grades: string[] }
+
+const text = new TextEncoder();
+const toText = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+const toBytes = (words: string) => Uint8Array.from(atob(words.replaceAll('-', '+').replaceAll('_', '/')), (character) => character.charCodeAt(0));
+/** Made from Resend's key, so there is no other secret to keep. A new key makes links that wait for an answer stop working. */
+const signingKey = (secret: string) => crypto.subtle.importKey('raw', text.encode(`new lessons by email ${secret}`), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+
+export async function sealWish({ email, grades }: Wish, secret: string, now = Date.now()) {
+  const wish = text.encode(JSON.stringify([email, grades, now + confirmHours * 3_600_000]));
+  return `${toText(wish)}.${toText(new Uint8Array(await crypto.subtle.sign('HMAC', await signingKey(secret), wish)))}`;
+}
+
+/** Null for a link that is too old, or that we didn't make. */
+export async function openWish(token: unknown, secret: string, now = Date.now()): Promise<Wish | null> {
+  if (typeof token !== 'string' || !/^[\w-]{1,2000}\.[\w-]{43}$/.test(token)) return null;
+  try {
+    const [wish, mark] = token.split('.').map(toBytes);
+    if (!(await crypto.subtle.verify('HMAC', await signingKey(secret), mark, wish))) return null;
+    const [email, grades, ends] = JSON.parse(new TextDecoder().decode(wish)) as [string, string[], number];
+    return ends > now ? { email, grades } : null;
+  } catch {
+    return null;
+  }
+}
+
+function readWish({ email, grades: wanted }: Record<string, unknown>): Wish | null {
+  const address = readEmail(email);
+  if (!address || !Array.isArray(wanted) || wanted.length > grades.length) return null;
+  const chosen = grades.filter(({ id }) => wanted.includes(id)).map(({ id }) => id);
+  return chosen.length && chosen.length === wanted.length ? { email: address, grades: chosen } : null;
+}
+
+/** The status says only what the visitor can do about it, and never if an address is on the list. */
+async function ask(env: Env, secret: string, body: Record<string, unknown>) {
+  const wish = readWish(body);
+  if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
+  const language = body.language as SiteLanguage;
+  const counting = { DB: env.DB, BETTER_AUTH_SECRET: secret };
+  if (await isTooMany(counting, 'new lessons to', wish.email, emailsToOneADay, 24)) return 204;
+  if (await isTooMany(counting, 'new lessons', 'everyone', emailsADay, 24)) return 503;
+  const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
+  const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
+  await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
+  return 204;
+}
+
+async function confirm(secret: string, body: Record<string, unknown>) {
+  const wish = await openWish(body.token, secret);
+  if (!wish) return 410;
+  await resend(secret).subscribe(wish.email, wish.grades);
+  return 204;
+}
+
+export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
+  const { origin, pathname } = new URL(request.url);
+  const action = pathname.slice('/api/new-lessons/'.length);
+  const secret = env.RESEND_API_KEY;
+  // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
+  if (!open || !secret || !env.DB || !['ask', 'confirm'].includes(action)) return 404;
+  if (request.method !== 'POST') return 405;
+  if (request.headers.get('Origin') !== origin) return 403;
+  if (Number(request.headers.get('Content-Length')) > 5000) return 413;
+  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, 'new lessons from', sourceOf(request), triesAnHour, 1)) return 429;
+  let body: Record<string, unknown>;
+  try {
+    body = Object(await request.json());
+  } catch {
+    return 400;
+  }
+  try {
+    return await (action === 'ask' ? ask(env, secret, body) : confirm(secret, body));
+  } catch (error) {
+    // Holds no address: see `Refused` and sendEmail.
+    console.error('New lessons by email:', error instanceof Error ? error.message : '');
+    return 502;
+  }
+}
