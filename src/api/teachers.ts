@@ -5,7 +5,7 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isDayFull, isFormFlood, isTooMany, isUsedUp, longestBody, readShort, sourceOf, startWait } from './limits';
+import { isDayFull, isFormDayFull, isFormFlood, isTooMany, isUsedUp, longestBody, readShort, sourceOf, startWait } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
@@ -90,16 +90,20 @@ async function makeLoginToken(env: Env, origin: string, email: string) {
 
 async function sendLink(env: Env, origin: string, email: string, source: string) {
   const person = await env.DB.prepare('SELECT name FROM user WHERE email = ?').bind(email).first<{ name: string }>();
-  const limits = [['links from here', source, linksADay.fromHere], ['links to them from here', `${email} ${source}`, linksADay.personFromHere], ['links', email, linksADay.person]] as const;
+  // Apart, so that what was asked for before someone joined doesn't use up their links.
+  const who = person ? email : `no account ${email}`;
+  const limits = [['links from here', source, linksADay.fromHere], ['links to them from here', `${who} ${source}`, linksADay.personFromHere], ['links', who, linksADay.person]] as const;
   // Only looked at before the wait starts, so that someone past their limit can't keep it going for the teacher.
-  for (const [what, who, most] of limits) if (await isUsedUp(env, what, who, most, 24)) return;
+  for (const [what, whose, most] of limits) if (await isUsedUp(env, what, whose, most, 24)) return;
   // An unknown email counts just like a real one. Otherwise someone could tell from the first limit, which people share, who has an account.
   // It writes up to 4 rows, so it stops when the day's rows for forms are used up. Until midnight UTC that limit could then tell, and we accept it.
-  if (!person && (await isDayFull(env, 4, Date.now(), 'forms'))) return;
+  if (!person && (await isFormDayFull(env, 4))) return;
   if (!(await startWait(env, 'link', email, secondsBetweenLinks))) return;
+  // Set aside only now, so asking again during the wait doesn't use up the day's rows.
+  if (!person && (await isDayFull(env, 4, Date.now(), 'forms'))) return;
   // Counted only once the wait has started, so a flood from many connections can't use up the database's daily writes.
   // Checked again, because links to several people can be asked for at the same moment.
-  for (const [what, who, most] of limits) if (await isTooMany(env, what, who, most, 24)) return;
+  for (const [what, whose, most] of limits) if (await isTooMany(env, what, whose, most, 24)) return;
   if (!person) return;
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {

@@ -371,7 +371,10 @@ describe('floods', () => {
   const env = () => ({ ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: '' }) as Env;
   const from = async (address: string, path: string, body: unknown = {}) => {
     const request = new Request(`https://example.org/api/teachers/${path}`, { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify(body) });
-    return (await teacherArea(request, env(), () => {})).status;
+    const later: Promise<unknown>[] = [];
+    const { status } = await teacherArea(request, env(), (work) => void later.push(work));
+    await Promise.all(later);
+    return status;
   };
 
   it.each([['requests', 30], ['join', 60], ['login-links', 60], ['login', 60]])('of %s from one connection stop at %i an hour, while others go on', async (path, most) => {
@@ -450,6 +453,22 @@ describe('floods', () => {
       await endWaits();
       expect((await askFrom('203.0.113.1', 'ana@example.com')).sent, other).toHaveLength(0);
     }
+  });
+
+  it('of links for one unknown email set rows aside only once a minute', async () => {
+    await askFrom('203.0.113.1', ...Array(3).fill('eva@example.com'));
+    // 2 for each try of the form, and 5 for the one that started the wait.
+    expect(await sql("SELECT n FROM tries WHERE key LIKE 'forms %'")).toEqual([{ n: 11 }]);
+  });
+
+  it('of links asked for before someone joins do not use up their links', async () => {
+    for (let i = 0; i < 10; i++) {
+      await endWaits();
+      expect((await askFrom('203.0.113.1', 'flor@example.com')).sent).toEqual([]);
+    }
+    await addPerson('flor', 'teacher');
+    await endWaits();
+    expect((await askFrom('203.0.113.1', 'flor@example.com')).sent).toHaveLength(1);
   });
 
   it('of requests from many connections stop at 200 a day', async () => {

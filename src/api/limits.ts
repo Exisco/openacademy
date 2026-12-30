@@ -82,7 +82,7 @@ export async function isFlood({ PER_BROWSER, PER_CONNECTION }: Env, request: Req
 }
 
 /**
- * How many rows counts and exams may write in a day, all together. The free plan stops the whole database after 100,000,
+ * How many rows counts, exams and ratings may write in a day, all together. The free plan stops the whole database after 100,000,
  * until midnight UTC, so this leaves the rest for teachers and the daily cleanup. Raise it on a paid plan.
  */
 export const rowsADay = 80_000;
@@ -100,6 +100,12 @@ export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), tot
   return !kept;
 }
 
+/** The same question about the teacher area's forms, but it only looks and never writes. */
+export async function isFormDayFull({ DB }: Env, rows: number, now = Date.now()) {
+  const today = await DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`forms ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
+  return Boolean(today && today.n + rows + 1 > formRowsADay);
+}
+
 /**
  * Counts one more try of a public form in the teacher area. True if this connection sent too many in this hour.
  * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. Without it,
@@ -107,8 +113,7 @@ export async function isDayFull({ DB }: Env, rows: number, now = Date.now(), tot
  */
 export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now()) {
   // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.
-  const today = await env.DB.prepare('SELECT n FROM tries WHERE key = ?').bind(`forms ${Math.floor(now / 86_400_000)}`).first<{ n: number }>();
-  if (today && today.n + 2 > formRowsADay) return false;
+  if (await isFormDayFull(env, 1, now)) return false;
   if (await isTooMany(env, form, who, anHour, 1, now)) return true;
   await isDayFull(env, 1, now, 'forms');
   return false;

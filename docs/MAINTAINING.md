@@ -124,7 +124,7 @@ One person gets at most 30 login links a day, of which 10 asked for from one int
 
 - On the same school or phone network as a teacher, they can use up that teacher's 10 links there with one connection. The teacher can ask from another network, or you can make them a link with `npm run accounts -- login-link <email>`.
 - From elsewhere, with three or more connections, they can use up one teacher's links for the day everywhere. Make that teacher a link with the same command. We count new-style (IPv6) addresses in blocks of the size many homes get (/56), so someone whose provider gives a larger block needs only one connection.
-- On a network they share with teachers, they can use up its 80 links, even with made-up emails. Those count too, so that nobody can find out who has an account.
+- On a network they share with teachers, they can use up its 80 links, even with made-up emails. Those count too, so that this limit doesn't show who has an account. That stops once the day's 10,000 rows for the teacher area's forms are used up, which a flood from many connections can cause on purpose. Until midnight UTC, someone with an account on the same network can then find out which emails have one.
 - With the emails of several teachers and two or more connections, they can use up Resend's 100 emails a day. A home with both an old-style (IPv4) and a new-style address counts as two. Then nobody gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
 
 To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
@@ -465,6 +465,7 @@ FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
 - With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
 - A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
 - On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
+- Scores share the day's 80,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.
 - People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
 
 The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
