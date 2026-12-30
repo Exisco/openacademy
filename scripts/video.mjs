@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
@@ -20,6 +20,7 @@ const help = `npm run video -- <command>
 
   login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
   login --for-github         Make a second sign-in that can only add videos, and copy it for GitHub's secret YOUTUBE_SIGN_IN. For a Mac
+  login --for-playlists      Make one that can also fill playlists, and so change or delete videos, for its secret YOUTUBE_PLAYLIST_SIGN_IN
   next [<how many>]          List the lessons that should get a video next
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
@@ -36,6 +37,7 @@ const help = `npm run video -- <command>
   status <video>...          Say whether each video is public, unlisted or private, and when a scheduled one goes public
   publish <lesson>           Make the lesson's video and Short public
   playlist <lesson>...       Put public lesson videos in their grade's playlist, subject by subject
+  playlist --public          Do that for every lesson whose video is public. For the workflow "Post lesson videos"
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
@@ -151,11 +153,34 @@ function findMade(name) {
   return artifacts.find(({ expired, workflow_run: run }) => !expired && run.head_repository_id === run.repository_id);
 }
 
+/** Puts every public lesson video in its grade's playlist. Those that are there already stay as they are. */
+async function fillPlaylists() {
+  const access = await signedIn();
+  await checkChannel(access);
+  const lessons = plannedLessons.filter((plan) => existsSync(lessonFile(plan))).map(({ id }) => {
+    const { text, details } = readLesson(id);
+    return { id, title: details('youtube').snippet.title, named: videoOf(text) };
+  });
+  const videos = publicVideos(lessons, await channelVideos(access));
+  const problems = [];
+  for (const [id, video] of videos) {
+    try {
+      const { title, added } = await addToPlaylist(id, videos, siteName, access);
+      if (added) console.log(`Added to "${title}": https://youtu.be/${video}`);
+    } catch (error) {
+      if (!(error instanceof Stop)) throw error;
+      problems.push(`${id}: ${error.message}`);
+    }
+  }
+  console.log(`${videos.size - problems.length} of ${videos.size} public lesson videos are in their playlists.`);
+  if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
+}
+
 const commands = {
   async login(file) {
-    const forGitHub = file === '--for-github';
-    if (forGitHub) file = undefined;
-    const wanted = forGitHub ? uploadScope : scope;
+    const secret = { '--for-github': 'YOUTUBE_SIGN_IN', '--for-playlists': 'YOUTUBE_PLAYLIST_SIGN_IN' }[file];
+    if (secret) file = undefined;
+    const wanted = secret === 'YOUTUBE_SIGN_IN' ? uploadScope : scope;
     if (!file && !existsSync(saved)) throw new Stop('Name the JSON file that you downloaded from Google Cloud.');
     if (file && !existsSync(file)) throw new Stop(`There is no file at ${file}.`);
     const client = file ? readClient(readFileSync(file, 'utf8')) : JSON.parse(readFileSync(saved, 'utf8')).client;
@@ -179,10 +204,10 @@ const commands = {
     }).finally(() => server.close());
     const token = await finishSignIn(client, code, verifier, redirect, fetch, wanted);
     const channel = await checkChannel(await accessToken(client, token));
-    if (forGitHub) {
+    if (secret) {
       const copied = spawnSync('pbcopy', { input: JSON.stringify({ client, token }) });
       if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac. Nothing was saved.');
-      console.log(`Signed in to ${channel}. The sign-in is on your clipboard and nowhere else. Paste it as the secret YOUTUBE_SIGN_IN on GitHub, then copy something else.`);
+      console.log(`Signed in to ${channel}. The sign-in is on your clipboard and nowhere else. Paste it as the secret ${secret} on GitHub, then copy something else.`);
       return;
     }
     mkdirSync(dirname(saved), { recursive: true, mode: 0o700 });
@@ -475,6 +500,7 @@ const commands = {
 
   async playlist(...ids) {
     if (ids.length === 0) throw new Stop('Name the lessons.');
+    if (ids[0] === '--public') return fillPlaylists();
     const lessons = ids.map(readLesson);
     for (const { path, text } of lessons) if (!videoOf(text)) throw new Stop(`${path} names no video.`);
     const videos = new Map(plannedLessons.filter((plan) => existsSync(lessonFile(plan))).flatMap((plan) => {

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, LimitReached, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
+import { channelId, channelVideos, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -59,6 +59,11 @@ it('finds what the channel has,the newest of two with the same title', async () 
   const found = await channelVideos('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);
   expect(asked).toContain(`playlistId=UU${channelId.slice(2)}`);
   expect(found.get('A')).toEqual({ id: 'new', privacy: 'private' });
+});
+it('picks only public videos for the playlists, also before a lesson\'s page names them', () => {
+  const channel = new Map([['A', { id: 'a', privacy: 'public' }], ['B', { id: 'b', privacy: 'private' }], ['C', { id: 'c', privacy: 'unlisted' }], ['Old title', { id: 'd', privacy: 'public' }], ['E', { id: 'new-e', privacy: 'public' }]]);
+  const lessons = [{ id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'renamed', title: 'New title', named: 'd' }, { id: 'replaced', title: 'E', named: 'unlisted-e' }, { id: 'no-video', title: 'F' }];
+  expect([...publicVideos(lessons, channel)]).toEqual([['just-public', 'a'], ['renamed', 'd'], ['replaced', 'new-e']]);
 });
 it('knows YouTube\'s daily limit from other refusals', async () => {
   const refuse = (reason: string) => uploadVideo(new Uint8Array([1]), {} as never, 'token', (async () => json({ error: { message: 'No', errors: [{ reason }] } }, 400)) as unknown as typeof fetch);

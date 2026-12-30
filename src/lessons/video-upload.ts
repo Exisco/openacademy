@@ -283,6 +283,18 @@ export async function channelVideos(token: string, get: Fetch = fetch): Promise<
   return new Map(items.reverse().map(({ snippet, status }) => [snippet.title, { id: snippet.resourceId.videoId, privacy: status.privacyStatus }]));
 }
 
+/**
+ * The public video of each lesson, for its grade's playlist. `lessons` gives the title of each lesson's video, and the video that its page names.
+ * A video can be public before a pull request names it on the page, so the channel's title counts too.
+ */
+export function publicVideos(lessons: { id: string; title: string; named?: string }[], channel: Map<string, OnChannel>): Map<string, string> {
+  const open = new Set([...channel.values()].filter(({ privacy }) => privacy === 'public').map(({ id }) => id));
+  return new Map(lessons.flatMap(({ id, title, named }) => {
+    const video = [named, channel.get(title)?.id].find((one) => one && open.has(one));
+    return video ? [[id, video] as const] : [];
+  }));
+}
+
 async function create(address: string, body: object, token: string, get: Fetch) {
   const answer = await get(address, { method: 'POST', headers: jsonHeaders(token), body: JSON.stringify(body) });
   if (!answer.ok) throw await refusal(answer);

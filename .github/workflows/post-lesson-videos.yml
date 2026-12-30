@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
     paths: ['scripts/full/**', 'scripts/short/**', 'scripts/thumbnail/**', 'scripts/video-dates.json']
-  # Goes on after YouTube's daily limit, and sees which scheduled videos are public now. 5:23 PM in the Philippines.
+  # Goes on after YouTube's daily limit, and sees which scheduled videos are public now, for their
+  # lesson pages and playlists. 5:23 PM in the Philippines.
   schedule:
     - cron: '23 9 * * *'
   workflow_dispatch:
@@ -43,7 +44,10 @@ jobs:
         env:
           YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_SIGN_IN }}
           FACEBOOK_SIGN_IN: ${{ secrets.FACEBOOK_SIGN_IN }}
+          PLAYLIST_SIGN_IN: ${{ secrets.YOUTUBE_PLAYLIST_SIGN_IN }}
         run: |
+          if [ -n "$PLAYLIST_SIGN_IN" ]; then echo playlists=true >> "$GITHUB_OUTPUT"
+          else echo "::notice::The playlists were left as they are, because the environment lesson-videos has no YOUTUBE_PLAYLIST_SIGN_IN. See docs/MAINTAINING.md, Let GitHub make and post the videos."; fi
           missing=
           [ -n "$YOUTUBE_SIGN_IN" ] || missing="$missing YOUTUBE_SIGN_IN"
           [ -n "$FACEBOOK_SIGN_IN" ] || missing="$missing FACEBOOK_SIGN_IN"
@@ -65,3 +69,8 @@ jobs:
           if git diff --quiet -- src/content/lessons; then echo 'No lesson needs a new video line.'; exit; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Show new videos on their lesson pages' -- src/content/lessons
           git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/videos/links
+      # Its own sign-in, because YouTube lets the one above add videos, but not put them in a playlist.
+      - if: ${{ !cancelled() && steps.setup.outputs.playlists }}
+        env:
+          YOUTUBE_SIGN_IN: ${{ secrets.YOUTUBE_PLAYLIST_SIGN_IN }}
+        run: node scripts/video.mjs playlist --public
