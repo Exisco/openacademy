@@ -1,0 +1,112 @@
+plan: ask-try-and-change
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ask and test"
+    questions:
+      - ask: "Which question can you test with a cup, water and a paper boat?"
+        level: easy
+        choices: ["Is the boat cute?", "Who has the best boat in the world?", "How many stones can the boat hold before it sinks?"]
+        answer: "How many stones can the boat hold before it sinks?"
+        why: "You can put stones in the boat and count them."
+      - ask: "What does it mean to **tinker**?"
+        level: easy
+        choices: ["to try something, change it, and try again", "to put everything away", "to copy the answer from a friend"]
+        answer: "to try something, change it, and try again"
+        why: "When we tinker, we try, look, change and try again."
+      - ask: "You want to test your question. What do you do **before** you try it?"
+        level: easy
+        choices: ["throw away the materials", "make a guess and say why", "write the answer as if you know it"]
+        answer: "make a guess and say why"
+        why: "A guess with a reason helps you think about what may happen."
+      - ask: "Which question starts a new test?"
+        level: easy
+        choices: ["Is blue nicer than red?", "Can we go home?", "What if I fold the paper in half?"]
+        answer: "What if I fold the paper in half?"
+        why: "You can fold the paper and see what happens."
+      - ask: "In a fair test of two paper bridges, how many things do you change at a time?"
+        level: easy
+        choices: ["two", "one", "all of them"]
+        answer: "one"
+        why: "If only one thing changes, you know what made the difference."
+      - ask: "Dani wants to know if a big paper ball falls faster than a flat sheet. Both are made from the same kind of paper. What should stay the same?"
+        level: hard
+        choices: ["the height they fall from", "the shape of the paper", "the guess of each child"]
+        answer: "the height they fall from"
+        why: "The shape is the one thing that she changes. The height must stay the same."
+      - ask: "Rey puts one seed in the sun with water, and one seed in the dark with no water. Why is this **not** a fair test?"
+        level: hard
+        choices: ["He looked at both of them", "He changed two things: the light and the water", "He used seeds"]
+        answer: "He changed two things: the light and the water"
+        why: "If one grows better, he can't tell if light or water made the difference."
+      - ask: "Which question is the best one to test?"
+        level: hard
+        choices: ["Does ice melt faster in the sun or in the shade?", "Is ice the nicest thing on a hot day?", "Why do people like ice?"]
+        answer: "Does ice melt faster in the sun or in the shade?"
+        why: "You can put ice in both places and see which melts first."
+      - ask: "Tina tests which cloth soaks up more water. She uses a big towel and a small handkerchief. How can she make the test fair?"
+        level: hard
+        choices: ["use only the towel", "use more water for the towel", "use pieces of the same size"]
+        answer: "use pieces of the same size"
+        why: "The kind of cloth is the one thing that should change."
+      - ask: "A bridge holds 5 caps, then bends in the middle. What is the best next step?"
+        level: hard
+        choices: ["say that paper can't be a bridge", "change one thing in the middle and test again", "write that it held 20 caps"]
+        answer: "change one thing in the middle and test again"
+        why: "What went wrong tells you what to change next."
+  - name: "Look and record"
+    questions:
+      - ask: "A flat bridge held 3 caps. A folded bridge held 11 caps. Which held more?"
+        level: easy
+        choices: ["the flat bridge", "They held the same number", "the folded bridge"]
+        answer: "the folded bridge"
+        why: "11 is more than 3."
+      - ask: "You guessed 8 caps. The bridge held 5. What number goes under \"Caps it held\"?"
+        level: easy
+        choices: ["8", "5", "13"]
+        answer: "5"
+        why: "The record shows what really happened."
+      - ask: "Which one is something you **see** in a test?"
+        level: easy
+        choices: ["The paper bent in the middle.", "Paper is my favorite thing.", "I hope the paper is strong."]
+        answer: "The paper bent in the middle."
+        why: "We can see the paper bend. The others tell what someone hopes or likes."
+      - ask: "Why do we write down what happens?"
+        level: easy
+        choices: ["so that we can remember and compare", "so that the guess becomes right", "so that the test takes longer"]
+        answer: "so that we can remember and compare"
+        why: "A record helps us compare the tests."
+      - ask: "Your bridge falls. What can you learn from it?"
+        level: easy
+        choices: ["what to change next", "that you should stop", "that your test was bad"]
+        answer: "what to change next"
+        why: "Look at where it fell or bent, and change that."
+      - ask: "A flat bridge held 4 caps. A folded one held 15. How many **more** did the folded one hold?"
+        level: hard
+        choices: ["19", "11", "4"]
+        answer: "11"
+        why: "15 − 4 = 11."
+      - ask: "Three bridges held these caps. Flat: 2. Two folds: 7. Six folds: 14. What does the record show?"
+        level: hard
+        choices: ["In this test, fewer folds held more caps", "The folds made no difference", "In this test, more folds held more caps"]
+        answer: "In this test, more folds held more caps"
+        why: "The number of caps goes up from 2 to 7 to 14 as the folds go up."
+      - ask: "Leo tests the same folded bridge three times. It holds 9, 10 and 9 caps. What can he say?"
+        level: hard
+        choices: ["The bridge gets much stronger each time", "It holds exactly 20 caps", "It holds about 9 caps"]
+        answer: "It holds about 9 caps"
+        why: "The numbers are close to each other, so about 9 is a good answer."
+      - ask: "Ana says, \"My folded bridge will hold more, because it held 12 and the flat one held 3.\" What is she using?"
+        level: hard
+        choices: ["what she counted", "what she wishes", "what her friend likes"]
+        answer: "what she counted"
+        why: "The numbers come from her test. That is a good reason."
+      - ask: "Two children test the same kind of bridge. Mia gets 8 caps, and Ben gets 3. What should they do first?"
+        level: hard
+        choices: ["erase both numbers", "choose the bigger number", "check if they did the test in the same way"]
+        answer: "check if they did the test in the same way"
+        why: "Maybe the space between the books or the paper was different. They can test again together."

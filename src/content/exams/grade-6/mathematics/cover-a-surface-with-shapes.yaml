@@ -1,0 +1,117 @@
+plan: cover-a-surface-with-shapes
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Lay the tiles"
+    questions:
+      - ask: "You trace a square tile. What do you do to make the next one in the row?"
+        level: easy
+        choices: ["Trace it so that half covers the last one", "Leave a small space, then trace again", "Slide the tile until its side touches the last one"]
+        answer: "Slide the tile until its side touches the last one"
+        why: "The tiles must touch, with no gaps and no overlaps."
+      - ask: "In a row of triangles, how do you place every second triangle?"
+        level: easy
+        choices: ["Leave it out", "Give it a half turn", "Make it bigger"]
+        answer: "Give it a half turn"
+        why: "Up, down, up, down: a half turn lets the sides touch."
+      - ask: "You cut a square from corner to corner. What two shapes do you get?"
+        level: easy
+        choices: ["two equal squares", "two circles", "two equal triangles"]
+        answer: "two equal triangles"
+        why: "The slanted cut makes two triangles. Together they make the square again."
+      - ask: "Two square tiles are joined side by side. What shape do they make?"
+        level: easy
+        choices: ["a rectangle", "a triangle", "a bigger square"]
+        answer: "a rectangle"
+        why: "It is two tiles long and one tile wide."
+      - ask: "In a brick pattern, every second row moves by half a brick. What fills the space at each end of that row?"
+        level: easy
+        choices: ["a whole brick", "a round tile", "half a brick"]
+        answer: "half a brick"
+        why: "The row moved by half a brick, so half a brick is missing at one end, and half must be cut at the other."
+      - ask: "Lito wants to cover a table with copies of a long, slanted triangle. What should he do first?"
+        level: hard
+        choices: ["Join two copies along a matching side, with one given a half turn", "Use circles to fill the spaces between the triangles", "Cut the triangle until it has equal sides"]
+        answer: "Join two copies along a matching side, with one given a half turn"
+        why: "Any triangle works. The two copies make a shape with four sides that slides in rows."
+      - ask: "A pattern has square blocks. Every block is either one square tile or two triangle tiles. What is true?"
+        level: hard
+        choices: ["The surface can be covered with no gaps, because each pair of triangles fills one block", "The triangles must overlap the squares", "There must be gaps beside the triangles"]
+        answer: "The surface can be covered with no gaps, because each pair of triangles fills one block"
+        why: "Two triangles make one square block, so the two kinds of tiles fit together."
+      - ask: "Mia lays rectangle tiles lying down. Ben lays the same tiles standing up on a wall of the same size. Both fit without cutting. What is true?"
+        level: hard
+        choices: ["They use the same number of tiles", "Mia uses more tiles, because hers lie down", "Ben uses more tiles, because his stand up"]
+        answer: "They use the same number of tiles"
+        why: "The wall and the tiles have the same areas both times."
+      - ask: "Joy traced triangles that all point up, side by side in a row. She sees gaps that point down. What can she do?"
+        level: hard
+        choices: ["Fill each gap with a square tile", "Fill each gap with the same triangle, given a half turn", "Move the triangles so that they overlap"]
+        answer: "Fill each gap with the same triangle, given a half turn"
+        why: "The gaps are the same triangle upside down."
+      - ask: "Which plan covers a square table with **no** gaps and **no** overlaps?"
+        level: hard
+        choices: ["triangles that all point up, side by side", "rows of squares, with some squares cut from corner to corner", "rows of circles that touch"]
+        answer: "rows of squares, with some squares cut from corner to corner"
+        why: "Cutting a square makes two triangles that still fill the same space. The other two plans leave gaps."
+  - name: "Count the tiles"
+    questions:
+      - ask: "A 40 cm by 30 cm board is covered with square tiles. Each side of a tile is 10 cm. How many tiles cover it?"
+        level: easy
+        choices: ["24", "12", "7"]
+        answer: "12"
+        why: "40 ÷ 10 = 4 and 30 ÷ 10 = 3. 4 × 3 = 12."
+      - ask: "A 20 cm by 15 cm board is covered with square tiles. Each side of a tile is 5 cm. How many tiles cover it?"
+        level: easy
+        choices: ["12", "60", "7"]
+        answer: "12"
+        why: "20 ÷ 5 = 4 and 15 ÷ 5 = 3. 4 × 3 = 12."
+      - ask: "A tray has 5 rows with 8 square tiles in each row. How many tiles are there?"
+        level: easy
+        choices: ["13", "45", "40"]
+        answer: "40"
+        why: "5 × 8 = 40."
+      - ask: "A surface is 32 cm long. Each tile is 8 cm long. How many tiles fit in one row?"
+        level: easy
+        choices: ["6", "24", "4"]
+        answer: "4"
+        why: "32 ÷ 8 = 4."
+      - ask: |
+          ```picture
+          tiles 3 5
+          ```
+
+          Each square is cut into 2 triangles. How many triangles are there?
+        level: easy
+        choices: ["30", "17", "15"]
+        answer: "30"
+        why: "There are 3 × 5 = 15 squares. 15 × 2 = 30."
+      - ask: "A 60 cm by 45 cm board is covered with rectangle tiles. Each tile is 15 cm by 5 cm. How many tiles cover it?"
+        level: hard
+        choices: ["27", "12", "36"]
+        answer: "36"
+        why: "60 ÷ 15 = 4 and 45 ÷ 5 = 9. 4 × 9 = 36."
+      - ask: "A 48 cm by 36 cm tray is made of square blocks with 12 cm sides. Each block is 2 triangles. How many triangles are there?"
+        level: hard
+        choices: ["14", "12", "24"]
+        answer: "24"
+        why: "48 ÷ 12 = 4 and 36 ÷ 12 = 3, so there are 12 blocks. 12 × 2 = 24."
+      - ask: "A 50 cm by 40 cm sign is made of square blocks with 10 cm sides. Half of the blocks are square tiles. The other blocks are 2 triangles each. How many tiles are there in all?"
+        level: hard
+        choices: ["40", "30", "20"]
+        answer: "30"
+        why: "There are 20 blocks. 10 are squares, and the other 10 have 2 triangles each. 10 + 20 = 30."
+      - ask: "Which board can be covered with whole square tiles that have 6 cm sides, without cutting?"
+        level: hard
+        choices: ["28 cm by 18 cm", "30 cm by 18 cm", "30 cm by 20 cm"]
+        answer: "30 cm by 18 cm"
+        why: "Both sides must divide by 6. 30 ÷ 6 = 5 and 18 ÷ 6 = 3."
+      - ask: "A 90 cm by 60 cm wall is covered with square tiles that have 15 cm sides. Tiles come in boxes of 10. How many boxes must you buy?"
+        level: hard
+        choices: ["3", "2", "24"]
+        answer: "3"
+        why: "90 ÷ 15 = 6 and 60 ÷ 15 = 4, so you need 24 tiles. Two boxes have only 20."

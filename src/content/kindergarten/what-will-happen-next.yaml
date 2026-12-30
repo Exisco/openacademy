@@ -1,0 +1,193 @@
+minutes: 10
+materials:
+  en: Cups, boxes or small pillows to stack
+  fil: Mga baso, kahon o maliit na unan na mapagpapatong-patong
+about:
+  en: Dark clouds, a tall tower and a thirsty plant. Look for clues, guess what happens next, and say why.
+  fil: Maitim na ulap, mataas na tore at uhaw na halaman. Tingnan ang mga palatandaan, hulaan ang susunod, at sabihin kung bakit.
+screens:
+  - kind: cover
+    scene: "day: child-looking 26, blocks 58, dark-cloud 80 62"
+    tip:
+      en: Sit together. You need a few light things to stack. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng ilang magagaan na bagay na mapagpapatong-patong. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "windy: child-looking 28, dark-cloud 70 66"
+    en:
+      - Look! A big dark cloud.
+      - "What will happen *next*?"
+    fil:
+      - Tingnan mo! May malaki at maitim na ulap.
+      - "Ano kaya ang *susunod* na mangyayari?"
+    tip:
+      en: "Let your child guess before you go on. Ask: “Why do you think so?” Any guess with a reason is a good one."
+      fil: "Pahulain muna ang bata bago lumipat. Itanong: “Bakit mo nasabi iyan?” Mabuti ang anumang hula na may dahilan."
+  - kind: look
+    scene: "rainy: child-umbrella 50"
+    en:
+      - Rain! The dark cloud was a *clue*.
+    fil:
+      - Umulan! *Palatandaan* pala ang maitim na ulap.
+    tip:
+      en: "A clue is something we see or hear that helps us guess. Ask: “What did Ben take with him? Why?”"
+      fil: "Ang palatandaan ay nakikita o naririnig natin na tumutulong sa paghula. Itanong: “Ano ang dala ni Ben? Bakit?”"
+  - kind: look
+    scene: "home: child-reaching 34, blocks 62 big"
+    en:
+      - Ana makes a very tall tower.
+      - It shakes! What will happen next?
+    fil:
+      - Gumawa si Ana ng napakataas na tore.
+      - Umuuga ito! Ano kaya ang susunod?
+    tip:
+      en: "Sway a little, like the tower. Ask: “What do you think? What makes you think so?”"
+      fil: "Umuga-uga nang kaunti na parang tore. Itanong: “Ano sa tingin mo? Bakit mo nasabi iyan?”"
+  - kind: look
+    scene: "home: child-scared 30, blocks-down 64 big"
+    en:
+      - Crash! The blocks fell down.
+      - They fell *because* the tower shook.
+    fil:
+      - Blag! Natumba ang mga bloke.
+      - Natumba ang mga ito *dahil* umuga ang tore.
+    tip:
+      en: "Did your child guess something else? Say: “Good thinking! Let’s look again.” Guesses don’t have to be right."
+      fil: "Iba ba ang hula ng bata? Sabihin: “Ang galing mong mag-isip! Tingnan natin ulit.” Hindi kailangang laging tama ang hula."
+  - kind: play
+    scenes:
+      - "home: blocks 50 big"
+      - "home: blocks-down 50 big"
+    en:
+      - "Let’s stack and guess!"
+      - Put one thing on top of another.
+      - Stop. Will the next one fall?
+      - Say your guess. Then try it!
+    fil:
+      - Magpatong tayo at manghula!
+      - Magpatong ng isang bagay sa isa pa.
+      - Tigil muna. Matutumba na ba sa susunod?
+      - Sabihin ang hula mo. Pagkatapos, subukan!
+    tip:
+      en: Put the screen down. Use light things that don’t break, such as plastic cups, and stack them on the floor. Take turns, and ask for the guess and the reason each time.
+      fil: Ibaba ang screen. Gumamit ng magagaan na bagay na hindi nababasag, tulad ng plastik na baso, at magpatong sa sahig. Maghalinhinan, at itanong ang hula at ang dahilan bawat pagkakataon.
+  - kind: look
+    scene: "home: child-looking 30, pot-wilted 66 big"
+    en:
+      - This plant is dry. It hangs down.
+      - Ben gives it water. What will happen?
+    fil:
+      - Tuyo ang halamang ito. Nakalaylay na.
+      - Didiligan ito ni Ben. Ano kaya ang mangyayari?
+    tip:
+      en: "Ask: “How do you feel when you are thirsty and you drink?” Then let your child guess."
+      fil: "Itanong: “Ano ang pakiramdam mo kapag nauuhaw ka at nakainom ka na?” Saka pahulain ang bata."
+  - kind: look
+    scene: "home: child-waving 30, pot-sprout 66 big"
+    en:
+      - The plant stands up again!
+      - It was thirsty. Now it has water.
+    fil:
+      - Tumayo ulit ang halaman!
+      - Uhaw pala ito. Ngayon, may tubig na.
+    tip:
+      en: This takes some hours in real life. You can water a dry plant together and look at it again later.
+      fil: Inaabot ito ng ilang oras sa totoong buhay. Puwede kayong magdilig ng tuyong halaman at balikan ito mamaya.
+  - kind: play
+    scenes:
+      - "plain: child 50 big"
+      - "plain: child-jumping 50 big"
+    en:
+      - "Now guess what I will do!"
+      - I bend my knees. What comes next?
+      - Jump!
+      - Now you give me a clue.
+    fil:
+      - Hulaan mo naman ang gagawin ko!
+      - Ibinaluktot ko ang mga tuhod ko. Ano ang susunod?
+      - Talon!
+      - Ikaw naman ang magbigay ng palatandaan.
+    tip:
+      en: Stop after the first small move and wait for the guess. Try picking up a spoon, or opening your arms for a hug. Then guess what your child will do.
+      fil: Tumigil pagkatapos ng unang munting galaw at hintayin ang hula. Subukan ding kumuha ng kutsara, o ibuka ang mga braso para yumakap. Pagkatapos, ikaw naman ang manghula.
+  - kind: tap
+    ask:
+      en: A dark cloud comes. What will happen next?
+      fil: May maitim na ulap. Ano kaya ang susunod?
+    right: 1
+    pictures:
+      - scene: "home: blocks-down 50 big"
+        en: The blocks fall down.
+        fil: Matutumba ang mga bloke.
+      - scene: "rainy: tree 50"
+        en: It rains.
+        fil: Uulan.
+  - kind: tap
+    ask:
+      en: The tall tower shakes. What will happen next?
+      fil: Umuuga ang mataas na tore. Ano kaya ang susunod?
+    right: 0
+    pictures:
+      - scene: "home: blocks-down 50 big"
+        en: The blocks fall down.
+        fil: Matutumba ang mga bloke.
+      - scene: "day: flower-pot 50 big"
+        en: A flower opens.
+        fil: Bubuka ang isang bulaklak.
+      - scene: "rainy: tree 50"
+        en: It rains.
+        fil: Uulan.
+  - kind: tap
+    ask:
+      en: Miso rolls in the mud. What will happen next?
+      fil: Gugulong si Miso sa putik. Ano kaya ang susunod?
+    right: 2
+    pictures:
+      - scene: "night: tree 50"
+        en: The moon comes out.
+        fil: Lalabas ang buwan.
+      - scene: "plain: balloon 50 50"
+        en: A balloon flies up.
+        fil: Lilipad ang isang lobo.
+      - scene: "day: dog-muddy 50 big"
+        en: Miso gets muddy.
+        fil: Magiging maputik si Miso.
+  - kind: say
+    scene: "home: dog 28, child-feeding 68 flip"
+    en:
+      - Ana has food for Miso.
+      - What will Miso do next? Why?
+    fil:
+      - May pagkain si Ana para kay Miso.
+      - Ano kaya ang gagawin ni Miso? Bakit?
+    then:
+      en: "Miso will eat, *because* the food is for him!"
+      fil: "Kakain si Miso, *dahil* para sa kaniya ang pagkain!"
+    tip:
+      en: Wait, and count to five in your head. “Eat!” is a good answer, and so is “wag his tail!” Then ask why. Only feed animals with a grown-up.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot ang “kakain!” at pati ang “ikakawag ang buntot!” Pagkatapos, itanong kung bakit. Magpakain lang ng hayop kapag may kasamang nakatatanda.
+  - kind: done
+    scene: "day: child-waving 26, dog 52, flower-pot 80"
+    en:
+      - You can guess what happens next!
+      - "When we read a story, stop and ask:"
+      - "“What will happen next? Why?”"
+    fil:
+      - Kaya mo nang hulaan ang susunod!
+      - "Kapag nagbabasa tayo ng kuwento, tumigil at itanong:"
+      - "“Ano kaya ang susunod? Bakit?”"
+signs:
+  en:
+    - Makes a guess before seeing what happens
+    - Finds the picture that fits the clue
+    - Gives a reason for a guess, in any language
+  fil:
+    - Nanghuhula bago makita ang mangyayari
+    - Nahahanap ang larawang tugma sa palatandaan
+    - Nagbibigay ng dahilan para sa hula, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, stop once in every bedtime story and ask, “What will happen next?” There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, tumigil nang isang beses sa bawat kuwento bago matulog at itanong, “Ano kaya ang susunod?” Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

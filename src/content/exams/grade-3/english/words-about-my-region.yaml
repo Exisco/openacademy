@@ -1,0 +1,112 @@
+plan: words-about-my-region
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Words about a region"
+    questions:
+      - ask: "What do we call land beside the sea?"
+        level: easy
+        choices: ["highlands", "loom", "coast"]
+        answer: "coast"
+        why: "The coast is where the land meets the sea."
+      - ask: "What do we call high land with mountains?"
+        level: easy
+        choices: ["lowlands", "highlands", "coast"]
+        answer: "highlands"
+        why: "High tells you that the land is up high."
+      - ask: "Our town dances and celebrates together every January. What is this?"
+        level: easy
+        choices: ["a province", "a crop", "a festival"]
+        answer: "a festival"
+        why: "A festival is a special time to celebrate together."
+      - ask: "What is a **region**?"
+        level: easy
+        choices: ["a part of the country", "a kind of cloth", "one small house"]
+        answer: "a part of the country"
+        why: "A region has several provinces or cities."
+      - ask: "Which word fits? \"Pottery is a famous ___ of our town. People buy it as a gift.\""
+        level: easy
+        choices: ["coast", "region", "product"]
+        answer: "product"
+        why: "A product is something that people grow or make to use or sell."
+      - ask: "Which word fits? \"Our land is flat and low, so water stays in the rice fields. We live in the ___.\""
+        level: hard
+        choices: ["highlands", "festival", "lowlands"]
+        answer: "lowlands"
+        why: "The clues are flat and low."
+      - ask: "Grandmother taught Mother a song, and Mother taught it to us. We sing it at every wedding. What word tells about the song?"
+        level: hard
+        choices: ["tradition", "harvest", "lowlands"]
+        answer: "tradition"
+        why: "It was passed on for a long time, so it is a tradition."
+      - ask: "Which sentence uses **coast** correctly?"
+        level: hard
+        choices: ["We ate a bowl of hot coast.", "We walked along the coast and picked up shells.", "We climbed up the coast to the top of the mountain."]
+        answer: "We walked along the coast and picked up shells."
+        why: "Shells are found beside the sea."
+      - ask: "Which sentence tells about a **product** of a region?"
+        level: hard
+        choices: ["Farmers in our province grow and sell coffee.", "Our province has many roads.", "It rained in our province last night."]
+        answer: "Farmers in our province grow and sell coffee."
+        why: "Coffee is grown and sold, so it is a product."
+      - ask: "Read: \"In the morning, we look **down** at the clouds from our village.\" Where is the village most likely?"
+        level: hard
+        choices: ["in the highlands", "in the lowlands", "on the coast"]
+        answer: "in the highlands"
+        why: "You can look down at clouds only from a high place."
+  - name: "Words that go with a topic"
+    questions:
+      - ask: "What do farmers do when the rice is ready?"
+        level: easy
+        choices: ["They catch it with a net.", "They weave it.", "They harvest it."]
+        answer: "They harvest it."
+        why: "To harvest is to gather a crop."
+      - ask: "Which tool holds threads for making cloth?"
+        level: easy
+        choices: ["net", "loom", "boat"]
+        answer: "loom"
+        why: "Weavers put threads on a loom."
+      - ask: "Which word goes with fishing?"
+        level: easy
+        choices: ["thread", "loom", "net"]
+        answer: "net"
+        why: "A net is used to catch fish."
+      - ask: "Corn, rice and peanuts are all planted by farmers. What are they?"
+        level: easy
+        choices: ["crops", "looms", "regions"]
+        answer: "crops"
+        why: "Crops are plants that farmers grow."
+      - ask: "Which word means \"to cross threads over and under to make cloth\"?"
+        level: easy
+        choices: ["weave", "celebrate", "harvest"]
+        answer: "weave"
+        why: "We weave threads to make cloth."
+      - ask: "Which topic do these words belong to? **thread, pattern, loom**"
+        level: hard
+        choices: ["weaving", "fishing", "farming"]
+        answer: "weaving"
+        why: "You need thread and a loom to weave a pattern."
+      - ask: "Read: \"The boats came home at dawn. The **catch** was big, so there was fish for everyone.\" What does **catch** mean here?"
+        level: hard
+        choices: ["a small boat", "a game with a ball", "all the fish they got"]
+        answer: "all the fish they got"
+        why: "The sentence is about boats and fish."
+      - ask: "Which word does **not** belong with the others? **crop, harvest, loom**"
+        level: hard
+        choices: ["harvest", "loom", "crop"]
+        answer: "loom"
+        why: "Crop and harvest are about farming. A loom is for weaving."
+      - ask: "Which sentence is correct?"
+        level: hard
+        choices: ["The farmers harvest threads on the sea.", "The farmers harvest the loom with a boat.", "The farmers harvest corn before the storm comes."]
+        answer: "The farmers harvest corn before the storm comes."
+        why: "Corn is a crop, and crops are harvested."
+      - ask: "Which word fits? \"The weaver chose red and black ___ for the blanket.\""
+        level: hard
+        choices: ["thread", "coast", "crops"]
+        answer: "thread"
+        why: "A blanket is woven from thread."

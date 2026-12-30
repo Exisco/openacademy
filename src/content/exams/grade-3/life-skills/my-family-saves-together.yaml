@@ -1,0 +1,112 @@
+plan: my-family-saves-together
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ways to save together"
+    questions:
+      - ask: "What should you do when you leave an empty room with the light on?"
+        level: easy
+        choices: ["Turn off the light", "Leave it for tomorrow", "Turn on the fan too"]
+        answer: "Turn off the light"
+        why: "No one needs the light, so turning it off saves electricity."
+      - ask: "Which one saves **water**?"
+        level: easy
+        choices: ["leaving the light on", "buying a new cup", "closing the faucet while you brush"]
+        answer: "closing the faucet while you brush"
+        why: "The water doesn't run when you don't need it."
+      - ask: "What is a good thing to do **before** you go to the market?"
+        level: easy
+        choices: ["throw away the food at home", "make a list", "spend all the money on candy"]
+        answer: "make a list"
+        why: "A list helps you buy only what you need."
+      - ask: "Your shirt has a small hole. What is a thrifty thing to do?"
+        level: easy
+        choices: ["Ask a grown-up to help you mend it", "Make the hole bigger", "Throw it away"]
+        answer: "Ask a grown-up to help you mend it"
+        why: "A mended shirt can be used for a long time."
+      - ask: "What does **being thrifty** mean?"
+        level: easy
+        choices: ["keeping everything away from others", "using only what you need and not wasting", "buying the most expensive thing"]
+        answer: "using only what you need and not wasting"
+        why: "Thrifty people take care of what they have."
+      - ask: "Tina's plate is often half full when she stops eating. What can she do next time?"
+        level: hard
+        choices: ["Take a small amount first, and get more if she is still hungry", "Take more food, so there is a lot left", "Skip the meal"]
+        answer: "Take a small amount first, and get more if she is still hungry"
+        why: "She still eats enough, and no food is wasted."
+      - ask: "Which family saves **both** water and electricity?"
+        level: hard
+        choices: ["They turn off the fan and let the faucet drip", "They close the faucet and leave the fan on", "They close the faucet and turn off the fan when they go out"]
+        answer: "They close the faucet and turn off the fan when they go out"
+        why: "The first family does one thing for water and one for electricity."
+      - ask: "Marco wants to help his family save, but he has no money. What can he do?"
+        level: hard
+        choices: ["Nothing, because only money can be saved", "Take coins from his sister's jar", "Take care of his things and turn off lights that no one needs"]
+        answer: "Take care of his things and turn off lights that no one needs"
+        why: "Water, light, food and things can be saved too."
+      - ask: "The family forgets its plan after two days. Which idea helps the habit grow stronger?"
+        level: hard
+        choices: ["Choose one small habit and remind each other kindly", "Start ten new habits on the same day", "Shout at the one who forgets"]
+        answer: "Choose one small habit and remind each other kindly"
+        why: "One small habit is easier to keep, and kind reminders help."
+      - ask: "Which plan is thrifty **and** safe?"
+        level: hard
+        choices: ["Eat the leftover rice even if it smells sour", "Keep the leftover rice covered in a cool place, and check it before eating", "Leave the rice open on the table all night"]
+        answer: "Keep the leftover rice covered in a cool place, and check it before eating"
+        why: "Don't waste food, but never eat food that has gone bad."
+  - name: "Why it matters"
+    questions:
+      - ask: "Why do families save some money when they can?"
+        level: easy
+        choices: ["to be ready for what they may need later", "so that they never share", "to make the jar heavy"]
+        answer: "to be ready for what they may need later"
+        why: "Savings help when something is needed in the future."
+      - ask: "In the story, what did the family use the money in the jar for?"
+        level: easy
+        choices: ["a trip to the sea", "a new television", "Lola's medicine"]
+        answer: "Lola's medicine"
+        why: "Their small habits helped them take care of Lola."
+      - ask: "What happens when many people do one small saving habit every day?"
+        level: easy
+        choices: ["The small amounts add up", "Nothing ever changes", "The bills always go up"]
+        answer: "The small amounts add up"
+        why: "Little by little, small amounts become big."
+      - ask: "Who can help a family save?"
+        level: easy
+        choices: ["only the youngest child", "only the father", "everyone in the family"]
+        answer: "everyone in the family"
+        why: "Each person can do a job that fits them."
+      - ask: "How does taking care of your notebook help you?"
+        level: easy
+        choices: ["Your notebook will get more pages", "You practice taking care of bigger things later", "You will never need to write"]
+        answer: "You practice taking care of bigger things later"
+        why: "Small habits now prepare us for bigger tasks."
+      - ask: "Lea saves part of her coins every week and writes it down. How can this help her when she is older?"
+        level: hard
+        choices: ["She will know the price of everything", "She will know how to plan and manage more money", "She will never have to work"]
+        answer: "She will know how to plan and manage more money"
+        why: "Planning a little money now is practice for managing more."
+      - ask: "Rico has saved 50 pesos for a toy. His family needs help to buy rice, and his mother asks him what he thinks. Which answer shows **both** saving and caring?"
+        level: hard
+        choices: ["\"Let's use it for rice. I can save for the toy again.\"", "\"I will hide my money, so no one can ask.\"", "\"I will spend it all now on candy.\""]
+        answer: "\"Let's use it for rice. I can save for the toy again.\""
+        why: "His savings helped the family, and he plans to save again."
+      - ask: "\"I skip lunch every day to save money,\" says Paolo. Why is this **not** a good habit?"
+        level: hard
+        choices: ["Saving money is always bad", "Lunch is always free", "His body needs food to grow and learn"]
+        answer: "His body needs food to grow and learn"
+        why: "We save after our needs are met."
+      - ask: "Two families have the same money. The first plans together and saves a little. The second buys without a plan. A strong storm comes. Which family is more likely to be ready?"
+        level: hard
+        choices: ["Both are ready in the same way", "the first family, because it has some savings", "the second family, because it has no plan"]
+        answer: "the first family, because it has some savings"
+        why: "Even small savings help in an emergency."
+      - ask: "Ana says, \"Saving means I should never give anything away.\" What can you tell her?"
+        level: hard
+        choices: ["She is right, because sharing is a waste", "Saving can also help us share with people in need", "She should give away everything she has"]
+        answer: "Saving can also help us share with people in need"
+        why: "Being thrifty and being caring go together."

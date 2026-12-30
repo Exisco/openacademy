@@ -1,0 +1,112 @@
+plan: si-juan-at-ang-bayabas
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Ano ang ipinakukuha ni Nanay kay Juan?"
+        level: easy
+        choices: ["tubig", "isda", "bayabas"]
+        answer: "bayabas"
+        why: "Sabi ni Nanay, \"Kumuha ka naman ng bayabas.\""
+      - ask: "Ano ang ginawa ni Juan sa ilalim ng puno?"
+        level: easy
+        choices: ["Nagbasa siya ng aklat.", "Humiga siya at naghintay.", "Nagtanim siya ng buto."]
+        answer: "Humiga siya at naghintay."
+        why: "Hinintay niyang mahulog ang bayabas sa bibig niya."
+      - ask: "Sino ang tumuka sa pinakahinog na bayabas?"
+        level: easy
+        choices: ["ang ibon", "ang aso", "si Neneng"]
+        answer: "ang ibon"
+        why: "May dumating na ibon at tinuka ang bunga."
+      - ask: "Ano ang dala ni Neneng?"
+        level: easy
+        choices: ["panungkit at basket", "walis at timba", "payong at bola"]
+        answer: "panungkit at basket"
+        why: "Ginamit niya ang panungkit para makuha ang mga bunga."
+      - ask: "Ano ang naiuwi ni Juan noong unang gabi?"
+        level: easy
+        choices: ["wala", "isang ibon", "isang basket ng bayabas"]
+        answer: "wala"
+        why: "Umuwi siyang walang dala."
+      - ask: "Bakit hindi pa rin nakakain si Juan kahit may nahulog na bayabas malapit sa mga paa niya?"
+        level: hard
+        choices: ["Ayaw niyang bumangon para kunin ito.", "Bulok ang bayabas.", "Kinuha ito ni Nanay."]
+        answer: "Ayaw niyang bumangon para kunin ito."
+        why: "Sabi niya, \"Ang layo naman,\" at hindi siya bumangon."
+      - ask: "Ano ang ipinakikita ng paghiram ni Juan ng panungkit?"
+        level: hard
+        choices: ["Ayaw na niya ng bayabas.", "Handa na siyang kumilos.", "Gusto niyang asarin si Neneng."]
+        answer: "Handa na siyang kumilos."
+        why: "Natuto siya kahapon, kaya kumilos na siya."
+      - ask: "Alin ang nangyari **pagkatapos** mapuno ang basket ni Neneng?"
+        level: hard
+        choices: ["Humiga si Juan sa ilalim ng puno.", "Inutusan ni Nanay si Juan.", "Umuwi si Juan na walang dala."]
+        answer: "Umuwi si Juan na walang dala."
+        why: "Dumaan si Neneng habang nakahiga si Juan. Umuwi si Juan nang lumubog ang araw."
+      - ask: "Bakit sinabi ni Juan na mas nakapapagod ang maghintay?"
+        level: hard
+        choices: ["Mabigat ang panungkit kaysa sa puno.", "Buong araw siyang naghintay at nagutom, pero sandali lang ang panunungkit.", "Pinatakbo siya ni Nanay sa ilalim ng puno."]
+        answer: "Buong araw siyang naghintay at nagutom, pero sandali lang ang panunungkit."
+        why: "Napuno ang basket sa ilang saglit nang kumilos siya."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["tumuka ang ibon, umuwi si Juan, humiga si Juan", "humiga si Juan, tumuka ang ibon, umuwi si Juan", "umuwi si Juan, humiga si Juan, tumuka ang ibon"]
+        answer: "humiga si Juan, tumuka ang ibon, umuwi si Juan"
+        why: "Humiga muna siya, saka dumating ang ibon. Gabi na siya umuwi."
+  - name: "Isalaysay muli"
+    questions:
+      - ask: "Ano ang ibig sabihin ng isalaysay muli?"
+        level: easy
+        choices: ["kopyahin ang bawat salita", "ikuwento ito ulit sa sariling salita", "gumawa ng ibang kuwento"]
+        answer: "ikuwento ito ulit sa sariling salita"
+        why: "Sariling salita ang gamit, pero pareho ang mga pangyayari."
+      - ask: "Aling salita ang bagay sa simula ng pagsasalaysay?"
+        level: easy
+        choices: ["una", "pagkatapos", "sa huli"]
+        answer: "una"
+        why: "Una ang ginagamit sa simula."
+      - ask: "\"Kumakalam na ang tiyan ni Juan.\" Alin ang kapareho nito sa ibang salita?"
+        level: easy
+        choices: ["Busog na si Juan.", "Masaya na si Juan.", "Gutom na si Juan."]
+        answer: "Gutom na si Juan."
+        why: "Kumakalam ang tiyan kapag gutom."
+      - ask: "Alin ang tanong tungkol sa **wakas** ng kuwento?"
+        level: easy
+        choices: ["Sino ang tauhan?", "Ano ang nangyari sa huli?", "Ano ang pamagat?"]
+        answer: "Ano ang nangyari sa huli?"
+        why: "Ang wakas ang huling bahagi."
+      - ask: "Aling tanong ang tumutulong na makilala ang tauhan?"
+        level: easy
+        choices: ["Kailan ito nagwakas?", "Sino ang nasa kuwento?", "Ilang pahina ito?"]
+        answer: "Sino ang nasa kuwento?"
+        why: "Sino ang tanong para sa tao."
+      - ask: "Aling pangyayari ang **hindi** dapat laktawan sa pagsasalaysay?"
+        level: hard
+        choices: ["Naghintay lang si Juan na mahulog ang bunga.", "Humikab si Juan.", "Tumunog ng \"plok\" ang bayabas."]
+        answer: "Naghintay lang si Juan na mahulog ang bunga."
+        why: "Ito ang dahilan kung bakit wala siyang naiuwi."
+      - ask: "Sabi ni Lia: \"Umakyat si Juan at nahulog sa puno.\" Ano ang mali sa salaysay niya?"
+        level: hard
+        choices: ["Masyado itong mahaba.", "Ginamit niya ang sariling salita.", "May idinagdag siyang hindi nangyari."]
+        answer: "May idinagdag siyang hindi nangyari."
+        why: "Humiga lang si Juan. Hindi siya umakyat."
+      - ask: "Alin ang pinakamabuting salaysay ng **gitna** ng kuwento?"
+        level: hard
+        choices: ["Napuno ni Juan ang basket niya kinabukasan.", "Humiga si Juan at hinintay ang bayabas, pero wala siyang nakain.", "Tinawag ni Nanay si Juan."]
+        answer: "Humiga si Juan at hinintay ang bayabas, pero wala siyang nakain."
+        why: "Nasa simula ang utos ni Nanay, at nasa wakas ang punong basket."
+      - ask: "\"Napayuko si Juan.\" Alin ang mabuting salaysay nito sa ibang salita, ayon sa nangyari?"
+        level: hard
+        choices: ["Nahiya si Juan, dahil wala siyang dalang bayabas.", "Inantok si Juan sa ilalim ng puno.", "Natuwa si Juan, dahil marami siyang dala."]
+        answer: "Nahiya si Juan, dahil wala siyang dalang bayabas."
+        why: "Tinanong siya ni Nanay, at wala siyang maipakita."
+      - ask: "Alin ang tamang salaysay ng buong kuwento sa isang pangungusap?"
+        level: hard
+        choices: ["Nagalit si Nanay kay Neneng, dahil inubos nito ang bayabas.", "May ibon na mahilig sa bayabas at tumira sa bahay ni Juan.", "Naghintay lang si Juan at walang nakuha, kaya kumilos siya kinabukasan at napuno ang basket niya."]
+        answer: "Naghintay lang si Juan at walang nakuha, kaya kumilos siya kinabukasan at napuno ang basket niya."
+        why: "Narito ang problema, ang ginawa at ang wakas."

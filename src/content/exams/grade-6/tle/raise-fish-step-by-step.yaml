@@ -1,0 +1,164 @@
+plan: raise-fish-step-by-step
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "The steps in order"
+    questions:
+      - ask: "What does the fish raiser do **first**?"
+        level: easy
+        choices: ["Feed the fish", "Stock the fingerlings", "Prepare the pond"]
+        answer: "Prepare the pond"
+        why: "The pond must be drained, cleaned, fixed and dried before anything else."
+      - ask: "What is a **fingerling**?"
+        level: easy
+        choices: ["a kind of feed", "a young fish", "a small net"]
+        answer: "a young fish"
+        why: "Fingerlings are the young fish that are put in the pond."
+      - ask: "Why does the water inlet have a fine screen?"
+        level: easy
+        choices: ["to make the water warm", "to feed the fish", "to keep out wild fish"]
+        answer: "to keep out wild fish"
+        why: "Wild fish could eat the fingerlings or their food."
+      - ask: "What does light green water usually show?"
+        level: easy
+        choices: ["Tiny plankton are growing", "The fish are sleeping", "The pond has no water"]
+        answer: "Tiny plankton are growing"
+        why: "Plankton are natural food for the fish."
+      - ask: "When is a good time to put fingerlings in the pond?"
+        level: easy
+        choices: ["during a storm", "at noon on a hot day", "early in the morning"]
+        answer: "early in the morning"
+        why: "The water and air are cool, so the fish are less stressed."
+      - ask: "Which list is in the right order?"
+        level: hard
+        choices: ["dry the bottom, fill the pond, stock the fish, feed the fish", "stock the fish, dry the bottom, feed the fish, fill the pond", "fill the pond, stock the fish, dry the bottom, feed the fish"]
+        answer: "dry the bottom, fill the pond, stock the fish, feed the fish"
+        why: "The bottom dries while the pond is empty. Fish go in only after the pond is filled."
+      - ask: "A bag of fingerlings has floated on the pond for 15 minutes. What is the next step?"
+        level: hard
+        choices: ["Pour all the fish out quickly", "Open the bag and add a little pond water", "Take the bag back to the house"]
+        answer: "Open the bag and add a little pond water"
+        why: "The fish get used to the new water slowly."
+      - ask: "Tilapia leave feed at the bottom every day. What should the fish raiser do?"
+        level: hard
+        choices: ["Give more feed", "Add more fish to finish it", "Give less feed and check the fish"]
+        answer: "Give less feed and check the fish"
+        why: "Leftover feed rots and makes the water dirty."
+      - ask: "Before sunrise, many fish gasp at the surface. What should the fish raiser do?"
+        level: hard
+        choices: ["Stop the feed and fertilizer, and let in clean water", "Give twice as much feed", "Add more fertilizer"]
+        answer: "Stop the feed and fertilizer, and let in clean water"
+        why: "Gasping can mean that oxygen is low. More feed or fertilizer would make it worse."
+      - ask: "Wild fish were found in a pond that was just filled. Which two steps were most likely skipped or done badly?"
+        level: hard
+        choices: ["feeding and writing records", "draining the pond and screening the inlet", "floating the bag and tipping it"]
+        answer: "draining the pond and screening the inlet"
+        why: "Draining removes wild fish, and the screen keeps new ones out."
+  - name: "Work safely"
+    questions:
+      - ask: "Who may handle lime?"
+        level: easy
+        choices: ["anyone, if the wind is strong", "any child with clean hands", "a trained adult with gloves, a mask and goggles"]
+        answer: "a trained adult with gloves, a mask and goggles"
+        why: "Lime burns skin and eyes."
+      - ask: "Why should adults work at the pond with a partner?"
+        level: easy
+        choices: ["The partner can help if someone falls in", "The water gets cleaner", "The fish grow faster"]
+        answer: "The partner can help if someone falls in"
+        why: "Someone must be there to help or call for help."
+      - ask: "What should people do after they touch mud, manure or fish?"
+        level: easy
+        choices: ["rub their eyes", "eat a snack", "wash with soap"]
+        answer: "wash with soap"
+        why: "Mud, manure and fish can carry germs."
+      - ask: "Lightning starts while Mang Isko is fixing the dike. What should he do?"
+        level: easy
+        choices: ["Get into the water", "Finish the dike first", "Stop work and go to a safe place"]
+        answer: "Stop work and go to a safe place"
+        why: "No work is worth the danger of lightning."
+      - ask: "Where may a child watch the work?"
+        level: easy
+        choices: ["in a safe place, with an adult who can swim right beside them", "in the shallow part of the pond", "on the edge of the dike, alone"]
+        answer: "in a safe place, with an adult who can swim right beside them"
+        why: "Children do no work in or beside the pond."
+      - ask: "An electric pump lies near the pond, and its wire touches the wet ground. What is the safest thing for a child to do?"
+        level: hard
+        choices: ["Stay away and tell an adult", "Pour water on it", "Move the wire with a hand"]
+        answer: "Stay away and tell an adult"
+        why: "Water and electricity together can kill. An adult must turn off the power first."
+      - ask: "A worker slips into deep water. The partner on the dike can't swim well. What should the partner do?"
+        level: hard
+        choices: ["Jump in at once", "Wait and see what happens", "Call for help and reach out a long pole or rope"]
+        answer: "Call for help and reach out a long pole or rope"
+        why: "Reaching from land keeps the partner from becoming a second victim."
+      - ask: "Rolly has an open cut on his foot. The pond mud must be cleared after a flood. What should he do?"
+        level: hard
+        choices: ["Stay out of the mud, and let someone without cuts do it with boots and gloves", "Work fast, so that the cut stays clean", "Take off his slippers to feel the mud"]
+        answer: "Stay out of the mud, and let someone without cuts do it with boots and gloves"
+        why: "Germs in mud and flood water can enter a cut."
+      - ask: "Which plan for spreading lime is the safest?"
+        level: hard
+        choices: ["An adult does it without goggles on a windy day", "A trained adult does it with safety gear on a calm day", "Two children do it with their hands"]
+        answer: "A trained adult does it with safety gear on a calm day"
+        why: "Wind blows the powder into the eyes and lungs, and lime burns."
+      - ask: "Which safety precaution fits **stocking the fish** best?"
+        level: hard
+        choices: ["Keep the pump wire in the water", "Wear boots on the slippery dike, with a partner nearby", "Wear a mask against white powder"]
+        answer: "Wear boots on the slippery dike, with a partner nearby"
+        why: "Fish are stocked from the edge of the pond, where it is easy to slip."
+  - name: "Work out the numbers"
+    questions:
+      - ask: "A pond is 100 square meters. It needs 2 fish for each square meter. How many fingerlings are needed?"
+        level: easy
+        choices: ["50", "102", "200"]
+        answer: "200"
+        why: "100 × 2 = 200."
+      - ask: "A pond is 250 square meters. It needs 1 fish for each square meter. How many fingerlings are needed?"
+        level: easy
+        choices: ["25", "251", "250"]
+        answer: "250"
+        why: "250 × 1 = 250."
+      - ask: "All the fish weigh 100 kg. The feed is 3% of their weight. How much feed is needed for one day?"
+        level: easy
+        choices: ["3 kg", "103 kg", "30 kg"]
+        answer: "3 kg"
+        why: "3% of 100 is 3."
+      - ask: "The fish get 800 g of feed a day, in two equal parts. How much is one part?"
+        level: easy
+        choices: ["1600 g", "400 g", "200 g"]
+        answer: "400 g"
+        why: "800 ÷ 2 = 400."
+      - ask: "A bag of fish must float for 15 minutes. It started at 6:00 a.m. When is it time to open it?"
+        level: easy
+        choices: ["6:50 a.m.", "7:00 a.m.", "6:15 a.m."]
+        answer: "6:15 a.m."
+        why: "15 minutes after 6:00 is 6:15."
+      - ask: "A pond is 20 m long and 15 m wide. It needs 2 fish for each square meter. How many fingerlings are needed?"
+        level: hard
+        choices: ["300", "600", "70"]
+        answer: "600"
+        why: "20 × 15 = 300 square meters. 300 × 2 = 600."
+      - ask: "All the fish weigh 40 kg. The feed is 5% of their weight. How much feed is needed for one day?"
+        level: hard
+        choices: ["2 kg", "20 kg", "8 kg"]
+        answer: "2 kg"
+        why: "5% of 40 kg is 2 kg."
+      - ask: "A pond is 120 square meters. It has 480 fish. The plan was 2 fish for each square meter. How many fish are too many?"
+        level: hard
+        choices: ["360", "240", "4"]
+        answer: "240"
+        why: "The plan was 120 × 2 = 240 fish. 480 − 240 = 240 too many."
+      - ask: "All the fish weigh 60 kg. The feed is 3% of their weight. How much feed is needed for 10 days, if the weight stays the same?"
+        level: hard
+        choices: ["18 kg", "1.8 kg", "180 kg"]
+        answer: "18 kg"
+        why: "3% of 60 kg is 1.8 kg for one day. For 10 days, that is 18 kg."
+      - ask: "There are 500 tilapia. Each weighs about 200 g. What is the weight of all the fish?"
+        level: hard
+        choices: ["700 g", "10 kg", "100 kg"]
+        answer: "100 kg"
+        why: "500 × 200 = 100,000 g, and that is 100 kg."

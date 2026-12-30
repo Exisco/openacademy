@@ -1,0 +1,112 @@
+plan: mga-bumubuo-sa-komunidad
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga tao sa komunidad"
+    questions:
+      - ask: "Sino ang nagtuturo sa mga bata sa paaralan?"
+        level: easy
+        choices: ["tsuper", "guro", "tindera"]
+        answer: "guro"
+        why: "Guro ang nagtuturo sa klase."
+      - ask: "Sino ang namumuno sa barangay?"
+        level: easy
+        choices: ["nars", "kapitan", "magsasaka"]
+        answer: "kapitan"
+        why: "Kapitan ang pinuno ng barangay."
+      - ask: "Sino ang tumutulong sa maysakit sa health center?"
+        level: easy
+        choices: ["tsuper", "tindera", "nars"]
+        answer: "nars"
+        why: "Nars ang isa sa mga nag-aalaga sa maysakit."
+      - ask: "Sino ang nagtatanim ng palay at gulay?"
+        level: easy
+        choices: ["magsasaka", "pulis", "guro"]
+        answer: "magsasaka"
+        why: "Magsasaka ang nagtatanim ng pagkain natin."
+      - ask: "Bahagi ba ng komunidad ang mga bata?"
+        level: easy
+        choices: ["Hindi, mga gusali lang ang bahagi.", "Hindi, mga guro lang ang bahagi.", "Oo, bahagi sila ng komunidad."]
+        answer: "Oo, bahagi sila ng komunidad."
+        why: "Lahat ng nakatira sa lugar ay bahagi ng komunidad."
+      - ask: "Walang nangisda ngayong linggo dahil sa bagyo. Ano ang puwedeng mangyari sa palengke?"
+        level: hard
+        choices: ["Mawawala ang lahat ng gulay sa bukid.", "Kaunti ang isdang mabibili.", "Dadami ang isdang mabibili."]
+        answer: "Kaunti ang isdang mabibili."
+        why: "Galing sa mangingisda ang isda sa palengke."
+      - ask: "Aling gawain ang ambag ng isang **bata** sa komunidad?"
+        level: hard
+        choices: ["Itinatapon niya ang basura sa tamang lalagyan.", "Nagbabakuna siya ng mga sanggol.", "Nagmamaneho siya ng jeep."]
+        answer: "Itinatapon niya ang basura sa tamang lalagyan."
+        why: "Kaya ito ng bata, at nakatutulong ito sa lahat."
+      - ask: "Nagdala si Mang Tino ng gulay mula sa bukid. Ibinenta ito ni Aling Nita. Niluto ito ni Lola. Ilang tao ang tumulong bago ka nakakain?"
+        level: hard
+        choices: ["1", "2", "3"]
+        answer: "3"
+        why: "Sina Mang Tino, Aling Nita at Lola."
+      - ask: "Sino ang **dalawang** taong tumutulong para maging ligtas ang mga tao?"
+        level: hard
+        choices: ["tindera at mag-aaral", "pulis at bumbero", "mananahi at tindera"]
+        answer: "pulis at bumbero"
+        why: "Nagbabantay ang pulis, at pumapatay ng sunog ang bumbero."
+      - ask: "Sabi ni Ben, \"Hindi mahalaga ang nangongolekta ng basura.\" Ano ang mabuting isagot?"
+        level: hard
+        choices: ["\"Tama ka, dahil madali ang trabaho niya.\"", "\"Mas mahalaga ang mga gusali kaysa sa mga tao.\"", "\"Mahalaga siya, dahil malinis at ligtas sa sakit ang lugar natin.\""]
+        answer: "\"Mahalaga siya, dahil malinis at ligtas sa sakit ang lugar natin.\""
+        why: "May mahalagang ambag ang bawat manggagawa."
+  - name: "Mga institusyon sa komunidad"
+    questions:
+      - ask: "Saan tayo natututong bumasa at bumilang kasama ang mga guro?"
+        level: easy
+        choices: ["sa pook-sambahan", "sa paaralan", "sa pamilihan"]
+        answer: "sa paaralan"
+        why: "Tumutulong ang paaralan na matuto tayo."
+      - ask: "Aling institusyon ang nag-aalaga at nagmamahal sa bawat kasapi nito sa bahay?"
+        level: easy
+        choices: ["pamilihan", "pamilya", "barangay"]
+        answer: "pamilya"
+        why: "Pamilya ang unang nag-aalaga sa atin."
+      - ask: "Saan bumibili ng gulay at isda ang mga tao?"
+        level: easy
+        choices: ["sa pamilihan", "sa paaralan", "sa health center"]
+        answer: "sa pamilihan"
+        why: "Sa pamilihan o palengke bumibili at nagtitinda."
+      - ask: "Alin ang isang pook-sambahan?"
+        level: easy
+        choices: ["moske", "palengke", "paaralan"]
+        answer: "moske"
+        why: "Nagdarasal ang mga Muslim sa moske."
+      - ask: "Alin ang isang **institusyon**?"
+        level: easy
+        choices: ["health center", "magsasaka", "tindera"]
+        answer: "health center"
+        why: "Tao ang tindera at magsasaka. Institusyon ang health center."
+      - ask: "May bara ang kanal sa tabi ng kalsada, at bumabaha. Saan dapat magsabi ang mga tao?"
+        level: hard
+        choices: ["sa pook-sambahan", "sa barangay", "sa pamilihan"]
+        answer: "sa barangay"
+        why: "Tumutulong ang barangay na maging maayos ang lugar."
+      - ask: "Libre ang timbang at bakuna ng mga sanggol sa Lunes. Aling institusyon ang malamang na gumagawa nito?"
+        level: hard
+        choices: ["health center", "pamilihan", "paaralan"]
+        answer: "health center"
+        why: "Kalusugan ang gawain ng health center."
+      - ask: "Aling tambalan ang tama?"
+        level: hard
+        choices: ["nars at pamilihan", "tindera at health center", "guro at paaralan"]
+        answer: "guro at paaralan"
+        why: "Sa paaralan nagtatrabaho ang guro."
+      - ask: "Walang health center sa Barangay Uno. Ano ang puwedeng gawin ng mga nakatira roon?"
+        level: hard
+        choices: ["Hintaying gumaling ang lahat nang mag-isa.", "Magpagamot sa palengke.", "Pumunta sa health center ng kalapit na lugar."]
+        answer: "Pumunta sa health center ng kalapit na lugar."
+        why: "May mga komunidad na umaasa sa institusyon ng kalapit na lugar."
+      - ask: "Alin sa mga ito ang may **isang tao** at **isang institusyon**?"
+        level: hard
+        choices: ["kapitan at guro", "paaralan at pamilihan", "kapitan at paaralan"]
+        answer: "kapitan at paaralan"
+        why: "Tao ang kapitan. Institusyon ang paaralan."

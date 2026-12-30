@@ -1,0 +1,164 @@
+plan: read-short-words
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "First, middle and last sounds"
+    questions:
+      - ask: "What is the **first** sound in **map**?"
+        level: easy
+        choices: ["/a/", "/p/", "/m/"]
+        answer: "/m/"
+        why: "/m/ ... /a/ ... /p/."
+      - ask: "What is the **last** sound in **bed**?"
+        level: easy
+        choices: ["/b/", "/d/", "/e/"]
+        answer: "/d/"
+        why: "/b/ ... /e/ ... /d/."
+      - ask: "What is the **middle** sound in **pig**?"
+        level: easy
+        choices: ["/p/", "/g/", "/i/"]
+        answer: "/i/"
+        why: "/p/ ... /i/ ... /g/."
+      - ask: "What is the **first** sound in **top**?"
+        level: easy
+        choices: ["/t/", "/o/", "/p/"]
+        answer: "/t/"
+        why: "/t/ ... /o/ ... /p/."
+      - ask: "What is the **middle** sound in **mud**?"
+        level: easy
+        choices: ["/u/", "/m/", "/d/"]
+        answer: "/u/"
+        why: "/m/ ... /u/ ... /d/."
+      - ask: "Which word has the same **middle** sound as **hen**?"
+        level: hard
+        choices: ["hat", "leg", "hop"]
+        answer: "leg"
+        why: "Both have /e/ in the middle."
+      - ask: "Which word has the same **last** sound as **run**?"
+        level: hard
+        choices: ["hum", "fan", "rug"]
+        answer: "fan"
+        why: "Both end with /n/."
+      - ask: "Which word starts like **bus** and ends like **pot**?"
+        level: hard
+        choices: ["bat", "pub", "tub"]
+        answer: "bat"
+        why: "It needs /b/ first and /t/ last."
+      - ask: "Which two words have the same **middle** sound?"
+        level: hard
+        choices: ["sit and win", "sit and set", "win and pan"]
+        answer: "sit and win"
+        why: "Both have /i/ in the middle."
+      - ask: "Which word has the sounds /p/ /o/ /t/, in this order?"
+        level: hard
+        choices: ["top", "pat", "pot"]
+        answer: "pot"
+        why: "The first sound is /p/ and the last sound is /t/."
+  - name: "Read and make words"
+    questions:
+      - ask: "Put the sounds together: /r/ /e/ /d/. What is the word?"
+        level: easy
+        choices: ["rid", "red", "rod"]
+        answer: "red"
+        why: "/r/ /e/ /d/ ... red."
+      - ask: "Put the sounds together: /c/ /u/ /p/. What is the word?"
+        level: easy
+        choices: ["cut", "cup", "cap"]
+        answer: "cup"
+        why: "/c/ /u/ /p/ ... cup."
+      - ask: "Put the sounds together: /f/ /i/ /n/. What is the word?"
+        level: easy
+        choices: ["fit", "fin", "fan"]
+        answer: "fin"
+        why: "/f/ /i/ /n/ ... fin."
+      - ask: "Change the first sound in **pin** to /w/. What is the new word?"
+        level: easy
+        choices: ["win", "wig", "pig"]
+        answer: "win"
+        why: "/w/ /i/ /n/ ... win."
+      - ask: "Change the last sound in **bag** to /t/. What is the new word?"
+        level: easy
+        choices: ["big", "tag", "bat"]
+        answer: "bat"
+        why: "/b/ /a/ /t/ ... bat."
+      - ask: "Change the middle sound in **pet** to /o/. What is the new word?"
+        level: hard
+        choices: ["pit", "pot", "pat"]
+        answer: "pot"
+        why: "/p/ /o/ /t/ ... pot."
+      - ask: "Change the first sound in **net** to /p/. Then change the last sound to /g/. What is the new word?"
+        level: hard
+        choices: ["peg", "neg", "pet"]
+        answer: "peg"
+        why: "net ... pet ... peg."
+      - ask: "Change the first sound in **rug** to /b/. Then change the last sound to /s/. What is the new word?"
+        level: hard
+        choices: ["rub", "bug", "bus"]
+        answer: "bus"
+        why: "rug ... bug ... bus."
+      - ask: "Which sound do you change to turn **cat** into **cot**?"
+        level: hard
+        choices: ["the first sound", "the last sound", "the middle sound"]
+        answer: "the middle sound"
+        why: "/a/ changes to /o/. The other sounds stay the same."
+      - ask: "Lisa sees **tap** and reads \"pat\". What did she do?"
+        level: hard
+        choices: ["She changed the middle sound", "She left out a sound", "She read the letters in the wrong order"]
+        answer: "She read the letters in the wrong order"
+        why: "Tap starts with /t/. She read from the wrong side."
+  - name: "Read the word that fits"
+    questions:
+      - ask: "Which word fits? \"The ___ is hot today.\""
+        level: easy
+        choices: ["sit", "sun", "sat"]
+        answer: "sun"
+        why: "The sun is in the sky, and it makes the day hot."
+      - ask: "Which word fits? \"I write with a ___.\""
+        level: easy
+        choices: ["pen", "pig", "pan"]
+        answer: "pen"
+        why: "We write with a pen. We cook in a pan."
+      - ask: "Which word fits? \"I drink water from a ___.\""
+        level: easy
+        choices: ["cap", "cup", "cot"]
+        answer: "cup"
+        why: "We drink from a cup. We wear a cap."
+      - ask: "Which word fits? \"My ___ can bark.\""
+        level: easy
+        choices: ["dog", "dot", "dig"]
+        answer: "dog"
+        why: "A dog barks."
+      - ask: "Which word fits? \"We ride a ___ to school.\""
+        level: easy
+        choices: ["bus", "bug", "bun"]
+        answer: "bus"
+        why: "A bus takes us to school."
+      - ask: "Which word fits? \"I have a ___. It is a cat, and I feed it every day.\""
+        level: hard
+        choices: ["pit", "pet", "pot"]
+        answer: "pet"
+        why: "A pet is an animal that we care for at home."
+      - ask: "Read: \"Ben has a big red bag.\" What is red?"
+        level: hard
+        choices: ["Ben", "the bag", "the bed"]
+        answer: "the bag"
+        why: "The words are \"big red bag\"."
+      - ask: "Read: \"The cat is in the box. The hat is on the bed.\" Where is the cat?"
+        level: hard
+        choices: ["in the box", "on the bed", "in the hat"]
+        answer: "in the box"
+        why: "The first sentence tells about the cat."
+      - ask: "Which sentence tells about something you do with your legs?"
+        level: hard
+        choices: ["I nap.", "I hum.", "I hop."]
+        answer: "I hop."
+        why: "To hop is to jump on one foot."
+      - ask: "Read: \"Dan had ten pens. He lost one. Dan is sad.\" Why is Dan sad?"
+        level: hard
+        choices: ["He has no bed", "He sat on a pen", "He lost a pen"]
+        answer: "He lost a pen"
+        why: "He had ten pens, and he lost one."
