@@ -1,27 +1,19 @@
 /** The form on /rate-mulat/. It says thank you only once the server has the score. */
-import { isRating, monthOf } from './feedback';
+import { isWaiting, remember } from './asked';
 import { sendRating } from './count';
+import { isRating } from './feedback';
 
-const memory = 'rated-mulat';
 const form = document.querySelector<HTMLFormElement>('#rate-form')!;
 const thanks = document.querySelector<HTMLElement>('#rate-thanks')!;
 const button = form.querySelector('button')!;
 const problem = form.querySelector<HTMLElement>('#rate-problem')!;
 
-/** The device remembers only the month, so that one person can answer again next month. Storage may be blocked. */
-const ratedThisMonth = () => {
-  try {
-    return localStorage.getItem(memory) === monthOf(Date.now());
-  } catch {
-    return false;
-  }
-};
 const sayThanks = () => {
   form.hidden = true;
   thanks.hidden = false;
 };
 
-if (ratedThisMonth()) sayThanks();
+if (isWaiting('rated')) sayThanks();
 // Off in the page itself, so that nothing happens if this script never arrives.
 button.disabled = false;
 form.addEventListener('submit', async (event) => {
@@ -38,9 +30,7 @@ form.addEventListener('submit', async (event) => {
     problem.hidden = false;
     return;
   }
-  try {
-    localStorage.setItem(memory, monthOf(Date.now()));
-  } catch {}
+  remember('rated');
   sayThanks();
   thanks.focus();
 });

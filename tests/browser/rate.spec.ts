@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('a parent can send a score, and is asked again only next month', async ({ page }) => {
+test('a parent can send a score, and is then left alone for three months', async ({ page }) => {
   let sent: unknown;
   let status = 500;
   // Stands in for the server, whose own test is in tests/site/count.test.ts.
@@ -25,6 +25,31 @@ test('a parent can send a score, and is asked again only next month', async ({ p
   expect(sent).toEqual({ who: 'parent', score: 9 });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
+  await page.clock.setFixedTime(Date.now() + 80 * 86_400_000);
+  await page.goto('/lessons/count-to-100/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+  await page.clock.setFixedTime(Date.now() + 91 * 86_400_000);
+  await page.reload();
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+});
+
+test('"Not now" hides the invitation on every lesson for a week', async ({ page }) => {
+  await page.goto('/lessons/count-to-100/');
+  const invitation = page.getByRole('link', { name: 'Rate Mulat', exact: true });
+  await expect(invitation).toBeVisible();
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await expect(invitation).toBeHidden();
+  await page.goto('/lessons/where-is-miso/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+  await page.clock.setFixedTime(Date.now() + 6 * 86_400_000);
+  await page.reload();
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+  await page.clock.setFixedTime(Date.now() + 8 * 86_400_000);
+  await page.reload();
+  await expect(invitation).toBeVisible();
+  // The page itself stays open to them.
+  await invitation.click();
+  await expect(page.getByRole('button', { name: 'Send my score' })).toBeVisible();
 });
 
 test('from Grade 3, a lesson has only a small link that names adults', async ({ page }) => {
