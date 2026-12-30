@@ -63,7 +63,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Teacher area | `src/teachers/`, and its server side in `src/api/teachers.ts` and `src/api/auth.ts` |
 | Installing the site as an app: its name and icons, and the banner that offers it | `src/pages/manifest.webmanifest.ts`, `src/components/InstallBanner.astro`, `src/components/install.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`. `firestore.rules` is from before, and goes once the numbers page has moved |
+| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts` and `src/api/exam.ts`, tested in `tests/site/count.test.ts` |
 | Design system and product documents | `docs/` |
 | How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Ideas for learning games | `docs/GAME-IDEAS.md` |
@@ -350,21 +350,20 @@ The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new 
 ```sh
 npm run check        # types
 npm test             # lessons, exams, pictures, reading aloud, search, counting
-npm run test:rules   # access rules, on a local copy of Firestore (needs Java 25)
 npm run test:site    # page weight, no outside requests, how Cloudflare serves the pages, the totals and teachers' logins
 npm run test:browser # the built site in a real browser. Run `npm run build` first, and once `npx playwright install chromium`
 npm run test:undo    # the last release still works if this one is undone
 npm run build:preview   # a clickable copy on sample data, in dist-preview/
 ```
 
-GitHub runs the first six on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does. Pull requests that change only lessons skip the browser.
+GitHub runs the first five on every pull request and on `main` (`.github/workflows/checks.yml`). To add a check, add a line to the list there. **All checks** passes only when every one does. Pull requests that change only lessons skip the browser.
 
 ### The code review
 
 When a pull request changes more than lessons, AI reviews the code before you do. Lessons have [their own check](#the-ai-check).
 
 1. **Review.** Claude Code's built-in [`/code-review`](https://code.claude.com/docs/en/code-review-local) reads the change, with our own rules from [`REVIEW.md`](REVIEW.md) on `main`. The first time, three reviewers search the whole pull request side by side, because one alone misses much. After a later push, one reviewer reads only what is new since the last review (three if that is more than 200 lines), and looks whether the problems that were left open are gone.
-2. **Fix.** Another agent fixes everything they found in one go, except in `.github/`, which GitHub lets no workflow change. It also leaves a small problem alone if the fix needs a new feature, option, rule or promise. The report lists those under **Looked at and left as it is**, with any small problem in the fixes themselves, and they don't stop the merge. The checks run on the fixes, apart from the access rules, which GitHub tests after the push. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, the agent gets up to three tries to repair them, as long as there is time left to check and review them again, and otherwise they are thrown away. The pull request's packages and tests run in a container that doesn't get the key to Claude.
+2. **Fix.** Another agent fixes everything they found in one go, except in `.github/`, which GitHub lets no workflow change. It also leaves a small problem alone if the fix needs a new feature, option, rule or promise. The report lists those under **Looked at and left as it is**, with any small problem in the fixes themselves, and they don't stop the merge. The checks run on the fixes. The fixes are then reviewed as well, up to three reviews in all, and pushed to the same branch. If the checks fail with the last fixes, the agent gets up to three tries to repair them, as long as there is time left to check and review them again, and otherwise they are thrown away. The pull request's packages and tests run in a container that doesn't get the key to Claude.
 3. **Merge.** If nothing is left to fix and every check is green, the pull request merges by itself, **which also puts it online**. If a check fails and passes on a second run, start **Actions > Merge** by hand.
 
 A new feature that someone can use on the site needs a test in `tests/browser/`. If it has none, the fixer writes one. If it still has none after the fixes, the pull request doesn't merge by itself.
