@@ -20,7 +20,7 @@ const lines = new Map(readdirSync(games).flatMap((name) => {
 }));
 mkdirSync(voices, { recursive: true });
 const missing = [...lines].filter(([file]) => !existsSync(join(voices, file)));
-const unused = readdirSync(voices).filter((file) => !file.startsWith('.') && !lines.has(file));
+const unused = readdirSync(voices).filter((file) => file !== '.DS_Store' &&!lines.has(file));
 
 if (process.argv.includes('--check')) {
   console.log(`${lines.size} lines, ${missing.length} without a recording, ${unused.length} recordings that no game uses`);
