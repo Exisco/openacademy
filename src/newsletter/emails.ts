@@ -83,8 +83,8 @@ function choose(lessons: NewLesson[]) {
 
 /** The new lessons of one grade. `found` comes in the order to show, one subject after another. */
 export function lessonsEmail(grade: { id: string; name: string }, found: NewLesson[], postalAddress: string): Email {
-  // Resend reads curly brackets as fields to fill in.
-  const lessons = found.map((lesson) => ({ ...lesson, title: lesson.title.replace(/[{}]/g, ''), about: lesson.about.replace(/[{}]/g, '') }));
+  // Resend reads curly brackets as fields to fill in. The description is Markdown, so its marks go too.
+  const lessons = found.map((lesson) => ({ ...lesson, title: lesson.title.replace(/[{}]/g, ''), about: lesson.about.replace(/[{}*_`]/g, '') }));
   const others = lessons.length - 1;
   const shown = choose(lessons);
   const rest = lessons.filter((lesson) => !shown.includes(lesson));
@@ -100,7 +100,7 @@ export function lessonsEmail(grade: { id: string; name: string }, found: NewLess
     return `<tr><td style="padding:24px 24px 4px"><h2 style="margin:0 0 12px;${font('Figtree')};font-size:15px;line-height:20px;font-weight:700"><span style="display:inline-block;padding:5px 12px;border-radius:8px;background:${colourOf(own[0])};color:#ffffff">${escape(name)}</span></h2>${table('', rows)}</td></tr>`;
   }).join('') + (rest.length ? `<tr><td style="padding:24px"><h2 style="margin:0;${font('Figtree')};font-size:20px;line-height:26px;font-weight:700;color:${colours.ink}">Also new this week</h2>${bySubject(rest).map(({ name, lessons: own }) =>
     `<p style="margin:16px 0 0;${font('Figtree')};font-size:15px;line-height:20px;font-weight:700;color:${colourOf(own[0])}">${escape(name)}</p>${own.map((lesson) => `<p lang="${lesson.language}" style="margin:0;${font('Inter')};font-size:16px;line-height:22px"><a href="${lesson.url}" style="display:block;padding:7px 0;color:${colours.leaf};text-decoration:underline">${escape(lesson.title)}</a></p>`).join('')}`).join('')}</td></tr>` : '');
-  const why = `You get this email because you asked for new ${grade.name} lessons at mulat.ph.`;
+  const why = `You get this email because you asked for new ${grade.name} lessons at ${new URL(siteAddress).host}.`;
   const draft = 'Our AI helper drafts many of the lessons. Each lesson page says who wrote it and if a teacher has reviewed it.';
   return {
     subject,
@@ -116,15 +116,15 @@ export function lessonsEmail(grade: { id: string; name: string }, found: NewLess
 const confirmWords = {
   en: {
     subject: 'Confirm: new lessons from Mulat', title: 'One tap to go', lede: (grades: string) => `You asked for new lessons for ${grades}. Tap the button, then confirm on the page that opens.`, button: 'Confirm my email',
-    foot: [`The link works for ${confirmHours} hours.`, "If you didn't ask for this, you can ignore it. Your address isn't on our list, and we'll send you nothing more."],
+    foot: [`The link works for ${confirmHours} hours.`, "If you didn't ask for this, you can ignore it, and nothing changes."],
   },
   fil: {
     subject: 'Kumpirmahin: mga bagong aralin mula sa Mulat', title: 'Isang pindot na lang', lede: (grades: string) => `Humiling ka ng mga bagong aralin para sa ${grades}. Pindutin ang button, saka kumpirmahin sa pahinang magbubukas.`, button: 'Kumpirmahin ang email ko',
-    foot: [`Gumagana ang link sa loob ng ${confirmHours} oras.`, 'Kung hindi ikaw ang humiling nito, puwede mo itong balewalain. Wala sa listahan namin ang address mo, at wala na kaming ipadadala.'],
+    foot: [`Gumagana ang link sa loob ng ${confirmHours} oras.`, 'Kung hindi ikaw ang humiling nito, puwede mo itong balewalain, at walang magbabago.'],
   },
   ceb: {
     subject: 'Kumpirmaha: mga bag-ong leksyon gikan sa Mulat', title: 'Usa na lang ka pislit', lede: (grades: string) => `Nangayo ka og mga bag-ong leksyon para sa ${grades}. Pislita ang button, unya kumpirmaha sa panid nga moabli.`, button: 'Kumpirmaha ang akong email',
-    foot: [`Mogana ang link sulod sa ${confirmHours} ka oras.`, 'Kon dili ikaw ang nangayo niini, mahimo nimong pasagdan. Wala sa among listahan ang imong address, ug wala na mi ipadala.'],
+    foot: [`Mogana ang link sulod sa ${confirmHours} ka oras.`, 'Kon dili ikaw ang nangayo niini, mahimo nimong pasagdan, ug walay mausab.'],
   },
 } satisfies Record<SiteLanguage, unknown>;
 

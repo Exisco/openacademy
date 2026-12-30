@@ -14,11 +14,20 @@ export function lastWeek(now: number) {
 /** On Saturday, and on Sunday for what failed the day before. */
 export const isTimeToSend = (now: number) => now - lastWeek(now).end < 2 * day;
 
-const idOf = (path: string) => path.split('/').at(-1)!.replace(/\.\w+$/, '');
+/** On Sunday. No later run covers that week. */
+export const isLastTry = (now: number) => isTimeToSend(now) && !isTimeToSend(now + day);
+
+const idOf =(path: string) => path.split('/').at(-1)!.replace(/\.\w+$/, '');
 /** The ids of the lessons that are in the second list of files only. A lesson that moved to another folder isn't new. */
 export function newIn(before: string[], after: string[]) {
   const old = new Set(before.map(idOf));
   return after.map(idOf).filter((id) => !old.has(id));
+}
+
+/** The grades with a new lesson that is still in our files but not on the live site, such as when putting it online failed. */
+export function gradesNotLive(added: string[], live: { has(id: string): boolean }, files: string[]) {
+  const late = files.filter((path) => added.includes(idOf(path)) && !live.has(idOf(path)));
+  return new Set(late.map((path) => (path.includes('/kindergarten/') ? 'kinder' : path.split('/').at(-3)!)));
 }
 
 /** Resend's name for the broadcast of one grade and week. Only we see it, and a second run knows by it what is done. */

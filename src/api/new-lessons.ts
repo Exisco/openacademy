@@ -9,13 +9,17 @@ import { confirmEmail, confirmHours } from '../newsletter/emails';
 import { grades, resend } from '../newsletter/resend';
 import { sendEmail } from './email';
 import { readEmail } from './input';
-import { isTooMany, sourceOf } from './limits';
+import { giveBack, isTooMany, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
 const sender = 'Mulat <lessons@mulat.ph>';
 /** From one internet connection, which many homes can share. */
 const triesAnHour = 20;
+/** More, because it needs a link that we signed and sends no email. */
+const confirmsAnHour = 100;
+/** For one connection, so that nobody can use up everyone's emails alone. */
+const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
 const emailsToOneADay = 3;
 /** To everyone together. Resend's free plan sends 100 a day, and the rest is for teachers' login links. */
@@ -54,40 +58,68 @@ function readWish({ email, grades: wanted }: Record<string, unknown>): Wish | nu
   return chosen.length && chosen.length === wanted.length ? { email: address, grades: chosen } : null;
 }
 
+/** ana+school@example.com goes to the mailbox of ana@example.com. Gmail also ignores dots, and has two names. */
+function mailboxOf(email: string) {
+  const [name, domain] = email.replace(/\+[^@]*/, '').split('@');
+  return /^(gmail|googlemail)\.com$/.test(domain) ? `${name.replaceAll('.', '')}@gmail.com` : `${name}@${domain}`;
+}
+
 /** `POST /api/subscription-requests`: emails the link, so 202. The status says only what the visitor can do about it, and never if an address is on the list. */
-async function addRequest(env: Env, secret: string, body: Record<string, unknown>): Promise<number> {
+async function addRequest(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
   const wish = readWish(body);
   if (!wish || !(siteLanguages as readonly unknown[]).includes(body.language)) return 400;
   const language = body.language as SiteLanguage;
   const counting = { DB: env.DB, BETTER_AUTH_SECRET: secret };
-  if (await isTooMany(counting, 'new lessons to', wish.email, emailsToOneADay, 24)) return 202;
-  if (await isTooMany(counting, 'new lessons', 'everyone', emailsADay, 24)) return 503;
-  const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
-  const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
-  await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
-  return 202;
+  const now = Date.now();
+  const limits: [what: string, who: string, most: number, status: number][] = [
+    ['new lessons from', source, emailsFromOneADay, 503],
+    ['new lessons to', mailboxOf(wish.email), emailsToOneADay, 202],
+    ['new lessons', 'everyone', emailsADay, 503],
+  ];
+  const counted: typeof limits = [];
+  let sent = false;
+  try {
+    for (const limit of limits) {
+      const [what, who, most, status] = limit;
+      if (await isTooMany(counting, what, who, most, 24, now)) return status;
+      counted.push(limit);
+    }
+    const names = grades.filter(({ id }) => wish.grades.includes(id)).map(({ name }) => name);
+    const page = `${siteAddress}${language === 'en' ? '' : `/${language}`}/new-lessons/`;
+    await sendEmail({ ...env, EMAIL_FROM: sender }, { to: wish.email, ...confirmEmail(language, names, `${page}#confirm-${await sealWish(wish, secret)}`) });
+    sent = true;
+    return 202;
+  } finally {
+    // Only an email that went out counts. Otherwise a parent could reach the limit, and be told to check their inbox, without one.
+    if (!sent) for (const [what, who] of counted) await giveBack(counting, what, who, 24, now);
+  }
 }
 
 /** `POST /api/subscriptions`: the page sends it when the parent presses the button. Opening the link is only a visit, so a mail app that checks links confirms nobody. */
-async function addSubscription(_: Env, secret: string, body: Record<string, unknown>): Promise<number> {
+async function addSubscription(_: Env, secret: string, __: string, body: Record<string, unknown>): Promise<number> {
   const wish = await openWish(body.token, secret);
   if (!wish) return 410;
   await resend(secret).subscribe(wish.email, wish.grades);
   return 201;
 }
 
-const actions: Record<string, typeof addRequest> = { '/api/subscription-requests': addRequest, '/api/subscriptions': addSubscription };
+/** Each has its own count of tries, so parents can still confirm on a connection that has used up its requests. */
+const addresses: Record<string, { add: typeof addRequest; what: string; most: number }> = {
+  '/api/subscription-requests': { add: addRequest, what: 'new lessons from', most: triesAnHour },
+  '/api/subscriptions': { add: addSubscription, what: 'new lessons confirmed from', most: confirmsAnHour },
+};
 
 export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
   const { origin, pathname } = new URL(request.url);
-  const action = Object.hasOwn(actions, pathname) && actions[pathname];
+  const address = Object.hasOwn(addresses, pathname) && addresses[pathname];
   const secret = env.RESEND_API_KEY;
   // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
-  if (!open || !secret || !env.DB || !action) return 404;
+  if (!open || !secret || !env.DB || !address) return 404;
   if (request.method !== 'POST') return 405;
   if (request.headers.get('Origin') !== origin) return 403;
   if (Number(request.headers.get('Content-Length')) > 5000) return 413;
-  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, 'new lessons from', sourceOf(request), triesAnHour, 1)) return 429;
+  const source = sourceOf(request);
+  if (await isTooMany({ DB: env.DB, BETTER_AUTH_SECRET: secret }, address.what, source, address.most, 1)) return 429;
   let body: Record<string, unknown>;
   try {
     body = Object(await request.json());
@@ -95,7 +127,7 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
     return 400;
   }
   try {
-    return await action(env, secret, body);
+    return await address.add(env, secret, source, body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');

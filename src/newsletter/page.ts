@@ -58,10 +58,14 @@ export function start(root: HTMLElement | null) {
     event.preventDefault();
     say(confirm);
     const failed = await send(confirm, 'subscriptions', { token });
+    if (failed && failed !== 'old') return say(confirm, failed);
+    // It holds the email address, so it leaves the address bar once it is used. Until then, a reload or another language needs it there.
+    history.replaceState(null, '', location.pathname);
     if (!failed) return show('done');
-    if (failed !== 'old') return say(confirm, failed);
     show('ask');
     say(ask, failed);
+    // This part has no heading for `show` to focus, and the button that had the focus is gone.
+    ask.querySelector<HTMLElement>('[name=grades]')!.focus();
   });
 
   /** "#grade-2" ticks that grade, and "#confirm-…" is the link in our email. */
@@ -73,10 +77,10 @@ export function start(root: HTMLElement | null) {
       return;
     }
     token = mark.slice('confirm-'.length);
-    // It holds the email address, so it doesn't stay in the address bar.
-    history.replaceState(null, '', location.pathname);
     show('confirm');
   }
   addEventListener('hashchange', readAddress);
   readAddress();
+  // Locked until now, because without this script the browser would send the form by itself.
+  ask.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
 }

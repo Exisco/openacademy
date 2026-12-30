@@ -19,7 +19,8 @@ jobs:
     name: Send and tidy up
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Looking for parents who have stopped takes about 10 minutes for each 1,000 on the list.
+    timeout-minutes: 120
     # Holds the key. Its settings give it only to runs of main.
     environment:
       name: newsletter

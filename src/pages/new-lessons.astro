@@ -4,13 +4,16 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { speak } from '../config/language';
 import { lessonEmailsOpen } from '../config/contact';
+import { isDemo } from '../config/site';
 import { grades } from '../newsletter/resend';
 
 const { to, language, say } = speak(Astro.url);
+// The clickable preview has no server to send the form to.
+const open = lessonEmailsOpen && !isDemo;
 const words = say({
   en: {
-    title: 'New lessons in your inbox', description: 'Get an email once a week with the new lessons for your child\'s grade. Free, and you can stop at any time.',
-    lede: 'Choose your child\'s grade, and once a week we\'ll email you what\'s new. It\'s free, and you can stop at any time.',
+    title: 'New lessons in your inbox', description: 'Get one email a week for each grade you choose, with its new lessons. Free, and you can stop at any time.',
+    lede: 'Choose your child\'s grade, and we\'ll email you what\'s new: one email a week for each grade you choose. It\'s free, and you can stop at any time.',
     grades: 'Which grades?', email: 'Your email address', button: 'Email me new lessons', busy: 'Please wait',
     adults: 'For parents, guardians and teachers. If you\'re a learner, ask a grown-up to do this for you.',
     kept: 'What we do with your address', facts: [
@@ -26,8 +29,8 @@ const words = say({
     problems: { grades: 'Choose at least one grade.', email: 'Type your email address, such as ana@example.com.', old: 'This link has run out. Fill in the form again and we\'ll send you a new one.', many: 'We\'ve had many requests from your internet connection. Try again in an hour.', full: 'Many parents signed up today. Please try again tomorrow.', offline: 'Connect to the internet, then try again.', other: 'Something went wrong on our side. Please try again in a few minutes.' },
   },
   fil: {
-    title: 'Mga bagong aralin sa email mo', description: 'Tumanggap ng email minsan sa isang linggo na may mga bagong aralin para sa grade ng anak mo. Libre ito, at puwede mong itigil anumang oras.',
-    lede: 'Piliin ang grade ng anak mo, at minsan sa isang linggo ay ie-email namin sa iyo ang mga bagong aralin. Libre ito, at puwede mong itigil anumang oras.',
+    title: 'Mga bagong aralin sa email mo', description: 'Tumanggap ng isang email sa isang linggo para sa bawat grade na pipiliin mo, kasama ang mga bagong aralin nito. Libre ito, at puwede mong itigil anumang oras.',
+    lede: 'Piliin ang grade ng anak mo, at ie-email namin sa iyo ang mga bagong aralin: isang email sa isang linggo para sa bawat grade na pipiliin mo. Libre ito, at puwede mong itigil anumang oras.',
     grades: 'Aling mga grade?', email: 'Ang email address mo', button: 'I-email sa akin ang mga bagong aralin', busy: 'Sandali lang',
     adults: 'Para ito sa mga magulang, tagapag-alaga at guro. Kung mag-aaral ka, magpatulong sa nakatatanda. Nasa Ingles ang lingguhang email.',
     kept: 'Ano ang gagawin namin sa address mo', facts: [
@@ -43,8 +46,8 @@ const words = say({
     problems: { grades: 'Pumili ng kahit isang grade.', email: 'I-type ang email address mo, tulad ng ana@example.com.', old: 'Lampas na sa oras ang link na ito. Sagutan ulit ang form at padadalhan ka namin ng bago.', many: 'Marami nang hiling mula sa koneksiyon mo sa internet. Subukan ulit pagkalipas ng isang oras.', full: 'Maraming magulang ang nag-sign up ngayong araw. Subukan ulit bukas.', offline: 'Kumonekta sa internet, saka subukan ulit.', other: 'Nagkaproblema sa panig namin. Subukan ulit pagkalipas ng ilang minuto.' },
   },
   ceb: {
-    title: 'Mga bag-ong leksyon sa imong email', description: 'Pagdawat og email kausa sa usa ka semana nga adunay mga bag-ong leksyon para sa grade sa imong anak. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
-    lede: 'Pilia ang grade sa imong anak, ug kausa sa usa ka semana i-email namo kanimo ang mga bag-ong leksyon. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
+    title: 'Mga bag-ong leksyon sa imong email', description: 'Pagdawat og usa ka email sa usa ka semana para sa matag grade nga imong pilion, uban ang mga bag-ong leksyon niini. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
+    lede: 'Pilia ang grade sa imong anak, ug i-email namo kanimo ang mga bag-ong leksyon: usa ka email sa usa ka semana para sa matag grade nga imong pilion. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
     grades: 'Unsang mga grade?', email: 'Imong email address', button: 'I-email kanako ang mga bag-ong leksyon', busy: 'Paghulat lang',
     adults: 'Para kini sa mga ginikanan, tig-atiman ug magtutudlo. Kon estudyante ka, pagpatabang sa hamtong. Iningles ang email kada semana.',
     kept: 'Unsay buhaton namo sa imong address', facts: [
@@ -61,13 +64,13 @@ const words = say({
   },
 });
 ---
-<Base title={words.title} description={words.description} noindex={!lessonEmailsOpen}>
+<Base title={words.title} description={words.description} noindex={!open}>
   <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">{words.title}</h1>
     <p class="masthead-lede">{words.lede}</p>
   </div></div>
   <div class="container-narrow py-10 md:py-12">
-    {!lessonEmailsOpen ? (
+    {!open ? (
       <Fragment>
       <h2 class="text-section font-semibold">{words.soon}</h2>
       <p class="mt-3 text-body">{words.soonText}</p>
@@ -76,7 +79,7 @@ const words = say({
     ) : (
       <div id="new-lessons" class="max-w-(--container-prose)" data-language={language} data-problems={JSON.stringify(words.problems)} data-busy={words.busy}>
         <noscript><p class="mb-6 text-body">{words.script}</p></noscript>
-        <form data-part="ask" class="grid gap-8" novalidate>
+        <form data-part="ask" class="grid gap-8" method="post" novalidate>
           <fieldset>
             <legend class="font-display text-section font-semibold text-ink">{words.grades}</legend>
             <ul class="grade-picks">
@@ -93,7 +96,7 @@ const words = say({
             <p class="field-hint mt-2" id="new-lessons-adults">{words.adults}</p>
           </div>
           <p class="field-error" data-problem role="alert" hidden></p>
-          <div><button class="btn" type="submit">{words.button}</button></div>
+          <div><button class="btn" type="submit" disabled>{words.button}</button></div>
           <div class="border-t border-rule pt-6">
             <h2 class="text-sub font-semibold">{words.kept}</h2>
             <ul class="mt-3 list-disc space-y-2 pl-6 text-small">{words.facts.map((fact) => <li>{fact}</li>)}</ul>

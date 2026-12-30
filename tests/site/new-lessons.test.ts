@@ -66,13 +66,13 @@ it('emails a link first, and puts the parent on the list only after it is used',
 it('keeps no address, not even the ones that never confirm', async () => {
   await post('subscription-requests', wish);
   const { results } = await database.env.DB.prepare('SELECT * FROM tries').all();
-  expect(results).toHaveLength(3);
+  expect(results).toHaveLength(4);
   expect(JSON.stringify(results)).not.toMatch(/ana|example|192\.0/i);
 });
 
 it.each([
   ['no grade', { ...wish, grades: [] }], ['a made-up grade', { ...wish, grades: ['grade-1', 'grade-7'] }], ['the same grade twice', { ...wish, grades: ['grade-1', 'grade-1'] }],
-  ['no address', { ...wish, email: '' }], ['two lines as an address', { ...wish, email: 'ana@example.com\nbcc: eva@example.com' }], ['a made-up language', { ...wish, language: 'constructor' }], ['nothing', null], ['no JSON', 'grades'],
+  ['no address', { ...wish, email: '' }], ['two lines as an address', { ...wish, email: 'ana@example.com\nbcc: eva@example.com' }], ['a name around the address', { ...wish, email: 'x<ana@example.com>' }], ['two addresses', { ...wish, email: 'ana,eva@example.com' }], ['a made-up language', { ...wish, language: 'constructor' }], ['nothing', null], ['no JSON', 'grades'],
 ])('refuses %s', async (_, body) => {
   expect(await post('subscription-requests', body)).toBe(400);
   expect(sent).toEqual([]);
@@ -94,7 +94,38 @@ it('refuses other sites, other methods and other addresses', async () => {
 
 it("can't fill a stranger's mailbox, and says nothing about it", async () => {
   for (let n = 0; n < 5; n++) expect(await post('subscription-requests', wish, { headers: { 'CF-Connecting-IP': `192.0.2.${n}` } })).toBe(202);
+  expect(await post('subscription-requests', { ...wish, email: 'ana+more@example.com' })).toBe(202);
   expect(sent).toHaveLength(3);
+});
+
+it('counts every spelling of one Gmail address together', async () => {
+  for (const email of ['anacruz@gmail.com', 'ana.cruz@gmail.com', 'a.na.cruz+x@gmail.com', 'an.acruz@googlemail.com']) expect(await post('subscription-requests', { ...wish, email })).toBe(202);
+  expect(sent).toHaveLength(3);
+  // Elsewhere a dot can make it another person's address.
+  for (const email of ['anacruz@example.com', 'ana.cruz@example.com', 'a.na.cruz@example.com', 'an.acruz@example.com']) await post('subscription-requests', { ...wish, email });
+  expect(sent).toHaveLength(7);
+});
+
+it('lets parents confirm on a connection that has used up its requests', async () => {
+  for (let n = 0; n < 20; n++) await post('subscription-requests', { ...wish, email: `${n}@example.com` });
+  expect(await post('subscription-requests', wish)).toBe(429);
+  const emails = [...sent];
+  expect(emails).toHaveLength(20);
+  for (const email of emails) expect(await post('subscriptions', { token: tokenIn(email) })).toBe(201);
+});
+
+it('lets one connection use up only a part of the emails of a day', async () => {
+  const hour = 3_600_000;
+  const midnight = Math.floor(Date.now() / (24 * hour)) * 24 * hour;
+  const clock = vi.spyOn(Date, 'now');
+  const answers: number[] = [];
+  for (let n = 0; n < 32; n++) {
+    clock.mockReturnValue(midnight + Math.floor(n / 16) * hour);
+    answers.push(await post('subscription-requests', { ...wish, email: `${n}@example.com` }));
+  }
+  clock.mockRestore();
+  expect(answers).toEqual([...Array(30).fill(202), 503, 503]);
+  expect(sent).toHaveLength(30);
 });
 
 it('stops one connection after 20 tries an hour, and everyone after 80 emails a day', async () => {
@@ -109,10 +140,16 @@ it('stops one connection after 20 tries an hour, and everyone after 80 emails a 
 
 it('says so when Resend has a problem, and logs no address', async () => {
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const working = resendAnswers;
   resendAnswers = () => new Response('no such address: ana@example.com', { status: 403 });
-  expect(await post('subscription-requests', wish)).toBe(502);
+  // Also after more tries than emails that one address can get, because none went out.
+  for (let n = 0; n < 5; n++) expect(await post('subscription-requests', wish)).toBe(502);
   expect(JSON.stringify(log.mock.calls)).not.toContain('ana');
   log.mockRestore();
+  resendAnswers = working;
+  sent = [];
+  expect(await post('subscription-requests', wish)).toBe(202);
+  expect(sent).toHaveLength(1);
 });
 
 it('is closed until the owner has filled in who answers for the list, and added the key', async () => {

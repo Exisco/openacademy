@@ -7,9 +7,9 @@ interface Props { level: Level }
 const { level } = Astro.props;
 const { to, say } = speak(Astro.url);
 const words = say({
-  en: { title: `Parents: get new ${level.name} lessons by email`, text: 'One email a week, when there are new lessons. Free, and you can stop at any time.', button: 'Get new lessons' },
-  fil: { title: `Mga magulang: tumanggap ng mga bagong aralin sa ${level.name} sa email`, text: 'Isang email sa isang linggo, kapag may mga bagong aralin. Libre ito, at puwede mong itigil anumang oras.', button: 'Tumanggap ng mga bagong aralin' },
-  ceb: { title: `Mga ginikanan: pagdawat og mga bag-ong leksyon sa ${level.name} pinaagi sa email`, text: 'Usa ka email sa usa ka semana, kon adunay mga bag-ong leksyon. Libre kini, ug mahimo nimong hunongon bisan kanus-a.', button: 'Pagdawat og mga bag-ong leksyon' },
+  en: { title: `Parents: get new ${level.name} lessons by email`, text: 'One email a week for each grade, when there are new lessons. Free, and you can stop at any time.', button: 'Get new lessons' },
+  fil: { title: `Mga magulang: tumanggap ng mga bagong aralin sa ${level.name} sa email`, text: 'Isang email sa isang linggo para sa bawat grade, kapag may mga bagong aralin. Libre ito, at puwede mong itigil anumang oras.', button: 'Tumanggap ng mga bagong aralin' },
+  ceb: { title: `Mga ginikanan: pagdawat og mga bag-ong leksyon sa ${level.name} pinaagi sa email`, text: 'Usa ka email sa usa ka semana para sa matag grade, kon adunay mga bag-ong leksyon. Libre kini, ug mahimo nimong hunongon bisan kanus-a.', button: 'Pagdawat og mga bag-ong leksyon' },
 });
 ---
 {lessonEmailsOpen && (
