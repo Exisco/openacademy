@@ -59,14 +59,18 @@ async function daily(service) {
   }
 }
 
-const forget = async (service) => console.log(`Deleted ${await service.forgetUnsubscribed()} who unsubscribed.`);
+async function forget(service) {
+  const { deleted, offOurList, unclear } = await service.forgetUnsubscribed();
+  console.log(`Deleted ${deleted} who unsubscribed or had nothing chosen. Took ${offOurList} only off our list, because they are on another one.`);
+  if (unclear) console.warn(`Kept ${unclear} who unsubscribed and have no segment and no grade. Delete those who were parents: see docs/MAINTAINING.md.`);
+}
 
 async function send(service) {
   if (!lessonEmailsOpen) return notOpen();
   const now = Date.now();
   if (!isTimeToSend(now)) return console.log('The next emails go out on Saturday.');
   const { segment, topicOf } = await service.places();
-  if (!(await service.parents(segment)).length) return console.log('Nobody has subscribed yet.');
+  if (!(await service.hasParents(segment))) return console.log('Nobody has subscribed yet.');
   const week = lastWeek(now);
   const lastTry = isLastTry(now);
   const done = new Set((await service.all('broadcasts')).filter(({ status }) => status !== 'draft').map(({ name }) => name));

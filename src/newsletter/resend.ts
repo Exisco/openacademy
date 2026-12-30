@@ -61,6 +61,7 @@ export function resend(key: string) {
     if (!found) throw new Error(`Resend has no "${name}". Run: npm run newsletter -- setup`);
     return found.id;
   };
+  const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
 
   return {
     all,
@@ -72,6 +73,14 @@ export function resend(key: string) {
     },
     /** https://resend.com/docs/api-reference/contacts/list-contacts */
     parents: (segment: string) => all<Contact>(`contacts?segment_id=${segment}`),
+    /** Looks at the contacts themselves, in case Resend lists everyone. Mostly the first one is enough. */
+    async hasParents(segment: string) {
+      for (const { id } of await this.parents(segment)) {
+        if ((await listsOf(id)).includes(segment)) return true;
+        await wait(0.25);
+      }
+      return false;
+    },
     /** Makes what is missing, and leaves the rest alone. */
     async setUp() {
       const made: string[] = [];
@@ -105,43 +114,50 @@ export function resend(key: string) {
       if (!(await all<Named>(`${contact}/segments`)).some(({ id }) => id === segment)) await ask('POST', `${contact}/segments/${segment}`);
       await ask('PATCH', contact, { unsubscribed: false });
     },
-    /** Forgets every parent who stopped all emails, at once or by taking the tick off each grade. Returns how many. */
+    /**
+     * Forgets every parent who stopped all emails, at once or by taking the tick off each grade. Returns how many it deleted,
+     * how many only left our list, and how many unsubscribed but don't show whether they were a parent.
+     */
     async forgetUnsubscribed() {
       const { segment, topics } = await this.places();
       // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
       const isGrade = ({ name, description }: Topic) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '');
       const ours = new Set(topics.filter(isGrade).map(({ id }) => id));
-      const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
       const chosenBy = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
-      const hasGrade = (chosen: string[]) => chosen.some((topic) => ours.has(topic));
-      let gone = 0;
+      const count = { deleted: 0, offOurList: 0, unclear: 0 };
       // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
         if (!unsubscribed) continue;
         // Leaves room for the parents who sign up meanwhile: see `ask`.
         await wait(0.25);
-        if (!(await listsOf(id)).includes(segment) && !hasGrade(await chosenBy(id))) continue;
+        const lists = await listsOf(id);
+        if (!lists.includes(segment) && !(await chosenBy(id)).some((topic) => ours.has(topic))) {
+          // Perhaps a parent from a "Parents" that was deleted, or a contact of the owner's. Only the owner can tell.
+          if (!lists.length) count.unclear++;
+          continue;
+        }
         // Asked last, because the parent may have signed up again since.
         if (!(await ask<Contact>('GET', `contacts/${id}`)).unsubscribed) continue;
         await ask('DELETE', `contacts/${id}`);
-        gone++;
+        count.deleted++;
       }
       // Comes last, because it asks about each parent.
       for (const { id, unsubscribed } of await this.parents(segment)) {
         if (unsubscribed) continue;
         await wait(0.25);
-        if (hasGrade(await chosenBy(id))) continue;
+        // Any topic counts, because it can be a grade's that we don't know any more. Our segment also shows that they are a parent, once they unsubscribe.
+        if ((await chosenBy(id)).length) continue;
         const lists = await listsOf(id);
         // Nobody else is touched, whatever the list above held.
         if (!lists.includes(segment)) continue;
         // Asked again, because the parent may have chosen a grade since.
-        const chosen = await chosenBy(id);
-        if (hasGrade(chosen)) continue;
-        // Someone who still gets something else only leaves our list. That also keeps the choices of parents whose grade's topic we don't know any more.
-        await ask('DELETE', chosen.length || lists.length > 1 ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
-        gone++;
+        if ((await chosenBy(id)).length) continue;
+        // Someone who is also on another list only leaves ours.
+        const elsewhere = lists.length > 1;
+        await ask('DELETE', elsewhere ? `contacts/${id}/segments/${segment}` : `contacts/${id}`);
+        count[elsewhere ? 'offOurList' : 'deleted']++;
       }
-      return gone;
+      return count;
     },
   };
 }
