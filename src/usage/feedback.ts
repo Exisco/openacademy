@@ -25,5 +25,8 @@ export function recommendScore(rows: Pick<ScoreRow, 'score' | 'answers'>[]) {
   const count = (fits: (score: number) => boolean) => rows.reduce((sum, row) => sum + (fits(row.score) ? row.answers : 0), 0);
   const answers = count(() => true);
   const [likely, unlikely] = [count((score) => score >= 9), count((score) => score <= 6)];
-  return { answers, likely, between: answers - likely - unlikely, unlikely, nps: answers ? Math.round(((likely - unlikely) * 100) / answers) : null };
+  const exact = ((likely - unlikely) * 100) / answers;
+  // Halves go away from zero, as in the SQL in docs/MAINTAINING.md. The last part turns -0 into 0.
+  const nps = answers ? Math.sign(exact) * Math.round(Math.abs(exact)) || 0 : null;
+  return { answers, likely, between: answers - likely - unlikely, unlikely, nps };
 }

@@ -16,14 +16,21 @@ const words = say({
 const href = to('/rate-mulat/');
 ---
 {invite
-  ? <div class="no-print mt-6 border-t border-rule pt-4 text-body" lang={language} data-ask-to-rate hidden><p>{words.ask}</p><p class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3"><a class="btn btn-ghost" href={href}>{words.rate}</a><button type="button" class="link min-h-11 text-ui">{words.later}</button></p></div>
+  ? <div class="no-print mt-6 border-t border-rule pt-4 text-body" lang={language} data-ask-to-rate hidden><p>{words.ask}</p><p class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3"><a class="btn btn-ghost h-auto! py-3 whitespace-normal!" href={href}>{words.rate}</a><button type="button" class="link min-h-11 text-ui">{words.later}</button></p></div>
   : <p class="no-print mt-3 text-ui" lang={language}><a class="link" href={href}>{words.link}</a></p>}
 <script>
   import { isWaiting, remember } from '../usage/asked';
   const invitation = document.querySelector<HTMLElement>('[data-ask-to-rate]');
-  if (invitation && !isWaiting('rated') && !isWaiting('declined')) invitation.hidden = false;
-  invitation?.querySelector('button')!.addEventListener('click', () => {
-    remember('declined');
-    invitation.hidden = true;
-  });
+  if (invitation) {
+    // pageshow also runs when a phone's Back button returns to a page it kept.
+    addEventListener('pageshow', () => (invitation.hidden = isWaiting('rated') || isWaiting('declined')));
+    invitation.querySelector('button')!.addEventListener('click', () => {
+      remember('declined');
+      // The button is about to go, so a keyboard or screen reader goes on from the nearest heading.
+      const heading = invitation.parentElement!.querySelector('h2')!;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      invitation.hidden = true;
+    });
+  }
 </script>

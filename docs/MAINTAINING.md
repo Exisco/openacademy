@@ -453,6 +453,7 @@ FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
 
 - With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
 - A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
 - People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
 
 The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.

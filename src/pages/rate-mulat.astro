@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { speak } from '../config/language';
+import { isDemo } from '../config/site';
 import { raters, scores } from '../usage/feedback';
 
 const { to, say } = speak(Astro.url);
@@ -12,27 +13,27 @@ const words = say({
     lede: 'Two quick questions for parents and teachers. Your score helps us see if Mulat is getting better.',
     who: 'Who are you?', parent: 'A parent, or someone who cares for a child', teacher: 'A teacher or tutor',
     score: 'How likely are you to recommend Mulat to a friend?', low: '0 is not likely at all', high: '10 is very likely',
-    send: 'Send my score', problem: "Your score hasn't reached us yet. Check your internet, then press the button again.", script: 'This page needs JavaScript to send your score.',
-    privacy: "We don't ask for your name. We only add your score to this month's total.", count: 'What we count',
-    thanks: 'Thank you!', thanksText: 'We added your score. You can rate Mulat again in three months.', mistake: 'Did you see a mistake in a lesson? The link at the end of each lesson tells us about it.', lessons: 'Go to the lessons',
+    send: 'Send my score', sending: 'Sending your score.', problem: "We can't tell if your score reached us. Check your internet and press the button again, or try again tomorrow.", script: 'This page needs JavaScript to send your score.',
+    privacy: "We don't ask for your name. We only add your score to this month's total for parents or for teachers.", count: 'What we count',
+    thanks: 'Thank you!', thanksText: 'We added your score.', preview: 'This is a preview, so nothing was sent.', mistake: 'Did you see a mistake in a lesson? The link at the end of each lesson tells us about it.', lessons: 'Go to the lessons',
   },
   fil: {
     title: 'I-rate ang Mulat', description: 'Mga magulang at guro: sabihin sa amin kung gaano kalamang na irerekomenda mo ang Mulat. Dalawang mabilis na tanong, walang pangalan at walang account.',
     lede: 'Dalawang mabilis na tanong para sa mga magulang at guro. Tinutulungan kami ng score mo na makita kung humuhusay ang Mulat.',
     who: 'Sino ka?', parent: 'Magulang, o nag-aalaga ng bata', teacher: 'Guro o tutor',
     score: 'Gaano kalamang na irerekomenda mo ang Mulat sa isang kaibigan?', low: '0 kung hinding-hindi', high: '10 kung siguradong oo',
-    send: 'Ipadala ang score ko', problem: 'Hindi pa nakarating sa amin ang score mo. Tingnan ang internet mo, saka pindutin ulit ang button.', script: 'Kailangan ng JavaScript ng pahinang ito para maipadala ang score mo.',
-    privacy: 'Hindi namin hinihingi ang pangalan mo. Idinaragdag lang namin ang score mo sa kabuoan ng buwang ito.', count: 'Ang binibilang namin',
-    thanks: 'Salamat!', thanksText: 'Naidagdag na namin ang score mo. Puwede mong i-rate ulit ang Mulat pagkalipas ng tatlong buwan.', mistake: 'May nakita ka bang mali sa isang aralin? Masasabi mo ito sa amin sa link sa dulo ng bawat aralin.', lessons: 'Pumunta sa mga aralin',
+    send: 'Ipadala ang score ko', sending: 'Ipinadadala ang score mo.', problem: 'Hindi namin matiyak kung nakarating sa amin ang score mo. Tingnan ang internet mo at pindutin ulit ang button, o subukan ulit bukas.', script: 'Kailangan ng JavaScript ng pahinang ito para maipadala ang score mo.',
+    privacy: 'Hindi namin hinihingi ang pangalan mo. Idinaragdag lang namin ang score mo sa kabuoan ng mga magulang o ng mga guro para sa buwang ito.', count: 'Ang binibilang namin',
+    thanks: 'Salamat!', thanksText: 'Naidagdag na namin ang score mo.', preview: 'Preview lang ito, kaya walang naipadala.', mistake: 'May nakita ka bang mali sa isang aralin? Masasabi mo ito sa amin sa link sa dulo ng bawat aralin.', lessons: 'Pumunta sa mga aralin',
   },
   ceb: {
     title: 'Hatagi og score ang Mulat', description: 'Mga ginikanan ug magtutudlo: sultihi mi kon unsa ka posible nga imong irekomenda ang Mulat. Duha ka dali nga pangutana, walay ngalan ug walay account.',
     lede: 'Duha ka dali nga pangutana para sa mga ginikanan ug magtutudlo. Makatabang ang imong score aron makita namo kon nag-ayo ba ang Mulat.',
     who: 'Kinsa ka?', parent: 'Ginikanan, o nag-atiman og bata', teacher: 'Magtutudlo o tutor',
     score: 'Unsa ka posible nga imong irekomenda ang Mulat sa usa ka higala?', low: '0 kon dili gayod', high: '10 kon sigurado gayod',
-    send: 'Ipadala ang akong score', problem: 'Wala pa moabot kanamo ang imong score. Tan-awa ang imong internet, dayon pislita pag-usab ang button.', script: 'Kinahanglan og JavaScript kining panid aron mapadala ang imong score.',
-    privacy: 'Dili namo pangayoon ang imong ngalan. Idugang lang namo ang imong score sa kinatibuk-an niining bulana.', count: 'Ang among giihap',
-    thanks: 'Salamat!', thanksText: 'Nadugang na namo ang imong score. Mahimo nimong hatagan pag-usab og score ang Mulat human sa tulo ka bulan.', mistake: 'Aduna ka bay nakitang sayop sa usa ka leksyon? Masulti nimo kini kanamo sa link sa katapusan sa matag leksyon.', lessons: 'Adto sa mga leksyon',
+    send: 'Ipadala ang akong score', sending: 'Ginapadala pa ang imong score.', problem: 'Dili mi sigurado kon miabot ba kanamo ang imong score. Tan-awa ang imong internet ug pislita pag-usab ang button, o sulayi pag-usab ugma.', script: 'Kinahanglan og JavaScript kining panid aron mapadala ang imong score.',
+    privacy: 'Dili namo pangayoon ang imong ngalan. Idugang lang namo ang imong score sa kinatibuk-an sa mga ginikanan o sa mga magtutudlo niining bulana.', count: 'Ang among giihap',
+    thanks: 'Salamat!', thanksText: 'Nadugang na namo ang imong score.', preview: 'Preview lang kini, busa walay napadala.', mistake: 'Aduna ka bay nakitang sayop sa usa ka leksyon? Masulti nimo kini kanamo sa link sa katapusan sa matag leksyon.', lessons: 'Adto sa mga leksyon',
   },
 });
 ---
@@ -62,12 +63,13 @@ const words = say({
         </div>
       </fieldset>
       <button type="submit" class="btn mt-8" disabled>{words.send}</button>
+      <div role="status"><p id="rate-sending" class="mt-3 text-ui" hidden>{words.sending}</p></div>
       <div role="alert"><p id="rate-problem" class="field-error mt-3" hidden><Icon name="alert" /><span>{words.problem}</span></p></div>
       <p class="mt-6 text-small">{words.privacy} <a class="link" href={to('/what-we-count/')}>{words.count}</a></p>
     </form>
     <section id="rate-thanks" class="max-w-[60ch]" tabindex="-1" aria-labelledby="rate-thanks-title" hidden>
       <h2 id="rate-thanks-title" class="text-section font-semibold">{words.thanks}</h2>
-      <p class="mt-3 text-body">{words.thanksText}</p>
+      <p class="mt-3 text-body">{isDemo ? words.preview : words.thanksText}</p>
       <p class="mt-3 text-body">{words.mistake}</p>
       <p class="mt-6"><a class="btn" href={to('/')}>{words.lessons}</a></p>
     </section>
@@ -91,4 +93,6 @@ const words = say({
   .rate-score { justify-content: center; height: 3rem; font-weight: 600; }
   .rate-score input { position: absolute; inset: 0; appearance: none; cursor: pointer; }
   @media (width >= 40rem) { .rate-scores { grid-template-columns: repeat(11, 1fr); } }
+  /* High contrast takes away the colours and the shadow that mark the choice. */
+  @media (forced-colors: active) { .rate-choice:has(:checked) { border: 6px solid Highlight; } }
 </style>

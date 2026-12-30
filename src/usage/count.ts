@@ -29,11 +29,16 @@ function add(address: string, message: object) {
 export const countLesson = (id: string, total: Total<'lesson'>) => add('/api/count', { kind: 'lesson', id, total });
 export const sendTry = (done: Try) => add('/api/exam', done);
 
-/** Whether the score arrived. It isn't sent again by itself, because the person is still there to press the button. */
+/**
+ * Whether we know that the score arrived. It isn't sent again by itself, because the person is still there to press the button.
+ * If only the answer was lost, pressing again counts the score twice. Spotting that would take an ID, and we keep none.
+ */
 export async function sendRating({ who, score }: Rating): Promise<boolean> {
   if (!counting) return true;
   try {
-    return (await fetch('/api/feedback', { method: 'POST', body: JSON.stringify({ who, score }), credentials: 'omit' })).ok;
+    // An old browser has no time limit to give, and must still send.
+    const signal = AbortSignal.timeout?.(20_000);
+    return (await fetch('/api/feedback', { method: 'POST', body: JSON.stringify({ who, score }), credentials: 'omit', signal })).ok;
   } catch {
     return false;
   }

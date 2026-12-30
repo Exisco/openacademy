@@ -19,6 +19,9 @@ describe('scores from parents and teachers', () => {
     expect(recommendScore(rows)).toEqual({ answers: 10, likely: 5, between: 3, unlikely: 2, nps: 30 });
     expect(recommendScore([])).toMatchObject({ answers: 0, nps: null });
   });
+  it.each([[10, 11, 40, -3], [11, 10, 40, 3], [100, 101, 300, 0]])('round as the database does: %i high and %i low of %i give %i', (high, low, all, nps) => {
+    expect(recommendScore([{ score: 10, answers: high }, { score: 0, answers: low }, { score: 8, answers: all - high - low }]).nps).toBe(nps);
+  });
   it('belong to the month in the Philippines', () => {
     expect(monthOf(Date.UTC(2026, 11, 31, 15, 59))).toBe('2026-12');
     expect(monthOf(Date.UTC(2026, 11, 31, 16))).toBe('2027-01');
@@ -65,6 +68,7 @@ describe('counting', () => {
     expect(await sendRating({ who: 'parent', score: 9, name: 'Ana' } as never)).toBe(true);
     const [address, options] = request.mock.calls[0];
     expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/feedback', 'omit', { who: 'parent', score: 9 }]);
+    expect(options!.signal).toBeInstanceOf(AbortSignal);
     request.mockResolvedValueOnce(new Response(null, { status: 500 }));
     expect(await sendRating({ who: 'parent', score: 9 })).toBe(false);
     request.mockRejectedValueOnce(new TypeError('offline'));
