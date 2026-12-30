@@ -236,7 +236,41 @@ it('says so when Resend has a problem, and logs no address', async () => {
   expect(sent).toHaveLength(1);
 });
 
-it('lets a parent confirm once Resend works again, however often they tried before', async () => {
+it('stops asking Resend after 10 tries of one link that failed', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  await post('subscription-requests', wish);
+  const token = tokenIn(sent[0]);
+  let asked = 0;
+  resendAnswers = () => (asked++, new Response('down', { status: 500 }));
+  for (let n = 0; n < 10; n++) expect(await post('subscriptions', { token })).toBe(502);
+  expect(asked).toBe(10);
+  const before = await allTries();
+  expect(await post('subscriptions', { token })).toBe(503);
+  log.mockRestore();
+  expect(asked).toBe(10);
+  expect(await allTries()).toEqual(before);
+});
+
+it('still logs what Resend answered when the database fails right after', async () => {
+  await post('subscription-requests', wish);
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  resendAnswers = () => new Response('wrong key', { status: 403 });
+  const working = env;
+  const prepare = (query: string) => {
+    if (query.startsWith('UPDATE')) throw new Error('The database is down');
+    return working.DB.prepare(query);
+  };
+  env = { ...working, DB: { prepare } as Env['DB'] };
+  try {
+    expect(await post('subscriptions', { token: tokenIn(sent[0]) })).toBe(502);
+    expect(log.mock.calls).toEqual([['Giving back a try:', 'The database is down'], ['New lessons by email:', 'Resend answered 403 to GET segments']]);
+  } finally {
+    env = working;
+    log.mockRestore();
+  }
+});
+
+it('lets a parent confirm once Resend works again, also after more failed tries than confirms in a day', async () => {
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
   await post('subscription-requests', wish);
   const token = tokenIn(sent[0]);

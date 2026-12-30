@@ -28,10 +28,17 @@ export async function isTooMany(env: Env, what: string, who: string, most: numbe
   return !counted;
 }
 
-/** Takes back one try that `isTooMany` counted, for something that didn't happen after all. `now` must be the same as there. */
+/**
+ * Takes back one try that `isTooMany` counted, for something that didn't happen after all. `now` must be the same as there.
+ * If the database fails it only logs that, so that the reason why the thing didn't happen isn't lost.
+ */
 export async function giveBack(env: Env, what: string, who: string, hours: number, now: number) {
-  const { key } = await rowFor(env, what, who, hours, now);
-  await env.DB.prepare('UPDATE tries SET n = n - 1 WHERE key = ? AND n > 0').bind(key).run();
+  try {
+    const { key } = await rowFor(env, what, who, hours, now);
+    await env.DB.prepare('UPDATE tries SET n = n - 1 WHERE key = ? AND n > 0').bind(key).run();
+  } catch (error) {
+    console.error('Giving back a try:', error instanceof Error ? error.message : '');
+  }
 }
 
 /** The same question, but it only looks and never writes. */
