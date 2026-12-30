@@ -167,6 +167,7 @@ describe('a grade\'s playlist', () => {
     const result = await addToPlaylist(planId, videos, 'Mulat', 'token', lists, (async (url: string, init: RequestInit) => {
       asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
       const answer = answers.shift()!;
+      if (answer instanceof Error) throw answer;
       return answer instanceof Response ? answer : json(answer);
     }) as unknown as typeof fetch, async () => {});
     return { result, asked, made: asked.filter(({ method }) => method === 'POST') };
@@ -211,6 +212,20 @@ describe('a grade\'s playlist', () => {
     const { asked, made } = await runWith(lists, second, named('Two'), {});
     expect(asked).toHaveLength(2);
     expect(made[0].body.snippet).toMatchObject({ playlistId: 'list', position: 1 });
+  });
+  it('is read again after a change without a clear answer, because the change may have arrived', async () => {
+    for (const lost of [new TypeError('fetch failed'), json({}, 503)]) {
+      const lists = new Map<string, Playlist>();
+      await expect(runWith(lists, first, isPublic, { items: [list] }, inside('video-of-3-'), lost)).rejects.toThrow();
+      const { made } = await runWith(lists, second, isPublic, inside('video-of-1-', 'video-of-3-'), {});
+      expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
+    }
+  });
+  it('is not made a second time in a run when the answer was lost', async () => {
+    const lists = new Map<string, Playlist>();
+    await expect(runWith(lists, first, isPublic, { items: [] }, new TypeError('fetch failed'))).rejects.toThrow('fetch failed');
+    await expect(runWith(lists, second, isPublic, { items: [] })).rejects.toThrow('may have made the playlist');
+    expect((await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet).toMatchObject({ playlistId: 'list', position: 1 });
   });
   it('loses the video that a new one replaced, also when the new one is there already', async () => {
     const named = { items: [{ snippet: { title: 'Title of old-video-1' }, status: { privacyStatus: 'public' } }] };

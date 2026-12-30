@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { getPlannedLesson } from '../src/curriculum/catalogue';
 import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, describeVideo, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
+import { channelId, channelVideos, describeVideo, lessonFile, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -67,6 +68,39 @@ it('picks only public videos for the playlists, also before a lesson\'s page nam
   ];
   const lessons = [{ id: 'just-public', title: 'A' }, { id: 'scheduled', title: 'B' }, { id: 'page-only', title: 'C', named: 'c' }, { id: 'renamed', title: 'New title', named: 'd' }, { id: 'replaced', title: 'E', named: 'unlisted-e' }, { id: 'no-video', title: 'F' }, { id: 'replaced-soon', title: 'G', named: 'g' }];
   expect([...publicVideos(lessons, uploads)]).toEqual([['just-public', 'a'], ['renamed', 'd'], ['replaced', 'new-e'], ['replaced-soon', 'g']]);
+});
+it('picks the newer of two public videos, also when the page still names the older one', () => {
+  const uploads = [{ title: 'A', id: 'new-a', privacy: 'public' }, { title: 'A', id: 'a', privacy: 'public' }, { title: 'Old title', id: 'new-b', privacy: 'public' }, { title: 'Old title', id: 'b', privacy: 'public' }];
+  expect([...publicVideos([{ id: 'replaced', title: 'A', named: 'a' }, { id: 'renamed', title: 'New title', named: 'b' }], uploads)]).toEqual([['replaced', 'new-a'], ['renamed', 'new-b']]);
+});
+it('keeps the newer video in the playlist of a named lesson, also while another lesson is half-written', { timeout: 30_000 }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'playlist-'));
+  try {
+    const write = (path: string, text: string) => {
+      mkdirSync(dirname(join(folder, path)), { recursive: true });
+      writeFileSync(join(folder, path), text);
+    };
+    write('src/config/site.ts', readFileSync('src/config/site.ts', 'utf8'));
+    write(lessonFile(getPlannedLesson('which-has-more')), '---\nplan: which-has-more\nyoutube: "old-video-1"\n---\n');
+    write(lessonFile(getPlannedLesson('talas-snack')), '---\nplan: talas-snack\n---\n\n## Objective\n');
+    const { title } = describeVideo('which-has-more', 'x', 'https://example.org', 'Mulat').snippet;
+    const status = { privacyStatus: 'public' };
+    // The same answer for the channel's uploads and for what is in the playlist.
+    const items = ['new-video-1', 'old-video-1'].map((videoId) => ({ id: `item-${videoId}`, snippet: { title, resourceId: { videoId } }, status }));
+    write('youtube.mjs', `const json = (body) => new Response(JSON.stringify(body));
+      globalThis.fetch = async (url) => {
+        if (url.includes('/token')) return json({ access_token: 'x' });
+        if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
+        if (url.includes('/playlists?')) return json({ items: [{ id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } }] });
+        if (url.includes('/playlistItems?')) return json(${JSON.stringify({ items })});
+        return json(${JSON.stringify({ items: [{ snippet: { title }, status }] })});
+      };`);
+    const { stdout, stderr } = spawnSync('node', ['--import', join(folder, 'youtube.mjs'), resolve('scripts/video.mjs'), 'playlist', 'which-has-more'], { cwd: folder, encoding: 'utf8', env: { ...process.env, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
+    expect(stdout, stderr).toContain('Already in "Grade 1 lessons | Mulat": https://youtu.be/new-video-1');
+    expect(stdout).toContain('Took the replaced video out: https://youtu.be/old-video-1');
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 it('fills the playlists until YouTube\'s daily limit, and still tells the problems before it', { timeout: 30_000 }, () => {
   const folder = mkdtempSync(join(tmpdir(), 'playlists-'));

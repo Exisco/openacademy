@@ -154,12 +154,11 @@ function findMade(name) {
 }
 
 /** The public video of each lesson that has one. */
-async function publicLessonVideos(access) {
-  const lessons = plannedLessons.filter((plan) => existsSync(lessonFile(plan))).map(({ id }) => {
-    const { text, details } = readLesson(id);
-    return { id, title: details('youtube').snippet.title, named: videoOf(text) };
-  });
-  return publicVideos(lessons, await channelUploads(access));
+function publicLessonVideos(uploads) {
+  // The title doesn't need the lesson's text, which may be half-written.
+  const lessons = plannedLessons.filter((plan) => existsSync(lessonFile(plan)))
+    .map((plan) => ({ id: plan.id, title: describeVideo(plan.id, '', siteAddress, siteName).snippet.title, named: videoOf(read(lessonFile(plan))) }));
+  return publicVideos(lessons, uploads);
 }
 
 /** Puts every public lesson video in its grade's playlist, in place of the video that it replaced. */
@@ -168,7 +167,7 @@ async function fillPlaylists() {
   const problems = [], lists = new Map();
   try {
     await checkChannel(access);
-    const videos = await publicLessonVideos(access);
+    const videos = publicLessonVideos(await channelUploads(access));
     for (const [id, video] of videos) {
       try {
         const { title, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
@@ -517,9 +516,13 @@ const commands = {
     for (const { path, text } of lessons) if (!videoOf(text)) throw new Stop(`${path} names no video.`);
     const access = await signedIn();
     await checkChannel(access);
-    const videos = await publicLessonVideos(access), lists = new Map();
-    // The named ones, also if they aren't public, so that addToPlaylist says so.
-    ids.forEach((id, i) => videos.set(id, videoOf(lessons[i].text)));
+    const uploads = await channelUploads(access);
+    const videos = publicLessonVideos(uploads), lists = new Map();
+    // The named ones that aren't public, so that addToPlaylist says so.
+    ids.forEach((id, i) => {
+      const named = videoOf(lessons[i].text);
+      if (!uploads.some((one) => one.id === named && one.privacy === 'public')) videos.set(id, named);
+    });
     for (const id of ids) {
       const { title, id: list, added, removed } = await addToPlaylist(id, videos, siteName, access, lists);
       console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
