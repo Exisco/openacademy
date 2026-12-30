@@ -9,6 +9,7 @@ import { isDayFull, rowsADay } from '../../src/api/limits';
 import type { Env } from '../../src/api/worker';
 import { drawExam } from '../../src/exams/drawing';
 import type { ExamKey } from '../../src/exams/key';
+import { monthOf } from '../../src/usage/feedback';
 
 // A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
 vi.setConfig({ testTimeout: 60_000 });
@@ -35,10 +36,11 @@ const columns = {
   exam_counts: 'id, not_passed, passed, perfect',
   exam_results: 'exam, edition, lesson, before, right, total, tries',
   answer_results: 'exam, question, lesson, first, choice, times',
+  feedback_scores: 'month, who, score, answers',
 };
 const rows = async (table: keyof typeof columns) =>
   (await database.env.DB.prepare(`SELECT ${columns[table]} FROM ${table} ORDER BY 1, 2, 3`).all()).results;
-beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts; DELETE FROM exam_results; DELETE FROM answer_results; DELETE FROM tries'));
+beforeEach(() => database.env.DB.exec('DELETE FROM lesson_counts; DELETE FROM exam_counts; DELETE FROM exam_results; DELETE FROM answer_results; DELETE FROM feedback_scores; DELETE FROM tries'));
 
 const [lesson] = readdirSync('dist/lessons', { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => f.name);
 /** Each message comes from a connection of its own unless a test names one, so the tests don't reach the limit. */
@@ -120,7 +122,7 @@ describe('floods', () => {
     expect((await from('203.0.113.9', 'another', started)).status).toBe(429);
   });
 
-  it.each(['/api/count', '/api/exam'])('of text are not read at %s', async (address) => {
+  it.each(['/api/count', '/api/exam', '/api/ratings'])('of text are not read at %s', async (address) => {
     expect((await send('x'.repeat(5000), {}, address)).status).toBe(400);
     expect((await send('x'.repeat(5001), {}, address)).status).toBe(413);
     expect((await send('é'.repeat(2501), {}, address)).status).toBe(413);
@@ -133,8 +135,37 @@ describe('floods', () => {
     expect((await send(started)).status).toBe(204);
     expect((await send(started)).status).toBe(503);
     expect(await rows('lesson_counts')).toEqual([{ id: lesson, started: 1, finished: 0 }]);
+    await room(2);
+    const rating = JSON.stringify({ who: 'parent', score: 9 });
+    expect((await send(rating, {}, '/api/ratings')).status).toBe(201);
+    expect((await send(rating, {}, '/api/ratings')).status).toBe(503);
+    expect(await rows('feedback_scores')).toMatchObject([{ score: 9, answers: 1 }]);
     // The next day starts again.
     expect(await isDayFull(database.env as Env, 1, (today + 1) * 86_400_000)).toBe(false);
+  });
+});
+
+describe('a score from a parent or teacher', () => {
+  const rate = (sent: unknown) => send(JSON.stringify(sent), {}, '/api/ratings');
+
+  it('adds 1 to a total for the month, and nothing else is kept', async () => {
+    const before = monthOf(Date.now());
+    const [first] = await Promise.all([rate({ who: 'parent', score: 9, name: 'Ana' }), rate({ who: 'parent', score: 9 }), rate({ who: 'teacher', score: 0 })]);
+    expect([first.status, first.headers.get('set-cookie')]).toEqual([201, null]);
+    const kept = await rows('feedback_scores');
+    // A new month may start while this runs.
+    if (before === monthOf(Date.now())) expect(kept).toEqual([{ month: before, who: 'parent', score: 9, answers: 2 }, { month: before, who: 'teacher', score: 0, answers: 1 }]);
+  });
+
+  it.each([[{ who: 'child', score: 9 }], [{ who: 'parent', score: 11 }], [{ who: 'parent', score: -1 }], [{ who: 'parent', score: '9' }], [null], [{ who: 'parent', score: 9, more: 'a'.repeat(200) }]])('refuses %j', async (sent) => {
+    expect((await rate(sent)).status).toBe(400);
+    expect(await rows('feedback_scores')).toEqual([]);
+  });
+
+  it('gives the scores to nobody', async () => {
+    await rate({ who: 'parent', score: 9 });
+    const answer = await fetch(new URL('/api/ratings', site));
+    expect([answer.status, answer.headers.get('allow'), await answer.text()]).toEqual([405, 'POST', '']);
   });
 });
 

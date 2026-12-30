@@ -11,6 +11,7 @@ import { formRowsADay, isTooMany, sourceOf, startWait } from '../../src/api/limi
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
+import { connectToCloudflare } from '../../src/teachers/backend/cloudflare';
 import type { ApprovalLists, SavedDraft } from '../../src/teachers/backend/types';
 
 // A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
@@ -772,6 +773,12 @@ describe('npm run admin', () => {
     expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
     expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
   });
+});
+
+it('the teacher screens take any good answer with nothing in it as done', async () => {
+  vi.stubGlobal('fetch', async (path: string) => (path.endsWith('/session') ? Response.json({ state: 'signed-out' }) : new Response(null, { status: 201 })));
+  const backend = await connectToCloudflare();
+  expect(await backend!.askForLink('ana@example.com')).toBeUndefined();
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {

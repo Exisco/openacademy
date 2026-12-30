@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { isRating, monthOf, recommendScore } from '../src/usage/feedback';
 import { addUp, readCounts, resultOf } from '../src/usage/format';
 
 describe('exam results', () => {
@@ -10,6 +11,22 @@ describe('totals', () => {
   it('are zero where nothing is counted yet', () => expect(readCounts('lesson', { started: 3, other: 9 })).toEqual({ started: 3, finished: 0 }));
   it('add up', () => expect(addUp('lesson', [{ started: 3, finished: 1 }, { started: 2, finished: 2 }])).toEqual({ started: 5, finished: 3 }));
   it('add up to zero for no lessons', () => expect(addUp('exam', [])).toEqual({ notPassed: 0, passed: 0, perfect: 0 }));
+});
+
+describe('scores from parents and teachers', () => {
+  it('are the percent of 9 and 10 less the percent of 0 to 6', () => {
+    const rows = [[10, 4], [9, 1], [8, 2], [7, 1], [6, 1], [0, 1]].map(([score, answers]) => ({ score, answers }));
+    expect(recommendScore(rows)).toEqual({ answers: 10, likely: 5, between: 3, unlikely: 2, nps: 30 });
+    expect(recommendScore([])).toMatchObject({ answers: 0, nps: null });
+  });
+  it.each([[10, 11, 40, -3], [11, 10, 40, 3], [100, 101, 300, 0]])('round as the database does: %i high and %i low of %i give %i', (high, low, all, nps) => {
+    expect(recommendScore([{ score: 10, answers: high }, { score: 0, answers: low }, { score: 8, answers: all - high - low }]).nps).toBe(nps);
+  });
+  it('belong to the month in the Philippines', () => {
+    expect(monthOf(Date.UTC(2026, 11, 31, 15, 59))).toBe('2026-12');
+    expect(monthOf(Date.UTC(2026, 11, 31, 16))).toBe('2027-01');
+  });
+  it.each([[{ who: 'child', score: 5 }], [{ who: 'parent', score: 11 }], [{ who: 'parent', score: 5.5 }], [{ who: 'parent', score: '5' }], [{ who: 'parent' }], [null]])('refuse %j', (sent) => expect(isRating(sent)).toBe(false));
 });
 
 describe('counting', () => {
@@ -58,6 +75,17 @@ describe('counting', () => {
     await vi.advanceTimersByTimeAsync(600_000);
     expect(request).toHaveBeenCalledTimes(2);
     expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  });
+  it('sends a score with nothing else, and says if it arrived', async () => {
+    const { sendRating } = await load();
+    expect(await sendRating({ who: 'parent', score: 9, name: 'Ana' } as never)).toBe(true);
+    const [address, options] = request.mock.calls[0];
+    expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/ratings', 'omit', { who: 'parent', score: 9 }]);
+    expect(options!.signal).toBeInstanceOf(AbortSignal);
+    request.mockResolvedValueOnce(new Response(null, { status: 500 }));
+    expect(await sendRating({ who: 'parent', score: 9 })).toBe(false);
+    request.mockRejectedValueOnce(new TypeError('offline'));
+    expect(await sendRating({ who: 'parent', score: 9 })).toBe(false);
   });
   it.each([['in the preview', () => vi.stubEnv('PUBLIC_DEMO', '1')], ['while developing', () => vi.stubEnv('PROD', false)]])('sends nothing %s', async (_, set) => {
     set();
