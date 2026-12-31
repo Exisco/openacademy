@@ -6,7 +6,7 @@ import { voices, type VoiceName } from './voice.ts';
 
 type Spoken = Pick<GameFile, 'ages' | 'steps' | 'finish'>;
 
-/** Every voice keeps its recordings, also while it is off. Nothing here is on the site until a game uses it. */
+/** Every voice keeps its recordings, also while it is off. The free voice's are always on the site, and another's only while a game uses them. */
 export const recordingsOf = (voice: VoiceName) => `src/content/game-voices/${voice}`;
 
 /** The recording's name comes from its words, the voice and how it speaks. After a change to any of them, nobody hears an old recording. */
@@ -20,5 +20,5 @@ export const missingLines = (voice: VoiceName, game: Spoken) => spokenLines(game
 export const elevenLabsOn = ({ ELEVENLABS_ENABLED: wanted, WORKERS_CI_BRANCH: branch = 'main' }: Partial<Record<string, string>>) => wanted === 'true' && branch === 'main';
 
 /** The free voice, unless ElevenLabs is on and has said every line of the game. */
-export const voiceOf = (game: Spoken, settings: Partial<Record<string, string>> = process.env): VoiceName =>
-  elevenLabsOn(settings) && !missingLines('elevenlabs', game).length ? 'elevenlabs' : 'kokoro';
+export const voiceOf = (game: Spoken, settings: Partial<Record<string, string>> = process.env, missing = missingLines('elevenlabs', game)): VoiceName =>
+  elevenLabsOn(settings) && !missing.length ? 'elevenlabs' : 'kokoro';

@@ -110,10 +110,13 @@ it('has ElevenLabs only where it is turned on, and never on a pull request', () 
 
 it('keeps the free voice for a game with a line that ElevenLabs has not said', () => {
   const on = { ELEVENLABS_ENABLED: 'true' };
-  const { facts } = games.find(({ facts }) => !missingLines('elevenlabs', facts).length)!;
-  expect(voiceOf(facts, on)).toBe('elevenlabs');
-  expect(voiceOf(facts, {})).toBe('kokoro');
-  expect(voiceOf({ ...facts, finish: { ...facts.finish, say: 'Nobody has said this yet.' } }, on)).toBe('kokoro');
+  const [{ facts }] = games;
+  // As if ElevenLabs had said every line. A real game may have new words that it hasn't.
+  expect(voiceOf(facts, on, [])).toBe('elevenlabs');
+  expect(voiceOf(facts, {}, [])).toBe('kokoro');
+  const changed = { ...facts, finish: { ...facts.finish, say: 'Nobody has said this yet.' } };
+  expect(missingLines('elevenlabs', changed)).toContain('Nobody has said this yet.');
+  expect(voiceOf(changed, on)).toBe('kokoro');
 });
 
 it('picks how the voice speaks by age', () => {
