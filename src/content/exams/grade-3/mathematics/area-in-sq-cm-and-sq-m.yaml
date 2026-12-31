@@ -1,0 +1,169 @@
+plan: area-in-sq-cm-and-sq-m
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Choose the unit"
+    questions:
+      - ask: "A square has sides 1 cm long. What is its area?"
+        level: easy
+        choices: ["1 sq. cm", "1 sq. m", "1 cm"]
+        answer: "1 sq. cm"
+        why: "A square with 1 cm sides covers 1 square centimeter."
+      - ask: "Which unit is best for the area of a stamp?"
+        level: easy
+        choices: ["sq. m", "sq. cm", "m"]
+        answer: "sq. cm"
+        why: "A stamp is small, so we use small squares."
+      - ask: "Which unit is best for the area of a basketball court?"
+        level: easy
+        choices: ["sq. m", "sq. cm", "cm"]
+        answer: "sq. m"
+        why: "A court is big. We measure its sides in meters."
+      - ask: "What does **sq. m** mean?"
+        level: easy
+        choices: ["square meter", "square mile", "small meter"]
+        answer: "square meter"
+        why: "1 sq. m is a square with sides 1 meter long."
+      - ask: "The sides of a rug are measured in meters. What is the unit of its area?"
+        level: easy
+        choices: ["cm", "sq. cm", "sq. m"]
+        answer: "sq. m"
+        why: "Meters with meters give square meters."
+      - ask: "Ana writes, \"My notebook cover is 300 sq. m.\" What should she change?"
+        level: hard
+        choices: ["She should write m", "Nothing. It is right", "She should write sq. cm"]
+        answer: "She should write sq. cm"
+        why: "A notebook is small. 300 sq. m is bigger than a whole house."
+      - ask: "Which one can be the area of a bedroom floor?"
+        level: hard
+        choices: ["12 m", "12 sq. m", "12 sq. cm"]
+        answer: "12 sq. m"
+        why: "12 sq. cm is smaller than a playing card, and 12 m is a length."
+      - ask: "A photo is 9 cm long and 5 cm wide. Tom writes, \"The area is 45 cm.\" What is wrong?"
+        level: hard
+        choices: ["He should add 9 and 5", "The unit should be sq. m", "The unit should be sq. cm"]
+        answer: "The unit should be sq. cm"
+        why: "9 × 5 = 45 is right. Area is measured in squares, so the answer is 45 sq. cm."
+      - ask: "Which covers more space: 2 sq. m or 100 sq. cm?"
+        level: hard
+        choices: ["They are the same", "100 sq. cm", "2 sq. m"]
+        answer: "2 sq. m"
+        why: "100 is a bigger number, but a square centimeter is only as big as a fingernail. A 100 sq. cm paper is just 10 cm by 10 cm."
+      - ask: "Which list has **only** things that we measure in sq. m?"
+        level: hard
+        choices: ["a garden, a road, a classroom floor", "a stamp, a coin, a leaf", "a card, a road, a photo"]
+        answer: "a garden, a road, a classroom floor"
+        why: "These are all big, so their sides are measured in meters."
+  - name: "Area of a rectangle"
+    questions:
+      - ask: "A card is 8 cm long and 5 cm wide. What is its area?"
+        level: easy
+        choices: ["40 sq. cm", "26 sq. cm", "13 sq. cm"]
+        answer: "40 sq. cm"
+        why: "8 × 5 = 40."
+      - ask: "A garden is 9 m long and 4 m wide. What is its area?"
+        level: easy
+        choices: ["32 sq. m", "36 sq. m", "13 sq. m"]
+        answer: "36 sq. m"
+        why: "9 × 4 = 36."
+      - ask: "A ticket is 7 cm long and 3 cm wide. What is its area?"
+        level: easy
+        choices: ["10 sq. cm", "24 sq. cm", "21 sq. cm"]
+        answer: "21 sq. cm"
+        why: "7 × 3 = 21."
+      - ask: |
+          ```picture
+          tiles 2 9
+          ```
+
+          Each small square is 1 sq. cm. What is the area?
+        level: easy
+        choices: ["18 sq. cm", "20 sq. cm", "11 sq. cm"]
+        answer: "18 sq. cm"
+        why: "There are 2 rows of 9. 2 × 9 = 18."
+      - ask: "A room is 6 m long and 5 m wide. What is its area?"
+        level: easy
+        choices: ["30 sq. m", "25 sq. m", "11 sq. m"]
+        answer: "30 sq. m"
+        why: "6 × 5 = 30."
+      - ask: "A stage is 10 m long and 6 m wide. A classroom is 9 m long and 7 m wide. Which has the bigger area?"
+        level: hard
+        choices: ["They are the same", "the stage", "the classroom"]
+        answer: "the classroom"
+        why: "The stage is 10 × 6 = 60 sq. m. The classroom is 9 × 7 = 63 sq. m."
+      - ask: "A rectangle has an area of 42 sq. cm. It is 7 cm long. How wide is it?"
+        level: hard
+        choices: ["5 cm", "35 cm", "6 cm"]
+        answer: "6 cm"
+        why: "7 × 6 = 42."
+      - ask: "A path is 8 m long and 2 m wide. It is made 1 m wider. What is its area now?"
+        level: hard
+        choices: ["16 sq. m", "24 sq. m", "17 sq. m"]
+        answer: "24 sq. m"
+        why: "Now it is 8 m by 3 m. 8 × 3 = 24."
+      - ask: "Leo has two cards. Each is 6 cm long and 4 cm wide. What is the area of both cards together?"
+        level: hard
+        choices: ["20 sq. cm", "48 sq. cm", "24 sq. cm"]
+        answer: "48 sq. cm"
+        why: "One card is 6 × 4 = 24. Two cards are 24 + 24 = 48."
+      - ask: "Which rectangle has an area of 24 sq. m?"
+        level: hard
+        choices: ["8 m long and 3 m wide", "8 m long and 4 m wide", "12 m long and 12 m wide"]
+        answer: "8 m long and 3 m wide"
+        why: "8 × 3 = 24. In the last one, the sides add up to 24, but the area is much bigger."
+  - name: "Area of a square"
+    questions:
+      - ask: "A square tile has sides 6 cm long. What is its area?"
+        level: easy
+        choices: ["36 sq. cm", "12 sq. cm", "24 sq. cm"]
+        answer: "36 sq. cm"
+        why: "6 × 6 = 36."
+      - ask: "A square garden has sides 3 m long. What is its area?"
+        level: easy
+        choices: ["9 sq. m", "6 sq. m", "12 sq. m"]
+        answer: "9 sq. m"
+        why: "3 × 3 = 9."
+      - ask: "A square card has sides 8 cm long. What is its area?"
+        level: easy
+        choices: ["64 sq. cm", "32 sq. cm", "16 sq. cm"]
+        answer: "64 sq. cm"
+        why: "8 × 8 = 64."
+      - ask: "A square stage has sides 5 m long. What is its area?"
+        level: easy
+        choices: ["10 sq. m", "25 sq. m", "20 sq. m"]
+        answer: "25 sq. m"
+        why: "5 × 5 = 25."
+      - ask: "A square sticker has sides 2 cm long. What is its area?"
+        level: easy
+        choices: ["2 sq. cm", "8 sq. cm", "4 sq. cm"]
+        answer: "4 sq. cm"
+        why: "2 × 2 = 4."
+      - ask: "A square room has an area of 49 sq. m. How long is each side?"
+        level: hard
+        choices: ["45 m", "9 m", "7 m"]
+        answer: "7 m"
+        why: "7 × 7 = 49."
+      - ask: "A square has sides 6 cm long. A rectangle is 9 cm long and 4 cm wide. Which has the bigger area?"
+        level: hard
+        choices: ["the rectangle", "They are the same", "the square"]
+        answer: "They are the same"
+        why: "6 × 6 = 36 and 9 × 4 = 36."
+      - ask: "A square mat has sides 4 m long. A box on it covers 3 sq. m. How much of the mat can you still see?"
+        level: hard
+        choices: ["13 sq. m", "5 sq. m", "16 sq. m"]
+        answer: "13 sq. m"
+        why: "4 × 4 = 16, and 16 − 3 = 13."
+      - ask: "The side of a square grows from 3 cm to 4 cm. How much bigger is its area?"
+        level: hard
+        choices: ["4 sq. cm", "1 sq. cm", "7 sq. cm"]
+        answer: "7 sq. cm"
+        why: "3 × 3 = 9 and 4 × 4 = 16. 16 − 9 = 7."
+      - ask: "Rina has 4 square cards. Each has sides 5 cm long. What is the area of all the cards together?"
+        level: hard
+        choices: ["80 sq. cm", "25 sq. cm", "100 sq. cm"]
+        answer: "100 sq. cm"
+        why: "One card is 5 × 5 = 25. Four cards are 4 × 25 = 100."

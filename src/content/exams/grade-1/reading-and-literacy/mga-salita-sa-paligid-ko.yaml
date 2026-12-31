@@ -1,0 +1,117 @@
+plan: mga-salita-sa-paligid-ko
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Tungkol saan ang salita?"
+    questions:
+      - ask: "Alin ang bahagi ng katawan?"
+        level: easy
+        choices: ["pisara", "ilog", "paa"]
+        answer: "paa"
+        why: "Nasa katawan mo ang paa."
+      - ask: "Alin ang salita tungkol sa pamilya?"
+        level: easy
+        choices: ["lola", "tsuper", "ulap"]
+        answer: "lola"
+        why: "Kasapi ng pamilya ang lola."
+      - ask: "Alin ang karaniwang nasa silid-aralan?"
+        level: easy
+        choices: ["pisara", "bundok", "palengke"]
+        answer: "pisara"
+        why: "Sumusulat ang guro sa pisara."
+      - ask: "Alin ang bahagi ng kapaligiran o kalikasan?"
+        level: easy
+        choices: ["lapis", "bundok", "kuya"]
+        answer: "bundok"
+        why: "Bahagi ng kalikasan ang bundok."
+      - ask: "Alin ang lugar sa komunidad kung saan namimili?"
+        level: easy
+        choices: ["tainga", "bunso", "palengke"]
+        answer: "palengke"
+        why: "Sa palengke tayo bumibili ng isda at gulay."
+      - ask: "Alin ang **hindi** kasama sa pangkat? guro, kaklase, ulap"
+        level: hard
+        choices: ["ulap", "kaklase", "guro"]
+        answer: "ulap"
+        why: "Mga tao sa paaralan ang guro at kaklase. Nasa langit ang ulap."
+      - ask: "Alin ang **hindi** kasama sa pangkat? ate, ilog, bunso"
+        level: hard
+        choices: ["bunso", "ilog", "ate"]
+        answer: "ilog"
+        why: "Kasapi ng pamilya ang ate at bunso. Bahagi ng kalikasan ang ilog."
+      - ask: "Tungkol saan ang tatlong salitang ito? tindahan, pulis, kapitbahay"
+        level: hard
+        choices: ["sa langit", "sa katawan", "sa komunidad"]
+        answer: "sa komunidad"
+        why: "Mga tao at lugar ito sa ating barangay."
+      - ask: "Aling pangkat ang may mga salitang **lahat** ay tungkol sa pamilya?"
+        level: hard
+        choices: ["tatay, lolo, ate", "tatay, lapis, ate", "lolo, puno, kuya"]
+        answer: "tatay, lolo, ate"
+        why: "Kasapi ng pamilya ang tatay, lolo at ate."
+      - ask: "Aling pares ang parehong tungkol sa kapaligiran?"
+        level: hard
+        choices: ["mata at ilog", "puno at ilog", "puno at guro"]
+        answer: "puno at ilog"
+        why: "Parehong bahagi ng kalikasan ang puno at ilog."
+  - name: "Gamitin ang tamang salita"
+    questions:
+      - ask: "Nakikinig ako gamit ang aking ___."
+        level: easy
+        choices: ["tainga", "ilong", "paa"]
+        answer: "tainga"
+        why: "Tainga ang ginagamit sa pakikinig."
+      - ask: "Nagtuturo sa amin ang ___ sa paaralan."
+        level: easy
+        choices: ["guro", "halaman", "bunso"]
+        answer: "guro"
+        why: "Guro ang nagtuturo sa klase."
+      - ask: |
+          ```picture
+          words tree
+          ```
+
+          Malaki ang ___.
+        level: easy
+        choices: ["puno", "ulap", "bahay"]
+        answer: "puno"
+        why: "Puno ang nasa larawan."
+      - ask: "Si ___ ang nanay ng nanay ko."
+        level: easy
+        choices: ["Bunso", "Lola", "Kuya"]
+        answer: "Lola"
+        why: "Lola ang tawag sa nanay ng nanay mo."
+      - ask: "Nagmamaneho ng jeep ang ___."
+        level: easy
+        choices: ["lola", "tsuper", "kaklase"]
+        answer: "tsuper"
+        why: "Tsuper ang nagmamaneho ng jeep."
+      - ask: "Tatlo kaming magkakapatid. Ako ang pinakabata. Ano ako?"
+        level: hard
+        choices: ["lolo", "bunso", "guro"]
+        answer: "bunso"
+        why: "Bunso ang tawag sa pinakabatang anak."
+      - ask: "Nakatira si Aling Belen sa tabi ng bahay namin. Hindi namin siya kamag-anak. Ano namin siya?"
+        level: hard
+        choices: ["kapatid", "lola", "kapitbahay"]
+        answer: "kapitbahay"
+        why: "Kapitbahay ang nakatira malapit sa bahay natin."
+      - ask: "Sina Ben at Ana ay nasa iisang silid-aralan. Sabay silang nag-aaral. Ano ni Ben si Ana?"
+        level: hard
+        choices: ["nanay", "tsuper", "kaklase"]
+        answer: "kaklase"
+        why: "Kaklase ang kasama mo sa klase."
+      - ask: "May lagnat si Kuya. Walang ospital sa barangay. Saan siya puwedeng magpatingin?"
+        level: hard
+        choices: ["sa health center", "sa palengke", "sa tindahan"]
+        answer: "sa health center"
+        why: "Sa health center may nars o doktor na tumitingin sa maysakit."
+      - ask: "Sa aling pangungusap tama ang gamit ng salita?"
+        level: hard
+        choices: ["Umaagos ang tubig sa lapis.", "Umaagos ang tubig sa ilog.", "Umaagos ang tubig sa pisara."]
+        answer: "Umaagos ang tubig sa ilog."
+        why: "Tubig na umaagos ang ilog."
