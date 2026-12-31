@@ -1,0 +1,164 @@
+plan: the-red-hen
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Put the sounds together"
+    questions:
+      - ask: "Put the sounds together: /h/ /e/ /n/. What is the word?"
+        level: easy
+        choices: ["ten", "hen", "hat"]
+        answer: "hen"
+        why: "/h/ /e/ /n/ ... hen."
+      - ask: "Put the sounds together: /r/ /e/ /d/. What is the word?"
+        level: easy
+        choices: ["rag", "bed", "red"]
+        answer: "red"
+        why: "/r/ /e/ /d/ ... red."
+      - ask: "Put the sounds together: /n/ /e/ /t/. What is the word?"
+        level: easy
+        choices: ["net", "nap", "ten"]
+        answer: "net"
+        why: "/n/ /e/ /t/ ... net."
+      - ask: "Put the sounds together: /l/ /e/ /g/. What is the word?"
+        level: easy
+        choices: ["leg", "lap", "get"]
+        answer: "leg"
+        why: "/l/ /e/ /g/ ... leg."
+      - ask: "Put the sounds together: /b/ /e/ /d/. What is the word?"
+        level: easy
+        choices: ["bad", "bag", "bed"]
+        answer: "bed"
+        why: "/b/ /e/ /d/ ... bed."
+      - ask: "Put the sounds together: /p/ /e/ /t/. Which word **rhymes** with it?"
+        level: hard
+        choices: ["wet", "pen", "pat"]
+        answer: "wet"
+        why: "Pet and wet both end with /e/ /t/."
+      - ask: "Which word has the same **middle** sound as **hen**?"
+        level: hard
+        choices: ["fan", "jet", "ham"]
+        answer: "jet"
+        why: "Hen and jet both have /e/ in the middle."
+      - ask: "Which word does **not** have the short e sound?"
+        level: hard
+        choices: ["men", "met", "mat"]
+        answer: "mat"
+        why: "Mat has the short a sound."
+      - ask: "Which two words **rhyme**?"
+        level: hard
+        choices: ["ten and men", "ten and tan", "men and met"]
+        answer: "ten and men"
+        why: "Both end with /e/ /n/."
+      - ask: "Which word starts like **bed** and ends like **leg**?"
+        level: hard
+        choices: ["bet", "peg", "beg"]
+        answer: "beg"
+        why: "The first sound is /b/, as in bed. The last sound is /g/, as in leg."
+  - name: "Is it a or e?"
+    questions:
+      - ask: "Change the middle sound in **pan** to /e/. What is the new word?"
+        level: easy
+        choices: ["pad", "pen", "pet"]
+        answer: "pen"
+        why: "/p/ /e/ /n/ ... pen."
+      - ask: "Change the middle sound in **bad** to /e/. What is the new word?"
+        level: easy
+        choices: ["bed", "beg", "dab"]
+        answer: "bed"
+        why: "/b/ /e/ /d/ ... bed."
+      - ask: "Change the middle sound in **men** to /a/. What is the new word?"
+        level: easy
+        choices: ["mat", "ten", "man"]
+        answer: "man"
+        why: "/m/ /a/ /n/ ... man."
+      - ask: "Change the first sound in **red** to /f/. What is the new word?"
+        level: easy
+        choices: ["fed", "fan", "bed"]
+        answer: "fed"
+        why: "/f/ /e/ /d/ ... fed."
+      - ask: "Change the last sound in **pen** to /g/. What is the new word?"
+        level: easy
+        choices: ["leg", "pet", "peg"]
+        answer: "peg"
+        why: "/p/ /e/ /g/ ... peg."
+      - ask: "Change the first sound in **pet** to /m/. Then change the middle sound to /a/. What is the new word?"
+        level: hard
+        choices: ["map", "mat", "met"]
+        answer: "mat"
+        why: "pet ... met ... mat."
+      - ask: "Change the first sound in **hen** to /t/. Then change the middle sound to /a/. What is the new word?"
+        level: hard
+        choices: ["net", "ten", "tan"]
+        answer: "tan"
+        why: "hen ... ten ... tan."
+      - ask: "Which word fits? \"I write with a ___.\""
+        level: hard
+        choices: ["pet", "pen", "pan"]
+        answer: "pen"
+        why: "We write with a pen. The middle sound is /e/."
+      - ask: "Which word fits? \"One man sat. Then ten ___ sat.\""
+        level: hard
+        choices: ["met", "men", "man"]
+        answer: "men"
+        why: "One man, but ten men."
+      - ask: "Which sound do you change to turn **set** into **sat**?"
+        level: hard
+        choices: ["the middle sound", "the last sound", "the first sound"]
+        answer: "the middle sound"
+        why: "/e/ changes to /a/. The other sounds stay the same."
+  - name: "Read and understand"
+    questions:
+      - ask: "In the story, what color was the hen?"
+        level: easy
+        choices: ["black", "tan", "red"]
+        answer: "red"
+        why: "The book says, \"Meg had a red hen.\""
+      - ask: "In the story, who had the hen?"
+        level: easy
+        choices: ["Meg", "Sam", "Dan"]
+        answer: "Meg"
+        why: "The book says, \"Meg had a red hen.\""
+      - ask: "Read: \"Ted fed the cat.\" What did Ted do?"
+        level: easy
+        choices: ["He sat on the cat", "He gave food to the cat", "He ran from the cat"]
+        answer: "He gave food to the cat"
+        why: "Fed means gave food."
+      - ask: "Read: \"The hen sat.\" Who sat?"
+        level: easy
+        choices: ["the hen", "the cat", "Meg"]
+        answer: "the hen"
+        why: "The sentence tells about the hen."
+      - ask: "Read: \"Ben had a net.\" What did Ben have?"
+        level: easy
+        choices: ["a nap", "a net", "a pen"]
+        answer: "a net"
+        why: "/n/ /e/ /t/ ... net."
+      - ask: "In the story, why did Meg get wet?"
+        level: hard
+        choices: ["She fell into the pen", "She took a bath with the hen", "She ran after the hen in the rain"]
+        answer: "She ran after the hen in the rain"
+        why: "The picture shows rain, and the book says, \"Wet Meg ran.\""
+      - ask: "In the story, what came **last**?"
+        level: hard
+        choices: ["Meg got wet.", "The hen ran.", "Meg fed the hen."]
+        answer: "Meg fed the hen."
+        why: "First the hen ran. Then Meg got wet. At the end, she fed the hen."
+      - ask: "Read: \"Peg had ten eggs. Jen had a red bag.\" Who had the eggs?"
+        level: hard
+        choices: ["Meg", "Jen", "Peg"]
+        answer: "Peg"
+        why: "The first sentence tells about Peg."
+      - ask: "Read: \"Ned had a wet leg. He sat on the bed.\" What was wet at first?"
+        level: hard
+        choices: ["his hat", "his leg", "his bed"]
+        answer: "his leg"
+        why: "The first sentence says, \"Ned had a wet leg.\""
+      - ask: "Read: \"The hens ran. Deb had the net.\" Who can catch the hens?"
+        level: hard
+        choices: ["the man", "Deb", "the hens"]
+        answer: "Deb"
+        why: "Deb has the net, so she can catch them."

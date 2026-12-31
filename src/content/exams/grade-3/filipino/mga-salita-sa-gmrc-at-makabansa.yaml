@@ -1,0 +1,112 @@
+plan: mga-salita-sa-gmrc-at-makabansa
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga salita sa GMRC"
+    questions:
+      - ask: "Ano ang tawag sa pagsasabi ng totoo?"
+        level: easy
+        choices: ["kultura", "pagtitipid", "katapatan"]
+        answer: "katapatan"
+        why: "Tapat ang taong nagsasabi ng totoo."
+      - ask: "Ano ang tawag sa gawaing dapat mong gampanan?"
+        level: easy
+        choices: ["tungkulin", "sagisag", "pamana"]
+        answer: "tungkulin"
+        why: "Tungkulin ang gawaing inaasahan sa iyo."
+      - ask: "Gumagamit ng \"po\" at \"opo\" si Ana sa nakatatanda. Ano ang ipinakikita niya?"
+        level: easy
+        choices: ["paggalang", "pagtitipid", "kasaysayan"]
+        answer: "paggalang"
+        why: "Magalang na pananalita ang po at opo."
+      - ask: "Isinasara ni Noel ang gripo habang nagsisipilyo. Ano ang ginagawa niya?"
+        level: easy
+        choices: ["paggalang sa ninuno", "pagtitipid ng tubig", "pagsasabi ng totoo"]
+        answer: "pagtitipid ng tubig"
+        why: "Hindi niya inaaksaya ang tubig."
+      - ask: "Ano ang ibig sabihin ng **malasakit**?"
+        level: easy
+        choices: ["pag-iipon ng maraming laruan", "pagkukuwento ng nakaraan", "pagdama at pagtulong sa pangangailangan ng iba"]
+        answer: "pagdama at pagtulong sa pangangailangan ng iba"
+        why: "May malasakit ang taong tumutulong sa nangangailangan."
+      - ask: "Nakita ni Bea na walang baon ang kaklase niya. Hinati niya ang tinapay niya at ibinigay ang kalahati sa kaklase. Aling salita ang **pinakabagay**?"
+        level: hard
+        choices: ["malasakit", "pagtitipid", "sagisag"]
+        answer: "malasakit"
+        why: "Naramdaman niya ang kailangan ng iba, at tumulong siya."
+      - ask: "Aling pangungusap ang wasto ang gamit ng **katapatan**?"
+        level: hard
+        choices: ["Katapatan niya ang itago ang sobrang sukli.", "Katapatan ang tawag sa mga ninuno namin.", "Isinauli niya ang sobrang sukli dahil sa kaniyang katapatan."]
+        answer: "Isinauli niya ang sobrang sukli dahil sa kaniyang katapatan."
+        why: "Hindi niya kinuha ang hindi sa kaniya."
+      - ask: "Nabasag ni Rey ang baso. Sinabi niya ito agad kay Nanay. Ano ang ipinakita niya?"
+        level: hard
+        choices: ["pagtitipid", "pamana", "katapatan"]
+        answer: "katapatan"
+        why: "Sinabi niya ang totoo kahit may mali siyang nagawa."
+      - ask: "\"___ ni Kuya ang magsaing, kaya umuuwi siya bago dumilim.\" Aling salita ang bubuo rito?"
+        level: hard
+        choices: ["Sagisag", "Tungkulin", "Kultura"]
+        answer: "Tungkulin"
+        why: "Ang pagsasaing ang gawaing dapat gampanan ni Kuya."
+      - ask: "Tahimik na nakikinig ang mga bata habang nagsasalita ang kaklase nilang iba ang opinyon. Aling salita ang **pinakabagay**?"
+        level: hard
+        choices: ["pagtitipid", "paggalang", "kasaysayan"]
+        answer: "paggalang"
+        why: "Pinahahalagahan nila ang sinasabi ng iba."
+  - name: "Mga salita sa Makabansa"
+    questions:
+      - ask: "Ano ang tawag sa mga totoong pangyayari sa nakaraan?"
+        level: easy
+        choices: ["tungkulin", "malasakit", "kasaysayan"]
+        answer: "kasaysayan"
+        why: "Sinasabi ng kasaysayan ang nangyari noon."
+      - ask: "Ano ang tawag sa mga kamag-anak nating nabuhay noong unang panahon?"
+        level: easy
+        choices: ["kapitbahay", "ninuno", "kaklase"]
+        answer: "ninuno"
+        why: "Sila ang pinagmulan ng ating pamilya."
+      - ask: "Ano ang **pamana**?"
+        level: easy
+        choices: ["bagay o gawaing iniwan ng mga ninuno", "listahan ng gawaing-bahay", "laruang binili kahapon"]
+        answer: "bagay o gawaing iniwan ng mga ninuno"
+        why: "Ipinapasa ang pamana sa mga susunod na anak at apo."
+      - ask: "Alin ang **sagisag** ng Pilipinas?"
+        level: easy
+        choices: ["watawat", "payong", "pinggan"]
+        answer: "watawat"
+        why: "Kumakatawan ang watawat sa ating bansa."
+      - ask: "Alin ang bahagi ng **kultura** ng isang pangkat?"
+        level: easy
+        choices: ["ang lagay ng panahon bukas", "ang kanilang awit at sayaw", "ang bilang ng mga ulap"]
+        answer: "ang kanilang awit at sayaw"
+        why: "Bahagi ng kultura ang wika, awit, sayaw at pagkain."
+      - ask: "Nakaukit sa pinto ng munisipyo ang isang bangka, dahil kilala ang bayan sa pangingisda. Ano ang bangka para sa bayan?"
+        level: hard
+        choices: ["tungkulin", "ninuno", "sagisag"]
+        answer: "sagisag"
+        why: "Kumakatawan ang larawan ng bangka sa bayan."
+      - ask: "Itinuro ni Lola kay Nanay ang paghabi. Itinuro naman ito ni Nanay kay Ate. Aling salita ang bagay sa paghabi?"
+        level: hard
+        choices: ["katapatan", "pamana", "pagtitipid"]
+        answer: "pamana"
+        why: "Ipinasa ito mula sa matatanda hanggang sa mga bata."
+      - ask: "Aling pangungusap ang wasto ang gamit ng **kasaysayan**?"
+        level: hard
+        choices: ["Kasaysayan ang ipinakita niya nang magsabi siya ng totoo.", "Kasaysayan ko ang maghugas ng pinggan gabi-gabi.", "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."]
+        answer: "Binasa namin ang kasaysayan ng aming bayan, mula noong itinatag ito."
+        why: "Tungkol sa nakaraan ng bayan ang binasa."
+      - ask: "Alin ang **hindi** kabilang sa mga salita sa Makabansa?"
+        level: hard
+        choices: ["pamana", "pagtitipid", "kultura"]
+        answer: "pagtitipid"
+        why: "Mabuting gawi ang pagtitipid. Tungkol sa mga tao at nakaraan ang dalawa."
+      - ask: "Bumisita si Omar sa ibang lalawigan. Iba ang wika, pagkain at awit doon. Ano ang nakilala niya?"
+        level: hard
+        choices: ["ang tungkulin niya sa bahay", "ang katapatan ng kaklase niya", "ang kultura ng mga tao roon"]
+        answer: "ang kultura ng mga tao roon"
+        why: "Bahagi ng kultura ang wika, pagkain at awit."
