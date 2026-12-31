@@ -719,11 +719,17 @@ html:has(.install:not([hidden])) .site-footer { padding-bottom: 7rem; }
   html:has(.install:not([hidden])) { scroll-padding-bottom: 10rem; }
   html:has(.install:not([hidden])) .site-footer { padding-bottom: 10rem; }
 }
-html:has(.search[open]) { overflow: hidden; }
-.search {
+/* A window over the page: the search, and the rating at the end of a lesson. */
+html:has(.window[open]) { overflow: hidden; }
+/* For browsers that don't know <dialog>. */
+.window:not([open]) { display: none; }
+.window {
   width: min(44rem, 100%); max-width: none; max-height: 80dvh; margin: 10dvh auto; border: 0.625rem solid var(--color-wood); border-radius: var(--radius-card); color: var(--color-ink-2);
   &[open] { display: flex; flex-direction: column; }
   &::backdrop { background: rgb(13 61 55 / 0.7); }
+  @media (max-width: 40rem) { height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+}
+.search {
   form { display: flex; gap: 0.5rem; padding: 1rem; border-bottom: 1px solid var(--color-rule); }
   .btn { padding-inline: 0.75rem; }
   /* The browser's own clear button looks just like the close button beside it. */
@@ -735,7 +741,6 @@ html:has(.search[open]) { overflow: hidden; }
   .card-title { font-size: var(--text-sub); }
   .search-place { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-block: 0.375rem; }
   .link { position: relative; display: inline-block; padding-block: 0.625rem; font-size: var(--text-ui); }
-  @media (max-width: 40rem) { height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
 }
 
 /* Lessons and exams: sheets of paper on the wall of the room */

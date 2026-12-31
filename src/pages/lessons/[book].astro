@@ -140,7 +140,7 @@ const place = { id: plan.id, title: plan.title.en, level: 'kinder' };
     <div class="lesson-after pb-after">
       {!isDemo && <button class="no-print btn btn-ghost" type="button" id="print"><Icon name="printer" />{page.print}</button>}
       {next && <p class="no-print mt-4"><a class="btn h-auto! py-3 whitespace-normal!" href={to(lessonUrl(next.plan.id))}><span>{page.next}: <TwoLanguages words={next.plan.title} /></span><Icon name="arrow-right" /></a></p>}
-      <AskToRate invite />
+      <AskToRate large />
       <h2 class="mt-8 text-section font-semibold">{page.about}</h2>
       <dl class="record mt-4">
         <CreditRows {...named} />

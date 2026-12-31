@@ -52,7 +52,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Reading aloud | `src/lessons/listen.ts` |
 | Lesson videos, played from YouTube | `src/components/LessonVideo.astro`, `src/lessons/video.ts`, `src/lessons/player.ts`. Uploads: `scripts/video.mjs` |
 | Videos for teachers, played from YouTube or our own site | `src/components/TeacherVideo.astro`, `public/videos/`, `src/api/video.ts` |
-| Counting lessons and exams, the pass mark, and the score that parents and teachers give on `/rate-mulat/` | `src/usage/`, `src/api/`, tables in `migrations/` |
+| Counting lessons and exams, the pass mark, and what parents and teachers say about a lesson and on `/rate-mulat/` | `src/usage/`, `src/api/`, tables in `migrations/` |
 | Forms for reviews and reports, and the links that fill them in | `.github/ISSUE_TEMPLATE/`, `src/review/issues.ts` |
 | Confirmed teachers, and how their approval puts their name on a lesson | `src/review/reviewers.yaml`, `src/review/approvals.ts`, `scripts/approvals.mjs`, `.github/workflows/approvals.yml` |
 | Lessons that teachers write with their own AI: the page, the message for the AI, the standard document and its checks | `src/pages/submit-lesson/`, `src/submit/`, `scripts/submissions.mjs` |
@@ -65,7 +65,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | New lessons by email for parents: the form, the emails, the list in Resend and the weekly run | `src/pages/new-lessons.astro`, `src/newsletter/`, `src/api/new-lessons.ts`, `scripts/newsletter.mjs`, `.github/workflows/newsletter.yml` |
 | Who answers for people's details, and the postal address in emails | `src/config/contact.ts` |
 | Hosting and security settings | `wrangler.jsonc`, `public/_headers` |
-| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts`, `src/api/exam.ts` and `src/api/ratings.ts`, tested in `tests/site/count.test.ts` |
+| Who may read and write what | `src/api/teachers.ts`, tested in `tests/site/teachers.test.ts`. For the totals: `src/api/count.ts`, `src/api/exam.ts`, `src/api/lesson-ratings.ts` and `src/api/ratings.ts`, tested in `tests/site/count.test.ts` |
 | Design system and product documents | `docs/` |
 | How to make a game, and the rules every game follows | `docs/GAMES.md` |
 | Ideas for learning games | `docs/GAME-IDEAS.md` |
@@ -347,7 +347,7 @@ Each lesson has a total for started and finished, and each exam for not passed, 
 
 An address that anyone can write to goes in the `actions` of `src/api/worker.ts`, which limits floods and long messages. Before it writes, it asks `isDayFull` in `src/api/limits.ts`, with the number of rows, so that all of them together can't use up the database for the day. The teacher area's public forms have a daily total of their own, in `isFormFlood`. When it is used up, their tries are no longer counted, but teachers can still log in. The parents' sign-up for emails has one too, and closes for the day when it is used up.
 
-Parents and teachers can score Mulat from 0 to 10 on `/rate-mulat/`. Each score has a total for each month, for parents and for teachers. The questions are for adults, so every link to them says so. Up to Grade 2, where a parent reads along, a lesson ends with a clear invitation, which "Not now" hides on that device for a week, and a score for three months (`src/usage/asked.ts`). From Grade 3 it has one small link (`src/components/AskToRate.astro`).
+At the end of each lesson, a card asks parents if it helped their child and teachers if they would use it in class (`src/components/AskToRate.astro`). The button they press also tells us which of the two they are. Then a window over the lesson asks how likely they are to recommend Mulat, from 0 to 10, and offers sharing after a 9 or 10. It takes that question from `/rate-mulat/` once someone presses a button, so that lessons stay light. Each lesson has a total for each answer, and each score has one for each month, both for parents and for teachers. The questions are for adults, and say so. The card is large up to Grade 2, where a parent reads along, and smaller from Grade 3. "Not now" hides it on that device for a week, and a score for three months. Once someone answers about a lesson, that lesson doesn't ask on that device again, unless the page learns that the answer didn't arrive (`src/usage/asked.ts`).
 
 The pass mark is `passMark` in `src/usage/format.ts`. A new mark applies to new tries only.
 

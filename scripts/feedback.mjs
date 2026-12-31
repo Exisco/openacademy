@@ -1,6 +1,6 @@
-// Shows the scores that parents and teachers gave Mulat: npm run feedback. Add `-- --local` for the test database on this computer.
+// Shows the scores that parents and teachers gave Mulat, and what they said about each lesson: npm run feedback. Add `-- --local` for the test database on this computer.
 import { run } from './database.mjs';
-import { enoughAnswers, raters, recommendScore } from '../src/usage/feedback.ts';
+import { enoughAnswers, lessonOpinions, raters, recommendScore } from '../src/usage/feedback.ts';
 
 const rows = run('SELECT month, who, score, answers FROM feedback_scores');
 const months = [...new Set(rows.map((r) => r.month))].sort().reverse();
@@ -15,4 +15,11 @@ else {
     const inMonth = rows.filter((r) => month === 'All' || r.month === month);
     return [line(month, 'everyone', inMonth), ...raters.map((who) => [who, inMonth.filter((r) => r.who === who)]).filter(([, some]) => some.length).map(([who, some]) => line(month, `${who}s`, some))];
   }));
+}
+
+const lessons = lessonOpinions(run('SELECT lesson, who, answer, answers FROM lesson_ratings'));
+if (!lessons.length) console.log('Nobody has rated a lesson yet.');
+else {
+  console.log('Lessons: parents say if it helped their child, and teachers if they would use it in class. The lowest percent of yes comes first.');
+  console.table(lessons.map(({ lesson, who, yes, no, percent, few }) => ({ Lesson: lesson, Who: `${who}s`, 'Yes (%)': percent, Yes: yes, No: no, Note: few ? 'too few to judge' : '' })));
 }

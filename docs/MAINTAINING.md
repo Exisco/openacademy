@@ -496,7 +496,7 @@ Counting starts when the site goes online. To see the numbers, run `npx wrangler
 
 ## What parents and teachers think
 
-`/rate-mulat/` asks parents and teachers how likely they are to recommend Mulat to a friend, from 0 to 10. To see the answers, run `npm run feedback`. It shows the Net Promoter Score (NPS) for each month: the percent who gave 9 or 10, less the percent who gave 0 to 6. It goes from -100 to 100.
+After each lesson, we ask parents if it helped their child, teachers if they would use it in class, and both how likely they are to recommend Mulat to a friend, from 0 to 10. To see the answers, run `npm run feedback`. For Mulat, it shows the Net Promoter Score (NPS) for each month: the percent who gave 9 or 10, less the percent who gave 0 to 6. It goes from -100 to 100. For each lesson, it shows the percent who said yes, beside that score and never mixed into it. The lessons with the lowest percent come first, and may need work.
 
 You can also paste this into the console of the `openacademy` database in the Cloudflare dashboard:
 
@@ -506,13 +506,14 @@ SELECT month, who, SUM(answers) AS answers,
 FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
 ```
 
-- With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
-- A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- With fewer than 30 answers, one or two people move a result a lot, so the report says "too few to judge".
+- A device is asked again three months after a score, and a week after "Not now", but only once about each lesson. A child may still answer as an adult, because we don't check who someone is.
+- We ask about a lesson together with the score, so someone who gave a score isn't asked about other lessons for three months either.
 - On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
 - Scores share the day's 75,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.
 - People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
 
-The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
+The tables are `feedback_scores` and `lesson_ratings`, explained in `migrations/0008_feedback.sql` and `migrations/0009_lesson_ratings.sql`.
 
 ## Do the lessons help?
 
