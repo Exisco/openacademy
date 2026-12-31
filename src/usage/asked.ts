@@ -24,19 +24,21 @@ export function remember(reason: Reason) {
   } catch {}
 }
 
-/** The ids of the lessons, with a space between them. */
+/** The ids of the lessons, with a space between them. An id ends in ? until we know that the answer arrived. */
 const lessonsKey = 'rated-lessons';
 export function hasAnswered(lesson: string) {
   try {
-    return (localStorage.getItem(lessonsKey) ?? '').split(' ').includes(lesson);
+    const ids = (localStorage.getItem(lessonsKey) ?? '').split(' ');
+    return ids.includes(lesson) || ids.includes(`${lesson}?`);
   } catch {
     return false;
   }
 }
-/** Remembers that someone rated a lesson, or forgets it if their answer didn't arrive. */
-export function rememberAnswer(lesson: string, arrived = true) {
+/** Remembers that someone rated a lesson, or forgets it if their answer didn't arrive. An answer that arrived, such as from another tab, is never forgotten. */
+export function rememberAnswer(lesson: string, arrived?: boolean) {
   try {
-    const others = (localStorage.getItem(lessonsKey) ?? '').split(' ').filter((id) => id && id !== lesson);
-    localStorage.setItem(lessonsKey, [...others, ...(arrived ? [lesson] : [])].join(' '));
+    const ids = (localStorage.getItem(lessonsKey) ?? '').split(' ').filter((id) => id && id !== `${lesson}?`);
+    if (arrived !== false && !ids.includes(lesson)) ids.push(arrived ? lesson : `${lesson}?`);
+    localStorage.setItem(lessonsKey, ids.join(' '));
   } catch {}
 }

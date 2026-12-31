@@ -64,6 +64,7 @@ test('a lesson whose answer was counted does not ask again, but others do', asyn
   await page.getByRole('link', { name: 'Not really' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  // Until the page has handled the reply, the id ends in a question mark.
   await expect.poll(() => page.evaluate(() => localStorage.getItem('rated-lessons'))).toBe('count-to-100');
   await page.goto('/lessons/where-is-miso/');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();

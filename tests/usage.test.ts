@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasAnswered, rememberAnswer } from '../src/usage/asked';
 import { isLessonRating, isRating, lessonOpinions, monthOf, recommendScore } from '../src/usage/feedback';
 import { addUp, readCounts, resultOf } from '../src/usage/format';
 
@@ -108,6 +109,36 @@ describe('counting', () => {
     await new Promise((done) => setTimeout(done, 20));
     expect(tried.mock.calls).toEqual([[false], [false], [true]]);
   });
+  it('neither sends again nor calls lost what failed because they left the page', async () => {
+    const { sendLessonRating } = await load();
+    const tried = vi.fn();
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
+    request.mockRejectedValue(new TypeError('left'));
+    // The browser says that it failed just before they leave, or after.
+    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'yes' }, tried);
+    await new Promise((done) => setImmediate(done));
+    sendLessonRating({ lesson: 'letters', who: 'parent', answer: 'yes' }, tried);
+    page.dispatchEvent(new Event('pagehide'));
+    await new Promise((done) => setImmediate(done));
+    await vi.runAllTimersAsync();
+    const sent = request.mock.calls.length;
+    page.dispatchEvent(new Event('online'));
+    expect(request).toHaveBeenCalledTimes(sent);
+    expect(tried).not.toHaveBeenCalled();
+  });
+  it('sends again at once when the connection is back right after a failure', async () => {
+    const { sendLessonRating } = await load();
+    const tried = vi.fn();
+    vi.useFakeTimers({ toFake: ['setTimeout'] });
+    request.mockRejectedValueOnce(new TypeError('offline'));
+    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'yes' }, tried);
+    await new Promise((done) => setImmediate(done));
+    page.dispatchEvent(new Event('online'));
+    expect(request).toHaveBeenCalledTimes(2);
+    await new Promise((done) => setImmediate(done));
+    await vi.runAllTimersAsync();
+    expect(tried.mock.calls).toEqual([[true]]);
+  });
   it('sends a score with nothing else, and says if it arrived', async () => {
     const { sendRating } = await load();
     expect(await sendRating({ who: 'parent', score: 9, name: 'Ana' } as never)).toBe(true);
@@ -121,7 +152,28 @@ describe('counting', () => {
   });
   it.each([['in the preview', () => vi.stubEnv('PUBLIC_DEMO', '1')], ['while developing', () => vi.stubEnv('PROD', false)]])('sends nothing %s', async (_, set) => {
     set();
-    (await load()).countLesson('count-to-100', 'started');
+    const { countLesson, sendLessonRating } = await load();
+    const tried = vi.fn();
+    countLesson('count-to-100', 'started');
+    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'yes' }, tried);
     expect(request).not.toHaveBeenCalled();
+    expect(tried.mock.calls).toEqual([[false]]);
+  });
+});
+
+describe('lessons that someone rated', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('are forgotten if the answer was lost, but not if another one arrived', () => {
+    const saved = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => saved.get(k) ?? null, setItem: (k: string, v: string) => saved.set(k, v) });
+    rememberAnswer('numbers');
+    expect(hasAnswered('numbers')).toBe(true);
+    rememberAnswer('numbers', false);
+    expect(hasAnswered('numbers')).toBe(false);
+    rememberAnswer('numbers');
+    rememberAnswer('numbers', true);
+    rememberAnswer('numbers', false);
+    expect(hasAnswered('numbers')).toBe(true);
+    expect(saved.get('rated-lessons')).toBe('numbers');
   });
 });
