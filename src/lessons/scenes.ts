@@ -115,6 +115,7 @@ const guava = `<circle cx="0" cy="0" r="6.500" fill="#dbe06a"/>${line('M-2 6l2-2
 const childWithPole = `${child(limb('M-9-33l-7 13', SKIN, 4) + limb('M9-33l15-4', SKIN, 4), openSmile)}${limb('M12-14L38-58', '#e9cfa4', 2.5)}${line('M38-58q0-8 8-6', 2.4)}`;
 const henBody = `<path d="M-14-16c-14 0-17-14-13-24 4 4 9 6 14 6z" fill="#b8402f"/><path d="M-20-22C-20-4 18-4 20-24L20-42H7C6-30-4-30-20-28z" fill="${RED}"/><path d="M8-48c-1-6 4-8 6-3 2-5 7-3 5 3z" fill="#b8402f"/><circle cx="13" cy="-41" r="8.500" fill="${RED}"/><path d="M21-44l9 3-9 4z" fill="${YELLOW}"/>${dots([14, -43])}${line('M-10-21q9 9 17-1')}`;
 const heavyCloud = (color: string) => `<path d="M-26 0c-16 0-16-19-1-19 2-17 28-17 31-4 15-6 27 2 25 13 6 9-2 10-10 10z" fill="${color}"/>`;
+const ginger = (color: string) => `<path d="M-20-8c-6-8 2-15 8-10-1-10 11-12 12-2 5-8 16-5 13 4 9-2 11 9 3 12-5 6-30 7-36-4z" fill="${color}"/>${line('M-9-16q3 2 6 0M3-16q3 2 6 0M-10-7q4 2 8 0M4-7q4 2 8 0', 1.2)}`;
 
 /** Each one stands on 0, 0 and faces right. Names are for screen readers. */
 const cast = {
@@ -259,6 +260,13 @@ const cast = {
   'child-pole': { en: 'a child with a long pole for picking fruit', fil: 'isang batang may panungkit', art: childWithPole },
   'child-pigtails-pole': { en: 'a child with pigtails and a long pole for picking fruit', fil: 'isang batang nakapusod at may panungkit', art: `<g fill="${INK}"><circle cx="-17" cy="-47" r="6"/><circle cx="17" cy="-47" r="6"/></g>${childWithPole.replace(YELLOW, '#c79bd0')}` },
   basket: { en: 'a basket full of guavas', fil: 'isang basket na puno ng bayabas', art: `${[[-11, -21], [0, -24], [11, -21], [-5, -18], [6, -18]].map(([x, y]) => move(x, y, guava)).join('')}<path d="M-19-18h38l-5 18h-28z" fill="${BROWN}"/>${line('M-17-12h34M-15-6h30M-8-18l2 18M8-18l-2 18')}` },
+  'old-man': { en: 'an old man with gray hair and a cane', fil: 'isang matandang lalaking may uban at tungkod', art: `${grownUp('#7d6a55', '#c9d6dc', shortHair(GRAY))}<path d="M-8-61q4-4 8 0 4-4 8 0-4 4-8 1-4 3-8-1z" fill="${GRAY}" stroke-width="1.4"/>${limb('M23-44V-2', DARK_BROWN, 3)}` },
+  'woman-baby': { en: 'a woman holding a baby', fil: 'isang babaeng may kargang sanggol', art: `${womanBody}${womanHead}<path d="M-14-46C-8-54 14-48 18-38 14-30-8-32-15-39z" fill="${YELLOW}"/><circle cx="-10" cy="-45" r="7" fill="${SKIN}"/>${line('M-14-46q1.500 2 3 0M-9-46q1.500 2 3 0M-12-41q2 2 4 0', 1.2)}${limb('M9-50l9 10-20 8', SKIN, 4)}` },
+  ginger: { en: 'a piece of ginger', fil: 'isang pirasong luya', art: ginger('#d9b27c') },
+  'gold-ginger': { en: 'ginger that has turned to gold', fil: 'luyang naging ginto', art: `${ginger(YELLOW)}${line('M-28-30v-8M-32-34h8M28-32v-8M24-36h8M4-40v-8M0-44h8')}` },
+  'big-fish': { en: 'a giant fish with an open mouth', fil: 'isang dambuhalang isdang nakanganga', art: `<path d="M-44-24L-66-42l3 19-3 17z" fill="${NIGHT}"/><path d="M-12-45l10-14 14 11z" fill="${NIGHT}"/><path d="M50-40C24-56-30-52-46-24-30 2 26 6 50-8L26-22z" fill="${BLUE}"/><path d="M48-38l-4 5-3-9M46-10l-5-5-2 10" fill="#fff" stroke-width="1.4"/><circle cx="20" cy="-37" r="4.500" fill="#fff"/>${dots([21, -37])}${line('M4-34q-7 11 0 22M-24-28q4 4 8 0M-24-16q4 4 8 0')}` },
+  bones: { en: 'a few bones', fil: 'ilang buto', art: `${[[-20, 0, 0], [16, -2, -24], [-4, -14, 12]].map(([x, y, turn]) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(.62)"><path d="M-14-15c-9-8-14 3-7 6-7 4-1 13 7 6h28c8 7 14-2 7-6 7-3 2-14-7-6z" fill="#fff"/></g>`).join('')}` },
+  'pot-broken': { en: 'a clay stove that has cracked', fil: 'isang nabiyak na kalan', art: `<path d="M-22-26h44l-6 26h-32z" fill="#d6804a"/><path d="M-26-33h52v8h-52z" fill="#d6804a"/><path d="M-8-9q8-10 16 0v9H-8z" fill="${MUD}"/>${line('M2-33l-6 8 7 6-5 6', 3)}` },
 } as const;
 
 const window = `<path d="M96 20h48v44H96z" fill="#5a6f9e"/><circle cx="131" cy="34" r="7" fill="${YELLOW}" stroke="none"/>${line('M120 20v44M96 42h48')}`;

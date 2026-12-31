@@ -1,0 +1,163 @@
+minutes: 10
+materials:
+  en: Paper and crayons
+  fil: Papel at mga krayola
+about:
+  en: Meet three families that are not the same, then draw and name the people in your own.
+  fil: Kilalanin ang tatlong pamilyang magkakaiba. Pagkatapos, iguhit at pangalanan ang mga tao sa sarili mong pamilya.
+screens:
+  - kind: cover
+    scene: "day: house 26, hand-in-hand 68, heart 47 58"
+    tip:
+      en: Sit together, with paper and crayons close by. Talk about the people who love and care for your child, whoever they are. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang papel at mga krayola. Pag-usapan ang mga taong nagmamahal at nag-aalaga sa bata, sinuman sila. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "home: man 20, child-waving 50, woman-baby 80"
+    en:
+      - This is Ben and his *family*.
+      - He has a papa, a mama and a baby sister.
+    fil:
+      - Ito si Ben at ang *pamilya* niya.
+      - May papa, mama at sanggol na kapatid siya.
+    tip:
+      en: "Point to each person and say who it is. Ask: “Who is the smallest?”"
+      fil: "Ituro ang bawat isa at sabihin kung sino siya. Itanong: “Sino ang pinakamaliit?”"
+  - kind: look
+    scene: "home: old-woman 24, child 50, man 78"
+    en:
+      - This is Nina and her *family*.
+      - She lives with her tatay and her lola.
+    fil:
+      - Ito si Nina at ang *pamilya* niya.
+      - Kasama niya sa bahay ang kaniyang tatay at lola.
+    tip:
+      en: "Some children call their father Papa, and some say Tatay. Ask: “What do we say at home?”"
+      fil: "May tumatawag ng Papa, at may tumatawag ng Tatay. Itanong: “Ano ang tawag natin dito sa bahay?”"
+  - kind: look
+    scene: "home: old-man 34, child-hat 64"
+    en:
+      - This is Omar and his lolo.
+      - They are a *family* too!
+    fil:
+      - Ito si Omar at ang lolo niya.
+      - "*Pamilya* rin sila!"
+    tip:
+      en: "Say: “A family can be big or small.” Then ask: “What do you think Omar and his lolo do together?”"
+      fil: "Sabihin: “Puwedeng malaki o maliit ang pamilya.” Pagkatapos, itanong: “Ano kaya ang ginagawa nina Omar at ng lolo niya nang magkasama?”"
+  - kind: look
+    scene: "plain: woman 18, heart 50 20, plane 50 52 small, child-waving 82 flip"
+    en:
+      - Ana’s mama works far away.
+      - She is *still* in Ana’s family.
+    fil:
+      - Nagtatrabaho sa malayo ang mama ni Ana.
+      - "*Kasama pa rin* siya sa pamilya ni Ana."
+    tip:
+      en: "If someone in your family is far away, say the name together. If someone has died, you can say: “We still love them.” It is all right to feel sad."
+      fil: "Kung may kapamilya kayong nasa malayo, sabay ninyong sabihin ang pangalan niya. Kung may pumanaw na, puwedeng sabihin: “Mahal pa rin natin siya.” Ayos lang na malungkot."
+  - kind: play
+    scenes:
+      - "plain: child-clapping 50 big"
+    en:
+      - Let’s clap for our family!
+      - Say one name. Clap *one* time.
+      - Say the next name. Clap again!
+      - Who else is in our family?
+    fil:
+      - Pumalakpak tayo para sa pamilya natin!
+      - Sabihin ang isang pangalan. Pumalakpak nang *isa*.
+      - Sabihin ang susunod na pangalan. Palakpak ulit!
+      - Sino pa ang nasa pamilya natin?
+    tip:
+      en: Put the screen down. You start with your child’s name. People who live somewhere else count too, and so do the people who care for your child but are not relatives.
+      fil: Ibaba ang screen. Ikaw ang mauna, at pangalan ng bata ang sabihin. Kasama rin ang mga nakatira sa ibang lugar, pati ang mga nag-aalaga sa bata na hindi kamag-anak.
+  - kind: tap
+    ask:
+      en: Where is the baby?
+      fil: Nasaan ang sanggol?
+    right: 1
+    pictures:
+      - scene: "home: old-man 50"
+        en: This is a lolo.
+        fil: Ito ay lolo.
+      - scene: "home: woman-baby 50"
+        en: This is a mama with a baby.
+        fil: Ito ay mama na may kargang sanggol.
+  - kind: tap
+    ask:
+      en: Nina lives with her tatay and her lola. Which one is Nina’s family?
+      fil: Kasama ni Nina ang kaniyang tatay at lola. Alin ang pamilya ni Nina?
+    right: 0
+    pictures:
+      - scene: "home: old-woman 22, child 50, man 78"
+        en: A lola, a child and a tatay.
+        fil: Isang lola, isang bata at isang tatay.
+      - scene: "home: old-man 34, child-hat 66"
+        en: A lolo and a child with a hat.
+        fil: Isang lolo at isang batang may sombrero.
+  - kind: tap
+    ask:
+      en: Which family has only two people?
+      fil: Aling pamilya ang may dalawang tao lang?
+    right: 1
+    pictures:
+      - scene: "home: man 20, child 50, woman 80"
+        en: This family has three people.
+        fil: May tatlong tao sa pamilyang ito.
+      - scene: "home: woman 34, child-waving 66"
+        en: This family has two people.
+        fil: May dalawang tao sa pamilyang ito.
+  - kind: play
+    scenes:
+      - "plain: child 50 big"
+    en:
+      - Now draw *your* family!
+      - Draw one person, and then one more.
+      - Tell me who they are.
+    fil:
+      - Iguhit mo naman ang pamilya *mo*!
+      - Gumuhit ng isang tao, at isa pa.
+      - Sabihin mo kung sino sila.
+    tip:
+      en: Put the screen down. Circles with lines for arms and legs are fine. Write each name as your child says it. Let your child choose who is in the picture. Someone left out today may be there tomorrow.
+      fil: Ibaba ang screen. Ayos na ang bilog na may guhit para sa kamay at paa. Isulat ang bawat pangalan habang sinasabi ng bata. Siya ang pipili kung sino ang nasa larawan. Baka isama niya bukas ang wala ngayon.
+  - kind: say
+    scene: "home: woman 28, child 50, old-man 76"
+    en:
+      - This is Leo. Who is in his family?
+      - You tell us!
+    fil:
+      - Ito si Leo. Sino ang nasa pamilya niya?
+      - Sabihin mo nga!
+    then:
+      en: Leo has his *mama* and his *lolo*!
+      fil: Nasa pamilya ni Leo ang kaniyang *mama* at *lolo*!
+    tip:
+      en: Wait, and count to five in your head. “A woman” or “Nanay” is right too. Then ask who is in your child’s own family.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Tama rin ang “babae” o “nanay.” Pagkatapos, itanong kung sino ang nasa pamilya ng bata.
+  - kind: done
+    scene: "day: old-man 24, child-waving 50, woman-baby 76"
+    en:
+      - Families can be big or small.
+      - The people in a family care for each other.
+      - Show someone your picture!
+    fil:
+      - Puwedeng malaki o maliit ang pamilya.
+      - Nag-aalagaan ang mga tao sa pamilya.
+      - Ipakita mo sa iba ang iginuhit mo!
+signs:
+  en:
+    - Names two or more people in the family
+    - Finds the family that you describe
+    - Tells you who is in the drawing, in any language
+  fil:
+    - Nasasabi ang pangalan ng dalawa o higit pang kapamilya
+    - Nahahanap ang pamilyang inilarawan mo
+    - Nasasabi kung sino ang nasa iginuhit niya, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, look at family photos or name who sits at the table tonight. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, tumingin ng mga larawan ng pamilya, o pangalanan ang mga kasalo sa hapunan. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

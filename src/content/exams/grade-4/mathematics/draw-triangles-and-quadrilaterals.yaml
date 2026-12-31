@@ -1,0 +1,174 @@
+plan: draw-triangles-and-quadrilaterals
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sides, vertices and angles"
+    questions:
+      - ask: "How many sides does every triangle have?"
+        level: easy
+        choices: ["5", "4", "3"]
+        answer: "3"
+        why: "A triangle has 3 straight sides."
+      - ask: "How many vertices does every quadrilateral have?"
+        level: easy
+        choices: ["4", "3", "2"]
+        answer: "4"
+        why: "A quadrilateral has 4 corners, or vertices."
+      - ask: "How many angles does every triangle have?"
+        level: easy
+        choices: ["4", "2", "3"]
+        answer: "3"
+        why: "There is one angle at each of its 3 vertices."
+      - ask: "What is a **vertex**?"
+        level: easy
+        choices: ["a side of the shape", "a corner where two sides meet", "the space inside the shape"]
+        answer: "a corner where two sides meet"
+        why: "Two sides meet at a vertex."
+      - ask: |
+          ```picture
+          shapes four-sides
+          ```
+
+          What is this shape?
+        level: easy
+        choices: ["a circle", "a triangle", "a quadrilateral"]
+        answer: "a quadrilateral"
+        why: "It is closed and has 4 straight sides."
+      - ask: "Rosa makes 3 separate triangles from sticks. She uses one stick for each side. How many sticks does she need?"
+        level: hard
+        choices: ["9", "12", "6"]
+        answer: "9"
+        why: "Each triangle needs 3 sticks. 3 × 3 = 9."
+      - ask: "How many vertices do 2 triangles and 2 quadrilaterals have altogether?"
+        level: hard
+        choices: ["12", "14", "16"]
+        answer: "14"
+        why: "The triangles have 6 and the quadrilaterals have 8. 6 + 8 = 14."
+      - ask: "Ben has 11 sticks. He makes 1 triangle, and uses the rest for separate quadrilaterals. He uses one stick for each side. How many quadrilaterals can he make?"
+        level: hard
+        choices: ["2", "1", "3"]
+        answer: "2"
+        why: "11 − 3 = 8, and 8 ÷ 4 = 2."
+      - ask: |
+          ```picture
+          shapes triangle rectangle circle kite trapezoid
+          ```
+
+          How many of these shapes are quadrilaterals?
+        level: hard
+        choices: ["3", "2", "4"]
+        answer: "3"
+        why: "The rectangle, the kite and the trapezoid each have 4 straight sides."
+      - ask: "A shape has fewer vertices than a rectangle. It is closed, and all its sides are straight. What is it?"
+        level: hard
+        choices: ["a trapezoid", "a square", "a triangle"]
+        answer: "a triangle"
+        why: "A rectangle has 4 vertices. A triangle has 3. The other two have 4."
+  - name: "Draw it right"
+    questions:
+      - ask: "Which tool helps you draw a straight side with the right length?"
+        level: easy
+        choices: ["a string of beads", "a ruler", "a coin"]
+        answer: "a ruler"
+        why: "A ruler has a straight edge, and it shows centimeters."
+      - ask: "You want to check a right angle. What can you use?"
+        level: easy
+        choices: ["the edge of a round plate", "a piece of soft thread", "the corner of a sheet of paper"]
+        answer: "the corner of a sheet of paper"
+        why: "The corner of a sheet of paper is a right angle."
+      - ask: "Marco draws 3 straight lines, but two ends do not touch. What must he do to make a triangle?"
+        level: easy
+        choices: ["close the gap", "make one line curved", "add a fourth line"]
+        answer: "close the gap"
+        why: "A triangle is closed."
+      - ask: "You mark 3 dots that are not in one straight line, and join them all. What do you get?"
+        level: easy
+        choices: ["a square", "a triangle", "a rectangle"]
+        answer: "a triangle"
+        why: "Three dots joined by 3 straight lines make a triangle."
+      - ask: "You draw a square. The first side is 6 cm long. How long is each of the other sides?"
+        level: easy
+        choices: ["3 cm", "12 cm", "6 cm"]
+        answer: "6 cm"
+        why: "All 4 sides of a square are equal."
+      - ask: "Tina wants to draw a triangle. She marks 3 dots on one straight line. What happens when she joins them?"
+        level: hard
+        choices: ["She gets one straight line.", "She gets a square.", "She gets a triangle."]
+        answer: "She gets one straight line."
+        why: "The dots need to be out of line, so that there is a space inside."
+      - ask: "A rectangle is 8 cm long and 5 cm wide. You have drawn one 8 cm side and both 5 cm sides. How long is the last side?"
+        level: hard
+        choices: ["5 cm", "8 cm", "13 cm"]
+        answer: "8 cm"
+        why: "Opposite sides of a rectangle are equal."
+      - ask: "Carlo draws a line 5 cm long. At each end he draws a 5 cm line that leans to the right. He joins the open ends. Why is it **not** a square?"
+        level: hard
+        choices: ["It has no right angles.", "It has only 3 sides.", "It has no equal sides."]
+        answer: "It has no right angles."
+        why: "All its sides are 5 cm long, but a square also needs 4 right angles."
+      - ask: "Which steps make a triangle with a right angle?"
+        level: hard
+        choices: ["Draw two lines that never meet, then stop.", "Draw two lines that meet at 90°, then join their open ends.", "Draw four equal lines that meet at 90°."]
+        answer: "Draw two lines that meet at 90°, then join their open ends."
+        why: "Two sides make the right angle, and the third side closes the shape."
+      - ask: "A wire is 20 cm long. Lani bends all of it into a square. How long is each side?"
+        level: hard
+        choices: ["5 cm", "10 cm", "4 cm"]
+        answer: "5 cm"
+        why: "The 4 sides are equal. 20 ÷ 4 = 5."
+  - name: "Tell the properties"
+    questions:
+      - ask: "Which is true about **every** triangle?"
+        level: easy
+        choices: ["It has 3 equal sides.", "It is closed.", "It has a right angle."]
+        answer: "It is closed."
+        why: "Some triangles have equal sides or a right angle, but every triangle is closed."
+      - ask: "How many right angles does a square have?"
+        level: easy
+        choices: ["2", "0", "4"]
+        answer: "4"
+        why: "All 4 corners of a square are right angles."
+      - ask: "Which two sides of a rectangle are always equal?"
+        level: easy
+        choices: ["the opposite sides", "the sides that touch", "none of the sides"]
+        answer: "the opposite sides"
+        why: "The sides across from each other are equal."
+      - ask: "Which shape has no straight sides?"
+        level: easy
+        choices: ["a rectangle", "a triangle", "a circle"]
+        answer: "a circle"
+        why: "A circle is one curved line."
+      - ask: "What do we call sides that always stay the same distance apart?"
+        level: easy
+        choices: ["equal", "parallel", "closed"]
+        answer: "parallel"
+        why: "Parallel sides never meet."
+      - ask: "A closed shape has 4 straight sides. Which of these must be true?"
+        level: hard
+        choices: ["It has 4 equal sides.", "It has 4 angles.", "It has 4 right angles."]
+        answer: "It has 4 angles."
+        why: "Every quadrilateral has 4 angles. Its sides and angles can be different."
+      - ask: "You draw one diagonal in a square. Which shapes do you see?"
+        level: hard
+        choices: ["2 triangles", "2 squares", "4 triangles"]
+        answer: "2 triangles"
+        why: "The diagonal joins two opposite vertices and cuts the square into 2 triangles."
+      - ask: "Joy turns a triangle upside down and makes a copy that is two times as big. Which property stays the same?"
+        level: hard
+        choices: ["the space that it covers", "the length of the sides", "the number of sides"]
+        answer: "the number of sides"
+        why: "Turning a triangle or making it bigger never changes that it has 3 sides."
+      - ask: "Which words fit a square **and** a rectangle that is not a square?"
+        level: hard
+        choices: ["4 equal sides", "4 right angles", "only 1 pair of parallel sides"]
+        answer: "4 right angles"
+        why: "Both have 4 right angles, but only the square has 4 equal sides."
+      - ask: "Paolo says, \"All quadrilaterals have parallel sides.\" Which shape shows that he is wrong?"
+        level: hard
+        choices: ["a rectangle turned on its side", "a square with sides 2 cm long", "a shape with four sides that all lean different ways"]
+        answer: "a shape with four sides that all lean different ways"
+        why: "If no two sides keep the same distance apart, the shape still has 4 sides, so it is a quadrilateral."

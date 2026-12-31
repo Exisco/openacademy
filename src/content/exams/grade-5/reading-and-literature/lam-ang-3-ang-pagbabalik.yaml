@@ -1,0 +1,112 @@
+plan: lam-ang-3-ang-pagbabalik
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Ano ang huhulihin ni Lam-ang sa dagat?"
+        level: easy
+        choices: ["ang isdang rarang", "ang tandang", "ang mga perlas"]
+        answer: "ang isdang rarang"
+        why: "Ito ang iniatas sa kaniya ng pinuno ng bayan."
+      - ask: "Ano ang berkakan?"
+        level: easy
+        choices: ["isang dambuhalang isda", "isang uri ng bangka", "isang kanta"]
+        answer: "isang dambuhalang isda"
+        why: "Ito ang isdang lumunok kay Lam-ang."
+      - ask: "Sino ang nagsabing mabubuhay pa si Lam-ang?"
+        level: easy
+        choices: ["ang berkakan", "ang pinuno", "ang tandang"]
+        answer: "ang tandang"
+        why: "Sinabi ng tandang na tipunin ang lahat ng buto."
+      - ask: "Sino ang sumisid para hanapin ang mga buto?"
+        level: easy
+        choices: ["si Ines", "ang aso", "si Marcos"]
+        answer: "si Marcos"
+        why: "Si Marcos ang mahusay na maninisid."
+      - ask: "Ano ang ipinantakip ni Ines sa mga buto?"
+        level: easy
+        choices: ["isang banig", "ang kaniyang tapis", "mga dahon ng saging"]
+        answer: "ang kaniyang tapis"
+        why: "Tapis ang tawag sa telang ibinabalot sa baywang."
+      - ask: "Paano nalaman ni Ines ang nangyari kahit nasa bahay siya?"
+        level: hard
+        choices: ["Nakita niya ang berkakan mula sa bintana.", "Sinulatan siya ni Marcos.", "Nakita niya ang mga palatandaang sinabi ni Lam-ang."]
+        answer: "Nakita niya ang mga palatandaang sinabi ni Lam-ang."
+        why: "Sumayaw ang hagdan at nabiyak ang kalan, gaya ng sinabi ni Lam-ang."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["tumilaok ang tandang sa tabi ng mga buto, nilunok si Lam-ang, sumisid si Marcos", "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto", "sumisid si Marcos, nilunok si Lam-ang, tumilaok ang tandang sa tabi ng mga buto"]
+        answer: "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto"
+        why: "Hinanap ni Marcos ang mga buto pagkatapos malunok si Lam-ang. Saka tumilaok ang tandang."
+      - ask: "Ano kaya ang nangyari kung may kulang sa mga butong natagpuan ni Marcos?"
+        level: hard
+        choices: ["Nabuhay pa rin sana agad si Lam-ang.", "Hindi sana nabuhay muli si Lam-ang.", "Naging isda sana si Marcos."]
+        answer: "Hindi sana nabuhay muli si Lam-ang."
+        why: "Sabi ng tandang, kailangang matipon ang **lahat** ng buto."
+      - ask: "Sabi ni Lam-ang paggising, \"Napakahimbing ng tulog ko!\" Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["Hindi pa niya alam ang nangyari sa kaniya.", "Alam niyang natagpuan ni Marcos ang mga buto niya.", "Galit siya kay Ines."]
+        answer: "Hindi pa niya alam ang nangyari sa kaniya."
+        why: "Akala niya ay natulog lang siya. Nalaman niya ang totoo pagkatapos."
+      - ask: "Alin ang palatandaan na matiyaga si Marcos?"
+        level: hard
+        choices: ["Pinasalamatan siya ni Lam-ang.", "Paulit-ulit siyang sumisid.", "Malalim ang dagat."]
+        answer: "Paulit-ulit siyang sumisid."
+        why: "Hindi siya tumigil hanggang sa matagpuan ang lahat ng buto."
+  - name: "Paano nagbago ang bayani?"
+    questions:
+      - ask: "Kailan masasabing nagbago ang tauhan?"
+        level: easy
+        choices: ["kapag lumipat siya ng bahay", "kapag may bago siyang damit", "kapag iba na ang iniisip o ginagawa niya kaysa dati"]
+        answer: "kapag iba na ang iniisip o ginagawa niya kaysa dati"
+        why: "Makikita ang pagbabago sa iniisip, sinasabi at ginagawa."
+      - ask: "Ano ang akala ni Lam-ang noon?"
+        level: easy
+        choices: ["ayaw sa kaniya ng aso", "kaya niyang mag-isa ang lahat", "hindi siya marunong magsalita"]
+        answer: "kaya niyang mag-isa ang lahat"
+        why: "Sinabi niya ito kay Marcos at sa mga kaibigan niya."
+      - ask: "Ano ang sinabi ni Lam-ang kay Marcos sa dulo?"
+        level: easy
+        choices: ["\"Umalis ka na.\"", "\"Maraming salamat.\"", "\"Hindi kita kailangan.\""]
+        answer: "\"Maraming salamat.\""
+        why: "Nagpasalamat siya sa mga tumulong sa kaniya."
+      - ask: "Kanino sinabi ni Lam-ang na natatakot siya?"
+        level: easy
+        choices: ["kay Marcos", "sa pinuno", "kay Ines"]
+        answer: "kay Ines"
+        why: "Sinabi niya ito kay Ines noong gabi bago siya sumisid."
+      - ask: "Ano ang nagligtas kay Lam-ang?"
+        level: easy
+        choices: ["ang pagtutulungan ng iba", "ang kaniyang sibat", "ang kaniyang ginto"]
+        answer: "ang pagtutulungan ng iba"
+        why: "Tumulong ang tandang, ang aso, si Marcos at si Ines."
+      - ask: "Alin ang nagpapakita ng **pagbabago** ni Lam-ang, at hindi lang ng dati niyang ugali?"
+        level: hard
+        choices: ["Hinarap niya ang panganib.", "Tinupad niya ang kaniyang tungkulin.", "Inamin niyang kailangan niya ang iba."]
+        answer: "Inamin niyang kailangan niya ang iba."
+        why: "Matapang at masunurin na siya sa tungkulin noon pa. Bago ang pag-amin na kailangan niya ang tulong."
+      - ask: "Alin ang pinakamabuting buod ng pagbabago ni Lam-ang?"
+        level: hard
+        choices: ["mula sa pagiging mabait, hanggang sa pagiging sakim", "mula sa pagiging matapang, hanggang sa pagiging duwag", "mula sa pag-asa sa sariling lakas, hanggang sa pagpapahalaga sa tulong ng iba"]
+        answer: "mula sa pag-asa sa sariling lakas, hanggang sa pagpapahalaga sa tulong ng iba"
+        why: "Sinabi niya: \"Dahil sa inyo, buhay ako.\""
+      - ask: "Kung may bagong mabigat na tungkulin si Lam-ang pagkatapos ng kuwento, alin ang **pinakamalamang** na gagawin niya?"
+        level: hard
+        choices: ["Hihingi siya ng tulong sa mga kaibigan niya.", "Itatago niya ito kay Ines.", "Aalis siya nang mag-isa at walang paalam."]
+        answer: "Hihingi siya ng tulong sa mga kaibigan niya."
+        why: "Natutuhan niyang kailangan niya ang iba."
+      - ask: "Sa Bahagi 1, mag-isang hinarap ni Lam-ang ang mga mandirigma. Ano ang kaibahan ng Bahagi 3?"
+        level: hard
+        choices: ["Wala nang panganib.", "Iba ang nagligtas sa kaniya.", "Hindi na siya tumutupad ng tungkulin."]
+        answer: "Iba ang nagligtas sa kaniya."
+        why: "Sina Ines, Marcos at ang mga hayop ang nagligtas sa kaniya."
+      - ask: "Sabi ni Omar, \"Hindi pa nagbabago si Lam-ang noong gabi bago siya sumisid.\" Aling detalye ang **hindi** tugma sa sinabi ni Omar?"
+        level: hard
+        choices: ["Gabi na noon.", "Tungkulin niya ang sumisid.", "Sinabi niyang natatakot siya."]
+        answer: "Sinabi niyang natatakot siya."
+        why: "Hindi niya dating sinasabi ang takot niya. May nagsisimula nang magbago."

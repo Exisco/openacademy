@@ -1,0 +1,164 @@
+plan: burn-rust-or-rot
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Can it burn?"
+    questions:
+      - ask: "What does **combustible** mean?"
+        level: easy
+        choices: ["It can burn.", "It can stretch.", "It can melt."]
+        answer: "It can burn."
+        why: "Combustible materials can catch fire and burn."
+      - ask: "Which material is combustible?"
+        level: easy
+        choices: ["a stone", "a glass jar", "dry paper"]
+        answer: "dry paper"
+        why: "Paper burns easily. Stone and glass don't burn in an ordinary fire."
+      - ask: "What is left after paper burns?"
+        level: easy
+        choices: ["iron", "ash", "new paper"]
+        answer: "ash"
+        why: "Burning turns paper into ash, smoke and gases."
+      - ask: "Which one does **not** burn in an ordinary fire?"
+        level: easy
+        choices: ["a cotton shirt", "a clay pot", "a dry leaf"]
+        answer: "a clay pot"
+        why: "A clay pot can sit over a cooking fire without burning."
+      - ask: "Why should cloth be kept away from a stove?"
+        level: easy
+        choices: ["It can rust.", "It can get hard.", "It can burn."]
+        answer: "It can burn."
+        why: "Cloth is combustible."
+      - ask: "A family wants a safe place to put a lighted candle. Which is best?"
+        level: hard
+        choices: ["a stack of newspaper", "a wooden box with dry leaves", "a metal plate on a table"]
+        answer: "a metal plate on a table"
+        why: "Metal does not burn in a candle flame. The others are combustible."
+      - ask: "A sign on a truck says \"Combustible\". What does it tell people?"
+        level: hard
+        choices: ["Keep fire and sparks away from it.", "Keep water away from it.", "It carries only heavy things."]
+        answer: "Keep fire and sparks away from it."
+        why: "What is inside can burn."
+      - ask: "Why is \"wood can burn\" a chemical property and not a physical one?"
+        level: hard
+        choices: ["We can see that wood is brown.", "Wood changes into new materials when it burns.", "Wood feels hard."]
+        answer: "Wood changes into new materials when it burns."
+        why: "Ash and smoke are new materials. Color and hardness are physical properties."
+      - ask: "Which pair is made of only combustible materials?"
+        level: hard
+        choices: ["cardboard and cloth", "cardboard and glass", "stone and cloth"]
+        answer: "cardboard and cloth"
+        why: "Both cardboard and cloth can burn."
+      - ask: "Pots are made of metal or clay, and not of cardboard. Which chemical property explains this?"
+        level: hard
+        choices: ["Cardboard is brown.", "Cardboard can burn.", "Cardboard is light."]
+        answer: "Cardboard can burn."
+        why: "The other two are true, but they are physical properties."
+  - name: "Does it react?"
+    questions:
+      - ask: "What is the brown, crumbly material that forms on iron?"
+        level: easy
+        choices: ["ash", "rust", "soil"]
+        answer: "rust"
+        why: "Iron reacts with air and water and forms rust."
+      - ask: "What does iron need to meet to form rust?"
+        level: easy
+        choices: ["air and water", "light and paper", "sand and salt"]
+        answer: "air and water"
+        why: "Rust forms when iron meets both."
+      - ask: "Eggshell in vinegar makes bubbles. What does this show?"
+        level: easy
+        choices: ["They react with each other.", "The vinegar is boiling.", "The eggshell is burning."]
+        answer: "They react with each other."
+        why: "The bubbles are a new gas."
+      - ask: "Which one will rust if it is left in the rain?"
+        level: easy
+        choices: ["a wooden spoon", "an iron nail", "a plastic cup"]
+        answer: "an iron nail"
+        why: "Rust forms on iron."
+      - ask: "What does **react** mean here?"
+        level: easy
+        choices: ["get bigger when you pull it", "change into something new when two materials meet", "move from one place to another"]
+        answer: "change into something new when two materials meet"
+        why: "New materials form in a reaction."
+      - ask: "Two iron nails are the same. Nail A is in a dry, closed jar. Nail B is in a wet cup, open to the air. After two weeks, what do you see?"
+        level: hard
+        choices: ["Nail B has more rust.", "Nail A has more rust.", "Both turn into plastic."]
+        answer: "Nail B has more rust."
+        why: "Nail B meets both air and water."
+      - ask: "Painting an iron gate helps to stop rust. Why?"
+        level: hard
+        choices: ["Paint makes the gate lighter.", "Paint keeps air and water away from the iron.", "Paint turns iron into gold."]
+        answer: "Paint keeps air and water away from the iron."
+        why: "Without air and water, iron does not rust."
+      - ask: "A gold ring from long ago still shines, but an iron knife from the same place is brown. What does this tell you?"
+        level: hard
+        choices: ["Gold reacts much less than iron.", "Gold is heavier than iron.", "Iron was never shiny."]
+        answer: "Gold reacts much less than iron."
+        why: "Gold hardly reacts with air and water, so it stays the same."
+      - ask: "Lea drops vinegar on three things. Only the seashell makes bubbles. What can she say?"
+        level: hard
+        choices: ["The seashell reacts with vinegar.", "The seashell is combustible.", "All three things react with vinegar."]
+        answer: "The seashell reacts with vinegar."
+        why: "Only the seashell showed a sign of a new material."
+      - ask: "Which sentence tells a **chemical** property of iron?"
+        level: hard
+        choices: ["It is heavy.", "It is gray and hard.", "It reacts with air and water."]
+        answer: "It reacts with air and water."
+        why: "Reacting makes a new material. Color, hardness and weight are physical properties."
+  - name: "Does it break down?"
+    questions:
+      - ask: "What breaks down **biodegradable** materials?"
+        level: easy
+        choices: ["only people with scissors", "living things, such as fungi and worms", "only sunlight"]
+        answer: "living things, such as fungi and worms"
+        why: "*Bio* means life."
+      - ask: "Which one is biodegradable?"
+        level: easy
+        choices: ["a plastic straw", "a glass bottle", "a banana peel"]
+        answer: "a banana peel"
+        why: "Living things in soil break down the peel."
+      - ask: "Which one stays in the ground for a very long time?"
+        level: easy
+        choices: ["a dry leaf", "a plastic wrapper", "a piece of paper"]
+        answer: "a plastic wrapper"
+        why: "Most plastic is not biodegradable."
+      - ask: "What does **degradable** mean?"
+        level: easy
+        choices: ["It can be eaten by people.", "It breaks down over time.", "It never changes."]
+        answer: "It breaks down over time."
+        why: "Sunlight, heat, water or living things can break it down."
+      - ask: "Where will a leaf break down well?"
+        level: easy
+        choices: ["in moist soil", "in a dry glass jar", "on a metal shelf"]
+        answer: "in moist soil"
+        why: "Moist soil is full of living things that break down leaves."
+      - ask: "Sunlight breaks a plastic bag into tiny pieces. Why is it still **not** biodegradable?"
+        level: hard
+        choices: ["The pieces are too small to see.", "The pieces are still plastic, and living things did not break them down.", "The bag was thrown away in the morning."]
+        answer: "The pieces are still plastic, and living things did not break them down."
+        why: "Biodegradable materials are broken down by living things."
+      - ask: "After a month in moist soil, Item X has holes and is falling apart, with fungi on it. Item Y looks the same. What could they be?"
+        level: hard
+        choices: ["X is cardboard, and Y is glass.", "Both are glass.", "X is glass, and Y is cardboard."]
+        answer: "X is cardboard, and Y is glass."
+        why: "Living things break down cardboard, but not glass."
+      - ask: "Which group can all go into a compost pit?"
+        level: hard
+        choices: ["plastic, fruit peels, foil", "leaves, fruit peels, paper", "leaves, glass, paper"]
+        answer: "leaves, fruit peels, paper"
+        why: "All three are biodegradable."
+      - ask: "A shop can wrap rice in banana leaves or in plastic. Which chemical property makes the leaves better for the soil?"
+        level: hard
+        choices: ["They are green.", "They are biodegradable.", "They are smooth."]
+        answer: "They are biodegradable."
+        why: "The leaves become part of the soil. Color and smoothness are physical properties."
+      - ask: "A dry wooden stick can burn, and it can also rot in moist soil. What does this show?"
+        level: hard
+        choices: ["Burning and rotting are the same.", "Wood has only one property.", "One material can have two chemical properties."]
+        answer: "One material can have two chemical properties."
+        why: "It is both combustible and biodegradable."

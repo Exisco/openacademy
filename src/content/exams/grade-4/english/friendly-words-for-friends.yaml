@@ -1,0 +1,164 @@
+plan: friendly-words-for-friends
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find informal words"
+    questions:
+      - ask: "Which greeting is informal?"
+        level: easy
+        choices: ["Hi, Ben!", "Dear Sir:", "To the Honorable Mayor:"]
+        answer: "Hi, Ben!"
+        why: "\"Hi\" is a friendly greeting for someone you know well."
+      - ask: "Which word is a contraction?"
+        level: easy
+        choices: ["cannot", "cat", "can't"]
+        answer: "can't"
+        why: "*Can't* is the short form of *cannot*."
+      - ask: "Who usually gets an informal note?"
+        level: easy
+        choices: ["the mayor", "a judge", "your cousin"]
+        answer: "your cousin"
+        why: "Informal words fit family and friends."
+      - ask: "Which sentence sounds informal?"
+        level: easy
+        choices: ["Thanks a lot!", "We appreciate your kind assistance.", "I wish to express my gratitude."]
+        answer: "Thanks a lot!"
+        why: "It is short and friendly."
+      - ask: "Which ending fits a letter to your best friend?"
+        level: easy
+        choices: ["Very truly yours,", "Respectfully yours,", "See you soon!"]
+        answer: "See you soon!"
+        why: "\"See you soon!\" sounds like a friend."
+      - ask: "\"Dear Kim, I'll bring the ball. Don't be late!\" How many contractions are there?"
+        level: hard
+        choices: ["1", "3", "2"]
+        answer: "2"
+        why: "*I'll* and *Don't* are contractions."
+      - ask: "Which is the best informal way to say \"I am unable to attend\"?"
+        level: hard
+        choices: ["I can't come.", "My attendance is not possible.", "I shall not be present."]
+        answer: "I can't come."
+        why: "It is short and has a contraction."
+      - ask: "One sentence does **not** fit this note to a friend: \"Hey, Tina! Our team won! We request the honor of your presence. Let's eat ice cream!\" Which one?"
+        level: hard
+        choices: ["We request the honor of your presence.", "Our team won!", "Let's eat ice cream!"]
+        answer: "We request the honor of your presence."
+        why: "It sounds like an invitation from an office. The others are friendly."
+      - ask: "Rewrite for your sister: \"Kindly return my pencil.\" Which is informal **and** polite?"
+        level: hard
+        choices: ["Give it back now!", "Hi, Ate! Can I have my pencil back, please?", "You are hereby asked to return the pencil."]
+        answer: "Hi, Ate! Can I have my pencil back, please?"
+        why: "It is friendly, and it says please. The second one is rude."
+      - ask: "Which note is informal from beginning to end?"
+        level: hard
+        choices: ["Hi, Leo! I respectfully await your reply.", "Dear Mr. Cruz, Wanna play? Yours truly, Leo", "Hi, Leo! Want to play later? Bye!"]
+        answer: "Hi, Leo! Want to play later? Bye!"
+        why: "The other two mix formal and informal words."
+  - name: "Tone and mood"
+    questions:
+      - ask: "What is **tone**?"
+        level: easy
+        choices: ["the title of a story", "the number of words", "how the writer or speaker sounds"]
+        answer: "how the writer or speaker sounds"
+        why: "Tone comes from the writer or speaker."
+      - ask: "What is **mood**?"
+        level: easy
+        choices: ["who wrote the letter", "how the reader or listener feels", "how long a letter is"]
+        answer: "how the reader or listener feels"
+        why: "Mood is the feeling that the reader gets."
+      - ask: "\"Yay! We're going to the beach!\" What is the tone?"
+        level: easy
+        choices: ["sad", "angry", "excited"]
+        answer: "excited"
+        why: "*Yay* and the exclamation points show excitement."
+      - ask: "\"I'm so sorry I broke your cup.\" What is the tone?"
+        level: easy
+        choices: ["sorry", "proud", "playful"]
+        answer: "sorry"
+        why: "The speaker feels bad about what happened."
+      - ask: "\"Stop that right now! I told you not to touch it!\" What is the tone?"
+        level: easy
+        choices: ["angry", "sleepy", "thankful"]
+        answer: "angry"
+        why: "The short, sharp words sound angry."
+      - ask: "\"The wind howled. The lights went out. Something scratched at the door.\" What is the mood?"
+        level: hard
+        choices: ["funny", "peaceful", "scary"]
+        answer: "scary"
+        why: "*Howled*, the dark and the scratching make the reader afraid."
+      - ask: "Two friends write about the same storm. Ana: \"Wow, the thunder was so loud and cool!\" Rey: \"I hid under the blanket all night.\" How is Rey's tone different?"
+        level: hard
+        choices: ["Rey sounds excited, and Ana sounds scared.", "Rey sounds scared, and Ana sounds excited.", "Both sound bored."]
+        answer: "Rey sounds scared, and Ana sounds excited."
+        why: "*Hid* shows fear. *Wow* and *cool* show excitement."
+      - ask: "Which change makes \"The room was quiet\" feel **lonely**?"
+        level: hard
+        choices: ["The room was quiet, and nobody came all day.", "The room was quiet, and the baby slept sweetly.", "The room was quiet while we hid for the surprise party."]
+        answer: "The room was quiet, and nobody came all day."
+        why: "*Nobody came* gives a lonely feeling. The others feel peaceful and excited."
+      - ask: "Jo writes a playful note: \"Hurry up, slowpoke! Ha ha!\" Her friend feels hurt. What happened?"
+        level: hard
+        choices: ["The note had no tone.", "The tone and the mood were both happy.", "The tone was playful, but the mood was not happy."]
+        answer: "The tone was playful, but the mood was not happy."
+        why: "The writer and the reader can feel different things. Jo can say sorry and choose kinder words."
+      - ask: "Which sentence has a gentle tone?"
+        level: hard
+        choices: ["It's okay. Take your time.", "Hurry! What's wrong with you?", "I told you so!"]
+        answer: "It's okay. Take your time."
+        why: "The words are calm and kind."
+  - name: "Fit your purpose and audience"
+    questions:
+      - ask: "Your purpose is to invite a friend. Which one fits?"
+        level: easy
+        choices: ["Can you come to my house on Sunday?", "I'm sorry I was late.", "Thanks for the mango!"]
+        answer: "Can you come to my house on Sunday?"
+        why: "It asks the friend to come."
+      - ask: "Your purpose is to thank your aunt. Which one fits?"
+        level: easy
+        choices: ["Watch out, Tita!", "Thanks for the new bag, Tita!", "Where are you going, Tita?"]
+        answer: "Thanks for the new bag, Tita!"
+        why: "It tells her that you are thankful."
+      - ask: "Your friend is sad. Which tone fits?"
+        level: easy
+        choices: ["bossy", "teasing", "gentle"]
+        answer: "gentle"
+        why: "A gentle tone can comfort a sad friend."
+      - ask: "Your baby brother took his first steps. Which one fits?"
+        level: easy
+        choices: ["Wow! You did it!", "I am sorry for your loss.", "Please line up quietly."]
+        answer: "Wow! You did it!"
+        why: "It is a happy moment, so the words are happy."
+      - ask: "You write to the principal for the first time. Which words fit best?"
+        level: easy
+        choices: ["teasing words", "words with \"Hey!\"", "formal words"]
+        answer: "formal words"
+        why: "You don't know the principal well, and it is about school."
+      - ask: "You want to say sorry to your brother for shouting. Which one fits your purpose and audience?"
+        level: hard
+        choices: ["I hereby offer an official apology to my brother.", "Sorry, but it's your fault, Kuya!", "I'm sorry I shouted, Kuya. I was tired, but that wasn't fair to you."]
+        answer: "I'm sorry I shouted, Kuya. I was tired, but that wasn't fair to you."
+        why: "It is informal, honest and kind. The second one blames him, and the third one is too formal."
+      - ask: "Your classmate's grandmother has died. Which informal note fits?"
+        level: hard
+        choices: ["I'm so sorry about your Lola. I'm here for you.", "What's up? Did you do the homework?", "Hey! Cheer up! Let's party!"]
+        answer: "I'm so sorry about your Lola. I'm here for you."
+        why: "The context is sad, so the tone must be gentle."
+      - ask: "You need the same thing from two people: help with a heavy box. How should your words change?"
+        level: hard
+        choices: ["Formal words for my cousin, and \"Hey, you!\" for the visiting mayor", "Friendly words for my cousin, and formal words for the visiting mayor", "No words at all for both"]
+        answer: "Friendly words for my cousin, and formal words for the visiting mayor"
+        why: "The purpose is the same, but the audience is different."
+      - ask: "Dan writes to his best friend: \"Your presence at basketball is requested at 4:00.\" The friend thinks that he is angry. What should Dan change?"
+        level: hard
+        choices: ["He should take out the time.", "He should add more long words.", "He should use friendly, everyday words."]
+        answer: "He should use friendly, everyday words."
+        why: "Formal words can sound cold to a close friend."
+      - ask: "You text your team, \"Practice is canceled because of the flood. Stay home and keep safe, everyone!\" Why does this tone fit?"
+        level: hard
+        choices: ["It is angry, and it scares them.", "It is friendly, and it shows care in a serious moment.", "It is funny, and it makes them laugh."]
+        answer: "It is friendly, and it shows care in a serious moment."
+        why: "The context is a flood, so the words are caring and clear."

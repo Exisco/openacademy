@@ -807,6 +807,52 @@ const solvers: Record<string, Solver> = {
     // n[2] is the number of days, where the question gives one.
     return /The feed is \d+%/.test(ask) ? `${(n[0] * n[1] * (n[2] ?? 1)) / 100} kg` : undefined;
   },
+  'solve-time-problems': (ask, choices) => {
+    const day = 24 * 60;
+    const time = readTime(ask);
+    if (!time) return undefined;
+    // How long something lasts, added up when there are two parts.
+    const lasts = [...ask.matchAll(/(\d+) (hour|minute)s?/g)].reduce((all, m) => all + Number(m[1]) * (m[2] === 'hour' ? 60 : 1), 0);
+    if (/How long/.test(ask)) {
+      const end = readTime(ask.slice(ask.search(/ to | ends | arrives /)))!;
+      const long = (end.minutes - time.minutes + day) % day;
+      const part = (n: number, unit: string) => (n ? `${n} ${unit}${n === 1 ? '' : 's'}` : '');
+      return pick(choices, (c) => c === ([part(Math.floor(long / 60), 'hour'), part(long % 60, 'minute')].filter(Boolean).join(' and ')) || c === `${long} minutes`);
+    }
+    const goesBack = /When (does it start|must she leave|must it go|did it leave)|latest time/.test(ask);
+    const wanted = (time.minutes + (goesBack ? -lasts : lasts) + day) % day;
+    const twelve = /12-hour clock/.test(ask) || (time.twelve && !/24-hour clock/.test(ask));
+    return pick(choices, (c) => readTime(c)?.minutes === wanted && Number(/:(\d\d)/.exec(c)![1]) < 60 && readTime(c)!.twelve === twelve);
+  },
+  'draw-triangles-and-quadrilaterals': (ask) => {
+    const n = wholeNumbers(ask);
+    const [kind, ...shapes] = picture(ask);
+    if (kind === 'shapes' && /How many of these/.test(ask)) return shapes.filter((s) => !['triangle', 'circle'].includes(kindOf(s))).length;
+    if (/^Rosa makes/.test(ask)) return n[0] * 3;
+    if (/vertices do \d+ triangles and/.test(ask)) return n[0] * 3 + n[1] * 4;
+    if (/sticks. He makes 1 triangle/.test(ask)) return (n[0] - 3) / 4;
+    if (/into a square. How long/.test(ask)) return `${n[0] / 4} cm`;
+    return /How many (sides|vertices|angles) does every (triangle|quadrilateral)/.test(ask) ? (/triangle/.test(ask) ? 3 : 4) : undefined;
+  },
+  'bigkasin-ang-mga-pantig': (ask, choices) => {
+    const kindOfSyllable = (syllable: string) => syllable.toLowerCase().replace(/ng/g, 'n').replace(/./g, (l) => ('aeiou'.includes(l) ? 'P' : 'K'));
+    const vowels = (part: string) => part.match(/[aeiou]/g)?.length ?? 0;
+    const words = boldWords(ask);
+    if (/^Anong uri ang pantig/.test(ask)) return kindOfSyllable(words[0]);
+    if (/^Pagdugtungin/.test(ask)) return pick(choices, (c) => c.toLowerCase() === words.join(''));
+    // Each syllable has one vowel, and a consonant before a vowel goes with that vowel.
+    if (/tamang hati/.test(ask))
+      return pick(choices, (c) => c.replaceAll('-', '') === words[0] && c.split('-').every((part, i) => vowels(part) === 1 && /^[^aeiou]?[aeiou]/.test(part) && (i === 0 || !/^[aeiou]/.test(part))));
+    const gap = /(\S+)-___-(\S+)/.exec(ask);
+    return gap ? pick(choices, (c) => gap[1].replaceAll('-', '') + c + gap[2].replace('?', '') === words[0]) : undefined;
+  },
+  'harvest-fish-safely': (ask) => {
+    const n = wholeNumbers(ask);
+    if (/One fourth of them/.test(ask)) return n[0] - n[0] / 4;
+    if (/How much ice is needed/.test(ask)) return `${n[0] * n[1]} kg`;
+    if (/How much more ice/.test(ask)) return `${n[0] * n[2] - n[1]} kg`;
+    return /How many kilograms should they catch/.test(ask) ? `${n[0] + n[1]} kg` : undefined;
+  },
 };
 
 export function workOut(plan: string, ask: string, choices: string[]): string | undefined {

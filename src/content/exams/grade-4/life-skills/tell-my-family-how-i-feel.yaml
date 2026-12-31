@@ -1,0 +1,112 @@
+plan: tell-my-family-how-i-feel
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Tell the truth kindly"
+    questions:
+      - ask: "What does it mean to be honest about your feelings?"
+        level: easy
+        choices: ["to shout when you are angry", "to say what you really feel", "to say \"I'm fine\" every time"]
+        answer: "to say what you really feel"
+        why: "Honest words match what you really feel."
+      - ask: "Which sentence tells a feeling?"
+        level: easy
+        choices: ["It is Monday.", "I feel sad.", "The door is blue."]
+        answer: "I feel sad."
+        why: "Sad is a feeling."
+      - ask: "You feel very angry. What is a good first step?"
+        level: easy
+        choices: ["slam the door", "call someone a name", "take a slow breath"]
+        answer: "take a slow breath"
+        why: "A slow breath helps you choose kind words."
+      - ask: "Someone else is telling you how they feel. What should you do?"
+        level: easy
+        choices: ["listen", "walk away", "laugh"]
+        answer: "listen"
+        why: "Listening shows respect."
+      - ask: "Which one is honest **and** kind?"
+        level: easy
+        choices: ["You are so careless!", "I feel upset, because my toy broke.", "Nothing is wrong. Go away!"]
+        answer: "I feel upset, because my toy broke."
+        why: "It tells the real feeling and blames nobody."
+      - ask: "Lito's sister ate his snack. He says, \"It's okay,\" but he cries in his room. What could help them most?"
+        level: hard
+        choices: ["He stops talking to her for a week.", "He eats her snack in secret.", "He tells her, \"I felt sad, because I was saving that snack.\""]
+        answer: "He tells her, \"I felt sad, because I was saving that snack.\""
+        why: "Now she knows how he feels, and they can fix it."
+      - ask: "Which sentence has a feeling, a reason **and** a request?"
+        level: hard
+        choices: ["Can you stay near me? The pool is big.", "I feel nervous, because it's my first swim. Can you stay near me?", "I feel nervous. Swimming is hard."]
+        answer: "I feel nervous, because it's my first swim. Can you stay near me?"
+        why: "It names the feeling, says why, and asks for something."
+      - ask: "Nina does not like the dress that Tita gave her. Tita asks, \"Do you like it?\" Which answer is honest and kind?"
+        level: hard
+        choices: ["I love it! It's my favorite!", "It's ugly.", "Thank you for thinking of me, Tita. I like softer cloth more."]
+        answer: "Thank you for thinking of me, Tita. I like softer cloth more."
+        why: "It thanks Tita and still tells the truth."
+      - ask: "Papa is driving in heavy rain. Mia wants to say that she is upset with him. What is the best plan?"
+        level: hard
+        choices: ["wait until they are home, then tell him", "never tell him", "shout it now so that he hears"]
+        answer: "wait until they are home, then tell him"
+        why: "He needs to watch the road. She can still tell him later."
+      - ask: "Ben broke a plate. He says, \"I feel scared to tell you this. I broke the plate by accident.\" What makes this brave and honest?"
+        level: hard
+        choices: ["He waits for his sister to be blamed.", "He hides the pieces.", "He tells the truth, even though he is scared."]
+        answer: "He tells the truth, even though he is scared."
+        why: "Honesty can be hard. He tells both the truth and his feeling."
+  - name: "My part in the family"
+    questions:
+      - ask: "Which habit treats your family well?"
+        level: easy
+        choices: ["shouting for food", "hiding a mistake", "saying thank you"]
+        answer: "saying thank you"
+        why: "Thanking people shows respect."
+      - ask: "Whose duty is it to treat others well at home?"
+        level: easy
+        choices: ["only the oldest child's", "everyone's", "only the visitors'"]
+        answer: "everyone's"
+        why: "Each person does a part that fits their age."
+      - ask: "You were rude to your brother. What should you say?"
+        level: easy
+        choices: ["It's your fault.", "I'm sorry.", "I don't care."]
+        answer: "I'm sorry."
+        why: "Saying sorry helps to repair the hurt."
+      - ask: "What happens when family members tell each other the truth?"
+        level: easy
+        choices: ["They trust each other more.", "They never talk again.", "They forget their names."]
+        answer: "They trust each other more."
+        why: "Honesty builds trust."
+      - ask: "Lola is folding clothes alone. How can you treat her well?"
+        level: easy
+        choices: ["tell her to hurry", "make a mess on the clothes", "help her fold"]
+        answer: "help her fold"
+        why: "Helping without waiting to be told is a good habit."
+      - ask: "Rey says, \"I'm only a child. How I act doesn't matter at home.\" Which answer is best?"
+        level: hard
+        choices: ["You should do all the work alone.", "Your kind words and your help touch everyone.", "You are right. Only adults matter."]
+        answer: "Your kind words and your help touch everyone."
+        why: "Children have a part too, but not every part."
+      - ask: "Ate washes the dishes every night, and she is tired. The others say nothing. What is the fairest plan?"
+        level: hard
+        choices: ["Everyone takes a turn.", "Nobody washes the dishes anymore.", "Ate does it faster."]
+        answer: "Everyone takes a turn."
+        why: "Sharing the work keeps the family happy and strong."
+      - ask: "Kim promised to feed the dog, but forgot. Mama asks about it. What builds the most trust?"
+        level: hard
+        choices: ["\"I forgot, Mama. I'll feed him now.\"", "\"I fed him already.\"", "\"It was Jun's job.\""]
+        answer: "\"I forgot, Mama. I'll feed him now.\""
+        why: "Kim tells the truth and fixes it."
+      - ask: "An older person tells Ana, \"Keep this secret, or you'll be in trouble.\" It makes her feel scared. What should she do?"
+        level: hard
+        choices: ["think that it is her fault", "keep the secret forever", "tell an adult she trusts right away"]
+        answer: "tell an adult she trusts right away"
+        why: "A secret that feels wrong or scary should be told. It is not her fault."
+      - ask: "Two brothers fight over the electric fan. Which action keeps the peace **and** is honest?"
+        level: hard
+        choices: ["taking the fan and locking the door", "\"I feel hot too. Can we both sit in front of it?\"", "\"I don't need it,\" while he stays angry"]
+        answer: "\"I feel hot too. Can we both sit in front of it?\""
+        why: "He tells his real feeling and finds a fair way for both."

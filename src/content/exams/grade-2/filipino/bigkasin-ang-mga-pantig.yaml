@@ -1,0 +1,112 @@
+plan: bigkasin-ang-mga-pantig
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "P, PK o KP?"
+    questions:
+      - ask: "Anong uri ang pantig na **bo**?"
+        level: easy
+        choices: ["P", "PK", "KP"]
+        answer: "KP"
+        why: "Una ang katinig na b, saka ang patinig na o."
+      - ask: "Anong uri ang pantig na **u**?"
+        level: easy
+        choices: ["KP", "P", "PK"]
+        answer: "P"
+        why: "Patinig lang ang laman nito."
+      - ask: "Anong uri ang pantig na **al**?"
+        level: easy
+        choices: ["PK", "KP", "P"]
+        answer: "PK"
+        why: "Una ang patinig na a, saka ang katinig na l."
+      - ask: "Anong uri ang pantig na **te**?"
+        level: easy
+        choices: ["KP", "PK", "P"]
+        answer: "KP"
+        why: "Una ang katinig na t, saka ang patinig na e."
+      - ask: "Anong uri ang pantig na **un**?"
+        level: easy
+        choices: ["KP", "P", "PK"]
+        answer: "PK"
+        why: "Una ang patinig na u, saka ang katinig na n."
+      - ask: "Anong uri ang **unang** pantig ng **estero**?"
+        level: hard
+        choices: ["PK", "P", "KP"]
+        answer: "PK"
+        why: "Es ang unang pantig: patinig na e, saka katinig na s."
+      - ask: "Anong uri ang **huling** pantig ng **empanada**?"
+        level: hard
+        choices: ["PK", "KP", "P"]
+        answer: "KP"
+        why: "Da ang huling pantig: katinig na d, saka patinig na a."
+      - ask: "Anong uri ang **unang** pantig ng **apo**?"
+        level: hard
+        choices: ["KP", "PK", "P"]
+        answer: "P"
+        why: "A-po ang hati. Patinig lang ang unang pantig."
+      - ask: "Aling salita ang nagsisimula sa pantig na **PK**?"
+        level: hard
+        choices: ["usa", "umpisa", "baka"]
+        answer: "umpisa"
+        why: "Um-pi-sa ang hati. Patinig, saka katinig ang um."
+      - ask: "Aling salita ang may **dalawang** pantig na **KP**?"
+        level: hard
+        choices: ["pera", "ate", "alpa"]
+        answer: "pera"
+        why: "Pe-ra ang hati. Parehong katinig, saka patinig."
+  - name: "Buuin ang salita"
+    questions:
+      - ask: "Pagdugtungin: **pu**, **so**. Anong salita ito?"
+        level: easy
+        choices: ["sopu", "pusa", "puso"]
+        answer: "puso"
+        why: "Pu at so ang bumubuo sa puso."
+      - ask: "Pagdugtungin: **o**, **so**. Anong salita ito?"
+        level: easy
+        choices: ["oks", "aso", "oso"]
+        answer: "oso"
+        why: "O at so ang bumubuo sa oso."
+      - ask: "Pagdugtungin: **i**, **sa**. Anong salita ito?"
+        level: easy
+        choices: ["sai", "isa", "isda"]
+        answer: "isa"
+        why: "I at sa ang bumubuo sa isa."
+      - ask: "Pagdugtungin: **tu**, **bo**. Anong salita ito?"
+        level: easy
+        choices: ["tubig", "tubo", "buto"]
+        answer: "tubo"
+        why: "Tu ang nauuna, saka bo."
+      - ask: "Pagdugtungin: **di**, **la**. Anong salita ito?"
+        level: easy
+        choices: ["dila", "ladi", "dala"]
+        answer: "dila"
+        why: "Di at la ang bumubuo sa dila."
+      - ask: "Alin ang tamang hati ng **umpisa**?"
+        level: hard
+        choices: ["u-mpi-sa", "ump-isa", "um-pi-sa"]
+        answer: "um-pi-sa"
+        why: "Um, pi at sa ang mga pantig."
+      - ask: "Alin ang tamang hati ng **ale**?"
+        level: hard
+        choices: ["a-le", "ale", "al-e"]
+        answer: "a-le"
+        why: "Nasa simula ng ikalawang pantig ang l."
+      - ask: "Alin ang tamang hati ng **espada**?"
+        level: hard
+        choices: ["es-pa-da", "esp-a-da", "e-spa-da"]
+        answer: "es-pa-da"
+        why: "Es, pa at da ang mga pantig."
+      - ask: "Pagdugtungin: **e**, **ne**, **ro**. Anong salita ito?"
+        level: hard
+        choices: ["reno", "Enero", "estero"]
+        answer: "Enero"
+        why: "E, ne at ro ang bumubuo sa Enero."
+      - ask: "Ano ang nawawalang pantig sa **ampalaya**? am-pa-___-ya"
+        level: hard
+        choices: ["la", "al", "pa"]
+        answer: "la"
+        why: "Am, pa, la at ya ang bumubuo sa ampalaya."
