@@ -55,6 +55,7 @@ const words = say({
   import { hasAnswered, isWaiting, remember, rememberAnswer } from '../usage/asked';
   import { sendLessonRating } from '../usage/count';
   import type { LessonRating } from '../usage/feedback';
+  import { addQuestions } from '../usage/questions';
   let answered = false;
   let questions: Promise<void> | undefined;
   const card = document.querySelector<HTMLElement>('[data-ask-to-rate]');
@@ -78,11 +79,10 @@ const words = say({
       putAway();
     });
     for (const link of card.querySelectorAll('a')) link.addEventListener('click', async (event) => {
-      // Only their first answer counts, so that closing the window and pressing again adds nothing, also on another day.
+      // Only their first answer counts, so that closing the window and pressing again adds nothing. Once it's counted, that also holds on another day.
       const { who, answer } = link.dataset as unknown as LessonRating;
-      if (!answered && !hasAnswered(lesson)) sendLessonRating({ lesson, who, answer });
+      if (!answered && !hasAnswered(lesson)) sendLessonRating({ lesson, who, answer }, () => rememberAnswer(lesson));
       answered = true;
-      rememberAnswer(lesson);
       // The link's own page still opens in a new tab, or where a browser has no such windows.
       if (event.ctrlKey || event.metaKey || event.shiftKey || !rateWindow.showModal) return;
       event.preventDefault();
@@ -92,7 +92,7 @@ const words = say({
       failed.hidden = true;
       loading.hidden = false;
       try {
-        await (questions ??= import('../usage/questions').then(({ addQuestions }) => addQuestions(rateWindow.querySelector('.rate-body')!, link.href)));
+        await (questions ??= addQuestions(rateWindow.querySelector('.rate-body')!, link.href));
         rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${who}"]`)!.checked = true;
       } catch {
         // They stay in the lesson, where an answer made without a connection waits to be sent.

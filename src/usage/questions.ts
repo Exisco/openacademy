@@ -1,4 +1,5 @@
-/** Takes the questions from /rate-mulat/ into the window over a lesson, the first time someone answers. Neither they nor this script weigh on a lesson that nobody rates. */
+/** Takes the questions and their script from /rate-mulat/ into the window over a lesson, the first time someone answers. Neither weighs on a lesson that nobody rates. */
+let tries = 0;
 export async function addQuestions(body: HTMLElement, address: string) {
   // An old browser has no time limit to give, and must still ask.
   const reply = await fetch(address, { signal: AbortSignal.timeout?.(20_000) });
@@ -12,9 +13,12 @@ export async function addQuestions(body: HTMLElement, address: string) {
   document.head.append(...[...page.querySelectorAll(styles)].filter((sheet) => !loaded.has(nameOf(sheet))));
   page.querySelector<HTMLAnchorElement>('#rate-form a')!.target = '_blank';
   const parts = [page.querySelector('#rate-form')!, page.querySelector('#rate-thanks')!];
+  const script = new URL(page.querySelector('#rate-thanks ~ script')!.getAttribute('src')!, reply.url);
+  // Chrome may remember a script that failed until the page is reloaded, so each new try has its own address.
+  if (tries++) script.searchParams.set('try', String(tries));
   body.append(...parts);
   try {
-    await import('./rate');
+    await import(/* @vite-ignore */ script.href);
   } catch (error) {
     // The next try brings them again.
     for (const part of parts) part.remove();

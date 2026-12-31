@@ -49,11 +49,21 @@ test('a parent can send a score, and is then left alone for three months', async
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
 });
 
-test('a lesson that got an answer does not ask again, but others do', async ({ page }) => {
+test('a lesson whose answer was counted does not ask again, but others do', async ({ page }) => {
+  let status = 500;
+  await page.route('**/api/lesson-ratings', (route) => route.fulfill({ status }));
   await page.goto('/lessons/count-to-100/');
+  const refused = page.waitForResponse('**/api/lesson-ratings');
+  await page.getByRole('link', { name: 'Not really' }).click();
+  await refused;
+  // The answer was lost, so they can give it again.
+  await page.goto('/lessons/count-to-100/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  status = 201;
   await page.getByRole('link', { name: 'Not really' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('rated-lessons'))).toBe('count-to-100');
   await page.goto('/lessons/where-is-miso/');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
   await page.goto('/lessons/count-to-100/');
@@ -112,10 +122,11 @@ test('the page for rating starts empty again, and asks only happy people to shar
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeHidden();
 });
 
-test('without the questions, the window says so, stays over the lesson and can try again', async ({ page }) => {
+// Once the lesson is open, the only script still to come is the one of the questions.
+for (const [missing, address] of [['questions', '**/rate-mulat/'], ['script of the questions', '**/assets/*.js*']]) test(`without the ${missing}, the window says so, stays over the lesson and can try again`, async ({ page }) => {
   await page.goto('/lessons/count-to-100/');
   let first = true;
-  await page.route('**/rate-mulat/', (route) => {
+  await page.route(address, (route) => {
     const fails = first;
     first = false;
     return fails ? route.abort() : route.continue();
