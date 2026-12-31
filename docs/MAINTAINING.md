@@ -415,7 +415,7 @@ The voice is Kokoro, the free one that reads the Kindergarten lessons.
 1. In Cloudflare, open the Worker `openacademy`, then **Settings > Build > Build variables and secrets**. Add `ELEVENLABS_ENABLED` with the value `true`, and save.
 2. Under **Deployments > View build history**, open the **...** menu beside main's newest build, and choose **Retry build**. The pages are made ahead of time, so nothing changes before that. A retried build [uses the settings of that moment](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
-The credit on each game's page follows the voice. Any other value, or none, means off, and pull requests always have the free voice. A game with a line that ElevenLabs has not said keeps the free voice too, until it has said them all. The command above can't record with ElevenLabs.
+The credit on each game's page follows the voice, and the foot of every page names the ElevenLabs recordings only while it is on. Any other value, or none, means off, and pull requests always have the free voice. A game with a line that ElevenLabs has not said keeps the free voice too, until it has said them all. The command above can't record with ElevenLabs.
 
 Cloudflare's setting doesn't reach a computer, so [putting the site online from one](#put-the-site-online) needs `ELEVENLABS_ENABLED=true npm run deploy`. When you turn the voice off, a game that is open at that moment may be silent until its page is loaded again.
 
