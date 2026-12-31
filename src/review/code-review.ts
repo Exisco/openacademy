@@ -22,7 +22,7 @@ export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonW
 const personRules: [reason: string, path: RegExp][] = [
   ['Logins, permissions or what we keep about people', /^(src\/(api|teachers|usage|contributors|newsletter)\/|src\/review\/(reviewers\.yaml|approvals\.ts|corrections\.ts)$|src\/submit\/issue\.ts$|src\/exams\/device-memory\.ts$|src\/pages\/teachers\.astro$|scripts\/(accounts|admin|approvals|feedback|reviews|submissions|results|writers|newsletter)\.mjs$|tests\/(newsletter|site\/(teachers|count|new-lessons))\.test\.ts$)/],
   ['The database', /^(migrations\/|scripts\/(database|test-undo)\.mjs$)/],
-  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|public\/_|\.env|\.npmrc$|scripts\/(record|game)-voice\.mjs$)/],
+  ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|public\/[_.]|\.env|\.npmrc$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
   ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count|rate-mulat)\.astro$|src\/components\/(SiteFooter|PrivacyRecord)\.astro$|src\/config\/contact\.ts$|src\/pages\/new-lessons\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$)/],
   ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|check-lessons-apart|check-outside|claude|container|github|quiet)\.mjs$|src\/review\/(code-review|ai-check|outside)\.ts$|tests\/(code-review|ai-check|outside)\.test\.ts$)/],
@@ -56,7 +56,6 @@ export const readNumstat = (out: string): Changed[] => out.split('\0').filter(Bo
 const otherWorkflows: [name: string, path: RegExp][] = [
   ['AI lesson check', /^src\/content\/(lessons|exams|kindergarten)\//],
   ['Lesson video', /^scripts\/(full|short|thumbnail)\//],
-  ['Game voice', /^(src\/content\/games\/|src\/games\/(voice|format)\.ts$|scripts\/(game|record)-voice\.mjs$)/],
 ];
 export const notStarted = (paths: string[]) => otherWorkflows.filter(([, rule]) => paths.some((path) => rule.test(path))).map(([name]) => name);
 

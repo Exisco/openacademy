@@ -7,7 +7,10 @@ let server: Awaited<ReturnType<typeof unstable_startWorker>>;
 let site: URL;
 /** Stands in for a video of our own, because the site may have none: 5,000 bytes that tell where they are. */
 const video = 'dist/videos/test-only.mp4';
+/** Finder on a Mac leaves such a file. */
+const finder = 'dist/voice/.DS_Store';
 beforeAll(async () => {
+  writeFileSync(finder, 'test');
   mkdirSync('dist/videos', { recursive: true });
   writeFileSync(video, Uint8Array.from({ length: 5000 }, (_, at) => at % 251));
   server = await unstable_startWorker({ config: 'wrangler.jsonc', dev: { server: { port: 0 }, inspector: false, logLevel: 'error' } });
@@ -15,6 +18,7 @@ beforeAll(async () => {
 }, 30_000);
 afterAll(async () => {
   rmSync(video, { force: true });
+  rmSync(finder, { force: true });
   await server?.dispose();
 });
 
@@ -47,6 +51,10 @@ it.each(['/no-such-page/', '/no-such-page', '/lessons/no-such-lesson/'])('%s say
   const answer = await get(address);
   expect(answer.status).toBe(404);
   expect(await answer.text()).toContain("Let's find your lesson");
+});
+
+it('leaves out the files of Finder', async () => {
+  expect((await get('/voice/.DS_Store')).status).toBe(404);
 });
 
 it('keeps styles, scripts and fonts on the device, but asks for a fresh page each time', async () => {
