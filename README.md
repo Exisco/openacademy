@@ -422,7 +422,6 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
 - **Sounds and music of the games**, in `src/games/sounds/`, made with other people's recordings and instruments: [the README there](src/games/sounds/README.md) says where each is from, and its licence.
-- **The voice of the games**, in `public/voice/games/`: made with ElevenLabs, whose [terms](https://elevenlabs.io/terms-of-use) say how it may be used.
 - **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.

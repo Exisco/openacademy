@@ -98,7 +98,7 @@ it('takes ages from 5 to 12, the youngest first', () => {
 it('has a recording for every line, said for its age, and no others', () => {
   const lines = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile(line, deliveryOf(facts))));
   const folder = 'public/voice/games';
-  expect(existsSync(folder) ? readdirSync(folder).sort() : [], 'docs/MAINTAINING.md, "Record the voice of a game", says how to make them').toEqual([...new Set(lines)].sort());
+  expect(existsSync(folder) ? readdirSync(folder).filter((name) => name !== '.DS_Store').sort() : [], 'docs/MAINTAINING.md, "Record the voice of a game", says how to make them').toEqual([...new Set(lines)].sort());
 });
 
 it('picks how the voice speaks by age', () => {
