@@ -42,7 +42,7 @@ Iisa ang kuwento. Nagpalit lang ng puwesto!
 
 - **Una**, **pagkatapos**, **sa huli**: ang pagkakasunod-sunod
 - **Kahapon**, **ngayon**, **bukas**: ang araw
-- **Bago**: ang nauuna. "Maghugas ng kamay **bago** kumain."
+- **Bago**: kasunod ang mas huling gagawin. "Maghugas ng kamay **bago** kumain."
 
 Pakinggan si Lani:
 
@@ -134,4 +134,4 @@ Kung nagkapalit ang *kasi* at *kaya*, itanong: "Alin ang nauna?" Kadalasan, ang 
 
 Puwedeng sumagot ang bata sa wikang gamit ninyo sa bahay. May ganitong mga salitang pandugtong ang bawat wika.
 
-Kapag nagkukumpara, gumamit ng mga bagay at hindi ng mga bata, para walang masaktan. Kung marami ang tatlong bahagi para sa isang upuan, gawin ang isa bawat araw. Kathang-isip ang mga bata sa aralin.
+Kapag nagkukumpara, gumamit ng mga bagay at hindi ng mga bata, para walang masaktan. Kung masyadong mahaba ang tatlong bahagi para sa isang araw, gawin ang isa bawat araw. Kathang-isip ang mga bata sa aralin.

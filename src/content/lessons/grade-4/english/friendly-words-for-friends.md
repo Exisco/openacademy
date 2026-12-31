@@ -141,7 +141,7 @@ She should use **formal** words: "Dear Mayor Cruz, May we ask for your help in r
 
 **Practice**
 
-1. Any three: Hi, Migs, isn't, I'll, okay, the exclamation points, short words
+1. Any three: Hi, Bea, Migs, isn't, I'll, okay, the question, the exclamation points, short words
 2. How the writer sounds: tone. How the reader feels: mood.
 3. Example: Thanks for helping me!
 4. Example: Hi, Lea! I can't wait to play with you this summer!

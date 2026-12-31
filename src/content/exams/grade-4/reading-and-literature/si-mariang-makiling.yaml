@@ -48,7 +48,7 @@ concepts:
         choices: ["Naghintay ang ikalawang dalaga hanggang dumilim.", "May narinig na tugtog sa gubat.", "May mga pumutol ng puno sa bundok."]
         answer: "May mga pumutol ng puno sa bundok."
         why: "Nangyari ang dalawang iba pa noong hindi na nagpapakita si Maria."
-      - ask: "Ano ang dahilan kaya dumami ang umaakyat sa bundok?"
+      - ask: "Ano ang dahilan kung bakit dumami ang umaakyat sa bundok?"
         level: hard
         choices: ["Nagkasakit ang lahat ng tao.", "Kumalat ang balita tungkol sa tulong at ginto.", "Inanyayahan ni Maria ang buong bayan."]
         answer: "Kumalat ang balita tungkol sa tulong at ginto."
@@ -90,7 +90,7 @@ concepts:
         choices: ["Ibinalik niya ang damit pagkatapos ng kasal.", "Gumamit siya ng \"po\".", "Sinabi niyang ikakasal na siya."]
         answer: "Ibinalik niya ang damit pagkatapos ng kasal."
         why: "Iyon ang napag-usapan nila ni Maria. Magalang ang \"po\", pero hindi nito ipinakikita kung tumutupad siya."
-      - ask: "\"Wala siyang sinabi,\" ayon sa kuwento, nang isara ni Maria ang baul. Ano ang pinakamabuting paliwanag?"
+      - ask: "\"Wala siyang sinabi,\" ayon sa kuwento, nang isara ni Maria ang baul. Ano ang pinakaangkop na paliwanag?"
         level: hard
         choices: ["Labis ang lungkot niya.", "Masaya siya sa mga tao.", "Nakalimutan niya ang mga damit."]
         answer: "Labis ang lungkot niya."
@@ -105,7 +105,7 @@ concepts:
         choices: ["Sinunod ni Tinang ang bilin, pero hindi ito sinunod nang buo ni Berto.", "Pareho nilang sinunod nang buo ang bilin.", "Sinunod ni Berto ang bilin, pero hindi ito sinunod ni Tinang."]
         answer: "Sinunod ni Tinang ang bilin, pero hindi ito sinunod nang buo ni Berto."
         why: "Ibinalik ni Tinang ang damit. Itinapon naman ni Berto ang karamihan ng luya."
-      - ask: "Sabi ni Lina, \"Nagtago si Maria dahil naubos ang pasensiya niya sa mga hindi tumutupad sa usapan.\" Aling detalye ang **pinakamabuting** patunay?"
+      - ask: "Sabi ni Lina, \"Nagtago si Maria dahil naubos ang pasensiya niya sa mga hindi tumutupad sa usapan.\" Aling detalye ang **pinakamalinaw** na patunay?"
         level: hard
         choices: ["Marami ang hindi nagbalik ng hiniram.", "Maliwanag ang buwan.", "Mahaba ang itim niyang buhok."]
         answer: "Marami ang hindi nagbalik ng hiniram."

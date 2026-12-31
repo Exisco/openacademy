@@ -103,7 +103,7 @@ At mula noon, magkasamang namuhay nang payapa sina Lam-ang at Ines, kasama ang t
 
 **Ang nagpabago:** Nagsimula ito nang matakot siya para sa buhay niya, at sinabi niya iyon kay Ines. Lalo siyang nagbago nang lunukin siya ng berkakan at buhayin siya ng pagtutulungan ng iba.
 
-Ganito ang buong sagot: **"Noon, akala ni Lam-ang ay kaya niya ang lahat nang mag-isa. Ngayon, nagpapasalamat siya sa tulong, dahil iniligtas siya nina Ines, Marcos, ng tandang at ng aso."**
+Ganito ang buong sagot: **"Noon, akala ni Lam-ang ay kaya niya ang lahat nang mag-isa. Ngayon, nagpapasalamat siya sa tulong, dahil iniligtas siya nina Ines at Marcos, pati ng tandang at ng aso."**
 
 May mga bagay na **hindi** nagbago. Matapang pa rin siya, at tinutupad pa rin niya ang kaniyang tungkulin.
 
@@ -128,7 +128,7 @@ Balikan ang gabi bago siya sumisid. Sinabi niya, "Natatakot ako." Hindi niya ito
 
 ### Halimbawa 3
 
-**Ano ang nagpabago kay Ines mula sa pagluha hanggang sa pagkilos?**
+**Umiyak si Ines noong una. Ano ang nagtulak sa kaniya para kumilos?**
 
 Ano ang nangyari sa pagitan? Sinabi ng tandang na mabubuhay pa si Lam-ang kung matitipon ang kaniyang mga buto.
 

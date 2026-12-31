@@ -57,7 +57,7 @@ concepts:
         level: hard
         choices: ["pera", "ate", "isda"]
         answer: "pera"
-        why: "Pe-ra ang hati. Parehong katinig, saka patinig."
+        why: "Pe-ra ang hati. Sa bawat pantig, una ang katinig, saka ang patinig."
   - name: "Buuin ang salita"
     questions:
       - ask: "Pagdugtungin: **pu**, **so**. Anong salita ito?"
@@ -95,18 +95,18 @@ concepts:
         choices: ["a-le", "ale", "al-e"]
         answer: "a-le"
         why: "Nasa simula ng ikalawang pantig ang l."
-      - ask: "Alin ang tamang hati ng **espada**?"
+      - ask: "Alin ang tamang hati ng **eskoba**?"
         level: hard
-        choices: ["es-pa-da", "esp-a-da", "e-spa-da"]
-        answer: "es-pa-da"
-        why: "Es, pa at da ang mga pantig."
+        choices: ["es-ko-ba", "esk-o-ba", "e-sko-ba"]
+        answer: "es-ko-ba"
+        why: "Es, ko at ba ang mga pantig."
       - ask: "Pagdugtungin: **e**, **ne**, **ro**. Anong salita ito?"
         level: hard
         choices: ["reno", "Enero", "estero"]
         answer: "Enero"
         why: "E, ne at ro ang bumubuo sa Enero."
-      - ask: "Ano ang nawawalang pantig sa **ampalaya**? am-pa-___-ya"
+      - ask: "Ano ang nawawalang pantig sa **kalabasa**? ka-la-___-sa"
         level: hard
-        choices: ["la", "al", "pa"]
-        answer: "la"
-        why: "Am, pa, la at ya ang bumubuo sa ampalaya."
+        choices: ["ba", "ab", "la"]
+        answer: "ba"
+        why: "Ka, la, ba at sa ang bumubuo sa kalabasa."

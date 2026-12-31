@@ -39,8 +39,8 @@ Tandaan: **P** ang patinig, at **K** ang katinig.
 **Paano bigkasin?**
 
 - **P**: Isang tunog lang. Sabihin: **a**.
-- **PK**: Simulan sa patinig, tapos isara. Sabihin: **i...s**, **is**.
-- **KP**: Simulan sa katinig, tapos ibuka. Sabihin: **s...o**, **so**.
+- **PK**: Simulan sa patinig, tapos isunod ang katinig. Sabihin: **i...s**, **is**.
+- **KP**: Simulan sa katinig, tapos isunod ang patinig. Sabihin: **s...o**, **so**.
 
 Tuloy-tuloy ang bigkas. **So** ang sasabihin, hindi "es-o".
 
@@ -119,7 +119,7 @@ Bigkasin nang mabagal, saka bilisan: **ampalaya**. May 4 na pantig ito.
 
 **Hanapin ang mali.**
 
-Binasa ni Paco ang *ok-ra* bilang "kora".
+"Kora" ang basa ni Paco sa *ok-ra*.
 
 Nabaligtad niya ang unang pantig. Patinig ang nauuna: **o**, saka **k**.
 
@@ -138,13 +138,13 @@ Ito ang tama: **ok-ra**, **okra**.
 
 ## Self-check
 
-1. Pumili ng dalawang salita at isulat ang mga ito: *baka, pusa, aso, usa, mesa*.
+1. Pumili ng dalawang salita at isulat ang mga ito: *baka, isda, aso, okra, mesa*.
 2. Lagyan ng guhit ang pagitan ng mga pantig. Bigkasin ang bawat isa.
 3. Ano ang pagkakaiba ng **an** at **na**?
 
 ## Answer key
 
-**Pagsasanay**
+**Ikaw naman!**
 
 1. Tama kung tuloy-tuloy ang bigkas at hindi nababaligtad ang tunog.
 2. *e*: P; *us*: PK; *ka*: KP; *in*: PK; *lu*: KP
@@ -152,10 +152,10 @@ Ito ang tama: **ok-ra**, **okra**.
 4. i-na, me-sa, ak-da
 5. **espada**
 
-**Subukin ang sarili**
+**Kaya mo na ba?**
 
-1. Halimbawa: baka, pusa
-2. Halimbawa: ba-ka, pu-sa
+1. Halimbawa: baka, isda
+2. Halimbawa: ba-ka, is-da
 3. Sa **an**, nauuna ang patinig (PK). Sa **na**, nauuna ang katinig (KP).
 
 ## Note for the parent or facilitator

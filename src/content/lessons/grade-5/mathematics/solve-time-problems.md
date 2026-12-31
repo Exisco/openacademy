@@ -42,6 +42,8 @@ The first jump is 15 minutes. The second jump is 30 minutes.
 bar 15 30 = ?
 ```
 
+The first part of the bar is 20:45 to 21:00. The second part is 21:00 to 21:30.
+
 ### 3. Write it
 
 15 + 30 = 45. Ate Joy waits **45 minutes**.

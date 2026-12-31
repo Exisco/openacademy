@@ -38,7 +38,7 @@ concepts:
         choices: ["He stops talking to her for a week.", "He eats her snack in secret.", "He tells her, \"I felt sad, because I was saving that snack.\""]
         answer: "He tells her, \"I felt sad, because I was saving that snack.\""
         why: "Now she knows how he feels, and they can fix it."
-      - ask: "Which sentence has a feeling, a reason **and** a request?"
+      - ask: "Which answer has a feeling, a reason **and** a request?"
         level: hard
         choices: ["Can you stay near me? The pool is big.", "I feel nervous, because it's my first swim. Can you stay near me?", "I feel nervous. Swimming is hard."]
         answer: "I feel nervous, because it's my first swim. Can you stay near me?"
@@ -87,8 +87,8 @@ concepts:
         why: "Helping without waiting to be told is a good habit."
       - ask: "Rey says, \"I'm only a child. How I act doesn't matter at home.\" Which answer is best?"
         level: hard
-        choices: ["You should do all the work alone.", "Your kind words and your help touch everyone.", "You are right. Only adults matter."]
-        answer: "Your kind words and your help touch everyone."
+        choices: ["You should do all the work alone.", "Your kind words and your help make a difference to everyone.", "You are right. Only adults matter."]
+        answer: "Your kind words and your help make a difference to everyone."
         why: "Children have a part too, but not every part."
       - ask: "Ate washes the dishes every night, and she is tired. The others say nothing. What is the fairest plan?"
         level: hard

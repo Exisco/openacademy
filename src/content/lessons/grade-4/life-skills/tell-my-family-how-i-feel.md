@@ -10,7 +10,7 @@ review:
 
 ## Objective
 
-You will practice honesty by telling your family how you really feel, in a kind way.
+You will practice honesty by telling your family how you really feel, in a kind way. You will also do your part to keep your family happy and strong.
 
 ## Prior knowledge
 
@@ -63,7 +63,7 @@ A family is like a table with legs. Each person holds up a part, whether the fam
 - I help without waiting to be told.
 - I say thank you and sorry.
 
-You may keep some thoughts private. But **if someone hurts you, scares you, or asks you to keep a secret that feels wrong, tell an adult you trust.** If that adult does not help, tell another one. It is not your fault, and you will not be wrong for telling.
+You may keep some thoughts private. But **if someone hurts you, scares you, or asks you to keep a secret that feels wrong, tell an adult you trust.** If that adult does not help, tell another one. It is not your fault, and it is not wrong to tell.
 
 ## Worked examples
 
@@ -103,7 +103,7 @@ She must look at the pot to be safe. She can't listen well now.
 
 If only one person helps and tells the truth, that person gets tired, and others stop trusting. When everyone does a part, the family is happier and stronger.
 
-**Each person's habits touch everyone at home.**
+**What each person does makes a difference to everyone at home.**
 
 ### Example 6
 

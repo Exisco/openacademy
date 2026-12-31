@@ -15,7 +15,7 @@ concepts:
         why: "Tungkol sa mangga ang lahat ng pangungusap."
       - ask: "Ano ang itinatanong natin para malaman ang **paksa**?"
         level: easy
-        choices: ["Tungkol saan ang buong teksto?", "Sino ang nagbasa ng teksto?", "Ilang pangungusap ang teksto?"]
+        choices: ["Tungkol saan ang buong teksto?", "Sino ang nagbasa ng teksto?", "Ilan ang pangungusap sa teksto?"]
         answer: "Tungkol saan ang buong teksto?"
         why: "Ang paksa ang pinag-uusapan sa buong teksto."
       - ask: "\"Malinis ang aming silid. Nakasalansan ang mga aklat. Walang kalat sa sahig.\" Aling pangungusap ang pangunahing ideya?"
@@ -70,7 +70,7 @@ concepts:
         choices: ["Tinuturuan niya ako sa takdang-aralin.", "Masungit si Kuya Rey.", "Matulungin si Kuya Rey."]
         answer: "Tinuturuan niya ako sa takdang-aralin."
         why: "Ipinakikita nito kung paano siya tumutulong."
-      - ask: "\"Bumubukas ang aklatan nang ika-8 ng umaga. Tahimik dito.\" Kailan bumubukas ang aklatan?"
+      - ask: "\"Nagbubukas ang aklatan nang ika-8 ng umaga. Tahimik dito.\" Kailan nagbubukas ang aklatan?"
         level: easy
         choices: ["ika-8 ng gabi", "tanghali", "ika-8 ng umaga"]
         answer: "ika-8 ng umaga"
@@ -105,7 +105,7 @@ concepts:
         choices: ["Tuyo ang laman ng pakwan.", "Pula ang balat ng pakwan.", "Magkaiba ang kulay ng balat at ng laman."]
         answer: "Magkaiba ang kulay ng balat at ng laman."
         why: "Berde ang balat, at pula ang laman."
-      - ask: "Isusulat mo ang teksto na \"Ligtas ang aming paaralan.\" Aling detalye ang idadagdag mo?"
+      - ask: "Susulat ka ng teksto. Ang pangunahing ideya nito ay \"Ligtas ang aming paaralan.\" Aling detalye ang idadagdag mo?"
         level: hard
         choices: ["Asul ang pinta ng mga silid.", "May bantay sa tarangkahan buong araw.", "Marami akong kaibigan doon."]
         answer: "May bantay sa tarangkahan buong araw."

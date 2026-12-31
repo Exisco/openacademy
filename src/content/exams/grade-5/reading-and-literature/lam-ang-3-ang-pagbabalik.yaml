@@ -43,7 +43,7 @@ concepts:
         choices: ["tumilaok ang tandang sa tabi ng mga buto, nilunok si Lam-ang, sumisid si Marcos", "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto", "sumisid si Marcos, nilunok si Lam-ang, tumilaok ang tandang sa tabi ng mga buto"]
         answer: "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto"
         why: "Hinanap ni Marcos ang mga buto pagkatapos malunok si Lam-ang. Saka tumilaok ang tandang."
-      - ask: "Ano kaya sana ang nangyari kung may kulang sa mga butong natagpuan ni Marcos?"
+      - ask: "Ano sana ang nangyari kung may kulang sa mga butong natagpuan ni Marcos?"
         level: hard
         choices: ["Nabuhay pa rin sana agad si Lam-ang.", "Hindi sana nabuhay muli si Lam-ang.", "Naging isda sana si Marcos."]
         answer: "Hindi sana nabuhay muli si Lam-ang."
@@ -109,4 +109,4 @@ concepts:
         level: hard
         choices: ["Gabi na noon.", "Tungkulin niya ang sumisid.", "Sinabi niyang natatakot siya."]
         answer: "Sinabi niyang natatakot siya."
-        why: "Hindi niya dating sinasabi ang takot niya. Nagsisimula na siyang magbago."
+        why: "Dati, hindi niya sinasabi ang takot niya. Nagsisimula na siyang magbago."

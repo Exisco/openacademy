@@ -147,12 +147,12 @@ concepts:
         choices: ["I'm so sorry about your Lola. I'm here for you.", "What's up? Did you do the homework?", "Hey! Cheer up! Let's party!"]
         answer: "I'm so sorry about your Lola. I'm here for you."
         why: "The context is sad, so the tone must be gentle."
-      - ask: "You need the same thing from two people: help with a heavy box. How should your words change?"
+      - ask: "You need help with a heavy box. You ask your cousin, and then you ask the visiting mayor. How should your words change?"
         level: hard
-        choices: ["Formal words for my cousin, and \"Hey, you!\" for the visiting mayor", "Friendly words for my cousin, and formal words for the visiting mayor", "No words at all for both"]
-        answer: "Friendly words for my cousin, and formal words for the visiting mayor"
+        choices: ["Formal words for your cousin, and \"Hey, you!\" for the visiting mayor", "Friendly words for your cousin, and formal words for the visiting mayor", "No words at all for both"]
+        answer: "Friendly words for your cousin, and formal words for the visiting mayor"
         why: "The purpose is the same, but the audience is different."
-      - ask: "Dan writes to his best friend: \"Your presence at basketball is requested at 4:00.\" The friend thinks that he is angry. What should Dan change?"
+      - ask: "Dan writes to his best friend: \"Your presence at basketball is requested at 4:00.\" The friend thinks that Dan is angry. What should Dan change?"
         level: hard
         choices: ["He should take out the time.", "He should add more long words.", "He should use friendly, everyday words."]
         answer: "He should use friendly, everyday words."

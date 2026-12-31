@@ -33,7 +33,7 @@ What did you find? The triangle has 3 sides and 3 corners. The quadrilateral has
 
 ### 2. Draw it
 
-Kuya Dan plans his parol on paper first. Draw the shapes that he needs.
+Kuya Dan plans his parol on paper first. You will draw a triangle like the top, then a shape with four right angles like the bottom.
 
 **Draw a triangle**
 
@@ -51,6 +51,7 @@ Kuya Dan plans his parol on paper first. Draw the shapes that he needs.
 1. Draw a line 6 cm long.
 2. Make a right angle at each end. Draw a line 3 cm long at each one, both on the same side.
 3. Join the two open ends. Check that the last side is also 6 cm long.
+4. For the square in the parol, make all four sides 4 cm long.
 
 **Draw any quadrilateral**
 

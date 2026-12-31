@@ -30,7 +30,7 @@ Ang **batas** ay tuntunin para sa **buong bansa**. Ginagawa ito ng Kongreso. *Re
 | **RA 7308** (1992) | Pinauunlad ang industriya ng **binhi**, para may mabuting klase ng binhi ang mga magsasaka |
 | **RA 3571** (1963) | Ipinagbabawal ang pagputol o pagsira ng mga puno at halaman sa **pampublikong lugar**, tulad ng plasa, parke at paaralan, maliban kung may pahintulot |
 
-Ang **ordinansa** ay tuntunin para sa **isang lugar lang**, tulad ng lungsod, bayan o barangay. Ginagawa ito ng sanggunian doon.
+Ang **ordinansa** ay tuntunin para sa **isang lugar lang**, tulad ng lungsod, bayan o barangay. Ginagawa ito ng sanggunian, o konseho ng mga halal na pinuno roon.
 
 Halimbawa: sa **Quezon City**, may ordinansa mula noong 2020 na nag-aalis ng isang buwis sa bakanteng lupa kapag ginawa itong taniman nang tatlong taon o higit pa.
 
@@ -62,7 +62,7 @@ Ang **NGO** o *non-government organization* ay samahang tumutulong sa mga tao pe
 
 **Batas ba o ordinansa? "Tuntunin ito sa Bayan ng San Isidro lang."**
 
-Para saan ito? Sa isang bayan lang.
+Saan ito ipinatutupad? Sa isang bayan lang.
 
 **Ordinansa** ito.
 
@@ -139,7 +139,7 @@ Ito ang tama: "**Sa Quezon City ang ordinansang iyon. Itatanong ko kung may gani
 
 1. Tama ang anumang guhit ng gulayan.
 2. Tama kung may apat na kahon.
-3. Halimbawa: Batas: pinalalaganap ang organikong pagtatanim. Ordinansa: tuntunin sa bakanteng lote sa amin. Ahensiya: nagtuturo at tumutulong sa binhi. NGO: nagtuturo ng pagtatanim sa mga paaralan.
+3. Halimbawa: Batas: pinalalaganap ang organikong pagtatanim. Ordinansa: sinasabi kung paano puwedeng gamitin ang bakanteng lote bilang gulayan. Ahensiya: nagtuturo at tumutulong sa binhi. NGO: nagtuturo ng pagtatanim sa mga paaralan.
 
 ## Note for the parent or facilitator
 

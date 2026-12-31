@@ -38,11 +38,11 @@ concepts:
         choices: ["Mas malaki ang daga.", "Mas malaki ang elepante.", "Pareho ang laki nila."]
         answer: "Mas malaki ang elepante."
         why: "Mas ang ginagamit sa paghahambing ng dalawa."
-      - ask: "May pakpak ang ibon at ang paruparo. May tuka ang ibon. Ano ang **magkaiba** sa kanila?"
+      - ask: "May pakpak ang ibon at ang paruparo. May tuka ang ibon. Ano ang **pagkakaiba** nila?"
         level: hard
         choices: ["Ibon lang ang may pakpak.", "Paruparo lang ang may pakpak.", "Ibon lang ang may tuka."]
         answer: "Ibon lang ang may tuka."
-        why: "Pareho silang may pakpak. Ang tuka ang magkaiba."
+        why: "Pareho silang may pakpak. Ibon lang ang may tuka."
       - ask: "Aling pangungusap ang nagsasabi ng pareho **at** ng magkaiba?"
         level: hard
         choices: ["Magkaiba ang laki, at magkaiba ang kulay.", "Pareho silang sapatos, pero mas maliit ang isa.", "Pareho silang sapatos, at pareho silang itim."]
@@ -146,7 +146,7 @@ concepts:
         level: hard
         choices: ["nagbihis", "natulog", "naligo"]
         answer: "nagbihis"
-        why: "Bago magbihis ang pagligo, kaya nauna ang pagligo."
+        why: "Naligo muna, saka nagbihis. Kaya pagbibihis ang ikalawa."
       - ask: "Una, nagtanim si Lolo ng buto. Pagkatapos, diniligan niya ito. Ano ang mangyayari sa huli?"
         level: hard
         choices: ["Maghuhukay siya para sa buto.", "Bibili siya ng buto.", "Tutubo ang halaman."]

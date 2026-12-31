@@ -3,8 +3,8 @@ materials:
   en: Paper and crayons
   fil: Papel at mga krayola
 about:
-  en: Meet three families that are not the same, then draw and name the people in your own.
-  fil: Kilalanin ang tatlong pamilyang magkakaiba. Pagkatapos, iguhit at pangalanan ang mga tao sa sarili mong pamilya.
+  en: Meet families that are not the same, then draw and name the people in your own.
+  fil: Kilalanin ang mga pamilyang magkakaiba. Pagkatapos, iguhit at pangalanan ang mga tao sa sarili mong pamilya.
 screens:
   - kind: cover
     scene: "day: house 26, hand-in-hand 68, heart 47 58"
@@ -97,26 +97,26 @@ screens:
         fil: Isang lolo at isang batang may sombrero.
   - kind: tap
     ask:
-      en: Which family has only two people?
-      fil: Aling pamilya ang may dalawang tao lang?
+      en: Mia lives with just her mama. Which one is Mia’s family?
+      fil: Ang mama lang niya ang kasama ni Mia sa bahay. Alin ang pamilya ni Mia?
     right: 1
     pictures:
       - scene: "home: man 20, child 50, woman 80"
-        en: This family has three people.
-        fil: May tatlong tao sa pamilyang ito.
+        en: A papa, a child and a mama.
+        fil: Isang papa, isang bata at isang mama.
       - scene: "home: woman 34, child-waving 66"
-        en: This family has two people.
-        fil: May dalawang tao sa pamilyang ito.
+        en: A mama and a child.
+        fil: Isang mama at isang bata.
   - kind: play
     scenes:
       - "plain: child 50 big"
     en:
       - Now draw *your* family!
-      - Draw one person, and then one more.
+      - Draw yourself first. Then draw one more person.
       - Tell me who they are.
     fil:
       - Iguhit mo naman ang pamilya *mo*!
-      - Gumuhit ng isang tao, at isa pa.
+      - Iguhit muna ang sarili mo. Pagkatapos, gumuhit ng isa pang tao.
       - Sabihin mo kung sino sila.
     tip:
       en: Put the screen down. Circles with lines for arms and legs are fine. Write each name as your child says it. Let your child choose who is in the picture. Someone left out today may be there tomorrow.

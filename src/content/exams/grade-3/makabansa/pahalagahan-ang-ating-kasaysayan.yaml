@@ -102,11 +102,11 @@ concepts:
         why: "Nakatutulong ang tulay, at dapat ding isipin ang mga nahirapan."
       - ask: "Pinayagan ni Lola si Nilo na irekord sa cellphone ang kuwento niya. Ano ang ipinakikita nito?"
         level: hard
-        choices: ["Hindi na kailangan si Lola.", "Mas mahalaga ang cellphone kaysa sa kuwento.", "Nakatutulong ang bagong gamit na ingatan ang lumang kuwento."]
-        answer: "Nakatutulong ang bagong gamit na ingatan ang lumang kuwento."
+        choices: ["Hindi na kailangan si Lola.", "Mas mahalaga ang cellphone kaysa sa kuwento.", "Nakatutulong ang bagong gamit para maingatan ang lumang kuwento."]
+        answer: "Nakatutulong ang bagong gamit para maingatan ang lumang kuwento."
         why: "Napagsasama ni Nilo ang luma at bago."
       - ask: "Sabi ni Tess, \"Sementado na ang daan, kaya puwede nang magkalat dito.\" Ano ang isasagot mo?"
         level: hard
-        choices: ["Tama, dahil bago naman ito.", "Pinahahalagahan ang bagong daan kapag malinis ito.", "Mas mabuti kung sa ilog magkalat."]
-        answer: "Pinahahalagahan ang bagong daan kapag malinis ito."
+        choices: ["Tama, dahil bago naman ito.", "Hindi, dahil dapat nating panatilihing malinis ang bagong daan.", "Mas mabuti kung sa ilog magkalat."]
+        answer: "Hindi, dahil dapat nating panatilihing malinis ang bagong daan."
         why: "Kasama sa pagpapahalaga ang maayos na paggamit."

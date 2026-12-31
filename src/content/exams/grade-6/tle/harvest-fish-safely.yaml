@@ -152,13 +152,13 @@ concepts:
         choices: ["Yes, if we wear boots.", "Yes, if it is early in the morning.", "No. It can kill people, and it is against the law."]
         answer: "No. It can kill people, and it is against the law."
         why: "Fishing with electricity is dangerous and illegal."
-      - ask: "A worker slips into deep water. What should a partner on the dike do?"
+      - ask: "A worker slips into deep water. What should a partner standing on the edge of the pond do?"
         level: hard
         choices: ["reach out with a pole or rope, and call for help", "go home and wait", "jump in right away without help"]
         answer: "reach out with a pole or rope, and call for help"
         why: "A pole or rope helps without putting a second person in danger."
       - ask: "A crate of fish weighs 25 kg. What is the safest way to move it?"
         level: hard
-        choices: ["one adult lifts it with a bent back", "two adults lift it with bent knees", "a child drags it along the dike"]
+        choices: ["one adult lifts it with a bent back", "two adults lift it with bent knees", "a child drags it along the edge of the pond"]
         answer: "two adults lift it with bent knees"
         why: "Sharing the weight and bending the knees protects the back."

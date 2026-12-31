@@ -39,7 +39,7 @@ Ito ang **tawag** sa tao, bagay at marami pang iba.
 
 **2. Salitang naglalarawan**
 
-Sinasabi nito **kung ano ang katangian** ng tao, bagay o iba pa.
+Sinasabi nito **kung ano ang katangian** ng tao, bagay o iba pa. Ang katangian ay puwedeng kulay, laki, hugis, lasa, amoy o ugali.
 
 - tao: **mabait** na nanay
 - lugar: **malinis** na parke

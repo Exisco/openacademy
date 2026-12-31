@@ -48,11 +48,11 @@ concepts:
         choices: ["sundin pa rin ang tuntunin ng Bayan A", "alamin ang tuntunin sa Bayan B", "isiping walang tuntunin kahit saan"]
         answer: "alamin ang tuntunin sa Bayan B"
         why: "Ordinansa ito ng Bayan A. Maaaring iba ang sa Bayan B."
-      - ask: "Dalawang taon nang taniman ang bakanteng lote ni Mang Tino sa Quezon City. Bakit hindi pa nawawala ang isang buwis nito?"
+      - ask: "Ginawang taniman ni Mang Tino ang bakanteng lote niya sa Quezon City, pero itinigil niya ito pagkatapos ng isang buwan. Bakit hindi ito sapat para sa ordinansa tungkol sa buwis?"
         level: hard
-        choices: ["Bawal magtanim sa lungsod.", "Dapat ibenta muna niya ang lote.", "Kulang pa ng isang taon ang pagiging taniman nito."]
-        answer: "Kulang pa ng isang taon ang pagiging taniman nito."
-        why: "Tatlong taon o higit pa ang hinihingi ng ordinansa."
+        choices: ["Bawal magtanim sa lungsod.", "Para lang ito sa mga nakatira sa bukid.", "Tatlong taon o higit pa ang hinihingi nito."]
+        answer: "Tatlong taon o higit pa ang hinihingi nito."
+        why: "Kailangang magtagal ang pagiging taniman ng lote."
       - ask: "Alin ang **ordinansa** at hindi batas ng bansa?"
         level: hard
         choices: ["tuntunin ng Lungsod C tungkol sa mga taniman nito", "RA 7308 tungkol sa binhi", "RA 3571 tungkol sa mga puno"]
@@ -85,10 +85,10 @@ concepts:
         choices: ["Department of Art", "Department of Agriculture", "Daily Allowance"]
         answer: "Department of Agriculture"
         why: "Pinamumunuan ng DA ang mga programa sa pagsasaka."
-      - ask: "Nangingitim ang dahon ng mga talong ni Mang Obet. Saan siya **pinakamalapit** na makapagtatanong?"
+      - ask: "Nangingitim ang dahon ng mga talong ni Mang Obet. Alin ang **pinakamalapit** na mapagtatanungan niya?"
         level: hard
-        choices: ["sa tanggapan ng agrikultura ng bayan", "sa istasyon ng pulis", "sa Kongreso"]
-        answer: "sa tanggapan ng agrikultura ng bayan"
+        choices: ["ang tanggapan ng agrikultura ng bayan", "ang istasyon ng pulis", "ang Kongreso"]
+        answer: "ang tanggapan ng agrikultura ng bayan"
         why: "Nagpapayo ang tanggapan tungkol sa lupa, peste at pagtatanim."
       - ask: "Ano ang **pagkakapareho** ng ATI at East-West Seed Foundation?"
         level: hard
