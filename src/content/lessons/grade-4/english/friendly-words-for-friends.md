@@ -144,7 +144,7 @@ She should use **formal** words: "Dear Mayor Cruz, May we ask for your help in r
 1. Any three: Hi, Bea, Migs, isn't, I'll, okay, the question, the exclamation points, short words
 2. How the writer sounds: tone. How the reader feels: mood.
 3. Example: Thanks for helping me!
-4. Example: Hi, Lea! I can't wait to play with you this summer!
+4. Example: Hi, Lea! We all miss you here. I can't wait to play with you this summer!
 5. Example: "Lolo, I made you some calamansi juice po. Get some rest." The tone is caring.
 6. The school principal
 

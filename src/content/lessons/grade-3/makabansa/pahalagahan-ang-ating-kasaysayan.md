@@ -45,7 +45,7 @@ Ang **pagpapahalaga** ay pagkilala na mahalaga ang isang bagay, at pagpapakita n
 
 **Paano pahalagahan ang mga pagbabago?**
 
-Hindi ibig sabihin ng pagpapahalaga sa noon na ayaw natin ng bago. Puwedeng sabay!
+Pinahahalagahan natin ang nakaraan, at puwede rin nating tanggapin ang bago. Puwedeng sabay!
 
 - **Gamitin nang maayos** ang mga bagong bagay, tulad ng daan, aklatan at parke.
 - **Magpasalamat** sa mga nagtulungan para rito.
@@ -81,7 +81,7 @@ Para ito sa lahat. Marami ang nagtrabaho para rito.
 
 **Lalaparan ang daan, pero tatamaan ang matandang puno na tagpuan ng mga tao. Ano ang mabuting gawin?**
 
-- Mabuti ang malapad na daan, dahil mas ligtas at mabilis ang biyahe.
+- Mabuti ang malapad na daan, dahil puwedeng lumuwag ang trapiko.
 - Mahalaga ang puno sa kuwento ng barangay.
 
 **Pag-usapan muna ito ng mga tao at ng barangay.** Baka puwedeng iliko nang kaunti ang daan.

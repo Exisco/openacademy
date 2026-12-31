@@ -35,7 +35,7 @@ concepts:
         why: "Adults pull a seine from the deep end to the shallow end."
       - ask: "Mang Tino wants to catch big fish and let the small ones swim out of the net. Which net should he use?"
         level: hard
-        choices: ["a net with wide holes", "a net with very fine holes", "a sheet of plastic"]
+        choices: ["a net with wide holes", "a net with very small holes", "a sheet of plastic"]
         answer: "a net with wide holes"
         why: "Small fish can pass through wide holes. Fine holes catch them all."
       - ask: "Most of the fish are big, and the pond bottom needs cleaning. Which way is best?"

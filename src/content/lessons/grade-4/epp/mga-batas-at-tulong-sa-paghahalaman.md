@@ -41,7 +41,7 @@ Halimbawa: sa **Quezon City**, may ordinansa mula noong 2020 na nag-aalis ng isa
 | **DA** (Department of Agriculture) | Namumuno sa mga programa sa pagsasaka at paghahalaman sa buong bansa |
 | **BPI** (Bureau of Plant Industry) | Nag-aaral tungkol sa mga pananim, at tumutulong sa binhi at punla |
 | **ATI** (Agricultural Training Institute) | Nagbibigay ng pagsasanay, pati online |
-| **Tanggapan ng agrikultura** ng lungsod o bayan | Pinakamalapit na matatanungan. Nagpapayo tungkol sa lupa, peste at pagtatanim |
+| **Tanggapan ng agrikultura** ng lungsod o bayan | Pinakamalapit na mapagtatanungan. Nagpapayo tungkol sa lupa, peste at pagtatanim |
 
 Bahagi ng DA ang BPI at ATI.
 

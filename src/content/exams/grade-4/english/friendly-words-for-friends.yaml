@@ -149,7 +149,7 @@ concepts:
         why: "The context is sad, so the tone must be gentle."
       - ask: "You need help with a heavy box. You ask your cousin, and then you ask the visiting mayor. How should your words change?"
         level: hard
-        choices: ["Formal words for your cousin, and \"Hey, you!\" for the visiting mayor", "Friendly words for your cousin, and formal words for the visiting mayor", "No words at all for both"]
+        choices: ["Formal words for your cousin, and \"Hey, you!\" for the visiting mayor", "Friendly words for your cousin, and formal words for the visiting mayor", "No words at all for either of them"]
         answer: "Friendly words for your cousin, and formal words for the visiting mayor"
         why: "The purpose is the same, but the audience is different."
       - ask: "Dan writes to his best friend: \"Your presence at basketball is requested at 4:00.\" The friend thinks that Dan is angry. What should Dan change?"

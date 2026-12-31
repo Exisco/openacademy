@@ -33,7 +33,7 @@ concepts:
         choices: ["Nagiging mangkok ito.", "Maraming gamit ang bao ng niyog.", "Nagiging sandok din ito."]
         answer: "Maraming gamit ang bao ng niyog."
         why: "Mga gamit ang mangkok at sandok. Sinasaklaw ang mga ito ng unang pangungusap."
-      - ask: "\"Malamig ang simoy sa Baguio. Maraming pine tree roon. May mga hardin ng bulaklak. Kaya paborito itong pasyalan.\" Nasaan ang pangunahing ideya?"
+      - ask: "\"Malamig ang simoy sa Baguio. Maraming puno ng pino roon. May mga hardin ng bulaklak. Kaya paborito itong pasyalan.\" Nasaan ang pangunahing ideya?"
         level: hard
         choices: ["sa ikalawang pangungusap", "sa unang pangungusap", "sa huling pangungusap"]
         answer: "sa huling pangungusap"

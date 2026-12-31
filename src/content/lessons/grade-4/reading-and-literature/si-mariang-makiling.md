@@ -64,7 +64,7 @@ Sa bahay, inilabas niya ang natirang luya. Kumikinang ito. Ginto!
 Naipambili ito ng gamot, at gumaling ang kaniyang asawa. Tumakbo pabalik si Berto, pero wala na ang mga itinapon niya.
 ---
 day: mountain 60, man-angry 12, man 30
-Kumalat ang balita. Araw-araw, may umaakyat sa bundok. Humiram sila ng mga damit at alahas, at marami ang hindi na nagbalik.
+Kumalat ang balita. Araw-araw, may umaakyat sa bundok. Humiram sila ng mga damit at alahas, at marami ang hindi na nagsauli ng mga ito.
 
 May mga pumutol pa ng puno para maghanap ng ginto.
 ---
@@ -168,7 +168,7 @@ Mas tama ito: "**Hindi na siya nagpakita dahil inabuso ng mga tao ang kaniyang k
 
 1. Ang mga puno, mga hayop at mga ilog
 2. Naligaw siya, at may nakita siyang ilaw.
-3. Mabait at mapagbigay siya. Palatandaan: pinatuloy niya ang isang taong hindi niya kilala.
+3. Mabait at mapagbigay siya. Palatandaan: pinakain niya ng mainit na lugaw ang taong naligaw. (Sa kuwento lang ito. Sa totoong buhay, huwag magpapasok ng hindi mo kilala. Tumawag ng nakatatandang pinagkakatiwalaan mo.)
 4. Bumibigat ang supot. Sinabi rin niya, "Luya lang naman ito."
 5. Ibinalik ni Tinang ang hiniram niya, malinis at maayos pa. Hindi na nagbalik ang marami sa iba.
 6. Halimbawa: wala na itong laman, at wala na siyang maipahihiram

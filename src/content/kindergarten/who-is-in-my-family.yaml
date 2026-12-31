@@ -32,7 +32,7 @@ screens:
       - Kasama niya sa bahay ang kaniyang tatay at lola.
     tip:
       en: "Some children call their father Papa, and some say Tatay. Ask: “What do we say at home?”"
-      fil: "Papa ang tawag ng ibang bata sa kanilang ama, at Tatay naman ang tawag ng iba. Itanong: “Ano ang tawag natin sa ama?”"
+      fil: "Papa ang tawag ng ibang bata sa kanilang ama, at Tatay naman ang tawag ng iba. Itanong: “Sa bahay natin, Papa ba, Tatay, o iba pa ang tawag natin?”"
   - kind: look
     scene: "home: old-man 34, child-hat 64"
     en:

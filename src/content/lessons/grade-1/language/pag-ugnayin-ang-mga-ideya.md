@@ -42,7 +42,7 @@ Iisa ang kuwento. Nagpalit lang ng puwesto!
 
 - **Una**, **pagkatapos**, **sa huli**: ang pagkakasunod-sunod
 - **Kahapon**, **ngayon**, **bukas**: ang araw
-- **Bago**: kasunod ang mas huling gagawin. "Maghugas ng kamay **bago** kumain."
+- **Bago**: kasunod ang gagawin pagkatapos. "Maghugas ng kamay **bago** kumain."
 
 Pakinggan si Lani:
 
@@ -128,7 +128,7 @@ Sagutin nang malakas.
 
 ## Note for the parent or facilitator
 
-Pasalita ang araling ito. Gamitin ang mga salita sa buong araw: "Magdadala tayo ng payong, **kasi** madilim ang ulap." Tanungin ang bata: "Bakit?" "Ano ang nangyari pagkatapos?"
+Pasalita ang araling ito. Gamitin ang mga salita sa buong araw: "Magdadala tayo ng payong, **kasi** maitim ang ulap." Tanungin ang bata: "Bakit?" "Ano ang nangyari pagkatapos?"
 
 Kung nagkapalit ang *kasi* at *kaya*, itanong: "Alin ang nauna?" Kadalasan, ang nauna ang dahilan.
 

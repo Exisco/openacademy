@@ -40,7 +40,7 @@ Mang Isko's tilapia are ready. **Harvesting** means catching the fish that are b
 2. They scoop the fish gently with a **hand net**. Bruised fish spoil sooner.
 3. They **sort by size**. In a partial harvest, small fish go back into the water quickly.
 
-A net with **wide holes** lets small fish swim out. A net with **fine holes** catches all of them.
+A net with **wide holes** lets small fish swim out. A net with **very small holes** catches all of them.
 
 **After the harvest**
 
