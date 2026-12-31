@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
+import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf, type Playlist } from '../src/lessons/video-upload';
 import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
@@ -161,9 +161,10 @@ describe('a scheduled video', () => {
 describe('a grade\'s playlist', () => {
   const [first, second, third] = gradeOrder('grade-1');
   const videos = new Map([[first, 'video-of-1-'], [second, 'video-of-2-'], [third, 'video-of-3-']]);
-  const run = async (planId: string, ...answers: object[]) => {
+  const run = (planId: string, ...answers: object[]) => runWith(new Map(), planId, ...answers);
+  const runWith = async (lists: Map<string, Playlist>, planId: string, ...answers: object[]) => {
     const asked: { url: string; method?: string; body: any }[] = [];
-    const result = await addToPlaylist(planId, videos, 'Mulat', 'token', (async (url: string, init: RequestInit) => {
+    const result = await addToPlaylist(planId, videos, 'Mulat', 'token', lists, (async (url: string, init: RequestInit) => {
       asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
       const answer = answers.shift()!;
       return answer instanceof Response ? answer : json(answer);
@@ -201,6 +202,28 @@ describe('a grade\'s playlist', () => {
     expect(there.result.added).toBe(true);
     expect(there.made).toHaveLength(2);
     await expect(run(first, isPublic, { items: [list] }, inside(), refused(), inside(), refused(), inside(), refused(), inside(), refused())).rejects.toThrow("isn't in it yet");
+    // What it sees then decides the place, also for later lessons.
+    const lists = new Map<string, Playlist>();
+    const moved = await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-', 'removed'), refused(), inside('video-of-1-'), {});
+    expect(moved.made.map(({ body }) => body.snippet.position)).toEqual([2, 1]);
+    expect(lists.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // But YouTube can be late to show what this run added.
+    const late = new Map<string, Playlist>();
+    await runWith(late, first, isPublic, { items: [] }, list, {});
+    const kept = await runWith(late, second, isPublic, refused(), inside(), {});
+    expect(kept.made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
+    expect(late.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // Also one that went in although YouTube refused it.
+    const tookIt = new Map<string, Playlist>();
+    await runWith(tookIt, first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect((await runWith(tookIt, second, isPublic, refused(), inside(), {})).made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
+  });
+  it('is looked up and made once in a run, because YouTube can show it late', async () => {
+    const lists = new Map<string, Playlist>();
+    await runWith(lists, first, isPublic, { items: [] }, list, {});
+    await runWith(lists, third, isPublic, {});
+    const { made } = await runWith(lists, second, isPublic, {});
+    expect(made.map(({ body }) => body.snippet)).toEqual([{ playlistId: 'list', position: 1, resourceId: { kind: 'youtube#video', videoId: 'video-of-2-' } }]);
   });
   it('takes a video once, and only a public one', async () => {
     const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));

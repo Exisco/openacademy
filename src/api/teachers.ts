@@ -5,12 +5,18 @@ import { aiUses, longestPart, parts, type LessonParts } from '../lessons/format'
 import { inviteDays, newCode, roles, teachingStatuses, type ApprovalLists, type Draft, type Invite, type SavedDraft, type SessionAnswer, type Teacher, type WaitingRequest } from '../teachers/backend/types';
 import { createAuth, linkMinutes, teacherApi } from './auth';
 import { canSendEmail, sendEmail } from './email';
-import { isTooMany, sourceOf } from './limits';
+import { oneLine, readEmail, tidy } from './input';
+import { isDayFull, isFormDayFull, isFormFlood, isTooMany, isUsedUp, longestBody, readShort, sourceOf, startWait } from './limits';
 import type { Env } from './worker';
 
 /** Asking again sooner sends nothing, so nobody can fill a teacher's mailbox or use up our emails for the day. */
 const secondsBetweenLinks = 60;
-const linksADay = 10;
+/**
+ * To everyone from one connection, to one person from one connection, and to one person. So a stranger on one other connection can't use up a
+ * teacher's links for the day, but one with three can, and someone on the teacher's own network needs only that one: see "Open the teacher area"
+ * in docs/MAINTAINING.md. The first is shared between colleagues, so it is high, but below the 100 emails a day of Resend's free plan.
+ */
+const linksADay = { fromHere: 80, personFromHere: 10, person: 30 };
 /** From everyone together. More than approvers can read, so most would be fake. */
 const requestsADay = 200;
 /** From one internet connection, which a whole school can share. */
@@ -30,17 +36,6 @@ interface Call {
 
 const done = () => new Response(null, { status: 204 });
 const refuse = (status: number) => new Response(null, { status });
-/** Null unless it's text of the right length once the spaces around it are gone. */
-const tidy = (value: unknown, longest: number) => (typeof value === 'string' && value.length <= longest && value.trim()) || null;
-/** For a name or an email, which go into messages we send. */
-const oneLine = (value: unknown, longest: number) => {
-  const text = tidy(value, longest);
-  return text && !/\p{Cc}/u.test(text) ? text : null;
-};
-const readEmail = (value: unknown) => {
-  const email = oneLine(value, 200)?.toLowerCase();
-  return email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null;
-};
 const isOneOf = <T extends string>(allowed: readonly T[], value: unknown): value is T => (allowed as readonly unknown[]).includes(value);
 const isText = (value: unknown, longest = 200): value is string => typeof value === 'string' && value.length > 0 && value.length <= longest;
 
@@ -68,10 +63,10 @@ async function session(call: Call) {
 }
 
 /** Answers the same, and as fast, for an unknown email, so this can't be used to find out who has an account. */
-async function askForLink({ env, origin, waitUntil, body: { email } }: Call) {
+async function askForLink({ env, request, origin, waitUntil, body: { email } }: Call) {
   if (!isText(email)) return refuse(400);
   waitUntil(
-    sendLink(env, origin, email.trim().toLowerCase()).catch((error: unknown) => console.error('A login link was not sent.', error instanceof Error ? error.message : '')),
+    sendLink(env, origin, email.trim().toLowerCase(), sourceOf(request)).catch((error: unknown) => console.error('A login link was not sent.', error instanceof Error ? error.message : '')),
   );
   return done();
 }
@@ -83,14 +78,24 @@ async function makeLoginToken(env: Env, origin: string, email: string) {
   return token;
 }
 
-async function sendLink(env: Env, origin: string, email: string) {
-  const now = Date.now();
-  // A record here is one link that still works. Its value names the email.
-  const person = await env.DB.prepare(
-    `SELECT name FROM user WHERE email = ?1 AND NOT EXISTS (
-      SELECT 1 FROM verification WHERE identifier LIKE 'magic-link:%' AND json_extract(value, '$.email') = ?1 AND createdAt > ?2)`,
-  ).bind(email, new Date(now - secondsBetweenLinks * 1000).toISOString()).first<{ name: string }>();
-  if (!person || (await isTooMany(env, 'links', email, linksADay, 24))) return;
+async function sendLink(env: Env, origin: string, email: string, source: string) {
+  const person = await env.DB.prepare('SELECT name FROM user WHERE email = ?').bind(email).first<{ name: string }>();
+  // Apart, so that what was asked for before someone joined doesn't use up their links. Their limits start again when they join, so for the rest of
+  // that day the first limit could tell someone who used them up before that they joined, and we accept it: see docs/MAINTAINING.md.
+  const who = person ? email : `no account ${email}`;
+  const limits = [['links from here', source, linksADay.fromHere], ['links to them from here', `${who} ${source}`, linksADay.personFromHere], ['links', who, linksADay.person]] as const;
+  // Only looked at before the wait starts, so that someone past their limit can't keep it going for the teacher.
+  for (const [what, whose, most] of limits) if (await isUsedUp(env, what, whose, most, 24)) return;
+  // An unknown email counts just like a real one. Otherwise someone could tell from the first limit, which people share, who has an account.
+  // It writes up to 4 rows, so it stops when the day's rows for forms are used up. Until midnight UTC that limit could then tell, and we accept it.
+  if (!person && (await isFormDayFull(env, 4))) return;
+  if (!(await startWait(env, 'link', email, secondsBetweenLinks))) return;
+  // Set aside only now, so asking again during the wait doesn't use up the day's rows.
+  if (!person && (await isDayFull(env, 4, Date.now(), 'forms'))) return;
+  // Counted only once the wait has started, so a flood from many connections can't use up the database's daily writes.
+  // Checked again, because links to several people can be asked for at the same moment.
+  for (const [what, whose, most] of limits) if (await isTooMany(env, what, whose, most, 24)) return;
+  if (!person) return;
   const token = await makeLoginToken(env, origin, email);
   await sendEmail(env, {
     to: email,
@@ -263,10 +268,15 @@ const forApprovers: ForPeople = {
   'POST status': setStatus,
 };
 
-async function readBody(request: Request): Promise<Call['body']> {
+/** In bytes. A character takes up to three. */
+const longestDraft = parts.length * longestPart * 3 + longestBody;
+
+/** Null if it is too long. */
+async function readBody(request: Request, longest: number): Promise<Call['body'] | null> {
   if (request.method === 'GET') return {};
   try {
-    return Object(await request.json());
+    const text = await readShort(request, longest);
+    return text === null ? null : Object(JSON.parse(text));
   } catch {
     return {};
   }
@@ -284,9 +294,11 @@ export async function teacherArea(request: Request, env: Env, waitUntil: Call['w
   if (!open && !teachersOnly && !approversOnly) return refuse(404);
   if (request.method !== 'GET' && request.headers.get('Origin') !== origin) return refuse(403);
 
-  if (route in triesAnHour && (await isTooMany(env, route, sourceOf(request), triesAnHour[route], 1))) return refuse(429);
+  if (route in triesAnHour && (await isFormFlood(env, route, sourceOf(request), triesAnHour[route]))) return refuse(429);
 
-  const call: Call = { env, request, origin, waitUntil, auth: createAuth(env, origin), body: await readBody(request) };
+  const body = await readBody(request, route === 'POST drafts' ? longestDraft : longestBody);
+  if (!body) return refuse(413);
+  const call: Call = { env, request, origin, waitUntil, auth: createAuth(env, origin), body };
   if (open) return open(call);
   const { person } = await whoIs(call);
   if (!person) return refuse(401);

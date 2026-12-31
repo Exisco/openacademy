@@ -73,6 +73,25 @@ const lastSound = (word: string) => `/${/(ng|.)$/.exec(word)![0]}/`;
 const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]);
 
 const wordsIn = (text: string) => [...text.toLowerCase().matchAll(/\p{L}+/gu)].map((m) => m[0]);
+
+/** Questions about the sounds of short English words, such as cat and hen. */
+const shortWords: Solver = (ask, choices) => {
+  const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+  const [first, second] = boldWords(ask);
+  const at = (where: string) => ['first', 'middle', 'last'].indexOf(where);
+  if (/\*\*rhymes\*\* with it/.test(ask)) return pick(choices, (c) => c.slice(1) === sounds.slice(1).join(''));
+  if (/Put the sounds together|has the sounds/.test(ask)) return pick(choices, (c) => c.replace(/^c/, 'k') === sounds.join('')); // cup starts with /k/
+  if (/^What is the \*\*(first|middle|last)\*\* sound/.test(ask)) return `/${second[at(first)]}/`;
+  if (/has the same \*\*(middle|last)\*\* sound as/.test(ask)) return pick(choices, (c) => c[at(first)] === second[at(first)]);
+  if (/two words have the same \*\*middle/.test(ask)) return pick(choices, (c) => new Set(c.split(' and ').map((w) => w[1])).size === 1);
+  if (/two words \*\*rhyme/.test(ask)) return pick(choices, (c) => new Set(c.split(' and ').map((w) => w.slice(1))).size === 1);
+  if (/^Which word starts like/.test(ask)) return pick(choices, (c) => c[0] === first[0] && c.at(-1) === second.at(-1));
+  if (/does \*\*not\*\* have the short e/.test(ask)) return pick(choices, (c) => !c.includes('e'));
+  if (/Which sound do you change/.test(ask)) return `the ${['first', 'middle', 'last'][[...first].findIndex((letter, i) => letter !== second[i])]} sound`;
+  // One instruction at a time: "Change the first sound in **net** to /p/. Then change the last sound to /g/."
+  const changes = [...ask.matchAll(/[Cc]hange the (first|middle|last) sound (?:in \*\*\w+\*\* )?to \/(\w)\//g)];
+  return changes.length ? changes.reduce((word, [, where, put]) => word.slice(0, at(where)) + put + word.slice(at(where) + 1), first) : undefined;
+};
 /** How many times the word in bold is in the Filipino passage. */
 const countWord: Solver = (ask) => {
   if (!/Ilang beses/.test(ask)) return undefined;
@@ -736,6 +755,57 @@ const solvers: Record<string, Solver> = {
     if (/Pagsamahin/.test(ask)) return sounds.join('');
     if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
     return /Palitan/.test(ask) ? word.replace(sounds[1], sounds[0]) : undefined;
+  },
+  'read-short-words': shortWords,
+  'the-red-hen': shortWords,
+  'cover-a-surface-with-shapes': (ask, choices) => {
+    const [kind, rows, inRow] = picture(ask);
+    if (kind === 'tiles') return Number(rows) * Number(inRow) * 2;
+    const n = wholeNumbers(ask);
+    if (/rows with/.test(ask)) return n[0] * n[1];
+    if (/fit in one row/.test(ask)) return n[0] / n[1];
+    if (/Which board can be covered/.test(ask)) return pick(choices, (c) => wholeNumbers(c).every((side) => side % n[0] === 0));
+    if (/boxes of/.test(ask)) return Math.ceil((n[0] * n[1]) / n[2] ** 2 / n[3]);
+    if (/^A \d+ cm by \d+ cm/.test(ask) && n.length >= 3) {
+      if (/Each tile is \d+ cm by/.test(ask)) return (n[0] * n[1]) / (n[2] * n[3]);
+      const blocks = (n[0] * n[1]) / n[2] ** 2;
+      return /Half of the blocks/.test(ask) ? blocks / 2 + blocks : /Each block is 2/.test(ask) ? blocks * 2 : blocks;
+    }
+    return undefined;
+  },
+  'area-in-sq-cm-and-sq-m': (ask, choices) => {
+    const n = wholeNumbers(ask);
+    const area = (value: number) => `${value} sq. ${/\d cm|sq\. cm/.test(ask) ? 'cm' : 'm'}`;
+    const [kind, rows, inRow] = picture(ask);
+    if (kind === 'tiles') return area(Number(rows) * Number(inRow));
+    if (/stage is .* classroom is/.test(ask)) return n[0] * n[1] > n[2] * n[3] ? 'the stage' : 'the classroom';
+    if (/^A square has sides .* rectangle/.test(ask)) return n[0] ** 2 === n[1] * n[2] ? 'They are the same' : n[0] ** 2 > n[1] * n[2] ? 'the square' : 'the rectangle';
+    if (/^Which rectangle has/.test(ask)) return pick(choices, (c) => wholeNumbers(c).reduce((a, b) => a * b) === n[0]);
+    if (/How wide is it/.test(ask)) return `${n[0] / n[1]} cm`;
+    if (/How long is each side/.test(ask)) return `${Math.sqrt(n[0])} m`;
+    if (/made 1 m wider/.test(ask)) return area(n[0] * (n[1] + 1));
+    if (/two cards/.test(ask)) return area(n[0] * n[1] * 2);
+    if (/can you still see/.test(ask)) return area(n[0] ** 2 - n[1]);
+    if (/How much bigger/.test(ask)) return area(n[1] ** 2 - n[0] ** 2);
+    if (/square cards/.test(ask)) return area(n[0] * n[1] ** 2);
+    if (/^A square .* has sides .*What is its area/.test(ask)) return area(n[0] ** 2);
+    return /long and \d+ c?m wide\. What is its area/.test(ask) ? area(n[0] * n[1]) : undefined;
+  },
+  'ask-try-and-change': (ask) => {
+    const n = wholeNumbers(ask);
+    if (/How many \*\*more/.test(ask)) return n[1] + n[2] - n[0];
+    return /Which held more\?/.test(ask) ? (n[0] > n[1] ? 'the flat bridge' : 'the folded bridge') : undefined;
+  },
+  'raise-fish-step-by-step': (ask) => {
+    const n = wholeNumbers(ask);
+    if (/long and .* wide/.test(ask)) return n[0] * n[1] * n[2];
+    if (/fish are too many/.test(ask)) return n[1] - n[0] * n[2];
+    if (/How many fingerlings/.test(ask)) return n[0] * n[1];
+    if (/two equal parts/.test(ask)) return `${n[0] / 2} g`;
+    if (/tilapia\. .*The feed is/.test(ask)) return `${(n[0] * n[1] * n[2]) / 100_000} kg`;
+    if (/weight of all the fish\?/.test(ask)) return `${(n[0] * n[1]) / 1000} kg`;
+    // n[2] is the number of days, where the question gives one.
+    return /The feed is \d+%/.test(ask) ? `${(n[0] * n[1] * (n[2] ?? 1)) / 100} kg` : undefined;
   },
 };
 

@@ -5,7 +5,9 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { dataContact, site } from '../config/site';
+import PrivacyRecord from '../components/PrivacyRecord.astro';
+import { dataContact, lessonEmailsOpen } from '../config/contact';
+import { site } from '../config/site';
 import { inviteDays, requestDays, type InviteRequest, type Profile } from '../teachers/backend/types';
 
 // A new field on either form fails `npm run check` until it's named here.
@@ -66,6 +68,15 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
   },
 ];
 
+/** Shown to parents from the day the emails open. It must stay true to src/api/new-lessons.ts and src/newsletter/. */
+const parentEmails = {
+  title: 'When you ask for new lessons by email',
+  kept: ['Your email address', 'The grades you chose, and when you confirmed', 'Which of our emails were delivered and opened, and which links in them were tapped'],
+  why: 'To send you new lessons once a week, and to see which emails help.',
+  howLong: 'Until you stop all the emails, with the link in each of them. We then delete your address from the list within 7 days. If you choose no grade any more but are on another email list of ours, we keep your address until you unsubscribe from all our emails. If you never open the link that confirms your request, you are never on the list.',
+  who: 'The few people who run Mulat. Resend, the company that keeps the list and delivers the emails, sees all of it, and keeps its record of each email it delivers for about 30 days.',
+};
+
 const rights = [
   'See what we keep about you, and get a copy you can take with you.',
   'Correct anything that\'s wrong.',
@@ -74,44 +85,37 @@ const rights = [
   'Be paid for harm, if wrong or misused details hurt you.',
 ];
 ---
-<Base title="Privacy notice" description="What we keep about teachers who join, why, for how long and who can see it. We keep nothing about children." noindex>
+<Base title="Privacy notice" description={`What we keep about teachers who join${lessonEmailsOpen ? ' and parents who ask for our emails' : ''}, why, for how long and who can see it. We keep nothing about children.`} noindex>
   <div class="masthead"><div class="container-narrow">
     <h1 class="masthead-title">Privacy notice</h1>
-    <p class="masthead-lede">What {site.name} keeps about teachers who join us, why, for how long, and who can see it. We keep nothing that says who the children who learn here are.</p>
+    <p class="masthead-lede">What {site.name} keeps about teachers who join us{lessonEmailsOpen && ' and parents who ask for our emails'}, why, for how long, and who can see it. We keep nothing that says who the children who learn here are.</p>
   </div></div>
   <div class="container-narrow py-10 md:py-12">
     <div class="notice notice-warning mt-8 max-w-(--container-prose)" role="note">
       <Icon name="alert" />
-      <p><strong>This is a draft, written on 23 December 2026 and changed on 25 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
+      <p><strong>This is a draft, written on 23 December 2026 and changed on 30 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
     </div>
 
     <div class="prose-oa mt-10">
       <h2 class="text-section font-semibold">If you read lessons or take exams</h2>
-      <p>You don't need an account. We don't ask for your name, age, school or anything else about you.</p>
+      <p>You don't need an account. We don't ask for your name, age or school.</p>
       <p><strong>For children:</strong> you can read and practise here without telling us who you are. When you finish an exam, your answers are added to our totals without anything that says they are yours. Your phone or computer also remembers your marks and the lessons you opened. If you share it, the next person may see your marks. You can clear them on the <a class="link" href="/exams/">practice exams page</a>.</p>
-      <p>We add up how lessons and exams are used and how the exams go, so we can make them better. <a class="link" href="/what-we-count/">See what we count</a>.</p>
+      <p>We add up how lessons and exams are used and how the exams go, so we can make them better. Parents and teachers can also give Mulat a score from 0 to 10, and say which of the two they are. We add it to that month's total for parents or for teachers, without anything else about who gave it. To stop floods of made-up messages, Cloudflare counts for a minute how many come from one internet (IP) address, and how many of those from one kind of browser. We don't store either. <a class="link" href="/what-we-count/">See what we count, and when we use the address</a>.</p>
       <p>Some lessons, and our guide for teachers who review them, have a video, which plays from YouTube, a Google company. Nothing goes to YouTube until you tap the video. Then it sees your internet (IP) address and which site you are on. It may keep information on your device, and it may show an ad. <a class="link" href="https://policies.google.com/privacy">Read Google's privacy policy</a>. You can do the whole lesson without the video.</p>
     </div>
 
+    {lessonEmailsOpen && (
+      <Fragment>
+        <h2 class="mt-12 text-section font-semibold">If you are a parent and ask for our emails</h2>
+        <p class="mt-3 max-w-[60ch] text-body">The emails are for adults. We don't ask for your child's name or age, and we don't connect your address to any lesson or exam done on this site.</p>
+        <PrivacyRecord {...parentEmails} />
+        <p class="mt-6 max-w-(--container-prose) text-body">You agree to this when you confirm your address, and you can change your mind at any time. To count what is opened and tapped, each email has a small picture that loads from Resend, and its links pass through Resend first. To stop floods of requests, we keep a scrambled form of your internet connection's address, and of the email address typed in, for up to two days.</p>
+      </Fragment>
+    )}
+
     <h2 class="mt-12 text-section font-semibold">If you ask to join us as a teacher or reviewer</h2>
     <p class="mt-3 max-w-[60ch] text-body">The teacher area is for adults. We keep only these details. Please don't put a learner's name, photo or work in anything you send us.</p>
-    {records.map(({ title, kept, why, howLong, who }) => (
-      <section class="mt-8 max-w-(--container-prose)">
-        <h3 class="text-title font-semibold">{title}</h3>
-        <dl class="mt-3 divide-y divide-rule border-y border-rule text-body">
-          <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
-            <dt class="font-semibold text-ink">What we keep</dt>
-            <dd><ul class="list-disc space-y-1 pl-5">{kept.map((item) => <li>{item}</li>)}</ul></dd>
-          </div>
-          {[['Why', why], ['How long', howLong], ['Who can see it', who]].map(([name, text]) => (
-            <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt class="font-semibold text-ink">{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    ))}
+    {records.map((record) => <PrivacyRecord {...record} />)}
 
     <div class="prose-oa mt-12 [&_h2]:mt-10 [&_h2]:text-title [&_h2]:font-semibold">
       <h2>Why we're allowed to keep these details</h2>
@@ -120,12 +124,12 @@ const rights = [
 
       <h2>Who else handles these details</h2>
       <p>Cloudflare runs our website and will hold our database. Like any company that delivers websites, it receives your internet (IP) address when you open a page, and uses it to send the page and stop attacks. <a class="link" href="https://www.cloudflare.com/privacypolicy/">Read Cloudflare's privacy policy</a>.</p>
-      <p>Resend delivers the emails we send you, such as login links. It receives your name and email address for that. <a class="link" href="https://resend.com/legal/privacy-policy">Read Resend's privacy policy</a>.</p>
+      <p>Resend delivers the emails we send, such as login links{lessonEmailsOpen && ' and new lessons'}. It receives your email address for that, and a teacher's name. <a class="link" href="https://resend.com/legal/privacy-policy">Read Resend's privacy policy</a>.</p>
       <p>Both companies work outside the Philippines, so your details may be kept there. We give them to nobody else, unless the law requires it.</p>
 
       <h2>How we protect them</h2>
       <p>Details travel to us in scrambled form, so others on the network can't read them. On the site, only approvers can open the list of teachers, and no one can make themselves an approver. The few people who run our database could open what's in it, but they do so only to collect lessons, answer your requests or fix a problem. If a leak could seriously harm you, we'll tell you and the National Privacy Commission within 72 hours of learning about it.</p>
-      <p>To stop floods of fake requests, we count how often one internet connection sends a form in the teacher area. For that we keep a scrambled form of its address for up to two days. It isn't kept with your name or your account.</p>
+      <p>To stop floods of fake requests, we count how often one internet connection sends a form in the teacher area. For that we keep a scrambled form of its address for up to two days. It isn't kept with your name or your account, except when someone asks for a login link. Then we also count how many links were asked for from that connection, how many for that email address, and how many for that email address from that connection, so a stranger can't easily use up a teacher's links for the day. For that we keep a scrambled form of the email address typed there, even if it has no account, and one of the email address and internet address together, also for up to two days.</p>
       <p>Deleted details can stay in Cloudflare's recovery copies for up to 30 more days. We use those copies only to repair the database.</p>
       <p>The teacher area uses one cookie, to keep you logged in. The rest of the site uses none of its own. YouTube may keep some once you tap a video.</p>
 

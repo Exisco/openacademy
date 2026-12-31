@@ -7,7 +7,7 @@
 
 | To | You need |
 | --- | --- |
-| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
+| [Put the site online](#put-the-site-online), [undo a release](#undo-a-release), [see the numbers](#lesson-and-exam-numbers), [scores from parents and teachers](#what-parents-and-teachers-think) and [exam results](#do-the-lessons-help) | The Cloudflare account that runs the site |
 | [Open the teacher area](#open-the-teacher-area) | That account, a Resend account and a domain |
 | [Approve teachers and bring in their lessons](#run-it-day-to-day) | That account, and an approver's login |
 | [Handle reviews and reports](#handle-reviews-and-reports), and [lessons that teachers send](#lessons-that-teachers-send) | Write access to the GitHub repository |
@@ -15,6 +15,7 @@
 | [Let GitHub make and post the videos](#let-github-make-and-post-the-videos) | Both sign-ins, and admin rights on the GitHub repository |
 | [Post Shorts on Facebook](#post-shorts-on-facebook) | A Meta developer app, and an account with full control of the Mulat Page |
 | [Invite parents with lesson posts](#invite-parents-with-lesson-posts) | The same sign-in, as a secret on GitHub |
+| [Email new lessons to parents](#email-new-lessons-to-parents) | That Cloudflare account, a Resend account, the domain, and admin rights on the GitHub repository |
 | [Turn on the AI check](#turn-on-the-ai-check) | A Claude plan, and admin rights on the GitHub repository |
 | [Check pull requests from other people](#pull-requests-from-other-people) | Write access to the GitHub repository |
 
@@ -34,7 +35,9 @@ You can put a copy online with accounts of your own. Follow the steps below, and
 | The sender of login emails | `EMAIL_FROM` in `wrangler.jsonc` |
 | Where reviews and reports go | `repository` in `src/config/site.ts`, the site's address in `.github/ISSUE_TEMPLATE/`, and the links in `CONTRIBUTING.md` |
 | The GitHub account that writes to new reviewers | `iyanski` in `src/pages/help-review.astro` and `.github/ISSUE_TEMPLATE/3-reviewer.yml` |
-| The person responsible for teachers' details | `dataContact` in `src/config/site.ts` |
+| The person responsible for the details of teachers and parents, and the postal address in emails | `src/config/contact.ts` |
+| The senders of the emails to parents | `sender` in `src/api/new-lessons.ts` and `broadcastSender` in `src/newsletter/resend.ts` |
+| The name Mulat and who runs it, in the emails to parents and on the page where they sign up | `src/newsletter/emails.ts`, and `facts` in `src/pages/new-lessons.astro` |
 
 ## Put the site online
 
@@ -110,15 +113,22 @@ The teacher area is on hold, because teachers review lessons on GitHub. If you o
 
 People log in with a link that we email them, so there are no passwords. [Resend](https://resend.com) delivers the emails. Its free plan sends 100 a day.
 
-1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off, because tracking sends each login link through Resend's own address. Wait until it says **Verified**.
+1. In Resend, add your domain under **Domains**, and copy the records it shows into the domain's DNS settings. Leave click and open tracking off for it, because tracking sends each login link through Resend first. Wait until it says **Verified**.
 2. Check that `EMAIL_FROM` in `wrangler.jsonc` is an address at that domain. It is `login@mulat.ph` now.
-3. In Resend, create an API key with **Sending access** to that domain only.
+3. In Resend, create an API key with **Sending access** to that domain only. If [the emails to parents](#email-new-lessons-to-parents) are on, the Worker has a key already, so keep that one and skip step 4's `RESEND_API_KEY`.
 4. In a copy of this repository, run `npx wrangler login` once. Then run `npx wrangler secret put RESEND_API_KEY` and paste the key. Keep it out of this repository, chat and email.
 5. Make yourself an approver: `npm run accounts -- approver you@example.com "Your Name"`. It prints a private login link.
 6. Run `openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET`. The teacher area opens at once. Nobody needs to know this secret, so don't save it anywhere.
 7. Open the link from step 5 within an hour. Then log out, and ask for a link at `/teachers/#login` to check that emails arrive.
 
 Cloudflare's free plan allows 10 ms of computing time for each request. Check under the Worker's **Metrics** that logins stay below it, because nobody has measured them there yet.
+
+One person gets at most 30 login links a day, of which 10 asked for from one internet connection. One connection gets at most 80 for everyone on it. Someone who knows teachers' emails can still do harm until midnight UTC, 8 AM in the Philippines, and we accept all of these, because stricter limits would stop teachers just the same:
+
+- On the same school or phone network as a teacher, they can use up that teacher's 10 links there with one connection. The teacher can ask from another network, or you can make them a link with `npm run accounts -- login-link <email>`.
+- From elsewhere, with three or more connections, they can use up one teacher's links for the day everywhere. Make that teacher a link with the same command. We count new-style (IPv6) addresses in blocks of the size many homes get (/56), so someone whose provider gives a larger block needs only one connection.
+- On a network they share with teachers, they can use up its 80 links, even with made-up emails. Those count too, so that this limit doesn't show who has an account. That stops once the day's 10,000 rows for the teacher area's forms are used up, which a flood from many connections can cause on purpose. Until midnight UTC, someone with an account on the same network can then find out which emails have one. Even without a flood, they can find out that an email got an account that day, if they used up its links before. A new teacher's links start again when they join, so that nobody can use them up beforehand.
+- With the emails of several teachers and two or more connections, they can use up Resend's 100 emails a day. A home with both an old-style (IPv4) and a new-style address counts as two. Then nobody gets a link. The same command still works. If it happens again, move to a Resend plan with more emails.
 
 To close the area again, run `npx wrangler secret delete BETTER_AUTH_SECRET`. Accounts stay in the database. A new secret logs everyone out.
 
@@ -281,7 +291,7 @@ For a video made another way, `watermark <video>` adds Mulat, and `short` and `t
 
 `upload` sends both as unlisted and made for kids, and adds their ids to the lesson's file as `youtube:` and `short:`. Then open a pull request with that change. After a person has watched both and merged it, `publish` makes them public. YouTube allows 100 uploads a day, but may stop a new channel after far fewer.
 
-To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged, `unlist` takes the old one off the channel's page. Its links still work.
+To replace a video, remove its line from the lesson's file and upload the new one, which gets a new address. Once that is merged and the new one is public, `unlist` takes the old one off the channel's page. Its links still work. Then take the old one out of its grade's playlist by hand in YouTube Studio. Before those steps, the daily run could put it back.
 
 **The Short** is a puzzle of about 20 seconds: a question, two cards, three seconds to guess, the answer, the lesson's name, and the end. Its colors are those of the lesson's thumbnail. You write only the puzzle, as a small file in `scripts/short/`, which has examples. `kit.js` there says what a puzzle needs. Use numbers and pictures that the lesson's practice and exam don't, so it gives no answers away. The site doesn't show Shorts.
 
@@ -289,7 +299,7 @@ You can upload a video or a Short alone: `upload` tells them apart by their shap
 
 **To post at a set time**, add `--at` with a time in the Philippines: `npm run video -- upload shapes-around-us shapes-around-us-video.mp4 --at 2026-12-28T17:00`. The video stays private, and YouTube makes it public at that time by itself, so the computer can be off. It won't play on the lesson's page before then, so merge its `youtube:` line afterwards. Don't run `publish` for it. `reschedule` moves it to another time, and `status` says what YouTube has now. Videos go out on Mondays, Wednesdays and Fridays at 5 PM Philippine time, and each one's Short the day after: at 5 PM, or at 10 AM on a Saturday.
 
-**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public and its `youtube:` line is merged, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. Shorts stay out.
+**Playlists:** each grade has one on the channel, subject by subject, in the order to learn the lessons. Once a video is public, `playlist <lesson>` adds it, and makes the playlist if it is the grade's first. It never takes one out, so do that by hand when you replace a video, as the last of the steps above. Shorts stay out. `playlist --public` does it for every public lesson video, and [GitHub can run that each day](#let-github-make-and-post-the-videos).
 
 **The thumbnail** goes on with `use-thumbnail`, or YouTube picks a frame of the video. `make` adds the title, the grade and Mulat, in the look for that age: yellow for Grades 1 and 2, green for 3 and 4, dark blue for 5 and 6. You draw only the picture, as a small HTML file. `scripts/thumbnail/` has an example for each look, and the colors are in `look.css`. YouTube may first ask you to [verify your phone number](https://www.youtube.com/verify).
 
@@ -316,16 +326,18 @@ Two workflows do this, so no computer of ours has to be on:
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
 5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
 6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
+7. Every run, at least once a day, puts each lesson video that has gone public in its grade's playlist, if the secret `YOUTUBE_PLAYLIST_SIGN_IN` is there. It adds no unlisted videos, but one that is already in a playlist stays there until you take it out by hand.
 
 It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
 
-Unlisted videos can't be made public from GitHub, because its sign-in may only add videos. Use `publish` on your own computer.
+Unlisted videos can't be made public from GitHub, because the sign-in for uploads may only add videos. Use `publish` on your own computer.
 
 **The sign-ins** are secrets of the environment `lesson-videos`, which gives them only to runs of `main`. No npm package runs beside them, and GitHub's own actions there are pinned to exact versions. Anyone who can merge into `main` could still use them, so keep that list short.
 
 | Secret | What it can do | To take it back |
 | --- | --- | --- |
 | `YOUTUBE_SIGN_IN` | Add videos and thumbnails, and see the channel with its private videos. It can't change or delete a video | Remove the app from your [Google account](https://myaccount.google.com/connections). That ends the sign-in on your computer too |
+| `YOUTUBE_PLAYLIST_SIGN_IN` (optional) | Fill the playlists. YouTube has no smaller permission for that, so it could also change or delete videos. Only the playlist step gets it | The same as above |
 | `FACEBOOK_SIGN_IN` | Post and comment on the Mulat Page, read its comments, and change or delete posts there. Facebook has no smaller permission for posting | Remove the app under **Settings > Business integrations** on Facebook |
 
 Set it up once, on the Mac that has the sign-ins:
@@ -334,9 +346,10 @@ Set it up once, on the Mac that has the sign-ins:
 2. Under **Deployment branches and tags**, pick the option for selected branches, and add a rule for the branch `main`. Do this before you add a secret.
 3. Run `npm run video -- login --for-github`. Pick the account and the channel, and tick every box. This copies a new sign-in, smaller than the one on your computer. Under **Environment secrets**, add it as `YOUTUBE_SIGN_IN`.
 4. Run `npm run facebook -- copy-for-github`, and add what it copies as `FACEBOOK_SIGN_IN`.
-5. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
+5. For the playlists, run `npm run video -- login --for-playlists` the same way, and add what it copies as `YOUTUBE_PLAYLIST_SIGN_IN`. Without it, only the playlists wait: fill them with `playlist --public` on your own computer.
+6. Copy something else, so that the sign-in leaves your clipboard. Never paste one into a chat, an issue or a file.
 
-Until both are there, the workflow posts nothing and says so.
+Until `YOUTUBE_SIGN_IN` and `FACEBOOK_SIGN_IN` are there, the workflow posts nothing and says so.
 
 ## Post Shorts on Facebook
 
@@ -401,6 +414,36 @@ Two videos play on `/help-review/`: one invites teachers, and one shows how to s
 2. Under **Subtitles**, add English and upload the video's `.srt` file, with timing. The page turns captions on.
 3. Put the 11 characters at the end of the video's address in `teacherVideos` in `src/config/site.ts`, and open a pull request. While one is empty, the page plays our own copy, so it needs an `.mp4`, a `.vtt` and a `.webp` in `public/videos/`. Once the video plays from YouTube, delete them. If a new video is longer or shorter, change its length in `src/components/TeacherVideo.astro`.
 
+## Email new lessons to parents
+
+Parents choose grades at `/new-lessons/`, and open a link that we email them to confirm. On Saturday at about 8:43 AM in the Philippines, the workflow **Emails to parents** sends one email for each grade that got new lessons that week: five lessons in full, and links to the rest. [Resend](https://resend.com) keeps the list, sends the emails and handles who stops. We keep no address ourselves.
+
+**It is closed until you do all of this.** Until then the site doesn't offer it, and nothing is sent.
+
+1. In Resend, open **Domains** and add two, with the records that each one shows:
+
+   | Domain | Sends | Open and click tracking |
+   | --- | --- | --- |
+   | `mulat.ph` | The link that confirms an address, and teachers' login links | Off |
+   | `news.mulat.ph` | The weekly emails | On, under **Configuration**. It asks for a subdomain, such as `links`, and one more record |
+
+   Wait until both say **Verified**.
+2. Create an API key with **Full access**. One that can only send can't add anyone to the list. Never put it in this repository, chat or email.
+3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segment "Parents" and a topic for each grade. Don't rename them or change a topic's description in Resend, because we find them by those. If "Parents" was ever deleted, run the command again, and at once put back everyone who was in it, also those with no grade left or who unsubscribed. Until then they get no emails, and those who stop may not be deleted. The next daily run deletes those who had stopped. Its log also counts those who unsubscribed and have no segment and no grade, because it can't tell whether they were parents. Look for them in Resend under **Contacts**, and delete each one that you didn't add yourself. Run the command again each time a new grade opens on the site: until then nobody can sign up for that grade, and it gets no email.
+4. Run `npx wrangler secret put RESEND_API_KEY` and paste the key.
+5. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
+6. Have a lawyer read the [privacy notice](#privacy-notice). Then change the note at the top of `src/pages/privacy.astro`, so that it calls only the part about teachers a draft, and fill in both lines of `src/config/contact.ts`: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. Merging that opens the sign-up.
+7. Sign up yourself, with an address of your own, and check that the first email arrives and its button works.
+
+- **To see the emails first**, run `npm run newsletter -- preview`. It saves last week's as web pages in `dist-emails/`, and sends nothing.
+- **Opens and clicks** are in Resend, under **Broadcasts**. Trust the clicks more: some mail apps open every email by themselves, and others block the picture that counts it.
+- **The free plan** covers 1,000 parents, and 100 single emails a day. We stop at 80 confirm emails a day, 30 of them from one internet connection, and ask later parents to come back tomorrow.
+- **If parents read "Many parents signed up today" but few emails went out**, a flood of requests may have used up the sign-up's 5,000 database rows for the day. It then answers 503 until midnight UTC, 8 AM in the Philippines, and links already sent still work. To open the sign-up sooner, delete the row whose key starts with `sign-up` from the table `tries` of the `openacademy` database, in the Cloudflare dashboard. The teacher area's forms have their own row, `forms`.
+- **If a parent reads "This email address was confirmed or tried too often today"**, their mailbox confirmed 5 times that day, or pressed the confirm button 30 times, for example while Resend was down. They must wait until midnight UTC too, and a new link won't work before then. Deleting the `sign-up` row doesn't help, because these limits are in rows with scrambled keys.
+- **If Saturday's run fails**, Sunday's sends what is missing. You can also start it by hand on either day. It never sends the same grade and week twice. If a new lesson isn't on the live site, the run fails, so check that the site was put online. On Saturday that grade waits. On Sunday its email goes out without the missing lesson, which no later email names.
+- **To forget someone** who writes to us, delete them in Resend under **Contacts**. Each day the workflow deletes everyone who unsubscribed from everything and is in the segment "Parents" or has a grade, also if they are on another list of yours. It also deletes those in "Parents" who have no topic and no other segment left. A topic of yours that everyone gets by default (`opt_in`) counts too. A parent who still has one of these stays in "Parents" until they unsubscribe from everything, and gets no lessons without a grade. It leaves your other contacts alone.
+- **To stop**, set `postalAddress` back to `null`. Leave the workflow on, because it still deletes those who unsubscribe. If you stop for good, delete everyone in Resend under **Contacts** first, because the privacy notice then no longer tells parents what we keep.
+
 ## Turn on the AI check
 
 What it does is in [the README](../README.md#the-ai-check). To turn it on, once:
@@ -434,8 +477,29 @@ The AI reads code and lessons as text, and nothing from the pull request runs. L
 Counting starts when the site goes online. To see the numbers, run `npx wrangler login` once, then `npm run numbers`. A lesson or exam that nobody has used isn't listed. The approver's **Lesson and exam numbers** page will show them once teacher accounts are live. The preview shows made-up numbers and counts nothing.
 
 - The numbers count tries, not children.
-- Anyone can add to the totals, because children don't log in. The server refuses everything else, but can't stop someone sending made-up tries again and again. Those writes use up Cloudflare's free daily allowance. Counting then stops until the next day, and pages still open.
+- Anyone can add to the totals, because children don't log in. The server refuses everything else, and limits how many messages one internet connection sends in a minute (`wrangler.jsonc`). Someone can still send made-up tries below that limit, and one connection can use up the day's 75,000 rows in about half an hour. Counting then stops until midnight UTC, 8 AM in the Philippines, and pages still open. We accept this, because a daily limit for each connection would mean storing something about its address.
+- A message that the limits refuse still uses one of the 100,000 requests a day that Cloudflare's free plan gives our server code. When they are gone, counting, the teacher area and the videos in `public/videos/` stop until midnight UTC, and lessons and exams still open. Code can't prevent this. In the Cloudflare dashboard, under the domain's **Security** settings, add a rate limiting rule: when the path starts with `/api/` or `/videos/`, block an IP address that sends more than 200 requests in 10 seconds, for 10 seconds. It makes such a flood from one address take more than an hour instead of minutes. Don't go much lower: a school can share one address, and two classes of 60 may finish an exam in the same 10 seconds. While an address is blocked, its teachers can't log in or save, and a page sends a refused count again after 1 to 5 minutes only if it is still open. Afterwards, play the video on `/submit-lesson/` and jump around in it, to check that the rule doesn't stop it. The rule doesn't cover the workers.dev address, which we keep for old links, and we accept that. The paid Workers plan has no daily limit, but charges for requests above 10 million a month.
 - If a total looks wrong, correct it in the Cloudflare dashboard, in the tables `lesson_counts` and `exam_counts` of the `openacademy` database.
+
+## What parents and teachers think
+
+`/rate-mulat/` asks parents and teachers how likely they are to recommend Mulat to a friend, from 0 to 10. To see the answers, run `npm run feedback`. It shows the Net Promoter Score (NPS) for each month: the percent who gave 9 or 10, less the percent who gave 0 to 6. It goes from -100 to 100.
+
+You can also paste this into the console of the `openacademy` database in the Cloudflare dashboard:
+
+```sql
+SELECT month, who, SUM(answers) AS answers,
+  ROUND(100.0 * SUM(CASE WHEN score >= 9 THEN answers WHEN score <= 6 THEN -answers ELSE 0 END) / SUM(answers)) AS nps
+FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
+```
+
+- With fewer than 30 answers, one or two people move the score a lot, so the report says "too few to judge".
+- A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
+- Scores share the day's 75,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.
+- People who like Mulat, or are cross with it, answer more often than others. Follow how the score changes, more than the score itself.
+
+The table is `feedback_scores`, explained in `migrations/0008_feedback.sql`.
 
 ## Do the lessons help?
 
@@ -453,13 +517,13 @@ Read it with care:
 - "Not opened" means not on that device. A child may have read the lesson in class or on another phone, and children who share a device look like one.
 - A difference shows only from 30 tries on each side, and "no clear difference" means that it could be luck. With many exams, a few will still look clear by chance.
 - "Practise more" rounds and exams with no answers aren't kept.
-- A finished exam writes about 10 rows, and Cloudflare's free plan allows 100,000 a day, so about 10,000 finished exams a day are free.
+- A finished exam uses about 10 rows, and a lesson's start and finish use 2 each. Counting stops at 75,000 rows a day, so there is room for about 7,500 finished exams, or about 5,500 children who also do the lesson. Cloudflare's free plan allows 100,000, and the rest is for teachers, the parents' sign-up for emails and the daily cleanup. On a paid plan, raise `rowsADay` in `src/api/limits.ts`.
 
 The tables are `exam_results` and `answer_results`, explained in `migrations/0002_exam_results.sql`.
 
 ## Privacy notice
 
-`/privacy/` (`src/pages/privacy.astro`) tells teachers what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
+`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. It's a draft until a Philippine lawyer has checked it.
 
-- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/site.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
+- Before teacher accounts open, put the person responsible in `dataContact` in `src/config/contact.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and take the draft note off the page.
 - Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.

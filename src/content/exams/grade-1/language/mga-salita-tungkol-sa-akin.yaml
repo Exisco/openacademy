@@ -1,0 +1,112 @@
+plan: mga-salita-tungkol-sa-akin
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ako, ko o akin?"
+    questions:
+      - ask: "Nagpapakilala si Lito. Ano ang sasabihin niya? \"___ si Lito.\""
+        level: easy
+        choices: ["Akin", "Ako", "Ko"]
+        answer: "Ako"
+        why: "Ako ang ginagamit kapag nagpapakilala."
+      - ask: "Lapis ___ ito."
+        level: easy
+        choices: ["ko", "ako", "si"]
+        answer: "ko"
+        why: "Sa iyo ang lapis. Ko ang kasunod ng pangalan ng gamit."
+      - ask: "Ako ___ Mina."
+        level: easy
+        choices: ["ko", "si", "akin"]
+        answer: "si"
+        why: "Si ang nasa harap ng pangalan ng tao."
+      - ask: "Kanino ang bag? Sa ___ ang bag."
+        level: easy
+        choices: ["ako", "akin", "ko"]
+        answer: "akin"
+        why: "Pagkatapos ng \"sa\", akin ang ginagamit."
+      - ask: "Masaya ___ aso."
+        level: easy
+        choices: ["ko", "si", "ang"]
+        answer: "ang"
+        why: "Ginagamit ang salitang \"ang\" sa harap ng ngalan ng hayop, tulad ng aso."
+      - ask: "Dalawa ang payong, pula at asul. Kay Ana ang pula. Ano ang sasabihin ni Ana?"
+        level: hard
+        choices: ["Sa akin ang pula.", "Ko ang pula.", "Sa ako ang pula."]
+        answer: "Sa akin ang pula."
+        why: "Akin ang ginagamit kapag sinasabi kung kanino ang isang bagay. Kay Ana ang pula."
+      - ask: "Aling pangungusap ang tama?"
+        level: hard
+        choices: ["Marunong akin kumanta.", "Marunong kong kumanta.", "Marunong akong kumanta."]
+        answer: "Marunong akong kumanta."
+        why: "Ang ako ay nagiging akong bago ang kumanta."
+      - ask: "\"Pito na ___. Asul ang paborito ___ kulay.\" Anong dalawang salita ang kulang?"
+        level: hard
+        choices: ["akin, ako", "ko, akong", "ako, kong"]
+        answer: "ako, kong"
+        why: "Pito na ako. Asul ang paborito kong kulay."
+      - ask: "May nagtanong: \"Sino ang batang nasa larawan?\" Ikaw iyon. Ano ang isasagot mo?"
+        level: hard
+        choices: ["Ako iyon.", "Sa akin iyon.", "Bag ko iyon."]
+        answer: "Ako iyon."
+        why: "Sino ang tanong, kaya ako ang sagot."
+      - ask: "Nakita ni Tala ang nawawala niyang aklat. Ano ang sasabihin niya?"
+        level: hard
+        choices: ["Aklat si iyan!", "Aklat ko iyan!", "Aklat ako iyan!"]
+        answer: "Aklat ko iyan!"
+        why: "Kay Tala ang aklat, kaya ko ang ginagamit."
+  - name: "Mga salita tungkol sa sarili"
+    questions:
+      - ask: "Ano ang tawag sa pinakagusto mo?"
+        level: easy
+        choices: ["buhok", "edad", "paborito"]
+        answer: "paborito"
+        why: "Paborito ang pinakagusto mo sa lahat."
+      - ask: "Pitong taong gulang na si Ana. Ano ang sinasabi nito tungkol sa kaniya?"
+        level: easy
+        choices: ["edad niya", "buhok niya", "pangalan niya"]
+        answer: "edad niya"
+        why: "Edad ang nagsasabi kung ilang taon ka na."
+      - ask: "Alin ang pangalan ng tao?"
+        level: easy
+        choices: ["kulot", "walo", "Karlo"]
+        answer: "Karlo"
+        why: "Karlo ang tawag sa isang tao."
+      - ask: "Alin ang tungkol sa hitsura ng buhok?"
+        level: easy
+        choices: ["Mayo", "kulot", "anim"]
+        answer: "kulot"
+        why: "Puwedeng kulot o tuwid ang buhok."
+      - ask: "\"Marunong akong sumayaw.\" Ano ang sinasabi ng bata?"
+        level: easy
+        choices: ["ang edad niya", "ang kaya niyang gawin", "ang pangalan niya"]
+        answer: "ang kaya niyang gawin"
+        why: "Marunong ang sinasabi para sa bagay na kaya mo."
+      - ask: "Gusto ni Rico ang pula at dilaw. Pero asul ang pinakagusto niya. Ano ang paborito niyang kulay?"
+        level: hard
+        choices: ["pula", "dilaw", "asul"]
+        answer: "asul"
+        why: "Paborito ang pinakagusto, at iyon ay asul."
+      - ask: "Anim na taong gulang si Bea ngayon. Bukas ang kaarawan niya. Ilang taon na siya bukas?"
+        level: hard
+        choices: ["lima", "anim", "pito"]
+        answer: "pito"
+        why: "Nadaragdagan ng isa ang edad tuwing kaarawan."
+      - ask: "Alin ang sagot sa tanong na \"Ano ang hitsura mo?\""
+        level: hard
+        choices: ["Ako si Dino.", "Maikli ang buhok ko.", "Marunong akong magluto."]
+        answer: "Maikli ang buhok ko."
+        why: "Buhok ang bahagi ng hitsura."
+      - ask: "\"Ako si Nina. Walong taon na ako. Marunong akong magbisikleta.\" Ano ang **hindi** niya sinabi?"
+        level: hard
+        choices: ["ang pangalan niya", "ang paborito niya", "ang edad niya"]
+        answer: "ang paborito niya"
+        why: "Sinabi niya ang pangalan, edad at kaya niyang gawin. Wala ang paborito."
+      - ask: "May bagong kaklase ka. Gusto mong malaman kung ano ang itatawag mo sa kaniya. Ano ang itatanong mo?"
+        level: hard
+        choices: ["Ano ang pangalan mo?", "Ano ang paborito mo?", "Ilang taon ka na?"]
+        answer: "Ano ang pangalan mo?"
+        why: "Pangalan ang itinatawag natin sa isang tao."
