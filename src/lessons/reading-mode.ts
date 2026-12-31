@@ -140,7 +140,8 @@ for (const button of modeButtons)
   });
 addEventListener('popstate', () => choose(history.state?.steps ? 'steps' : 'full'));
 addEventListener('keydown', (event) => {
-  if (article.dataset.mode !== 'steps') return;
+  // In the rating window over the last step, the keys choose a score and close that window.
+  if (article.dataset.mode !== 'steps' || document.querySelector('dialog[open]')) return;
   if (event.key === 'Escape') return close();
   // Holding a key down must not race through the lesson, and Alt with an arrow is the browser's own Back.
   if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

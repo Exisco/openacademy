@@ -5,6 +5,7 @@
 import type { D1Database, ExecutionContext, RateLimit } from '@cloudflare/workers-types';
 import { addOne } from './count';
 import { addTry } from './exam';
+import { addLessonRating } from './lesson-ratings';
 import { isFlood, readShort } from './limits';
 import { addRating } from './ratings';
 import { sendVideo } from './video';
@@ -32,7 +33,7 @@ const safely = (response: Response) => {
 const answer = (status: number, headers: Record<string, string> = {}) => safely(new Response(null, { status, headers }));
 
 /** What anyone may send. Each gets a body that is short enough, from a connection that hasn't sent too many, and must ask `isDayFull` before it writes. */
-const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry, '/api/ratings': addRating };
+const actions: Record<string, typeof addOne> = { '/api/count': addOne, '/api/exam': addTry, '/api/lesson-ratings': addLessonRating, '/api/ratings': addRating };
 
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {

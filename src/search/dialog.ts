@@ -47,7 +47,7 @@ const form = make('form', {}, input, close);
 const status = make('p', { className: 'search-status' });
 status.setAttribute('role', 'status');
 const list = make('ul');
-const dialog = make('dialog', { className: 'search no-print' }, form, status, list);
+const dialog = make('dialog', { className: 'window search no-print' }, form, status, list);
 dialog.setAttribute('aria-label', words.label);
 document.body.append(dialog);
 
