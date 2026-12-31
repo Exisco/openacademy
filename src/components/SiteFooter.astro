@@ -1,6 +1,7 @@
 ---
 /** Foot of every page: the name, a block for each open grade, and the links for teachers and about the project. */
 import { speak } from '../config/language';
+import { lessonEmailsOpen } from '../config/contact';
 import { repository, site } from '../config/site';
 import { levels } from '../curriculum/levels';
 import { pageAddress } from '../lessons/facebook';
@@ -10,7 +11,7 @@ import { gradeColours } from './subject-looks';
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    links: 'More on this site', grades: 'Grades', teachers: 'For teachers', about: 'About',
+    links: 'More on this site', grades: 'Grades', teachers: 'For teachers', about: 'About', emails: 'New lessons by email',
     made: 'is an educational initiative by', run: ', operated by Exisco.',
     who: 'It is an independent, volunteer-built project. It is not a government website.',
     submit: 'Submit a lesson', checked: 'How lessons are checked', help: 'How to help',
@@ -21,7 +22,7 @@ const words = say({
     credits: 'Fonts: Andika, Figtree, Grandstander, Inter and JetBrains Mono (SIL Open Font License). Icons follow Lucide (ISC licence).',
   },
   fil: {
-    links: 'Iba pa sa website na ito', grades: 'Mga grade', teachers: 'Para sa mga guro', about: 'Tungkol sa amin',
+    links: 'Iba pa sa website na ito', grades: 'Mga grade', teachers: 'Para sa mga guro', about: 'Tungkol sa amin', emails: 'Mga bagong aralin sa email',
     made: 'ay inisyatibang pang-edukasyon ng', run: ', na pinapatakbo ng Exisco.',
     who: 'Malayang proyekto ito ng mga boluntaryo. Hindi ito website ng gobyerno.',
     submit: 'Magpadala ng aralin', checked: 'Paano sinusuri ang mga aralin', help: 'Paano tumulong',
@@ -32,7 +33,7 @@ const words = say({
     credits: 'Mga font: Andika, Figtree, Grandstander, Inter at JetBrains Mono (SIL Open Font License). Batay sa Lucide (lisensiyang ISC) ang mga icon.',
   },
   ceb: {
-    links: 'Uban pa niining website', grades: 'Mga grade', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo',
+    links: 'Uban pa niining website', grades: 'Mga grade', teachers: 'Para sa mga magtutudlo', about: 'Mahitungod namo', emails: 'Mga bag-ong leksyon sa email',
     made: 'usa ka inisyatibang pang-edukasyon sa', run: ', nga gipadagan sa Exisco.',
     who: 'Independente kini nga proyekto sa mga boluntaryo. Dili kini website sa gobyerno.',
     submit: 'Pagpadala og leksyon', checked: 'Giunsa pagsusi ang mga leksyon', help: 'Giunsa pagtabang',
@@ -46,7 +47,7 @@ const words = say({
 const grades = levels.filter((level) => level.open);
 const groups = [
   { title: words.teachers, links: [['/submit-lesson/', words.submit], ['/review-checklist/', words.checked], ['/help-review/', words.help]] },
-  { title: words.about, links: [['/about/', words.project], ['/contributors/', words.people], ['/rate-mulat/', words.rate], ['/what-we-count/', words.count], ['/privacy/', words.privacy]] },
+  { title: words.about, links: [...(lessonEmailsOpen ? [['/new-lessons/', words.emails]] : []), ['/about/', words.project], ['/contributors/', words.people], ['/rate-mulat/', words.rate], ['/what-we-count/', words.count], ['/privacy/', words.privacy]] },
 ];
 ---
 <footer class="no-print site-footer">
