@@ -18,7 +18,7 @@ screens:
       - He has a papa, a mama and a baby sister.
     fil:
       - Ito si Ben at ang *pamilya* niya.
-      - May papa, mama at sanggol na kapatid siya.
+      - Mayroon siyang papa, mama at sanggol na kapatid.
     tip:
       en: "Point to each person and say who it is. Ask: “Who is the smallest?”"
       fil: "Ituro ang bawat isa at sabihin kung sino siya. Itanong: “Sino ang pinakamaliit?”"
@@ -32,7 +32,7 @@ screens:
       - Kasama niya sa bahay ang kaniyang tatay at lola.
     tip:
       en: "Some children call their father Papa, and some say Tatay. Ask: “What do we say at home?”"
-      fil: "May tumatawag ng Papa, at may tumatawag ng Tatay. Itanong: “Ano ang tawag natin dito sa bahay?”"
+      fil: "Papa ang tawag ng ibang bata sa kanilang ama, at Tatay naman ang tawag ng iba. Itanong: “Ano ang tawag natin sa ama?”"
   - kind: look
     scene: "home: old-man 34, child-hat 64"
     en:
@@ -43,7 +43,7 @@ screens:
       - "*Pamilya* rin sila!"
     tip:
       en: "Say: “A family can be big or small.” Then ask: “What do you think Omar and his lolo do together?”"
-      fil: "Sabihin: “Puwedeng malaki o maliit ang pamilya.” Pagkatapos, itanong: “Ano kaya ang ginagawa nina Omar at ng lolo niya nang magkasama?”"
+      fil: "Sabihin: “Puwedeng malaki o maliit ang pamilya.” Pagkatapos, itanong: “Ano kaya ang ginagawa ni Omar at ng lolo niya kapag magkasama sila?”"
   - kind: look
     scene: "plain: woman 18, heart 50 20, plane 50 52 small, child-waving 82 flip"
     en:
@@ -65,7 +65,7 @@ screens:
       - Who else is in our family?
     fil:
       - Pumalakpak tayo para sa pamilya natin!
-      - Sabihin ang isang pangalan. Pumalakpak nang *isa*.
+      - Sabihin ang isang pangalan. Pumalakpak nang *isang beses*.
       - Sabihin ang susunod na pangalan. Palakpak ulit!
       - Sino pa ang nasa pamilya natin?
     tip:
@@ -79,10 +79,10 @@ screens:
     pictures:
       - scene: "home: old-man 50"
         en: This is a lolo.
-        fil: Ito ay lolo.
+        fil: Lolo ito.
       - scene: "home: woman-baby 50"
         en: This is a mama with a baby.
-        fil: Ito ay mama na may kargang sanggol.
+        fil: Mama ito na may kargang sanggol.
   - kind: tap
     ask:
       en: Nina lives with her tatay and her lola. Which one is Nina’s family?

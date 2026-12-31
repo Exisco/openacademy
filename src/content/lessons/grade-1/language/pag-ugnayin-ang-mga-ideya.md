@@ -18,7 +18,7 @@ Kaya mo nang magsabi ng ideya sa isang pangungusap. Ano ang ginawa mo kaninang u
 
 ## Explanation
 
-Kapag dalawa ang ideya, puwede natin itong **pagdugtungin**. May mga salitang parang pandikit!
+Kapag dalawa ang ideya, puwede natin silang **pagdugtungin**. May mga salitang parang pandikit!
 
 **1. Pareho o magkaiba?**
 
@@ -130,7 +130,7 @@ Sagutin nang malakas.
 
 Pasalita ang araling ito. Gamitin ang mga salita sa buong araw: "Magdadala tayo ng payong, **kasi** madilim ang ulap." Tanungin ang bata: "Bakit?" "Ano ang nangyari pagkatapos?"
 
-Kung nagkapalit ang *kasi* at *kaya*, itanong: "Alin ang nauna?" Ang nauna ang karaniwang dahilan.
+Kung nagkapalit ang *kasi* at *kaya*, itanong: "Alin ang nauna?" Kadalasan, ang nauna ang dahilan.
 
 Puwedeng sumagot ang bata sa wikang gamit ninyo sa bahay. May ganitong mga salitang pandugtong ang bawat wika.
 

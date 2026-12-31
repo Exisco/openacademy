@@ -90,21 +90,21 @@ concepts:
         choices: ["put the box in the sun", "take out all the ice", "put ice and fish in layers, with ice on top"]
         answer: "put ice and fish in layers, with ice on top"
         why: "Layers keep every fish cold, not only the ones at the bottom."
-      - ask: "The harvest is 35 kg of fish. There are only 20 kg of ice, at 1 kg for each kilogram of fish. How much more ice is needed?"
+      - ask: "The harvest is 35 kg of fish. Each kilogram of fish needs 1 kg of ice. There is only 20 kg of ice. How much more ice is needed?"
         level: hard
         choices: ["15 kg", "55 kg", "20 kg"]
         answer: "15 kg"
         why: "35 − 20 = 15."
-      - ask: "Two crates were caught at the same time. Crate A was dropped, and its fish are bruised. What will most likely happen?"
+      - ask: "Two crates hold fish that were caught at the same time. Crate A was dropped, and its fish are bruised. What will most likely happen?"
         level: hard
         choices: ["The fish in Crate A will grow.", "The fish in Crate B will spoil sooner.", "The fish in Crate A will spoil sooner."]
         answer: "The fish in Crate A will spoil sooner."
         why: "Bruised fish spoil sooner, so workers handle them gently."
-      - ask: "A family can sell 12 kg and eat 3 kg today. How many kilograms should they catch today?"
+      - ask: "A family can sell 12 kg and eat 3 kg today. They have already caught 6 kg. How many more kilograms should they catch today?"
         level: hard
-        choices: ["15 kg", "9 kg", "36 kg"]
-        answer: "15 kg"
-        why: "12 + 3 = 15. More than that may spoil."
+        choices: ["9 kg", "15 kg", "21 kg"]
+        answer: "9 kg"
+        why: "12 + 3 = 15 and 15 − 6 = 9. More than that may spoil."
       - ask: "Fish were caught at 5:00 a.m., but they got ice only at 11:00 a.m. What went wrong?"
         level: hard
         choices: ["They got too much ice.", "They were caught too early.", "They were chilled too late."]

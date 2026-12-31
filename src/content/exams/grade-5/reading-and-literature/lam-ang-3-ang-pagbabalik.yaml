@@ -43,7 +43,7 @@ concepts:
         choices: ["tumilaok ang tandang sa tabi ng mga buto, nilunok si Lam-ang, sumisid si Marcos", "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto", "sumisid si Marcos, nilunok si Lam-ang, tumilaok ang tandang sa tabi ng mga buto"]
         answer: "nilunok si Lam-ang, sumisid si Marcos, tumilaok ang tandang sa tabi ng mga buto"
         why: "Hinanap ni Marcos ang mga buto pagkatapos malunok si Lam-ang. Saka tumilaok ang tandang."
-      - ask: "Ano kaya ang nangyari kung may kulang sa mga butong natagpuan ni Marcos?"
+      - ask: "Ano kaya sana ang nangyari kung may kulang sa mga butong natagpuan ni Marcos?"
         level: hard
         choices: ["Nabuhay pa rin sana agad si Lam-ang.", "Hindi sana nabuhay muli si Lam-ang.", "Naging isda sana si Marcos."]
         answer: "Hindi sana nabuhay muli si Lam-ang."
@@ -92,8 +92,8 @@ concepts:
         why: "Matapang at masunurin na siya sa tungkulin noon pa. Bago ang pag-amin na kailangan niya ang tulong."
       - ask: "Alin ang pinakamabuting buod ng pagbabago ni Lam-ang?"
         level: hard
-        choices: ["mula sa pagiging mabait, hanggang sa pagiging sakim", "mula sa pagiging matapang, hanggang sa pagiging duwag", "mula sa pag-asa sa sariling lakas, hanggang sa pagpapahalaga sa tulong ng iba"]
-        answer: "mula sa pag-asa sa sariling lakas, hanggang sa pagpapahalaga sa tulong ng iba"
+        choices: ["Dati, mabait siya sa kaniyang mga kaibigan. Ngayon, sakim na siya.", "Dati, matapang siya. Ngayon, duwag na siya at ayaw nang tumupad ng tungkulin.", "Dati, sa sariling lakas lang siya nagtitiwala. Ngayon, pinahahalagahan na niya ang tulong ng iba."]
+        answer: "Dati, sa sariling lakas lang siya nagtitiwala. Ngayon, pinahahalagahan na niya ang tulong ng iba."
         why: "Sinabi niya: \"Dahil sa inyo, buhay ako.\""
       - ask: "Kung may bagong mabigat na tungkulin si Lam-ang pagkatapos ng kuwento, alin ang **pinakamalamang** na gagawin niya?"
         level: hard
@@ -102,11 +102,11 @@ concepts:
         why: "Natutuhan niyang kailangan niya ang iba."
       - ask: "Sa Bahagi 1, mag-isang hinarap ni Lam-ang ang mga mandirigma. Ano ang kaibahan ng Bahagi 3?"
         level: hard
-        choices: ["Wala nang panganib.", "Iba ang nagligtas sa kaniya.", "Hindi na siya tumutupad ng tungkulin."]
-        answer: "Iba ang nagligtas sa kaniya."
+        choices: ["Wala nang panganib.", "Kinailangan niya ang tulong ng iba.", "Hindi na siya tumutupad ng tungkulin."]
+        answer: "Kinailangan niya ang tulong ng iba."
         why: "Sina Ines, Marcos at ang mga hayop ang nagligtas sa kaniya."
       - ask: "Sabi ni Omar, \"Hindi pa nagbabago si Lam-ang noong gabi bago siya sumisid.\" Aling detalye ang **hindi** tugma sa sinabi ni Omar?"
         level: hard
         choices: ["Gabi na noon.", "Tungkulin niya ang sumisid.", "Sinabi niyang natatakot siya."]
         answer: "Sinabi niyang natatakot siya."
-        why: "Hindi niya dating sinasabi ang takot niya. May nagsisimula nang magbago."
+        why: "Hindi niya dating sinasabi ang takot niya. Nagsisimula na siyang magbago."

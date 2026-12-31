@@ -118,7 +118,7 @@ He can leave at **06:10**, or 6:10 a.m.
 
 The jumps are 40 minutes, 1 hour, and 4 hours and 45 minutes.
 
-40 minutes + 45 minutes = 85 minutes, or 1 hour and 25 minutes. Then add the 5 hours.
+40 minutes + 45 minutes = 85 minutes, or 1 hour and 25 minutes. Add the hours: 1 hour + 4 hours = 5 hours.
 
 The trip is **6 hours and 25 minutes**.
 

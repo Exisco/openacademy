@@ -99,13 +99,13 @@ concepts:
         level: hard
         choices: ["She gets one straight line.", "She gets a square.", "She gets a triangle."]
         answer: "She gets one straight line."
-        why: "The dots need to be out of line, so that there is a space inside."
+        why: "To make a triangle, the 3 dots must not be in one straight line."
       - ask: "A rectangle is 8 cm long and 5 cm wide. You have drawn one 8 cm side and both 5 cm sides. How long is the last side?"
         level: hard
         choices: ["5 cm", "8 cm", "13 cm"]
         answer: "8 cm"
         why: "Opposite sides of a rectangle are equal."
-      - ask: "Carlo draws a line 5 cm long. At each end he draws a 5 cm line that leans to the right. He joins the open ends. Why is it **not** a square?"
+      - ask: "Carlo draws a line 5 cm long. At each end he draws a 5 cm line that leans to the right by the same amount. He joins the open ends. Why is it **not** a square?"
         level: hard
         choices: ["It has no right angles.", "It has only 3 sides.", "It has no equal sides."]
         answer: "It has no right angles."
@@ -152,11 +152,11 @@ concepts:
         choices: ["It has 4 equal sides.", "It has 4 angles.", "It has 4 right angles."]
         answer: "It has 4 angles."
         why: "Every quadrilateral has 4 angles. Its sides and angles can be different."
-      - ask: "You draw one diagonal in a square. Which shapes do you see?"
+      - ask: "You draw one diagonal in each of 3 separate squares. How many triangles do you make altogether?"
         level: hard
-        choices: ["2 triangles", "2 squares", "4 triangles"]
-        answer: "2 triangles"
-        why: "The diagonal joins two opposite vertices and cuts the square into 2 triangles."
+        choices: ["6", "3", "12"]
+        answer: "6"
+        why: "Each diagonal cuts its square into 2 triangles. 3 × 2 = 6."
       - ask: "Joy turns a triangle upside down and makes a copy that is two times as big. Which property stays the same?"
         level: hard
         choices: ["the space that it covers", "the length of the sides", "the number of sides"]

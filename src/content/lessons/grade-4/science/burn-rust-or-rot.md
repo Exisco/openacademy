@@ -35,14 +35,14 @@ Learn this from pictures and from adults. **Never test it with fire.**
 
 To **react** means to change into something new when two materials meet.
 
-- **Iron** reacts with air and water. It forms brown **rust**.
+- **Iron** reacts with air and water. It forms brown **rust**. Don't pick up rusty nails. If one cuts you, wash the cut and tell an adult right away.
 - **Eggshell** reacts with vinegar. Bubbles of gas form.
 - **Gold** hardly reacts with air or water. It stays shiny for a very long time.
 
 **3. Does it break down?**
 
 - **Degradable** materials break down into smaller parts over time, because of sunlight, heat, water or living things.
-- **Biodegradable** materials are broken down **by living things**, such as fungi, earthworms and bacteria (living things too small to see). They become part of the soil. Banana peels, leaves and paper are biodegradable.
+- **Biodegradable** materials are broken down **by living things**, such as fungi, earthworms and bacteria (living things too small to see). They **rot** and become part of the soil. Banana peels, leaves and paper are biodegradable.
 
 Most plastic is **not** biodegradable. Sunlight can crack it into tiny pieces, but the tiny pieces are still plastic, and they stay for a very long time.
 
@@ -107,7 +107,7 @@ In moist soil, fungi, worms and other living things break it down.
 
 Sunlight cracked it. Living things did not turn it into soil. The pieces are still plastic.
 
-**No.** It only broke into smaller plastic pieces.
+**No.** Sunlight broke it into smaller pieces, so it is **degradable**. But living things did not break it down, so it is **not biodegradable**.
 
 ### Example 6
 

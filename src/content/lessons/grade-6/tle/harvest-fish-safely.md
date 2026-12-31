@@ -52,7 +52,7 @@ A net with **wide holes** lets small fish swim out. A net with **fine holes** ca
 **Safety precautions**
 
 - **Children stay out of the pond.** You may watch from a safe place, with an adult who can swim right beside you.
-- Adults work **with partners**, and keep a pole or rope ready to reach someone who falls in.
+- Adults work **with partners**, and keep a pole or rope ready to reach someone who falls in. If you see someone fall in, shout for an adult. **Never go into the water to help**.
 - **Watch for spines.** Tilapia have sharp fins on their backs. Catfish have spines that can sting. Adults wear thick gloves and boots.
 - **Unplug electric pumps** before anyone enters the water. Never use electricity or poison to catch fish. Both can kill people, and both are against the law.
 - **Lift heavy crates together**, with bent knees.

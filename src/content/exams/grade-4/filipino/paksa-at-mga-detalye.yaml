@@ -53,7 +53,7 @@ concepts:
         choices: ["Ang Tuka ng Maya", "Ang Katawan ng Maya", "Mga Hayop sa Mundo"]
         answer: "Ang Katawan ng Maya"
         why: "Tatlong bahagi ng katawan ng maya ang inilarawan."
-      - ask: "\"Tatlong kulay ang watawat sa itaas at gilid nito.\" Bakit **hindi** ito sapat na pangunahing ideya ng tekstong tungkol sa kulay, araw at mga bituin ng watawat?"
+      - ask: "\"May asul, pula at puti ang watawat.\" Bakit **hindi** ito sapat na pangunahing ideya ng tekstong tungkol sa kulay, araw at mga bituin ng watawat?"
         level: hard
         choices: ["Masyado itong malawak.", "Hindi ito tungkol sa watawat.", "Hindi nito nasasaklaw ang araw at mga bituin."]
         answer: "Hindi nito nasasaklaw ang araw at mga bituin."
@@ -100,11 +100,11 @@ concepts:
         choices: ["ang munisipyo", "ang plaza", "ang simbahan"]
         answer: "ang munisipyo"
         why: "Sa kanan ang simbahan, at sa kaliwa ang munisipyo."
-      - ask: "\"Mas mabigat ang pakwan kaysa sa melon. Mas mabigat ang melon kaysa sa dalandan.\" Alin ang tamang impormasyon mula rito?"
+      - ask: "\"Malaki at bilog ang pakwan. Berde ang balat nito. Pula at makatas ang laman.\" Alin ang tamang impormasyon mula rito?"
         level: hard
-        choices: ["Pareho ang bigat ng tatlo.", "Pinakamabigat ang melon.", "Pinakamagaan ang dalandan."]
-        answer: "Pinakamagaan ang dalandan."
-        why: "Mas mabigat ang melon sa dalandan, at mas mabigat pa ang pakwan."
+        choices: ["Tuyo ang laman ng pakwan.", "Pula ang balat ng pakwan.", "Magkaiba ang kulay ng balat at ng laman."]
+        answer: "Magkaiba ang kulay ng balat at ng laman."
+        why: "Berde ang balat, at pula ang laman."
       - ask: "Isusulat mo ang teksto na \"Ligtas ang aming paaralan.\" Aling detalye ang idadagdag mo?"
         level: hard
         choices: ["Asul ang pinta ng mga silid.", "May bantay sa tarangkahan buong araw.", "Marami akong kaibigan doon."]
@@ -121,7 +121,7 @@ concepts:
         level: easy
         choices: ["May bahay ang pagong.", "Apat ang paa ng pagong.", "Humanga ako sa pagong."]
         answer: "Humanga ako sa pagong."
-        why: "Sinasabi ng una ang naramdaman. Impormasyon ang dalawa."
+        why: "Sinasabi ng \"Humanga ako\" ang naramdaman. Impormasyon ang dalawang iba pa."
       - ask: "Aling salita ang tumutulong magbigay ng dahilan?"
         level: easy
         choices: ["dahil", "kailan", "saan"]
@@ -131,7 +131,7 @@ concepts:
         level: easy
         choices: ["Nagulat ako sa laki ng silid.", "Tatlo ang bintana ng silid.", "Natuwa ako sa silid."]
         answer: "Tatlo ang bintana ng silid."
-        why: "Mabibilang ang mga bintana. Damdamin ang dalawa."
+        why: "Mabibilang ang mga bintana. Damdamin ang sinasabi ng dalawang iba pa."
       - ask: "\"Nalungkot ako sa nabasa ko.\" Ano ang kulang para maging mas malinaw ang reaksiyon?"
         level: easy
         choices: ["ang pangalan ng guro", "ang dahilan", "ang petsa ngayon"]
@@ -161,4 +161,4 @@ concepts:
         level: hard
         choices: ["Isang araw lang nabubuhay ang bulaklak.", "Bulaklak ang gumamela, dahil may talulot ito.", "Nagulat ako, dahil isang araw lang pala ang buhay nito."]
         answer: "Nagulat ako, dahil isang araw lang pala ang buhay nito."
-        why: "May naramdaman at may dahilan mula sa teksto ang una. Impormasyon ang iba."
+        why: "Sinasabi ng \"Nagulat ako\" ang naramdaman, at mula sa teksto ang dahilan. Impormasyon ang iba."

@@ -57,7 +57,7 @@ concepts:
         level: hard
         choices: ["Cardboard is brown.", "Cardboard can burn.", "Cardboard is light."]
         answer: "Cardboard can burn."
-        why: "The other two are true, but they are physical properties."
+        why: "Being light and being brown are physical properties."
   - name: "Does it react?"
     questions:
       - ask: "What is the brown, crumbly material that forms on iron?"
@@ -137,10 +137,10 @@ concepts:
         choices: ["in moist soil", "in a dry glass jar", "on a metal shelf"]
         answer: "in moist soil"
         why: "Moist soil is full of living things that break down leaves."
-      - ask: "Sunlight breaks a plastic bag into tiny pieces. Why is it still **not** biodegradable?"
+      - ask: "A plastic rope left in the sun for years has become tiny threads. Why is it still **not** biodegradable?"
         level: hard
-        choices: ["The pieces are too small to see.", "The pieces are still plastic, and living things did not break them down.", "The bag was thrown away in the morning."]
-        answer: "The pieces are still plastic, and living things did not break them down."
+        choices: ["The threads are too small to see.", "The threads are still plastic, and living things did not break them down.", "The rope was once very strong."]
+        answer: "The threads are still plastic, and living things did not break them down."
         why: "Biodegradable materials are broken down by living things."
       - ask: "After a month in moist soil, Item X has holes and is falling apart, with fungi on it. Item Y looks the same. What could they be?"
         level: hard

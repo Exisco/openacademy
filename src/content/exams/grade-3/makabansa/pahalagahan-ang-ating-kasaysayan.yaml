@@ -18,7 +18,7 @@ concepts:
         choices: ["hindi ito sinusulatan", "tinatanggalan ito ng bato", "iniiwanan ito ng basura"]
         answer: "hindi ito sinusulatan"
         why: "Napananatiling maayos ang gusali kapag hindi ito sinusulatan."
-      - ask: "Gusto mong malaman ang pista noon. Kanino ka puwedeng magtanong?"
+      - ask: "Gusto mong malaman ang tungkol sa pista noon. Kanino ka puwedeng magtanong?"
         level: easy
         choices: ["sa sanggol", "sa pusa", "kay Lola"]
         answer: "kay Lola"
@@ -38,7 +38,7 @@ concepts:
         choices: ["sabihin ito sa nakatatanda o sa barangay", "makipag-away sa nagsusulat", "sumulat din sa tabi nito"]
         answer: "sabihin ito sa nakatatanda o sa barangay"
         why: "Matutulungan siya ng nakatatanda, at ligtas ito para sa kaniya."
-      - ask: "Bakit nakatutulong sa atin **ngayon** ang kuwento ng lumang baha?"
+      - ask: "Bakit nakatutulong sa atin **ngayon** ang kuwento tungkol sa baha noon?"
         level: hard
         choices: ["Nalalaman natin kung paano maghanda.", "Nababago natin ang nangyari noon.", "Natitiyak nating hindi na babaha."]
         answer: "Nalalaman natin kung paano maghanda."
@@ -100,7 +100,7 @@ concepts:
         choices: ["pagtawanan ang mga bangkero", "tulungan ang mga bangkero na makahanap ng ibang kita", "sirain ang tulay sa gabi"]
         answer: "tulungan ang mga bangkero na makahanap ng ibang kita"
         why: "Nakatutulong ang tulay, at dapat ding isipin ang mga nahirapan."
-      - ask: "Gumagamit si Nilo ng cellphone para irekord ang kuwento ni Lola, at pinayagan siya nito. Ano ang ipinakikita nito?"
+      - ask: "Pinayagan ni Lola si Nilo na irekord sa cellphone ang kuwento niya. Ano ang ipinakikita nito?"
         level: hard
         choices: ["Hindi na kailangan si Lola.", "Mas mahalaga ang cellphone kaysa sa kuwento.", "Nakatutulong ang bagong gamit na ingatan ang lumang kuwento."]
         answer: "Nakatutulong ang bagong gamit na ingatan ang lumang kuwento."

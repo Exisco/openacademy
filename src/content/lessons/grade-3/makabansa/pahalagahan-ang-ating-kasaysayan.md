@@ -48,7 +48,7 @@ Ang **pagpapahalaga** ay pagkilala na mahalaga ang isang bagay, at pagpapakita n
 Hindi ibig sabihin ng pagpapahalaga sa noon na ayaw natin ng bago. Puwedeng sabay!
 
 - **Gamitin nang maayos** ang mga bagong bagay, tulad ng daan, aklatan at parke.
-- **Magpasalamat** sa mga nagtulungan para dito.
+- **Magpasalamat** sa mga nagtulungan para rito.
 - **Pag-isipan** kung sino ang matutulungan at kung sino ang mahihirapan. Sabihin nang magalang kung may dapat ayusin.
 
 ## Worked examples
@@ -102,7 +102,7 @@ Mas tama ito: "**May matututuhan tayo sa mga lumang kuwento, kahit bago na ang p
 2. Ano ang ginawa nina Mina at Lolo Doy para pahalagahan ito?
 3. Magbigay ng dalawang paraan para pahalagahan ang kasaysayan ng inyong komunidad.
 4. May bagong aklatan sa barangay. Ano ang isang magagawa mo para pahalagahan ito?
-5. Tapusin: "Nagpapasalamat ako kay ___, dahil ___." Pumili ng tao mula sa inyong komunidad, noon o ngayon.
+5. Tapusin: "Nagpapasalamat ako kay (o sa) ___, dahil ___." Pumili ng tao mula sa inyong komunidad, noon o ngayon.
 
 ## Self-check
 
@@ -116,7 +116,7 @@ Mas tama ito: "**May matututuhan tayo sa mga lumang kuwento, kahit bago na ang p
 
 1. Pinatunog ito noong may bagyo, kaya nakalikas ang marami. Ipinaaalala nito ang pagtutulungan.
 2. Nilinis nila ang paligid nito, at isinulat ni Mina ang kuwento.
-3. Alinman sa dalawa: makinig at magtanong; alagaan ang lumang lugar; itala ang kuwento; makilahok sa pagdiriwang
+3. Alinmang dalawa sa mga ito: makinig at magtanong; alagaan ang lumang lugar; itala ang kuwento; makilahok sa pagdiriwang
 4. Halimbawa: Iingatan ko ang mga aklat, at isasauli ko ang hiniram.
 5. Halimbawa: Nagpapasalamat ako sa mga unang guro, dahil natutong bumasa ang mga tao rito.
 
@@ -124,7 +124,7 @@ Mas tama ito: "**May matututuhan tayo sa mga lumang kuwento, kahit bago na ang p
 
 1. Tama ang anumang luma at mahalagang bagay o lugar.
 2. Tama kung may dahilan. Halimbawa: Dito nagkikita ang mga tao tuwing pista.
-3. Halimbawa: Ikukuwento ko ito sa kapatid ko.
+3. Halimbawa: Hindi ko ito susulatan, at hindi ako magkakalat sa paligid nito.
 
 ## Note for the parent or facilitator
 

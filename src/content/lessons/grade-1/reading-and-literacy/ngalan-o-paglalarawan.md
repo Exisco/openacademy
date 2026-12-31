@@ -43,7 +43,7 @@ Sinasabi nito **kung ano ang katangian** ng tao, bagay o iba pa.
 
 - tao: **mabait** na nanay
 - lugar: **malinis** na parke
-- bagay: **pula** na bola
+- bagay: **pulang** bola
 - hayop: **maliit** na pusa
 - ginagawa: **mabagal** na sayaw
 - nangyayari: **malakas** na ulan
@@ -63,7 +63,7 @@ words fish
 
 Ano ang tawag dito? **Isda**. Ngalan iyan!
 
-Ano ang isda? **Basa** at **madulas**. Naglalarawan ang mga iyan!
+Ano ang katangian ng isda? **Basa** at **madulas**. Naglalarawan ang mga iyan!
 
 ## Worked examples
 
@@ -85,7 +85,7 @@ Ito ang tawag sa bagay na gamit kapag umuulan.
 
 Hindi ito tawag sa isang bagay. Sinasabi nito kung ano ang amoy.
 
-**Naglalarawan** ito. Halimbawa: mabango na bulaklak.
+**Naglalarawan** ito. Halimbawa: mabangong bulaklak.
 
 ### Halimbawa 3
 
@@ -152,10 +152,10 @@ Sagutin nang malakas.
 
 ## Note for the parent or facilitator
 
-Basahin nang malakas ang aralin kung hindi pa bumabasa ang bata. Laruin muna ang hulaan. Kapag nahirapan, magsimula sa kulay at laki.
+Basahin nang malakas ang aralin kung hindi pa marunong bumasa ang bata. Laruin muna ang hulaan. Kapag nahirapan, magsimula sa kulay at laki.
 
 Tama rin ang sagot sa wikang gamit ninyo sa bahay. Ang mahalaga ay makilala ng bata kung tawag ito o katangian.
 
-May mga salitang magkahawig, tulad ng *tuwa* at *masaya*. *Tuwa* ang tawag sa nararamdaman, at *masaya* ang naglalarawan. Hayaang pagsamahin muna ng bata ang mga ito. Masasanay rin siya.
+May mga salitang magkahawig, tulad ng *tuwa* at *masaya*. *Tuwa* ang tawag sa nararamdaman, at *masaya* ang naglalarawan. Ayos lang kung mapagpalit muna ng bata ang mga ito. Masasanay rin siya.
 
 Kapag naglalarawan ng tao, pumili ng mabubuting salita. Kathang-isip sina Bito at Nilo.

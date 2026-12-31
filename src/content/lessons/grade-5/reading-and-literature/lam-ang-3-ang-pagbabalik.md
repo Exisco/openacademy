@@ -101,7 +101,7 @@ At mula noon, magkasamang namuhay nang payapa sina Lam-ang at Ines, kasama ang t
 | **Damdamin** | Hindi niya sinasabing natatakot siya. | Sinabi niya kay Ines ang takot niya. |
 | **Ginagawa** | Siya ang nagliligtas. | Siya ang iniligtas, at nagpasalamat siya. |
 
-**Ang nagpabago:** Nilunok siya ng berkakan, at binuhay siya ng pagtutulungan ng iba.
+**Ang nagpabago:** Nagsimula ito nang matakot siya para sa buhay niya, at sinabi niya iyon kay Ines. Lalo siyang nagbago nang lunukin siya ng berkakan at buhayin siya ng pagtutulungan ng iba.
 
 Ganito ang buong sagot: **"Noon, akala ni Lam-ang ay kaya niya ang lahat nang mag-isa. Ngayon, nagpapasalamat siya sa tulong, dahil iniligtas siya nina Ines, Marcos, ng tandang at ng aso."**
 
@@ -188,7 +188,7 @@ Mas tama ito: "**Matapang pa rin siya. Inamin niya ang takot, pero ginawa pa rin
 
 Nasa araling ito ang buong huling bahagi, at may buod ng una at ikalawa. Hindi kailangan ng ibang libro.
 
-Namatay at nabuhay muli ang bayani. Karaniwan ang ganitong hiwaga sa mga epiko. Kung may namatay sa inyong pamilya, sabihin nang malumanay na sa kuwento lang ito nangyayari, at ayos lang malungkot at magtanong.
+Namatay at nabuhay muli ang bayani. Karaniwan ang ganitong hiwaga sa mga epiko. Kung may namatay sa inyong pamilya, sabihin nang malumanay na hindi natin siya maibabalik sa paraang ginawa sa kuwento, at ayos lang malungkot at magtanong.
 
 Maraming bersiyon ang epiko. Sa ilan, may inahing tumulong din, at magkakaiba ang bilin tungkol sa tapis. Isa sa mga unang naglathala nito si Isabelo de los Reyes, noong 1889 hanggang 1890. Bagong salaysay namin ito. Kami ang nagdagdag ng sinabi ni Lam-ang tungkol sa takot at pasasalamat, para malinaw ang pagbabago niya. Kathang-isip si Tess.
 

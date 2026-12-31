@@ -52,12 +52,12 @@ concepts:
         level: hard
         choices: ["ang puno", "ang bakod", "ang bahay"]
         answer: "ang puno"
-        why: "Mas mataas ang puno sa bahay, at mas mataas ang bahay sa bakod."
-      - ask: "Lapis at krayola: ano ang **pareho** sa kanila?"
+        why: "Mas mataas ang puno kaysa sa bahay, at mas mataas ang bahay kaysa sa bakod."
+      - ask: "Ang araw at ang lampara: ano ang **pareho** sa kanila?"
         level: hard
-        choices: ["Pareho silang prutas.", "Pareho silang gamit sa pagguhit.", "Pareho silang isinusuot."]
-        answer: "Pareho silang gamit sa pagguhit."
-        why: "Pangguhit ang lapis at ang krayola."
+        choices: ["Pareho silang nasa langit.", "Pareho silang nagbibigay ng liwanag.", "Pareho silang nasa mesa."]
+        answer: "Pareho silang nagbibigay ng liwanag."
+        why: "Magkaiba ang laki at ang lugar nila, pero nagbibigay ng liwanag ang dalawa."
       - ask: "\"Mahilig si Mia sa gulay, pero ___.\" Alin ang angkop na kasunod?"
         level: hard
         choices: ["gulay ang gusto ni Mia", "mahilig din si Leo sa gulay", "ayaw ni Leo ng gulay"]
@@ -122,11 +122,11 @@ concepts:
         choices: ["pagkatapos", "sa huli", "una"]
         answer: "una"
         why: "Una ang gamit sa simula."
-      - ask: "Naglaro si Ben noong isang araw bago ngayon. Kailan iyon?"
+      - ask: "Martes ngayon. Naglaro si Ben noong Lunes, ang araw bago mag-Martes. Kailan siya naglaro?"
         level: easy
         choices: ["kahapon", "bukas", "ngayon"]
         answer: "kahapon"
-        why: "Kahapon ang araw bago ang ngayon."
+        why: "Kahapon ang tawag sa araw bago ngayon."
       - ask: "\"Maghugas ng kamay ___ kumain.\" Ano ang tamang salita para malinis ang kamay sa pagkain?"
         level: easy
         choices: ["bago", "pagkatapos", "habang"]
@@ -141,7 +141,7 @@ concepts:
         level: easy
         choices: ["ang sapatos", "sabay ang dalawa", "ang medyas"]
         answer: "ang medyas"
-        why: "Kasunod ng pagkatapos ang ikalawang ginawa."
+        why: "Medyas ang isinuot niya. Saka siya nagsapatos."
       - ask: "\"Naligo ako bago ako nagbihis.\" Ano ang **ikalawang** ginawa?"
         level: hard
         choices: ["nagbihis", "natulog", "naligo"]
@@ -152,9 +152,9 @@ concepts:
         choices: ["Maghuhukay siya para sa buto.", "Bibili siya ng buto.", "Tutubo ang halaman."]
         answer: "Tutubo ang halaman."
         why: "Tumutubo ang buto pagkatapos itanim at diligan."
-      - ask: "Kahapon ang kaarawan ni Tala. Kailan siya nagdiwang?"
+      - ask: "Kahapon ang kaarawan ni Tala. Alin ang tama tungkol sa kaarawan niya?"
         level: hard
-        choices: ["Tapos na ito.", "Hindi pa dumarating.", "Ngayon pa lang."]
+        choices: ["Tapos na ito.", "Hindi pa ito dumarating.", "Ngayon ito."]
         answer: "Tapos na ito."
         why: "Lumipas na ang kahapon."
       - ask: "Aling kuwento ang tama ang pagkakasunod-sunod?"

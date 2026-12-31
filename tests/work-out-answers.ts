@@ -829,6 +829,7 @@ const solvers: Record<string, Solver> = {
     const [kind, ...shapes] = picture(ask);
     if (kind === 'shapes' && /How many of these/.test(ask)) return shapes.filter((s) => !['triangle', 'circle'].includes(kindOf(s))).length;
     if (/^Rosa makes/.test(ask)) return n[0] * 3;
+    if (/one diagonal in each of/.test(ask)) return n[0] * 2;
     if (/vertices do \d+ triangles and/.test(ask)) return n[0] * 3 + n[1] * 4;
     if (/sticks. He makes 1 triangle/.test(ask)) return (n[0] - 3) / 4;
     if (/into a square. How long/.test(ask)) return `${n[0] / 4} cm`;
@@ -850,8 +851,8 @@ const solvers: Record<string, Solver> = {
     const n = wholeNumbers(ask);
     if (/One fourth of them/.test(ask)) return n[0] - n[0] / 4;
     if (/How much ice is needed/.test(ask)) return `${n[0] * n[1]} kg`;
-    if (/How much more ice/.test(ask)) return `${n[0] * n[2] - n[1]} kg`;
-    return /How many kilograms should they catch/.test(ask) ? `${n[0] + n[1]} kg` : undefined;
+    if (/How much more ice/.test(ask)) return `${n[0] * n[1] - n[2]} kg`;
+    return /How many more kilograms should they catch/.test(ask) ? `${n[0] + n[1] - n[2]} kg` : undefined;
   },
 };
 

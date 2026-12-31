@@ -144,7 +144,7 @@ Basahin ang teksto, at sagutin ang mga tanong.
 
 1. Ang jeepney
 2. Makulay ang jeepney.
-3. Alinman sa dalawa: may pinta sa gilid; may mga laso at palamuti sa harap; matingkad ang mga kulay
+3. Alinmang dalawa sa mga ito: may pinta sa gilid; may mga laso at palamuti sa harap; matingkad ang mga kulay
 4. Pula, dilaw at asul
 5. Halimbawa: Natuwa ako, dahil parang gumagalaw na larawan ang jeepney.
 6. Nasa ibabaw ang "Makulay ang jeepney." Nasa mga paa ang mga detalye.
@@ -152,7 +152,7 @@ Basahin ang teksto, at sagutin ang mga tanong.
 **Subukin ang sarili**
 
 1. Ang paksa ay kung tungkol saan ang teksto. Ang pangunahing ideya ay ang pinakamahalagang sinasabi tungkol dito.
-2. Halimbawa: Magagamit nang matagal ang aming mesa. Matibay ang kahoy nito. Malapad ang ibabaw. May apat itong makapal na paa.
+2. Halimbawa: Matibay ang aming mesa. Makapal ang kahoy nito. May apat itong matatag na paa. Hindi ito umuuga kahit mabigat ang nakapatong.
 3. Tama kung may dahilan ang reaksiyon.
 
 ## Note for the parent or facilitator

@@ -60,7 +60,7 @@ boxes is-da
 
 **is** (PK) at **da** (KP): **isda**
 
-**Laruin natin.** Gumupit ng maliliit na papel. Isulat ang **a, so, is, da, ba, ta**. Pagdugtungin ang mga ito at basahin ang nabuong salita.
+**Laruin natin.** Magpatulong sa nakatatanda sa paggupit ng maliliit na papel. Isulat ang isang pantig sa bawat papel: **a, so, is, da, ba, ta**. Pagdugtungin ang mga ito at basahin ang nabuong salita.
 
 ## Worked examples
 
@@ -119,11 +119,11 @@ Bigkasin nang mabagal, saka bilisan: **ampalaya**. May 4 na pantig ito.
 
 **Hanapin ang mali.**
 
-Binasa ni Paco ang *is-da* bilang "sida".
+Binasa ni Paco ang *ok-ra* bilang "kora".
 
-Nabaligtad niya ang unang pantig. Patinig ang nauuna: **i**, saka **s**.
+Nabaligtad niya ang unang pantig. Patinig ang nauuna: **o**, saka **k**.
 
-Ito ang tama: **is-da**, **isda**.
+Ito ang tama: **ok-ra**, **okra**.
 
 ## Practice
 
@@ -138,7 +138,7 @@ Ito ang tama: **is-da**, **isda**.
 
 ## Self-check
 
-1. Isulat ang pangalan ng dalawang bagay o hayop na may dalawang pantig.
+1. Pumili ng dalawang salita at isulat ang mga ito: *baka, pusa, aso, usa, mesa*.
 2. Lagyan ng guhit ang pagitan ng mga pantig. Bigkasin ang bawat isa.
 3. Ano ang pagkakaiba ng **an** at **na**?
 
@@ -160,9 +160,9 @@ Ito ang tama: **is-da**, **isda**.
 
 ## Note for the parent or facilitator
 
-Pasalita ang puso ng aralin. Ipabigkas ang bawat pantig bago ipatukoy ang uri. Mas mahalaga ang tamang bigkas kaysa sa pagsasaulo ng P, PK at KP.
+Pagbigkas ang pinakamahalaga sa araling ito. Ipabigkas ang bawat pantig bago ipatukoy ang uri. Mas mahalaga ang tamang bigkas kaysa sa pagsasaulo ng P, PK at KP.
 
-Kung "ba-i-sa" o "es-o" ang basa ng bata, ipakita ang bibig mo habang dahan-dahang binibigkas ang pantig. Hayaan siyang gumaya.
+Kung "es-o" ang basa ng bata sa "so", ipakita ang bibig mo habang dahan-dahang binibigkas ang pantig. Hayaan siyang gumaya.
 
 May iba pang uri ng pantig, tulad ng *gat* at *yas*. Sa ibang aralin pa iyon, kaya *P, PK* at *KP* muna ang gamitin.
 

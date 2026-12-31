@@ -55,7 +55,7 @@ concepts:
         why: "Um-pi-sa ang hati. Patinig, saka katinig ang um."
       - ask: "Aling salita ang may **dalawang** pantig na **KP**?"
         level: hard
-        choices: ["pera", "ate", "alpa"]
+        choices: ["pera", "ate", "isda"]
         answer: "pera"
         why: "Pe-ra ang hati. Parehong katinig, saka patinig."
   - name: "Buuin ang salita"

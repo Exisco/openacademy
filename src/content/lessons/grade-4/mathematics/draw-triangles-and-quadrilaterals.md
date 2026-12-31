@@ -22,7 +22,7 @@ Kuya Dan makes a small parol from sticks. He says, "My frame has a triangle on t
 
 ### 1. Do it
 
-Put your sticks on a table.
+Put your sticks on a table. Make the two shapes in Kuya Dan's parol.
 
 1. Join **3 sticks**, end to end, until the last one meets the first. You have a triangle.
 2. Open one corner, so that two ends no longer touch. There is a gap. It is not a triangle anymore, because the shape is not **closed**.
@@ -32,6 +32,8 @@ Put your sticks on a table.
 What did you find? The triangle has 3 sides and 3 corners. The quadrilateral has 4 sides and 4 corners.
 
 ### 2. Draw it
+
+Kuya Dan plans his parol on paper first. Draw the shapes that he needs.
 
 **Draw a triangle**
 
@@ -50,6 +52,11 @@ What did you find? The triangle has 3 sides and 3 corners. The quadrilateral has
 2. Make a right angle at each end. Draw a line 3 cm long at each one, both on the same side.
 3. Join the two open ends. Check that the last side is also 6 cm long.
 
+**Draw any quadrilateral**
+
+1. Mark four dots, like the corners of a shape. No three dots should be in one straight line.
+2. Go around the dots in order. Join each dot to the next, then the last dot to the first.
+
 ```picture
 shapes triangle triangle-turned rectangle four-sides
 ```
@@ -58,7 +65,7 @@ A and B are triangles. C and D are quadrilaterals. Shape D has four different si
 
 ### 3. Write it
 
-A corner of a flat shape is called a **vertex**. For two or more, say **vertices**.
+A corner of a flat shape is called a **vertex**. For two or more, say **vertices**. The triangle in Kuya Dan's parol has 3 vertices, and the square has 4.
 
 | Property | Triangle | Quadrilateral |
 | --- | --- | --- |
@@ -172,7 +179,7 @@ If one is different, build the shape with sticks again. Touch each side and each
 
 1. Triangle: 3 sides, 3 vertices. Quadrilateral: 4 sides, 4 vertices.
 2. Check the right angle with the corner of a sheet of paper, and measure 5 cm and 2 cm.
-3. Any three: 4 sides, 4 vertices, 4 right angles, opposite sides are equal, 2 pairs of parallel sides
+3. Any three: it is closed, 4 straight sides, 4 vertices, 4 angles, all the angles are right angles, opposite sides are equal, 2 pairs of parallel sides
 4. The four sides should have four different lengths.
 5. 4 vertices. It is a quadrilateral.
 6. 2 triangles

@@ -52,7 +52,7 @@ concepts:
         level: hard
         choices: ["Give it back now!", "Hi, Ate! Can I have my pencil back, please?", "You are hereby asked to return the pencil."]
         answer: "Hi, Ate! Can I have my pencil back, please?"
-        why: "It is friendly, and it says please. The second one is rude."
+        why: "It is friendly, and it says please. \"Give it back now!\" is rude, and \"You are hereby asked\" is too formal."
       - ask: "Which note is informal from beginning to end?"
         level: hard
         choices: ["Hi, Leo! I respectfully await your reply.", "Dear Mr. Cruz, Wanna play? Yours truly, Leo", "Hi, Leo! Want to play later? Bye!"]
@@ -105,11 +105,11 @@ concepts:
         choices: ["The note had no tone.", "The tone and the mood were both happy.", "The tone was playful, but the mood was not happy."]
         answer: "The tone was playful, but the mood was not happy."
         why: "The writer and the reader can feel different things. Jo can say sorry and choose kinder words."
-      - ask: "Which sentence has a gentle tone?"
+      - ask: "Your friend spilled juice on your drawing and feels bad. Which reply has a gentle tone?"
         level: hard
-        choices: ["It's okay. Take your time.", "Hurry! What's wrong with you?", "I told you so!"]
-        answer: "It's okay. Take your time."
-        why: "The words are calm and kind."
+        choices: ["It's okay. Let's dry it together.", "It's okay. You always ruin things.", "Ha ha! Good thing I draw better than you!"]
+        answer: "It's okay. Let's dry it together."
+        why: "The words comfort the friend. The other replies blame or tease, even if one says \"It's okay.\""
   - name: "Fit your purpose and audience"
     questions:
       - ask: "Your purpose is to invite a friend. Which one fits?"
@@ -141,7 +141,7 @@ concepts:
         level: hard
         choices: ["I hereby offer an official apology to my brother.", "Sorry, but it's your fault, Kuya!", "I'm sorry I shouted, Kuya. I was tired, but that wasn't fair to you."]
         answer: "I'm sorry I shouted, Kuya. I was tired, but that wasn't fair to you."
-        why: "It is informal, honest and kind. The second one blames him, and the third one is too formal."
+        why: "It is informal, honest and kind. \"It's your fault\" blames him, and \"I hereby offer an official apology\" is too formal."
       - ask: "Your classmate's grandmother has died. Which informal note fits?"
         level: hard
         choices: ["I'm so sorry about your Lola. I'm here for you.", "What's up? Did you do the homework?", "Hey! Cheer up! Let's party!"]

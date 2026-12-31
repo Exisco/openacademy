@@ -52,7 +52,7 @@ Ang **NGO** o *non-government organization* ay samahang tumutulong sa mga tao pe
 - **East-West Seed Foundation**: nagtuturo ng pagtatanim ng gulay sa mga paaralan at komunidad. Itinatag ito ng isang kompanya ng binhi.
 - **IIRR** (International Institute of Rural Reconstruction): tumutulong sa mga paaralan at baryo na gumawa ng masustansiyang gulayan.
 
-**Paano humingi ng tulong?** Magsimula sa **barangay**, saka sa **tanggapan ng agrikultura**. Matatanda ang makikipag-usap. Alamin muna kung ano ang mayroon, dahil nagbabago ang mga programa.
+**Paano humingi ng tulong?** Magsimula sa **barangay**, saka sa **tanggapan ng agrikultura**. Mga nakatatanda, tulad ng magulang o guro, ang makikipag-usap. Alamin muna kung ano ang mayroon, dahil nagbabago ang mga programa.
 
 **Balik kay Aling Rosa.** Nagpaalam sila sa may-ari ng lote at sa barangay. Tinuruan sila ng tanggapan ng agrikultura. Nakahingi sila ng binhi. Tuloy ang gulayan!
 
@@ -139,13 +139,13 @@ Ito ang tama: "**Sa Quezon City ang ordinansang iyon. Itatanong ko kung may gani
 
 1. Tama ang anumang guhit ng gulayan.
 2. Tama kung may apat na kahon.
-3. Halimbawa: Batas: pinalalaganap ang organikong pagtatanim. Ordinansa: tuntunin sa bakanteng lote sa amin. Ahensiya: nagtuturo at tumutulong sa binhi. NGO: nagsasanay sa mga paaralan.
+3. Halimbawa: Batas: pinalalaganap ang organikong pagtatanim. Ordinansa: tuntunin sa bakanteng lote sa amin. Ahensiya: nagtuturo at tumutulong sa binhi. NGO: nagtuturo ng pagtatanim sa mga paaralan.
 
 ## Note for the parent or facilitator
 
 Hindi kailangang isaulo ang mga numero ng batas. Mas mahalagang alam ng bata kung **ano ang tulong** at **kanino magtatanong**.
 
-Magtanong sa inyong barangay o tanggapan ng agrikultura kung ano ang ordinansa at serbisyo sa inyong lugar. Nagbabago ang mga programa, at hindi laging may libreng binhi. Isa lang na halimbawa ang sa Quezon City.
+Magtanong sa inyong barangay o tanggapan ng agrikultura kung ano ang ordinansa at serbisyo sa inyong lugar. Nagbabago ang mga programa, at hindi laging may libreng binhi. Isang halimbawa lang ang ordinansa ng Quezon City.
 
 Pinasimple ang paliwanag sa mga batas para sa bata, at hindi ito payong legal. Binago na ng mas bagong batas (RA 11511) ang ilang bahagi ng RA 10068.
 

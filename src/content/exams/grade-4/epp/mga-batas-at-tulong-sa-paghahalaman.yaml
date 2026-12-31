@@ -8,10 +8,10 @@ review:
 concepts:
   - name: "Batas at ordinansa"
     questions:
-      - ask: "Para saan ang **batas** tulad ng RA 10068?"
+      - ask: "Saan ipinatutupad ang **batas** tulad ng RA 10068?"
         level: easy
-        choices: ["para sa isang bahay lang", "para sa buong bansa", "para sa isang barangay lang"]
-        answer: "para sa buong bansa"
+        choices: ["sa isang bahay lang", "sa buong bansa", "sa isang barangay lang"]
+        answer: "sa buong bansa"
         why: "Sinusunod sa buong Pilipinas ang batas."
       - ask: "Ano ang **ordinansa**?"
         level: easy
@@ -35,8 +35,8 @@ concepts:
         why: "Kasama rito ang plasa, parke at paaralan."
       - ask: "Gumagamit si Aling Luz ng kompost sa halip na kemikal na pataba. Aling batas ang nagpapalaganap ng ganitong pagtatanim?"
         level: hard
-        choices: ["RA 3571", "RA 10068", "RA 7308"]
-        answer: "RA 10068"
+        choices: ["RA 3571, tungkol sa mga puno at halaman sa pampublikong lugar", "RA 10068, tungkol sa organikong agrikultura", "RA 7308, tungkol sa binhi"]
+        answer: "RA 10068, tungkol sa organikong agrikultura"
         why: "Organikong pagtatanim ang ginagawa niya."
       - ask: "Binunot ni Edgar ang mga santan sa parke para itanim sa bahay niya. Bakit mali ito?"
         level: hard
@@ -48,19 +48,19 @@ concepts:
         choices: ["sundin pa rin ang tuntunin ng Bayan A", "alamin ang tuntunin sa Bayan B", "isiping walang tuntunin kahit saan"]
         answer: "alamin ang tuntunin sa Bayan B"
         why: "Ordinansa ito ng Bayan A. Maaaring iba ang sa Bayan B."
-      - ask: "Sa Quezon City, ano ang dapat gawin ng may-ari ng bakanteng lupa para mawala ang isang buwis nito?"
+      - ask: "Dalawang taon nang taniman ang bakanteng lote ni Mang Tino sa Quezon City. Bakit hindi pa nawawala ang isang buwis nito?"
         level: hard
-        choices: ["lagyan ito ng mataas na bakod", "iwan itong bakante nang isang taon", "gawin itong taniman nang tatlong taon o higit pa"]
-        answer: "gawin itong taniman nang tatlong taon o higit pa"
-        why: "Para sa ginagawang taniman ang ordinansang iyon."
+        choices: ["Bawal magtanim sa lungsod.", "Dapat ibenta muna niya ang lote.", "Kulang pa ng isang taon ang pagiging taniman nito."]
+        answer: "Kulang pa ng isang taon ang pagiging taniman nito."
+        why: "Tatlong taon o higit pa ang hinihingi ng ordinansa."
       - ask: "Alin ang **ordinansa** at hindi batas ng bansa?"
         level: hard
         choices: ["tuntunin ng Lungsod C tungkol sa mga taniman nito", "RA 7308 tungkol sa binhi", "RA 3571 tungkol sa mga puno"]
         answer: "tuntunin ng Lungsod C tungkol sa mga taniman nito"
-        why: "Para sa isang lungsod lang ang una."
+        why: "Para sa Lungsod C lang ang tuntuning iyon. Para sa buong bansa ang RA 7308 at RA 3571."
   - name: "Mga ahensiya at NGO"
     questions:
-      - ask: "Aling ahensiya ang nagbibigay ng **pagsasanay** sa paghahalaman?"
+      - ask: "Aling **ahensiya ng gobyerno** ang nagbibigay ng **pagsasanay** sa paghahalaman?"
         level: easy
         choices: ["ATI", "NGO", "RA 3571"]
         answer: "ATI"
@@ -94,7 +94,7 @@ concepts:
         level: hard
         choices: ["Parehong gumagawa ng batas.", "Parehong nagtuturo tungkol sa pagtatanim.", "Parehong bahagi ng gobyerno."]
         answer: "Parehong nagtuturo tungkol sa pagtatanim."
-        why: "Nagsasanay ang dalawa. ATI lang ang bahagi ng gobyerno."
+        why: "Nagbibigay ng pagsasanay ang dalawa. ATI lang ang bahagi ng gobyerno."
       - ask: "Sabi ni Lita, \"Gobyerno lang ang tumutulong sa mga nagtatanim.\" Alin ang nagpapakita na kulang ang sinabi niya?"
         level: hard
         choices: ["May BPI na tumutulong sa binhi.", "May ATI na nagbibigay ng pagsasanay.", "May mga NGO na nagtuturo sa mga paaralan."]

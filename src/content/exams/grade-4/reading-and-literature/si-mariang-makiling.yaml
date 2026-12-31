@@ -28,7 +28,7 @@ concepts:
         choices: ["palay", "luya", "sapatos"]
         answer: "luya"
         why: "Isang supot ng luya ang ibinigay niya para sa asawa ni Berto."
-      - ask: "Ano ang naging luya sa bahay ni Berto?"
+      - ask: "Naging ano ang luya sa bahay ni Berto?"
         level: easy
         choices: ["ginto", "bulaklak", "bato"]
         answer: "ginto"
@@ -43,21 +43,21 @@ concepts:
         choices: ["Hindi sana gumaling ang asawa niya.", "Magagalit sana si Maria.", "Mas marami sana siyang ginto."]
         answer: "Mas marami sana siyang ginto."
         why: "Naging ginto ang luyang iniuwi niya. Itinapon niya ang karamihan."
-      - ask: "Alin ang nangyari **bago** mawala si Maria?"
+      - ask: "Alin sa mga ito ang **unang** nangyari?"
         level: hard
         choices: ["Naghintay ang ikalawang dalaga hanggang dumilim.", "May narinig na tugtog sa gubat.", "May mga pumutol ng puno sa bundok."]
         answer: "May mga pumutol ng puno sa bundok."
-        why: "Pumutol sila ng puno noong nagpapakita pa si Maria. Wala na siya sa dalawang iba pa."
+        why: "Nangyari ang dalawang iba pa noong hindi na nagpapakita si Maria."
       - ask: "Ano ang dahilan kaya dumami ang umaakyat sa bundok?"
         level: hard
         choices: ["Nagkasakit ang lahat ng tao.", "Kumalat ang balita tungkol sa tulong at ginto.", "Inanyayahan ni Maria ang buong bayan."]
         answer: "Kumalat ang balita tungkol sa tulong at ginto."
         why: "Nabalitaan nila ang nangyari kina Tinang at Berto."
-      - ask: "Alin sa alamat ang **puwedeng** mangyari sa tunay na buhay?"
+      - ask: "Ano ang naging bunga nang hindi ibalik ng marami ang hiniram nila?"
         level: hard
-        choices: ["Naging ginto ang luya.", "May diwatang nakatira sa bundok.", "Hindi ibinalik ng isang tao ang hiniram niya."]
-        answer: "Hindi ibinalik ng isang tao ang hiniram niya."
-        why: "Nangyayari talaga ang hindi pagbabalik ng hiniram. Hiwaga ang dalawa."
+        choices: ["Naging ginto ang mga damit.", "Yumaman si Tinang.", "Wala nang maipahiram si Maria."]
+        answer: "Wala nang maipahiram si Maria."
+        why: "Naubos ang laman ng baul, kaya wala nang magagamit ang iba."
   - name: "Bakit iyon ginawa ng tauhan?"
     questions:
       - ask: "Ano ang **palatandaan** sa kuwento?"
@@ -85,11 +85,11 @@ concepts:
         choices: ["para magtanim ng bulaklak", "para maghanap ng ginto", "para gumawa ng tulay"]
         answer: "para maghanap ng ginto"
         why: "Gusto nilang makakita ng ginto sa bundok."
-      - ask: "Alin ang palatandaan na maalaga si Tinang sa gamit ng iba?"
+      - ask: "Alin ang palatandaan na **tapat sa usapan** si Tinang, at hindi lang magalang magsalita?"
         level: hard
-        choices: ["Nilabhan at tiniklop niya ang damit.", "Ikakasal na siya.", "Umakyat siya sa bundok."]
-        answer: "Nilabhan at tiniklop niya ang damit."
-        why: "Ibinalik niya ang damit nang malinis at maayos."
+        choices: ["Ibinalik niya ang damit pagkatapos ng kasal.", "Gumamit siya ng \"po\".", "Sinabi niyang ikakasal na siya."]
+        answer: "Ibinalik niya ang damit pagkatapos ng kasal."
+        why: "Iyon ang napag-usapan nila ni Maria. Magalang ang \"po\", pero hindi nito ipinakikita kung tumutupad siya."
       - ask: "\"Wala siyang sinabi,\" ayon sa kuwento, nang isara ni Maria ang baul. Ano ang pinakamabuting paliwanag?"
         level: hard
         choices: ["Labis ang lungkot niya.", "Masaya siya sa mga tao.", "Nakalimutan niya ang mga damit."]

@@ -77,9 +77,9 @@ It is **not honest yet**. He can say, "I feel angry when my crayons are used wit
 
 ### Example 2
 
-**Is this kind? "You're so selfish! You always ruin my things!"**
+**Is this kind? Paolo tells his sister, "You're so selfish! You always ruin my things!"**
 
-He is telling his feeling, but he blames her and calls her a name. That can hurt.
+Paolo is upset, but he does not say so. He blames his sister and calls her a name. That can hurt.
 
 It is **not kind**. "I feel upset, because my things got broken" is true and kind.
 
@@ -99,7 +99,7 @@ She must look at the pot to be safe. She can't listen well now.
 
 ### Example 5
 
-**Why is it your duty too, and not only your parents'?**
+**Why is it your duty too, and not only the adults'?**
 
 If only one person helps and tells the truth, that person gets tired, and others stop trusting. When everyone does a part, the family is happier and stronger.
 
