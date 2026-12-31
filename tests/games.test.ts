@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { drawings } from '../src/games/drawings-7-to-10';
 import { Coverage, judgePick } from '../src/games/engine/rules';
-import { deliveryOf, gameSchema, spokenLines, voiceFile } from '../src/games/format';
+import { deliveryOf, gameSchema, spokenLines } from '../src/games/format';
+import { elevenLabsOn, missingLines, recordingsOf, voiceFile, voiceOf } from '../src/games/recordings';
 import { always, makers, musicCredits, soundNames } from '../src/games/sounds';
 
 const games = readdirSync('src/content/games').map((name) => ({ name, facts: gameSchema.parse(parse(readFileSync(`src/content/games/${name}`, 'utf8'))) }));
@@ -95,10 +96,24 @@ it('takes ages from 5 to 12, the youngest first', () => {
   for (const [from, to] of [[10, 7], [7, 7], [4, 7], [10, 13]]) expect(accepted(from, to), `${from} to ${to}`).toBe(false);
 });
 
-it('has a recording for every line, said for its age, and no others', () => {
-  const lines = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile(line, deliveryOf(facts))));
-  const folder = 'public/voice/games';
-  expect(existsSync(folder) ? readdirSync(folder).filter((name) => name !== '.DS_Store').sort() : [], 'docs/MAINTAINING.md, "Record the voice of a game", says how to make them').toEqual([...new Set(lines)].sort());
+it('has a recording by the free voice for every line, and no others', () => {
+  const files = games.flatMap(({ facts }) => spokenLines(facts).map((line) => voiceFile('kokoro', facts, line)));
+  expect(readdirSync(recordingsOf('kokoro')).filter((name) => name !== '.DS_Store').sort(), 'docs/MAINTAINING.md, "Record the voice of a game", says how to make them').toEqual([...new Set(files)].sort());
+});
+
+it('has ElevenLabs only where it is turned on, and never on a pull request', () => {
+  for (const wanted of [undefined, '', 'false', '1', 'TRUE', 'yes']) expect(elevenLabsOn({ ELEVENLABS_ENABLED: wanted }), wanted).toBe(false);
+  expect(elevenLabsOn({ ELEVENLABS_ENABLED: 'true' })).toBe(true);
+  expect(elevenLabsOn({ ELEVENLABS_ENABLED: 'true', WORKERS_CI_BRANCH: 'main' })).toBe(true);
+  expect(elevenLabsOn({ ELEVENLABS_ENABLED: 'true', WORKERS_CI_BRANCH: 'a-new-game' })).toBe(false);
+});
+
+it('keeps the free voice for a game with a line that ElevenLabs has not said', () => {
+  const on = { ELEVENLABS_ENABLED: 'true' };
+  const { facts } = games.find(({ facts }) => !missingLines('elevenlabs', facts).length)!;
+  expect(voiceOf(facts, on)).toBe('elevenlabs');
+  expect(voiceOf(facts, {})).toBe('kokoro');
+  expect(voiceOf({ ...facts, finish: { ...facts.finish, say: 'Nobody has said this yet.' } }, on)).toBe('kokoro');
 });
 
 it('picks how the voice speaks by age', () => {

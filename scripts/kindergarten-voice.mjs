@@ -15,8 +15,8 @@ const lessons = 'src/content/kindergarten';
 const voices = 'public/voice';
 const lines = new Map(readdirSync(lessons).flatMap((file) =>
   spokenLines(getPictureBook(file.replace('.yaml', '')).title.en, parse(readFileSync(join(lessons, file), 'utf8'))).map((line) => [voiceOf(line), line])));
-// The games keep their own folder in here, and Finder on a Mac may leave a .DS_Store. A half file from a run that stopped counts as unused.
-const here = readdirSync(voices).filter((file) => file !== 'games' && file !== '.DS_Store');
+// Finder on a Mac may leave a .DS_Store. A half file from a run that stopped counts as unused.
+const here = readdirSync(voices).filter((file) => file !== '.DS_Store');
 const missing = [...lines].filter(([name]) => !here.includes(`${name}.mp3`));
 const unused = here.filter((file) => !lines.has(file.replace('.mp3', '')));
 

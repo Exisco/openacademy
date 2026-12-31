@@ -16,7 +16,7 @@ const published = [
 export const isLessonWork = (path: string) => published.some((p) => p.test(path));
 export const codeIn = (paths: string[]) => paths.filter((path) => !isLessonWork(path));
 /** Whether a change has to be tried in a browser. Every game is played there from start to end, so a new one counts too. */
-export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonWork(path) || /^(src\/content|public\/voice)\/games\//.test(path));
+export const needsBrowser = (paths: string[]) => paths.some((path) => !isLessonWork(path) || /^src\/content\/game(s|-voices)\//.test(path));
 
 /** Chosen by the owner on 28 December 2026: these changes always wait for a person. */
 const personRules: [reason: string, path: RegExp][] = [
@@ -24,7 +24,7 @@ const personRules: [reason: string, path: RegExp][] = [
   ['The database', /^(migrations\/|scripts\/(database|test-undo)\.mjs$)/],
   ['Keys, GitHub workflows or how the site goes online', /^(\.github\/|wrangler\.jsonc$|astro\.config\.mjs$|public\/[_.]|\.env|\.npmrc$)/],
   ['Packages that we use', /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json)$/],
-  ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count|rate-mulat)\.astro$|src\/components\/(SiteFooter|PrivacyRecord)\.astro$|src\/config\/contact\.ts$|src\/pages\/new-lessons\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$)/],
+  ['Licences, privacy or other legal words', /^(LICENSE|src\/pages\/(.+\/)?(privacy|what-we-count|rate-mulat)\.astro$|src\/components\/(SiteFooter|PrivacyRecord)\.astro$|src\/config\/contact\.ts$|src\/pages\/new-lessons\.astro$|src\/pages\/(submit-lesson\/index|exams\/\[id\])\.astro$|src\/games\/(voice|recordings)\.ts$)/],
   ['The code review itself', /^(REVIEW\.md$|CLAUDE\.md$|\.claude\/|playwright\.config\.ts$|scripts\/(review-code|check-lessons|check-lessons-apart|check-outside|claude|container|github|quiet)\.mjs$|src\/review\/(code-review|ai-check|outside)\.ts$|tests\/(code-review|ai-check|outside)\.test\.ts$)/],
   ['Lessons, or something that posts to YouTube or Facebook', /^(scripts\/(full|short|thumbnail|posts)\/|scripts\/(video|facebook|post-picture)\.mjs$|src\/lessons\/(video-|facebook|lesson-post))/],
 ];

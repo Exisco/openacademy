@@ -72,3 +72,9 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s 
   const id = teacherVideos['submit-lesson'];
   expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
 });
+
+it('serves the recordings of the voice that its games have, and no others', () => {
+  const said = pages.filter((f) => f.startsWith('games/')).flatMap((f) => [...readFileSync(join('dist', f), 'utf8').matchAll(/data-voice="\/voice\/games\/([^"]+)"/g)].map(([, file]) => file));
+  expect(said.length).toBeGreaterThan(0);
+  expect(readdirSync('dist/voice/games').sort()).toEqual([...new Set(said)].sort());
+});
