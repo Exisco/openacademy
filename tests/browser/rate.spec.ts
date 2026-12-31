@@ -56,6 +56,7 @@ test('a lesson whose answer was counted does not ask again, but others do', asyn
   const refused = page.waitForResponse('**/api/lesson-ratings');
   await page.getByRole('link', { name: 'Not really' }).click();
   await refused;
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('rated-lessons'))).toBe('');
   // The answer was lost, so they can give it again.
   await page.goto('/lessons/count-to-100/');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
@@ -64,6 +65,19 @@ test('a lesson whose answer was counted does not ask again, but others do', asyn
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('rated-lessons'))).toBe('count-to-100');
+  await page.goto('/lessons/where-is-miso/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  await page.goto('/lessons/count-to-100/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+});
+
+test('an answer still on its way when they leave the lesson is not asked for again', async ({ page }) => {
+  let sent = 0;
+  // The server never replies while the page is open.
+  await page.route('**/api/lesson-ratings', () => { sent += 1; });
+  await page.goto('/lessons/count-to-100/');
+  await page.getByRole('link', { name: 'Yes, it did' }).click();
+  await expect.poll(() => sent).toBe(1);
   await page.goto('/lessons/where-is-miso/');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
   await page.goto('/lessons/count-to-100/');

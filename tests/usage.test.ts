@@ -72,7 +72,7 @@ describe('counting', () => {
   it('waits for a connection, then sends once', async () => {
     request.mockRejectedValueOnce(new TypeError('offline'));
     (await load()).countLesson('numbers', 'finished');
-    await new Promise((done) => setTimeout(done));
+    await new Promise((done) => setTimeout(done, 20));
     page.dispatchEvent(new Event('online'));
     page.dispatchEvent(new Event('online'));
     expect(request).toHaveBeenCalledTimes(2);
@@ -94,19 +94,19 @@ describe('counting', () => {
     const [address, options] = request.mock.calls[0];
     expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/lesson-ratings', 'omit', { lesson: 'numbers', who: 'teacher', answer: 'no' }]);
   });
-  it('says that an answer about a lesson is counted only once the server has it', async () => {
+  it('says after each try if an answer about a lesson arrived', async () => {
     const { sendLessonRating } = await load();
-    const counted = vi.fn();
+    const tried = vi.fn();
     request.mockResolvedValueOnce(new Response(null, { status: 503 }));
-    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'no' }, counted);
-    await new Promise((done) => setTimeout(done));
+    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'no' }, tried);
+    await new Promise((done) => setTimeout(done, 20));
     request.mockRejectedValueOnce(new TypeError('offline'));
-    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'no' }, counted);
-    await new Promise((done) => setTimeout(done));
-    expect(counted).not.toHaveBeenCalled();
+    sendLessonRating({ lesson: 'numbers', who: 'parent', answer: 'no' }, tried);
+    await new Promise((done) => setTimeout(done, 20));
+    expect(tried.mock.calls).toEqual([[false], [false]]);
     page.dispatchEvent(new Event('online'));
-    await new Promise((done) => setTimeout(done));
-    expect(counted).toHaveBeenCalledOnce();
+    await new Promise((done) => setTimeout(done, 20));
+    expect(tried.mock.calls).toEqual([[false], [false], [true]]);
   });
   it('sends a score with nothing else, and says if it arrived', async () => {
     const { sendRating } = await load();

@@ -11,28 +11,34 @@ import type { Try } from './results';
 const counting = import.meta.env.PROD && import.meta.env.PUBLIC_DEMO !== '1';
 
 /** Messages made without a connection. They wait only while this page is open. */
-let waiting: { address: string; body: string; counted?: () => void }[] = [];
+let waiting: { address: string; body: string; tried?: (arrived: boolean) => void }[] = [];
 
 function send() {
   const now = waiting;
   waiting = [];
   for (const message of now)
     fetch(message.address, { method: 'POST', body: message.body, keepalive: true, credentials: 'omit' }).then(({ ok, status }) => {
-      if (ok) message.counted?.();
+      message.tried?.(ok);
       // Too many came from this connection in one minute, such as a whole school's. Each page waits 1 to 5 minutes, so they don't all come back at once.
       if (status === 429) setTimeout(() => (waiting.push(message), send()), 60_000 * (1 + 4 * Math.random()));
-    }, () => waiting.push(message));
+    }, () => {
+      // Chrome also says that it failed when they leave the page, though the server gets it and counts it. Then this timer never runs.
+      setTimeout(() => {
+        message.tried?.(false);
+        waiting.push(message);
+      });
+    });
 }
 
-function add(address: string, message: object, counted?: () => void) {
+function add(address: string, message: object, tried?: (arrived: boolean) => void) {
   if (!counting) return;
-  waiting.push({ address, body: JSON.stringify(message), counted });
+  waiting.push({ address, body: JSON.stringify(message), tried });
   send();
 }
 
 export const countLesson = (id: string, total: Total<'lesson'>) => add('/api/count', { kind: 'lesson', id, total });
-/** Runs `counted` once the server has the answer. */
-export const sendLessonRating = ({ lesson, who, answer }: LessonRating, counted?: () => void) => add('/api/lesson-ratings', { lesson, who, answer }, counted);
+/** Runs `tried` after each try, with whether the server took the answer. */
+export const sendLessonRating = ({ lesson, who, answer }: LessonRating, tried?: (arrived: boolean) => void) => add('/api/lesson-ratings', { lesson, who, answer }, tried);
 export const sendTry = (done: Try) => add('/api/exam', done);
 
 /**

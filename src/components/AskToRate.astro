@@ -81,7 +81,11 @@ const words = say({
     for (const link of card.querySelectorAll('a')) link.addEventListener('click', async (event) => {
       // Only their first answer counts, so that closing the window and pressing again adds nothing. Once it's counted, that also holds on another day.
       const { who, answer } = link.dataset as unknown as LessonRating;
-      if (!answered && !hasAnswered(lesson)) sendLessonRating({ lesson, who, answer }, () => rememberAnswer(lesson));
+      if (!answered && !hasAnswered(lesson)) {
+        // Remembered before we know, because the server also counts an answer from a page that is gone by the time it replies.
+        rememberAnswer(lesson);
+        sendLessonRating({ lesson, who, answer }, (arrived) => rememberAnswer(lesson, arrived));
+      }
       answered = true;
       // The link's own page still opens in a new tab, or where a browser has no such windows.
       if (event.ctrlKey || event.metaKey || event.shiftKey || !rateWindow.showModal) return;

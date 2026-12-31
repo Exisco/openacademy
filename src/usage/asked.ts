@@ -33,9 +33,10 @@ export function hasAnswered(lesson: string) {
     return false;
   }
 }
-export function rememberAnswer(lesson: string) {
-  if (hasAnswered(lesson)) return;
+/** Remembers that someone rated a lesson, or forgets it if their answer didn't arrive. */
+export function rememberAnswer(lesson: string, arrived = true) {
   try {
-    localStorage.setItem(lessonsKey, `${localStorage.getItem(lessonsKey) ?? ''} ${lesson}`.trim());
+    const others = (localStorage.getItem(lessonsKey) ?? '').split(' ').filter((id) => id && id !== lesson);
+    localStorage.setItem(lessonsKey, [...others, ...(arrived ? [lesson] : [])].join(' '));
   } catch {}
 }
