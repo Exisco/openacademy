@@ -8,21 +8,57 @@ test('a parent can send a score, and is then left alone for three months', async
     sent = route.request().postDataJSON();
     return route.fulfill({ status });
   });
+  const opinions: unknown[] = [];
+  await page.route('**/api/lesson-ratings', (route) => {
+    opinions.push(route.request().postDataJSON());
+    return route.fulfill({ status: 201 });
+  });
   await page.goto('/lessons/count-to-100/');
-  await page.getByRole('link', { name: 'Rate Mulat', exact: true }).click();
-  await expect(page).toHaveURL(/\/rate-mulat\/$/);
-  const button = page.getByRole('button', { name: 'Send my score' });
+  const rating = page.getByRole('dialog');
+  await page.getByRole('link', { name: 'Not really' }).click();
+  await expect(rating.getByRole('heading', { name: 'Thanks for telling us' })).toBeVisible();
+  // Changing their mind opens it again, but only the first answer counts.
+  await rating.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('link', { name: 'Yes, it did' }).click();
+  await expect(rating.getByRole('heading', { name: "We're glad it helped!" })).toBeVisible();
+  const button = rating.getByRole('button', { name: 'Send my rating' });
   await button.click();
   expect(sent).toBeUndefined();
-  await page.getByRole('radio', { name: /parent/ }).check();
-  await page.getByRole('radio', { name: '9', exact: true }).check();
+  // The button they pressed already said who they are.
+  await expect(rating.getByText('Who are you?')).toBeHidden();
+  await rating.getByRole('radio', { name: '9', exact: true }).check();
   await button.click();
-  await expect(page.getByRole('alert')).toContainText("can't tell if your score reached us");
+  await expect(rating.getByRole('alert')).toContainText("can't tell if your score reached us");
   status = 201;
   await button.click();
-  await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
-  await expect(button).toBeHidden();
+  await expect(rating.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
+  await expect(rating.getByText('One more question')).toBeHidden();
+  await expect(rating.getByRole('heading', { name: 'Tell other parents about Mulat' })).toBeVisible();
+  await expect(rating.getByRole('heading', { name: 'Tell other teachers about Mulat' })).toBeHidden();
   expect(sent).toEqual({ who: 'parent', score: 9 });
+  expect(opinions).toEqual([{ lesson: 'count-to-100', who: 'parent', answer: 'no' }]);
+  await rating.getByRole('button', { name: 'Back to the lesson' }).click();
+  await expect(page).toHaveURL(/\/lessons\/count-to-100\/$/);
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+  await expect(page.locator('.lesson-adult h2')).toBeFocused();
+  await page.clock.setFixedTime(Date.now() + 80 * 86_400_000);
+  await page.goto('/lessons/count-to-100/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+  await page.clock.setFixedTime(Date.now() + 91 * 86_400_000);
+  await page.reload();
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+});
+
+test('the page for rating starts empty again, and asks only happy people to share', async ({ page }) => {
+  await page.route('**/api/ratings', (route) => route.fulfill({ status: 201 }));
+  await page.goto('/rate-mulat/');
+  const button = page.getByRole('button', { name: 'Send my rating' });
+  await page.getByRole('radio', { name: /parent/ }).check();
+  await page.getByRole('radio', { name: '8', exact: true }).check();
+  await button.click();
+  await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Share on Facebook' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Back to the lesson' })).toBeHidden();
   // Someone else on the same device can still rate, and isn't thanked for a score they never gave.
   await page.goto('/');
   await page.goBack();
@@ -32,17 +68,39 @@ test('a parent can send a score, and is then left alone for three months', async
   await expect(button).toBeVisible();
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeHidden();
-  await page.clock.setFixedTime(Date.now() + 80 * 86_400_000);
+});
+
+test('without the questions, the button opens their own page', async ({ page }) => {
   await page.goto('/lessons/count-to-100/');
+  let first = true;
+  await page.route('**/rate-mulat/', (route) => {
+    const fails = first;
+    first = false;
+    return fails ? route.abort() : route.continue();
+  });
+  await page.getByRole('link', { name: 'Yes, I would' }).click();
+  await expect(page).toHaveURL(/\/rate-mulat\/$/);
+  await expect(page.getByRole('radio', { name: /teacher/ })).toBeVisible();
+});
+
+test('in the window, arrow keys choose a score and leave the steps alone', async ({ page }) => {
+  await page.goto('/lessons/count-to-100/');
+  await page.locator('[data-set-mode="steps"]').click();
   await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
-  await page.clock.setFixedTime(Date.now() + 91 * 86_400_000);
-  await page.reload();
+  while (await page.locator('#step-next').isVisible()) await page.locator('#step-next').click();
+  await page.getByRole('link', { name: 'Yes, it did' }).click();
+  await page.getByRole('radio', { name: '5', exact: true }).check();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('radio', { name: '4', exact: true })).toBeChecked();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.rate-window')).toBeHidden();
+  await expect(page.locator('.lesson')).toHaveAttribute('data-mode', 'steps');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
 });
 
 test('"Not now" hides the invitation on every lesson for a week', async ({ page }) => {
   await page.goto('/lessons/count-to-100/');
-  const invitation = page.getByRole('link', { name: 'Rate Mulat', exact: true });
+  const invitation = page.getByRole('link', { name: 'Yes, it did' });
   await expect(invitation).toBeVisible();
   await page.getByRole('button', { name: 'Not now' }).click();
   await expect(invitation).toBeHidden();
@@ -54,9 +112,8 @@ test('"Not now" hides the invitation on every lesson for a week', async ({ page 
   await page.clock.setFixedTime(Date.now() + 8 * 86_400_000);
   await page.reload();
   await expect(invitation).toBeVisible();
-  // The page itself stays open to them.
-  await invitation.click();
-  await expect(page.getByRole('button', { name: 'Send my score' })).toBeVisible();
+  await page.goto('/rate-mulat/');
+  await expect(page.getByRole('button', { name: 'Send my rating' })).toBeVisible();
 });
 
 test('a page that the browser kept looks again whether to ask', async ({ page }) => {
@@ -76,9 +133,12 @@ test('the invitation fits a small phone, and "Not now" keeps the place in the st
   await page.goto('/ceb/lessons/count-to-100/');
   await page.locator('[data-set-mode="steps"]').click();
   while (await page.locator('#step-next').isVisible()) await page.locator('#step-next').click();
-  const box = (await page.locator('.lesson-adult').boundingBox())!;
-  const link = (await page.getByRole('link', { name: 'Hatagi og score ang Mulat', exact: true }).boundingBox())!;
-  expect(link.x + link.width).toBeLessThan(box.x + box.width);
+  const box = (await page.locator('[data-ask-to-rate]').boundingBox())!;
+  for (const link of await page.locator('[data-ask-to-rate] a').all()) {
+    const { x, width } = (await link.boundingBox())!;
+    expect(x + width).toBeLessThan(box.x + box.width);
+    expect(await link.evaluate((one) => one.scrollWidth <= one.clientWidth)).toBe(true);
+  }
   await page.getByRole('button', { name: 'Dili sa karon' }).click();
   await expect(page.locator('.lesson-adult h2')).toBeFocused();
 });
@@ -93,7 +153,7 @@ test('says that a score is on its way', async ({ page }) => {
   await page.goto('/rate-mulat/');
   await page.getByRole('radio', { name: /teacher/ }).check();
   await page.getByRole('radio', { name: '9', exact: true }).check();
-  await page.getByRole('button', { name: 'Send my score' }).click();
+  await page.getByRole('button', { name: 'Send my rating' }).click();
   await expect(page.getByText('Sending your score.')).toBeVisible();
   answer();
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
@@ -107,8 +167,9 @@ test('the chosen score can be seen in high contrast', async ({ page }) => {
   await expect(page.locator('.rate-score:not(:has(:checked))').first()).toHaveCSS('border-top-width', '2px');
 });
 
-test('from Grade 3, a lesson has only a small link that names adults', async ({ page }) => {
-  await page.goto('/lessons/words-with-blends/');
-  await expect(page.getByRole('link', { name: 'Rate Mulat', exact: true })).toHaveCount(0);
-  await expect(page.locator('.lesson-after').getByRole('link', { name: 'For parents and teachers: rate Mulat' })).toBeVisible();
+test('every lesson and Kindergarten book asks both parents and teachers', async ({ page }) => {
+  for (const lesson of ['words-with-blends', 'who-helps-us']) {
+    await page.goto(`/lessons/${lesson}/`);
+    await expect(page.locator('[data-ask-to-rate] a')).toHaveText(['Yes, it did', 'Not really', 'Yes, I would', 'Not yet']);
+  }
 });

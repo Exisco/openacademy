@@ -5,7 +5,6 @@
  * "Not now" puts it away for a week. It starts hidden, because the questions need a script too.
  */
 import Icon from './Icon.astro';
-import RateForm from './RateForm.astro';
 import { speak } from '../config/language';
 import { raters } from '../usage/feedback';
 interface Props { large: boolean }
@@ -13,23 +12,23 @@ const { large } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'How was this lesson?', later: 'Not now', close: 'Close', sorry: 'Thanks for telling us',
+    title: 'How was this lesson?', later: 'Not now', close: 'Close', sorry: 'Thanks for telling us', more: 'One more question, about all of Mulat.',
     parent: { who: 'Parents', ask: 'Did this lesson help your child?', glad: "We're glad it helped!", yes: 'Yes, it did', no: 'Not really' },
     teacher: { who: 'Teachers', ask: 'Would you use this lesson in class?', glad: 'Great to hear!', yes: 'Yes, I would', no: 'Not yet' },
   },
   fil: {
-    title: 'Kumusta ang araling ito?', later: 'Hindi muna', close: 'Isara', sorry: 'Salamat sa pagsabi',
+    title: 'Kumusta ang araling ito?', later: 'Hindi muna', close: 'Isara', sorry: 'Salamat sa pagsabi', more: 'Isa pang tanong, tungkol sa buong Mulat.',
     parent: { who: 'Mga magulang', ask: 'Nakatulong ba ang araling ito sa anak mo?', glad: 'Masaya kaming nakatulong ito!', yes: 'Oo, nakatulong', no: 'Hindi masyado' },
     teacher: { who: 'Mga guro', ask: 'Gagamitin mo ba ang araling ito sa klase?', glad: 'Magandang balita iyan!', yes: 'Oo, gagamitin ko', no: 'Hindi pa' },
   },
   ceb: {
-    title: 'Kumusta kining leksyon?', later: 'Dili sa karon', close: 'Sirad-i', sorry: 'Salamat sa pagsulti',
+    title: 'Kumusta kining leksyon?', later: 'Dili sa karon', close: 'Sirad-i', sorry: 'Salamat sa pagsulti', more: 'Usa pa ka pangutana, bahin sa tibuok Mulat.',
     parent: { who: 'Mga ginikanan', ask: 'Nakatabang ba kining leksyon sa imong anak?', glad: 'Nalipay mi nga nakatabang kini!', yes: 'Oo, nakatabang', no: 'Dili kaayo' },
     teacher: { who: 'Mga magtutudlo', ask: 'Gamiton ba nimo kining leksyon sa klase?', glad: 'Maayong balita kana!', yes: 'Oo, gamiton nako', no: 'Dili pa' },
   },
 });
 ---
-<section class:list={['ask no-print', { large }]} lang={language} aria-labelledby="ask-title" data-ask-to-rate hidden>
+<section class:list={['ask no-print', { 'ask-large': large }]} lang={language} aria-labelledby="ask-title" data-ask-to-rate hidden>
   <div class="ask-top"><img src="/favicon.svg" width="80" height="80" alt="" /><h2 id="ask-title">{words.title}</h2><button type="button" class="link" data-later>{words.later}</button></div>
   {raters.map((who) => (
     <div class="ask-who">
@@ -44,10 +43,25 @@ const words = say({
 </section>
 <dialog class="rate-window no-print" lang={language} aria-labelledby="rate-window-title">
   <div class="rate-top"><h2 id="rate-window-title"></h2><button type="button" data-closes aria-label={words.close}><Icon name="x" /></button></div>
-  <div class="rate-body"><RateForm overLesson /></div>
+  <div class="rate-body"><p class="mb-6 text-body" data-more>{words.more}</p></div>
 </dialog>
 <script>
   import { isWaiting, remember } from '../usage/asked';
+  import { sendLessonRating } from '../usage/count';
+  import type { LessonRating } from '../usage/feedback';
+  /** Takes the questions from /rate-mulat/ the first time someone answers, so that a lesson doesn't carry them for every child. */
+  const addQuestions = async (rateWindow: HTMLElement, address: string) => {
+    const reply = await fetch(address);
+    if (!reply.ok) throw new Error(String(reply.status));
+    const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
+    const loaded = new Set([...document.querySelectorAll('link[rel="stylesheet"], style')].map((sheet) => sheet.outerHTML));
+    document.head.append(...[...page.querySelectorAll('link[rel="stylesheet"], style')].filter((sheet) => !loaded.has(sheet.outerHTML)));
+    page.querySelector<HTMLAnchorElement>('#rate-form a')!.target = '_blank';
+    rateWindow.querySelector('.rate-body')!.append(page.querySelector('#rate-form')!, page.querySelector('#rate-thanks')!);
+    await import('../usage/rate');
+  };
+  let answered = false;
+  let questions: Promise<void> | undefined;
   const card = document.querySelector<HTMLElement>('[data-ask-to-rate]');
   const rateWindow = document.querySelector<HTMLDialogElement>('.rate-window');
   if (card && rateWindow) {
@@ -65,14 +79,25 @@ const words = say({
       remember('declined');
       putAway();
     });
-    for (const link of card.querySelectorAll('a')) link.addEventListener('click', (event) => {
+    for (const link of card.querySelectorAll('a')) link.addEventListener('click', async (event) => {
       // The link's own page still opens in a new tab, or where a browser has no such windows.
       if (event.ctrlKey || event.metaKey || event.shiftKey || !rateWindow.showModal) return;
       event.preventDefault();
-      rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${link.dataset.who}"]`)!.checked = true;
       // The window answers what they said, and doesn't ask it again.
       rateWindow.querySelector('h2')!.textContent = link.dataset.reply!;
       rateWindow.showModal();
+      // Only their first answer counts, so that closing the window and pressing again adds nothing.
+      const { who, answer } = link.dataset as unknown as LessonRating;
+      if (!answered) sendLessonRating({ lesson: document.querySelector<HTMLElement>('[data-lesson]')!.dataset.lesson!, who, answer });
+      answered = true;
+      try {
+        await (questions ??= addQuestions(rateWindow, link.href));
+        rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${link.dataset.who}"]`)!.checked = true;
+      } catch {
+        // Its own page asks the same, unless they already closed the window.
+        questions = undefined;
+        if (rateWindow.open) location.assign(link.href);
+      }
     });
     // The lesson under it moves on with the arrow keys and closes with Escape. In here they choose a score and close the window.
     rateWindow.addEventListener('keydown', (event) => event.stopPropagation());
@@ -80,10 +105,11 @@ const words = say({
       if (event.target === rateWindow || (event.target as Element).closest('[data-closes]')) rateWindow.close();
     });
     // Only a score that arrived puts the card away. Someone who just closed the window may still want it.
-    rateWindow.addEventListener('close', () => rateWindow.querySelector<HTMLElement>('#rate-form')!.hidden && putAway());
+    rateWindow.addEventListener('close', () => rateWindow.querySelector<HTMLElement>('#rate-form')?.hidden && putAway());
   }
 </script>
-<style>
+{/* Global, because Astro's scoped names would add 2 KB to every lesson. Every class here starts with ask or rate. */}
+<style is:global>
   .ask { display: grid; gap: 0.75rem; margin-top: 1.25rem; padding: 1.25rem; border: 2px solid var(--color-leaf); border-radius: var(--radius-card); background: var(--color-white); color: var(--color-ink-2); font-family: var(--font-sans); }
   .ask[hidden] { display: none; }
   .ask-top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
@@ -95,13 +121,13 @@ const words = say({
   .ask-what { margin-bottom: 0.75rem; font: 600 1.0625rem/1.4 var(--font-display); color: var(--color-ink); }
   .ask-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; margin-top: auto; }
   .ask-who .btn { height: auto; min-height: 2.75rem; padding: 0.5rem; text-align: center; white-space: normal; }
-  .large { padding: 1.5rem; background: var(--color-leaf-tint); }
-  .large .ask-top img { width: 4rem; height: 4rem; }
-  .large h2 { font-size: 1.5rem; }
-  .large .ask-what { font-size: 1.1875rem; }
-  .large .btn { min-height: 3rem; font-size: 1rem; }
+  .ask-large { padding: 1.5rem; background: var(--color-leaf-tint); }
+  .ask-large .ask-top img { width: 4rem; height: 4rem; }
+  .ask-large h2 { font-size: 1.5rem; }
+  .ask-large .ask-what { font-size: 1.1875rem; }
+  .ask-large .btn { min-height: 3rem; font-size: 1rem; }
   @media (width >= 40rem) { .ask { grid-template-columns: 1fr 1fr; gap: 1rem; } }
-  @media screen { :global(.lesson[data-mode="steps"]:not([data-last-step])) .ask { display: none; } }
+  @media screen { .lesson[data-mode="steps"]:not([data-last-step]) .ask { display: none; } }
 
   .rate-window { width: min(44rem, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; border: 0.625rem solid var(--color-wood); border-radius: var(--radius-card); background: var(--color-white); color: var(--color-ink-2); font-family: var(--font-sans); }
   .rate-window[open] { display: flex; flex-direction: column; }
@@ -111,8 +137,8 @@ const words = say({
   .rate-top button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-control); cursor: pointer; }
   .rate-top button:hover { background: var(--color-leaf-tint); }
   .rate-body { overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.5rem 1.5rem; }
-  .rate-window :global(fieldset + fieldset) { margin-top: 1.75rem; }
-  :global(html:has(.rate-window[open])) { overflow: hidden; }
+  .rate-body:has(#rate-form[hidden]) [data-more] { display: none; }
+  html:has(.rate-window[open]) { overflow: hidden; }
   @media (width < 40rem) {
     .rate-window { width: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
     .rate-top { padding-left: 1rem; }

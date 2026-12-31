@@ -1,9 +1,9 @@
 /**
- * Tells the server that a lesson was started or finished, how one finished exam went, or the score an adult gave Mulat.
+ * Tells the server that a lesson was started or finished, how one finished exam went, or what an adult said about a lesson or Mulat.
  * It sends no name, visitor id, cookie or time, and nothing that ties two messages to the same child.
  * src/api/ receives it and keeps totals only.
  */
-import type { Rating } from './feedback';
+import type { LessonRating, Rating } from './feedback';
 import type { Total } from './format';
 import type { Try } from './results';
 
@@ -30,6 +30,7 @@ function add(address: string, message: object) {
 }
 
 export const countLesson = (id: string, total: Total<'lesson'>) => add('/api/count', { kind: 'lesson', id, total });
+export const sendLessonRating = ({ lesson, who, answer }: LessonRating) => add('/api/lesson-ratings', { lesson, who, answer });
 export const sendTry = (done: Try) => add('/api/exam', done);
 
 /**

@@ -1,12 +1,10 @@
 ---
-/** The two questions about Mulat, on /rate-mulat/ and in the window that AskToRate.astro opens over a lesson. A page can have it once. */
+/** The questions on /rate-mulat/. AskToRate.astro also takes them from that page into its window over a lesson, so `.rate-window` below is their look there. */
 import Icon from './Icon.astro';
 import { speak } from '../config/language';
 import { siteAddress } from '../config/address';
 import { isDemo } from '../config/site';
 import { raters, scores } from '../usage/feedback';
-interface Props { overLesson?: boolean }
-const { overLesson = false } = Astro.props;
 const { to, say } = speak(Astro.url);
 const address = siteAddress + to('/');
 const words = say({
@@ -16,7 +14,7 @@ const words = say({
     send: 'Send my rating', sending: 'Sending your score.', problem: "We can't tell if your score reached us. Check your internet and press the button again, or try again tomorrow.",
     privacy: "We don't ask for your name. We only add your score to this month's total for parents or for teachers.", count: 'What we count',
     thanks: 'Thank you!', thanksText: 'We added your score.', preview: 'This is a preview, so nothing was sent.', mistake: 'Did you see a mistake in a lesson? The link at the end of each lesson tells us about it.', lessons: 'Go to the lessons',
-    back: 'Back to the lesson', more: 'One more question, about all of Mulat.',
+    back: 'Back to the lesson',
     share: { parent: 'Tell other parents about Mulat', teacher: 'Tell other teachers about Mulat' }, facebook: 'Share on Facebook', copy: 'Copy the link', copied: 'Copied',
   },
   fil: {
@@ -25,7 +23,7 @@ const words = say({
     send: 'Ipadala ang rating ko', sending: 'Ipinadadala ang score mo.', problem: 'Hindi namin matiyak kung nakarating sa amin ang score mo. Tingnan ang internet mo at pindutin ulit ang button, o subukan ulit bukas.',
     privacy: 'Hindi namin hinihingi ang pangalan mo. Idinaragdag lang namin ang score mo sa kabuoan ng mga magulang o ng mga guro para sa buwang ito.', count: 'Ang binibilang namin',
     thanks: 'Salamat!', thanksText: 'Naidagdag na namin ang score mo.', preview: 'Preview lang ito, kaya walang naipadala.', mistake: 'May nakita ka bang mali sa isang aralin? Masasabi mo ito sa amin sa link sa dulo ng bawat aralin.', lessons: 'Pumunta sa mga aralin',
-    back: 'Bumalik sa aralin', more: 'Isa pang tanong, tungkol sa buong Mulat.',
+    back: 'Bumalik sa aralin',
     share: { parent: 'Ikuwento ang Mulat sa ibang magulang', teacher: 'Ikuwento ang Mulat sa ibang guro' }, facebook: 'I-share sa Facebook', copy: 'Kopyahin ang link', copied: 'Nakopya na',
   },
   ceb: {
@@ -34,15 +32,14 @@ const words = say({
     send: 'Ipadala ang akong rating', sending: 'Ginapadala pa ang imong score.', problem: 'Dili mi sigurado kon miabot ba kanamo ang imong score. Tan-awa ang imong internet ug pislita pag-usab ang button, o sulayi pag-usab ugma.',
     privacy: 'Dili namo pangayoon ang imong ngalan. Idugang lang namo ang imong score sa kinatibuk-an sa mga ginikanan o sa mga magtutudlo niining bulana.', count: 'Ang among giihap',
     thanks: 'Salamat!', thanksText: 'Nadugang na namo ang imong score.', preview: 'Preview lang kini, busa walay napadala.', mistake: 'Aduna ka bay nakitang sayop sa usa ka leksyon? Masulti nimo kini kanamo sa link sa katapusan sa matag leksyon.', lessons: 'Adto sa mga leksyon',
-    back: 'Balik sa leksyon', more: 'Usa pa ka pangutana, bahin sa tibuok Mulat.',
+    back: 'Balik sa leksyon',
     share: { parent: 'Isulti ang Mulat sa ubang ginikanan', teacher: 'Isulti ang Mulat sa ubang magtutudlo' }, facebook: 'I-share sa Facebook', copy: 'Kopyaha ang link', copied: 'Nakopya na',
   },
 });
 ---
 {/* No autocomplete, or the browser brings back the last person's answers on reload or Back. */}
 <form id="rate-form" autocomplete="off">
-  {overLesson && <p class="mb-4 text-body">{words.more}</p>}
-  <fieldset class:list={{ 'rate-known': overLesson }}>
+  <fieldset class="rate-alone">
     <legend class="text-title font-semibold text-ink">{words.who}</legend>
     <div class="mt-4 grid gap-3 sm:grid-cols-2">
       {raters.map((who) => (
@@ -50,7 +47,7 @@ const words = say({
       ))}
     </div>
   </fieldset>
-  <fieldset class:list={{ 'mt-10': !overLesson }} aria-describedby="rate-ends">
+  <fieldset class="mt-10" aria-describedby="rate-ends">
     <legend class="text-title font-semibold text-ink">{words.score}</legend>
     <p id="rate-ends" class="mt-2 text-small"><span>{words.low}</span><span>{words.high}</span></p>
     <div class="rate-scores">
@@ -62,7 +59,7 @@ const words = say({
   <button type="submit" class="btn mt-8" disabled>{words.send}</button>
   <div role="status"><p id="rate-sending" class="mt-3 text-ui" hidden>{words.sending}</p></div>
   <div role="alert"><p id="rate-problem" class="field-error mt-3" hidden><Icon name="alert" /><span>{words.problem}</span></p></div>
-  <p class="mt-6 text-small">{words.privacy} <a class="link" href={to('/what-we-count/')} target={overLesson ? '_blank' : undefined}>{words.count}</a></p>
+  <p class="mt-6 text-small">{words.privacy} <a class="link" href={to('/what-we-count/')}>{words.count}</a></p>
 </form>
 <section id="rate-thanks" class="max-w-[60ch]" tabindex="-1" aria-labelledby="rate-thanks-title" hidden>
   <h2 id="rate-thanks-title" class="text-section font-semibold">{words.thanks}</h2>
@@ -78,7 +75,7 @@ const words = say({
     <p class="mt-2 text-small">{address}</p>
   </div>
   <p class="mt-3 text-body">{words.mistake}</p>
-  <p class="mt-6">{overLesson ? <button type="button" class="btn" data-closes>{words.back}</button> : <a class="btn" href={to('/')}>{words.lessons}</a>}</p>
+  <p class="mt-6"><a class="btn rate-alone" href={to('/')}>{words.lessons}</a><button type="button" class="btn rate-over" data-closes>{words.back}</button></p>
 </section>
 <script>
   import '../usage/rate';
@@ -90,7 +87,9 @@ const words = say({
   .rate-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
   #rate-share { margin-block: 1.25rem; padding: 1.25rem; border-radius: var(--radius-control); background: var(--color-leaf-tint); }
   .rate-share-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
-  .rate-known { display: none; }
+  /* Over a lesson the button already said who they are, and the way back is to close the window. */
+  :global(.rate-window) .rate-alone, :global(body:not(:has(.rate-window))) .rate-over { display: none; }
+  :global(.rate-window) .rate-alone + fieldset { margin-top: 0; }
   .rate-choice { position: relative; display: flex; align-items: center; border: 2px solid var(--color-ink-4); border-radius: var(--radius-control); background: var(--color-white); color: var(--color-ink); font-size: var(--text-body); cursor: pointer; }
   .rate-choice:hover { border-color: var(--color-leaf); }
   .rate-choice:has(:checked) { border-color: var(--color-ink); background: var(--color-pencil-tint); box-shadow: inset 0 0 0 1px var(--color-ink); }

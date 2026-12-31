@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { isRating, monthOf, recommendScore } from '../src/usage/feedback';
+import { isLessonRating, isRating, lessonOpinions, monthOf, recommendScore } from '../src/usage/feedback';
 import { addUp, readCounts, resultOf } from '../src/usage/format';
 
 describe('exam results', () => {
@@ -27,6 +27,19 @@ describe('scores from parents and teachers', () => {
     expect(monthOf(Date.UTC(2026, 11, 31, 16))).toBe('2027-01');
   });
   it.each([[{ who: 'child', score: 5 }], [{ who: 'parent', score: 11 }], [{ who: 'parent', score: 5.5 }], [{ who: 'parent', score: '5' }], [{ who: 'parent' }], [null]])('refuse %j', (sent) => expect(isRating(sent)).toBe(false));
+});
+
+describe('answers about a lesson', () => {
+  it('put the lowest percent of yes first, and too few to judge last', () => {
+    const rows = ([['good', 'yes', 40], ['good', 'no', 10], ['poor', 'yes', 10], ['poor', 'no', 20], ['new', 'no', 2]] as const).map(([lesson, answer, answers]) => ({ lesson, who: 'parent' as const, answer, answers }));
+    expect(lessonOpinions([...rows, { lesson: 'good', who: 'teacher', answer: 'yes', answers: 30 }])).toEqual([
+      { lesson: 'poor', who: 'parent', yes: 10, no: 20, percent: 33, few: false },
+      { lesson: 'good', who: 'parent', yes: 40, no: 10, percent: 80, few: false },
+      { lesson: 'good', who: 'teacher', yes: 30, no: 0, percent: 100, few: false },
+      { lesson: 'new', who: 'parent', yes: 0, no: 2, percent: 0, few: true },
+    ]);
+  });
+  it.each([[{ lesson: '../exams', who: 'parent', answer: 'yes' }], [{ lesson: 'numbers', who: 'child', answer: 'yes' }], [{ lesson: 'numbers', who: 'parent', answer: 'maybe' }], [{ who: 'parent', answer: 'yes' }], [null]])('refuse %j', (sent) => expect(isLessonRating(sent)).toBe(false));
 });
 
 describe('counting', () => {
@@ -75,6 +88,11 @@ describe('counting', () => {
     await vi.advanceTimersByTimeAsync(600_000);
     expect(request).toHaveBeenCalledTimes(2);
     expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  });
+  it('sends an answer about a lesson with nothing else', async () => {
+    (await load()).sendLessonRating({ lesson: 'numbers', who: 'teacher', answer: 'no', name: 'Ana' } as never);
+    const [address, options] = request.mock.calls[0];
+    expect([address, options!.credentials, JSON.parse(options!.body as string)]).toEqual(['/api/lesson-ratings', 'omit', { lesson: 'numbers', who: 'teacher', answer: 'no' }]);
   });
   it('sends a score with nothing else, and says if it arrived', async () => {
     const { sendRating } = await load();
