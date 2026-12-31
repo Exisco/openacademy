@@ -721,6 +721,8 @@ html:has(.install:not([hidden])) .site-footer { padding-bottom: 7rem; }
 }
 /* A window over the page: the search, and the rating at the end of a lesson. */
 html:has(.window[open]) { overflow: hidden; }
+/* For browsers that don't know <dialog>. */
+.window:not([open]) { display: none; }
 .window {
   width: min(44rem, 100%); max-width: none; max-height: 80dvh; margin: 10dvh auto; border: 0.625rem solid var(--color-wood); border-radius: var(--radius-card); color: var(--color-ink-2);
   &[open] { display: flex; flex-direction: column; }

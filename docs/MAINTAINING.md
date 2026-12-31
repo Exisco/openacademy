@@ -496,7 +496,7 @@ FROM feedback_scores GROUP BY month, who ORDER BY month DESC, who;
 ```
 
 - With fewer than 30 answers, one or two people move a result a lot, so the report says "too few to judge".
-- A device is asked again three months after a score, and a week after "Not now". A child may still answer as an adult, because we don't check who someone is.
+- A device is asked again three months after a score, and a week after "Not now", but only once about each lesson. A child may still answer as an adult, because we don't check who someone is.
 - We ask about a lesson together with the score, so someone who gave a score isn't asked about other lessons for three months either.
 - On a weak connection, a score can be saved while our answer to the page is lost. If the person then presses the button again, it counts twice. We can't spot this, because we keep no IDs.
 - Scores share the day's 75,000 rows with the [lesson and exam numbers](#lesson-and-exam-numbers). When those are used up, scores aren't saved until midnight UTC, 8 AM in the Philippines.

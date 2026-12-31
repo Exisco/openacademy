@@ -13,16 +13,19 @@ const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
     title: 'How was this lesson?', later: 'Not now', close: 'Close', sorry: 'Thanks for telling us', more: 'One more question, about all of Mulat.',
+    loading: 'Getting the question ready…', failed: "The question didn't load. Check your internet.", open: 'Open the question in a new tab',
     parent: { who: 'Parents', ask: 'Did this lesson help your child?', glad: "We're glad it helped!", yes: 'Yes, it did', no: 'Not really' },
     teacher: { who: 'Teachers', ask: 'Would you use this lesson in class?', glad: 'Great to hear!', yes: 'Yes, I would', no: 'Not yet' },
   },
   fil: {
     title: 'Kumusta ang araling ito?', later: 'Hindi muna', close: 'Isara', sorry: 'Salamat sa pagsabi', more: 'Isa pang tanong, tungkol sa buong Mulat.',
+    loading: 'Inihahanda ang tanong…', failed: 'Hindi nag-load ang tanong. Tingnan ang internet mo.', open: 'Buksan ang tanong sa bagong tab',
     parent: { who: 'Mga magulang', ask: 'Nakatulong ba ang araling ito sa anak mo?', glad: 'Masaya kaming nakatulong ito!', yes: 'Oo, nakatulong', no: 'Hindi masyado' },
     teacher: { who: 'Mga guro', ask: 'Gagamitin mo ba ang araling ito sa klase?', glad: 'Magandang balita iyan!', yes: 'Oo, gagamitin ko', no: 'Hindi pa' },
   },
   ceb: {
     title: 'Kumusta kining leksyon?', later: 'Dili sa karon', close: 'Sirad-i', sorry: 'Salamat sa pagsulti', more: 'Usa pa ka pangutana, bahin sa tibuok Mulat.',
+    loading: 'Giandam ang pangutana…', failed: 'Wala ma-load ang pangutana. Tan-awa ang imong internet.', open: 'Ablihi ang pangutana sa bag-ong tab',
     parent: { who: 'Mga ginikanan', ask: 'Nakatabang ba kining leksyon sa imong anak?', glad: 'Nalipay mi nga nakatabang kini!', yes: 'Oo, nakatabang', no: 'Dili kaayo' },
     teacher: { who: 'Mga magtutudlo', ask: 'Gamiton ba nimo kining leksyon sa klase?', glad: 'Maayong balita kana!', yes: 'Oo, gamiton nako', no: 'Dili pa' },
   },
@@ -43,29 +46,24 @@ const words = say({
 </section>
 <dialog class="window rate-window no-print" lang={language} aria-labelledby="rate-window-title">
   <div class="rate-top"><h2 id="rate-window-title"></h2><button type="button" data-closes aria-label={words.close}><Icon name="x" /></button></div>
-  <div class="rate-body"><p class="mb-6 text-body" data-more>{words.more}</p></div>
+  <div class="rate-body">
+    <p class="mb-6 text-body" data-more>{words.more}</p>
+    <div role="status"><p data-loading hidden>{words.loading}</p><p data-failed hidden>{words.failed} <a class="link" href={to('/rate-mulat/')} target="_blank">{words.open}</a></p></div>
+  </div>
 </dialog>
 <script>
-  import { isWaiting, remember } from '../usage/asked';
+  import { hasAnswered, isWaiting, remember, rememberAnswer } from '../usage/asked';
   import { sendLessonRating } from '../usage/count';
   import type { LessonRating } from '../usage/feedback';
-  /** Takes the questions from /rate-mulat/ the first time someone answers, so that a lesson doesn't carry them for every child. */
-  const addQuestions = async (rateWindow: HTMLElement, address: string) => {
-    const reply = await fetch(address);
-    if (!reply.ok) throw new Error(String(reply.status));
-    const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
-    const loaded = new Set([...document.querySelectorAll('link[rel="stylesheet"], style')].map((sheet) => sheet.outerHTML));
-    document.head.append(...[...page.querySelectorAll('link[rel="stylesheet"], style')].filter((sheet) => !loaded.has(sheet.outerHTML)));
-    page.querySelector<HTMLAnchorElement>('#rate-form a')!.target = '_blank';
-    rateWindow.querySelector('.rate-body')!.append(page.querySelector('#rate-form')!, page.querySelector('#rate-thanks')!);
-    await import('../usage/rate');
-  };
   let answered = false;
   let questions: Promise<void> | undefined;
   const card = document.querySelector<HTMLElement>('[data-ask-to-rate]');
   const rateWindow = document.querySelector<HTMLDialogElement>('.rate-window');
   if (card && rateWindow) {
-    const mustWait = () => isWaiting('rated') || isWaiting('declined');
+    const lesson = document.querySelector<HTMLElement>('[data-lesson]')!.dataset.lesson!;
+    const loading = rateWindow.querySelector<HTMLElement>('[data-loading]')!;
+    const failed = rateWindow.querySelector<HTMLElement>('[data-failed]')!;
+    const mustWait = () => hasAnswered(lesson) || isWaiting('rated') || isWaiting('declined');
     const putAway = () => {
       // The card is about to go, so a keyboard or screen reader goes on from the nearest heading.
       const heading = document.querySelector<HTMLElement>('.lesson-adult h2, .pb-after > h2')!;
@@ -80,32 +78,36 @@ const words = say({
       putAway();
     });
     for (const link of card.querySelectorAll('a')) link.addEventListener('click', async (event) => {
+      // Only their first answer counts, so that closing the window and pressing again adds nothing, also on another day.
+      const { who, answer } = link.dataset as unknown as LessonRating;
+      if (!answered && !hasAnswered(lesson)) sendLessonRating({ lesson, who, answer });
+      answered = true;
+      rememberAnswer(lesson);
       // The link's own page still opens in a new tab, or where a browser has no such windows.
       if (event.ctrlKey || event.metaKey || event.shiftKey || !rateWindow.showModal) return;
       event.preventDefault();
       // The window answers what they said, and doesn't ask it again.
       rateWindow.querySelector('h2')!.textContent = link.dataset.reply!;
       rateWindow.showModal();
-      // Only their first answer counts, so that closing the window and pressing again adds nothing.
-      const { who, answer } = link.dataset as unknown as LessonRating;
-      if (!answered) sendLessonRating({ lesson: document.querySelector<HTMLElement>('[data-lesson]')!.dataset.lesson!, who, answer });
-      answered = true;
+      failed.hidden = true;
+      loading.hidden = false;
       try {
-        await (questions ??= addQuestions(rateWindow, link.href));
-        rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${link.dataset.who}"]`)!.checked = true;
+        await (questions ??= import('../usage/questions').then(({ addQuestions }) => addQuestions(rateWindow.querySelector('.rate-body')!, link.href)));
+        rateWindow.querySelector<HTMLInputElement>(`[name="who"][value="${who}"]`)!.checked = true;
       } catch {
-        // Its own page asks the same, unless they already closed the window.
+        // They stay in the lesson, where an answer made without a connection waits to be sent.
         questions = undefined;
-        if (rateWindow.open) location.assign(link.href);
+        failed.hidden = false;
       }
+      loading.hidden = true;
     });
-    // The lesson under it moves on with the arrow keys and closes with Escape. In here they choose a score and close the window.
-    rateWindow.addEventListener('keydown', (event) => event.stopPropagation());
     rateWindow.addEventListener('click', (event) => {
       if (event.target === rateWindow || (event.target as Element).closest('[data-closes]')) rateWindow.close();
     });
     // Only a score that arrived puts the card away. Someone who just closed the window may still want it.
     rateWindow.addEventListener('close', () => rateWindow.querySelector<HTMLElement>('#rate-form')?.hidden && putAway());
+    // The score may arrive after they closed the window and went on reading, and then their place must not move.
+    addEventListener('rated', () => (card.contains(document.activeElement) ? putAway() : (card.hidden = true)));
   }
 </script>
 {/* Global, because Astro's scoped names would add 2 KB to every lesson. Every class here starts with ask or rate. */}

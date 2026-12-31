@@ -45,8 +45,50 @@ test('a parent can send a score, and is then left alone for three months', async
   await page.goto('/lessons/count-to-100/');
   await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
   await page.clock.setFixedTime(Date.now() + 91 * 86_400_000);
-  await page.reload();
+  await page.goto('/lessons/where-is-miso/');
   await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+});
+
+test('a lesson that got an answer does not ask again, but others do', async ({ page }) => {
+  await page.goto('/lessons/count-to-100/');
+  await page.getByRole('link', { name: 'Not really' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  await page.goto('/lessons/where-is-miso/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  await page.goto('/lessons/count-to-100/');
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
+});
+
+test('an answer counts when its page opens in a new tab', async ({ page }) => {
+  const opinions: unknown[] = [];
+  await page.route('**/api/lesson-ratings', (route) => {
+    opinions.push(route.request().postDataJSON());
+    return route.fulfill({ status: 201 });
+  });
+  await page.goto('/lessons/count-to-100/');
+  await page.getByRole('link', { name: 'Yes, I would' }).click({ modifiers: ['ControlOrMeta'] });
+  await expect.poll(() => opinions).toEqual([{ lesson: 'count-to-100', who: 'teacher', answer: 'yes' }]);
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('a score that arrives after the window is closed puts the card away', async ({ page }) => {
+  let answer = () => {};
+  const answered = new Promise<void>((done) => { answer = done; });
+  await page.route('**/api/ratings', async (route) => {
+    await answered;
+    await route.fulfill({ status: 201 });
+  });
+  await page.goto('/lessons/count-to-100/');
+  await page.getByRole('link', { name: 'Yes, it did' }).click();
+  const rating = page.getByRole('dialog');
+  await rating.getByRole('radio', { name: '7', exact: true }).check();
+  await rating.getByRole('button', { name: 'Send my rating' }).click();
+  await expect(rating.getByText('Sending your score.')).toBeVisible();
+  await rating.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('[data-ask-to-rate]')).toBeVisible();
+  answer();
+  await expect(page.locator('[data-ask-to-rate]')).toBeHidden();
 });
 
 test('the page for rating starts empty again, and asks only happy people to share', async ({ page }) => {
@@ -70,7 +112,7 @@ test('the page for rating starts empty again, and asks only happy people to shar
   await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeHidden();
 });
 
-test('without the questions, the button opens their own page', async ({ page }) => {
+test('without the questions, the window says so, stays over the lesson and can try again', async ({ page }) => {
   await page.goto('/lessons/count-to-100/');
   let first = true;
   await page.route('**/rate-mulat/', (route) => {
@@ -79,8 +121,15 @@ test('without the questions, the button opens their own page', async ({ page }) 
     return fails ? route.abort() : route.continue();
   });
   await page.getByRole('link', { name: 'Yes, I would' }).click();
-  await expect(page).toHaveURL(/\/rate-mulat\/$/);
-  await expect(page.getByRole('radio', { name: /teacher/ })).toBeVisible();
+  const rating = page.getByRole('dialog');
+  await expect(rating.getByRole('status')).toContainText("The question didn't load.");
+  await expect(rating.getByRole('link', { name: 'Open the question in a new tab' })).toHaveAttribute('target', '_blank');
+  await expect(page).toHaveURL(/\/lessons\/count-to-100\/$/);
+  await rating.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('link', { name: 'Yes, I would' }).click();
+  await expect(rating.getByRole('button', { name: 'Send my rating' })).toBeVisible();
+  await expect(rating.getByText("The question didn't load.")).toBeHidden();
+  await expect(rating.getByText('Getting the question ready')).toBeHidden();
 });
 
 test('in the window, arrow keys choose a score and leave the steps alone', async ({ page }) => {
@@ -92,6 +141,11 @@ test('in the window, arrow keys choose a score and leave the steps alone', async
   await page.getByRole('radio', { name: '5', exact: true }).check();
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('radio', { name: '4', exact: true })).toBeChecked();
+  // A click on plain words takes the focus out of the questions.
+  const step = await page.locator('#step-count').textContent();
+  await page.getByText('One more question').click();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#step-count')).toHaveText(step!);
   await page.keyboard.press('Escape');
   await expect(page.locator('.rate-window')).toBeHidden();
   await expect(page.locator('.lesson')).toHaveAttribute('data-mode', 'steps');

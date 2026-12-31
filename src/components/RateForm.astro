@@ -70,7 +70,7 @@ const words = say({
     <p class="rate-share-ways">
       <a class="btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(address)}`} target="_blank" rel="noopener">{words.facebook}</a>
       <button type="button" class="btn btn-ghost" data-copy={address}>{words.copy}</button>
-      <span role="status" data-copied hidden>{words.copied}</span>
+      <span role="status"><span data-copied hidden>{words.copied}</span></span>
     </p>
     <p class="mt-2 text-small">{address}</p>
   </div>
@@ -88,7 +88,8 @@ const words = say({
   #rate-share { margin-block: 1.25rem; padding: 1.25rem; border-radius: var(--radius-control); background: var(--color-leaf-tint); }
   .rate-share-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
   /* Over a lesson the button already said who they are, and the way back is to close the window. */
-  :global(.rate-window) .rate-alone, :global(body:not(:has(.rate-window))) .rate-over { display: none; }
+  :global(.rate-window) .rate-alone, .rate-over { display: none; }
+  :global(.rate-window) .rate-over { display: inline-flex; }
   :global(.rate-body:has(#rate-form[hidden]) [data-more]) { display: none; }
   :global(.rate-window) .rate-alone + fieldset { margin-top: 0; }
   .rate-choice { position: relative; display: flex; align-items: center; border: 2px solid var(--color-ink-4); border-radius: var(--radius-control); background: var(--color-white); color: var(--color-ink); font-size: var(--text-body); cursor: pointer; }

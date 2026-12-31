@@ -1,6 +1,7 @@
 /**
  * When this device may ask about rating Mulat again: a week after "Not now", and three months after a score.
- * It keeps only those two days, and never sends them. Storage may be blocked, and then nothing is remembered.
+ * It also remembers which lessons someone rated, so that each counts once. It keeps only that and those two days, and never sends them.
+ * Storage may be blocked, and then nothing is remembered.
  */
 const waits = { rated: 90, declined: 7 } as const;
 const keys = { rated: 'rated-mulat', declined: 'rate-mulat-later' } as const;
@@ -20,5 +21,21 @@ export function isWaiting(reason: Reason) {
 export function remember(reason: Reason) {
   try {
     localStorage.setItem(keys[reason], dayIn(waits[reason]));
+  } catch {}
+}
+
+/** The ids of the lessons, with a space between them. */
+const lessonsKey = 'rated-lessons';
+export function hasAnswered(lesson: string) {
+  try {
+    return (localStorage.getItem(lessonsKey) ?? '').split(' ').includes(lesson);
+  } catch {
+    return false;
+  }
+}
+export function rememberAnswer(lesson: string) {
+  if (hasAnswered(lesson)) return;
+  try {
+    localStorage.setItem(lessonsKey, `${localStorage.getItem(lessonsKey) ?? ''} ${lesson}`.trim());
   } catch {}
 }

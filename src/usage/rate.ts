@@ -39,6 +39,8 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   remember('rated');
+  // The card at the end of a lesson goes away, also if its window was closed meanwhile.
+  dispatchEvent(new Event('rated'));
   // Asking someone who is unhappy to share would be rude, and asking before the score would sway it.
   share.hidden = rating.score < 9;
   for (const title of share.querySelectorAll<HTMLElement>('[data-share]')) title.hidden = title.dataset.share !== rating.who;
