@@ -1,7 +1,6 @@
 /** What a game's file in src/content/games holds. */
-import { createHash } from 'node:crypto';
 import { z } from 'astro/zod';
-import { delivery, gameVoice, voiceModel, type AgeGroup } from './voice.ts';
+import type { AgeGroup } from './voice.ts';
 import { credits } from '../lessons/credits.ts';
 import { drawings, places } from './drawings-7-to-10.ts';
 import { soundNames } from './sounds.ts';
@@ -88,12 +87,9 @@ export type GameFile = z.infer<typeof gameSchema>;
 export type GameStep = GameFile['steps'][number];
 export type GameThing = GameStep['things'][number];
 
-/** Every line that a game says aloud. Each has a recording in public/voice/games/. */
+/** Every line that a game says aloud. Each has a recording in src/content/game-voices/. */
 export const spokenLines = ({ steps, finish }: Pick<GameFile, 'steps' | 'finish'>) =>
   [...new Set([...steps.flatMap((s) => [s.say, ...s.things.flatMap((t) => t.reply ?? []), s.done, s.why]), finish.say, finish.mission])];
 
 /** Which way of speaking in src/games/voice.ts suits a game, by the youngest age it is for. */
 export const deliveryOf = ({ ages: [youngest] }: Pick<GameFile, 'ages'>): AgeGroup => (youngest < 7 ? 'young' : youngest < 10 ? 'middle' : 'older');
-
-/** The recording's name comes from its words, the voice and how it speaks. After a change to any of them, nobody hears an old recording. */
-export const voiceFile = (line: string, said: AgeGroup) => `${createHash('sha256').update(JSON.stringify([gameVoice, voiceModel, delivery[said], line])).digest('hex').slice(0, 12)}.mp3`;

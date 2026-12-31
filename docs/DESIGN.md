@@ -415,7 +415,7 @@ Each page is a place in the school.
 
 A game's pictures are richer than any other drawing on the site: warm light from a window, soft shading, true materials and small movements. That stops at the picture's white frame. The buttons, words and pages around it follow the rest of this guide.
 
-Each game is made for one age group and has one look. There is no switch between looks. [Make a game](GAMES.md) has the rules for the rest: words, voice, music and steps.
+Each game is made for one age group and has one look. There is no switch between looks. [Make a game](GAMES.md) has the rules for the rest: words, voice, music and steps. The pace in this table is the free voice's. The ElevenLabs voice has its own speeds in `src/games/voice.ts`: from age 7, a little faster than its own pace.
 
 | Ages | Pictures | Words and voice |
 | --- | --- | --- |

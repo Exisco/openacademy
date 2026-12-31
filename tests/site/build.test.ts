@@ -72,3 +72,11 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s 
   const id = teacherVideos['submit-lesson'];
   expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
 });
+
+it('serves the recordings of the voice that its games have and of the free voice, and no others', () => {
+  const said = pages.filter((f) => f.startsWith('games/')).flatMap((f) => [...readFileSync(join('dist', f), 'utf8').matchAll(/data-voice="\/voice\/games\/([^"]+)"/g)].map(([, file]) => file));
+  expect(said.length).toBeGreaterThan(0);
+  // Finder on a Mac may leave a .DS_Store.
+  const recordings = (folder: string) => readdirSync(folder).filter((name) => name !== '.DS_Store');
+  expect(recordings('dist/voice/games').sort()).toEqual([...new Set([...said, ...recordings('src/content/game-voices/kokoro')])].sort());
+});

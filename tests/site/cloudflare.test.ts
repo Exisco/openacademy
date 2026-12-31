@@ -63,6 +63,13 @@ it('keeps styles, scripts and fonts on the device, but asks for a fresh page eac
   expect((await get('/')).headers.get('cache-control')).toBe('public, max-age=0, must-revalidate');
 });
 
+it('keeps the Kindergarten voice on the device, but the voice of a game only for a day, also when it is missing', async () => {
+  const kept = async (address: string) => (await get(address)).headers.get('cache-control');
+  const recording = (folder: string) => `/${folder}/${readdirSync(`dist/${folder}`).find((name) => name.endsWith('.mp3'))}`;
+  expect(await kept(recording('voice'))).toBe('public, max-age=31536000, immutable');
+  for (const address of [recording('voice/games'), '/voice/games/no-such-recording.mp3']) expect(await kept(address), address).toBe('public, max-age=86400');
+});
+
 it('sends a video in pieces, which iPhones need, and with the same security settings', async () => {
   const ask = (Range?: string) => fetch(new URL('/videos/test-only.mp4', site), { headers: Range ? { Range } : {} });
   const whole = await ask();

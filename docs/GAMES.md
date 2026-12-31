@@ -10,15 +10,15 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 2. **A playful title.** It makes a child of that age want to play. The skill stands beside it in plain words for the grown-up.
 3. **Rich 2D pictures.** They are warmer and more detailed than the drawings in our lessons. Everything is true to life in the Philippines.
 4. **A fun background, never a plain colour.** Each game has its own, about what the game is about. Words stand on white over it, so that they stay easy to read. It moves slowly or not at all.
-5. **A voice for every step.** All games have the same voice as the Kindergarten books. It speaks slower to the youngest, and at its own pace to the oldest. Lesson videos have a different voice.
+5. **A voice for every step.** Games have the free voice of the Kindergarten books. It speaks slower to the youngest, and at its own pace to the oldest. While [ElevenLabs is turned on](MAINTAINING.md#turn-on-the-elevenlabs-voice), the games that it has said completely have its voice instead, at the speeds in `src/games/voice.ts`. Lesson videos have a different voice.
 6. **Natural sounds, and lively music that suits the age.** The music stays quiet, and quieter still while the voice speaks. Voice, sounds and music each have a switch.
 7. **One screen, like an app on an iPad,** and on phones too, without scrolling. Anything else opens in a sheet over it. **All games** always leads back.
 8. **Steps lead on by themselves.** There is no Back or Next: the next step comes when the child has done this one and the voice has finished.
 9. **The end is a beginning.** The last screen invites the child to do it for real today, with their grown-up. The grown-up gets words of praise and what to keep safe.
 10. **Kind words only.** A different answer gets help to look again, never a cross, a buzzer or the word "wrong".
-11. **Free to share.** The repository is public, so every picture, sound and tune is our own or has a licence that allows it.
+11. **Free to share.** The repository is public, so every picture, sound and tune is our own or has a licence that allows it. The one exception is the ElevenLabs recordings, which [our licences don't cover](../README.md#share-and-reuse).
 
-| Ages | Pictures and background | Voice | Music |
+| Ages | Pictures and background | Free voice | Music |
 | --- | --- | --- | --- |
 | 5 to 7 | Big, round shapes in bright colours, and very few things | Slow, in very short sentences | Simple and bouncy, like a nursery tune |
 | 7 to 10 | True proportions and real details, with playful things behind | A little slower than its own pace | Quick and cheerful |

@@ -62,7 +62,7 @@ Do this once. The public pages and the totals fit Cloudflare's free plan.
 
 After that, each merge to `main` updates the database's tables and puts the site online if the tests pass. A site built from another branch has no database, so it counts nothing. Leave Cloudflare Web Analytics off, because the site promises no tracking tools. Leave the Worker's logs off too, because they hold visitors' internet addresses.
 
-To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`.
+To put the site online from a computer instead, run `npx wrangler login` once, then `npm run deploy`. If [the ElevenLabs voice](#turn-on-the-elevenlabs-voice) is on, run `ELEVENLABS_ENABLED=true npm run deploy` instead, or the games go back to the free voice.
 
 ## Search engines, AI tools and link previews
 
@@ -400,11 +400,24 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 
 ## Record the voice of a game
 
-Every line of a [game](GAMES.md) has a recording in `public/voice/games/`, named after its words, the voice and its speed. The voice is the one that reads the Kindergarten lessons, so it is free too. `src/games/voice.ts` sets how fast it speaks to each age. A change there gives the recordings new names, so they are made again.
+Every line of a [game](GAMES.md) has a recording in `src/content/game-voices/`, in a folder for each voice, named after its words, the voice and its speed. The site always gets those of the free voice, and another voice's only while a game uses them. `src/games/voice.ts` sets how fast each voice speaks to each age. A change there gives the recordings new names, so every line must be recorded again. Leave the ElevenLabs settings as they are unless you have its lines recorded again, because no script here can do that.
+
+The voice is Kokoro, the free one that reads the Kindergarten lessons.
 
 1. Get the voice, with steps 1 and 2 [above](#record-the-kindergarten-voice).
-2. Run `npm run game-voice -- <folder>`. It records only new lines, and deletes recordings that no game uses. `npm run game-voice -- --check` only says what is missing.
-3. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again. Once a recording is on the site, change the line's words instead, because browsers keep a recording for a year.
+2. Run `npm run game-voice -- <folder>`. It records only new lines, and deletes this voice's recordings that no game uses. `npm run game-voice -- --check` only says what each voice is missing, and which recordings no game uses.
+3. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again. Once a recording is on the site, change the line's words instead, because browsers keep a recording for a day.
+
+### Turn on the ElevenLabs voice
+
+`src/content/game-voices/elevenlabs/` keeps a second set of recordings, which is off. No script deletes it. To turn it on:
+
+1. In Cloudflare, open the Worker `openacademy`, then **Settings > Build > Build variables and secrets**. Add `ELEVENLABS_ENABLED` with the value `true`, and save.
+2. Under **Deployments > View build history**, open the **...** menu beside main's newest build, and choose **Retry build**. The pages are made ahead of time, so nothing changes before that. A retried build [uses the settings of that moment](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
+
+The credit on each game's page follows the voice, and the foot of every page names the ElevenLabs recordings only while it is on. Any other value, or none, means off, and pull requests always have the free voice. A game with a line that ElevenLabs has not said keeps the free voice too, until it has said them all. The command above can't record with ElevenLabs.
+
+Cloudflare's setting doesn't reach a computer, so [putting the site online from one](#put-the-site-online) needs `ELEVENLABS_ENABLED=true npm run deploy`. When you turn the voice off, a game that is open at that moment may be silent until its page is loaded again.
 
 ## The videos for teachers
 

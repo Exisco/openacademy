@@ -55,6 +55,6 @@ describe.each(books)('$id', ({ id, facts: { screens, ...facts } }) => {
 
 it('has a recording for every English line, and no others', () => {
   const lines = books.flatMap(({ id, facts }) => spokenLines(getPictureBook(id).title.en, facts));
-  const files = readdirSync('public/voice').filter((name) => name !== 'games' && name !== '.DS_Store').sort();
+  const files = readdirSync('public/voice', { withFileTypes: true }).filter((file) => file.isFile() && file.name !== '.DS_Store').map((file) => file.name).sort();
   expect(files, 'Run `npm run kindergarten-voice`, as docs/MAINTAINING.md says').toEqual([...new Set(lines.map((line) => `${voiceOf(line)}.mp3`))].sort());
 });

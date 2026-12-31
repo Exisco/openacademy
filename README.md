@@ -44,7 +44,7 @@ To see lessons sent for review there, run `npm run admin -- drafts --local`.
 | Topics on the Subjects pages | `src/curriculum/topics.ts` |
 | Published lessons, one Markdown file each | `src/content/lessons/` |
 | Kindergarten: the plan, what a picture book's file holds, and the player | `src/kindergarten/`, books in `src/content/kindergarten/`, recordings in `public/voice/` |
-| Games: the engine, the drawings, the sounds, and what a game's file holds | `src/games/`, games in `src/content/games/`, recordings in `public/voice/games/` |
+| Games: the engine, the drawings, the sounds, and what a game's file holds | `src/games/`, games in `src/content/games/`, recordings in `src/content/game-voices/` |
 | People who write and review, one YAML file each | `src/content/contributors/`, rules in `src/contributors/format.ts` |
 | Practice exams, one YAML file each. Every lesson must have one, named after the lesson, with [a bank of easy and hard questions](#write-the-question-bank) for each concept | `src/content/exams/`, rules in `src/exams/format.ts` |
 | Lesson pictures, drawn from one line of text | `src/lessons/pictures.ts` |
@@ -422,6 +422,7 @@ If you send us a lesson or a change, you agree to share it under the same licenc
 - **Fonts**, in `src/assets/fonts/`: SIL Open Font License, with each font's licence beside it.
 - **Icons**, in `src/components/icons.ts`: they follow [Lucide](https://lucide.dev), whose licence is in `src/components/LUCIDE-LICENSE.txt`.
 - **Sounds and music of the games**, in `src/games/sounds/`, made with other people's recordings and instruments: [the README there](src/games/sounds/README.md) says where each is from, and its licence.
+- **The ElevenLabs recordings of the games**, in `src/content/game-voices/elevenlabs/`: [its terms](https://elevenlabs.io/terms-of-use) say how they may be used.
 - **Parts of the visual style** (the type scale, spacing grid and labels), adapted from the [BETTERGOV.PH National Design Guidelines](https://bettergov.ph/design/styles), which belong to their authors. The classroom look is our own.
 - **[The Cloudflare plan](docs/CLOUDFLARE-MIGRATION.md)**, until the contributor who wrote most of it agrees.
 - **Lesson videos** on YouTube.
