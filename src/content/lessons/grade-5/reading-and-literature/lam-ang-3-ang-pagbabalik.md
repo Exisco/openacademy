@@ -51,7 +51,7 @@ Biglang dumilim ang tubig. Ang berkakan!
 
 Ibinuka nito ang malaking bibig. Sa isang iglap, nilunok nito si Lam-ang.
 ---
-home: pot-broken 50 big
+home: stove-broken 50 big
 Sa bahay, gumalaw ang hagdan na parang sumasayaw. KRAK! Nabiyak ang kalan.
 
 Napaluha si Ines. Alam niya ang ibig sabihin nito.
