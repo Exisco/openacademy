@@ -147,12 +147,12 @@ Tingnan ang unang letra. Ito ay **l**. Ang tunog ay /l/.
 Gumawa ng sarili mong munting aklat.
 
 1. Itupi ang papel nang dalawang beses para magkaroon ng apat na bahagi.
-2. Sumulat ng isang pangungusap sa bawat bahagi. Sundin ang ayos na ito:
+2. Sumulat ng isang pangungusap sa bawat bahagi. Kung pagod ka na, ituloy bukas ang iba. Sundin ang ayos na ito:
    - Kubo ito.
    - Si Lola ito.
    - "Lola! Ako ito!"
    - "Salamat, Lola!"
-3. Pumili ng isang bahagi at iguhit ang nangyari. Puwedeng ituloy bukas ang iba pang guhit at pangungusap.
+3. Pumili ng isang bahagi at iguhit ang nangyari. Puwedeng ituloy bukas ang iba pang guhit.
 4. Basahin ang aklat mo sa isang kasama sa bahay.
 
 ## Self-check

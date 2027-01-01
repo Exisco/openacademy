@@ -18,7 +18,7 @@ You can name the characters, the setting and the events of a story. Now ask one 
 
 ## Explanation
 
-One windy afternoon, Nilo's cap blew away across the school yard. Here is the same event, told in three ways.
+One windy afternoon, Nilo's cap blew away across the schoolyard. Here is the same event, told in three ways.
 
 > **A.** **I** chased **my** cap across the yard. **I** was so embarrassed! Then Aling Cora caught it with a broom.
 
@@ -36,7 +36,7 @@ What happened is the same. The **point of view** changed. Point of view is where
 
 **The narrator who knows everything**
 
-Look at C again. We know that Nilo was embarrassed. We also know that Aling Cora wanted to laugh, though she never said so. This outside narrator can see into **everyone's** mind. We call it **third person omniscient**. *Omniscient* means "knowing everything."
+Look at C again. We know that Nilo was embarrassed. We also know that Aling Cora wanted to laugh, though she never said so. This outside narrator can see into **everyone's** mind. We call it **third person omniscient**. *Omniscient* means "knowing everything." A first person narrator can't do this. That narrator knows only his or her own thoughts.
 
 **Be careful with dialogue**
 
@@ -155,7 +155,7 @@ Now write.
 
 ## Note for the parent or facilitator
 
-Tell your child something small that happened to you today. Ask, "Who is the narrator?" Then ask your child to retell it about you, with *he* or *she*.
+Tell your child something small that happened to you today. Ask, "Who is the narrator?" It is you, the one who tells the story. Then ask your child to retell it about you, with *he* or *she*.
 
 Any story at home works for more practice, in Filipino too. Look for *ako*, *ikaw* or *siya* outside the dialogue.
 

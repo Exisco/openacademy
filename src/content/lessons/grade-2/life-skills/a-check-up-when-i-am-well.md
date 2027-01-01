@@ -112,7 +112,7 @@ Carlo's ear hurts **now**. He should tell a grown-up **right away**.
 
 ## Practice
 
-1. Play "health center" at home. Stand straight against a wall. Ask a grown-up to make a small mark on paper at the top of your head.
+1. Play "health center" at home. Stand straight against a wall. Stand straight against a wall. Ask a grown-up to hold a paper on the wall behind your head, and to make a small mark on it at the top of your head.
 2. Name two things that a health worker checks.
 3. Lina can't hear her teacher well. Who can she tell?
 4. What question will you ask at your next check-up?
@@ -142,7 +142,7 @@ Carlo's ear hurts **now**. He should tell a grown-up **right away**.
 
 Ask your barangay health center when children can have a check-up, and what is free. Schools may also check height, weight, eyes and teeth. Bring your child's health or vaccine record if you have one.
 
-Signs that eyes need a check: sitting very close to a screen or board, closing the eyes a little to see, headaches, or losing the place when reading.
+Signs that eyes need a check: sitting very close to a screen or board, closing the eyes a little to see, headaches, or often losing track of the line when reading.
 
 Stay with your child during the check-up. Tell them the truth about what will happen, and never use a nurse or an injection as a threat. Please don't compare your child's height or weight with another child's. Ask the health worker instead.
 

@@ -41,15 +41,15 @@ Kiko's idea is good, but the **tone** is wrong for this reader. Tone is how the 
 > Respectfully yours,
 > Francisco Dela Cruz
 
-The second letter is **formal**. Its tone is polite and serious. The **mood**, which is what the reader feels, is respect and trust.
+The second letter is **formal**. Its tone is polite and serious. The **mood**, which is what the reader feels, is respect and trust. Kiko is Francisco's nickname, so he signs his full name here.
 
 **When do we use formal words?**
 
 Ask about three things.
 
-1. **Purpose:** to request, report, apologize or apply for something
-2. **Context:** an official event, an official letter, a speech at a ceremony or a school report
-3. **Audience:** a principal, an official, a company or someone you don't know well
+1. **Purpose** is why you write: to request, report, apologize or apply for something
+2. **Context** is the situation: an official event, an official letter, a speech at a ceremony or a school report
+3. **Audience** is who will read or listen: a principal, an official, a company or someone you don't know well
 
 **How do we sound formal?**
 
@@ -90,7 +90,7 @@ Say who and why, use full words, and be polite.
 
 The writer gives facts and a reason. The writer does not shout.
 
-The tone is formal and **concerned**.
+The tone is formal and **concerned**. The mood is concern too: the reader starts to worry about the children.
 
 ### Example 4
 
@@ -145,7 +145,7 @@ Read your letter in number 5 and check.
 
 **Practice**
 
-1. Any three: Hey, Kap, wanna, okay, It'll, super fun, the exclamation points, Don't say no
+1. Any three: Hey, Kap, wanna, okay, It'll, super fun, the exclamation points, Don't say no, the nickname Kiko
 2. Formal, informal, formal
 3. Example: May I please have the results?
 4. *children*; *many*

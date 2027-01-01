@@ -48,11 +48,11 @@ concepts:
         choices: ["floodwater", "insects", "hands and things we touch"]
         answer: "hands and things we touch"
         why: "Germs on her hand move to the pencils and then to other hands."
-      - ask: "Water from a well looks clear. Why might it still be unsafe?"
+      - ask: "A family keeps boiled water in an open pail, and children dip their hands in it. The water still looks clear. Why might it be unsafe now?"
         level: hard
-        choices: ["Germs are too small to see", "Clear water is always too cold to drink", "Clear water has no taste"]
-        answer: "Germs are too small to see"
-        why: "Water can look clean and still carry germs."
+        choices: ["Germs from their hands may be in the water", "Clear water is always too cold to drink", "Clear water has no taste"]
+        answer: "Germs from their hands may be in the water"
+        why: "Germs are too small to see, so water can look clean and still carry them."
       - ask: "One child has flu, and another has an allergy to dust. A classmate is afraid to sit beside them. Which reply is true?"
         level: hard
         choices: ["\"Flu can spread to you, but an allergy can't.\"", "\"You can catch both of them.\"", "\"An allergy can spread to you, but flu can't.\""]

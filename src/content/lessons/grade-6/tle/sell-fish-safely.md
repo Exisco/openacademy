@@ -18,7 +18,7 @@ You know how to harvest fish and keep them cold. Now the fish are out of the pon
 
 ## Explanation
 
-At 5 o'clock in the morning, Aling Nena and her son Paolo open their stall. They have 20 kg of tilapia from their own pond. By noon, they want all of it sold, fresh and safe.
+At 6 o'clock on a Saturday morning, Aling Nena and her son Paolo open their stall. They have 20 kg of tilapia from their own pond. By noon, they want all of it sold, fresh and safe.
 
 **Before selling: prepare**
 
@@ -126,7 +126,7 @@ He should **wash his hands first**, or let his mother handle the money.
 2. Write two signs of fresh fish and two signs of fish that is not fresh.
 3. A family spent ₱1,800 on 15 kg of fish. They want a profit of ₱25 for each kilogram. What is their price?
 4. A buyer gets 2 kg of fish at ₱140 a kilogram, and gives ₱300. How much is the change?
-5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller washes the table and hands, puts the fish on paper "ice" in the shade and covers them. Then the seller greets the buyer, tells when the fish were caught, shows that the scale is at 0, weighs the fish and says the price. The seller takes the money, counts the change and washes hands again.
+5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller checks that the floor is dry, puts on pretend gloves, washes the table, puts the fish on paper "ice" in the shade and covers them. Then the seller greets the buyer, says when the fish were caught, shows that the scale is at 0, weighs the fish and says the price. The seller takes the money, counts the change and washes hands again.
 
 ## Self-check
 
@@ -136,6 +136,7 @@ Look back at your act in number 5. Did you do each one?
 2. I kept money and fish apart.
 3. I showed the buyer an honest weight.
 4. I told the buyer something true about the fish.
+5. I kept myself safe with a dry floor and gloves.
 
 Which step would you improve? Try it once more.
 
@@ -151,7 +152,7 @@ Which step would you improve? Try it once more.
 
 **Check yourself**
 
-Four times "yes" means that you are ready to help an adult at a real stall. If not, read that part again.
+If you answered "yes" to all five, you are ready to help an adult at a real stall. If not, read that part again.
 
 ## Note for the parent or facilitator
 

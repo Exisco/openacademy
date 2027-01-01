@@ -113,8 +113,8 @@ Tingnan ang unang letra. **I** ito, hindi d.
 
 ## Practice
 
-1. Isulat ang sampung salita sa maliliit na papel. Isang salita sa bawat papel.
-2. Ikalat ang mga papel. Magpasabi ng salita sa kasama mo. Kunin ang tamang papel!
+1. Pumili ng limang salita. Isulat ang mga ito sa maliliit na papel. Isang salita sa bawat papel. Bukas na ang lima pa.
+2. Ikalat ang mga papel. Hilingin sa kasama mo na magsabi ng isang salita. Kunin ang papel na may salitang iyon!
 3. Baligtarin ang mga papel. Buksan ang isa. Basahin ito agad.
 4. Tapusin gamit ang **may** o **wala**: "___ pakpak ang ibon."
 5. Tapusin gamit ang **at** o **sa**: "Kumain ako ng kanin ___ isda."

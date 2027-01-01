@@ -113,7 +113,7 @@ Hindi na marinig ang iba. Sa sabayang bigkas, magkakapantay ang lakas.
 
 1. Maghanap ng kasama. Bigkasin ang tugma nang sabay, nang dahan-dahan.
 2. Ulitin. Ngayon, magdagdag ng kilos sa *tik, tak*.
-3. Ikaw ang lider! Bumilang ng tatlo, at itanong ang mga tanong.
+3. Ikaw ang lider! Bumilang hanggang tatlo. Pagkatapos, bigkasin ang mga tanong ng lider sa tugma.
 4. Magpalit kayo. Ikaw naman ang sasagot ng "Kami! Kami!"
 5. Gumawa ng isang bagong tanong para sa lider: "Sino ang ___?"
 6. Sabay kayong kumanta ng isang awit na alam ninyong dalawa.

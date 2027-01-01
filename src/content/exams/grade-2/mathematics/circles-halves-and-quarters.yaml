@@ -110,7 +110,7 @@ concepts:
         choices: ["quarter circle", "half circle", "circle"]
         answer: "half circle"
         why: "There are 2 parts of the same size."
-      - ask: "A pizza is cut into 4 parts of the same size. What shape is each slice?"
+      - ask: "A round pizza is cut into 4 parts of the same size. The cuts cross in the middle. What shape is each slice?"
         level: easy
         choices: ["half circle", "circle", "quarter circle"]
         answer: "quarter circle"

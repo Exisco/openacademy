@@ -132,7 +132,7 @@ The image is **B**. Clockwise or counterclockwise, a half turn ends in the same 
 
 **Which move takes the letter b to the letter d?**
 
-Write b on thin paper. Slide it: it is still b. Turn it halfway: it looks like q. Now flip it over an upright line: it looks like **d**.
+Write b on thin paper. Slide it: it is still b. Turn it halfway: it looks like q. Put it back, so that it is b again. Now flip it over an upright line: it looks like **d**.
 
 It is a **reflection**.
 

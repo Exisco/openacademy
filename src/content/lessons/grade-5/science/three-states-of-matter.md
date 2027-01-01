@@ -22,7 +22,7 @@ Tatay comes home with a block of ice, a bottle of water and an empty sack. "Ever
 
 **Try three things**
 
-1. **Move a stone or a spoon** from one cup to another. Look at it closely. It is the same.
+1. **Move a stone or a spoon** from one cup to another. Look at it closely. Its shape stays the same.
 2. **Pour water** from one cup into the other. Its top stays level, and it takes the shape of the new cup.
 3. **With an adult beside you, open a plastic bag wide, and twist the top closed.** Keep it away from your head and face. Press it gently. Something pushes back! It is air.
 
@@ -36,7 +36,9 @@ You have met matter in its three **states**. A state is the form that matter is 
 | **Liquid** | It flows, and you can pour it | water, milk, cooking oil |
 | **Gas** | It spreads out in every direction. Most gases can't be seen | air, oxygen, the gas in a balloon |
 
-So Mara's sack is not empty. It is full of **air**, and air is a gas.
+You can pour salt too, but each tiny grain keeps its own shape. So salt is a solid.
+
+Mara's sack is not empty. It is full of **air**, and air is a gas.
 
 **Why do they act differently?**
 

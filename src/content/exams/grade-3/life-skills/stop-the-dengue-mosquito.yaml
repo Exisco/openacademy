@@ -43,10 +43,10 @@ concepts:
         choices: ["Leave it standing up", "Turn it over", "Put a little water in it"]
         answer: "Turn it over"
         why: "This is *taob*. A pail that is upside down can't collect rain."
-      - ask: "An adult empties a water jar every week but never scrubs it. Why is scrubbing needed too?"
+      - ask: "An adult pours out a water jar, then fills it again without scrubbing it. Why can new mosquitoes still grow there?"
         level: hard
-        choices: ["It makes the water taste sweet", "It makes the jar hold more water", "Eggs can stick to the sides"]
-        answer: "Eggs can stick to the sides"
+        choices: ["It makes the water taste sweet", "It makes the jar hold more water", "Eggs may still be stuck to the sides"]
+        answer: "Eggs may still be stuck to the sides"
         why: "Pouring out the water may leave eggs on the sides."
       - ask: "Joy's yard has no water today. It will rain all week. What is the best plan?"
         level: hard

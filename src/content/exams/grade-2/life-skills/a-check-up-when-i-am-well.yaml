@@ -10,7 +10,7 @@ concepts:
     questions:
       - ask: "What is a check-up?"
         level: easy
-        choices: ["a test in spelling", "a visit to see how my body is doing", "a race to see who is fastest"]
+        choices: ["a spelling test", "a visit to see how my body is doing", "a race to see who is fastest"]
         answer: "a visit to see how my body is doing"
         why: "A health worker looks at how your body is doing."
       - ask: "The nurse asks you to stand straight against a wall with marks. What is she checking?"

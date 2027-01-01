@@ -34,7 +34,7 @@ Move your finger around each piece. Where is it straight? Where is it curved?
 
 ### 2. Draw it
 
-Draw the bibingka three times.
+Draw three circles for the bibingka. Leave one whole, and draw lines to cut the others, as in the picture.
 
 ```picture
 shapes circle circle-halves circle-quarters
@@ -150,7 +150,7 @@ A quarter circle has **2 straight sides**.
 
 1. How many straight sides does a half circle have?
 2. Fill in: ___ quarter circles make 1 circle.
-3. Find something at home that looks like a circle. Show where you would cut it to make halves.
+3. Find something at home that looks like a circle. Show with your finger where the cut would go to make halves. Do not cut it.
 
 Look at the answers. Are all 3 right? You are ready for the next lesson!
 

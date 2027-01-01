@@ -53,11 +53,11 @@ concepts:
         choices: ["Jar 3", "none of them", "Jar 2"]
         answer: "none of them"
         why: "Jar 3 holds air. Air is matter too."
-      - ask: "A glass holds ice and water, with air above them. Which states of matter are there?"
+      - ask: "A covered pot holds soup with pieces of squash in it, and there is a space under the lid. Which states of matter are in the pot?"
         level: hard
         choices: ["only a solid and a liquid", "only a liquid", "a solid, a liquid and a gas"]
         answer: "a solid, a liquid and a gas"
-        why: "Ice is a solid, water is a liquid, and air is a gas."
+        why: "Squash is a solid, soup is a liquid, and the space holds gas."
   - name: "Think about particles"
     questions:
       - ask: "What is all matter made of?"

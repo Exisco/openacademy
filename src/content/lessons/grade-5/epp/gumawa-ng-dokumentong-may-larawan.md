@@ -32,14 +32,14 @@ Walang computer? Gawin ang lahat sa papel. Iguhit ang pahina, at isulat kung ano
 | **Talahanayan** (Table) | ayusin ang impormasyon sa mga column (patayo) at row (pahalang) | Insert |
 | **Background ng pahina** | kulay (Page Color), border (Page Borders) o malabong salita sa likod (Watermark) | Design |
 
-Ganito ang ayos sa maraming word processor. Maaaring iba nang kaunti ang pangalan o puwesto sa gamit mo. Kung walang SmartArt, gumawa ng mga kahon at arrow gamit ang Shapes.
+Ganito ang ayos sa Microsoft Word. Maaaring iba ang pangalan o puwesto sa ibang word processor, kaya magpatulong sa paghahanap. Kung walang SmartArt, gumawa ng mga kahon at arrow gamit ang Shapes.
 
 **Gawin ang anunsiyo**
 
 1. **Magplano sa papel.** Ano ang pamagat? Ano ang kailangang malaman ng mambabasa?
 2. **Isulat ang teksto.** Gawing malaki ang pamagat. I-save agad ang dokumento, at bigyan ng malinaw na pangalan, gaya ng *pista-ng-aklat*.
 3. **Maglagay ng larawan.** Insert, Pictures, piliin ang larawan. Hilahin ang **kanto** para lumaki o lumiit ito nang hindi nababanat.
-4. **Ayusin ang teksto sa paligid.** Piliin ang larawan, saka ang Wrap Text.
+4. **Ayusin ang teksto sa paligid.** Piliin ang larawan, pindutin ang Wrap Text, saka piliin ang Square. Lilipat ang teksto sa paligid ng larawan.
 5. **Magdagdag ng hugis.** Insert, Shapes, piliin ang bituin. I-drag sa pahina. Isulat sa loob: "Libre!"
 6. **Magdagdag ng SmartArt.** Insert, SmartArt, piliin ang Process. Isulat ang tatlong hakbang: Pumili, Magbasa, Magbahagi.
 7. **Magdagdag ng talahanayan.** Insert, Table, piliin ang bilang ng column at row.

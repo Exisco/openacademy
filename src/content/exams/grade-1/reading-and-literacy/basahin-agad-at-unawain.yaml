@@ -8,11 +8,11 @@ review:
 concepts:
   - name: "Basahin agad"
     questions:
-      - ask: "Alin ang salitang **ako**?"
+      - ask: "Aling salita ang tawag mo sa sarili mo?"
         level: easy
         choices: ["ako", "ito", "at"]
         answer: "ako"
-        why: "Tingnan ang mga letra: a, k, o."
+        why: "Ako ang sinasabi ng nagsasalita. Tingnan ang mga letra: a, k, o."
       - ask: "Alin ang salitang **may**?"
         level: easy
         choices: ["wala", "sa", "may"]
@@ -23,11 +23,11 @@ concepts:
         choices: ["sa", "siya", "ikaw"]
         answer: "siya"
         why: "Tingnan ang mga letra: s, i, y, a."
-      - ask: "Alin ang salitang **hindi**?"
+      - ask: "Aling salita ang kabaligtaran ng oo?"
         level: easy
         choices: ["dito", "ikaw", "hindi"]
         answer: "hindi"
-        why: "Nagsisimula ito sa h."
+        why: "Hindi ang sagot kapag ayaw o mali. Nagsisimula ito sa h."
       - ask: "Alin ang salitang **at**?"
         level: easy
         choices: ["ako", "at", "ito"]
@@ -53,7 +53,7 @@ concepts:
         choices: ["Dito ang lapis.", "Ito ang papel ko.", "Lapis at papel ito."]
         answer: "Lapis at papel ito."
         why: "Lapis **at** papel **ito**. Nasa pangungusap ang dalawa."
-      - ask: "Pagsunod-sunurin ang mga salita: **hindi**, **siya**, **umiiyak**. Aling pangungusap ang mabubuo?"
+      - ask: "Basahin ang mga salita: **umiiyak**, **siya**, **hindi**. Aling pangungusap ang gumamit sa tatlong salita?"
         level: hard
         choices: ["Hindi siya umiiyak.", "Hindi ako umiiyak.", "Umiiyak siya dito."]
         answer: "Hindi siya umiiyak."
@@ -69,7 +69,7 @@ concepts:
         level: easy
         choices: ["ito", "wala", "sa"]
         answer: "wala"
-        why: "May ay mayroon. Wala ang kabaligtaran nito."
+        why: "Ang ibig sabihin ng may ay mayroon. Wala ang kabaligtaran nito."
       - ask: "Aling salita ang bubuo sa pangungusap? \"Bumili si Nanay ng bigas ___ gulay.\""
         level: easy
         choices: ["at", "ito", "dito"]
@@ -89,7 +89,7 @@ concepts:
         level: hard
         choices: ["pula at asul", "pula", "asul"]
         answer: "asul"
-        why: "Sabi ng hindi, hindi pula ang bola. Sabi sa kasunod na pangungusap: Asul ito."
+        why: "Sabi sa unang pangungusap, hindi pula ang bola. Sabi sa kasunod na pangungusap: Asul ito."
       - ask: "Basahin: \"May payong si Ana. Walang payong si Leo.\" Sino ang walang payong?"
         level: hard
         choices: ["si Leo", "silang dalawa", "si Ana"]

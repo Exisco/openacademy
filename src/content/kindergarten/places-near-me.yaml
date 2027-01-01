@@ -146,7 +146,7 @@ screens:
     fil:
       - Maraming lugar na malapit sa atin.
       - Iba-iba ang ginagawa natin sa bawat isa.
-      - Sa susunod nating paglabas, magsabi ng isang lugar!
+      - Sa susunod nating paglabas, sabihin mo ang pangalan ng isang lugar!
 signs:
   en:
     - Names two or more places
@@ -158,7 +158,7 @@ signs:
     - Napupuntahan ang tamang lugar sa laro
 after:
   en: If two of these come easily, go on to a new lesson. If not, name one place each time you go out together. There are no marks.
-  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magsabi ng isang lugar tuwing lalabas kayo nang magkasama. Walang marka rito.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, pangalanan ang isang lugar tuwing lalabas kayo nang magkasama. Walang marka rito.
 author: mulat
 aiUse: drafted
 review:

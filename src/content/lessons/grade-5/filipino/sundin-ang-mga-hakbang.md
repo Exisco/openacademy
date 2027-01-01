@@ -65,7 +65,7 @@ Sabihin sa sariling salita ang **gagawin**, at kung **bakit**.
 
 > "Ugat lang ang lulubog sa tubig, dahil maaaring mabulok ang dahong nakababad."
 
-Hindi mo mauunawaan ang panuto kung ang mga salita lang nito ang uulitin mo.
+Kung uulitin mo lang ang mga salita ng panuto, hindi mo pa naipakikitang nauunawaan mo ito.
 
 ## Worked examples
 
@@ -153,8 +153,8 @@ Mas tama ito: "**Una, isulat ang liham. Ikalawa, ilagay ito sa sobre. Panghuli, 
 
 ## Note for the parent or facilitator
 
-Masayang laro ang bilang 3 sa huling bahagi. Sundin nang eksakto ang isinulat ng bata, kahit may kulang. Makikita niya agad kung ano ang dapat idagdag.
+Masayang laro ang bilang 3 sa "Subukin ang sarili". Sundin nang eksakto ang isinulat ng bata, kahit may kulang. Makikita niya agad kung ano ang dapat idagdag.
 
-Puwede ninyong subukan ang pagpapatubo ng sibuyas. Ikaw ang gumamit ng kutsilyo. Palitan ang tubig araw-araw, at itapon ang sibuyas na malansa o malambot na ang ugat.
+Puwede ninyong subukan ang pagpapatubo ng sibuyas. Ikaw ang gumamit ng kutsilyo. Palitan ang tubig araw-araw, at itapon ang sibuyas kapag mabaho na ito o malambot na ang ugat.
 
 Tungkol sa pagsusunod-sunod ng mga hakbang ang araling ito. Sa ibang aralin pag-aaralan ang layon ng teksto. Kathang-isip sina Tope at Wena.

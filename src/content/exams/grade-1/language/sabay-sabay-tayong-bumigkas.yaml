@@ -85,7 +85,7 @@ concepts:
         choices: ["gumawa ng kilos", "magtago sa likod", "takpan ang tainga"]
         answer: "gumawa ng kilos"
         why: "Kasali rin ang gumagawa ng kilos."
-      - ask: "Lahat ay gustong maging lider. Ano ang makatarungang gawin?"
+      - ask: "Lahat ay gustong maging lider. Ano ang dapat gawin para mabigyan ng pagkakataon ang lahat?"
         level: hard
         choices: ["wala nang bibigkas", "magpalit-palit ng lider", "ang pinakamalakas sumigaw ang lider"]
         answer: "magpalit-palit ng lider"

@@ -23,11 +23,11 @@ concepts:
         choices: ["panuto", "proseso", "hudyat"]
         answer: "proseso"
         why: "Binubuo ng mga hakbang ang proseso."
-      - ask: "Alin ang dapat **mauna** kapag nagsisipilyo?"
+      - ask: "Basahin: *Una, basain ang sipilyo. Sunod, lagyan ito ng toothpaste. Panghuli, sipilyuhin ang mga ngipin.* Ano ang gagawin pagkatapos basain ang sipilyo?"
         level: easy
-        choices: ["itabi ang sipilyo", "lagyan ng toothpaste ang sipilyo", "magmumog"]
+        choices: ["itabi ang sipilyo", "lagyan ng toothpaste ang sipilyo", "sipilyuhin ang mga ngipin"]
         answer: "lagyan ng toothpaste ang sipilyo"
-        why: "Kailangan muna ang toothpaste bago magsipilyo."
+        why: "Ang sunod ay ang hakbang pagkatapos ng una."
       - ask: "Alin ang dapat **mahuli** kapag naglalaba?"
         level: easy
         choices: ["basain ang damit", "sabunin ang damit", "isampay ang damit"]
@@ -64,7 +64,7 @@ concepts:
         level: easy
         choices: ["nagsasabi kung ano ang gagawin", "isang tauhan sa kuwento", "isang uri ng tugma"]
         answer: "nagsasabi kung ano ang gagawin"
-        why: "Sinusundan natin ang panuto para magawa nang tama ang isang bagay."
+        why: "Sinusunod natin ang panuto para magawa nang tama ang isang bagay."
       - ask: "\"Patayin ang gripo habang nagsasabon.\" Kailan papatayin ang gripo?"
         level: easy
         choices: ["pagkatapos magbanlaw", "kasabay ng pagsasabon", "kinabukasan"]
@@ -102,7 +102,7 @@ concepts:
         why: "Kailangan ng tinapay ang tuloy-tuloy na init para umalsa."
       - ask: "Aling panuto ang pinakamadaling sundin nang tama?"
         level: hard
-        choices: ["Maglagay ng kaunting asukal sa tubig.", "Lagyan ng ano ang baso.", "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."]
+        choices: ["Maglagay ng kaunting asukal sa tubig.", "Lagyan ng asukal ang baso.", "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."]
         answer: "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."
         why: "Malinaw ang dami at ang paglalagyan."
       - ask: "Mali ang gawa ni Rey. Sabi sa panuto: \"Gupitin ang papel **saka** kulayan.\" Ano ang ginawa niya kung mali ang ayos?"

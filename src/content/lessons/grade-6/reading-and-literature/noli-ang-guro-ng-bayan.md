@@ -14,7 +14,7 @@ Titingnan natin ang paaralan sa mata ng isang guro noong panahon ni Rizal, at ih
 
 ## Prior knowledge
 
-Sa **Noli Me Tangere** ni José Rizal, umuwi si Ibarra mula sa Europa. Nalaman niyang namatay ang kaniyang ama. Ano ang nakatutulong sa iyo para matuto? Ano ang nakahahadlang?
+Sa **Noli Me Tangere** ni José Rizal, umuwi si Ibarra mula sa Europa. Patay na ang kaniyang ama. Ano ang nakatutulong sa iyo para matuto? Ano ang nakahahadlang?
 
 ## Explanation
 
@@ -41,7 +41,7 @@ home: man 20, child-reading 50, child-reading 76
 "Wala kaming silid-aralan," kuwento ng guro. "Sa silong ng kumbento kami nagkaklase, sa tabi ng karwahe ng kura. Kapag malakas ang pagbasa ng mga bata, naiistorbo siya. Bumababa siya at sinisigawan kami."
 ---
 home: man 26, child-waving 54 flip, child 78 flip
-"Binabasa at kinakabisado ng mga bata ang mga aklat sa Espanyol, pero hindi nila naiintindihan. Kaya tinuruan ko sila ng maiikling salita at pangungusap. Pagkaraan ng ilang linggo, nauunawaan na ako ng ilan."
+"Binabasa at kinakabisado ng mga bata ang mga aklat sa Espanyol, pero hindi nila naiintindihan. Kaya tinuruan ko sila ng maiikling salita at pangungusap sa Espanyol. Pagkaraan ng ilang linggo, nauunawaan na ako ng ilan."
 ---
 room: friar 30, man 66 flip
 "Ipinatawag ako ni Padre Damaso, ang kura noon. Binati ko siya sa Espanyol. Tinawanan niya ako.
@@ -80,7 +80,7 @@ Ang "hiram na damit" ay ang wikang Espanyol. Ang ibig sabihin ng kura, hindi raw
 | Hadlang | Ano ang sinubukan ng guro? |
 | --- | --- |
 | **Lugar:** walang silid-aralan, at nasa silong sila sa tabi ng karwahe | Nagturo pa rin siya |
-| **Wika:** nagsasaulo ang mga bata nang hindi nakauunawa | Maiikling salita, at mga aklat sa Tagalog |
+| **Wika:** nagsasaulo ang mga bata nang hindi nakauunawa | Maiikling salita sa Espanyol, at mga aklat sa Tagalog |
 | **Takot:** pamalo ang inaasahan sa guro | Papuri sa pagsisikap |
 | **Kura:** hawak nito ang trabaho ng guro | Nag-aral pa siya, at nagkuwento kay Ibarra |
 
@@ -172,7 +172,7 @@ Mas tama ito: "**Napilitan ang guro na ibalik ang pamalo, dahil sa kura at sa il
 
 **Subukin ang sarili**
 
-1. Iba-iba ang sagot. Tama kung may patunay. Halimbawa: Ang kapangyarihan ng kura, dahil pinabalik niya ang pamalo kahit maganda ang nangyayari sa klase.
+1. Iba-iba ang sagot. Tama kung may patunay. Halimbawa: Ang kapangyarihan ng kura, dahil ipinabalik niya ang pamalo kahit maganda ang nangyayari sa klase.
 2. Halimbawa: May mga paaralang kulang sa silid at aklat.
 3. Halimbawa: Mas maraming aklat na naiintindihan ng mga bata.
 

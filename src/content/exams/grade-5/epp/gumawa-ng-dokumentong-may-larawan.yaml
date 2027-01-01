@@ -33,7 +33,7 @@ concepts:
         choices: ["ang kulay ng likod ng pahina", "ang laki ng larawan", "ang kulay ng printer"]
         answer: "ang kulay ng likod ng pahina"
         why: "Background ng pahina ang binabago nito."
-      - ask: "May 7 mag-aaral at ang marka nila sa 3 pagsusulit. Alin ang pinakamalinaw na paraan para ipakita ito?"
+      - ask: "Gusto mong ipakita ang mga marka ng 7 mag-aaral sa 3 pagsusulit. Alin ang pinakamalinaw na paraan?"
         level: hard
         choices: ["watermark", "isang malaking bituin", "talahanayan"]
         answer: "talahanayan"

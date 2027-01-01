@@ -117,7 +117,7 @@ Dengue mosquitoes are small and easy to miss, and they bite **mostly in the dayt
 **Practice**
 
 1. Answers will be different. Some places to look: plant saucers, tires, cans, bottles and leaves that hold water.
-2. a. *Taob*: turn it over. b. *Takip*: cover it. c. *Taktak*: pour it out. d. *Tuyo*: dry it.
+2. a. *Taob*: turn it over. b. *Takip*: cover it. c. *Taktak*: pour it out. d. *Tuyo*: dry it. *Taob*, turn it over, is right too.
 3. New mosquitoes can grow in about a week.
 4. Example: "Stop, you could fall in." Stay with him, and call an adult.
 

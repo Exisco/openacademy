@@ -42,7 +42,7 @@ concepts:
         level: hard
         choices: ["Hindi, kasi hindi sila nag-aalaga sa isa't isa", "Oo, kasi lima sila", "Oo, kasi magkakatabi sila"]
         answer: "Hindi, kasi hindi sila nag-aalaga sa isa't isa"
-        why: "Hindi sila pamilya dahil lang marami sila o magkakatabi."
+        why: "Hindi nagiging pamilya ang mga tao dahil lang marami sila o magkakatabi."
       - ask: "Sabi ni Dan, \"Kakaiba ang pamilya mo, kasi walang lolo.\" Ano ang mabuting sagot?"
         level: hard
         choices: ["\"Iba-iba ang pamilya, at ayos lang iyon.\"", "\"Oo, mali ang pamilya ko.\"", "\"Mas magaling ang pamilya ko sa iyo.\""]

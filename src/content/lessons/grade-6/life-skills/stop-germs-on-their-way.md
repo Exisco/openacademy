@@ -54,7 +54,7 @@ Anyone can get sick. It isn't a punishment, and it isn't something to be ashamed
 
 ### Example 1
 
-**Tonyo has asthma. His seatmate is afraid to catch it. What is true?**
+**Tonyo has asthma. His seatmate is afraid of catching it. What is true?**
 
 Ask the first question: can it spread? Asthma isn't caused by a germ that passes between people.
 
@@ -131,6 +131,6 @@ You can split this lesson into two days: routes first, then the plan for your ho
 
 An adult boils the water. Bring it to a full, rolling boil, let it cool, and keep it in a clean container with a cover.
 
-See a health worker soon for a cough of two weeks or more, a fever that stays, or diarrhea with great thirst, weakness or little urine. Anyone who walked in floodwater should ask a health center about leptospirosis **right away**, even if they feel well, because medicine may be needed early. TB treatment is free at government health centers, and it works only if all the medicine is taken.
+See a health worker soon for a cough of two weeks or more, a fever that stays, or diarrhea with great thirst, weakness or little urine. If dengue is possible, go to a hospital right away for strong belly pain, vomiting that doesn't stop, bleeding or great weakness, even if the fever has gone down. Anyone who walked in floodwater should ask a health center about leptospirosis **right away**, even if they feel well, because medicine may be needed early. TB treatment is free at government health centers, and it works only if all the medicine is taken.
 
 If your family has lost someone to one of these diseases, go slowly and let your child talk. The people in this lesson are made up.

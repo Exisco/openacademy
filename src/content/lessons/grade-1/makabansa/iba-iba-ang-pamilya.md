@@ -104,7 +104,7 @@ Tingnan sina Lena at Mama. Dalawa lang sila, pero nag-aalagaan sila.
 1. Iguhit ang iyong pamilya. Isama ang mga nag-aalaga sa iyo.
 2. Ituro ang bawat isa. Sabihin kung sino siya.
 3. Kasama ni Ben sa bahay sina Nanay, Tatay, Lolo at dalawang pinsan. Anong uri ng pamilya ito? Paano mo nalaman?
-4. Kasama ni Ana sa bahay ang tatay niya at ang kapatid niya. Anong uri ng pamilya ito? Paano mo nalaman?
+4. Si Tatay lang ang magulang na nag-aalaga kay Ana at sa kapatid niya. Anong uri ng pamilya ito? Paano mo nalaman?
 5. Tapusin: "Pamilya kami kasi ___."
 
 ## Self-check

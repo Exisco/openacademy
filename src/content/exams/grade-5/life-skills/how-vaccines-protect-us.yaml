@@ -53,10 +53,10 @@ concepts:
         choices: ["Vaccines never work", "No vaccine protects everyone perfectly, but it can make illness less serious", "She had too many antibodies"]
         answer: "No vaccine protects everyone perfectly, but it can make illness less serious"
         why: "A vaccinated person can sometimes get sick, but a serious illness is much less likely."
-      - ask: "Which order is right?"
+      - ask: "Which shows the right order of how a vaccine works?"
         level: hard
-        choices: ["memory, faster defense, vaccine, antibodies", "faster defense, vaccine, memory, antibodies", "vaccine, antibodies, memory, faster defense"]
-        answer: "vaccine, antibodies, memory, faster defense"
+        choices: ["the body remembers, the vaccine shows the germ, the body makes antibodies", "the body makes antibodies, the body remembers, the vaccine shows the germ", "the vaccine shows the germ, the body makes antibodies, the body remembers"]
+        answer: "the vaccine shows the germ, the body makes antibodies, the body remembers"
         why: "First the vaccine shows the germ. Then the body makes antibodies, remembers, and can fight faster later."
   - name: "Protecting myself and others"
     questions:

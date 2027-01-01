@@ -92,7 +92,7 @@ Vegetables help his body, but **no food stops every sickness**. Karlo still need
 
 1. Sort these foods into Go, Grow and Glow: corn, guava, chicken, *malunggay*, *tokwa*, rice.
 2. A plate has rice and *kangkong*. Which kind is missing? Name one food to add.
-3. Draw a circle. Divide it as *Pinggang Pinoy* shows. Draw foods that your family can get. Then tell how each part helps your body.
+3. Draw a circle. Divide it into 6 equal slices, like a pie. Use 3 slices for Glow, 2 for Go and 1 for Grow. Draw foods that your family can get. Then tell how each part helps your body.
 4. Your cousin drinks a soft drink at every meal. What can you say, in a gentle way, to help?
 
 ## Self-check

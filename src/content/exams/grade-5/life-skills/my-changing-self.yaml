@@ -38,7 +38,7 @@ concepts:
         choices: ["Ela is sick.", "Her friend did something wrong.", "Both can be growing in a healthy way."]
         answer: "Both can be growing in a healthy way."
         why: "Bodies follow their own timetables."
-      - ask: "Which one best shows **thinking** that is growing up?"
+      - ask: "Which one best shows a change in **thinking**?"
         level: hard
         choices: ["Tomas sweats more than before.", "Tomas saves some money because he may need it next week.", "Tomas needs longer pants."]
         answer: "Tomas saves some money because he may need it next week."

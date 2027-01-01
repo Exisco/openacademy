@@ -86,7 +86,7 @@ A dentist can see a tiny hole **before** it hurts. Then it is easier to fix. Min
 ## Practice
 
 1. Brush your teeth with a grown-up. Brush the front, the back and the top.
-2. When do we brush? Say two times of the day.
+2. We brush two times a day. When is the first time? When is the second time?
 3. How much toothpaste do you need?
 4. Your friend wants to use your toothbrush. What do you say?
 5. Draw your big, strong smile!
