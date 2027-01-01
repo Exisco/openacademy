@@ -7,6 +7,7 @@ import { lessonEmailsOpen } from '../config/contact';
 import { siteLanguages, type SiteLanguage } from '../curriculum/levels';
 import { confirmEmail, confirmHours } from '../newsletter/emails';
 import { grades, resend } from '../newsletter/resend';
+import { isPauseEnd } from '../newsletter/pause';
 import { sendEmail } from './email';
 import { readEmail } from './input';
 import { giveBack, isDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
@@ -26,6 +27,8 @@ const confirmTriesADay = 30;
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
 const emailsToOneADay = 3;
+/** For one parent, so that nobody can press the buttons again and again to use up Resend's requests. */
+const pausesADay = 10;
 /** To everyone together. Resend's free plan sends 100 a day, and the rest is for teachers' login links. */
 const emailsADay = 80;
 
@@ -126,16 +129,50 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   return 201;
 }
 
+/** Whose pause this is about, or the status if it can't go on. The link works for as long as they are on the list. */
+async function readPause(env: Env, secret: string, source: string, { link }: Record<string, unknown>): Promise<string | number> {
+  if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
+  const now = Date.now();
+  if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
+  const id = await resend(secret).ownerOf(link);
+  if (!id) return 410;
+  return (await isTooMany(env, 'pauses of', id, pausesADay, 24, now)) ? 423 : id;
+}
+
+/** `POST /api/pauses`: no emails until that date. Choosing another date later replaces it. */
+async function addPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
+  const { until } = body;
+  if (!isPauseEnd(until)) return 400;
+  const owner = await readPause(env, secret, source, body);
+  if (typeof owner === 'number') return owner;
+  await resend(secret).pause(owner, until);
+  return 201;
+}
+
+/** `DELETE /api/pauses`: starts the emails again now. The link is in the body, because addresses end up in logs. */
+async function endPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
+  const owner = await readPause(env, secret, source, body);
+  if (typeof owner === 'number') return owner;
+  const service = resend(secret);
+  const { segment, paused } = await service.places();
+  await service.resume(owner, segment, paused);
+  return 204;
+}
+
 /** Each has its own limits, so parents can still confirm on a connection that has used up its requests. */
-const addresses: Record<string, typeof addRequest> = { '/api/subscription-requests': addRequest, '/api/subscriptions': addSubscription };
+const addresses: Record<string, Record<string, typeof addRequest>> = {
+  '/api/subscription-requests': { POST: addRequest },
+  '/api/subscriptions': { POST: addSubscription },
+  '/api/pauses': { POST: addPause, DELETE: endPause },
+};
 
 export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
   const { origin, pathname } = new URL(request.url);
-  const add = Object.hasOwn(addresses, pathname) && addresses[pathname];
+  const methods = Object.hasOwn(addresses, pathname) && addresses[pathname];
   const secret = env.RESEND_API_KEY;
   // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
-  if (!open || !secret || !env.DB || !add) return 404;
-  if (request.method !== 'POST') return 405;
+  if (!open || !secret || !env.DB || !methods) return 404;
+  if (!Object.hasOwn(methods, request.method)) return 405;
   if (request.headers.get('Origin') !== origin) return 403;
   let body: Record<string, unknown>;
   try {
@@ -148,7 +185,7 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
   // The limits need a secret, and this one is always here. Without the teacher area's, the site can still send these emails.
   const counting = { ...env, BETTER_AUTH_SECRET: secret };
   try {
-    return await add(counting, secret, sourceOf(request), body);
+    return await methods[request.method](counting, secret, sourceOf(request), body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');

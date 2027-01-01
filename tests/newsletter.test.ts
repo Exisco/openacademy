@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { dateIn, isPauseEnd, longestPause } from '../src/newsletter/pause';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { openWish, sealWish } from '../src/api/new-lessons';
 import { siteLanguages } from '../src/curriculum/levels';
@@ -52,8 +53,9 @@ describe('the weekly email', () => {
     const { html, text } = send([{ ...lesson(1), title: '<b>{{{contact.email}}}</b>', about: 'A & B' }]);
     expect(html).toContain('&#60;b&#62;contact.email&#60;/b&#62;');
     expect(html).toContain('A &#38; B');
-    expect(html.match(/\{\{\{/g)).toHaveLength(1);
-    expect(text.match(/\{\{\{/g)).toHaveLength(1);
+    // Only the two links that Resend fills in.
+    expect(html.match(/\{\{\{/g)).toHaveLength(2);
+    expect(text.match(/\{\{\{/g)).toHaveLength(2);
   });
   it('shows a description without its Markdown marks', () => {
     const { html, text } = send([{ ...lesson(1), about: 'The short **a** sound, as in _cat_.' }]);
@@ -90,25 +92,27 @@ describe('the link that confirms an address', () => {
 });
 
 /** A small copy of what we use of Resend. */
-function fakeResend(people: Record<string, { unsubscribed: boolean; topics: string[]; segments: string[] }> = {}, ignoresFilter = false) {
-  const named: Record<string, { id: string; name: string; description?: string; default_subscription?: string }[]> = { segments: [], topics: [] };
+function fakeResend(people: Record<string, { unsubscribed: boolean; topics: string[]; segments: string[]; properties?: Record<string, string | null> }> = {}, ignoresFilter = false) {
+  const named: Record<string, { id: string; name: string; key?: string; description?: string; default_subscription?: string }[]> = { segments: [], topics: [], 'contact-properties': [] };
   const calls: string[] = [];
+  const shown = (properties: Record<string, string | null> = {}) => Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== null).map(([key, value]) => [key, { type: 'string', value }]));
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
-    const [kind, who, what, which] = new URL(url).pathname.slice(1).split('/').map(decodeURIComponent);
+    let [kind, who, what, which] = new URL(url).pathname.slice(1).split('/').map(decodeURIComponent);
     const sent = body && JSON.parse(body);
     calls.push(`${method} ${kind}`);
     const optedIn = (topics: { id: string; subscription: string }[]) => topics.filter((t) => t.subscription === 'opt_in').map((t) => t.id);
     if (kind in named && !what) {
-      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name, description: sent.description }), Response.json({});
+      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name ?? sent.key, key: sent.key, description: sent.description }), Response.json({});
       return Response.json({ data: named[kind], has_more: false });
     }
-    if (method === 'POST' && !who) people[sent.email] = { unsubscribed: sent.unsubscribed, topics: optedIn(sent.topics), segments: sent.segments.map(({ id }: { id: string }) => id) };
+    if (method === 'POST' && !who) people[sent.email] = { unsubscribed: sent.unsubscribed, topics: optedIn(sent.topics), segments: sent.segments.map(({ id }: { id: string }) => id) }, who = sent.email;
     else if (method === 'GET' && kind === 'contacts' && !who) {
       const [after, segment] = ['after', 'segment_id'].map((name) => new URL(url).searchParams.get(name));
       const all = Object.entries(people).filter(([, { segments }]) => !segment || ignoresFilter || segments.includes(segment)).map(([email, { unsubscribed }]) => ({ id: email, email, unsubscribed }));
       const from = after ? all.findIndex(({ id }) => id === after) + 1 : 0;
       return Response.json({ data: all.slice(from, from + 2), has_more: all.length > from + 2 });
     } else if (!people[who]) return new Response(`no contact ${who}`, { status: 404 });
+    else if (method === 'DELETE' && what === 'segments') people[who].segments = people[who].segments.filter((id) => id !== which);
     else if (method === 'DELETE') delete people[who];
     else if (what === 'topics') {
       if (method === 'GET') return Response.json({ data: [{ id: 'topics-Other', subscription: 'opt_out' }, ...people[who].topics.map((id) => ({ id, subscription: 'opt_in' }))], has_more: false });
@@ -116,9 +120,9 @@ function fakeResend(people: Record<string, { unsubscribed: boolean; topics: stri
     } else if (what === 'segments') {
       if (method === 'GET') return Response.json({ data: people[who].segments.map((id) => ({ id })), has_more: false });
       people[who].segments.push(which);
-    } else if (method === 'PATCH') Object.assign(people[who], sent);
-    else return Response.json({ id: who, email: who, unsubscribed: people[who].unsubscribed });
-    return Response.json({});
+    } else if (method === 'PATCH') Object.assign(people[who], sent, sent.properties && { properties: { ...people[who].properties, ...sent.properties } });
+    else return Response.json({ id: who, email: who, unsubscribed: people[who].unsubscribed, properties: shown(people[who].properties) });
+    return Response.json({ id: who });
   });
   return { people, named, calls };
 }
@@ -127,7 +131,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('the list in Resend', () => {
   it('is set up once', async () => {
     const { named } = fakeResend();
-    expect(await resend('key').setUp()).toEqual(['Parents', ...grades.map(({ name }) => name)]);
+    expect(await resend('key').setUp()).toEqual(['Parents', 'Paused parents', 'pause_link', 'paused_until', ...grades.map(({ name }) => name)]);
     expect(await resend('key').setUp()).toEqual([]);
     expect(named.topics).toHaveLength(grades.length);
   });
@@ -137,7 +141,7 @@ describe('the list in Resend', () => {
     await resend('key').setUp();
     await resend('key').subscribe('ana@example.com', ['grade-2']);
     await resend('key').subscribe('ben@example.com', ['kinder', 'grade-6']);
-    expect(people).toEqual({
+    expect(people).toMatchObject({
       'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1', 'topics-Grade 2'], segments },
       'ben@example.com': { unsubscribed: false, topics: ['topics-Kinder', 'topics-Grade 6'], segments },
     });
@@ -283,6 +287,77 @@ describe('the list in Resend', () => {
     await resend('key').forgetUnsubscribed();
     expect(people['eva@example.com']).toEqual({ unsubscribed: false, topics: ['topics-Renamed'], segments: ['segments-Parents'] });
   });
+  const paused = 'segments-Paused parents';
+  const parents = 'segments-Parents';
+  const link = `ana@example.com.${'a'.repeat(32)}`;
+  const pausedAna = (until?: string) => ({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [paused], properties: { pause_link: link, ...(until && { paused_until: until }) } });
+  it('gives each parent a link of their own, and keeps it', async () => {
+    const { people } = fakeResend();
+    await resend('key').setUp();
+    for (const email of ['ana@example.com', 'ben@example.com', 'ana@example.com']) await resend('key').subscribe(email, ['grade-1']);
+    const [ana, ben] = Object.values(people).map(({ properties }) => properties!.pause_link!);
+    expect(ana).toMatch(/\.[0-9a-f]{32}$/);
+    expect(ben.slice(-32)).not.toBe(ana.slice(-32));
+    await resend('key').subscribe('ana@example.com', ['grade-2']);
+    expect(people['ana@example.com'].properties!.pause_link).toBe(ana);
+  });
+  it('signs a parent up even if they get no link', async () => {
+    const { people } = fakeResend();
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (options.method === 'PATCH' ? new Response(null, { status: 422 }) : answer(url, options)));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await resend('key').subscribe('ana@example.com', ['grade-1']);
+    log.mockRestore();
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: [parents] });
+  });
+  it('moves a paused parent off the list, and back on the day they chose', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents, 'segments-Other'] } });
+    await resend('key').setUp();
+    await resend('key').pause('ana@example.com', '2027-02-06');
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: ['segments-Other', paused], properties: { paused_until: '2027-02-06' } });
+    expect(await resend('key').endPauses('2027-02-05')).toEqual({ resumed: 0, failed: 0 });
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: ['segments-Other', parents], properties: { paused_until: null, pause_link: link } });
+  });
+  it('ends a pause without a date, and only real pauses', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna(), 'eva@example.com': { unsubscribed: false, topics: [], segments: ['segments-Other'] } }, true);
+    await resend('key').setUp();
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['eva@example.com'].segments).toEqual(['segments-Other']);
+  });
+  it('goes on with the others when one pause cannot end', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna(), 'ben@example.com': pausedAna() });
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('ana') ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 1 });
+    expect(people['ben@example.com'].segments).toEqual([parents]);
+  });
+  it('ends the pause of a parent who signs up again', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    await resend('key').subscribe('ana@example.com', ['grade-2']);
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1', 'topics-Grade 2'], segments: [parents], properties: { paused_until: null } });
+  });
+  it('forgets a paused parent who stops or has no grade left, and keeps the others', async () => {
+    const { people } = fakeResend({
+      'ana@example.com': { ...pausedAna('2027-02-06'), unsubscribed: true, topics: [] }, 'ben@example.com': { ...pausedAna('2027-02-06'), topics: [] },
+      'eva@example.com': pausedAna('2027-02-06'), 'zoe@example.com': { ...pausedAna(), topics: [], segments: [parents, paused] },
+    });
+    await resend('key').setUp();
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 3, unclear: 0 });
+    expect(Object.keys(people)).toEqual(['eva@example.com']);
+  });
+  it('still sends and forgets before the owner has run the setup for pauses', async () => {
+    const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1'], segments: [parents] } });
+    await resend('key').setUp();
+    named.segments = named.segments.filter(({ name }) => name === 'Parents');
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, unclear: 0 });
+    await expect(resend('key').pause('ana@example.com', '2027-02-06')).rejects.toThrow('npm run newsletter -- setup');
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
   it('waits and asks again when Resend is busy, but not for long', async () => {
     const answers = [new Response(null, { status: 429, headers: { 'retry-after': '0.01' } }), Response.json({ id: 'x' }), new Response(null, { status: 429, headers: { 'retry-after': '3600' } })];
     vi.stubGlobal('fetch', async () => answers.shift());
@@ -293,6 +368,14 @@ describe('the list in Resend', () => {
     fakeResend();
     await expect(resend('key').ask('GET', 'contacts/ana%40example.com')).rejects.toThrow(/^Resend answered 404 to GET contacts$/);
   });
+});
+
+it('takes a day from tomorrow to half a year ahead, by the date in the Philippines', () => {
+  // 1 January, 5 PM in London and already 2 January in Manila.
+  const now = Date.UTC(2027, 0, 1, 17);
+  expect(dateIn(0, now)).toBe('2027-01-02');
+  expect(['2027-01-02', '2027-01-03', dateIn(longestPause, now), dateIn(longestPause + 1, now)].map((date) => isPauseEnd(date, now))).toEqual([false, true, true, false]);
+  for (const date of ['2027-02-30', '2027-2-3', '', null, 20270203]) expect(isPauseEnd(date, now)).toBe(false);
 });
 
 it('keeps one name for each grade and week', () => expect(broadcastName('kinder', '2027-01-09')).toBe('kinder 2027-01-09'));

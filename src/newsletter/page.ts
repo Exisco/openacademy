@@ -1,5 +1,7 @@
-/** The form at /new-lessons/. It has four parts and shows one: the form, "check your inbox", the confirm button, and "you're on the list". */
-type Problem = 'grades' | 'email' | 'old' | 'many' | 'locked' | 'full' | 'offline' | 'other';
+import { dateIn, isPauseEnd, longestPause, usualPause } from './pause';
+
+/** The page /new-lessons/. It has several parts and shows one, such as the form, "check your inbox", the confirm button or the pause. */
+type Problem = 'agree' | 'day' | 'link' | 'grades' | 'email' | 'old' | 'many' | 'locked' | 'full' | 'offline' | 'other';
 const known: Record<number, Problem> = { 400: 'email', 410: 'old', 423: 'locked', 429: 'many', 503: 'full' };
 
 export function start(root: HTMLElement | null) {
@@ -10,6 +12,9 @@ export function start(root: HTMLElement | null) {
   const part = <T extends HTMLElement>(name: string) => parts.find((each) => each.dataset.part === name) as T;
   const ask = part<HTMLFormElement>('ask');
   const confirm = part<HTMLFormElement>('confirm');
+  const pause = part<HTMLFormElement>('pause');
+  const until = pause.querySelector<HTMLInputElement>('[name=until]')!;
+  const agree = ask.querySelector<HTMLInputElement>('[name=agree]')!;
   const email = ask.querySelector<HTMLInputElement>('[name=email]')!;
 
   function show(name: string) {
@@ -23,14 +28,13 @@ export function start(root: HTMLElement | null) {
     if (form === ask) email.setAttribute('aria-invalid', String(problem === 'email'));
   }
   /** Sends one request, with the button locked meanwhile. Undefined if it arrived. */
-  async function send(form: HTMLFormElement, things: 'subscription-requests' | 'subscriptions', body: object): Promise<Problem | undefined> {
-    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  async function send(form: HTMLFormElement, things: 'subscription-requests' | 'subscriptions' | 'pauses', body: object, { method = 'POST', button = form.querySelector<HTMLButtonElement>('[type=submit]')! } = {}): Promise<Problem | undefined> {
     const words = [...button.childNodes];
     button.disabled = true;
     button.ariaBusy = 'true';
     button.textContent = busy!;
     try {
-      const answer = await fetch(`/api/${things}`, { method: 'POST', body: JSON.stringify(body), credentials: 'omit' });
+      const answer = await fetch(`/api/${things}`, { method, body: JSON.stringify(body), credentials: 'omit' });
       return answer.ok ? undefined : (known[answer.status] ?? 'other');
     } catch {
       return 'offline';
@@ -44,8 +48,9 @@ export function start(root: HTMLElement | null) {
   ask.addEventListener('submit', async (event) => {
     event.preventDefault();
     const grades = new FormData(ask).getAll('grades');
-    const problem = !grades.length ? 'grades' : !email.value.trim() || !email.validity.valid ? 'email' : undefined;
+    const problem = !grades.length ? 'grades' : !email.value.trim() || !email.validity.valid ? 'email' : !agree.checked ? 'agree' : undefined;
     say(ask, problem);
+    if (problem === 'agree') return agree.focus();
     if (problem) return problem === 'email' ? email.focus() : ask.querySelector<HTMLElement>('[name=grades]')!.focus();
     const failed = await send(ask, 'subscription-requests', { email: email.value, grades, language });
     if (failed) say(ask, failed);
@@ -68,9 +73,40 @@ export function start(root: HTMLElement | null) {
     ask.querySelector<HTMLElement>('[name=grades]')!.focus();
   });
 
-  /** "#grade-2" ticks that grade, and "#confirm-…" is the link in our email. */
+  let link = '';
+  until.min = dateIn(1);
+  until.max = dateIn(longestPause);
+  until.value = dateIn(usualPause);
+  pause.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    // Pressing Enter in the date gives the first button, which pauses.
+    const button = event.submitter as HTMLButtonElement;
+    const resumes = button.value === 'resume';
+    const date = until.value;
+    const wrong = !resumes && !isPauseEnd(date);
+    say(pause, wrong ? 'day' : undefined);
+    until.setAttribute('aria-invalid', String(wrong));
+    if (wrong) return until.focus();
+    const others = [...pause.querySelectorAll('button')].filter((each) => each !== button);
+    for (const other of others) other.disabled = true;
+    const failed = await send(pause, 'pauses', resumes ? { link } : { link, until: date }, { method: resumes ? 'DELETE' : 'POST', button });
+    for (const other of others) other.disabled = false;
+    if (failed) return say(pause, failed === 'old' ? 'link' : failed === 'email' ? 'day' : failed);
+    // Whoever has the link can pause the emails, so it leaves the address bar.
+    history.replaceState(null, '', location.pathname);
+    if (resumes) return show('resumed');
+    const words = part('paused').querySelector<HTMLElement>('[data-words]')!;
+    words.textContent = words.dataset.words!.replace('{date}', new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date)));
+    show('paused');
+  });
+
+  /** "#grade-2" ticks that grade. "#confirm-…" and "#pause-…" are links in our emails. */
   function readAddress() {
     const mark = location.hash.slice(1);
+    if (mark.startsWith('pause-')) {
+      link = mark.slice('pause-'.length);
+      return show('pause');
+    }
     if (!mark.startsWith('confirm-')) {
       const box = [...ask.querySelectorAll<HTMLInputElement>('[name=grades]')].find(({ value }) => value === mark);
       if (box) box.checked = true;

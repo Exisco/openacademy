@@ -7,12 +7,17 @@ import { levels } from '../curriculum/levels.ts';
 
 export const grades = levels.filter((level) => level.open).map(({ id, name }) => ({ id, name }));
 export const segmentName = 'Parents';
+/** Where a parent waits while their emails are paused. No broadcast goes there. */
+export const pausedName = 'Paused parents';
+/** What we add to a contact: the end of the link in their emails that pauses them, and the date when a pause ends. */
+const properties = [{ key: 'pause_link', type: 'string', fallback_value: 'none' }, { key: 'paused_until', type: 'string' }];
 /** The description that `setUp` gives each grade's topic. */
 const topicText = /^New .+ lessons, once a week$/;
 /** Its opens and clicks are counted, which Resend sets for a whole domain. So it isn't the domain that sends login and confirm links. */
 export const broadcastSender = 'Mulat <lessons@news.mulat.ph>';
 
-interface Contact { id: string; email: string; unsubscribed: boolean }
+/** Resend names the properties only when asked for one contact. */
+interface Contact { id: string; email: string; unsubscribed: boolean; properties?: Record<string, { value: string | number }> }
 interface Choice { id: string; subscription: 'opt_in' | 'opt_out' }
 interface Named { id: string; name: string }
 interface Topic extends Named { description?: string | null }
@@ -61,15 +66,17 @@ export function resend(key: string) {
     if (!found) throw new Error(`Resend has no "${name}". Run: npm run newsletter -- setup`);
     return found.id;
   };
+  /** Lets a parent pause from their emails. The code is random, so nobody can make one for somebody else. */
+  const giveLink = (id: string) => ask('PATCH', `contacts/${id}`, { properties: { pause_link: `${id}.${crypto.randomUUID().replaceAll('-', '')}` } });
   const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
 
   return {
     all,
     ask,
-    /** The segment's id, and the topics. Only `topicOf` a grade without one is an error, so a new grade doesn't stop the others. */
+    /** The segments' ids, and the topics. `paused` is missing until `setUp` has run again since pausing came. Only `topicOf` a grade without one is an error, so a new grade doesn't stop the others. */
     async places() {
       const [segments, topics] = [await all<Named>('segments'), await all<Topic>('topics')];
-      return { segment: idOf(segments, segmentName), topics, topicOf: (name: string) => idOf(topics, name) };
+      return { segment: idOf(segments, segmentName), paused: segments.find(({ name }) => name === pausedName)?.id, topics, topicOf: (name: string) => idOf(topics, name) };
     },
     /** https://resend.com/docs/api-reference/contacts/list-contacts */
     parents: (segment: string) => all<Contact>(`contacts?segment_id=${segment}`),
@@ -84,7 +91,10 @@ export function resend(key: string) {
     /** Makes what is missing, and leaves the rest alone. */
     async setUp() {
       const made: string[] = [];
-      if (!(await all<Named>('segments')).some(({ name }) => name === segmentName)) made.push(segmentName), await ask('POST', 'segments', { name: segmentName });
+      const segments = await all<Named>('segments');
+      for (const name of [segmentName, pausedName]) if (!segments.some((segment) => segment.name === name)) made.push(name), await ask('POST', 'segments', { name });
+      const known = await all<{ id: string; key: string }>('contact-properties');
+      for (const property of properties) if (!known.some(({ key }) => key === property.key)) made.push(property.key), await ask('POST', 'contact-properties', property);
       const topics = await all<Named>('topics');
       for (const { name } of grades) {
         if (topics.some((topic) => topic.name === name)) continue;
@@ -94,9 +104,9 @@ export function resend(key: string) {
       }
       return made;
     },
-    /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. */
+    /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. It ends a pause. */
     async subscribe(email: string, gradeIds: string[]) {
-      const { segment, topics, topicOf } = await this.places();
+      const { segment, paused, topics, topicOf } = await this.places();
       const chosen = grades.filter(({ id }) => gradeIds.includes(id)).map(({ name }) => ({ id: topicOf(name), subscription: 'opt_in' }));
       const contact = `contacts/${encodeURIComponent(email)}`;
       let known: Contact;
@@ -104,15 +114,74 @@ export function resend(key: string) {
         known = await ask<Contact>('GET', contact);
       } catch (error) {
         if (!(error instanceof Refused && error.status === 404)) throw error;
-        await ask('POST', 'contacts', { email, unsubscribed: false, segments: [{ id: segment }], topics: chosen });
+        const { id } = await ask<Contact>('POST', 'contacts', { email, unsubscribed: false, segments: [{ id: segment }], topics: chosen });
+        await this.tryToGiveLink(id);
         return;
       }
       const others = topics.filter(({ id }) => !chosen.some((topic) => topic.id === id));
       const old = known.unsubscribed ? others.map(({ id }) => ({ id, subscription: 'opt_out' })) : [];
       await ask('PATCH', `${contact}/topics`, [...chosen, ...old]);
       // Missing if the owner added the address by hand, or made the segment again.
-      if (!(await all<Named>(`${contact}/segments`)).some(({ id }) => id === segment)) await ask('POST', `${contact}/segments/${segment}`);
+      await this.resume(known.id, segment, paused);
       await ask('PATCH', contact, { unsubscribed: false });
+      if (!known.properties?.pause_link) await this.tryToGiveLink(known.id);
+    },
+    /** Without the link a parent still gets the emails, so trouble with it doesn't stop a sign-up. */
+    async tryToGiveLink(id: string) {
+      try {
+        await giveLink(id);
+      } catch (error) {
+        console.error('The link that pauses the emails:', error instanceof Error ? error.message : '');
+      }
+    },
+    /** Whose link this is, or null if it isn't one that we gave. */
+    async ownerOf(link: string) {
+      const [id] = link.split('.');
+      try {
+        const { properties } = await ask<Contact>('GET', `contacts/${encodeURIComponent(id)}`);
+        return properties?.pause_link?.value === link ? id : null;
+      } catch (error) {
+        if (error instanceof Refused && error.status === 404) return null;
+        throw error;
+      }
+    },
+    /** No more emails until that date. They keep their grades. */
+    async pause(id: string, until: string) {
+      const { segment, paused } = await this.places();
+      if (!paused) throw new Error(`Resend has no "${pausedName}". Run: npm run newsletter -- setup`);
+      const lists = await listsOf(id);
+      // The date comes first and the emails stop last, so whatever fails, nobody is left paused without an end.
+      await ask('PATCH', `contacts/${id}`, { properties: { paused_until: until } });
+      if (!lists.includes(paused)) await ask('POST', `contacts/${id}/segments/${paused}`);
+      if (lists.includes(segment)) await ask('DELETE', `contacts/${id}/segments/${segment}`);
+    },
+    /** Puts someone among those who get the emails, whether they were paused or not. */
+    async resume(id: string, segment: string, paused?: string) {
+      const lists = await listsOf(id);
+      if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
+      if (!paused || !lists.includes(paused)) return;
+      await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
+      await ask('DELETE', `contacts/${id}/segments/${paused}`);
+    },
+    /** Starts the emails again for everyone whose pause ends today or ended before. Trouble with one doesn't stop the others. */
+    async endPauses(today: string) {
+      const { segment, paused } = await this.places();
+      const count = { resumed: 0, failed: 0 };
+      for (const { id } of paused ? await this.parents(paused) : []) {
+        await wait(0.25);
+        try {
+          // Looks at the contact itself, in case Resend lists everyone.
+          if (!(await listsOf(id)).includes(paused!)) continue;
+          const until = (await ask<Contact>('GET', `contacts/${id}`)).properties?.paused_until?.value;
+          if (until && String(until) > today) continue;
+          await this.resume(id, segment, paused);
+          count.resumed++;
+        } catch (error) {
+          // Deleted meanwhile.
+          if (!(error instanceof Refused && error.status === 404)) count.failed++;
+        }
+      }
+      return count;
     },
     /**
      * Forgets every parent who stopped all emails, at once or by taking the tick off each grade. One without a grade
@@ -120,7 +189,8 @@ export function resend(key: string) {
      * Returns how many it deleted, and how many unsubscribed but don't show whether they were a parent.
      */
     async forgetUnsubscribed() {
-      const { segment, topics } = await this.places();
+      const { segment, paused, topics } = await this.places();
+      const areParents = (lists: string[]) => lists.includes(segment) || Boolean(paused && lists.includes(paused));
       // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
       const ours = new Set(topics.filter(({ name, description }) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '')).map(({ id }) => id));
       const topicsOf = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
@@ -131,7 +201,7 @@ export function resend(key: string) {
         // Leaves room for the parents who sign up meanwhile: see `ask`.
         await wait(0.25);
         const lists = await listsOf(id);
-        if (!lists.includes(segment) && !(await topicsOf(id)).some((topic) => ours.has(topic))) {
+        if (!areParents(lists) && !(await topicsOf(id)).some((topic) => ours.has(topic))) {
           // Perhaps a parent from a "Parents" that was deleted, or a contact of the owner's. Only the owner can tell.
           if (!lists.length) count.unclear++;
           continue;
@@ -142,14 +212,17 @@ export function resend(key: string) {
         count.deleted++;
       }
       // Comes last, because it asks about each parent.
-      for (const { id, unsubscribed } of await this.parents(segment)) {
-        if (unsubscribed) continue;
+      const seen = new Set<string>();
+      for (const { id, unsubscribed } of [...await this.parents(segment), ...(paused ? await this.parents(paused) : [])]) {
+        // Someone can be in both for a moment.
+        if (unsubscribed || seen.has(id)) continue;
+        seen.add(id);
         await wait(0.25);
         // Any topic counts, because it can be a grade's that we don't know any more. Our segment also shows that they are a parent, once they unsubscribe.
         if ((await topicsOf(id)).length) continue;
         const lists = await listsOf(id);
         // Nobody else is touched, whatever the list above held.
-        if (lists.length !== 1 || lists[0] !== segment) continue;
+        if (!areParents(lists) || lists.some((list) => list !== segment && list !== paused)) continue;
         // Asked again, because the parent may have chosen a grade since.
         if ((await topicsOf(id)).length) continue;
         await ask('DELETE', `contacts/${id}`);

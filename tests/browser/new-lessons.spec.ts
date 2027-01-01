@@ -14,6 +14,9 @@ test('a parent asks for new lessons by email and confirms', async ({ page }) => 
   await page.getByRole('checkbox', { name: 'Grade 1', exact: true }).check();
   await page.getByLabel('Your email address').fill('ana@example.com');
   await send.click();
+  await expect(page.getByText('Tick the box to agree first.')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'I have read the privacy notice' }).check();
+  await send.click();
   await expect(page.getByRole('heading', { name: 'Check your inbox' })).toBeVisible();
 
   await page.goto('/new-lessons/#confirm-made.up');
@@ -29,8 +32,31 @@ test('a parent asks for new lessons by email and confirms', async ({ page }) => 
   ]);
 });
 
+test('a parent pauses the emails until a day they choose, or starts them again', async ({ page }) => {
+  const asked: unknown[] = [];
+  await page.route('**/api/pauses', (route) => {
+    asked.push([route.request().method(), JSON.parse(route.request().postData()!)]);
+    return route.fulfill({ status: 201 });
+  });
+  const until = new Date(Date.now() + 60 * 86_400_000).toISOString().slice(0, 10);
+  await page.goto('/new-lessons/#pause-made.up');
+  const pause = page.getByRole('button', { name: 'Pause the emails' });
+  await page.getByLabel('Start again on').fill('2020-01-01');
+  await pause.click();
+  await expect(page.getByText('Choose a day from tomorrow to six months from now.')).toBeVisible();
+  await page.getByLabel('Start again on').fill(until);
+  await pause.click();
+  await expect(page.getByRole('heading', { name: 'Your emails are paused' })).toBeVisible();
+  await expect(page.getByText(`They start again on ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(until))}.`)).toBeVisible();
+  await expect(page).toHaveURL(/\/new-lessons\/$/);
+  await page.goto('/new-lessons/#pause-made.up');
+  await page.getByRole('button', { name: 'Start them again now' }).click();
+  await expect(page.getByRole('heading', { name: 'Your emails are on again' })).toBeVisible();
+  expect(asked).toEqual([['POST', { link: 'made.up', until }], ['DELETE', { link: 'made.up' }]]);
+});
+
 test('what we count says in every language which forms keep something of an internet address', async ({ page }) => {
-  for (const [path, words] of [['', 'the form that asks for new lessons by email, and the forms in the teacher area.'], ['/fil', 'at ang mga form sa bahagi para sa mga guro.'], ['/ceb', 'ug ang mga form sa bahin para sa mga magtutudlo.']]) {
+  for (const [path, words] of [['', 'the forms that ask for new lessons by email or pause them, and the forms in the teacher area.'], ['/fil', 'at ang mga form sa bahagi para sa mga guro.'], ['/ceb', 'ug ang mga form sa bahin para sa mga magtutudlo.']]) {
     await page.goto(`${path}/what-we-count/`);
     await expect(page.getByText(words)).toBeVisible();
   }

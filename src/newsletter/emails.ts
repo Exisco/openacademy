@@ -24,6 +24,8 @@ export interface NewLesson {
 
 /** Resend puts each parent's own link here. It opens a page with a tick for each grade, and a way to stop everything. */
 export const manageLink = '{{{RESEND_UNSUBSCRIBE_URL}}}';
+/** And here the end of their own link to pause, from the property `pause_link`: see resend.ts. */
+export const pauseLink = `${siteAddress}/new-lessons/#pause-{{{contact.pause_link}}}`;
 export const confirmHours = 48;
 
 const font = (family: 'Figtree' | 'Inter') => `font-family:${family},'Segoe UI',Roboto,Helvetica,Arial,sans-serif`;
@@ -106,10 +108,10 @@ export function lessonsEmail(grade: { id: string; name: string }, found: NewLess
     subject,
     html: page({
       language: 'en', preview: escape(opening), title, lede: opening, action: { href: gradeUrl, words: `Open ${grade.name}` }, body,
-      foot: ['Every lesson is free, and needs no account.', draft, `${why} ${link(manageLink, 'Change your grades or unsubscribe')}`, `${runBy}<br>${escape(postalAddress)}`],
+      foot: ['Every lesson is free, and needs no account.', draft, `${why} ${link(pauseLink, 'Pause these emails for a while')}, or ${link(manageLink, 'change your grades or unsubscribe')}.`, `${runBy}<br>${escape(postalAddress)}`],
     }),
     text: [title, opening, ...bySubject(shown).map(({ name, lessons: own }) => [name.toUpperCase(), ...own.map((lesson) => `${lesson.title}\n${lesson.about}\n${lesson.url}`)].join('\n\n')),
-      ...(rest.length ? ['ALSO NEW THIS WEEK', ...rest.map(({ title, url }) => `${title}\n${url}`)] : []), `All ${grade.name} lessons: ${gradeUrl}`, draft, `${why}\nChange your grades or unsubscribe: ${manageLink}`, `${runBy}\n${postalAddress}`].join('\n\n'),
+      ...(rest.length ? ['ALSO NEW THIS WEEK', ...rest.map(({ title, url }) => `${title}\n${url}`)] : []), `All ${grade.name} lessons: ${gradeUrl}`, draft, `${why}\nPause these emails for a while: ${pauseLink}\nChange your grades or unsubscribe: ${manageLink}`, `${runBy}\n${postalAddress}`].join('\n\n'),
   };
 }
 
