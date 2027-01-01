@@ -1,0 +1,112 @@
+plan: a-check-up-when-i-am-well
+minutes: 8
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "What happens at a check-up"
+    questions:
+      - ask: "What is a check-up?"
+        level: easy
+        choices: ["a test in spelling", "a visit to see how my body is doing", "a race to see who is fastest"]
+        answer: "a visit to see how my body is doing"
+        why: "A health worker looks at how your body is doing."
+      - ask: "The nurse asks you to stand straight against a wall with marks. What is she checking?"
+        level: easy
+        choices: ["how loud I am", "how tall I am", "how old I am"]
+        answer: "how tall I am"
+        why: "The marks show your height."
+      - ask: "You cover one eye and read letters on a wall. What is being checked?"
+        level: easy
+        choices: ["my height", "my teeth", "my eyes"]
+        answer: "my eyes"
+        why: "Reading letters shows how well you can see."
+      - ask: "Who should stay with you at a check-up?"
+        level: easy
+        choices: ["a grown-up I trust", "a stranger", "nobody at all"]
+        answer: "a grown-up I trust"
+        why: "A grown-up you trust stays with you the whole time."
+      - ask: "You step on a scale. What does it show?"
+        level: easy
+        choices: ["how well I hear", "how well I see", "how heavy I am"]
+        answer: "how heavy I am"
+        why: "A scale shows your weight."
+      - ask: "Ben can't hear soft sounds, and he sees very well. Which part needs a check first?"
+        level: hard
+        choices: ["his eyes", "his ears", "his teeth"]
+        answer: "his ears"
+        why: "He can see well. Hearing is the problem, so someone checks his ears."
+      - ask: "Nena is shorter than her friend. The nurse says Nena is growing well. What does this mean?"
+        level: hard
+        choices: ["Nena must be sick", "Children grow at different speeds", "Nena lost a contest"]
+        answer: "Children grow at different speeds"
+        why: "A check-up isn't a contest. Nena can be short and grow well."
+      - ask: "The nurse asks, \"Does your ear hurt?\" It hurts a little, but Ana wants to go home. What should she say?"
+        level: hard
+        choices: ["Nothing at all", "\"No, I'm fine.\"", "\"Yes, it hurts a little.\""]
+        answer: "\"Yes, it hurts a little.\""
+        why: "The nurse can help only if Ana tells the truth."
+      - ask: "Carlo doesn't know what a tool is for, and he feels scared. What is the best thing to do?"
+        level: hard
+        choices: ["Ask, \"What is that for?\"", "Run out to the street", "Grab the tool"]
+        answer: "Ask, \"What is that for?\""
+        why: "You can ask questions. Knowing what a tool does can help you feel less scared."
+      - ask: "The nurse wants to know if Mia is growing. Which two things does she check?"
+        level: hard
+        choices: ["height and weight", "name and age", "hair and shoes"]
+        answer: "height and weight"
+        why: "Height and weight help show if a child is growing well."
+  - name: "Why we go early"
+    questions:
+      - ask: "Can you have a check-up when you feel well?"
+        level: easy
+        choices: ["No", "Yes", "Only on your birthday"]
+        answer: "Yes"
+        why: "We have check-ups to stay well."
+      - ask: "Why is it good to find a problem early?"
+        level: easy
+        choices: ["It is often easier to fix", "It gets bigger", "It is more fun"]
+        answer: "It is often easier to fix"
+        why: "A small problem is often easier to fix than a big one."
+      - ask: "The board looks blurry to you. Who should you tell?"
+        level: easy
+        choices: ["only my pencil", "nobody", "my teacher and my family"]
+        answer: "my teacher and my family"
+        why: "They can help you have your eyes checked."
+      - ask: "Your tummy hurts a lot now. When should you tell a grown-up?"
+        level: easy
+        choices: ["right away", "after one year", "next month"]
+        answer: "right away"
+        why: "If something feels wrong, tell a grown-up right away."
+      - ask: "Which child may need an eye check?"
+        level: easy
+        choices: ["one who sings loudly", "one who sits very close to read the board", "one who runs fast"]
+        answer: "one who sits very close to read the board"
+        why: "Sitting very close can be a sign that it is hard to see."
+      - ask: "Nena feels fine, but the check-up shows that she can't read small letters. What did the check-up do?"
+        level: hard
+        choices: ["It made her eyes weak", "It found a quiet problem", "It showed that she is lazy"]
+        answer: "It found a quiet problem"
+        why: "Some problems don't hurt. A check-up can find them."
+      - ask: "Two children have the same tiny hole in a tooth. Ana goes to the dentist now. Ben waits until it hurts a lot. Who will probably be easier to help?"
+        level: hard
+        choices: ["nobody can be helped", "Ben", "Ana"]
+        answer: "Ana"
+        why: "Ana's hole is still small, so it is easier to fix."
+      - ask: "Lina had a check-up last week and was well. Today she has a fever. What should she do?"
+        level: hard
+        choices: ["Tell a grown-up today", "Wait for her next check-up", "Say nothing, because she was well last week"]
+        answer: "Tell a grown-up today"
+        why: "She feels sick now. A grown-up should know right away."
+      - ask: "Carlo says, \"Only sick people go to the health center.\" What is the best answer?"
+        level: hard
+        choices: ["\"Well people go too, to stay well.\"", "\"Nobody should go there.\"", "\"Yes, only sick people go.\""]
+        answer: "\"Well people go too, to stay well.\""
+        why: "Check-ups help well people stay well."
+      - ask: "Mia closes her eyes a little to read and gets headaches. Her friend says, \"Just sit in front.\" What else should Mia do?"
+        level: hard
+        choices: ["Stop reading forever", "Hide it from her family", "Have her eyes checked"]
+        answer: "Have her eyes checked"
+        why: "Sitting in front may help a bit, but a health worker can find out why it is hard to see."

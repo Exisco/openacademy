@@ -26,6 +26,7 @@ const under = (subject: string, grade: number, titles: Record<string, string>, m
 const values = (grade: number, titles: Record<string, string>) =>
   under('life-skills', grade, titles, { group: 'Good manners and values' });
 const money = (grade: number, titles: Record<string, string>) => under('life-skills', grade, titles, { group: 'Financial literacy' });
+const health = (grade: number, titles: Record<string, string>) => under('life-skills', grade, titles, { group: 'Staying healthy' });
 
 /** Reading and Literature goes by stage, not by term. */
 const stages = { 1: 'Stage 1: Letter sounds', 2: 'Stage 2: Reading aloud smoothly', 3: 'Stage 3: Understanding longer stories' };
@@ -369,4 +370,10 @@ export const topics: Topic[] = [
     'g6-money-scams': 'Spotting scams',
     'g6-money-borrowing': 'Borrowing and paying back',
   }),
+  ...health(1, { 'g1-health-teeth': 'Taking care of my teeth' }),
+  ...health(2, { 'g2-health-check-ups': 'Check-ups' }),
+  ...health(3, { 'g3-health-dengue': 'Stopping dengue' }),
+  ...health(4, { 'g4-health-food': 'Eating well' }),
+  ...health(5, { 'g5-health-vaccines': 'Vaccines' }),
+  ...health(6, { 'g6-health-germs': 'How diseases spread' }),
 ];
