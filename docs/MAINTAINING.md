@@ -548,7 +548,7 @@ To email them, open **Broadcasts** in Resend, and send the message to the segmen
 
 - Send it from `Mulat <lessons@news.mulat.ph>`, with the email address of `dataContact` in `src/config/contact.ts` as the reply-to.
 - Choose no topic, because a grade's topic leaves out the parents of the other grades.
-- End the message with the `postalAddress` from the same file, a link to `{{{RESEND_UNSUBSCRIBE_URL}}}` to change grades or unsubscribe, and a link to `https://mulat.ph/new-lessons/#pause-{{{contact.pause_link}}}` to pause the emails.
+- End the message with the `postalAddress` from the same file and a link to `{{{RESEND_UNSUBSCRIBE_URL}}}` to change grades or unsubscribe. Leave out the link that pauses the weekly emails: not every parent has one yet, and those in "Paused parents" don't need it.
 
 For the page itself:
 
