@@ -166,10 +166,7 @@ async function addPause(env: Env, secret: string, source: string, body: Record<s
 
 /** `DELETE /api/pauses`: starts the emails again now. The link is in the body, because addresses end up in logs. */
 async function endPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
-  return changePause(env, secret, source, body, 204, async (service, id) => {
-    const { segment, paused } = await service.places();
-    await service.resume(id, segment, paused);
-  });
+  return changePause(env, secret, source, body, 204, (service, id) => service.resume(id));
 }
 
 /** Each has its own limits, so parents can still confirm on a connection that has used up its requests. */

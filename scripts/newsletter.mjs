@@ -50,7 +50,7 @@ const notOpen = () => console.log('The emails to parents are not open: see src/c
 
 /** The deletion also runs while the emails are closed, because we promised it to everyone on the list. Trouble with one part doesn't stop the other. */
 async function daily(service) {
-  for (const part of [endPauses, giveLinks, send, forget]) {
+  for (const part of [endPauses, checkParents, send, forget]) {
     try {
       await part(service);
     } catch (error) {
@@ -64,15 +64,15 @@ async function daily(service) {
 async function endPauses(service) {
   const { resumed, failed } = await service.endPauses(dateIn(0));
   if (resumed) console.log(`Started the emails again for ${resumed} whose pause is over.`);
-  if (failed) throw new Error(`Couldn't end ${failed} pauses. Those parents may miss the emails that go out today, or may get them although they paused again. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
+  if (failed) throw new Error(`Couldn't end ${failed} pauses. Tomorrow's run tries again, but those parents may miss the emails that go out today.`);
   if (!(await service.places()).paused) throw new Error(`Resend has no "${pausedName}", so no pause can start or end. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
 }
 
-/** Before the emails go out, because each one holds the link that pauses them. */
-async function giveLinks(service) {
+/** Before the emails go out, because each one holds the link that pauses them, and nobody who is paused should get one. */
+async function checkParents(service) {
   if (!lessonEmailsOpen || !isTimeToSend(Date.now())) return;
-  const failed = await service.giveLinks();
-  if (failed) throw new Error(`Couldn't give ${failed} parents a pause link, so the one in their emails doesn't work. The next run on a weekend tries again. If that fails too, run: npm run newsletter -- setup`);
+  const failed = await service.checkParents(dateIn(0));
+  if (failed) throw new Error(`Couldn't check ${failed} parents, so their pause link may not work, or they may get the emails during a pause. The next run on a weekend tries again. If that fails too, run: npm run newsletter -- setup`);
 }
 
 async function forget(service) {

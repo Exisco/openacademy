@@ -4,6 +4,7 @@
  * The Worker and scripts/newsletter.mjs both use this.
  */
 import { levels } from '../curriculum/levels.ts';
+import { dateIn } from './pause.ts';
 
 export const grades = levels.filter((level) => level.open).map(({ id, name }) => ({ id, name }));
 export const segmentName = 'Parents';
@@ -70,18 +71,28 @@ export function resend(key: string) {
   const giveLink = (id: string) => ask('PATCH', `contacts/${id}`, { properties: { pause_link: `${id}.${crypto.randomUUID().replaceAll('-', '')}` } });
   const hasLink = ({ id, properties }: Contact) => String(properties?.pause_link?.value).startsWith(`${id}.`);
   const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
-  const pauseEndOf = async (id: string) => (await ask<Contact>('GET', `contacts/${id}`)).properties?.paused_until?.value;
-  /** Moves a parent to those who are paused. The emails stop last, so whatever fails, nobody is left on neither list. */
-  const stopEmails = async (id: string, segment: string, paused: string) => {
-    const lists = await listsOf(id);
-    if (!lists.includes(paused)) await ask('POST', `contacts/${id}/segments/${paused}`);
-    if (lists.includes(segment)) await ask('DELETE', `contacts/${id}/segments/${segment}`);
-  };
-  /** The other way round. */
-  const startEmails = async (id: string, segment: string, paused?: string) => {
-    const lists = await listsOf(id);
-    if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
-    if (paused && lists.includes(paused)) await ask('DELETE', `contacts/${id}/segments/${paused}`);
+  /** If a pause goes on after `today`. Dates written like 2027-01-09 sort as text, and no date counts as over. */
+  const isPausedOn = (today: string, { properties }: Contact) => String(properties?.paused_until?.value ?? '') > today;
+  /**
+   * Puts a parent on the list that their date asks for: "Paused parents" while it is later than `today`, otherwise "Parents". Returns if they are paused.
+   * The date alone decides, and it looks again after each change. So when a parent and the daily run do this at the same moment, or one of them
+   * broke off before, the last to look puts it right.
+   */
+  const settle = async (id: string, today: string, { segment, paused }: { segment: string; paused?: string }) => {
+    for (let turn = 1; turn <= 4; turn++) {
+      const isPaused = isPausedOn(today, await ask<Contact>('GET', `contacts/${id}`));
+      if (isPaused && !paused) throw new Error(`Resend has no "${pausedName}". Run: npm run newsletter -- setup`);
+      const [right, wrong] = isPaused ? [paused!, segment] : [segment, paused];
+      const lists = await listsOf(id);
+      const leaves = wrong !== undefined && lists.includes(wrong);
+      if (lists.includes(right) && !leaves) return isPaused;
+      if (!lists.includes(right)) await ask('POST', `contacts/${id}/segments/${right}`);
+      if (leaves) await ask('DELETE', `contacts/${id}/segments/${wrong}`).catch((error) => {
+        // Somebody else took them off it at the same moment.
+        if (!(error instanceof Refused && error.status === 404)) throw error;
+      });
+    }
+    throw new Error('The lists of a parent keep changing');
   };
 
   return {
@@ -124,7 +135,7 @@ export function resend(key: string) {
     },
     /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. It ends a pause. */
     async subscribe(email: string, gradeIds: string[]) {
-      const { segment, paused, topics, topicOf } = await this.places();
+      const { segment, topics, topicOf } = await this.places();
       const chosen = grades.filter(({ id }) => gradeIds.includes(id)).map(({ name }) => ({ id: topicOf(name), subscription: 'opt_in' }));
       const contact = `contacts/${encodeURIComponent(email)}`;
       let known: Contact;
@@ -140,11 +151,11 @@ export function resend(key: string) {
       const old = known.unsubscribed ? others.map(({ id }) => ({ id, subscription: 'opt_out' })) : [];
       await ask('PATCH', `${contact}/topics`, [...chosen, ...old]);
       // Missing if the owner added the address by hand, or made the segment again.
-      await this.resume(known.id, segment, paused);
+      await this.resume(known.id);
       await ask('PATCH', contact, { unsubscribed: false });
       if (!hasLink(known)) await this.tryToGiveLink(known.id);
     },
-    /** Without the link a parent still gets the emails, so trouble with it doesn't stop a sign-up. `giveLinks` tries again. */
+    /** Without the link a parent still gets the emails, so trouble with it doesn't stop a sign-up. `checkParents` tries again. */
     async tryToGiveLink(id: string) {
       try {
         await giveLink(id);
@@ -152,17 +163,24 @@ export function resend(key: string) {
         console.error('The link that pauses the emails:', error instanceof Error ? error.message : '');
       }
     },
-    /** Gives the link to every parent who has none, such as one whom the owner added by hand. Returns how many it couldn't give it to. */
-    async giveLinks() {
-      const { segment } = await this.places();
+    /**
+     * Right before the emails go out: gives the link to every parent who has none, such as one whom the owner added by hand, and takes off
+     * the list anyone whose pause broke off halfway. Returns how many it couldn't do that for.
+     */
+    async checkParents(today: string) {
+      const places = await this.places();
       let failed = 0;
-      for (const { id, unsubscribed } of await this.parents(segment)) {
+      for (const { id, unsubscribed } of await this.parents(places.segment)) {
         if (unsubscribed) continue;
         await wait(0.25);
         try {
-          if (hasLink(await ask<Contact>('GET', `contacts/${id}`))) continue;
+          const parent = await ask<Contact>('GET', `contacts/${id}`);
+          const isPaused = isPausedOn(today, parent);
+          if (hasLink(parent) && !isPaused) continue;
           // Looks at the contact itself, in case Resend lists everyone.
-          if ((await listsOf(id)).includes(segment)) await giveLink(id);
+          if (!(await listsOf(id)).includes(places.segment)) continue;
+          if (isPaused) await settle(id, today, places);
+          if (!hasLink(parent)) await giveLink(id);
         } catch (error) {
           // Deleted meanwhile.
           if (!(error instanceof Refused && error.status === 404)) failed++;
@@ -182,58 +200,30 @@ export function resend(key: string) {
       }
     },
     /** No more emails until that date. They keep their grades. */
-    async pause(id: string, until: string) {
-      const { segment, paused } = await this.places();
-      if (!paused) throw new Error(`Resend has no "${pausedName}". Run: npm run newsletter -- setup`);
-      const move = async () => {
-        // The date comes first, so whatever fails, nobody is left paused without an end.
-        await ask('PATCH', `contacts/${id}`, { properties: { paused_until: until } });
-        await stopEmails(id, segment, paused);
-      };
-      await move();
-      // The daily run may have ended their old pause at the same moment, and taken the new date away with the old one.
-      const lists = await listsOf(id);
-      if (!lists.includes(paused) || lists.includes(segment) || !(await pauseEndOf(id))) await move();
+    async pause(id: string, until: string, today = dateIn(0)) {
+      const places = await this.places();
+      if (!places.paused) throw new Error(`Resend has no "${pausedName}". Run: npm run newsletter -- setup`);
+      await ask('PATCH', `contacts/${id}`, { properties: { paused_until: until } });
+      await settle(id, today, places);
     },
     /** Puts someone among those who get the emails, whether they were paused or not. */
-    async resume(id: string, segment: string, paused?: string) {
-      // The date goes first, because the daily run stops the emails of someone who is on both lists with a later date.
-      // So if it can't go, nothing else changes: that run would only undo it. An old date can be left on any list.
-      if (await pauseEndOf(id)) await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
-      await startEmails(id, segment, paused);
+    async resume(id: string) {
+      const places = await this.places();
+      // Resend refuses the property until `setUp` has made it, and then nobody has a date either.
+      if ((await ask<Contact>('GET', `contacts/${id}`)).properties?.paused_until) await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
+      await settle(id, dateIn(0), places);
     },
     /** Starts the emails again for everyone whose pause ends today or ended before. Trouble with one doesn't stop the others. */
     async endPauses(today: string) {
       // Everything here is tried twice, because whoever is still paused when the emails go out misses them. The wait is for Resend to recover.
       const pauseBetween = 5;
       const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
-      const { segment, paused } = await twice(() => this.places());
+      const places = await twice(() => this.places());
+      const { paused } = places;
       const count = { resumed: 0, failed: 0 };
       if (!paused) return count;
-      const endsLater = async (id: string) => String(await pauseEndOf(id) ?? '') > today;
-      /** Those we began to move. A second try must finish that, even if they aren't among the paused any more. */
-      const moving = new Set<string>();
-      /** Stops the emails of a parent with a later date. If the date is gone afterwards, they started the emails again at the same moment. */
-      const keepPaused = async (id: string) => {
-        moving.add(id);
-        await stopEmails(id, segment, paused);
-        if (!(await pauseEndOf(id))) await startEmails(id, segment, paused);
-      };
-      const end = async (id: string) => {
-        // Looks at the contact itself, in case Resend lists everyone.
-        const lists = await listsOf(id);
-        if (!lists.includes(paused) && !moving.has(id)) return;
-        // Asked last, because the parent may have chosen a later day since. On both lists, their move broke off before, and they still get the emails.
-        if (await endsLater(id)) return moving.has(id) || lists.includes(segment) ? keepPaused(id) : undefined;
-        moving.add(id);
-        if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
-        if (lists.includes(paused)) await ask('DELETE', `contacts/${id}/segments/${paused}`);
-        // Asked again after the lists have changed, because a new pause during that could leave them on the wrong list or on none.
-        // The date goes last, because without it we couldn't see that pause.
-        if (await endsLater(id)) return keepPaused(id);
-        await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
-        count.resumed++;
-      };
+      /** Those we know to be parents. A second try must finish their move, even if they aren't among the paused any more. */
+      const ours = new Set<string>();
       let ids = (await twice(() => this.parents(paused))).map(({ id }) => id);
       for (let turn = 1; turn <= 2; turn++) {
         if (turn === 2 && ids.length) await wait(pauseBetween);
@@ -241,7 +231,10 @@ export function resend(key: string) {
         for (const id of ids) {
           await wait(0.25);
           try {
-            await end(id);
+            // Looks at the contact itself, in case Resend lists everyone.
+            if (!ours.has(id) && !(await listsOf(id)).includes(paused)) continue;
+            ours.add(id);
+            if (!(await settle(id, today, places))) count.resumed++;
           } catch (error) {
             // Deleted meanwhile.
             if (!(error instanceof Refused && error.status === 404)) failed.push(id);
