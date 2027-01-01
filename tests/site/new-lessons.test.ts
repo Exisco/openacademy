@@ -221,7 +221,10 @@ const onList = (segments: string[], unsubscribed = false) => {
     const moved = decodeURIComponent(path).split('contacts/ana-id/segments/id of ')[1];
     if (moved) segments = method === 'POST' ? [...segments, moved] : segments.filter((name) => name !== moved);
     if (path === 'segments') return Response.json({ data: ['Parents', 'Paused parents'].map((name) => ({ id: `id of ${name}`, name })), has_more: false });
-    if (path === 'contacts/ana-id' && method === 'GET') return Response.json({ id: 'ana-id', unsubscribed, properties: { pause_link: { type: 'string', value: pauseLink } } });
+    if (path === 'contacts/ana-id' && method === 'GET') {
+      const changed = sent.filter((each) => each.method === 'PATCH' && each.path === path).at(-1)?.body.properties as { paused_until: string | null } | undefined;
+      return Response.json({ id: 'ana-id', unsubscribed, properties: { pause_link: { type: 'string', value: pauseLink }, ...(changed?.paused_until && { paused_until: { type: 'string', value: changed.paused_until } }) } });
+    }
     if (path === 'contacts/ana-id/segments') return Response.json({ data: segments.map((name) => ({ id: `id of ${name}` })), has_more: false });
     return before(path, method);
   };
@@ -263,6 +266,16 @@ it('promises no emails to a parent who stopped them all', async () => {
   expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(409);
   expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(409);
   expect(sent).toEqual([]);
+});
+
+it('sets aside rows for a pause only when the link is real', async () => {
+  onList(['Parents']);
+  const setAside = () => database.env.DB.prepare("SELECT n FROM tries WHERE key LIKE 'sign-up %'").first('n');
+  expect(await post('pauses', { link: `ana-id.${'b'.repeat(32)}`, until: dateIn(28) })).toBe(410);
+  // Only for counting the try.
+  expect(await setAside()).toBe(2);
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(201);
+  expect(await setAside()).toBe(7);
 });
 
 it('asks Resend about no pause link once the rows of the day are used up', async () => {

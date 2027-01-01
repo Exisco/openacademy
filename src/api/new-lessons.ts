@@ -10,7 +10,7 @@ import { grades, resend } from '../newsletter/resend';
 import { isPauseEnd } from '../newsletter/pause';
 import { sendEmail } from './email';
 import { readEmail } from './input';
-import { giveBack, isDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
+import { giveBack, isDayFull, isFormDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
@@ -134,13 +134,15 @@ async function changePause(env: Env, secret: string, source: string, { link }: R
   if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
   const now = Date.now();
   if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
-  // Before Resend is asked, so that made-up links can't use up its requests. What follows writes up to 2 rows.
-  if (await isDayFull(env, 2, now, 'sign-up')) return 503;
+  // Before Resend is asked, so that made-up links can't use up its requests. Only looked at, so that they don't use up the sign-up's rows either.
+  if (await isFormDayFull(env, 2, now, 'sign-up')) return 503;
   const service = resend(secret);
   const owner = await service.ownerOf(link);
   if (!owner) return 410;
   // They stopped all emails, so none would come. Only signing up again changes that.
   if (owner.unsubscribed) return 409;
+  // What follows writes up to 2 rows.
+  if (await isDayFull(env, 2, now, 'sign-up')) return 503;
   if (await isTooMany(env, 'pauses of', owner.id, pausesADay, 24, now)) return 423;
   try {
     await change(service, owner.id);
