@@ -76,6 +76,22 @@ test('a parent whose address is locked for the day reads when to try again, and 
   await expect(page.getByText('This email address was confirmed or tried too often today. Try again after the next 8 AM, Philippine time. A new link won\'t work before then either.')).toBeVisible();
 });
 
+test('a parent who changed a pause too often reads about that, and not about confirming', async ({ page }) => {
+  await page.route('**/api/pauses', (route) => route.fulfill({ status: 423 }));
+  await page.goto('/new-lessons/#pause-made.up');
+  await page.getByRole('button', { name: 'Pause the emails' }).click();
+  await expect(page.getByText('There were too many changes to the emails today. Try again after the next 8 AM, Philippine time.')).toBeVisible();
+});
+
+test('a parent who stopped all emails lands in the form when they use an old pause link', async ({ page }) => {
+  await page.route('**/api/pauses', (route) => route.fulfill({ status: 409 }));
+  await page.goto('/new-lessons/#pause-made.up');
+  await page.getByRole('button', { name: 'Start them again now' }).click();
+  await expect(page.getByText('You stopped all our emails. To get them again, fill in this form.')).toBeVisible();
+  await expect(page.getByRole('checkbox').first()).toBeFocused();
+  await expect(page).toHaveURL(/\/new-lessons\/$/);
+});
+
 test('a parent whose link has run out lands in the form', async ({ page }) => {
   await page.route('**/api/subscription*', (route) => route.fulfill({ status: 410 }));
   await page.goto('/new-lessons/#confirm-made.up');

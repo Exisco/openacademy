@@ -7,8 +7,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vite
 import { getPlatformProxy } from 'wrangler';
 import { newLessons } from '../../src/api/new-lessons';
 import { formRowsADay, signUpRowsADay } from '../../src/api/limits';
-import worker, { type Env } from '../../src/api/worker';
-import { lessonEmailsOpen } from '../../src/config/contact';
+import type { Env } from '../../src/api/worker';
 import { dateIn } from '../../src/newsletter/pause';
 import { grades } from '../../src/newsletter/resend';
 
@@ -216,11 +215,13 @@ it('takes one link only 5 times a day, also when the rows of the day are used up
 
 const pauseLink = `ana-id.${'a'.repeat(32)}`;
 /** Ana is on the list, in these segments. */
-const onList = (segments: string[]) => {
+const onList = (segments: string[], unsubscribed = false) => {
   const before = resendAnswers;
   resendAnswers = (path, method) => {
+    const moved = decodeURIComponent(path).split('contacts/ana-id/segments/id of ')[1];
+    if (moved) segments = method === 'POST' ? [...segments, moved] : segments.filter((name) => name !== moved);
     if (path === 'segments') return Response.json({ data: ['Parents', 'Paused parents'].map((name) => ({ id: `id of ${name}`, name })), has_more: false });
-    if (path === 'contacts/ana-id' && method === 'GET') return Response.json({ id: 'ana-id', properties: { pause_link: { type: 'string', value: pauseLink } } });
+    if (path === 'contacts/ana-id' && method === 'GET') return Response.json({ id: 'ana-id', unsubscribed, properties: { pause_link: { type: 'string', value: pauseLink } } });
     if (path === 'contacts/ana-id/segments') return Response.json({ data: segments.map((name) => ({ id: `id of ${name}` })), has_more: false });
     return before(path, method);
   };
@@ -255,6 +256,34 @@ it('limits tries to pause from one connection and with one link', async () => {
   for (let n = 11; n < 20; n++) await post('pauses', { link: `ana-id.${'b'.repeat(32)}`, until });
   expect(await post('pauses', { link: pauseLink, until })).toBe(429);
   expect(JSON.stringify(await allTries())).not.toMatch(/ana|192\.0/);
+});
+
+it('promises no emails to a parent who stopped them all', async () => {
+  onList(['Paused parents'], true);
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(409);
+  expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(409);
+  expect(sent).toEqual([]);
+});
+
+it('asks Resend about no pause link once the rows of the day are used up', async () => {
+  await useUp('sign-up', signUpRowsADay);
+  let asked = 0;
+  resendAnswers = () => (asked++, new Response('no such contact', { status: 404 }));
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(503);
+  expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(503);
+  expect(asked).toBe(0);
+});
+
+it('lets a parent pause once Resend works again, also after more failed tries than pauses in a day', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  onList(['Parents']);
+  const working = resendAnswers;
+  resendAnswers = (path, method) => (path === 'segments' ? new Response('down', { status: 500 }) : working(path, method));
+  const until = dateIn(28);
+  for (let n = 0; n < 11; n++) expect(await post('pauses', { link: pauseLink, ...(n % 2 && { until }) }, { method: n % 2 ? 'POST' : 'DELETE' })).toBe(502);
+  resendAnswers = working;
+  log.mockRestore();
+  expect(await post('pauses', { link: pauseLink, until })).toBe(201);
 });
 
 it('refuses a message that is too long', async () => {
@@ -364,6 +393,15 @@ it('is closed until the owner has filled in who answers for the list, and added 
   expect(await post('subscription-requests', wish, { open: false })).toBe(404);
   const { RESEND_API_KEY: _, ...without } = env;
   expect(await newLessons(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), without as Env, true)).toBe(404);
-  if (!lessonEmailsOpen) expect((await worker.fetch(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  const contact = '../../src/config/contact';
+  vi.resetModules();
+  vi.doMock(contact, async (original) => ({ ...(await original<typeof import('../../src/config/contact')>()), lessonEmailsOpen: false }));
+  try {
+    const { default: closed } = await import('../../src/api/worker');
+    expect((await closed.fetch(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  } finally {
+    vi.doUnmock(contact);
+    vi.resetModules();
+  }
   expect(sent).toEqual([]);
 });

@@ -131,8 +131,15 @@ afterEach(() => vi.unstubAllGlobals());
 describe('the list in Resend', () => {
   it('is set up once', async () => {
     const { named } = fakeResend();
-    expect(await resend('key').setUp()).toEqual(['Parents', 'Paused parents', 'pause_link', 'paused_until', ...grades.map(({ name }) => name)]);
+    expect(await resend('key').setUp()).toEqual(['Parents', ...grades.map(({ name }) => name), 'pause_link', 'paused_until', 'Paused parents']);
     expect(await resend('key').setUp()).toEqual([]);
+    expect(named.topics).toHaveLength(grades.length);
+  });
+  it('gives each grade its topic even if there is no room for the segment of a pause', async () => {
+    const { named } = fakeResend();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (String(options.body).includes('Paused parents') ? new Response(null, { status: 403 }) : answer(url, options)));
+    await expect(resend('key').setUp()).rejects.toThrow('403');
     expect(named.topics).toHaveLength(grades.length);
   });
   it('adds a new parent, and gives one who is there the new grade too', async () => {
@@ -311,6 +318,15 @@ describe('the list in Resend', () => {
     log.mockRestore();
     expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: [parents] });
   });
+  it('gives a link later to each parent who has none, and to nobody else', async () => {
+    const without = (segment: string) => ({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [segment] });
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] }, 'ben@example.com': without(parents), 'eva@example.com': { ...without(parents), properties: { pause_link: 'none' } }, 'zoe@example.com': without('segments-Other') }, true);
+    await resend('key').setUp();
+    expect(await resend('key').giveLinks()).toBe(0);
+    expect(people['ana@example.com'].properties!.pause_link).toBe(link);
+    for (const email of ['ben@example.com', 'eva@example.com']) expect(people[email].properties!.pause_link).toMatch(/^\w+@example\.com\.[0-9a-f]{32}$/);
+    expect(people['zoe@example.com'].properties).toBeUndefined();
+  });
   it('moves a paused parent off the list, and back on the day they chose', async () => {
     const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents, 'segments-Other'] } });
     await resend('key').setUp();
@@ -333,6 +349,31 @@ describe('the list in Resend', () => {
     vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('ana') ? new Response(null, { status: 500 }) : answer(url, options)));
     expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 1 });
     expect(people['ben@example.com'].segments).toEqual([parents]);
+  });
+  it('tries once more when a pause cannot end, because the emails go out next', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const answer = fetch;
+    let failures = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('ana') && !failures++ ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('keeps a new pause when the daily run ends the old one at the same moment', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    const answer = fetch;
+    let ended = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      const given = await answer(url, options);
+      if (!ended && /\/contacts\/[^/]+\/segments\?/.test(url)) {
+        ended = true;
+        Object.assign(people['ana@example.com'], { segments: [parents], properties: { pause_link: link, paused_until: null } });
+      }
+      return given;
+    });
+    await resend('key').pause('ana@example.com', '2027-03-06');
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
   });
   it('ends the pause of a parent who signs up again', async () => {
     const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });

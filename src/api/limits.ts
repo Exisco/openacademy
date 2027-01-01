@@ -126,7 +126,7 @@ export async function isFormDayFull({ DB }: Env, rows: number, now = Date.now(),
  * Counts one more try of a public form in the teacher area, or of asking for new lessons by email. True if this connection sent too many in this hour.
  * Once the day's rows are used up it counts nothing and lets every try through, so a flood can't keep teachers out. Without it,
  * links and codes are still too long to guess, a wrong one adds no rows, and links and requests have daily limits of their own.
- * Asking for new lessons then stops at `isDayFull`: see new-lessons.ts.
+ * Asking for new lessons and pausing them then stop at `isDayFull`: see new-lessons.ts.
  */
 export async function isFormFlood(env: Env, form: string, who: string, anHour: number, now = Date.now(), total: 'forms' | 'sign-up' = 'forms') {
   // Looked at first, because the next step writes a row for each new connection. Added to last, so one connection past its limit can't use up the day.

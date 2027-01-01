@@ -129,34 +129,42 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   return 201;
 }
 
-/** Whose pause this is about, or the status if it can't go on. The link works for as long as they are on the list. */
-async function readPause(env: Env, secret: string, source: string, { link }: Record<string, unknown>): Promise<string | number> {
+/** Makes this change for the parent whose link it is, and answers `done` or why it can't. The link works for as long as they are on the list. */
+async function changePause(env: Env, secret: string, source: string, { link }: Record<string, unknown>, done: number, change: (service: ReturnType<typeof resend>, id: string) => Promise<void>): Promise<number> {
   if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
   const now = Date.now();
   if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
-  const id = await resend(secret).ownerOf(link);
-  if (!id) return 410;
-  return (await isTooMany(env, 'pauses of', id, pausesADay, 24, now)) ? 423 : id;
+  // Before Resend is asked, so that made-up links can't use up its requests. What follows writes up to 2 rows.
+  if (await isDayFull(env, 2, now, 'sign-up')) return 503;
+  const service = resend(secret);
+  const owner = await service.ownerOf(link);
+  if (!owner) return 410;
+  // They stopped all emails, so none would come. Only signing up again changes that.
+  if (owner.unsubscribed) return 409;
+  if (await isTooMany(env, 'pauses of', owner.id, pausesADay, 24, now)) return 423;
+  try {
+    await change(service, owner.id);
+  } catch (error) {
+    // Only a change that worked counts, as in `addSubscription`.
+    await giveBack(env, 'pauses of', owner.id, 24, now);
+    throw error;
+  }
+  return done;
 }
 
 /** `POST /api/pauses`: no emails until that date. Choosing another date later replaces it. */
 async function addPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
   const { until } = body;
   if (!isPauseEnd(until)) return 400;
-  const owner = await readPause(env, secret, source, body);
-  if (typeof owner === 'number') return owner;
-  await resend(secret).pause(owner, until);
-  return 201;
+  return changePause(env, secret, source, body, 201, (service, id) => service.pause(id, until));
 }
 
 /** `DELETE /api/pauses`: starts the emails again now. The link is in the body, because addresses end up in logs. */
 async function endPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
-  const owner = await readPause(env, secret, source, body);
-  if (typeof owner === 'number') return owner;
-  const service = resend(secret);
-  const { segment, paused } = await service.places();
-  await service.resume(owner, segment, paused);
-  return 204;
+  return changePause(env, secret, source, body, 204, async (service, id) => {
+    const { segment, paused } = await service.places();
+    await service.resume(id, segment, paused);
+  });
 }
 
 /** Each has its own limits, so parents can still confirm on a connection that has used up its requests. */
