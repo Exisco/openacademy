@@ -19,14 +19,17 @@ const words = say({
     kept: 'What we do with your address', facts: [
       'Mulat, which Exisco operates, keeps your email address and the grades you choose, to send you new lessons. Please don\'t give us your child\'s name or age.',
       'Resend, a company outside the Philippines, keeps the list and sends the emails. It records which emails were opened and which links were tapped, so we can see what helps. Cloudflare runs our website.',
-      'Every email has a link to change your grades or stop. When you stop all emails, we delete your address within 7 days. If you choose no grade any more but are on another email list of ours, we keep it until you unsubscribe from all our emails.',
-    ], privacy: 'Read the privacy notice',
+      'Every weekly email has links to pause, change your grades or stop. When you stop all emails, we delete your address within 7 days. If you choose no grade any more but are on another email list of ours, we keep it until you unsubscribe from all our emails.',
+    ],
     sent: 'Check your inbox', sentText: 'We sent you an email. Open the link in it within 48 hours to confirm. If you can\'t find it, look in your spam folder.',
     confirm: 'Confirm your email', confirmText: 'Tap the button and you\'re on the list.', confirmButton: 'Yes, send me new lessons',
     done: 'You\'re on the list', doneText: 'Your first email comes on a Saturday, when there are new lessons for your grades.', look: 'See the lessons we have now',
     soon: 'This opens soon', soonText: 'Until then, every lesson is here on the site.',
+    agree: ['I have read the', 'privacy notice', 'and agree to get these emails.'],
+    pause: 'Pause the emails', pauseText: 'You keep your grades, and the emails start again by themselves on the day you choose.', until: 'Start again on', pauseButton: 'Pause the emails', resumeButton: 'Start them again now',
+    paused: 'Your emails are paused', pausedText: 'They start again on {date}. To change that, open the pause link in one of our emails again.', resumed: 'Your emails are on again', resumedText: 'The next one comes on a Saturday, when there are new lessons for your grades.',
     script: 'This page needs JavaScript to send your request.',
-    problems: { grades: 'Choose at least one grade.', email: 'Type your email address, such as ana@example.com.', old: 'This link has run out. Fill in the form again and we\'ll send you a new one.', many: 'We\'ve had many requests from you or your internet connection. Try again in an hour.', locked: 'This email address was confirmed or tried too often today. Try again after the next 8 AM, Philippine time. A new link won\'t work before then either.', full: 'Many parents signed up today. Please try again tomorrow.', offline: 'Connect to the internet, then try again.', other: 'Something went wrong on our side. Please try again in a few minutes.' },
+    problems: { agree: 'Tick the box to agree first.', day: 'Choose a day from tomorrow to six months from now.', link: 'This pause link doesn\'t work. Open the one in your newest weekly email from us.', grades: 'Choose at least one grade.', email: 'Type your email address, such as ana@example.com.', old: 'This link has run out. Fill in the form again and we\'ll send you a new one.', many: 'We\'ve had many requests from you or your internet connection. Try again in an hour.', locked: 'This email address was confirmed or tried too often today. Try again after the next 8 AM, Philippine time. A new link won\'t work before then either.', full: 'Many parents signed up today. Please try again tomorrow.', changes: 'There were too many changes to the emails today. Try again after the next 8 AM, Philippine time.', stopped: 'You stopped all our emails. To get them again, fill in this form.', offline: 'Connect to the internet, then try again.', other: 'Something went wrong on our side. Please try again in a few minutes.' },
   },
   fil: {
     title: 'Mga bagong aralin sa email mo', description: 'Tumanggap ng isang email sa isang linggo para sa bawat grade na pipiliin mo, kasama ang mga bagong aralin nito. Libre ito, at puwede mong itigil anumang oras.',
@@ -36,14 +39,17 @@ const words = say({
     kept: 'Ano ang gagawin namin sa address mo', facts: [
       'Itatago ng Mulat, na pinapatakbo ng Exisco, ang email address mo at ang mga grade na pinili mo para maipadala ang mga bagong aralin. Huwag ibigay ang pangalan o edad ng anak mo.',
       'Ang Resend, isang kompanyang nasa labas ng Pilipinas, ang nag-iingat ng listahan at nagpapadala ng mga email. Itinatala nito kung aling email ang binuksan at aling link ang pinindot, para makita namin kung ano ang nakatutulong. Cloudflare ang nagpapatakbo ng website namin.',
-      'May link sa bawat email para palitan ang mga grade o itigil ito. Kapag itinigil mo ang lahat ng email, buburahin namin ang address mo sa loob ng 7 araw. Kung wala ka nang piniling grade pero kasama ka pa sa iba naming listahan ng email, itatago namin ito hanggang mag-unsubscribe ka sa lahat ng email namin.',
-    ], privacy: 'Basahin ang abiso sa privacy (sa Ingles)',
+      'May mga link sa bawat lingguhang email para ihinto muna ito, palitan ang mga grade o itigil ito. Kapag itinigil mo ang lahat ng email, buburahin namin ang address mo sa loob ng 7 araw. Kung wala ka nang piniling grade pero kasama ka pa sa iba naming listahan ng email, itatago namin ito hanggang mag-unsubscribe ka sa lahat ng email namin.',
+    ],
     sent: 'Tingnan ang inbox mo', sentText: 'Nagpadala kami ng email sa iyo. Buksan ang link doon sa loob ng 48 oras para kumpirmahin. Kung hindi mo ito makita, tingnan ang spam folder.',
     confirm: 'Kumpirmahin ang email mo', confirmText: 'Pindutin ang button at kasama ka na sa listahan.', confirmButton: 'Oo, padalhan ako ng mga bagong aralin',
     done: 'Kasama ka na sa listahan', doneText: 'Darating ang una mong email sa araw ng Sabado, kapag may bagong aralin para sa mga grade mo.', look: 'Tingnan ang mga aralin ngayon',
     soon: 'Malapit na itong magbukas', soonText: 'Sa ngayon, nandito sa site ang lahat ng aralin.',
+    agree: ['Nabasa ko ang', 'abiso sa privacy (sa Ingles)', 'at pumapayag akong tumanggap ng mga email na ito.'],
+    pause: 'Ihinto muna ang mga email', pauseText: 'Mananatili ang mga grade mo, at kusang magsisimula ulit ang mga email sa araw na pipiliin mo.', until: 'Magsimula ulit sa', pauseButton: 'Ihinto muna ang mga email', resumeButton: 'Simulan na ulit ngayon',
+    paused: 'Nakahinto muna ang mga email mo', pausedText: 'Magsisimula ulit ang mga ito sa {date}. Para baguhin iyon, buksan ulit ang link sa paghinto na nasa isa sa mga email namin.', resumed: 'Tuloy na ulit ang mga email mo', resumedText: 'Darating ang susunod sa araw ng Sabado, kapag may bagong aralin para sa mga grade mo.',
     script: 'Kailangan ng pahinang ito ang JavaScript para maipadala ang hiling mo.',
-    problems: { grades: 'Pumili ng kahit isang grade.', email: 'I-type ang email address mo, tulad ng ana@example.com.', old: 'Lampas na sa oras ang link na ito. Sagutan ulit ang form at padadalhan ka namin ng bago.', many: 'Marami nang hiling mula sa iyo o sa koneksiyon mo sa internet. Subukan ulit pagkalipas ng isang oras.', locked: 'Masyado nang maraming beses kinumpirma o sinubukan ang email address na ito ngayong araw. Subukan ulit pagkalipas ng susunod na 8 AM, oras sa Pilipinas. Hindi rin gagana ang bagong link bago iyon.', full: 'Maraming magulang ang nag-sign up ngayong araw. Subukan ulit bukas.', offline: 'Kumonekta sa internet, saka subukan ulit.', other: 'Nagkaproblema sa panig namin. Subukan ulit pagkalipas ng ilang minuto.' },
+    problems: { agree: 'I-tick muna ang kahon para pumayag.', day: 'Pumili ng araw mula bukas hanggang anim na buwan mula ngayon.', link: 'Hindi gumagana ang link na ito. Buksan ang nasa pinakabagong lingguhang email namin sa iyo.', grades: 'Pumili ng kahit isang grade.', email: 'I-type ang email address mo, tulad ng ana@example.com.', old: 'Lampas na sa oras ang link na ito. Sagutan ulit ang form at padadalhan ka namin ng bago.', many: 'Marami nang hiling mula sa iyo o sa koneksiyon mo sa internet. Subukan ulit pagkalipas ng isang oras.', locked: 'Masyado nang maraming beses kinumpirma o sinubukan ang email address na ito ngayong araw. Subukan ulit pagkalipas ng susunod na 8 AM, oras sa Pilipinas. Hindi rin gagana ang bagong link bago iyon.', full: 'Maraming magulang ang nag-sign up ngayong araw. Subukan ulit bukas.', changes: 'Masyado nang maraming pagbabago sa mga email ngayong araw. Subukan ulit pagkalipas ng susunod na 8 AM, oras sa Pilipinas.', stopped: 'Itinigil mo ang lahat ng email namin. Para makatanggap ulit, sagutan ang form na ito.', offline: 'Kumonekta sa internet, saka subukan ulit.', other: 'Nagkaproblema sa panig namin. Subukan ulit pagkalipas ng ilang minuto.' },
   },
   ceb: {
     title: 'Mga bag-ong leksyon sa imong email', description: 'Pagdawat og usa ka email sa usa ka semana para sa matag grade nga imong pilion, uban ang mga bag-ong leksyon niini. Libre kini, ug mahimo nimong hunongon bisan kanus-a.',
@@ -53,14 +59,17 @@ const words = say({
     kept: 'Unsay buhaton namo sa imong address', facts: [
       'Tipigan sa Mulat, nga gipadagan sa Exisco, ang imong email address ug ang mga grade nga imong gipili aron ipadala ang mga bag-ong leksyon. Ayaw ihatag ang ngalan o edad sa imong anak.',
       'Ang Resend, usa ka kompanya sa gawas sa Pilipinas, ang nagtipig sa listahan ug nagpadala sa mga email. Gitala niini kon unsang email ang giablihan ug unsang link ang gipislit, aron makita namo kon unsa ang makatabang. Cloudflare ang nagpadagan sa among website.',
-      'Adunay link sa matag email aron usbon ang mga grade o hunongon kini. Kon hunongon nimo ang tanang email, papason namo ang imong address sulod sa 7 ka adlaw. Kon wala na kay gipili nga grade apan apil ka pa sa uban namong listahan sa email, tipigan namo kini hangtod mag-unsubscribe ka sa tanan namong email.',
-    ], privacy: 'Basaha ang pahibalo sa privacy (sa Iningles)',
+      'Adunay mga link sa matag email nga may mga bag-ong leksyon aron ihunong usa kini, usbon ang mga grade o hunongon kini. Kon hunongon nimo ang tanang email, papason namo ang imong address sulod sa 7 ka adlaw. Kon wala na kay gipili nga grade apan apil ka pa sa uban namong listahan sa email, tipigan namo kini hangtod mag-unsubscribe ka sa tanan namong email.',
+    ],
     sent: 'Tan-awa ang imong inbox', sentText: 'Nagpadala mi og email kanimo. Ablihi ang link didto sulod sa 48 ka oras aron kumpirmahon. Kon dili nimo makita, tan-awa ang spam folder.',
     confirm: 'Kumpirmaha ang imong email', confirmText: 'Pislita ang button ug apil ka na sa listahan.', confirmButton: 'Oo, padad-i ko og mga bag-ong leksyon',
     done: 'Apil ka na sa listahan', doneText: 'Moabot ang imong unang email sa adlaw nga Sabado, kon adunay bag-ong leksyon para sa imong mga grade.', look: 'Tan-awa ang mga leksyon karon',
     soon: 'Hapit na kini moabli', soonText: 'Sa pagkakaron, ania sa site ang tanang leksyon.',
+    agree: ['Nabasa nako ang', 'pahibalo sa privacy (sa Iningles)', 'ug mosugot ko nga makadawat niining mga email.'],
+    pause: 'Ihunong usa ang mga email', pauseText: 'Magpabilin ang imong mga grade, ug mosugod ra pag-usab ang mga email sa adlaw nga imong pilion.', until: 'Sugdi pag-usab sa', pauseButton: 'Ihunong usa ang mga email', resumeButton: 'Sugdi na pag-usab karon',
+    paused: 'Gihunong usa ang imong mga email', pausedText: 'Mosugod kini pag-usab sa {date}. Aron usbon kana, ablihi pag-usab ang link sa paghunong nga naa sa usa sa among mga email.', resumed: 'Nagpadayon na ang imong mga email', resumedText: 'Moabot ang sunod sa adlaw nga Sabado, kon adunay bag-ong leksyon para sa imong mga grade.',
     script: 'Kinahanglan og JavaScript kining panid aron mapadala ang imong hangyo.',
-    problems: { grades: 'Pagpili og bisan usa ka grade.', email: 'I-type ang imong email address, sama sa ana@example.com.', old: 'Lapas na sa oras kining link. Tubaga pag-usab ang form ug padad-an ka namo og bag-o.', many: 'Daghan na ang hangyo gikan kanimo o sa imong koneksyon sa internet. Sulayi pag-usab human sa usa ka oras.', locked: 'Sobra na ka daghan ang pagkumpirma o pagsulay niining email address karong adlawa. Sulayi pag-usab human sa sunod nga 8 AM, oras sa Pilipinas. Dili usab mogana ang bag-ong link sa dili pa kana.', full: 'Daghang ginikanan ang nagpalista karong adlawa. Sulayi pag-usab ugma.', offline: 'Pagkonek sa internet, unya sulayi pag-usab.', other: 'Nagkaproblema sa among bahin. Sulayi pag-usab human sa pipila ka minuto.' },
+    problems: { agree: 'I-tick una ang kahon aron mosugot.', day: 'Pagpili og adlaw gikan ugma hangtod sa unom ka bulan gikan karon.', link: 'Dili mogana kining link. Ablihi ang naa sa pinakabag-o namong email kanimo nga may mga bag-ong leksyon.', grades: 'Pagpili og bisan usa ka grade.', email: 'I-type ang imong email address, sama sa ana@example.com.', old: 'Lapas na sa oras kining link. Tubaga pag-usab ang form ug padad-an ka namo og bag-o.', many: 'Daghan na ang hangyo gikan kanimo o sa imong koneksyon sa internet. Sulayi pag-usab human sa usa ka oras.', locked: 'Sobra na ka daghan ang pagkumpirma o pagsulay niining email address karong adlawa. Sulayi pag-usab human sa sunod nga 8 AM, oras sa Pilipinas. Dili usab mogana ang bag-ong link sa dili pa kana.', full: 'Daghang ginikanan ang nagpalista karong adlawa. Sulayi pag-usab ugma.', changes: 'Sobra na ka daghan ang mga kausaban sa mga email karong adlawa. Sulayi pag-usab human sa sunod nga 8 AM, oras sa Pilipinas.', stopped: 'Gihunong nimo ang tanan namong email. Aron makadawat pag-usab, tubaga kining form.', offline: 'Pagkonek sa internet, unya sulayi pag-usab.', other: 'Nagkaproblema sa among bahin. Sulayi pag-usab human sa pipila ka minuto.' },
   },
 });
 ---
@@ -95,12 +104,15 @@ const words = say({
             <input class="input mt-2" id="new-lessons-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="new-lessons-adults" />
             <p class="field-hint mt-2" id="new-lessons-adults">{words.adults}</p>
           </div>
+          <label class="agree">
+            <input class="check" type="checkbox" name="agree" />
+            <span>{words.agree[0]} <a class="link" href="/privacy/" target="_blank">{words.agree[1]}</a> {words.agree[2]}</span>
+          </label>
           <p class="field-error" data-problem role="alert" hidden></p>
           <div><button class="btn" type="submit" disabled>{words.button}</button></div>
           <div class="border-t border-rule pt-6">
             <h2 class="text-sub font-semibold">{words.kept}</h2>
             <ul class="mt-3 list-disc space-y-2 pl-6 text-small">{words.facts.map((fact) => <li>{fact}</li>)}</ul>
-            <p class="mt-3 text-small"><a class="link" href="/privacy/">{words.privacy}</a></p>
           </div>
         </form>
         <section data-part="sent" hidden>
@@ -113,6 +125,27 @@ const words = say({
           <p class="field-error mt-4" data-problem role="alert" hidden></p>
           <button class="btn mt-6" type="submit"><Icon name="check" />{words.confirmButton}</button>
         </form>
+        <form data-part="pause" hidden novalidate>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.pause}</h2>
+          <p class="mt-3 text-body">{words.pauseText}</p>
+          <div class="mt-6 max-w-md">
+            <label class="field-label" for="pause-until">{words.until}</label>
+            <input class="input mt-2" id="pause-until" name="until" type="date" />
+          </div>
+          <p class="field-error mt-4" data-problem role="alert" hidden></p>
+          <div class="pause-buttons">
+            <button class="btn" type="submit">{words.pauseButton}</button>
+            <button class="btn btn-ghost" type="submit" value="resume">{words.resumeButton}</button>
+          </div>
+        </form>
+        <section data-part="paused" hidden>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.paused}</h2>
+          <p class="mt-3 text-body" data-words={words.pausedText}></p>
+        </section>
+        <section data-part="resumed" hidden>
+          <h2 class="text-section font-semibold" tabindex="-1">{words.resumed}</h2>
+          <p class="mt-3 text-body">{words.resumedText}</p>
+        </section>
         <section data-part="done" hidden>
           <h2 class="text-section font-semibold" tabindex="-1">{words.done}</h2>
           <p class="mt-3 text-body">{words.doneText}</p>
@@ -131,6 +164,10 @@ const words = say({
   .grade-pick:has(:checked) { border-color: var(--color-leaf); background: var(--color-leaf-tint); }
   .grade-pick:has(:focus-visible) { outline: 3px solid var(--color-beam-dark); outline-offset: 2px; }
   .grade-pick :focus-visible { outline: none; }
+  /* A heading gets the focus only so that screen readers read it, and needs no frame. */
+  h2[tabindex]:focus { outline: none; }
+  .agree { display: flex; gap: 0.75rem; max-width: 34rem; color: var(--color-ink); cursor: pointer; }
+  .pause-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 </style>
 <script>
   import { start } from '../newsletter/page';

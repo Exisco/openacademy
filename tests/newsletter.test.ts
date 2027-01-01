@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { dateIn, isPauseEnd, longestPause } from '../src/newsletter/pause';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { openWish, sealWish } from '../src/api/new-lessons';
 import { siteLanguages } from '../src/curriculum/levels';
@@ -52,8 +53,9 @@ describe('the weekly email', () => {
     const { html, text } = send([{ ...lesson(1), title: '<b>{{{contact.email}}}</b>', about: 'A & B' }]);
     expect(html).toContain('&#60;b&#62;contact.email&#60;/b&#62;');
     expect(html).toContain('A &#38; B');
-    expect(html.match(/\{\{\{/g)).toHaveLength(1);
-    expect(text.match(/\{\{\{/g)).toHaveLength(1);
+    // Only the two links that Resend fills in.
+    expect(html.match(/\{\{\{/g)).toHaveLength(2);
+    expect(text.match(/\{\{\{/g)).toHaveLength(2);
   });
   it('shows a description without its Markdown marks', () => {
     const { html, text } = send([{ ...lesson(1), about: 'The short **a** sound, as in _cat_.' }]);
@@ -90,45 +92,61 @@ describe('the link that confirms an address', () => {
 });
 
 /** A small copy of what we use of Resend. */
-function fakeResend(people: Record<string, { unsubscribed: boolean; topics: string[]; segments: string[] }> = {}, ignoresFilter = false) {
-  const named: Record<string, { id: string; name: string; description?: string; default_subscription?: string }[]> = { segments: [], topics: [] };
+function fakeResend(people: Record<string, { unsubscribed: boolean; topics: string[]; segments: string[]; properties?: Record<string, string | null> }> = {}, ignoresFilter = false) {
+  const named: Record<string, { id: string; name: string; key?: string; description?: string; default_subscription?: string }[]> = { segments: [], topics: [], 'contact-properties': [] };
   const calls: string[] = [];
+  const shown = (properties: Record<string, string | null> = {}) => Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== null).map(([key, value]) => [key, { type: 'string', value }]));
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
-    const [kind, who, what, which] = new URL(url).pathname.slice(1).split('/').map(decodeURIComponent);
+    let [kind, who, what, which] = new URL(url).pathname.slice(1).split('/').map(decodeURIComponent);
     const sent = body && JSON.parse(body);
     calls.push(`${method} ${kind}`);
     const optedIn = (topics: { id: string; subscription: string }[]) => topics.filter((t) => t.subscription === 'opt_in').map((t) => t.id);
     if (kind in named && !what) {
-      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name, description: sent.description }), Response.json({});
+      if (method === 'POST') return named[kind].push({ id: `${kind}-${sent.name}`, name: sent.name ?? sent.key, key: sent.key, description: sent.description }), Response.json({});
       return Response.json({ data: named[kind], has_more: false });
     }
-    if (method === 'POST' && !who) people[sent.email] = { unsubscribed: sent.unsubscribed, topics: optedIn(sent.topics), segments: sent.segments.map(({ id }: { id: string }) => id) };
+    if (method === 'POST' && !who) people[sent.email] = { unsubscribed: sent.unsubscribed, topics: optedIn(sent.topics), segments: sent.segments.map(({ id }: { id: string }) => id) }, who = sent.email;
     else if (method === 'GET' && kind === 'contacts' && !who) {
       const [after, segment] = ['after', 'segment_id'].map((name) => new URL(url).searchParams.get(name));
       const all = Object.entries(people).filter(([, { segments }]) => !segment || ignoresFilter || segments.includes(segment)).map(([email, { unsubscribed }]) => ({ id: email, email, unsubscribed }));
       const from = after ? all.findIndex(({ id }) => id === after) + 1 : 0;
       return Response.json({ data: all.slice(from, from + 2), has_more: all.length > from + 2 });
     } else if (!people[who]) return new Response(`no contact ${who}`, { status: 404 });
+    else if (method === 'DELETE' && what === 'segments' && !people[who].segments.includes(which)) return new Response('not in this segment', { status: 404 });
+    else if (method === 'DELETE' && what === 'segments') people[who].segments = people[who].segments.filter((id) => id !== which);
     else if (method === 'DELETE') delete people[who];
     else if (what === 'topics') {
       if (method === 'GET') return Response.json({ data: [{ id: 'topics-Other', subscription: 'opt_out' }, ...people[who].topics.map((id) => ({ id, subscription: 'opt_in' }))], has_more: false });
       people[who].topics = [...people[who].topics.filter((id) => !sent.some((topic: { id: string }) => topic.id === id)), ...optedIn(sent)];
     } else if (what === 'segments') {
       if (method === 'GET') return Response.json({ data: people[who].segments.map((id) => ({ id })), has_more: false });
-      people[who].segments.push(which);
-    } else if (method === 'PATCH') Object.assign(people[who], sent);
-    else return Response.json({ id: who, email: who, unsubscribed: people[who].unsubscribed });
-    return Response.json({});
+      if (!people[who].segments.includes(which)) people[who].segments.push(which);
+    } else if (method === 'PATCH') Object.assign(people[who], sent, sent.properties && { properties: { ...people[who].properties, ...sent.properties } });
+    else return Response.json({ id: who, email: who, unsubscribed: people[who].unsubscribed, properties: shown(people[who].properties) });
+    return Response.json({ id: who });
   });
   return { people, named, calls };
+}
+/** Each wait is over at once. Returns how long they would have been, in milliseconds. */
+function skipWaits() {
+  const waits: number[] = [];
+  vi.stubGlobal('setTimeout', (done: () => void, time: number) => (waits.push(time), queueMicrotask(done)));
+  return waits;
 }
 afterEach(() => vi.unstubAllGlobals());
 
 describe('the list in Resend', () => {
   it('is set up once', async () => {
     const { named } = fakeResend();
-    expect(await resend('key').setUp()).toEqual(['Parents', ...grades.map(({ name }) => name)]);
+    expect(await resend('key').setUp()).toEqual(['Parents', ...grades.map(({ name }) => name), 'pause_link', 'paused_until', 'Paused parents']);
     expect(await resend('key').setUp()).toEqual([]);
+    expect(named.topics).toHaveLength(grades.length);
+  });
+  it('gives each grade its topic even if there is no room for the segment of a pause', async () => {
+    const { named } = fakeResend();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (String(options.body).includes('Paused parents') ? new Response(null, { status: 403 }) : answer(url, options)));
+    await expect(resend('key').setUp()).rejects.toThrow('403');
     expect(named.topics).toHaveLength(grades.length);
   });
   it('adds a new parent, and gives one who is there the new grade too', async () => {
@@ -137,7 +155,7 @@ describe('the list in Resend', () => {
     await resend('key').setUp();
     await resend('key').subscribe('ana@example.com', ['grade-2']);
     await resend('key').subscribe('ben@example.com', ['kinder', 'grade-6']);
-    expect(people).toEqual({
+    expect(people).toMatchObject({
       'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1', 'topics-Grade 2'], segments },
       'ben@example.com': { unsubscribed: false, topics: ['topics-Kinder', 'topics-Grade 6'], segments },
     });
@@ -150,10 +168,13 @@ describe('the list in Resend', () => {
     expect(people['ana@example.com']).toMatchObject({ unsubscribed: false, topics: ['topics-Grade 2'] });
   });
   it('puts an address that Resend already has among the parents', async () => {
-    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: [] } });
+    const { people, calls } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: [] } });
     await resend('key').setUp();
+    calls.length = 0;
     await resend('key').subscribe('ana@example.com', ['grade-2']);
     expect(people['ana@example.com'].segments).toEqual(['segments-Parents']);
+    // Resend takes only a few requests a second, so it asks for these once.
+    expect(calls.filter((call) => call === 'GET segments' || call === 'GET topics')).toHaveLength(2);
   });
   it('forgets everyone who stopped or has no grade left, on every page of the list', async () => {
     const { people } = fakeResend(Object.fromEntries([true, false, true, false, true].map((unsubscribed, n) => [`${n}@example.com`, { unsubscribed, topics: n === 3 ? [] : ['topics-Grade 1'], segments: ['segments-Parents'] }])));
@@ -283,6 +304,497 @@ describe('the list in Resend', () => {
     await resend('key').forgetUnsubscribed();
     expect(people['eva@example.com']).toEqual({ unsubscribed: false, topics: ['topics-Renamed'], segments: ['segments-Parents'] });
   });
+  const paused = 'segments-Paused parents';
+  const parents = 'segments-Parents';
+  const link = `ana@example.com.${'a'.repeat(32)}`;
+  const pausedAna = (until?: string) => ({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [paused], properties: { pause_link: link, ...(until && { paused_until: until }) } });
+  it('gives each parent a link of their own, and keeps it', async () => {
+    const { people } = fakeResend();
+    await resend('key').setUp();
+    for (const email of ['ana@example.com', 'ben@example.com', 'ana@example.com']) await resend('key').subscribe(email, ['grade-1']);
+    const [ana, ben] = Object.values(people).map(({ properties }) => properties!.pause_link!);
+    expect(ana).toMatch(/\.[0-9a-f]{32}$/);
+    expect(ben.slice(-32)).not.toBe(ana.slice(-32));
+    await resend('key').subscribe('ana@example.com', ['grade-2']);
+    expect(people['ana@example.com'].properties!.pause_link).toBe(ana);
+  });
+  it('signs a parent up even if they get no link', async () => {
+    const { people } = fakeResend();
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (options.method === 'PATCH' ? new Response(null, { status: 422 }) : answer(url, options)));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await resend('key').subscribe('ana@example.com', ['grade-1']);
+    log.mockRestore();
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: [parents] });
+  });
+  it('gives a link later to each parent who has none, and to nobody else', async () => {
+    const without = (segment: string) => ({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [segment] });
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] }, 'ben@example.com': without(parents), 'eva@example.com': { ...without(parents), properties: { pause_link: 'none' } }, 'zoe@example.com': without('segments-Other') }, true);
+    await resend('key').setUp();
+    expect(await resend('key').checkParents('2027-02-06')).toBe(0);
+    expect(people['ana@example.com'].properties!.pause_link).toBe(link);
+    for (const email of ['ben@example.com', 'eva@example.com']) expect(people[email].properties!.pause_link).toMatch(/^\w+@example\.com\.[0-9a-f]{32}$/);
+    expect(people['zoe@example.com'].properties).toBeUndefined();
+  });
+  it('moves a paused parent off the list, and back on the day they chose', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents, 'segments-Other'] } });
+    await resend('key').setUp();
+    await resend('key').pause('ana@example.com', '2027-02-06', '2027-01-30');
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: ['segments-Other', paused], properties: { paused_until: '2027-02-06' } });
+    expect(await resend('key').endPauses('2027-02-05')).toEqual({ resumed: 0, failed: 0 });
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1'], segments: ['segments-Other', parents], properties: { pause_link: link } });
+  });
+  it('ends a pause without a date, and only real pauses', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna(), 'eva@example.com': { unsubscribed: false, topics: [], segments: ['segments-Other'] } }, true);
+    await resend('key').setUp();
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['eva@example.com'].segments).toEqual(['segments-Other']);
+  });
+  it('goes on with the others when one pause cannot end', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna(), 'ben@example.com': pausedAna() });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('ana') ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 1 });
+    expect(people['ben@example.com'].segments).toEqual([parents]);
+  });
+  it('tries once more a few seconds after a pause could not end, because the emails go out next', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('ana') && !waits.includes(5000) ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it.each([['segments', /\.com\/segments\?/], ['paused parents', /segment_id=/]])('tries once more a few seconds after it could not list the %s', async (_, address) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (address.test(url) && !waits.includes(5000) ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('stops the emails of a paused parent who is still on the list, because an earlier move broke off', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
+  // The daily run asks for the parent's lists, then for the date and the lists until both agree, and moves them in two steps.
+  it.each([1, 2, 3, 4, 5, 6, 7])('keeps a new pause that comes before request %i of the daily run about that parent', async (turn) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (url.includes('ana') && ++asked === turn) await resend('key').pause('ana@example.com', '2027-03-06', '2027-01-30');
+      return answer(url, options);
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
+  it.each([1, 2, 3, 4, 5, 6])('keeps the last choice of a parent who starts the emails and pauses them again before request %i', async (turn) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    let choosing = false;
+    const choose = async (choice: () => Promise<void>) => {
+      choosing = true;
+      await choice();
+      choosing = false;
+    };
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      // Counts only what the daily run asks.
+      const now = url.includes('ana') && !choosing ? ++asked : 0;
+      if (now === turn) await choose(() => resend('key').resume('ana@example.com'));
+      if (now === turn + 1) await choose(() => resend('key').pause('ana@example.com', '2027-04-03', '2027-01-30'));
+      return answer(url, options);
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 0 });
+    expect(asked).toBeGreaterThan(turn);
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-04-03' } });
+  });
+  // Without the repair they would stay on the wrong list, with nobody to notice: they aren't among the paused any more.
+  it.each([1, 9])('repairs or reports a parent whose move broke off %i times after a new pause', async (times) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    let failures = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && url.includes('ana') && failures < times) return failures++, new Response(null, { status: 500 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].properties!.paused_until = '2027-03-06';
+      return given;
+    });
+    const count = await resend('key').endPauses('2027-02-06');
+    if (times > 1) return expect(count).toEqual({ resumed: 0, failed: 1 });
+    expect(count).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
+  it('stops the emails right before they go out for a parent whose pause broke off halfway', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-02-07'), segments: [parents] }, 'ben@example.com': { ...pausedAna('2027-02-06'), segments: [parents] }, 'eva@example.com': { ...pausedAna('2027-02-07'), segments: ['segments-Other'] } }, true);
+    await resend('key').setUp();
+    expect(await resend('key').checkParents('2027-02-06')).toBe(0);
+    expect(Object.values(people).map(({ segments }) => segments)).toEqual([[paused], [parents], ['segments-Other']]);
+  });
+  it.each([['segments', /\.com\/segments\?/], ['parents', /segment_id=/], ['parent', /ana/]])('tries once more a few seconds after it could not ask for the %s, because the emails go out next', async (_, address) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents] } });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (address.test(url) && !waits.includes(5000) ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').checkParents('2027-02-06')).toBe(0);
+    expect(people['ana@example.com'].segments).toEqual([paused]);
+  });
+  it.each([1, 2, 3, 4, 5, 6])('keeps the emails of a parent who starts them again before request %i of the daily run about them', async (turn) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (url.includes('ana') && ++asked === turn) await resend('key').resume('ana@example.com');
+      return answer(url, options);
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 0 });
+    expect(asked).toBeGreaterThanOrEqual(turn);
+    expect(people['ana@example.com']).toMatchObject({ segments: [parents], properties: { paused_until: null } });
+  });
+  // It saves the date, asks for the date and the lists, takes the parent off one, and asks for both again.
+  it.each([1, 2, 3, 4, 5, 6])('pauses the emails when the daily run comes before request %i for that', async (turn) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-02-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (url.includes('ana') && ++asked === turn) await resend('key').endPauses('2027-02-06');
+      return answer(url, options);
+    });
+    await resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06');
+    expect(asked).toBeGreaterThanOrEqual(turn);
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
+  it('pauses the emails even if Resend shows the old lists for a moment', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (options.method === 'GET' && /ana.*\/segments/.test(url) && ++looks <= 4 ? Response.json({ data: [{ id: parents }], has_more: false }) : answer(url, options)));
+    await resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06');
+    expect(people['ana@example.com'].segments).toEqual([paused]);
+  });
+  it.each([
+    ['pauses', undefined, parents, paused, () => resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')],
+    ['starts', '2099-03-06', paused, parents, () => resend('key').resume('ana@example.com')],
+  ])('%s the emails even if Resend shows the old date for a moment, and reports it if that goes on', async (_, old, from, to, change) => {
+    for (const times of [3, Infinity]) {
+      const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(old), segments: [from] } });
+      await resend('key').setUp();
+      skipWaits();
+      const answer = fetch;
+      let saved = false;
+      let looks = 0;
+      vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+        if (options.method === 'PATCH') saved = true;
+        if (saved && options.method === 'GET' && /ana[^/]*$/.test(url) && ++looks <= times) return Response.json({ id: 'ana@example.com', unsubscribed: false, properties: old ? { paused_until: { value: old } } : {} });
+        return answer(url, options);
+      });
+      if (times === 3) await change();
+      else await expect(change()).rejects.toThrow('new date');
+      expect(people['ana@example.com'].segments).toEqual([times === 3 ? to : from]);
+    }
+  });
+  it.each([3, Infinity])('signs up a parent who had stopped even if Resend shows the old lists %s times and refuses to add them twice', async (times) => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: [] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (/ana.*\/segments/.test(url)) {
+        if (options.method === 'GET' && ++looks <= times) return Response.json({ data: [], has_more: false });
+        if (options.method === 'POST' && people['ana@example.com'].segments.includes(parents)) return new Response(null, { status: 409 });
+      }
+      return answer(url, options);
+    });
+    await resend('key').subscribe('ana@example.com', ['grade-1']);
+    expect(people['ana@example.com']).toMatchObject({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [parents] });
+  });
+  it('tries again and then reports a paused parent whom Resend keeps showing among the parents before the emails go out', async () => {
+    fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents] } });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (options.method === 'GET' && /ana.*\/segments/.test(url) ? Response.json({ data: [{ id: parents }], has_more: false }) : answer(url, options)));
+    expect(await resend('key').checkParents('2027-02-06')).toBe(1);
+    expect(waits).toContain(5000);
+  });
+  it.each([403, 409, 422])('leaves a parent on the other list if Resend answers %i to adding them once more', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status });
+      const given = await answer(url, options);
+      // At this moment the parent pauses the emails again and starts them, which breaks off while they are still among the paused.
+      if (options.method === 'DELETE' && !moved) moved = true, people['ana@example.com'].segments = [paused];
+      return given;
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 1 });
+    expect(people['ana@example.com'].segments).toEqual([paused]);
+  });
+  it.each([409, 422, 429])('reports a pause that somebody else undid if Resend answers %i to adding the parent once more', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE' && !moved) moved = true, people['ana@example.com'].segments = [parents];
+      return given;
+    });
+    await expect(resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')).rejects.toThrow(`keep changing: Resend answered ${status}`);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('reports a pause if Resend answers 500 to putting the parent back on the list that we took them off', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    let refused = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (refused && options.method === 'GET' && /ana.*\/segments/.test(url)) return Response.json({ data: [{ id: paused }], has_more: false });
+      const given = await answer(url, options);
+      // At this moment the parent starts the emails again, and pauses them once more after the 500, which did add them.
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].properties!.paused_until = null;
+      if (options.method !== 'POST' || !moved) return given;
+      refused = true;
+      people['ana@example.com'].properties!.paused_until = '2027-03-06';
+      return new Response(null, { status: 500 });
+    });
+    await expect(resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')).rejects.toThrow('500');
+  });
+  it.each([403, 429])('reports a parent who ends up on neither list if Resend answers %i to adding them once more', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    let refused = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return refused++, new Response(null, { status });
+      const given = await answer(url, options);
+      // At this moment a pause takes them off the other list.
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].segments = [];
+      return options.method === 'POST' ? new Response(null, { status: 500 }) : given;
+    });
+    await expect(resend('key').resume('ana@example.com')).rejects.toThrow(`keep changing: Resend answered ${status}`);
+    // Only `ask` repeats it, when Resend is busy.
+    expect(refused).toBe(status === 429 ? 5 : 1);
+  });
+  it('finishes the sign-up of a parent who had stopped if Resend shows the old lists for a moment and answers 422 to adding them twice', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: [] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (/ana.*\/segments/.test(url)) {
+        if (options.method === 'GET' && ++looks <= 5) return Response.json({ data: [], has_more: false });
+        if (options.method === 'POST' && people['ana@example.com'].segments.includes(parents)) return new Response(null, { status: 422 });
+      }
+      return answer(url, options);
+    });
+    await resend('key').subscribe('ana@example.com', ['grade-1']);
+    expect(people['ana@example.com']).toMatchObject({ unsubscribed: false, segments: [parents] });
+  });
+  it.each([['still among the paused', false], ['on neither list', true]])('reports a parent who is %s if Resend does not find the list any more, after it found it once: %s', async (_, once) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = !once;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status: 404 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].segments = [];
+      return given;
+    });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const count = await resend('key').endPauses('2027-02-06');
+    const logged = [...log.mock.calls];
+    log.mockRestore();
+    expect(count).toMatchObject({ failed: 1 });
+    expect(logged).toEqual([['A parent can\'t be put on a list: Resend answered 404 to POST contacts']]);
+    expect(people['ana@example.com'].segments).toEqual(once ? [] : [paused]);
+  });
+  it('adds a parent again whom somebody else took off the list, if Resend refused that only before it showed them there', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    const shown: Record<number, string[]> = { 2: [paused], 3: [paused], 4: [parents, paused] };
+    let [looks, adds, removals] = [0, 0, 0];
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'GET' && /ana.*\/segments/.test(url) && shown[++looks]) return Response.json({ data: shown[looks].map((id) => ({ id })), has_more: false });
+      if (options.method === 'POST' && ++adds === 2) return new Response(null, { status: 403 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE' && ++removals === 2) people['ana@example.com'].segments = [];
+      return given;
+    });
+    await resend('key').resume('ana@example.com');
+    expect(adds).toBe(3);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  // Seven looks last through the fifth turn.
+  it.each([[409, 2], [500, 2], [409, 7]])('starts the emails again if Resend adds the parent but answers %i, and then shows the old lists %i times', async (status, times) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && options.method === 'GET' && /ana.*\/segments/.test(url) && ++looks <= times) return Response.json({ data: [{ id: paused }], has_more: false });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true;
+      return options.method === 'POST' ? new Response(null, { status: moved ? 409 : status }) : given;
+    });
+    await resend('key').resume('ana@example.com');
+    expect(looks).toBeGreaterThan(times);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('waits a moment before it reports that Resend refused to add a parent to a list', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'GET' && /ana.*\/segments/.test(url) && !waits.includes(1000)) return Response.json({ data: [{ id: paused }], has_more: false });
+      const given = await answer(url, options);
+      return options.method === 'POST' ? new Response(null, { status: 409 }) : given;
+    });
+    await resend('key').resume('ana@example.com');
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('does not count a parent who starts the emails again during the daily run', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (url.includes('ana') && ++asked === 2) await resend('key').resume('ana@example.com');
+      return answer(url, options);
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('counts a parent whose move was done when the first try broke off', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && url.includes('ana') && !waits.includes(5000)) return new Response(null, { status: 500 });
+      if (options.method === 'DELETE') moved = true;
+      return answer(url, options);
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it.each([['goes on', true], ['reports it', false]])('%s when Resend refuses to add a parent to a list, and they are on it: %s', async (_, added) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method !== 'POST') return answer(url, options);
+      if (added) await answer(url, options);
+      return new Response(null, { status: 409 });
+    });
+    const resumed = resend('key').resume('ana@example.com');
+    if (added) await resumed;
+    else await expect(resumed).rejects.toThrow('409');
+    expect(people['ana@example.com'].segments).toEqual([added ? parents : paused]);
+  });
+  // It asks for the date, takes it away, asks for the date and the lists, takes the parent off one, and asks for both again.
+  it.each([1, 2, 3, 4, 5, 6, 7])('starts the emails again when the daily run comes before request %i for that', async (turn) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    const answer = fetch;
+    let asked = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (url.includes('ana') && ++asked === turn) await resend('key').endPauses('2027-02-06');
+      return answer(url, options);
+    });
+    await resend('key').resume('ana@example.com');
+    expect(asked).toBeGreaterThanOrEqual(turn);
+    expect(people['ana@example.com']).toMatchObject({ segments: [parents], properties: { paused_until: null } });
+  });
+  it.each([
+    ['ends the pauses', [parents, paused], () => resend('key').endPauses('2027-02-06'), { resumed: 1, failed: 0 }],
+    ['checks the parents', [parents], () => resend('key').checkParents('2027-02-06'), 0],
+  ])('finds a parent who is on neither list again when the daily run breaks off there while it %s', async (_, segments, run, result) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments } });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && url.includes('ana') && !waits.includes(5000)) return new Response(null, { status: 500 });
+      const given = await answer(url, options);
+      // They started the emails again at the same moment.
+      if (options.method === 'DELETE' && !moved) moved = true, Object.assign(people['ana@example.com'], { segments: [], properties: { pause_link: link, paused_until: null } });
+      return given;
+    });
+    expect(await run()).toEqual(result);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it.each([['paused', paused], ['on the list with an old date', parents]])('ends the pause of a parent who signs up again while %s', async (_, segment) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-02-06'), segments: [segment] } });
+    await resend('key').setUp();
+    await resend('key').subscribe('ana@example.com', ['grade-2']);
+    expect(people['ana@example.com']).toMatchObject({ topics: ['topics-Grade 1', 'topics-Grade 2'], segments: [parents], properties: { paused_until: null } });
+  });
+  it('starts the emails again without a date, even if Resend does not know that property', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (String(options.body).includes('paused_until') ? new Response(null, { status: 422 }) : answer(url, options)));
+    await resend('key').resume('ana@example.com');
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('forgets a paused parent who stops or has no grade left, and keeps the others', async () => {
+    const { people } = fakeResend({
+      'ana@example.com': { ...pausedAna('2027-02-06'), unsubscribed: true, topics: [] }, 'ben@example.com': { ...pausedAna('2027-02-06'), topics: [] },
+      'eva@example.com': pausedAna('2027-02-06'), 'zoe@example.com': { ...pausedAna(), topics: [], segments: [parents, paused] },
+    });
+    await resend('key').setUp();
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 3, unclear: 0 });
+    expect(Object.keys(people)).toEqual(['eva@example.com']);
+  });
+  it('still sends and forgets before the owner has run the setup for pauses', async () => {
+    const { people, named } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1'], segments: [parents] } });
+    await resend('key').setUp();
+    named.segments = named.segments.filter(({ name }) => name === 'Parents');
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, unclear: 0 });
+    await expect(resend('key').pause('ana@example.com', '2027-02-06')).rejects.toThrow('npm run newsletter -- setup');
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
   it('waits and asks again when Resend is busy, but not for long', async () => {
     const answers = [new Response(null, { status: 429, headers: { 'retry-after': '0.01' } }), Response.json({ id: 'x' }), new Response(null, { status: 429, headers: { 'retry-after': '3600' } })];
     vi.stubGlobal('fetch', async () => answers.shift());
@@ -293,6 +805,14 @@ describe('the list in Resend', () => {
     fakeResend();
     await expect(resend('key').ask('GET', 'contacts/ana%40example.com')).rejects.toThrow(/^Resend answered 404 to GET contacts$/);
   });
+});
+
+it('takes a day from tomorrow to half a year ahead, by the date in the Philippines', () => {
+  // 1 January, 5 PM in London and already 2 January in Manila.
+  const now = Date.UTC(2027, 0, 1, 17);
+  expect(dateIn(0, now)).toBe('2027-01-02');
+  expect(['2027-01-02', '2027-01-03', dateIn(longestPause, now), dateIn(longestPause + 1, now)].map((date) => isPauseEnd(date, now))).toEqual([false, true, true, false]);
+  for (const date of ['2027-02-30', '2027-2-3', '', null, 20270203]) expect(isPauseEnd(date, now)).toBe(false);
 });
 
 it('keeps one name for each grade and week', () => expect(broadcastName('kinder', '2027-01-09')).toBe('kinder 2027-01-09'));

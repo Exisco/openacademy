@@ -1,10 +1,9 @@
 ---
 /**
- * Draft privacy notice. Keep it true to the teacher forms (src/teachers/) and what the database holds.
+ * The privacy notice. Keep it true to the teacher forms (src/teachers/) and what the database holds.
  * What the Cloudflare version must do to keep these promises is under "Privacy" in docs/CLOUDFLARE-MIGRATION.md.
  */
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import PrivacyRecord from '../components/PrivacyRecord.astro';
 import { dataContact, lessonEmailsOpen } from '../config/contact';
 import { site } from '../config/site';
@@ -71,9 +70,9 @@ const records: { title: string; kept: string[]; why: string; howLong: string; wh
 /** Shown to parents from the day the emails open. It must stay true to src/api/new-lessons.ts and src/newsletter/. */
 const parentEmails = {
   title: 'When you ask for new lessons by email',
-  kept: ['Your email address', 'The grades you chose, and when you confirmed', 'Which of our emails were delivered and opened, and which links in them were tapped'],
+  kept: ['Your email address', 'The grades you chose, and when you confirmed', 'If you pause the emails, the day they start again', 'A random code, so that only the link in your own emails can pause them', 'Which of our emails were delivered and opened, and which links in them were tapped'],
   why: 'To send you new lessons once a week, and to see which emails help.',
-  howLong: 'Until you stop all the emails, with the link in each of them. We then delete your address from the list within 7 days. If you choose no grade any more but are on another email list of ours, we keep your address until you unsubscribe from all our emails. If you never open the link that confirms your request, you are never on the list.',
+  howLong: 'Until you stop all the emails, with the link in each of them, also while they are paused. We then delete your address from the list within 7 days. If you choose no grade any more but are on another email list of ours, we keep your address until you unsubscribe from all our emails. If you never open the link that confirms your request, you are never on the list.',
   who: 'The few people who run Mulat. Resend, the company that keeps the list and delivers the emails, sees all of it, and keeps its record of each email it delivers for about 30 days.',
 };
 
@@ -91,10 +90,7 @@ const rights = [
     <p class="masthead-lede">What {site.name} keeps about teachers who join us{lessonEmailsOpen && ' and parents who ask for our emails'}, why, for how long, and who can see it. We keep nothing that says who the children who learn here are.</p>
   </div></div>
   <div class="container-narrow py-10 md:py-12">
-    <div class="notice notice-warning mt-8 max-w-(--container-prose)" role="note">
-      <Icon name="alert" />
-      <p><strong>This is a draft, written on 23 December 2026 and changed on 31 December 2026.</strong> A lawyer hasn't checked it yet. Teacher accounts aren't open, so we hold no teacher's details today. This is what we plan to do when they open.</p>
-    </div>
+    <p class="max-w-(--container-prose) text-body"><strong>Last changed on 1 January 2027.</strong> Teacher accounts aren't open yet, so we hold no teacher's details today. The part about teachers says what we'll do when they open.</p>
 
     <div class="prose-oa mt-10">
       <h2 class="text-section font-semibold">If you read lessons or take exams</h2>
@@ -109,7 +105,7 @@ const rights = [
         <h2 class="mt-12 text-section font-semibold">If you are a parent and ask for our emails</h2>
         <p class="mt-3 max-w-[60ch] text-body">The emails are for adults. We don't ask for your child's name or age, and we don't connect your address to any lesson or exam done on this site.</p>
         <PrivacyRecord {...parentEmails} />
-        <p class="mt-6 max-w-(--container-prose) text-body">You agree to this when you confirm your address, and you can change your mind at any time. To count what is opened and tapped, each email has a small picture that loads from Resend, and its links pass through Resend first. To stop floods of requests, we keep a scrambled form of your internet connection's address, and of the email address typed in, for up to two days.</p>
+        <p class="mt-6 max-w-(--container-prose) text-body">You agree to this when you tick the box on the form and confirm your address, and you can change your mind at any time. To count what is opened and tapped, each email has a small picture that loads from Resend, and its links pass through Resend first. To stop floods of requests, we keep a scrambled form of your internet connection's address, and of the email address typed in, for up to two days. When you use the link to pause, we do the same with your connection's address and your number on the list.</p>
       </Fragment>
     )}
 

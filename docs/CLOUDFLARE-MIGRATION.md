@@ -147,7 +147,7 @@ Also add these controls:
 
 ### What the privacy notice promises
 
-`src/pages/privacy.astro` is a draft notice for teachers. Phase 3 must make these true before teacher accounts open:
+`src/pages/privacy.astro` is the live notice for teachers and parents. A lawyer still has to check it. Phase 3 must make these true before teacher accounts open:
 
 - Delete a request after 90 days without an answer. Approving or declining deletes it, as today. (Done.)
 - Delete an invitation 30 days after it is used or expires. (Done.)

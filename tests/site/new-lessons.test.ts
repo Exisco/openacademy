@@ -7,8 +7,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vite
 import { getPlatformProxy } from 'wrangler';
 import { newLessons } from '../../src/api/new-lessons';
 import { formRowsADay, signUpRowsADay } from '../../src/api/limits';
-import worker, { type Env } from '../../src/api/worker';
-import { lessonEmailsOpen } from '../../src/config/contact';
+import type { Env } from '../../src/api/worker';
+import { dateIn } from '../../src/newsletter/pause';
 import { grades } from '../../src/newsletter/resend';
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -30,25 +30,31 @@ interface Sent { method: string; path: string; body: Record<string, unknown> }
 let sent: Sent[];
 let resendAnswers: (path: string, method: string) => Response;
 beforeEach(async () => {
+  // The clock stands still, because the limits start again with each new hour and day, also in the middle of a test.
+  const started = Date.now();
+  vi.spyOn(Date, 'now').mockReturnValue(started);
   await database.env.DB.exec('DELETE FROM tries');
   sent = [];
   const list = (names: string[]) => Response.json({ data: names.map((name) => ({ id: `id of ${name}`, name })), has_more: false });
   resendAnswers = (path, method) => {
     if (path === 'segments') return list(['Parents']);
     if (path === 'topics') return list(grades.map(({ name }) => name));
-    return path.startsWith('contacts/') && method === 'GET' ? new Response('no such contact: ana@example.com', { status: 404 }) : Response.json({});
+    return path.startsWith('contacts/') && method === 'GET' ? new Response('no such contact: ana@example.com', { status: 404 }) : Response.json({ id: 'ana-id' });
   };
   vi.stubGlobal('fetch', async (url: string, { method, body }: { method: string; body?: string }) => {
     const path = new URL(url).pathname.slice(1);
-    if (method !== 'GET') sent.push({ method, path, body: JSON.parse(body!) });
+    if (method !== 'GET') sent.push({ method, path, body: body && JSON.parse(body) });
     return resendAnswers(path, method);
   });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 const site = 'https://example.org';
 const post = (things: string, body: unknown, { headers = {}, open = true, method = 'POST' }: { headers?: Record<string, string>; open?: boolean; method?: string } = {}) =>
-  newLessons(new Request(`${site}/api/${things}`, { method, ...(method === 'POST' && { body: typeof body === 'string' ? body : JSON.stringify(body) }), headers: { Origin: site, 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, open);
+  newLessons(new Request(`${site}/api/${things}`, { method, ...(method !== 'GET' && { body: typeof body === 'string' ? body : JSON.stringify(body) }), headers: { Origin: site, 'CF-Connecting-IP': '192.0.2.1', ...headers } }), env, open);
 const wish = { email: ' Ana@Example.com ', grades: ['grade-1', 'kinder'], language: 'en' };
 const tokenIn = ({ body }: Sent) => /https:\/\/mulat\.ph\/(?:\w+\/)?new-lessons\/#confirm-(\S+)/.exec(body.text as string)![1];
 
@@ -61,7 +67,7 @@ it('emails a link first, and puts the parent on the list only after it is used',
   expect(sent.slice(1)).toEqual([{ method: 'POST', path: 'contacts', body: {
     email: 'ana@example.com', unsubscribed: false, segments: [{ id: 'id of Parents' }],
     topics: [{ id: 'id of Kinder', subscription: 'opt_in' }, { id: 'id of Grade 1', subscription: 'opt_in' }],
-  } }]);
+  } }, { method: 'PATCH', path: 'contacts/ana-id', body: { properties: { pause_link: expect.stringMatching(/^ana-id\.[0-9a-f]{32}$/) } } }]);
 });
 
 it('keeps no address, not even the ones that never confirm', async () => {
@@ -100,9 +106,9 @@ it('is reached through the Worker at both addresses', async () => {
   vi.doMock(contact, async (original) => ({ ...(await original<typeof import('../../src/config/contact')>()), lessonEmailsOpen: true }));
   try {
     const { default: open } = await import('../../src/api/worker');
-    for (const things of ['subscription-requests', 'subscriptions']) {
+    for (const things of ['subscription-requests', 'subscriptions', 'pauses']) {
       const answer = await open.fetch(new Request(`${site}/api/${things}`), env, {} as never);
-      expect([answer.status, answer.headers.get('Allow')], things).toEqual([405, 'POST']);
+      expect([answer.status, answer.headers.get('Allow')], things).toEqual([405, things === 'pauses' ? 'POST, DELETE' : 'POST']);
     }
   } finally {
     vi.doUnmock(contact);
@@ -213,6 +219,96 @@ it('takes one link only 5 times a day, also when the rows of the day are used up
   expect(await allTries()).toEqual(before);
 });
 
+const pauseLink = `ana-id.${'a'.repeat(32)}`;
+/** Ana is on the list, in these segments. */
+const onList = (segments: string[], unsubscribed = false) => {
+  const before = resendAnswers;
+  resendAnswers = (path, method) => {
+    const moved = decodeURIComponent(path).split('contacts/ana-id/segments/id of ')[1];
+    if (moved) segments = method === 'POST' ? [...segments, moved] : segments.filter((name) => name !== moved);
+    if (path === 'segments') return Response.json({ data: ['Parents', 'Paused parents'].map((name) => ({ id: `id of ${name}`, name })), has_more: false });
+    if (path === 'contacts/ana-id' && method === 'GET') {
+      const changed = sent.filter((each) => each.method === 'PATCH' && each.path === path).at(-1)?.body.properties as { paused_until: string | null } | undefined;
+      return Response.json({ id: 'ana-id', unsubscribed, properties: { pause_link: { type: 'string', value: pauseLink }, ...(changed?.paused_until && { paused_until: { type: 'string', value: changed.paused_until } }) } });
+    }
+    if (path === 'contacts/ana-id/segments') return Response.json({ data: segments.map((name) => ({ id: `id of ${name}` })), has_more: false });
+    return before(path, method);
+  };
+};
+
+it('pauses the emails with the link from an email, and starts them again', async () => {
+  onList(['Parents']);
+  const until = dateIn(28);
+  expect(await post('pauses', { link: pauseLink, until })).toBe(201);
+  expect(sent.map(({ method, path, body }) => [method, path, body])).toEqual([
+    ['PATCH', 'contacts/ana-id', { properties: { paused_until: until } }], ['POST', 'contacts/ana-id/segments/id%20of%20Paused%20parents', undefined], ['DELETE', 'contacts/ana-id/segments/id%20of%20Parents', undefined],
+  ]);
+  const before = sent.length;
+  expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(204);
+  expect(sent.slice(before).map(({ method, path }) => `${method} ${path}`)).toEqual(['PATCH contacts/ana-id', 'POST contacts/ana-id/segments/id%20of%20Parents', 'DELETE contacts/ana-id/segments/id%20of%20Paused%20parents']);
+});
+
+it('pauses nobody without their own link or a day that we offer', async () => {
+  onList(['Parents']);
+  for (const link of [`ana-id.${'b'.repeat(32)}`, `eva-id.${'a'.repeat(32)}`, 'none', '../segments', null]) expect(await post('pauses', { link, until: dateIn(28) })).toBe(410);
+  for (const until of [dateIn(0), '2099-01-01', undefined]) expect(await post('pauses', { link: pauseLink, until })).toBe(400);
+  expect(sent).toEqual([]);
+});
+
+it('limits tries to pause from one connection and with one link', async () => {
+  onList(['Parents']);
+  const until = dateIn(28);
+  const answers: number[] = [];
+  for (let n = 0; n < 10; n++) answers.push(await post('pauses', { link: pauseLink, until }));
+  const before = await allTries();
+  answers.push(await post('pauses', { link: pauseLink, until }));
+  expect(answers).toEqual([...Array(10).fill(201), 423]);
+  // A link past its limit must not use up everyone's rows.
+  expect(await allTries()).toEqual(before);
+  const madeUp = { link: `eva-id.${'b'.repeat(32)}`, until };
+  for (let n = 10; n < 20; n++) expect(await post('pauses', madeUp)).toBe(410);
+  expect(await post('pauses', madeUp)).toBe(429);
+  expect(JSON.stringify(await allTries())).not.toMatch(/ana|192\.0/);
+});
+
+it('promises no emails to a parent who stopped them all', async () => {
+  onList(['Paused parents'], true);
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(409);
+  expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(409);
+  expect(sent).toEqual([]);
+});
+
+it('sets aside rows for a pause only when the link is real', async () => {
+  onList(['Parents']);
+  const setAside = () => database.env.DB.prepare("SELECT n FROM tries WHERE key LIKE 'sign-up %'").first('n');
+  expect(await post('pauses', { link: `ana-id.${'b'.repeat(32)}`, until: dateIn(28) })).toBe(410);
+  // Only for counting the try.
+  expect(await setAside()).toBe(2);
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(201);
+  expect(await setAside()).toBe(7);
+});
+
+it('asks Resend about no pause link once the rows of the day are used up', async () => {
+  await useUp('sign-up', signUpRowsADay);
+  let asked = 0;
+  resendAnswers = () => (asked++, new Response('no such contact', { status: 404 }));
+  expect(await post('pauses', { link: pauseLink, until: dateIn(28) })).toBe(503);
+  expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(503);
+  expect(asked).toBe(0);
+});
+
+it('lets a parent pause once Resend works again, also after more failed tries than pauses in a day', async () => {
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  onList(['Parents']);
+  const working = resendAnswers;
+  resendAnswers = (path, method) => (path === 'segments' ? new Response('down', { status: 500 }) : working(path, method));
+  const until = dateIn(28);
+  for (let n = 0; n < 11; n++) expect(await post('pauses', { link: pauseLink, ...(n % 2 && { until }) }, { method: n % 2 ? 'POST' : 'DELETE' })).toBe(502);
+  resendAnswers = working;
+  log.mockRestore();
+  expect(await post('pauses', { link: pauseLink, until })).toBe(201);
+});
+
 it('refuses a message that is too long', async () => {
   expect(await post('subscription-requests', { ...wish, more: 'x'.repeat(5000) })).toBe(413);
 });
@@ -320,6 +416,15 @@ it('is closed until the owner has filled in who answers for the list, and added 
   expect(await post('subscription-requests', wish, { open: false })).toBe(404);
   const { RESEND_API_KEY: _, ...without } = env;
   expect(await newLessons(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), without as Env, true)).toBe(404);
-  if (!lessonEmailsOpen) expect((await worker.fetch(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  const contact = '../../src/config/contact';
+  vi.resetModules();
+  vi.doMock(contact, async (original) => ({ ...(await original<typeof import('../../src/config/contact')>()), lessonEmailsOpen: false }));
+  try {
+    const { default: closed } = await import('../../src/api/worker');
+    expect((await closed.fetch(new Request(`${site}/api/subscription-requests`, { method: 'POST' }), env, {} as never)).status).toBe(404);
+  } finally {
+    vi.doUnmock(contact);
+    vi.resetModules();
+  }
   expect(sent).toEqual([]);
 });

@@ -6,15 +6,16 @@ import { join } from 'node:path';
 import { siteAddress } from '../src/config/address.ts';
 import { dataContact, lessonEmailsOpen, postalAddress } from '../src/config/contact.ts';
 import { getPlannedLesson } from '../src/curriculum/catalogue.ts';
-import { lessonsEmail, manageLink } from '../src/newsletter/emails.ts';
-import { broadcastSender, grades, resend } from '../src/newsletter/resend.ts';
+import { lessonsEmail, manageLink, pauseLink } from '../src/newsletter/emails.ts';
+import { dateIn } from '../src/newsletter/pause.ts';
+import { broadcastSender, grades, pausedName, resend } from '../src/newsletter/resend.ts';
 import { broadcastName, gradesNotLive, isLastTry, isTimeToSend, lastWeek, newIn } from '../src/newsletter/week.ts';
 
 const help = `npm run newsletter -- <command>
 
-  setup              Make the list and a topic for each grade in Resend. Running it again changes nothing
+  setup              Make the lists, a topic for each grade and what a pause needs in Resend. Running it again changes nothing
   preview [<folder>] Save last week's emails as web pages, to look at. Sends nothing, and needs no key
-  daily              On a weekend send last week's emails, and delete who unsubscribed. GitHub runs this each day`;
+  daily              End the pauses that are over, on a weekend send last week's emails, and delete who unsubscribed. GitHub runs this each day`;
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 /** The lessons on main at that time. */
@@ -49,7 +50,7 @@ const notOpen = () => console.log('The emails to parents are not open: see src/c
 
 /** The deletion also runs while the emails are closed, because we promised it to everyone on the list. Trouble with one part doesn't stop the other. */
 async function daily(service) {
-  for (const part of [send, forget]) {
+  for (const part of [endPauses, checkParents, send, forget]) {
     try {
       await part(service);
     } catch (error) {
@@ -57,6 +58,21 @@ async function daily(service) {
       process.exitCode = 1;
     }
   }
+}
+
+/** Before the emails go out, so a parent who chose this Saturday gets today's. */
+async function endPauses(service) {
+  const { resumed, failed } = await service.endPauses(dateIn(0));
+  if (resumed) console.log(`Started the emails again for ${resumed} whose pause is over.`);
+  if (failed) throw new Error(`Couldn't end ${failed} pauses. Those parents may miss the emails that go out today, or may get them although they paused again. Tomorrow's run tries again, but can't find anyone who is on neither list now: see docs/MAINTAINING.md, under "Email new lessons to parents".`);
+  if (!(await service.places()).paused) throw new Error(`Resend has no "${pausedName}", so no pause can start or end. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
+}
+
+/** Before the emails go out, because each one holds the link that pauses them, and nobody who is paused should get one. */
+async function checkParents(service) {
+  if (!lessonEmailsOpen || !isTimeToSend(Date.now())) return;
+  const failed = await service.checkParents(dateIn(0));
+  if (failed) throw new Error(`Couldn't check ${failed} parents, so their pause link may not work, or they may get the emails during a pause. The next run on a weekend tries again. If that fails too, run: npm run newsletter -- setup. It can't find anyone who is on neither list now: see docs/MAINTAINING.md, under "Email new lessons to parents".`);
 }
 
 async function forget(service) {
@@ -104,7 +120,7 @@ async function preview(folder = 'dist-emails') {
   const { emails } = await makeEmails(lastWeek(Date.now()), postalAddress ?? 'The postal address goes here');
   for (const { grade, count, email } of emails) {
     const file = join(folder, `${grade.id}.html`);
-    writeFileSync(file, email.html.replaceAll(manageLink, '#'));
+    writeFileSync(file, email.html.replaceAll(manageLink, '#').replaceAll(pauseLink, '#'));
     console.log(`${file}: ${count} lessons, "${email.subject}"`);
   }
 }

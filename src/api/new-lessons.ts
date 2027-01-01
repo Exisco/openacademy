@@ -7,9 +7,10 @@ import { lessonEmailsOpen } from '../config/contact';
 import { siteLanguages, type SiteLanguage } from '../curriculum/levels';
 import { confirmEmail, confirmHours } from '../newsletter/emails';
 import { grades, resend } from '../newsletter/resend';
+import { isPauseEnd } from '../newsletter/pause';
 import { sendEmail } from './email';
 import { readEmail } from './input';
-import { giveBack, isDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
+import { giveBack, isDayFull, isFormDayFull, isFormFlood, isTooMany, isUsedUp, readShort, sourceOf } from './limits';
 import type { Env } from './worker';
 
 /** Not the domain of the weekly emails, where Resend counts clicks: it would see each confirm link. */
@@ -26,6 +27,8 @@ const confirmTriesADay = 30;
 const emailsFromOneADay = 30;
 /** To one address, so that nobody can fill a stranger's mailbox. */
 const emailsToOneADay = 3;
+/** For one parent, so that nobody can press the buttons again and again to use up Resend's requests. */
+const pausesADay = 10;
 /** To everyone together. Resend's free plan sends 100 a day, and the rest is for teachers' login links. */
 const emailsADay = 80;
 
@@ -126,16 +129,60 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
   return 201;
 }
 
+/** Makes this change for the parent whose link it is, and answers `done` or why it can't. The link works for as long as they are on the list. */
+async function changePause(env: Env, secret: string, source: string, { link }: Record<string, unknown>, done: number, change: (service: ReturnType<typeof resend>, id: string) => Promise<void>): Promise<number> {
+  if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
+  const now = Date.now();
+  // Only looked at, and before anything is written, so that a link past its own limit can't use up the sign-up's rows or Resend's requests.
+  // So for the rest of that day this 423 comes before the 410 and 409 below, also for a parent who has stopped all emails since.
+  if (await isUsedUp(env, 'pauses of', link.split('.')[0], pausesADay, 24, now)) return 423;
+  if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
+  // Before Resend is asked, so that made-up links can't use up its requests. Only looked at, so that they don't use up the sign-up's rows either.
+  if (await isFormDayFull(env, 2, now, 'sign-up')) return 503;
+  const service = resend(secret);
+  const owner = await service.ownerOf(link);
+  if (!owner) return 410;
+  // They stopped all emails, so none would come. Only signing up again changes that.
+  if (owner.unsubscribed) return 409;
+  // What follows writes up to 2 rows.
+  if (await isDayFull(env, 2, now, 'sign-up')) return 503;
+  if (await isTooMany(env, 'pauses of', owner.id, pausesADay, 24, now)) return 423;
+  try {
+    await change(service, owner.id);
+  } catch (error) {
+    // Only a change that worked counts, as in `addSubscription`.
+    await giveBack(env, 'pauses of', owner.id, 24, now);
+    throw error;
+  }
+  return done;
+}
+
+/** `POST /api/pauses`: no emails until that date. Choosing another date later replaces it. */
+async function addPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
+  const { until } = body;
+  if (!isPauseEnd(until)) return 400;
+  return changePause(env, secret, source, body, 201, (service, id) => service.pause(id, until));
+}
+
+/** `DELETE /api/pauses`: starts the emails again now. The link is in the body, because addresses end up in logs. */
+async function endPause(env: Env, secret: string, source: string, body: Record<string, unknown>): Promise<number> {
+  return changePause(env, secret, source, body, 204, (service, id) => service.resume(id));
+}
+
 /** Each has its own limits, so parents can still confirm on a connection that has used up its requests. */
-const addresses: Record<string, typeof addRequest> = { '/api/subscription-requests': addRequest, '/api/subscriptions': addSubscription };
+const addresses: Record<string, Record<string, typeof addRequest>> = {
+  '/api/subscription-requests': { POST: addRequest },
+  '/api/subscriptions': { POST: addSubscription },
+  '/api/pauses': { POST: addPause, DELETE: endPause },
+};
 
 export async function newLessons(request: Request, env: Env, open = lessonEmailsOpen): Promise<number> {
   const { origin, pathname } = new URL(request.url);
-  const add = Object.hasOwn(addresses, pathname) && addresses[pathname];
+  const methods = Object.hasOwn(addresses, pathname) && addresses[pathname];
   const secret = env.RESEND_API_KEY;
   // Closed until the owner has filled in src/config/contact.ts and added Resend's key. Previews of other branches have no database.
-  if (!open || !secret || !env.DB || !add) return 404;
-  if (request.method !== 'POST') return 405;
+  if (!open || !secret || !env.DB || !methods) return 404;
+  if (!Object.hasOwn(methods, request.method)) return 405;
   if (request.headers.get('Origin') !== origin) return 403;
   let body: Record<string, unknown>;
   try {
@@ -148,7 +195,7 @@ export async function newLessons(request: Request, env: Env, open = lessonEmails
   // The limits need a secret, and this one is always here. Without the teacher area's, the site can still send these emails.
   const counting = { ...env, BETTER_AUTH_SECRET: secret };
   try {
-    return await add(counting, secret, sourceOf(request), body);
+    return await methods[request.method](counting, secret, sourceOf(request), body);
   } catch (error) {
     // Holds no address: see `Refused` and sendEmail.
     console.error('New lessons by email:', error instanceof Error ? error.message : '');
