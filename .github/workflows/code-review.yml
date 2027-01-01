@@ -16,6 +16,7 @@ on:
       - '!src/curriculum/topics.ts'
       - '!tests/work-out-answers.ts'
       - '!scripts/video-dates.json'
+      - '!scripts/video-ids.json'
       - '!scripts/full/**'
       - '!scripts/short/**'
       - '!scripts/thumbnail/**'

@@ -1,15 +1,20 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
-import { madeName, postTimes, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, describeVideo, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { madeName, postTimes, readDates, readIds, stepFor, waitingVideos } from '../src/lessons/video-posting';
+import { channelId, channelVideos, describeVideo, findVideos, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
 it('has dates that can be used in scripts/video-dates.json', () => {
   readDates(readFileSync('scripts/video-dates.json', 'utf8'));
+});
+it('has ids that can be used in scripts/video-ids.json', () => {
+  readIds(readFileSync('scripts/video-ids.json', 'utf8'));
+  expect(() => readIds('{"talas-snack": {"youtube": "https://youtu.be/x"}}')).toThrow('wrong line');
+  expect(() => readIds('{"talas-snack": {"video": "the-video-1"}}')).toThrow('wrong line');
 });
 it('refuses a wrong date, a wrong day, a date twice and an unknown lesson', () => {
   const read = (dates: object) => () => readDates(JSON.stringify(dates));
@@ -59,6 +64,57 @@ it('finds what the channel has,the newest of two with the same title', async () 
   const found = await channelVideos('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);
   expect(asked).toContain(`playlistId=UU${channelId.slice(2)}`);
   expect(found.get('A')).toEqual({ id: 'new', privacy: 'private' });
+});
+it('asks for more than 50 videos by id, and leaves out those that are gone', async () => {
+  const ids = Array.from({ length: 51 }, (_, i) => `video-${i}`), sizes: number[] = [];
+  const found = await findVideos(ids, 'token', (async (url: string) => {
+    const asked = new URL(url).searchParams.get('id')!.split(',');
+    sizes.push(asked.length);
+    return json({ items: asked.filter((id) => id !== 'video-7').map((id) => ({ id, status: { privacyStatus: 'private' } })) });
+  }) as unknown as typeof fetch);
+  expect(sizes).toEqual([50, 1]);
+  expect(found.size).toBe(50);
+  expect(found.get('video-50')).toEqual({ id: 'video-50', privacy: 'private' });
+});
+it('knows a video that YouTube leaves out of its list, by the id that an earlier run wrote down', { timeout: 30_000 }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'post-'));
+  const lesson = 'src/content/lessons/grade-1/life-skills/talas-snack.md', ids = 'scripts/video-ids.json';
+  const at = (path: string) => join(folder, path);
+  const put = (path: string, text: string) => { mkdirSync(dirname(at(path)), { recursive: true }); writeFileSync(at(path), text); };
+  try {
+    for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
+    put('scripts/video-dates.json', '{}');
+    // `privacy` is what YouTube says of the video by id. Its list of the channel's videos is empty.
+    const post = (main: object, branch: object | undefined, privacy?: string) => {
+      put(lesson, readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, ''));
+      put(ids, JSON.stringify(main));
+      put('bin/gh', `#!/bin/sh\ncase "$*" in\n*artifacts*) echo '{"artifacts":[]}';;\n*) ${branch ? `echo '${JSON.stringify(branch)}'` : 'echo "gh: Not Found (HTTP 404)" >&2; exit 1'};;\nesac\n`);
+      // Stands in for scripts/facebook.mjs, which the script runs on its own.
+      put('bin/node', '#!/bin/sh\necho "Page: Mulat"\n');
+      for (const name of ['gh', 'node']) chmodSync(at(`bin/${name}`), 0o755);
+      put('youtube.mjs', `const json = (body) => new Response(JSON.stringify(body));
+        globalThis.fetch = async (url, { method } = {}) => {
+          if (url.includes('/token')) return json({ access_token: 'x' });
+          if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
+          if (url.includes('/videos?')) return json({ items: ${privacy ? `[{ id: 'the-video-1', status: { privacyStatus: '${privacy}' } }]` : '[]'} });
+          if (method) throw new Error('Nothing may go up.');
+          return json({ items: [] });
+        };`);
+      return spawnSync(process.execPath, ['--import', at('youtube.mjs'), resolve('scripts/video.mjs'), 'post'], { cwd: folder, encoding: 'utf8', env: { ...process.env, PATH: `${at('bin')}:${process.env.PATH}`, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
+    };
+    const written = { 'talas-snack': { youtube: 'the-video-1' } };
+    const page = () => videoOf(readFileSync(at(lesson), 'utf8'));
+    expect(post(written, undefined, 'private')).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBeUndefined();
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // The id may still wait on the branch, and has to stay in the file there.
+    expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBe('the-video-1');
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    expect(post(written, undefined)).toMatchObject({ status: 1, stderr: expect.stringContaining('no finished files') });
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 it('picks only public videos for the playlists, also before a lesson\'s page names them', () => {
   const uploads = [['G', 'g-later', 'private'], ['A', 'a', 'public'], ['B', 'b', 'private'], ['C', 'c', 'unlisted'], ['D', 'd', 'public'], ['E', 'e-new', 'public'], ['E', 'e-old', 'unlisted'], ['G', 'g', 'public']]

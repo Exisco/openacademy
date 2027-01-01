@@ -12,7 +12,7 @@ const small = [{ path: 'src/pages/about.astro', lines: 10 }];
 describe('which files the code review reads', () => {
   it('leaves lessons, recordings, videos and posts alone, but not the code that makes them', () => {
     const code = ['src/lessons/scenes.ts', 'scripts/full/kit.js', 'scripts/thumbnail/look.css', 'scripts/posts/kit.mjs', 'README.md'];
-    expect(codeIn(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3', 'src/curriculum/catalogue.ts', 'scripts/full/talas-snack.js', 'scripts/posts/ang-bibe-ni-abe.md', 'scripts/video-dates.json', ...code])).toEqual(code);
+    expect(codeIn(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3', 'src/curriculum/catalogue.ts', 'scripts/full/talas-snack.js', 'scripts/posts/ang-bibe-ni-abe.md', 'scripts/video-dates.json', 'scripts/video-ids.json', ...code])).toEqual(code);
   });
   it('has a new game played in a browser, but not a new lesson', () => {
     expect(needsBrowser(['src/content/lessons/grade-1/mathematics/count-to-100.md', 'public/voice/1.mp3'])).toBe(false);

@@ -325,10 +325,10 @@ Two workflows do this, so no computer of ours has to be on:
 3. **Merging the pull request approves its videos.** **Post lesson videos** then uploads those same files, and refuses if the scripts have changed since. Each video is unlisted, so it plays on its lesson's page but isn't on the channel's page.
 4. A lesson with a date in `scripts/video-dates.json`, such as `"roots-and-shoots": "2027-01-18"`, is posted for everyone: the video at 5 PM that day, and its Short the next day on YouTube and Facebook, in Philippine time. Dates are Mondays, Wednesdays and Fridays, one lesson each. The video plays on its lesson's page from that day on. Other lessons' Shorts aren't uploaded.
 5. Once YouTube and Facebook have finished with a lesson's uploads, its finished files are deleted. The scripts stay, so they can be made again.
-6. The workflow puts the `youtube:` lines on the branch `videos/links`. Bring them into the next pull request with `git merge origin/videos/links`.
+6. The workflow puts the `youtube:` lines on the branch `videos/links`, and writes the ids of videos that wait for their day in `scripts/video-ids.json` there. Bring both into the next pull request with `git merge origin/videos/links`.
 7. Every run, at least once a day, puts each lesson video that has gone public in its grade's playlist, if the secret `YOUTUBE_PLAYLIST_SIGN_IN` is there. It adds no unlisted videos, but one that is already in a playlist stays there until you take it out by hand.
 
-It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
+It also runs once a day, to go on after YouTube's daily limit and to add the lines of videos that have gone public. Each run first checks both sign-ins, and fails if one has stopped working. It looks at the channel first, so running it again makes no second copy. YouTube's list of the channel's videos leaves some out at times, so the run asks for those in `scripts/video-ids.json` by id. Don't change that file by hand. If the Short is on YouTube and Facebook refused it, the run fails and says so: post that Reel by hand.
 
 Unlisted videos can't be made public from GitHub, because the sign-in for uploads may only add videos. Use `publish` on your own computer.
 

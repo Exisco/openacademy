@@ -235,6 +235,18 @@ export async function findVideo(id: string, token: string, get: Fetch = fetch) {
   return { title: video.snippet?.title as string | undefined, status: video.status };
 }
 
+/** Those of these videos that YouTube still has, by id. */
+export async function findVideos(ids: string[], token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> {
+  const found = new Map<string, OnChannel>();
+  // YouTube answers for 50 at a time.
+  for (let i = 0; i < ids.length; i += 50) {
+    const answer = await get(`${videosAddress}?part=status&id=${ids.slice(i, i + 50).join(',')}`, { headers: jsonHeaders(token) });
+    if (!answer.ok) throw await refusal(answer);
+    for (const { id, status } of (await answer.json()).items ?? []) found.set(id, { id, privacy: status.privacyStatus });
+  }
+  return found;
+}
+
 /** Changes who can see a video, and when. `status` is what YouTube has now: it resets some settings that a change leaves out. */
 async function changeStatus(id: string, status: Record<string, unknown>, change: { privacyStatus: string; publishAt?: string }, token: string, get: Fetch) {
   const { embeddable, license, publicStatsViewable } = status;

@@ -10,9 +10,9 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, findVideos, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
-import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
+import { idsFile, madeName, readDates, readIds, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
@@ -151,6 +151,15 @@ const gh = (...args) => {
 function findMade(name) {
   const { artifacts } = JSON.parse(gh(`repos/${process.env.GITHUB_REPOSITORY}/actions/artifacts?per_page=100&name=${name}`));
   return artifacts.find(({ expired, workflow_run: run }) => !expired && run.head_repository_id === run.repository_id);
+}
+
+/** The ids that the last run wrote down and that no pull request has brought into main yet. */
+function idsOnBranch() {
+  const asked = spawnSync('gh', ['api', `repos/${process.env.GITHUB_REPOSITORY}/contents/${idsFile}?ref=videos/links`, '-H', 'Accept: application/vnd.github.raw'], { encoding: 'utf8' });
+  if (asked.status === 0) return readIds(asked.stdout);
+  if (asked.stderr?.includes('HTTP 404')) return {};
+  // Without them, a second copy of a video could go up.
+  throw new Stop(`GitHub refused: ${asked.stderr || asked.error}`);
 }
 
 /** The public video of each lesson that has one. */
@@ -325,15 +334,23 @@ const commands = {
       console.log(page.stdout.trim());
     }
     if (!lessons.length) return console.log('No video is waiting.');
-    const there = access ? await channelVideos(access) : new Map();
+    // YouTube's list of a channel's videos leaves some out at times, so those we wrote down are asked for by id.
+    const ids = { ...readIds(read(idsFile)), ...(access ? idsOnBranch() : {}) };
+    const listed = access ? await channelVideos(access) : new Map();
+    const known = access ? await findVideos(lessons.flatMap(({ id }) => Object.values(ids[id] ?? {})), access) : new Map();
     const problems = [], uploaded = [];
     let full = false;
     for (const { id } of lessons) {
       const step = stepFor(dates.get(id));
       const lesson = readLesson(id);
       const details = { youtube: lesson.details('youtube'), short: lesson.details('short') };
-      // YouTube's own list says what is done, so running this again never makes a second copy.
-      const missing = (dates.has(id) ? ['youtube', 'short'] : ['youtube']).filter((kind) => !there.has(details[kind].snippet.title));
+      const wanted = dates.has(id) ? ['youtube', 'short'] : ['youtube'];
+      // YouTube says what is done, so running this again never makes a second copy.
+      const there = new Map(wanted.flatMap((kind) => {
+        const video = known.get(ids[id]?.[kind]) ?? listed.get(details[kind].snippet.title);
+        return video ? [[kind, video]] : [];
+      }));
+      const missing = wanted.filter((kind) => !there.has(kind));
       const work = mkdtempSync(join(tmpdir(), 'post-'));
       try {
         if (!missing.length || full) continue;
@@ -350,7 +367,7 @@ const commands = {
           const when = at ? `public on ${philippineTime(at)}, Philippine time` : 'unlisted';
           if (dryRun) { console.log(`${id}: would upload the ${names[kind]}, ${when}.`); continue; }
           const video = await uploadVideo(new Uint8Array(readFileSync(file)), at ? publishLater(details[kind], at) : details[kind], access);
-          there.set(details[kind].snippet.title, { id: video.id, privacy: video.privacy });
+          there.set(kind, { id: video.id, privacy: video.privacy });
           console.log(`${id}: uploaded the ${names[kind]}, ${when}: https://youtu.be/${video.id}`);
           if (kind === 'youtube') await setThumbnail(video.id, new Uint8Array(readFileSync(join(work, `${id}-thumbnail.png`))), access);
           // Only right after its Short went up, so it can't be posted twice.
@@ -360,7 +377,7 @@ const commands = {
             if (posted.status !== 0) throw new Stop(`the Short is on YouTube, but not on Facebook: ${posted.stderr}`);
           }
         }
-        if (!dryRun) uploaded.push({ id, made, videos: ['youtube', ...(dates.has(id) ? ['short'] : [])].map((kind) => there.get(details[kind].snippet.title).id), reel: missing.includes('short') });
+        if (!dryRun) uploaded.push({ id, made, videos: wanted.map((kind) => there.get(kind).id), reel: missing.includes('short') });
       } catch (error) {
         if (error instanceof LimitReached) {
           full = true;
@@ -370,8 +387,11 @@ const commands = {
       } finally {
         rmSync(work, { recursive: true, force: true });
         // A private video doesn't play on the lesson's page.
-        const video = there.get(details.youtube.snippet.title);
+        const video = there.get('youtube');
         if (video && ['public', 'unlisted'].includes(video.privacy)) writeFileSync(lesson.path, addVideo(lesson.text, video.id));
+        if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
+        // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.
+        if (access) writeFileSync(idsFile, `${JSON.stringify(Object.fromEntries(lessons.flatMap((plan) => (ids[plan.id] ? [[plan.id, ids[plan.id]]] : []))), null, 2)}\n`);
       }
     }
     // The files go only once YouTube and Facebook have finished with them. If that takes too long, GitHub deletes them after 90 days.
