@@ -30,6 +30,9 @@ interface Sent { method: string; path: string; body: Record<string, unknown> }
 let sent: Sent[];
 let resendAnswers: (path: string, method: string) => Response;
 beforeEach(async () => {
+  // The clock stands still, because the limits start again with each new hour and day, also in the middle of a test.
+  const started = Date.now();
+  vi.spyOn(Date, 'now').mockReturnValue(started);
   await database.env.DB.exec('DELETE FROM tries');
   sent = [];
   const list = (names: string[]) => Response.json({ data: names.map((name) => ({ id: `id of ${name}`, name })), has_more: false });
@@ -44,7 +47,10 @@ beforeEach(async () => {
     return resendAnswers(path, method);
   });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 const site = 'https://example.org';
 const post = (things: string, body: unknown, { headers = {}, open = true, method = 'POST' }: { headers?: Record<string, string>; open?: boolean; method?: string } = {}) =>
@@ -240,7 +246,7 @@ it('pauses the emails with the link from an email, and starts them again', async
   sent = [];
   onList(['Paused parents']);
   expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(204);
-  expect(sent.map(({ method, path }) => `${method} ${path}`)).toEqual(['POST contacts/ana-id/segments/id%20of%20Parents', 'PATCH contacts/ana-id', 'DELETE contacts/ana-id/segments/id%20of%20Paused%20parents']);
+  expect(sent.map(({ method, path }) => `${method} ${path}`)).toEqual(['PATCH contacts/ana-id', 'POST contacts/ana-id/segments/id%20of%20Parents', 'DELETE contacts/ana-id/segments/id%20of%20Paused%20parents']);
 });
 
 it('pauses nobody without their own link or a day that we offer', async () => {
@@ -254,15 +260,15 @@ it('limits tries to pause from one connection and with one link', async () => {
   onList(['Parents']);
   const until = dateIn(28);
   const answers: number[] = [];
-  const rowsUsed = async () => (await database.env.DB.prepare("SELECT n FROM tries WHERE key LIKE 'sign-up %'").first<{ n: number }>())!.n;
   for (let n = 0; n < 10; n++) answers.push(await post('pauses', { link: pauseLink, until }));
-  const before = await rowsUsed();
+  const before = await allTries();
   answers.push(await post('pauses', { link: pauseLink, until }));
   expect(answers).toEqual([...Array(10).fill(201), 423]);
-  // Only for counting the try: a link past its limit must not use up everyone's rows.
-  expect(await rowsUsed() - before).toBe(2);
-  for (let n = 11; n < 20; n++) await post('pauses', { link: `ana-id.${'b'.repeat(32)}`, until });
-  expect(await post('pauses', { link: pauseLink, until })).toBe(429);
+  // A link past its limit must not use up everyone's rows.
+  expect(await allTries()).toEqual(before);
+  const madeUp = { link: `eva-id.${'b'.repeat(32)}`, until };
+  for (let n = 10; n < 20; n++) expect(await post('pauses', madeUp)).toBe(410);
+  expect(await post('pauses', madeUp)).toBe(429);
   expect(JSON.stringify(await allTries())).not.toMatch(/ana|192\.0/);
 });
 

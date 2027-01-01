@@ -64,7 +64,7 @@ async function daily(service) {
 async function endPauses(service) {
   const { resumed, failed } = await service.endPauses(dateIn(0));
   if (resumed) console.log(`Started the emails again for ${resumed} whose pause is over.`);
-  if (failed) throw new Error(`Couldn't end ${failed} pauses. Those parents miss the emails that go out today, or get them although they paused again. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
+  if (failed) throw new Error(`Couldn't end ${failed} pauses. Those parents may miss the emails that go out today, or may get them although they paused again. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
   if (!(await service.places()).paused) throw new Error(`Resend has no "${pausedName}", so no pause can start or end. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
 }
 

@@ -359,6 +359,21 @@ describe('the list in Resend', () => {
     expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
     expect(people['ana@example.com'].segments).toEqual([parents]);
   });
+  it.each([['segments', /\.com\/segments\?/], ['paused parents', /segment_id=/]])('tries once more when it cannot list the %s', async (_, address) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna() });
+    await resend('key').setUp();
+    const answer = fetch;
+    let failures = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (address.test(url) && !failures++ ? new Response(null, { status: 500 }) : answer(url, options)));
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 1, failed: 0 });
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it('stops the emails of a paused parent who is still on the list, because an earlier move broke off', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents, paused] } });
+    await resend('key').setUp();
+    expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
   // The daily run asks for the parent's lists and date, moves them in two steps, and asks for the date again.
   it.each([1, 2, 3, 4, 5])('keeps a new pause that comes before request %i of the daily run about that parent', async (turn) => {
     const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });

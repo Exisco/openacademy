@@ -133,6 +133,8 @@ async function addSubscription(env: Env, secret: string, _: string, body: Record
 async function changePause(env: Env, secret: string, source: string, { link }: Record<string, unknown>, done: number, change: (service: ReturnType<typeof resend>, id: string) => Promise<void>): Promise<number> {
   if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
   const now = Date.now();
+  // Only looked at, and before anything is written, so that a link past its own limit can't use up the sign-up's rows or Resend's requests.
+  if (await isUsedUp(env, 'pauses of', link.split('.')[0], pausesADay, 24, now)) return 423;
   if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
   // Before Resend is asked, so that made-up links can't use up its requests. Only looked at, so that they don't use up the sign-up's rows either.
   if (await isFormDayFull(env, 2, now, 'sign-up')) return 503;
@@ -141,8 +143,6 @@ async function changePause(env: Env, secret: string, source: string, { link }: R
   if (!owner) return 410;
   // They stopped all emails, so none would come. Only signing up again changes that.
   if (owner.unsubscribed) return 409;
-  // Only looked at, so that a link past its own limit can't use up the sign-up's rows.
-  if (await isUsedUp(env, 'pauses of', owner.id, pausesADay, 24, now)) return 423;
   // What follows writes up to 2 rows.
   if (await isDayFull(env, 2, now, 'sign-up')) return 503;
   if (await isTooMany(env, 'pauses of', owner.id, pausesADay, 24, now)) return 423;
