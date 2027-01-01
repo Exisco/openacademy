@@ -112,7 +112,10 @@ export function resend(key: string) {
         // They may be on it already, through us or somebody else at the same moment. Resend doesn't say so, so its lists have to show it.
         await wait(1);
         isOn = (await listsOf(id)).includes(right);
-        if (!isOn && !(confirmed.get(right) && error instanceof Refused && error.status < 500)) throw error;
+        if (isOn) confirmed.set(right, true);
+        else if (!(confirmed.get(right) && error instanceof Refused && error.status < 500)) throw error;
+        // Somebody else may have put them back on the wrong list since we took them off it.
+        else if (leaves) confirmed.delete(wrong);
       });
       // Never off one list before they are on the other, because no later run finds someone who is on neither.
       if (leaves && isOn) await ask('DELETE', `contacts/${id}/segments/${wrong}`).then(() => {

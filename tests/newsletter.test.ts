@@ -553,6 +553,38 @@ describe('the list in Resend', () => {
     expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 1 });
     expect(people['ana@example.com'].segments).toEqual([paused]);
   });
+  it.each([409, 422, 429])('reports a pause that somebody else undid if Resend answers %i to adding the parent once more', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': { ...pausedAna(), segments: [parents] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE' && !moved) moved = true, people['ana@example.com'].segments = [parents];
+      return given;
+    });
+    await expect(resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')).rejects.toThrow('keep changing');
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
+  it.each([409, 500])('starts the emails again if Resend adds the parent but answers %i, and then shows the old lists for a moment', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && options.method === 'GET' && /ana.*\/segments/.test(url) && ++looks <= 2) return Response.json({ data: [{ id: paused }], has_more: false });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true;
+      return options.method === 'POST' ? new Response(null, { status: moved ? 409 : status }) : given;
+    });
+    await resend('key').resume('ana@example.com');
+    expect(looks).toBeGreaterThan(2);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
+  });
   it('waits a moment before it reports that Resend refused to add a parent to a list', async () => {
     const { people } = fakeResend({ 'ana@example.com': pausedAna() });
     await resend('key').setUp();
