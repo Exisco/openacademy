@@ -447,7 +447,7 @@ Each email also has a link that pauses the emails until a day the parent chooses
 3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segments "Parents" and "Paused parents", a topic for each grade, and the contact properties `pause_link` and `paused_until`. Resend's free plan has room for 3 segments. If you ran it before pausing was added, run it again, or the pause link doesn't work. Don't rename them or change a topic's description in Resend, because we find them by those. If "Parents" was ever deleted, run the command again, and at once put back everyone who was in it, also those with no grade left or who unsubscribed. Until then they get no emails, and those who stop may not be deleted. The next daily run deletes those who had stopped. Its log also counts those who unsubscribed and have no segment and no grade, because it can't tell whether they were parents. Look for them in Resend under **Contacts**, and delete each one that you didn't add yourself. Run the command again each time a new grade opens on the site: until then nobody can sign up for that grade, and it gets no email.
 4. Run `npx wrangler secret put RESEND_API_KEY` and paste the key.
 5. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
-6. Have a lawyer read the [privacy notice](#privacy-notice). Then fill in both lines of `src/config/contact.ts`: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. Merging that opens the sign-up.
+6. Read the [privacy notice](#privacy-notice) once more. Then fill in both lines of `src/config/contact.ts`: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. Merging that opens the sign-up. It doesn't wait for a lawyer's check of the notice: Ian decided that on 1 January 2027.
 7. Sign up yourself, with an address of your own, and check that the first email arrives, and that its button and its pause link work.
 
 - **To see the emails first**, run `npm run newsletter -- preview`. It saves last week's as web pages in `dist-emails/`, and sends nothing.
@@ -542,7 +542,7 @@ The tables are `exam_results` and `answer_results`, explained in `migrations/000
 
 ## Privacy notice
 
-`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. The page no longer calls itself a draft, but a Philippine lawyer still has to check it.
+`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. No lawyer has checked it yet. Ian decided on 1 January 2027 to take the draft label off and open the parents' sign-up before that check, which stays on the [plan](PLAN.md) as story 7.6. If the check changes what the notice promises, tell the parents who signed up.
 
 - Before teacher accounts open, put the person responsible in `dataContact` in `src/config/contact.ts`, build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and change the note at the top of the page.
 - Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.
