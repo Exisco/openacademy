@@ -565,7 +565,7 @@ describe('the list in Resend', () => {
       if (options.method === 'DELETE' && !moved) moved = true, people['ana@example.com'].segments = [parents];
       return given;
     });
-    await expect(resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')).rejects.toThrow(status === 409 ? 'keep changing' : `${status}`);
+    await expect(resend('key').pause('ana@example.com', '2027-03-06', '2027-02-06')).rejects.toThrow('keep changing');
     expect(people['ana@example.com'].segments).toEqual([parents]);
   });
   it.each([403, 429])('reports a parent who ends up on neither list if Resend answers %i to adding them once more', async (status) => {
@@ -581,7 +581,37 @@ describe('the list in Resend', () => {
       if (options.method === 'DELETE') moved = true, people['ana@example.com'].segments = [];
       return options.method === 'POST' ? new Response(null, { status: 500 }) : given;
     });
-    await expect(resend('key').resume('ana@example.com')).rejects.toThrow(`${status}`);
+    await expect(resend('key').resume('ana@example.com')).rejects.toThrow('keep changing');
+  });
+  it('finishes the sign-up of a parent who had stopped if Resend shows the old lists for a moment and answers 422 to adding them twice', async () => {
+    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: [] } });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let looks = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (/ana.*\/segments/.test(url)) {
+        if (options.method === 'GET' && ++looks <= 5) return Response.json({ data: [], has_more: false });
+        if (options.method === 'POST' && people['ana@example.com'].segments.includes(parents)) return new Response(null, { status: 422 });
+      }
+      return answer(url, options);
+    });
+    await resend('key').subscribe('ana@example.com', ['grade-1']);
+    expect(people['ana@example.com']).toMatchObject({ unsubscribed: false, segments: [parents] });
+  });
+  it.each([false, true])('reports a parent on neither list if Resend does not find the list any more, also after it found it once: %s', async (once) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = !once;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status: 404 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].segments = [];
+      return given;
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 1 });
   });
   // Seven looks last through the fifth turn.
   it.each([[409, 2], [500, 2], [409, 7]])('starts the emails again if Resend adds the parent but answers %i, and then shows the old lists %i times', async (status, times) => {
