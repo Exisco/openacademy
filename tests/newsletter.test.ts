@@ -528,6 +528,31 @@ describe('the list in Resend', () => {
     await resend('key').subscribe('ana@example.com', ['grade-1']);
     expect(people['ana@example.com']).toMatchObject({ unsubscribed: false, topics: ['topics-Grade 1'], segments: [parents] });
   });
+  it('tries again and then reports a paused parent whom Resend keeps showing among the parents before the emails go out', async () => {
+    fakeResend({ 'ana@example.com': { ...pausedAna('2027-03-06'), segments: [parents] } });
+    await resend('key').setUp();
+    const waits = skipWaits();
+    const answer = fetch;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (options.method === 'GET' && /ana.*\/segments/.test(url) ? Response.json({ data: [{ id: parents }], has_more: false }) : answer(url, options)));
+    expect(await resend('key').checkParents('2027-02-06')).toBe(1);
+    expect(waits).toContain(5000);
+  });
+  it.each([403, 409, 422])('leaves a parent on the other list if Resend answers %i to adding them once more', async (status) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    let moved = false;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'POST' && moved) return new Response(null, { status });
+      const given = await answer(url, options);
+      // At this moment the parent pauses the emails again and starts them, which breaks off while they are still among the paused.
+      if (options.method === 'DELETE' && !moved) moved = true, people['ana@example.com'].segments = [paused];
+      return given;
+    });
+    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 1 });
+    expect(people['ana@example.com'].segments).toEqual([paused]);
+  });
   it('waits a moment before it reports that Resend refused to add a parent to a list', async () => {
     const { people } = fakeResend({ 'ana@example.com': pausedAna() });
     await resend('key').setUp();

@@ -82,9 +82,8 @@ export function resend(key: string) {
    */
   const settle = async (id: string, today: string, { segment, paused }: { segment: string; paused?: string }, wanted?: boolean) => {
     const look = async () => isPausedOn(today, await ask<Contact>('GET', `contacts/${id}`));
-    /** The lists that we put them on here. */
-    const added = new Set<string>();
-    let before: boolean | undefined;
+    /** What Resend last confirmed to us here: if they are on a list. */
+    const confirmed = new Map<string, boolean>();
     let waits = 0;
     for (let turn = 1; ; turn++) {
       let isPaused = await look();
@@ -99,29 +98,31 @@ export function resend(key: string) {
       const leaves = wrong !== undefined && lists.includes(wrong);
       const isRight = lists.includes(right) && !leaves;
       if (isRight || turn > 4) {
-        // If the date is still the same, Resend took our changes and only shows the old lists.
-        if (!isRight && isPaused !== before) throw new Error('The lists of a parent keep changing');
+        // Resend may have taken our changes and still show the old lists. That is enough for a parent, but not before the emails go out: the daily run tries again.
+        const isDone = (lists.includes(right) || confirmed.get(right) === true) && (!leaves || confirmed.get(wrong) === false);
+        if (!isRight && (wanted === undefined || !isDone)) throw new Error('The lists of a parent keep changing');
         if (wanted !== undefined && isPaused !== wanted) throw new Error('Resend doesn\'t show the new date of a parent');
         return isPaused;
       }
+      let isOn = true;
       if (!lists.includes(right)) await ask('POST', `contacts/${id}/segments/${right}`).then(() => {
-        added.add(right);
+        confirmed.set(right, true);
         if (!isPaused) putBack.add(id);
       }, async (error) => {
-        // They are on it already, and Resend doesn't show it yet.
-        if (added.has(right) && error instanceof Refused && error.status < 500) return;
-        // Somebody else may have put them on it at the same moment.
+        // They may be on it already, through us or somebody else at the same moment. Resend doesn't say so, so its lists have to show it.
         await wait(1);
-        if (!(await listsOf(id)).includes(right)) throw error;
+        isOn = (await listsOf(id)).includes(right);
+        if (!isOn && !(confirmed.get(right) && error instanceof Refused && error.status < 500)) throw error;
       });
-      if (leaves) await ask('DELETE', `contacts/${id}/segments/${wrong}`).then(() => {
-        added.delete(wrong!);
+      // Never off one list before they are on the other, because no later run finds someone who is on neither.
+      if (leaves && isOn) await ask('DELETE', `contacts/${id}/segments/${wrong}`).then(() => {
+        confirmed.set(wrong, false);
         if (!isPaused) putBack.add(id);
       }, (error) => {
         // Somebody else took them off it at the same moment.
         if (!(error instanceof Refused && error.status === 404)) throw error;
+        confirmed.set(wrong, false);
       });
-      before = isPaused;
       // Not after the first change, which is mostly the only one. After that, Resend may need a moment to show it.
       await wait((turn - 1) / 4);
     }
