@@ -77,6 +77,12 @@ export function resend(key: string) {
     if (!lists.includes(paused)) await ask('POST', `contacts/${id}/segments/${paused}`);
     if (lists.includes(segment)) await ask('DELETE', `contacts/${id}/segments/${segment}`);
   };
+  /** The other way round. */
+  const startEmails = async (id: string, segment: string, paused?: string) => {
+    const lists = await listsOf(id);
+    if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
+    if (paused && lists.includes(paused)) await ask('DELETE', `contacts/${id}/segments/${paused}`);
+  };
 
   return {
     all,
@@ -191,39 +197,46 @@ export function resend(key: string) {
     },
     /** Puts someone among those who get the emails, whether they were paused or not. */
     async resume(id: string, segment: string, paused?: string) {
-      const lists = await listsOf(id);
-      const isPaused = paused && lists.includes(paused);
       // The date goes first, because the daily run stops the emails of someone who is on both lists with a later date.
-      if (isPaused) await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
-      if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
-      if (isPaused) await ask('DELETE', `contacts/${id}/segments/${paused}`);
+      // So if it can't go, nothing else changes: that run would only undo it. An old date can be left on any list.
+      if (await pauseEndOf(id)) await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
+      await startEmails(id, segment, paused);
     },
     /** Starts the emails again for everyone whose pause ends today or ended before. Trouble with one doesn't stop the others. */
     async endPauses(today: string) {
-      // Everything here is tried twice, because whoever is still paused when the emails go out misses them.
-      const { segment, paused } = await this.places().catch(() => this.places());
+      // Everything here is tried twice, because whoever is still paused when the emails go out misses them. The wait is for Resend to recover.
+      const pauseBetween = 5;
+      const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
+      const { segment, paused } = await twice(() => this.places());
       const count = { resumed: 0, failed: 0 };
       if (!paused) return count;
       const endsLater = async (id: string) => String(await pauseEndOf(id) ?? '') > today;
       /** Those we began to move. A second try must finish that, even if they aren't among the paused any more. */
       const moving = new Set<string>();
+      /** Stops the emails of a parent with a later date. If the date is gone afterwards, they started the emails again at the same moment. */
+      const keepPaused = async (id: string) => {
+        moving.add(id);
+        await stopEmails(id, segment, paused);
+        if (!(await pauseEndOf(id))) await startEmails(id, segment, paused);
+      };
       const end = async (id: string) => {
         // Looks at the contact itself, in case Resend lists everyone.
         const lists = await listsOf(id);
         if (!lists.includes(paused) && !moving.has(id)) return;
         // Asked last, because the parent may have chosen a later day since. On both lists, their move broke off before, and they still get the emails.
-        if (await endsLater(id)) return moving.has(id) || lists.includes(segment) ? stopEmails(id, segment, paused) : undefined;
+        if (await endsLater(id)) return moving.has(id) || lists.includes(segment) ? keepPaused(id) : undefined;
         moving.add(id);
         if (!lists.includes(segment)) await ask('POST', `contacts/${id}/segments/${segment}`);
         if (lists.includes(paused)) await ask('DELETE', `contacts/${id}/segments/${paused}`);
         // Asked again after the lists have changed, because a new pause during that could leave them on the wrong list or on none.
         // The date goes last, because without it we couldn't see that pause.
-        if (await endsLater(id)) return stopEmails(id, segment, paused);
+        if (await endsLater(id)) return keepPaused(id);
         await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
         count.resumed++;
       };
-      let ids = (await this.parents(paused).catch(() => this.parents(paused))).map(({ id }) => id);
+      let ids = (await twice(() => this.parents(paused))).map(({ id }) => id);
       for (let turn = 1; turn <= 2; turn++) {
+        if (turn === 2 && ids.length) await wait(pauseBetween);
         const failed: string[] = [];
         for (const id of ids) {
           await wait(0.25);

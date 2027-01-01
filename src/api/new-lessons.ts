@@ -134,6 +134,7 @@ async function changePause(env: Env, secret: string, source: string, { link }: R
   if (typeof link !== 'string' || !/^[\w-]{1,64}\.[0-9a-f]{32}$/.test(link)) return 410;
   const now = Date.now();
   // Only looked at, and before anything is written, so that a link past its own limit can't use up the sign-up's rows or Resend's requests.
+  // So for the rest of that day this 423 comes before the 410 and 409 below, also for a parent who has stopped all emails since.
   if (await isUsedUp(env, 'pauses of', link.split('.')[0], pausesADay, 24, now)) return 423;
   if (await isFormFlood(env, 'pauses from', source, triesAnHour, now, 'sign-up')) return 429;
   // Before Resend is asked, so that made-up links can't use up its requests. Only looked at, so that they don't use up the sign-up's rows either.

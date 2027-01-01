@@ -243,10 +243,9 @@ it('pauses the emails with the link from an email, and starts them again', async
   expect(sent.map(({ method, path, body }) => [method, path, body])).toEqual([
     ['PATCH', 'contacts/ana-id', { properties: { paused_until: until } }], ['POST', 'contacts/ana-id/segments/id%20of%20Paused%20parents', undefined], ['DELETE', 'contacts/ana-id/segments/id%20of%20Parents', undefined],
   ]);
-  sent = [];
-  onList(['Paused parents']);
+  const before = sent.length;
   expect(await post('pauses', { link: pauseLink }, { method: 'DELETE' })).toBe(204);
-  expect(sent.map(({ method, path }) => `${method} ${path}`)).toEqual(['PATCH contacts/ana-id', 'POST contacts/ana-id/segments/id%20of%20Parents', 'DELETE contacts/ana-id/segments/id%20of%20Paused%20parents']);
+  expect(sent.slice(before).map(({ method, path }) => `${method} ${path}`)).toEqual(['PATCH contacts/ana-id', 'POST contacts/ana-id/segments/id%20of%20Parents', 'DELETE contacts/ana-id/segments/id%20of%20Paused%20parents']);
 });
 
 it('pauses nobody without their own link or a day that we offer', async () => {
