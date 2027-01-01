@@ -33,6 +33,9 @@ const words = say({
 const board = books.find((b) => b.plan.id === 'where-is-miso')!;
 const drawn = new Set<string>();
 const art = (scene: string) => drawScene(scene, 'en', (message) => new Error(message), drawn).alone;
+// Drawn in the order of the page, so that the top never waits for a drawing further down.
+const boardPicture = art('home: box-back 50, dog 50 12, box-front 50, child-waving 17');
+const posters = groups.slice(0, 4).map(({ poster }) => art(poster));
 const rooms = groups.map((group) => ({
   ...group,
   ready: books.filter((b) => b.plan.group === group.id).map((book) => ({ book, cover: art(book.facts.screens[0].kind === 'cover' ? book.facts.screens[0].scene : '') })),
@@ -50,17 +53,17 @@ const tilts = [-2, 2, 1.5, -1.5];
       </div>
       <div class="board">
         <h2 lang={own}>{board.plan.title[own]}</h2>
-        <div class="board-picture" aria-hidden="true" set:html={art('home: box-back 50, dog 50 12, box-front 50, child-waving 17')} />
+        <div class="board-picture" aria-hidden="true" set:html={boardPicture} />
         <div class="board-foot">
           <span>{words.both}, {board.facts.minutes} {words.minutes}</span>
           <a class="scene-button scene-button-start" href={to(lessonUrl(board.plan.id))} aria-label={`${words.start}: ${board.plan.title[own]}`}>{words.start}<Icon name="arrow-right" /></a>
         </div>
       </div>
       <ul class="posters" aria-label={words.groups}>
-        {rooms.slice(0, 4).map(({ id, name, colour, poster, ready }, i) => (
+        {rooms.slice(0, 4).map(({ id, name, colour, ready }, i) => (
           <li>
             <a class="poster" style={`--paper: ${colour}; --tilt: ${tilts[i]}deg`} href={`#${id}`}>
-              <span class="poster-art"><span class="poster-scene" set:html={art(poster)} /></span>
+              <span class="poster-art"><span class="poster-scene" set:html={posters[i]} /></span>
               <span class="poster-name">{name[language]}</span>
               <span class="poster-count">{words.count(ready.length)}</span>
             </a>

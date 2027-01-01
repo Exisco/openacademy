@@ -34,6 +34,17 @@ it.each(siteLanguages)('the room of kinder has every group of picture books, lea
   }
 });
 
+it.each(siteLanguages)('the kinder page writes each drawing out before it points to it, in "%s"', (language) => {
+  const { html } = scene(pathIn(language, '/kinder/'));
+  const pointers = [...html.matchAll(/<use href="#(drawn-[\w-]+)"/g)];
+  expect(pointers.length).toBeGreaterThan(0);
+  for (const { 1: id, index } of pointers) {
+    const written = html.indexOf(`<g id="${id}">`);
+    expect(written, id).toBeGreaterThan(-1);
+    expect(written, id).toBeLessThan(index);
+  }
+});
+
 it.each(siteLanguages)('has the button that stops the Christmas snow in every scene, hidden until it snows, in "%s"', (language) => {
   for (const path of ['/', ...levels.filter((l) => l.open).map(({ id }) => `/${id}/`)]) {
     expect(scene(pathIn(language, path)).scene, path).toMatch(/<button[^>]*snow-button[^>]* hidden/);

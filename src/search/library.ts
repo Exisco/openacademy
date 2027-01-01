@@ -11,8 +11,17 @@ import type { Item } from './match';
 
 const fromHome = (url: string) => url.slice(1);
 
-/** Words families use that our own names lack. */
-const alsoCalled: Record<string, string> = { mathematics: 'math maths', 'life-skills': 'gmrc values money pera health kalusugan panglawas', 'reading-and-literature': 'phonics stories books kuwento panitikan' };
+const health = 'health kalusugan panglawas';
+/** Words families use that our own names lack, for a subject, for a group of topics in it or for one lesson. */
+const alsoCalled: Record<string, string> = {
+  mathematics: 'math maths',
+  'life-skills': 'gmrc values money pera',
+  'reading-and-literature': 'phonics stories books kuwento panitikan',
+  'Staying healthy': health,
+  'my-family-keeps-me-well': health,
+  'i-take-care-of-my-life': health,
+  'my-changing-self': health,
+};
 
 export async function searchItems(language: SiteLanguage): Promise<Item[]> {
   const exams = await getExams();
@@ -30,7 +39,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
   const found = lessons.map(({ plan, facts, parts }): Item => {
     const exam = exams.find((e) => e.lesson?.id === plan.id);
     const topic = topics.find((t) => t.id === topicOf(plan.id));
-    const groups = topic?.group ? siteLanguages.map((each) => groupIn(each, topic.group!)) : [];
+    const groups = topic?.group ? [...siteLanguages.map((each) => groupIn(each, topic.group!)), alsoCalled[topic.group]] : [];
     const ideas = siteLanguages.map((each) => scienceIdeaIn(each, plan.id));
     return {
       path: fromHome(lessonUrl(plan.id)),
@@ -40,7 +49,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
       ...place(plan.level, plan.subject, plan.term),
       ...(exam && { exam: fromHome(examUrl(exam.id)) }),
       ...([facts, exam?.facts].some((f) => f?.review.status === 'pending') && { toReview: true }),
-      words: [plan.title, [topic?.title, ...groups, ...ideas].filter(Boolean).join(' '), subjectWords(plan.subject), `${parts.objective} ${plan.competency.text} ${plan.competency.code ?? ''}`],
+      words: [plan.title, [topic?.title, ...groups, ...ideas].filter(Boolean).join(' '), [subjectWords(plan.subject), alsoCalled[plan.id]].filter(Boolean).join(' '), `${parts.objective} ${plan.competency.text} ${plan.competency.code ?? ''}`],
     };
   });
   const mixed = exams.filter((e) => !e.lesson).map((exam): Item => ({
