@@ -78,7 +78,7 @@ export const subjects: Subject[] = [
   {
     id: 'life-skills',
     name: 'Life Skills',
-    about: "Good manners and values, based on DepEd's Good Manners and Right Conduct (GMRC), and financial literacy topics of our own.",
+    about: "Good manners and values, based on DepEd's Good Manners and Right Conduct (GMRC), and topics of our own on staying healthy and financial literacy.",
     officialName: 'Good Manners and Right Conduct (GMRC)',
     translated: true,
   },
@@ -107,6 +107,11 @@ const own = (subject: string, language: Language) => (grade: number, id: string,
   ...lesson(subject, language)(grade, id, title, aim, {}), ownTopic: true,
 });
 const money = own('life-skills', 'en');
+/**
+ * Staying well before getting sick: habits, check-ups and protection. DepEd teaches Health with PE from
+ * Grade 4, which we haven't mapped yet, so these are our own topics and claim no competency.
+ */
+const health = own('life-skills', 'en');
 /** Reading and Literature, by the language of the story. */
 const kuwento = own('reading-and-literature', 'fil');
 const story = own('reading-and-literature', 'en');
@@ -339,6 +344,13 @@ export const plannedLessons: PlannedLesson[] = [
   money(4, 'choose-before-you-spend', 'Choose before you spend', 'Compare choices before spending, and explain the choice.'),
   money(5, 'make-a-simple-budget', 'Make a simple budget', 'Plan how to use a fixed amount of money, needs first.'),
   money(6, 'spot-a-scam', 'Spot a scam', 'Recognize warning signs of a scam and say what to do.'),
+
+  health(1, 'strong-teeth', 'Strong teeth', 'Say how to keep teeth strong, and why we care for them before they hurt.'),
+  health(2, 'a-check-up-when-i-am-well', 'A check-up when I am well', 'Say what happens at a check-up, and why we have one even when we feel well.'),
+  health(3, 'stop-the-dengue-mosquito', 'Stop the dengue mosquito', 'Stop mosquitoes from growing near home, and say what to do when someone has a fever.'),
+  health(4, 'a-plate-that-keeps-me-well', 'A plate that keeps me well', 'Plan a balanced plate, and explain how it helps the body stay well.'),
+  health(5, 'how-vaccines-protect-us', 'How vaccines protect us', 'Explain how a vaccine gets the body ready for a disease, and how it protects other people too.'),
+  health(6, 'stop-germs-on-their-way', 'Stop germs on their way', 'Explain how common diseases spread, and choose actions that stop them.'),
 ];
 
 export function getPlannedLesson(id: string): PlannedLesson {
@@ -574,6 +586,12 @@ const lessonTopics: Record<string, string> = {
   'choose-before-you-spend': 'g4-money-choices',
   'make-a-simple-budget': 'g5-money-budget',
   'spot-a-scam': 'g6-money-scams',
+  'strong-teeth': 'g1-health-teeth',
+  'a-check-up-when-i-am-well': 'g2-health-check-ups',
+  'stop-the-dengue-mosquito': 'g3-health-dengue',
+  'a-plate-that-keeps-me-well': 'g4-health-food',
+  'how-vaccines-protect-us': 'g5-health-vaccines',
+  'stop-germs-on-their-way': 'g6-health-germs',
 };
 
 export const topicOf = (planId: string): string | undefined => lessonTopics[planId];

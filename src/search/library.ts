@@ -12,7 +12,7 @@ import type { Item } from './match';
 const fromHome = (url: string) => url.slice(1);
 
 /** Words families use that our own names lack. */
-const alsoCalled: Record<string, string> = { mathematics: 'math maths', 'life-skills': 'gmrc values money pera', 'reading-and-literature': 'phonics stories books kuwento panitikan' };
+const alsoCalled: Record<string, string> = { mathematics: 'math maths', 'life-skills': 'gmrc values money pera health kalusugan panglawas', 'reading-and-literature': 'phonics stories books kuwento panitikan' };
 
 export async function searchItems(language: SiteLanguage): Promise<Item[]> {
   const exams = await getExams();
