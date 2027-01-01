@@ -64,7 +64,7 @@ async function daily(service) {
 async function endPauses(service) {
   const { resumed, failed } = await service.endPauses(dateIn(0));
   if (resumed) console.log(`Started the emails again for ${resumed} whose pause is over.`);
-  if (failed) throw new Error(`Couldn't end ${failed} pauses. Tomorrow's run tries again, but those parents may miss the emails that go out today.`);
+  if (failed) throw new Error(`Couldn't end ${failed} pauses. Those parents may miss the emails that go out today, or may get them although they paused again. Tomorrow's run tries again, but can't find anyone who is on neither list now: see docs/MAINTAINING.md, under "Email new lessons to parents".`);
   if (!(await service.places()).paused) throw new Error(`Resend has no "${pausedName}", so no pause can start or end. See docs/MAINTAINING.md, under "Email new lessons to parents".`);
 }
 
@@ -72,7 +72,7 @@ async function endPauses(service) {
 async function checkParents(service) {
   if (!lessonEmailsOpen || !isTimeToSend(Date.now())) return;
   const failed = await service.checkParents(dateIn(0));
-  if (failed) throw new Error(`Couldn't check ${failed} parents, so their pause link may not work, or they may get the emails during a pause. The next run on a weekend tries again. If that fails too, run: npm run newsletter -- setup`);
+  if (failed) throw new Error(`Couldn't check ${failed} parents, so their pause link may not work, or they may get the emails during a pause. The next run on a weekend tries again. If that fails too, run: npm run newsletter -- setup. It can't find anyone who is on neither list now: see docs/MAINTAINING.md, under "Email new lessons to parents".`);
 }
 
 async function forget(service) {

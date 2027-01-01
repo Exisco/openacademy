@@ -79,20 +79,46 @@ export function resend(key: string) {
    * broke off before, the last to look puts it right.
    */
   const settle = async (id: string, today: string, { segment, paused }: { segment: string; paused?: string }) => {
-    for (let turn = 1; turn <= 4; turn++) {
+    for (let turn = 1; ; turn++) {
       const isPaused = isPausedOn(today, await ask<Contact>('GET', `contacts/${id}`));
       if (isPaused && !paused) throw new Error(`Resend has no "${pausedName}". Run: npm run newsletter -- setup`);
       const [right, wrong] = isPaused ? [paused!, segment] : [segment, paused];
       const lists = await listsOf(id);
       const leaves = wrong !== undefined && lists.includes(wrong);
       if (lists.includes(right) && !leaves) return isPaused;
-      if (!lists.includes(right)) await ask('POST', `contacts/${id}/segments/${right}`);
+      if (turn > 4) throw new Error('The lists of a parent keep changing');
+      if (!lists.includes(right)) await ask('POST', `contacts/${id}/segments/${right}`).catch(async (error) => {
+        // Somebody else may have put them on it at the same moment.
+        if (!(await listsOf(id)).includes(right)) throw error;
+      });
       if (leaves) await ask('DELETE', `contacts/${id}/segments/${wrong}`).catch((error) => {
         // Somebody else took them off it at the same moment.
         if (!(error instanceof Refused && error.status === 404)) throw error;
       });
+      // Not after the first change, which is mostly the only one. After that, Resend may need a moment to show it.
+      await wait((turn - 1) / 4);
     }
-    throw new Error('The lists of a parent keep changing');
+  };
+  /** How many seconds until a second try, for Resend to recover. What the daily run does before the emails go out is tried twice, because a mistake there changes who gets them. */
+  const pauseBetween = 5;
+  const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
+  /** Does this for each parent, and then once more for those where it failed. Trouble with one doesn't stop the others. Returns how many failed both times. */
+  const eachTwice = async (ids: string[], work: (id: string) => Promise<void>) => {
+    for (let turn = 1; turn <= 2; turn++) {
+      if (turn === 2 && ids.length) await wait(pauseBetween);
+      const failed: string[] = [];
+      for (const id of ids) {
+        await wait(0.25);
+        try {
+          await work(id);
+        } catch (error) {
+          // Deleted meanwhile.
+          if (!(error instanceof Refused && error.status === 404)) failed.push(id);
+        }
+      }
+      ids = failed;
+    }
+    return ids.length;
   };
 
   return {
@@ -135,7 +161,8 @@ export function resend(key: string) {
     },
     /** Adds these grades to those that the address already gets. Someone who had stopped all emails gets only these. It ends a pause. */
     async subscribe(email: string, gradeIds: string[]) {
-      const { segment, topics, topicOf } = await this.places();
+      const places = await this.places();
+      const { segment, topics, topicOf } = places;
       const chosen = grades.filter(({ id }) => gradeIds.includes(id)).map(({ name }) => ({ id: topicOf(name), subscription: 'opt_in' }));
       const contact = `contacts/${encodeURIComponent(email)}`;
       let known: Contact;
@@ -151,7 +178,7 @@ export function resend(key: string) {
       const old = known.unsubscribed ? others.map(({ id }) => ({ id, subscription: 'opt_out' })) : [];
       await ask('PATCH', `${contact}/topics`, [...chosen, ...old]);
       // Missing if the owner added the address by hand, or made the segment again.
-      await this.resume(known.id);
+      await this.resume(known.id, places);
       await ask('PATCH', contact, { unsubscribed: false });
       if (!hasLink(known)) await this.tryToGiveLink(known.id);
     },
@@ -168,25 +195,22 @@ export function resend(key: string) {
      * the list anyone whose pause broke off halfway. Returns how many it couldn't do that for.
      */
     async checkParents(today: string) {
-      const places = await this.places();
-      let failed = 0;
-      for (const { id, unsubscribed } of await this.parents(places.segment)) {
-        if (unsubscribed) continue;
-        await wait(0.25);
-        try {
-          const parent = await ask<Contact>('GET', `contacts/${id}`);
-          const isPaused = isPausedOn(today, parent);
-          if (hasLink(parent) && !isPaused) continue;
-          // Looks at the contact itself, in case Resend lists everyone.
-          if (!(await listsOf(id)).includes(places.segment)) continue;
-          if (isPaused) await settle(id, today, places);
-          if (!hasLink(parent)) await giveLink(id);
-        } catch (error) {
-          // Deleted meanwhile.
-          if (!(error instanceof Refused && error.status === 404)) failed++;
+      const places = await twice(() => this.places());
+      /** Those we began to move. A second try must finish that, whatever their date and lists are by then. */
+      const moving = new Set<string>();
+      const ids = (await twice(() => this.parents(places.segment))).filter(({ unsubscribed }) => !unsubscribed).map(({ id }) => id);
+      return eachTwice(ids, async (id) => {
+        const parent = await ask<Contact>('GET', `contacts/${id}`);
+        const moves = moving.has(id) || isPausedOn(today, parent);
+        if (hasLink(parent) && !moves) return;
+        // Looks at the contact itself, in case Resend lists everyone.
+        if (!moving.has(id) && !(await listsOf(id)).includes(places.segment)) return;
+        if (moves) {
+          moving.add(id);
+          await settle(id, today, places);
         }
-      }
-      return failed;
+        if (!hasLink(parent)) await giveLink(id);
+      });
     },
     /** Whose link this is and if they stopped all emails, or null if it isn't one that we gave. */
     async ownerOf(link: string) {
@@ -206,43 +230,32 @@ export function resend(key: string) {
       await ask('PATCH', `contacts/${id}`, { properties: { paused_until: until } });
       await settle(id, today, places);
     },
-    /** Puts someone among those who get the emails, whether they were paused or not. */
-    async resume(id: string) {
-      const places = await this.places();
+    /** Puts someone among those who get the emails, whether they were paused or not. Asks for the places only if it isn't given them. */
+    async resume(id: string, known?: { segment: string; paused?: string }) {
+      const places = known ?? await this.places();
       // Resend refuses the property until `setUp` has made it, and then nobody has a date either.
       if ((await ask<Contact>('GET', `contacts/${id}`)).properties?.paused_until) await ask('PATCH', `contacts/${id}`, { properties: { paused_until: null } });
       await settle(id, dateIn(0), places);
     },
-    /** Starts the emails again for everyone whose pause ends today or ended before. Trouble with one doesn't stop the others. */
+    /** Starts the emails again for everyone whose pause ends today or ended before. */
     async endPauses(today: string) {
-      // Everything here is tried twice, because whoever is still paused when the emails go out misses them. The wait is for Resend to recover.
-      const pauseBetween = 5;
-      const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
       const places = await twice(() => this.places());
       const { paused } = places;
       const count = { resumed: 0, failed: 0 };
       if (!paused) return count;
-      /** Those we know to be parents. A second try must finish their move, even if they aren't among the paused any more. */
-      const ours = new Set<string>();
-      let ids = (await twice(() => this.parents(paused))).map(({ id }) => id);
-      for (let turn = 1; turn <= 2; turn++) {
-        if (turn === 2 && ids.length) await wait(pauseBetween);
-        const failed: string[] = [];
-        for (const id of ids) {
-          await wait(0.25);
-          try {
-            // Looks at the contact itself, in case Resend lists everyone.
-            if (!ours.has(id) && !(await listsOf(id)).includes(paused)) continue;
-            ours.add(id);
-            if (!(await settle(id, today, places))) count.resumed++;
-          } catch (error) {
-            // Deleted meanwhile.
-            if (!(error instanceof Refused && error.status === 404)) failed.push(id);
-          }
+      /** Those we know to be parents, and if they were among the paused when we first looked. A second try must finish their move, whatever their lists are by then. */
+      const ours = new Map<string, boolean>();
+      const ids = (await twice(() => this.parents(paused))).map(({ id }) => id);
+      count.failed = await eachTwice(ids, async (id) => {
+        if (!ours.has(id)) {
+          // Looks at the contact itself, in case Resend lists everyone. Someone who just started the emails again may be pausing them once more, so their date decides too.
+          const lists = await listsOf(id);
+          if (!lists.includes(paused) && !lists.includes(places.segment)) return;
+          ours.set(id, lists.includes(paused));
         }
-        ids = failed;
-      }
-      return { ...count, failed: ids.length };
+        if (!(await settle(id, today, places)) && ours.get(id)) count.resumed++;
+      });
+      return count;
     },
     /**
      * Forgets every parent who stopped all emails, at once or by taking the tick off each grade. One without a grade
