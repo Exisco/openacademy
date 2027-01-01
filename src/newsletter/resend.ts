@@ -97,7 +97,7 @@ export function resend(key: string) {
       const lists = await listsOf(id);
       const leaves = wrong !== undefined && lists.includes(wrong);
       const isRight = lists.includes(right) && !leaves;
-      if (isRight || turn > 4) {
+      if (isRight || turn > 6) {
         // Resend may have taken our changes and still show the old lists. That is enough for a parent, but not before the emails go out: the daily run tries again.
         const isDone = (lists.includes(right) || confirmed.get(right) === true) && (!leaves || confirmed.get(wrong) === false);
         if (!isRight && (wanted === undefined || !isDone)) throw new Error('The lists of a parent keep changing');
@@ -113,7 +113,8 @@ export function resend(key: string) {
         await wait(1);
         isOn = (await listsOf(id)).includes(right);
         if (isOn) confirmed.set(right, true);
-        else if (!(confirmed.get(right) && error instanceof Refused && error.status < 500)) throw error;
+        // Only a 409 can mean that they are on it. After any other answer they may be on neither list.
+        else if (!(confirmed.get(right) && error instanceof Refused && error.status === 409)) throw error;
         // Somebody else may have put them back on the wrong list since we took them off it.
         else if (leaves) confirmed.delete(wrong);
       });
