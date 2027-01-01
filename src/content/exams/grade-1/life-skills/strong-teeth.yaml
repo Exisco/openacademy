@@ -1,0 +1,112 @@
+plan: strong-teeth
+minutes: 7
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "How I care for my teeth"
+    questions:
+      - ask: "Which one cleans our teeth?"
+        level: easy
+        choices: ["a spoon", "a comb", "a toothbrush"]
+        answer: "a toothbrush"
+        why: "We brush our teeth with a toothbrush."
+      - ask: "How many times do we brush each day?"
+        level: easy
+        choices: ["one time", "two times", "zero times"]
+        answer: "two times"
+        why: "We brush two times a day: after breakfast and before bed."
+      - ask: "How much toothpaste do we use?"
+        level: easy
+        choices: ["as small as a pea", "as big as a hand", "as big as an egg"]
+        answer: "as small as a pea"
+        why: "A little toothpaste is enough."
+      - ask: "You finished brushing. What do you do with the toothpaste in your mouth?"
+        level: easy
+        choices: ["Chew it", "Swallow it", "Spit it out"]
+        answer: "Spit it out"
+        why: "We spit out toothpaste. We don't swallow it."
+      - ask: "Whose toothbrush do you use?"
+        level: easy
+        choices: ["any brush I see", "my friend's", "my own"]
+        answer: "my own"
+        why: "Each person uses their own toothbrush."
+      - ask: "Mina brushed after breakfast. She ate dinner. Now it is time for bed. What does she do for her teeth?"
+        level: hard
+        choices: ["Eat candy first", "Brush again", "Wait for tomorrow"]
+        answer: "Brush again"
+        why: "Food is on her teeth again. She brushes before bed too."
+      - ask: "Lito brushed only the front of his teeth. What does he do next?"
+        level: hard
+        choices: ["Brush the back and the top too", "Stop, because he is done", "Brush only the front again"]
+        answer: "Brush the back and the top too"
+        why: "Food can stay on every side, so he brushes the front, the back and the top."
+      - ask: "Mina and her cousin have one toothbrush. What is the best thing to do?"
+        level: hard
+        choices: ["Get one brush for each child", "Share the brush every day", "Stop brushing"]
+        answer: "Get one brush for each child"
+        why: "Each child needs their own brush. A grown-up can help them get one."
+      - ask: "Lito brushed his teeth. He counted to five. Then he stopped. What is right?"
+        level: hard
+        choices: ["He brushed too long", "He needs more time", "He is all done"]
+        answer: "He needs more time"
+        why: "We brush slowly for two minutes. Counting to five is too short."
+      - ask: "Mina wants to swallow the toothpaste because it tastes sweet. What do you tell her?"
+        level: hard
+        choices: ["Put more on the brush", "Swallow all of it", "Spit it out. It is not food"]
+        answer: "Spit it out. It is not food"
+        why: "Toothpaste is for cleaning. We spit it out, even if it tastes good."
+  - name: "Why I care for my teeth"
+    questions:
+      - ask: "What can germs make in a tooth?"
+        level: easy
+        choices: ["a star", "a hole", "a seed"]
+        answer: "a hole"
+        why: "Germs can make a hole in a tooth, and it can hurt."
+      - ask: "Which food do tooth germs like a lot?"
+        level: easy
+        choices: ["candy", "egg", "fish"]
+        answer: "candy"
+        why: "Germs in our mouth like sweet food."
+      - ask: "You are thirsty. Which drink is best for your teeth?"
+        level: easy
+        choices: ["sweet juice", "a soft drink", "water"]
+        answer: "water"
+        why: "Water has no sugar, so it is best for our teeth."
+      - ask: "Who looks at our teeth and helps keep them well?"
+        level: easy
+        choices: ["a dentist", "a farmer", "a driver"]
+        answer: "a dentist"
+        why: "A dentist takes care of teeth."
+      - ask: "Your tooth hurts. What do you do?"
+        level: easy
+        choices: ["Tell a grown-up", "Keep it a secret", "Eat more candy"]
+        answer: "Tell a grown-up"
+        why: "Tell a grown-up right away, so you can get help."
+      - ask: "Lito says, \"I can't see germs, so they are not there.\" What is true?"
+        level: hard
+        choices: ["Germs are as big as ants", "Germs are too small to see", "Lito has no germs"]
+        answer: "Germs are too small to see"
+        why: "Germs are very tiny. They are there even when we can't see them."
+      - ask: "Mina's teeth feel good. Can she visit the dentist?"
+        level: hard
+        choices: ["No, only when they hurt", "No, dentists are only for Lola", "Yes, to keep them well"]
+        answer: "Yes, to keep them well"
+        why: "A dentist can find a tiny hole before it hurts."
+      - ask: "Lito ate sweet rice cake. He can't brush at school. What can he drink to help his teeth?"
+        level: hard
+        choices: ["water", "a soft drink", "sweet juice"]
+        answer: "water"
+        why: "Water helps wash the sweet bits away. He brushes at home later."
+      - ask: "Ben's tooth hurts. He is scared to tell Mama because he ate candy. What is best?"
+        level: hard
+        choices: ["Wait until it stops", "Tell Mama now", "Hide and cry"]
+        answer: "Tell Mama now"
+        why: "It is not his fault. Mama can help him when she knows."
+      - ask: "Ben says, \"My teeth feel fine. I will brush when they hurt.\" What is the best answer?"
+        level: hard
+        choices: ["\"Yes, wait until they hurt.\"", "\"Brush only on Sundays.\"", "\"Brush today, before a hole starts.\""]
+        answer: "\"Brush today, before a hole starts.\""
+        why: "A hole can start before a tooth hurts, so we brush every day."

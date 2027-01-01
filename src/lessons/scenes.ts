@@ -267,6 +267,11 @@ const cast = {
   'big-fish': { en: 'a giant fish with an open mouth', fil: 'isang dambuhalang isdang nakanganga', art: `${move(0, 9, `<path d="M-44-24L-66-42l3 19-3 17z" fill="${NIGHT}"/><path d="M-12-45l10-14 14 11z" fill="${NIGHT}"/><path d="M50-40C24-56-30-52-46-24-30 2 26 6 50-8L26-22z" fill="${BLUE}"/><path d="M47-38l1 7-7-2zM46-10v-7l-7 3z" fill="#fff" stroke-width="1.4"/><circle cx="20" cy="-37" r="4.500" fill="#fff"/>${dots([21, -37])}${line('M4-34q-7 11 0 22M-24-28q4 4 8 0M-24-16q4 4 8 0')}`)}<path d="M-82.8-.7q10.4-5.6 20.7 0t20.7 0 20.7 0 20.7 0 20.7 0 20.7 0 20.7 0 20.7 0V18h-165.6z" fill="${WATER}" stroke="none"/>${line('M-82.8-.7q10.4-5.6 20.7 0t20.7 0 20.7 0 20.7 0 20.7 0 20.7 0 20.7 0 20.7 0')}` },
   bones: { en: 'a few bones', fil: 'ilang buto', art: `${[[-20, 0, 0], [16, -2, -24], [-4, -6, 12]].map(([x, y, turn]) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(.62)"><path d="M-14-15c-9-8-14 3-7 6-7 4-1 13 7 6h28c8 7 14-2 7-6 7-3 2-14-7-6z" fill="#fff"/></g>`).join('')}` },
   'stove-broken': { en: 'a clay stove that has cracked', fil: 'isang nabiyak na kalan', art: `<path d="M-22-26h44l-6 26h-32z" fill="#d6804a"/><path d="M-26-33h52v8h-52z" fill="#d6804a"/><path d="M-8-9q8-10 16 0v9H-8z" fill="${MUD}"/>${line('M2-33l-6 8 7 6-5 6', 3)}` },
+  // For the picture book about places in the community.
+  market: { en: 'a market stall with fruit and vegetables', fil: 'isang puwesto sa palengke na may prutas at gulay', art: `<path d="M-30-62V0M30-62V0" fill="none" stroke-width="4"/><path d="M-36-78h72l6 18h-84z" fill="#fff"/><path d="M-36-78h14l-4 18h-16zM-8-78H8l2 18h-20zM22-78h14l6 18H26z" fill="${RED}"/><path d="M-34-24h68V0h-68z" fill="${BROWN}"/>${line('M-34-12h68')}<g fill="${YELLOW}"><circle cx="-24" cy="-29" r="5"/><circle cx="-14" cy="-29" r="5"/><circle cx="-19" cy="-37" r="5"/></g><g fill="${LEAFY}"><circle cx="2" cy="-30" r="6"/><circle cx="12" cy="-30" r="6"/></g><g fill="${RED}"><circle cx="24" cy="-29" r="5"/></g>` },
+  'health-center': { en: 'a health center with a cross on its wall', fil: 'isang health center na may krus sa dingding', art: `<path d="M-38-50h76V0h-76z" fill="#fff"/><path d="M-44-62h88v12h-88z" fill="${LEAFY}"/><path d="M-9-26H9V0H-9z" fill="${BLUE}"/><path d="M-4-46h8v5h5v7H4v5h-8v-5h-5v-7h5z" fill="${LEAFY}" stroke-width="1.6"/><path d="M-31-36h14v14h-14zM17-36h14v14H17z" fill="${WATER}"/>` },
+  school: { en: 'a school with a flagpole', fil: 'isang paaralang may tagdan ng watawat', art: `<path d="M-34-42h76V0h-76z" fill="${STEM}"/><path d="M-40-42L4-66l44 24z" fill="${RED}"/><path d="M-4-24h16V0H-4z" fill="${BROWN}"/><path d="M-27-32h14v14h-14zM21-32h14v14H21z" fill="${WATER}"/>${line('M-46 0V-84', 3)}<path d="M-46-84h26v7h-26z" fill="${BLUE}"/><path d="M-46-77h26v7h-26z" fill="${RED}"/><path d="M-46-84l11 7-11 7z" fill="#fff"/>` },
+  slide: { en: 'a playground slide', fil: 'isang padulasan sa palaruan', art: `${line('M-30 0V-56M-16 0V-56', 3.5)}${line('M-30-10h14M-30-22h14M-30-34h14M-30-46h14', 2.4)}<path d="M-32-58h20C2-56 10-10 40-10v8C2-2-4-48-14-50h-18z" fill="${YELLOW}"/>${line('M-32-58v-12h16v12M30-3v3', 2.4)}` },
 } as const;
 
 const window = `<path d="M96 20h48v44H96z" fill="#5a6f9e"/><circle cx="131" cy="34" r="7" fill="${YELLOW}" stroke="none"/>${line('M120 20v44M96 42h48')}`;
@@ -290,11 +295,21 @@ const places = {
   plain: { en: '', fil: '', art: '' },
 } as const;
 
-/** Draws a scene and says it in words, or explains what is wrong with the line. `alone` is the drawing without its words, for a page that says them itself. */
-export function drawScene(source: string, language: Language, fail: (message: string) => Error): { art: string; label: string; alone: string } {
+/**
+ * Draws a scene and says it in words, or explains what is wrong with the line. `alone` is the drawing without its words, for a page that says them itself.
+ * A page with many scenes passes one `drawn` set for all of them: what an earlier scene drew is then pointed to, not written out again, which keeps the page light.
+ */
+export function drawScene(source: string, language: Language, fail: (message: string) => Error, drawn?: Set<string>): { art: string; label: string; alone: string } {
   const [, place = '', who = ''] = /^([a-z]+)(?::\s*(.+))?$/.exec(source.trim()) ?? [];
   if (!Object.hasOwn(places, place)) throw fail(`Start a scene with a place: ${Object.keys(places).join(', ')}. For example, night: child 25, dog 70.`);
   const setting = places[place as keyof typeof places];
+  const once = (id: string, art: string) => {
+    if (!drawn || !art) return art;
+    if (drawn.has(id)) return `<use href="#drawn-${id}"/>`;
+    drawn.add(id);
+    return `<g id="drawn-${id}">${art}</g>`;
+  };
+  const scenery = once(`place-${place}`, setting.art);
   const seen: string[] = [];
   const actors = who.split(',').filter((s) => s.trim()).map((part) => {
     const [name, ...how] = part.trim().split(/\s+/);
@@ -307,9 +322,9 @@ export function drawScene(source: string, language: Language, fail: (message: st
     const size = words.includes('big') ? 1.45 : words.includes('small') ? 0.7 : 1;
     const actor = cast[name as keyof typeof cast];
     if (!seen.includes(actor[language])) seen.push(actor[language]);
-    return `<g transform="translate(${Math.round(across * width) / 100} ${ground - Math.round(up * height) / 100}) scale(${words.includes('flip') ? -size : size} ${size})">${actor.art}</g>`;
+    return `<g transform="translate(${Math.round(across * width) / 100} ${ground - Math.round(up * height) / 100}) scale(${words.includes('flip') ? -size : size} ${size})">${once(name, actor.art)}</g>`;
   });
-  const body = `<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${setting.art}${actors.join('')}</g>`;
+  const body = `<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${scenery}${actors.join('')}</g>`;
   const label = [setting[language], seen.join(', ')].filter(Boolean).join(': ');
   return { art: `<div class="picture"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${body}</svg></div>`, label, alone: `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${body}</svg>` };
 }

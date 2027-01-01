@@ -1,0 +1,112 @@
+plan: stop-the-dengue-mosquito
+minutes: 9
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Stop new mosquitoes"
+    questions:
+      - ask: "Where do dengue mosquitoes lay their eggs?"
+        level: easy
+        choices: ["in dry sand", "in still water", "in hot fire"]
+        answer: "in still water"
+        why: "They lay eggs in water that stays in one place."
+      - ask: "What does ***takip*** mean in the four T's?"
+        level: easy
+        choices: ["fill every can with water", "cover the water we keep", "paint the pail a dark color"]
+        answer: "cover the water we keep"
+        why: "*Takip* means cover. Mosquitoes can't get in to lay eggs."
+      - ask: "An old can is full of rainwater that nobody needs. What should be done?"
+        level: easy
+        choices: ["Leave it there until summer", "Pour the water out", "Add more water to it"]
+        answer: "Pour the water out"
+        why: "This is *taktak*. Without water, the eggs can't grow."
+      - ask: "How often should we look for still water at home?"
+        level: easy
+        choices: ["at least once a week", "only at Christmas", "once a year"]
+        answer: "at least once a week"
+        why: "New mosquitoes can grow in about a week."
+      - ask: "Which one can hold still water after the rain?"
+        level: easy
+        choices: ["a flat, dry board", "a hanging shirt", "an old tire"]
+        answer: "an old tire"
+        why: "Rain collects inside a tire and stays there."
+      - ask: "A family has a drum of water for washing, and an old can full of rainwater. What should an adult do?"
+        level: hard
+        choices: ["cover the drum and pour out the can", "pour out both", "cover the can and leave the drum open"]
+        answer: "cover the drum and pour out the can"
+        why: "They need the water in the drum, so they cover it. Nobody needs the water in the can."
+      - ask: "Migo emptied a pail and left it standing up in the yard. It may rain tonight. What should he do next?"
+        level: hard
+        choices: ["Leave it standing up", "Turn it over", "Put a little water in it"]
+        answer: "Turn it over"
+        why: "This is *taob*. A pail that is upside down can't collect rain."
+      - ask: "An adult pours out a water jar, then fills it again without scrubbing it. Why can new mosquitoes still grow there?"
+        level: hard
+        choices: ["It makes the water taste sweet", "It makes the jar hold more water", "Eggs may still be stuck to the sides"]
+        answer: "Eggs may still be stuck to the sides"
+        why: "Pouring out the water may leave eggs on the sides."
+      - ask: "Joy's yard has no water today. It will rain all week. What is the best plan?"
+        level: hard
+        choices: ["Look again after the rain", "Never look again after today", "Look again next year"]
+        answer: "Look again after the rain"
+        why: "Rain can fill new places, so we keep looking."
+      - ask: "There is water in a deep, open drum. Joy is alone in the yard. What should she do?"
+        level: hard
+        choices: ["Lean in to scoop it out", "Climb up on the drum", "Call an adult"]
+        answer: "Call an adult"
+        why: "She could fall in. An adult takes care of deep drums."
+  - name: "Stay safe from dengue"
+    questions:
+      - ask: "How does dengue pass from one person to another?"
+        level: easy
+        choices: ["through a mosquito bite", "through sharing a book", "through a loud noise at night"]
+        answer: "through a mosquito bite"
+        why: "A mosquito bites a person with dengue, and later bites someone else."
+      - ask: "When do dengue mosquitoes bite most?"
+        level: easy
+        choices: ["only in cold weather", "only at midnight", "in the daytime"]
+        answer: "in the daytime"
+        why: "They bite mostly in the daytime, so we protect ourselves then too."
+      - ask: "Which clothes protect you better from bites?"
+        level: easy
+        choices: ["a sando and a pair of shorts", "a swimsuit and slippers", "long sleeves and pants"]
+        answer: "long sleeves and pants"
+        why: "Clothes that cover your skin make it harder for mosquitoes to bite."
+      - ask: "You have a fever. What is the first thing to do?"
+        level: easy
+        choices: ["Tell an adult", "Keep it a secret", "Take any medicine you find"]
+        answer: "Tell an adult"
+        why: "An adult can ask a health worker what to do."
+      - ask: "Who should give you medicine?"
+        level: easy
+        choices: ["my classmate", "an adult I trust", "nobody, I take it myself"]
+        answer: "an adult I trust"
+        why: "Medicine can be dangerous if you take it by yourself."
+      - ask: "Lola says, \"It's only a fever. It can't be dengue.\" What is true?"
+        level: hard
+        choices: ["A fever can never be dengue", "Every fever is surely dengue", "A health worker can help find out"]
+        answer: "A health worker can help find out"
+        why: "A fever can have many causes. A health worker knows how to check."
+      - ask: "The baby naps at ten in the morning. What helps protect her from dengue mosquitoes?"
+        level: hard
+        choices: ["a mosquito net over her bed", "a pail of water near her bed", "a bright lamp beside her bed"]
+        answer: "a mosquito net over her bed"
+        why: "Dengue mosquitoes bite in the daytime, so a net helps at nap time too."
+      - ask: "Migo's friend has dengue. Migo says, \"I'll catch it if I talk to him.\" What is right?"
+        level: hard
+        choices: ["Talking spreads dengue", "Dengue needs a mosquito to carry it", "Dengue spreads by sharing a joke"]
+        answer: "Dengue needs a mosquito to carry it"
+        why: "Dengue passes through mosquito bites, not through talking."
+      - ask: "Joy has a fever. Her cousin offers a pill that helped **him** last month. What should Joy do?"
+        level: hard
+        choices: ["Take half of it", "Say no and tell an adult", "Take it with juice"]
+        answer: "Say no and tell an adult"
+        why: "A pill that helped one person can harm another."
+      - ask: "Which family does **both**: stops new mosquitoes and keeps bites away?"
+        level: hard
+        choices: ["one that uses a net but keeps open cans of water", "one that covers its water jars and uses a net", "one that covers its jars but never thinks about bites"]
+        answer: "one that covers its water jars and uses a net"
+        why: "Covered jars stop new mosquitoes, and a net keeps bites away."

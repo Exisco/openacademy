@@ -6,6 +6,7 @@ import { competencyLists } from '../src/curriculum/competencies';
 import { plannedLessons } from '../src/curriculum/catalogue';
 import { plain, pictureBookSchema, spokenLines, voiceOf } from '../src/kindergarten/format';
 import { getPictureBook, groups, pictureBooks } from '../src/kindergarten/plan';
+import { drawScene } from '../src/lessons/scenes';
 
 const folder = 'src/content/kindergarten';
 const books = readdirSync(folder).map((file) => ({ id: file.replace('.yaml', ''), facts: pictureBookSchema.parse(parse(readFileSync(`${folder}/${file}`, 'utf8'))) }));
@@ -57,4 +58,15 @@ it('has a recording for every English line, and no others', () => {
   const lines = books.flatMap(({ id, facts }) => spokenLines(getPictureBook(id).title.en, facts));
   const files = readdirSync('public/voice', { withFileTypes: true }).filter((file) => file.isFile() && file.name !== '.DS_Store').map((file) => file.name).sort();
   expect(files, 'Run `npm run kindergarten-voice`, as docs/MAINTAINING.md says').toEqual([...new Set(lines.map((line) => `${voiceOf(line)}.mp3`))].sort());
+});
+
+it('writes a drawing out once on a page that shows it in many scenes', () => {
+  const fail = (message: string) => new Error(message);
+  const drawn = new Set<string>();
+  const [first, second] = ['day: child 20, dog 70', 'day: child 50'].map((scene) => drawScene(scene, 'en', fail, drawn).alone);
+  expect(first).toContain('<g id="drawn-child">');
+  expect(second).toContain('<use href="#drawn-place-day"/>');
+  expect(second).toContain('<use href="#drawn-child"/>');
+  expect(second).not.toMatch(/<path|\sid=/);
+  expect(drawScene('day: child 50', 'en', fail).alone).not.toMatch(/<use|\sid=/);
 });

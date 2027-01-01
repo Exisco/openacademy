@@ -25,7 +25,7 @@ const subjects: Names<{ name: string; about?: string }> = {
     tle: { name: 'TLE', about: 'Technology and Livelihood Education: pag-aalaga ng isda, pangangasiwa ng tahanan, paggawa ng mga bagay at paggamit ng computer.' },
     'life-skills': {
       name: 'Kasanayan sa Buhay',
-      about: 'Mabuting asal at pagpapahalaga, batay sa Good Manners and Right Conduct (GMRC) ng DepEd, at mga sarili naming paksa tungkol sa wastong paghawak ng pera.',
+      about: 'Mabuting asal at pagpapahalaga, batay sa Good Manners and Right Conduct (GMRC) ng DepEd, at mga sarili naming paksa tungkol sa pananatiling malusog at wastong paghawak ng pera.',
     },
   },
   ceb: {
@@ -44,7 +44,7 @@ const subjects: Names<{ name: string; about?: string }> = {
     tle: { name: 'TLE', about: 'Technology and Livelihood Education: pagbuhi og isda, pagdumala sa balay, paghimo og mga butang ug paggamit og computer.' },
     'life-skills': {
       name: 'Kahanas sa Kinabuhi',
-      about: 'Maayong pamatasan ug mga hiyas, gibase sa Good Manners and Right Conduct (GMRC) sa DepEd, ug kaugalingon namong mga hilisgutan bahin sa hustong pagdumala sa kwarta.',
+      about: 'Maayong pamatasan ug mga hiyas, gibase sa Good Manners and Right Conduct (GMRC) sa DepEd, ug kaugalingon namong mga hilisgutan bahin sa pagpabiling himsog ug hustong pagdumala sa kwarta.',
     },
   },
 };
@@ -52,6 +52,7 @@ const groups: Names<string> = {
   fil: {
     'Good manners and values': 'Mabuting asal at pagpapahalaga',
     'Financial literacy': 'Wastong paghawak ng pera',
+    'Staying healthy': 'Pananatiling malusog',
     'Stage 1: Letter sounds': 'Yugto 1: Tunog ng mga letra',
     'Stage 2: Reading aloud smoothly': 'Yugto 2: Maayos na pagbasa nang malakas',
     'Stage 3: Understanding longer stories': 'Yugto 3: Pag-unawa sa mas mahahabang kuwento',
@@ -59,6 +60,7 @@ const groups: Names<string> = {
   ceb: {
     'Good manners and values': 'Maayong pamatasan ug mga hiyas',
     'Financial literacy': 'Hustong pagdumala sa kwarta',
+    'Staying healthy': 'Pagpabiling himsog',
     'Stage 1: Letter sounds': 'Ang-ang 1: Tingog sa mga letra',
     'Stage 2: Reading aloud smoothly': 'Ang-ang 2: Hapsay nga pagbasa og kusog',
     'Stage 3: Understanding longer stories': 'Ang-ang 3: Pagsabot sa mas tag-as nga mga istorya',

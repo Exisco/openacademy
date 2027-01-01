@@ -94,6 +94,7 @@ const mathPictures = `- [picture: row 5 3] draws 5 shaded and 3 white boxes
 - [picture: compare Ana 45 Ben 28 = ?] draws two bars and the difference, the bigger one first
 - [picture: jumps 5 30] draws jumps of 5 up to 30 on a number line, at most 10 jumps
 - [picture: tiles 3 4] draws 3 rows of 4 squares, at most 10 by 10
+- [picture: grid 10 6 A:1,1/3,1/1,4 B:6,1/8,1/6,4] draws shapes on a grid 10 squares wide and 6 high, from 4 by 4 to 14 by 12. Always draw a shape A, and use each letter from A to E once at most. Give the corners in order around the shape, each as squares from the left, squares from the bottom. line:5,0/5,6 adds a dashed mirror line, and dot:5,3 a turning point
 - [picture: clock 3:30], [picture: chart 1 50] (a number chart within 1 to 100), [picture: coins 10 5 1] (peso coins 1, 5, 10 and 20, at most 6)
 - [picture: angles 90 45], [picture: shapes triangle square]. Shapes: ${shapeNames.join(', ')}
 - [picture: protractor 60] draws a protractor on an angle that opens from the right, so the child reads the inner numbers. [picture: protractor 60 left] opens from the left, and the child reads the outer ones. From 5 to 175 degrees, in fives

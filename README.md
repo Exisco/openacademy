@@ -229,6 +229,7 @@ Every mathematics lesson goes from real things to a drawing to numbers. DepEd's 
 | `bar 18 ? = 52` | One bar with its parts, and the whole under it. Write `?` for the number to find |
 | `compare Ana 45 Ben 28 = ?` | Two bars from the same starting line, and the difference |
 | `shapes rhombus kite` | One shape, or several with letters. The names are in `src/lessons/pictures.ts` |
+| `grid 10 6 A:1,1/3,1/1,4` | A grid 10 squares wide and 6 high, with a shape drawn by its corners, in order around it, counted from the left and from the bottom. A grid is from 4 by 4 to 14 by 12. It always has a shape A, and letters go up to E. `line:5,0/5,6` adds a dashed mirror line, and `dot:5,3` a turning point |
 | `protractor 60` | A protractor on an angle that opens from the right, so the child reads the inner numbers. With `protractor 60 left`, it opens from the left and the child reads the outer ones |
 
 Use our own stories and drawings, never those of a textbook, and name no method or brand on the page.

@@ -1,0 +1,112 @@
+plan: my-changing-self
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Changes as I grow"
+    questions:
+      - ask: "What is **puberty**?"
+        level: easy
+        choices: ["the years when a child's body starts to become an adult's body", "a sickness that children get", "a game for teenagers"]
+        answer: "the years when a child's body starts to become an adult's body"
+        why: "It is a normal part of growing up."
+      - ask: "Which one is a change in the **body**?"
+        level: easy
+        choices: ["wanting more privacy", "asking deeper questions", "getting taller"]
+        answer: "getting taller"
+        why: "Height is a change in the body."
+      - ask: "Which one is a change in **feelings**?"
+        level: easy
+        choices: ["My feet are bigger.", "My mood changes quickly.", "My voice is deeper."]
+        answer: "My mood changes quickly."
+        why: "A mood is a feeling."
+      - ask: "Do all children change at the same time?"
+        level: easy
+        choices: ["No. Each one has their own timetable.", "Yes, in the same month.", "Yes, on their tenth birthday."]
+        answer: "No. Each one has their own timetable."
+        why: "Some start earlier and some later. Both are normal."
+      - ask: "A friend has a new pimple. What is a kind thing to do?"
+        level: easy
+        choices: ["take a picture of it", "treat your friend the same as before", "laugh about it"]
+        answer: "treat your friend the same as before"
+        why: "Pimples are common. Kind friends don't tease."
+      - ask: "Ela is 10 and has started to grow fast. Her best friend, also 10, has not. What is true?"
+        level: hard
+        choices: ["Ela is sick.", "Her friend did something wrong.", "Both can be growing in a healthy way."]
+        answer: "Both can be growing in a healthy way."
+        why: "Bodies follow their own timetables."
+      - ask: "Which one best shows a change in **thinking**?"
+        level: hard
+        choices: ["Tomas sweats more than before.", "Tomas saves some money because he may need it next week.", "Tomas needs longer pants."]
+        answer: "Tomas saves some money because he may need it next week."
+        why: "He plans ahead. The others are changes in the body."
+      - ask: "How does wanting to do things by yourself prepare you for later?"
+        level: hard
+        choices: ["You stop growing.", "You learn to take care of yourself and others.", "You never need your family again."]
+        answer: "You learn to take care of yourself and others."
+        why: "Adults need to do many things on their own, and still need family."
+      - ask: "Ben says, \"I get angry more easily, so I am a bad person.\" What is the best answer?"
+        level: hard
+        choices: ["\"Hide it, and tell no one.\"", "\"Yes, you are bad.\"", "\"Strong feelings can come with growing up. You can learn to calm down.\""]
+        answer: "\"Strong feelings can come with growing up. You can learn to calm down.\""
+        why: "The feeling is common. What matters is what he does with it."
+      - ask: "Which pair has one change in the body and one change with friends?"
+        level: hard
+        choices: ["deeper voice; more time with the group", "bigger feet; more sweat", "quick moods; feeling shy"]
+        answer: "deeper voice; more time with the group"
+        why: "The voice is part of the body, and the group is about friends."
+  - name: "Ask and take care"
+    questions:
+      - ask: "Who is a good person to ask about growing up?"
+        level: easy
+        choices: ["a parent or guardian you trust", "a stranger online", "someone who teases you"]
+        answer: "a parent or guardian you trust"
+        why: "Ask an adult who knows you and cares for you."
+      - ask: "What helps when you sweat more?"
+        level: easy
+        choices: ["wearing the same shirt all week", "never playing again", "a daily bath and clean clothes"]
+        answer: "a daily bath and clean clothes"
+        why: "Washing removes sweat and germs."
+      - ask: "What should you do with a pimple?"
+        level: easy
+        choices: ["wash your face gently", "squeeze it hard", "scratch it"]
+        answer: "wash your face gently"
+        why: "Squeezing can make it worse."
+      - ask: "About how many hours should a child your age sleep each night?"
+        level: easy
+        choices: ["6 to 7", "9 to 12", "3 to 5"]
+        answer: "9 to 12"
+        why: "Your body grows and rests while you sleep."
+      - ask: "You feel very upset. What can help right away?"
+        level: easy
+        choices: ["shout at your sister", "breathe slowly and talk to someone", "break something"]
+        answer: "breathe slowly and talk to someone"
+        why: "Slow breaths and a good listener help you to calm down."
+      - ask: "Liza noticed that her back hurts when she carries her bag. She asked her father, and he said, \"Use both straps, and take out what you don't need.\" What is her next step?"
+        level: hard
+        choices: ["notice the pain again", "keep it a secret from him", "follow the advice and see if it helps"]
+        answer: "follow the advice and see if it helps"
+        why: "She noticed and asked. Now she takes care of herself."
+      - ask: "An online seller says that a pill will make you tall. What should you do first?"
+        level: hard
+        choices: ["buy it with your allowance", "ask a parent or a health worker", "share it with your friends"]
+        answer: "ask a parent or a health worker"
+        why: "Never take a pill without an adult you trust. The seller only wants to sell."
+      - ask: "Someone older says, \"Let me touch you, and don't tell your mother.\" What should you do?"
+        level: hard
+        choices: ["say no, leave, and tell an adult you trust", "stay, to be polite", "keep the secret"]
+        answer: "say no, leave, and tell an adult you trust"
+        why: "Your body belongs to you. It is not your fault, and a safe adult never asks for such a secret."
+      - ask: "Jun told an adult about a touch that felt wrong, but the adult did not help. What should he do?"
+        level: hard
+        choices: ["never speak about it again", "think that it was his fault", "tell another adult he trusts"]
+        answer: "tell another adult he trusts"
+        why: "He should keep telling until someone helps."
+      - ask: "Which plan takes care of the body **and** the feelings?"
+        level: hard
+        choices: ["sleep early, and tell Nanay about my day", "play all night, and skip my bath", "eat only candy, and hide my worries"]
+        answer: "sleep early, and tell Nanay about my day"
+        why: "Sleep helps the body, and talking helps with feelings."

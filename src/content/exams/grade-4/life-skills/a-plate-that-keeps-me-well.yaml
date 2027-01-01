@@ -1,0 +1,112 @@
+plan: a-plate-that-keeps-me-well
+minutes: 9
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Go, Grow and Glow"
+    questions:
+      - ask: "Which one is a **Glow** food?"
+        level: easy
+        choices: ["rice", "chicken", "*kangkong*"]
+        answer: "*kangkong*"
+        why: "*Kangkong* is a vegetable. Vegetables and fruit are Glow foods."
+      - ask: "Which one is a **Grow** food?"
+        level: easy
+        choices: ["fish", "bread", "papaya"]
+        answer: "fish"
+        why: "Fish helps build the body."
+      - ask: "Which one is a **Go** food?"
+        level: easy
+        choices: ["*kamote*", "squash", "egg"]
+        answer: "*kamote*"
+        why: "*Kamote* gives energy."
+      - ask: "What does Go food give us?"
+        level: easy
+        choices: ["a longer night", "energy", "new shoes"]
+        answer: "energy"
+        why: "Go food, such as rice and corn, gives energy."
+      - ask: "Which kind of food builds the body?"
+        level: easy
+        choices: ["Grow", "Go", "none of them"]
+        answer: "Grow"
+        why: "Grow food, such as egg and *munggo*, builds the body."
+      - ask: "Lunch is rice, *munggo* and *malunggay*. Which kinds are on the plate?"
+        level: hard
+        choices: ["only Grow and Glow", "only Go and Grow", "Go, Grow and Glow"]
+        answer: "Go, Grow and Glow"
+        why: "Rice is Go, *munggo* is Grow and *malunggay* is Glow."
+      - ask: "Breakfast is bread and egg. Which food adds the missing kind?"
+        level: hard
+        choices: ["corn", "papaya", "fish"]
+        answer: "papaya"
+        why: "Bread is Go and egg is Grow. Papaya adds Glow."
+      - ask: "Supper is corn and squash. Which food adds the missing kind?"
+        level: hard
+        choices: ["rice", "*tokwa*", "guava"]
+        answer: "*tokwa*"
+        why: "Corn is Go and squash is Glow. *Tokwa* adds Grow."
+      - ask: "Nilo is allergic to fish, but not to other foods. Which food can take its place in the **same** group?"
+        level: hard
+        choices: ["bread", "chicken", "guava"]
+        answer: "chicken"
+        why: "Fish and chicken are both Grow foods."
+      - ask: "Which lunch has two Go foods and no Glow food?"
+        level: hard
+        choices: ["rice, fish and *pechay*", "corn, chicken and guava", "rice, bread and egg"]
+        answer: "rice, bread and egg"
+        why: "Rice and bread are both Go, and egg is Grow. There is no vegetable or fruit."
+  - name: "Plan a balanced plate"
+    questions:
+      - ask: "Which kind of food fills about half of the plate in *Pinggang Pinoy*?"
+        level: easy
+        choices: ["Grow", "Glow", "Go"]
+        answer: "Glow"
+        why: "Vegetables and fruit together fill about half."
+      - ask: "About how much of the plate is Go food?"
+        level: easy
+        choices: ["one third", "all of it", "one half"]
+        answer: "one third"
+        why: "Go food is about one third of the plate."
+      - ask: "Which drink is the best choice with a meal?"
+        level: easy
+        choices: ["clean water", "sweet powdered juice", "a soft drink"]
+        answer: "clean water"
+        why: "Your body needs water, and water has no added sugar."
+      - ask: "How often is it best to have candy and soft drinks?"
+        level: easy
+        choices: ["only sometimes", "in place of water", "at every meal"]
+        answer: "only sometimes"
+        why: "Too much sugar can harm your teeth and your health."
+      - ask: "A food makes your mouth swell and your skin itch. What do you do?"
+        level: easy
+        choices: ["Stop eating it and tell an adult right away", "Wait until tomorrow to tell someone", "Eat more of it"]
+        answer: "Stop eating it and tell an adult right away"
+        why: "It may be an allergy, and you may need help fast."
+      - ask: "Dina's plate is three fourths rice, with a little fish and a little *pechay*. What change makes it balanced?"
+        level: hard
+        choices: ["more rice and less *pechay*", "more rice and no fish at all", "less rice and more *pechay*"]
+        answer: "less rice and more *pechay*"
+        why: "Go should be about one third, and Glow about half."
+      - ask: "Karlo says, \"I eat vegetables, so I can't get sick.\" What is the best answer?"
+        level: hard
+        choices: ["He is wrong, because vegetables make people sick", "Good food helps, but it can't stop every sickness", "He is right, because vegetables stop every sickness"]
+        answer: "Good food helps, but it can't stop every sickness"
+        why: "Good food makes the body stronger. He still needs other healthy habits."
+      - ask: "A family has little money this week. Which meal costs little **and** has all three kinds?"
+        level: hard
+        choices: ["plain rice only", "chips and a soft drink", "rice, *munggo* and *malunggay*"]
+        answer: "rice, *munggo* and *malunggay*"
+        why: "A good plate doesn't have to be expensive."
+      - ask: "Bea had no vegetables at lunch. What is a good plan?"
+        level: hard
+        choices: ["Blame her lola", "Add vegetables or fruit at supper", "Skip supper"]
+        answer: "Add vegetables or fruit at supper"
+        why: "One meal doesn't have to be perfect. She can add what is missing later."
+      - ask: "Which plate is closest to *Pinggang Pinoy*?"
+        level: hard
+        choices: ["half rice, half chicken", "half egg, one third rice, one sixth squash", "half squash and papaya, one third rice, one sixth egg"]
+        answer: "half squash and papaya, one third rice, one sixth egg"
+        why: "About half is Glow, one third is Go and one sixth is Grow."

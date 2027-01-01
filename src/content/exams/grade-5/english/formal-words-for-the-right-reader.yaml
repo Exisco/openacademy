@@ -1,0 +1,112 @@
+plan: formal-words-for-the-right-reader
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sound formal"
+    questions:
+      - ask: "Which greeting is formal?"
+        level: easy
+        choices: ["Hi there, buddy!", "Hey, Mayor!", "Dear Mayor Reyes:"]
+        answer: "Dear Mayor Reyes:"
+        why: "It uses a title and a name."
+      - ask: "Which word is formal?"
+        level: easy
+        choices: ["gonna", "cannot", "can't"]
+        answer: "cannot"
+        why: "Formal writing uses full words."
+      - ask: "Which ending fits a formal letter?"
+        level: easy
+        choices: ["Bye for now!", "Hugs,", "Respectfully yours,"]
+        answer: "Respectfully yours,"
+        why: "It is polite, and it is used in official letters."
+      - ask: "What is **tone**?"
+        level: easy
+        choices: ["how long the letter is", "how the writer sounds", "where the reader lives"]
+        answer: "how the writer sounds"
+        why: "A tone can be polite, serious, friendly or angry."
+      - ask: "Which sentence is formal?"
+        level: easy
+        choices: ["You guys rock!", "We would like to thank you for your help.", "Thanks a bunch!"]
+        answer: "We would like to thank you for your help."
+        why: "It has full words and no slang."
+      - ask: "Which is the best formal way to say \"We wanna borrow your chairs\"?"
+        level: hard
+        choices: ["May we borrow your chairs?", "We're gonna need your chairs.", "Lend us your chairs."]
+        answer: "May we borrow your chairs?"
+        why: "It is polite, and it asks instead of commanding."
+      - ask: "Which sentence has a formal **and** grateful tone?"
+        level: hard
+        choices: ["We sincerely appreciate your donation of books.", "Your books are awesome, thanks!", "You should donate more books."]
+        answer: "We sincerely appreciate your donation of books."
+        why: "The words *sincerely appreciate* show thanks in a formal way."
+      - ask: "One sentence does not fit this formal report: \"The river rose after the storm. Many families moved to the school. It was super scary, guys. Volunteers brought food.\" Which one?"
+        level: hard
+        choices: ["Many families moved to the school.", "It was super scary, guys.", "The river rose after the storm."]
+        answer: "It was super scary, guys."
+        why: "The words *super scary* and *guys* are informal."
+      - ask: "\"Fix the gate now. You always forget.\" The words have no slang. Why is this not a good letter to an office?"
+        level: hard
+        choices: ["It uses a title and a name.", "It is too polite.", "The tone is rude."]
+        answer: "The tone is rude."
+        why: "It commands and blames. A formal letter stays respectful."
+      - ask: "Which formal sentence is also the clearest?"
+        level: hard
+        choices: ["We request the use of the gym on Friday at 2:00 p.m.", "The gym, as everyone is aware, is a gym.", "We wish to express a request regarding a certain matter."]
+        answer: "We request the use of the gym on Friday at 2:00 p.m."
+        why: "It says what is needed and when."
+  - name: "Choose for the reader"
+    questions:
+      - ask: "Who should get a formal letter?"
+        level: easy
+        choices: ["your best friend", "the school principal", "your little brother"]
+        answer: "the school principal"
+        why: "A principal is an official reader."
+      - ask: "What is the **audience** of a letter?"
+        level: easy
+        choices: ["the paper it is on", "the one who writes it", "the one who reads it"]
+        answer: "the one who reads it"
+        why: "The audience is the reader or listener."
+      - ask: "What is the **purpose** of this sentence? \"May we visit your museum on Monday?\""
+        level: easy
+        choices: ["to ask permission", "to tell a joke", "to say sorry"]
+        answer: "to ask permission"
+        why: "The words *May we* ask for permission."
+      - ask: "Which one needs formal language?"
+        level: easy
+        choices: ["a speech at a school ceremony", "a note to your sister", "a chat with a cousin"]
+        answer: "a speech at a school ceremony"
+        why: "A ceremony is an official event."
+      - ask: "What is **mood**?"
+        level: easy
+        choices: ["how many words there are", "what the writer's name is", "what the reader feels"]
+        answer: "what the reader feels"
+        why: "The words make the reader feel something, such as trust."
+      - ask: "You broke a window of the barangay hall by accident. Which opening is best for your letter to the captain?"
+        level: hard
+        choices: ["Oops! Guess what happened to your window!", "Somebody should build stronger windows.", "I am writing to apologize for the window that I broke."]
+        answer: "I am writing to apologize for the window that I broke."
+        why: "It is honest, polite and clear about the purpose."
+      - ask: "A pupil writes to a company about a torn notebook: \"The notebook I bought had ten torn pages. May I ask for a replacement?\" What is the tone?"
+        level: hard
+        choices: ["playful", "polite and serious", "angry and rude"]
+        answer: "polite and serious"
+        why: "It gives a fact, and then it asks politely."
+      - ask: "You write two notes about the same party: one to your best friend and one to the principal. What should change?"
+        level: hard
+        choices: ["the tone and the words", "the date of the party", "the place of the party"]
+        answer: "the tone and the words"
+        why: "The facts stay the same. The audience changes the tone."
+      - ask: "Which sentence from a letter to the mayor would make the mayor feel **respected**?"
+        level: hard
+        choices: ["You had better answer us soon.", "We know that you are busy, and we thank you for your time.", "We hope that you can finally do your job."]
+        answer: "We know that you are busy, and we thank you for your time."
+        why: "It thanks the reader. The others blame or threaten."
+      - ask: "Your cousin, who is your age, is now the class president. You invite your cousin to play at home. Which tone fits?"
+        level: hard
+        choices: ["informal, because the reader is family and it is only play", "formal, because all invitations are formal", "formal, because every president is an official"]
+        answer: "informal, because the reader is family and it is only play"
+        why: "Look at the purpose, the context and the audience together."

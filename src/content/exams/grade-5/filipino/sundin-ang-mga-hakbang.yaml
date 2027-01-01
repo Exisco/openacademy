@@ -1,0 +1,112 @@
+plan: sundin-ang-mga-hakbang
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsunod-sunurin ang mga hakbang"
+    questions:
+      - ask: "Alin ang salitang hudyat ng **unang** hakbang?"
+        level: easy
+        choices: ["una", "panghuli", "habang"]
+        answer: "una"
+        why: "Sinisimulan ng una ang mga hakbang."
+      - ask: "Alin ang salitang hudyat ng **huling** hakbang?"
+        level: easy
+        choices: ["panghuli", "ikalawa", "sunod"]
+        answer: "panghuli"
+        why: "Ang panghuli ay nasa wakas."
+      - ask: "Ano ang tawag sa kabuoan ng mga hakbang, mula simula hanggang wakas?"
+        level: easy
+        choices: ["panuto", "proseso", "hudyat"]
+        answer: "proseso"
+        why: "Binubuo ng mga hakbang ang proseso."
+      - ask: "Basahin: *Una, basain ang sipilyo. Sunod, lagyan ito ng toothpaste. Panghuli, sipilyuhin ang mga ngipin.* Ano ang gagawin pagkatapos basain ang sipilyo?"
+        level: easy
+        choices: ["itabi ang sipilyo", "lagyan ng toothpaste ang sipilyo", "sipilyuhin ang mga ngipin"]
+        answer: "lagyan ng toothpaste ang sipilyo"
+        why: "Ang sunod ay ang hakbang pagkatapos ng una."
+      - ask: "Alin ang dapat **mahuli** kapag naglalaba?"
+        level: easy
+        choices: ["basain ang damit", "sabunin ang damit", "isampay ang damit"]
+        answer: "isampay ang damit"
+        why: "Isinasampay ang damit kapag nabanlawan na."
+      - ask: "Ano ang tamang ayos? *1. Hipan ang kandila. 2. Sindihan ng nakatatanda ang kandila. 3. Itayo ang kandila sa keyk.*"
+        level: hard
+        choices: ["3, 2, 1", "2, 1, 3", "1, 2, 3"]
+        answer: "3, 2, 1"
+        why: "Itayo muna, saka sindihan, saka hipan."
+      - ask: "Ano ang tamang ayos? *1. Itupi ang papel. 2. Palutangin ang bangka. 3. Kumuha ng papel. 4. Ibuka ang itinuping papel para maging bangka.*"
+        level: hard
+        choices: ["3, 4, 1, 2", "1, 3, 2, 4", "3, 1, 4, 2"]
+        answer: "3, 1, 4, 2"
+        why: "Kailangan ang papel bago magtupi, at kailangang tapos ang bangka bago ito palutangin."
+      - ask: "Ano ang kulang? *Una, humiram ng aklat sa aklatan. Ikalawa, basahin ito. Panghuli, humiram ulit ng iba.*"
+        level: hard
+        choices: ["matulog sa aklatan", "isauli ang unang aklat", "bumili ng aklat"]
+        answer: "isauli ang unang aklat"
+        why: "Isinasauli muna ang hiniram pagkatapos basahin."
+      - ask: "Saan dapat ilagay ang hakbang na \"Patuyuin ang mga kamay\"? *1. Basain. 2. Sabunin. 3. Banlawan.*"
+        level: hard
+        choices: ["pagkatapos ng 3", "sa pagitan ng 1 at 2", "bago ang 1"]
+        answer: "pagkatapos ng 3"
+        why: "Basa pa ang kamay hanggang matapos ang pagbanlaw."
+      - ask: "\"Ilagay ang itlog sa mangkok. Bago ito, hugasan ang mangkok. Pagkatapos, batihin ang itlog.\" Ano ang **unang** gagawin?"
+        level: hard
+        choices: ["ilagay ang itlog", "batihin ang itlog", "hugasan ang mangkok"]
+        answer: "hugasan ang mangkok"
+        why: "Sinasabi ng \"Bago ito\" na mauuna ang paghuhugas."
+  - name: "Ipaliwanag ang panuto"
+    questions:
+      - ask: "Ano ang **panuto**?"
+        level: easy
+        choices: ["nagsasabi kung ano ang gagawin", "isang tauhan sa kuwento", "isang uri ng tugma"]
+        answer: "nagsasabi kung ano ang gagawin"
+        why: "Sinusunod natin ang panuto para magawa nang tama ang isang bagay."
+      - ask: "\"Patayin ang gripo habang nagsasabon.\" Kailan papatayin ang gripo?"
+        level: easy
+        choices: ["pagkatapos magbanlaw", "kasabay ng pagsasabon", "kinabukasan"]
+        answer: "kasabay ng pagsasabon"
+        why: "Ang habang ay nagsasabing sabay ang dalawa."
+      - ask: "Bakit sinasabi sa panuto na \"Alugin muna ang bote bago buksan\"?"
+        level: easy
+        choices: ["para mabasag ang bote", "para lumamig ang laman", "para maghalo ang laman"]
+        answer: "para maghalo ang laman"
+        why: "Naghahalo ang laman kapag inalog ang bote."
+      - ask: "Ano ang kasama sa mabuting paliwanag ng panuto?"
+        level: easy
+        choices: ["ang pangalan ng sumulat", "ang gagawin at kung bakit", "ang bilang ng mga letra"]
+        answer: "ang gagawin at kung bakit"
+        why: "Nauunawaan natin ang panuto kapag alam natin ang gagawin at ang dahilan."
+      - ask: "\"Isulat ang pangalan sa itaas ng papel.\" Saan isusulat ang pangalan?"
+        level: easy
+        choices: ["sa itaas", "sa ibaba", "sa likod"]
+        answer: "sa itaas"
+        why: "Sinasabi ng panuto kung saan."
+      - ask: "Aling paliwanag ang pinakamalinaw para sa \"Takpan ang pagkain\"?"
+        level: hard
+        choices: ["Lagyan ito ng takip para hindi dapuan ng langaw.", "Masarap ang pagkain.", "Takpan ang pagkain dahil iyon ang sabi."]
+        answer: "Lagyan ito ng takip para hindi dapuan ng langaw."
+        why: "Sinasabi nito ang gagawin at ang dahilan."
+      - ask: "Sabi sa panuto: \"Uminom ng gamot na ibinigay ng nakatatanda **pagkatapos** kumain.\" Kakain si Abby nang 7:00 at matatapos nang 7:30. Kailan siya iinom?"
+        level: hard
+        choices: ["bago mag-7:00", "pagkalipas ng 7:30", "habang kumakain, 7:15"]
+        answer: "pagkalipas ng 7:30"
+        why: "Ang pagkatapos kumain ay kapag tapos na siya, 7:30."
+      - ask: "\"Huwag buksan ang hurno habang nagluluto ng tinapay.\" Tatlong beses itong binuksan ng tatay ni Lando, at hindi umalsa ang tinapay. Bakit mahalaga ang panuto?"
+        level: hard
+        choices: ["nagiging matamis ang tinapay", "nauubos ang harina", "lumalabas ang init kapag binubuksan"]
+        answer: "lumalabas ang init kapag binubuksan"
+        why: "Kailangan ng tinapay ang tuloy-tuloy na init para umalsa."
+      - ask: "Aling panuto ang pinakamadaling sundin nang tama?"
+        level: hard
+        choices: ["Maglagay ng kaunting asukal sa tubig.", "Lagyan ng asukal ang baso.", "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."]
+        answer: "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."
+        why: "Malinaw ang dami at ang paglalagyan."
+      - ask: "Sabi sa panuto: \"Gupitin ang papel **saka** kulayan.\" Nagkamali si Rey sa pagkakasunod-sunod ng mga hakbang. Ano ang ginawa niya?"
+        level: hard
+        choices: ["ginupit lang sa tamang sukat", "kinulayan muna bago ginupit", "ginupit muna bago kinulayan"]
+        answer: "kinulayan muna bago ginupit"
+        why: "Ang saka ay nangangahulugang pagkatapos. Dapat nauna ang paggupit."

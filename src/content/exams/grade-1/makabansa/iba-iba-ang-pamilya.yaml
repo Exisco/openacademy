@@ -1,0 +1,112 @@
+plan: iba-iba-ang-pamilya
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang pamilya?"
+    questions:
+      - ask: "Ano ang pamilya?"
+        level: easy
+        choices: ["mga taong nagmamahalan at nag-aalaga sa isa't isa", "mga taong sabay-sabay na sumakay sa dyip", "mga taong magkakapareho ng damit"]
+        answer: "mga taong nagmamahalan at nag-aalaga sa isa't isa"
+        why: "Pagmamahal at pag-aalaga ang bumubuo sa pamilya."
+      - ask: "Alin ang ginagawa ng isang pamilya?"
+        level: easy
+        choices: ["hindi nag-uusap", "nag-aalagaan", "nag-aaway lagi"]
+        answer: "nag-aalagaan"
+        why: "Nag-aalagaan ang mga tao sa pamilya."
+      - ask: "Dalawa lang sina Mara at ang nanay niya. Pamilya ba sila?"
+        level: easy
+        choices: ["Hindi, kasi dalawa lang", "Hindi, kasi maliit ang bahay", "Oo"]
+        answer: "Oo"
+        why: "Puwedeng maliit o malaki ang pamilya."
+      - ask: "Nagtatrabaho sa barko ang tatay ni Gino. Kasama ba siya sa pamilya?"
+        level: easy
+        choices: ["Hindi, kasi malayo siya", "Oo, kahit malayo siya", "Hindi, kasi may trabaho siya"]
+        answer: "Oo, kahit malayo siya"
+        why: "Kasama pa rin sa pamilya ang nasa malayo."
+      - ask: "Aling pamilya ang mas mahalaga?"
+        level: easy
+        choices: ["ang malaking pamilya", "ang maliit na pamilya", "pare-parehong mahalaga"]
+        answer: "pare-parehong mahalaga"
+        why: "Pare-parehong mahalaga ang mga pamilya."
+      - ask: "Inampon si Lea ng mag-asawang Cruz. May anak din silang si Joel. Alin ang totoo?"
+        level: hard
+        choices: ["Si Joel lang ang kapamilya nila.", "Pamilya silang apat.", "Bisita lang si Lea."]
+        answer: "Pamilya silang apat."
+        why: "Pamilya rin ang nag-ampon at ang inampon."
+      - ask: "Magkakatabi sa bus ang limang tao. Hindi sila magkakakilala. Pamilya ba sila?"
+        level: hard
+        choices: ["Hindi, kasi hindi sila nag-aalaga sa isa't isa", "Oo, kasi lima sila", "Oo, kasi magkakatabi sila"]
+        answer: "Hindi, kasi hindi sila nag-aalaga sa isa't isa"
+        why: "Hindi nagiging pamilya ang mga tao dahil lang marami sila o magkakatabi."
+      - ask: "Sabi ni Dan, \"Kakaiba ang pamilya mo, kasi walang lolo.\" Ano ang mabuting sagot?"
+        level: hard
+        choices: ["\"Iba-iba ang pamilya, at ayos lang iyon.\"", "\"Oo, mali ang pamilya ko.\"", "\"Mas magaling ang pamilya ko sa iyo.\""]
+        answer: "\"Iba-iba ang pamilya, at ayos lang iyon.\""
+        why: "Magkakaiba ang bumubuo ng bawat pamilya."
+      - ask: "Ano ang **pareho** sa malaking pamilya at maliit na pamilya?"
+        level: hard
+        choices: ["ang dami ng tao", "ang laki ng bahay", "may pagmamahal at pag-aalaga"]
+        answer: "may pagmamahal at pag-aalaga"
+        why: "Magkaiba ang dami, pero pareho silang nagmamahalan."
+      - ask: "Bagong kasal ang tita ni Nilo. Lilipat siya ng bahay. Alin ang totoo?"
+        level: hard
+        choices: ["Hindi na siya tita.", "Kasama pa rin siya sa pamilya ni Nilo.", "Hindi na siya kilala ni Nilo."]
+        answer: "Kasama pa rin siya sa pamilya ni Nilo."
+        why: "Kapamilya pa rin ang nakatira sa ibang bahay."
+  - name: "Sino ang bumubuo?"
+    questions:
+      - ask: "Kasama ni Ruel sina Nanay, Tatay at bunso. Anong uri ng pamilya ito?"
+        level: easy
+        choices: ["may solo parent", "may dalawang magulang", "extended family"]
+        answer: "may dalawang magulang"
+        why: "Dalawa ang magulang: si Nanay at si Tatay."
+      - ask: "Si Papa lang ang magulang na kasama ni Nena. Anong uri ng pamilya ito?"
+        level: easy
+        choices: ["may solo parent", "extended family", "may dalawang magulang"]
+        answer: "may solo parent"
+        why: "Isa ang magulang, kaya solo parent."
+      - ask: "Sino pa ang kasama sa **extended family** bukod sa magulang at anak?"
+        level: easy
+        choices: ["mga kamag-anak, gaya ng lolo at tita", "mga tindera", "mga kaklase"]
+        answer: "mga kamag-anak, gaya ng lolo at tita"
+        why: "May iba pang kamag-anak sa extended family."
+      - ask: "Ilan ang magulang sa pamilyang may **solo parent**?"
+        level: easy
+        choices: ["2", "3", "1"]
+        answer: "1"
+        why: "Ang solo ay isa."
+      - ask: "Sino ang kamag-anak?"
+        level: easy
+        choices: ["tsuper", "pinsan", "guro"]
+        answer: "pinsan"
+        why: "Anak ng tito o tita ang pinsan."
+      - ask: "Kasama ni Fe sa bahay sina Nanay, Tatay, Lola at Tito. Anong uri ng pamilya ito?"
+        level: hard
+        choices: ["may solo parent", "extended family", "may dalawang magulang lang"]
+        answer: "extended family"
+        why: "May Lola at Tito bukod sa mga magulang."
+      - ask: "May tatlong anak si Aling Mina. Siya lang ang magulang na nag-aalaga sa kanila. Anong uri ng pamilya ito?"
+        level: hard
+        choices: ["may solo parent", "extended family", "may dalawang magulang"]
+        answer: "may solo parent"
+        why: "Marami ang anak, pero isa ang magulang."
+      - ask: "Walang kasamang magulang si Bong. Sina Lolo at Lola ang nag-aalaga sa kaniya. Alin ang totoo?"
+        level: hard
+        choices: ["Mga kapitbahay lang sila.", "Hindi sila pamilya.", "Pamilya sila."]
+        answer: "Pamilya sila."
+        why: "Puwedeng lolo at lola ang nag-aalaga sa bata."
+      - ask: "Dati, sina Nanay, Tatay at Pia lang ang nasa bahay. Ngayon, kasama na rin nila sa bahay si Lolo at ang isang pinsan ni Pia. Ano na ang uri ng pamilya nila?"
+        level: hard
+        choices: ["may solo parent", "walang pagbabago", "extended family"]
+        answer: "extended family"
+        why: "Nadagdagan ng ibang kamag-anak ang pamilya sa bahay."
+      - ask: "Alin ang **extended family**?"
+        level: hard
+        choices: ["Nanay, Tatay, anak, lola at pinsan", "Nanay, Tatay at dalawang anak", "Nanay at isang anak"]
+        answer: "Nanay, Tatay, anak, lola at pinsan"
+        why: "May lola at pinsan dito bukod sa magulang at anak."

@@ -1,0 +1,112 @@
+plan: stop-germs-on-their-way
+minutes: 11
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "How diseases spread"
+    questions:
+      - ask: "What is a **communicable disease**?"
+        level: easy
+        choices: ["one that only old people can get, such as weak bones", "any pain that lasts for more than one day", "one that can pass from one person, animal or place to another"]
+        answer: "one that can pass from one person, animal or place to another"
+        why: "Communicable diseases are caused by germs that can travel."
+      - ask: "Which one is **not** communicable?"
+        level: easy
+        choices: ["measles", "asthma", "flu"]
+        answer: "asthma"
+        why: "Asthma doesn't pass from one person to another."
+      - ask: "How does dengue travel from one person to another?"
+        level: easy
+        choices: ["through insect bites", "through looking at a sick person", "through loud voices"]
+        answer: "through insect bites"
+        why: "Certain mosquitoes carry it."
+      - ask: "Which route does flu use when someone sneezes?"
+        level: easy
+        choices: ["floodwater", "insects", "air and droplets"]
+        answer: "air and droplets"
+        why: "A sneeze sends droplets into the air."
+      - ask: "Which disease can come from floodwater?"
+        level: easy
+        choices: ["asthma", "an allergy", "leptospirosis"]
+        answer: "leptospirosis"
+        why: "The germ can be in floodwater and can enter through wounds."
+      - ask: "Many people in one street have diarrhea after drinking from the same well. Which route is most likely?"
+        level: hard
+        choices: ["air and droplets", "food and water", "insects that bite"]
+        answer: "food and water"
+        why: "They all drank the same water, so the water is the likely route."
+      - ask: "One child has sore eyes. Two days later, the cousins who used the same towel have them too. Which route is most likely?"
+        level: hard
+        choices: ["floodwater", "hands and things we touch", "insects"]
+        answer: "hands and things we touch"
+        why: "The germ moved on the towel and on hands."
+      - ask: "Mara coughs into her hand, then gives pencils to her classmates. Which route can the germs take **on the pencils**?"
+        level: hard
+        choices: ["floodwater", "insects", "hands and things we touch"]
+        answer: "hands and things we touch"
+        why: "Germs on her hand move to the pencils and then to other hands."
+      - ask: "A family keeps boiled water in an open pail, and children dip their hands in it. The water still looks clear. Why might it be unsafe now?"
+        level: hard
+        choices: ["Germs from their hands may be in the water", "Clear water is always too cold to drink", "Clear water has no taste"]
+        answer: "Germs from their hands may be in the water"
+        why: "Germs are too small to see, so water can look clean and still carry them."
+      - ask: "One child has flu, and another has an allergy to dust. A classmate is afraid to sit beside them. Which reply is true?"
+        level: hard
+        choices: ["\"Flu can spread to you, but an allergy can't.\"", "\"You can catch both of them.\"", "\"An allergy can spread to you, but flu can't.\""]
+        answer: "\"Flu can spread to you, but an allergy can't.\""
+        why: "A germ causes flu. No germ passes between people with an allergy."
+  - name: "Block the route"
+    questions:
+      - ask: "Where should you cough if you have no tissue?"
+        level: easy
+        choices: ["toward the window", "into my elbow", "into my hand"]
+        answer: "into my elbow"
+        why: "Your elbow blocks droplets and keeps your hands cleaner."
+      - ask: "Which action blocks the insect route?"
+        level: easy
+        choices: ["removing still water", "wearing a face mask", "not sharing towels"]
+        answer: "removing still water"
+        why: "Without still water, dengue mosquitoes can't grow."
+      - ask: "Which action helps stop germs in drinking water?"
+        level: easy
+        choices: ["Someone adds sugar", "Someone adds ice", "An adult boils the water"]
+        answer: "An adult boils the water"
+        why: "Boiling kills germs in water."
+      - ask: "You have a fever and a cough on a school day. What is best?"
+        level: easy
+        choices: ["Tell an adult and rest at home", "Hide it and go to school anyway", "Share your water bottle with friends"]
+        answer: "Tell an adult and rest at home"
+        why: "Resting at home protects you and your classmates."
+      - ask: "Why do we wash our hands with soap after using the toilet?"
+        level: easy
+        choices: ["to cool our hands after playing", "to remove germs before they spread", "to make our hands look smaller"]
+        answer: "to remove germs before they spread"
+        why: "Germs on our hands can get into food and mouths."
+      - ask: "There is measles in a school. Which plan blocks its route best?"
+        level: hard
+        choices: ["open windows, and have sick children stay home", "cover every water drum, and empty all the cans outside", "wear boots to class, and keep the windows closed"]
+        answer: "open windows, and have sick children stay home"
+        why: "Measles travels through the air, so these actions fit its route."
+      - ask: "Ramon wears a mask to stop dengue, but there are open cans of rainwater in his yard. What should change?"
+        level: hard
+        choices: ["His family should empty the cans and avoid bites", "He should stop talking to people who have had dengue before", "He should wear two masks and leave the cans where they are"]
+        answer: "His family should empty the cans and avoid bites"
+        why: "Dengue travels through mosquito bites, and a mask doesn't block that route."
+      - ask: "Lolo has been coughing for three weeks and says, \"It will go away.\" What is the best advice?"
+        level: hard
+        choices: ["\"Borrow the medicine that a neighbor used.\"", "\"Let's have it checked. It can be treated.\"", "\"Let's keep it a secret from everyone else.\""]
+        answer: "\"Let's have it checked. It can be treated.\""
+        why: "A cough of two weeks or more may be TB, which can be cured with the right medicine."
+      - ask: "Your friends want to swim in floodwater. Which reply is right and gives a **true** reason?"
+        level: hard
+        choices: ["\"Yes, if we swim fast.\"", "\"Yes, if the water looks calm.\"", "\"No. It can carry germs, and it can hide dangers.\""]
+        answer: "\"No. It can carry germs, and it can hide dangers.\""
+        why: "Floodwater can carry leptospirosis, and it can hide holes and live wires."
+      - ask: "A classmate was treated for TB, and the health worker says they can return to school. What shows that you understand?"
+        level: hard
+        choices: ["Ask them to sit outside", "Tell others to keep away", "Welcome them and sit with them"]
+        answer: "Welcome them and sit with them"
+        why: "We block germs, not people. The health worker says it is safe."

@@ -1,0 +1,112 @@
+plan: basahin-agad-at-unawain
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Basahin agad"
+    questions:
+      - ask: "Aling salita ang tawag mo sa sarili mo?"
+        level: easy
+        choices: ["ako", "ito", "at"]
+        answer: "ako"
+        why: "Ako ang sinasabi ng nagsasalita. Tingnan ang mga letra: a, k, o."
+      - ask: "Alin ang salitang **may**?"
+        level: easy
+        choices: ["wala", "sa", "may"]
+        answer: "may"
+        why: "Tingnan ang mga letra: m, a, y."
+      - ask: "Alin ang salitang **siya**?"
+        level: easy
+        choices: ["sa", "siya", "ikaw"]
+        answer: "siya"
+        why: "Tingnan ang mga letra: s, i, y, a."
+      - ask: "Aling salita ang kabaligtaran ng oo?"
+        level: easy
+        choices: ["dito", "ikaw", "hindi"]
+        answer: "hindi"
+        why: "Hindi ang sagot kapag ayaw o mali. Nagsisimula ito sa h."
+      - ask: "Alin ang salitang **at**?"
+        level: easy
+        choices: ["ako", "at", "ito"]
+        answer: "at"
+        why: "Dalawa lang ang letra: a, t."
+      - ask: "Aling salita ang nasa pangungusap? \"Maglaro tayo dito.\""
+        level: hard
+        choices: ["dito", "at", "ito"]
+        answer: "dito"
+        why: "Ang huling salita ay dito. May d ito sa simula."
+      - ask: "Ilang beses nakasulat ang **sa**? \"Sumakay siya sa bus at bumaba sa palengke.\""
+        level: hard
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "Nasa \"sa bus\" at \"sa palengke\" ito. Ibang salita ang siya."
+      - ask: "Nawawala ang isang letra: **i_aw**. Ito ang tawag sa kausap mo. Ano ang letra?"
+        level: hard
+        choices: ["k", "s", "t"]
+        answer: "k"
+        why: "i, k, a, w ... ikaw."
+      - ask: "Aling pangungusap ang may salitang **ito** at salitang **at**?"
+        level: hard
+        choices: ["Dito ang lapis.", "Ito ang papel ko.", "Lapis at papel ito."]
+        answer: "Lapis at papel ito."
+        why: "Lapis **at** papel **ito**. Nasa pangungusap ang dalawa."
+      - ask: "Basahin ang mga salita: **umiiyak**, **siya**, **hindi**. Aling pangungusap ang may tatlong salitang ito?"
+        level: hard
+        choices: ["Hindi siya umiiyak.", "Hindi ako umiiyak.", "Umiiyak siya dito."]
+        answer: "Hindi siya umiiyak."
+        why: "Nasa pangungusap ang tatlong salita: hindi, siya, umiiyak."
+  - name: "Unawain ang salita"
+    questions:
+      - ask: "Aling salita ang bubuo sa pangungusap? \"___ si Rico,\" sabi ni Rico."
+        level: easy
+        choices: ["Dito", "Ako", "Siya"]
+        answer: "Ako"
+        why: "Sarili niya ang sinasabi ni Rico."
+      - ask: "Ano ang kabaligtaran ng **may**?"
+        level: easy
+        choices: ["ito", "wala", "sa"]
+        answer: "wala"
+        why: "Ang ibig sabihin ng may ay mayroon. Wala ang kabaligtaran nito."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Bumili si Nanay ng bigas ___ gulay.\""
+        level: easy
+        choices: ["at", "ito", "dito"]
+        answer: "at"
+        why: "Pinagdurugtong ng at ang dalawang binili."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Natulog ang bata ___ kama.\""
+        level: easy
+        choices: ["ikaw", "sa", "may"]
+        answer: "sa"
+        why: "Sinasabi ng sa kung saan natulog ang bata."
+      - ask: "Basahin: \"May ibon sa puno.\" Ano ang mayroon sa puno?"
+        level: easy
+        choices: ["wala", "aso", "ibon"]
+        answer: "ibon"
+        why: "Sabi sa pangungusap: may ibon."
+      - ask: "Basahin: \"Hindi pula ang bola. Asul ito.\" Ano ang kulay ng bola?"
+        level: hard
+        choices: ["pula at asul", "pula", "asul"]
+        answer: "asul"
+        why: "Sabi sa unang pangungusap, hindi pula ang bola. Sabi sa kasunod na pangungusap: Asul ito."
+      - ask: "Basahin: \"May payong si Ana. Walang payong si Leo.\" Sino ang walang payong?"
+        level: hard
+        choices: ["si Leo", "silang dalawa", "si Ana"]
+        answer: "si Leo"
+        why: "Walang payong si Leo. Si Ana ang may payong."
+      - ask: "Kausap ni Tess si Omar. Sabi niya, \"Ikaw na ang susunod.\" Sino ang susunod?"
+        level: hard
+        choices: ["si Tess", "si Omar", "si Nanay"]
+        answer: "si Omar"
+        why: "Ikaw ang tawag sa kausap. Si Omar ang kausap ni Tess."
+      - ask: "Hawak ni Kiko ang isang dahon. Ano ang sasabihin niya?"
+        level: hard
+        choices: ["\"Wala akong dahon.\"", "\"Dahon ito.\"", "\"Hindi ito dahon.\""]
+        answer: "\"Dahon ito.\""
+        why: "Malapit sa kaniya ang dahon, kaya ito ang salita."
+      - ask: "Kinakausap ni Ben si Lola. Ikinukuwento niya si Mila: \"___ ang kaklase ko.\" Aling salita ang bubuo sa pangungusap?"
+        level: hard
+        choices: ["Siya", "Ikaw", "Ako"]
+        answer: "Siya"
+        why: "Si Mila ang pinag-uusapan. Hindi siya ang nagsasalita at hindi siya ang kausap."

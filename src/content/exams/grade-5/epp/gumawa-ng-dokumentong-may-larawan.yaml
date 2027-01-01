@@ -1,0 +1,112 @@
+plan: gumawa-ng-dokumentong-may-larawan
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Piliin ang tamang bahagi"
+    questions:
+      - ask: "Ano ang gagamitin para ipakita ang litrato ng bulkan?"
+        level: easy
+        choices: ["Pictures", "Page Borders", "Table"]
+        answer: "Pictures"
+        why: "Pictures ang para sa mga litrato."
+      - ask: "Ano ang gagamitin para magdagdag ng arrow o bituin?"
+        level: easy
+        choices: ["Table", "Shapes", "Watermark"]
+        answer: "Shapes"
+        why: "Nasa Shapes ang mga handang hugis."
+      - ask: "Ano ang binubuo ng mga column at row?"
+        level: easy
+        choices: ["border", "talahanayan", "larawan"]
+        answer: "talahanayan"
+        why: "Column ang patayo, at row ang pahalang."
+      - ask: "Para saan ang **SmartArt**?"
+        level: easy
+        choices: ["pagpapadala ng email", "pagsukat ng papel", "handang dayagram ng mga hakbang o grupo"]
+        answer: "handang dayagram ng mga hakbang o grupo"
+        why: "Ipinakikita ng SmartArt kung paano magkakaugnay ang mga ideya."
+      - ask: "Ano ang binabago ng **Page Color**?"
+        level: easy
+        choices: ["ang kulay ng likod ng pahina", "ang laki ng larawan", "ang kulay ng printer"]
+        answer: "ang kulay ng likod ng pahina"
+        why: "Background ng pahina ang binabago nito."
+      - ask: "Gusto mong ipakita ang mga marka ng 7 mag-aaral sa 3 pagsusulit. Alin ang pinakamalinaw na paraan?"
+        level: hard
+        choices: ["watermark", "isang malaking bituin", "talahanayan"]
+        answer: "talahanayan"
+        why: "Maraming impormasyon ang maaayos sa mga column at row."
+      - ask: "Gagawa ka ng talahanayan ng 8 halaman. Pangalan at kulay ng bulaklak ang mga column, at may row para sa mga pamagat. Ilan ang column at row?"
+        level: hard
+        choices: ["2 column at 8 row", "2 column at 9 na row", "8 column at 2 row"]
+        answer: "2 column at 9 na row"
+        why: "8 halaman at 1 row ng mga pamagat: 8 + 1 = 9."
+      - ask: "Ipakikita mo ang tubig na sumisingaw, nagiging ulap, bumabagsak bilang ulan, at sumisingaw ulit. Aling SmartArt ang bagay?"
+        level: hard
+        choices: ["Cycle", "Hierarchy", "List"]
+        answer: "Cycle"
+        why: "Bumabalik sa simula ang mga yugto, kaya paikot."
+      - ask: "Walang SmartArt ang program ni Tina. Paano niya ipakikita ang tatlong hakbang?"
+        level: hard
+        choices: ["tatlong kulay ng pahina", "isang watermark", "mga kahon at arrow mula sa Shapes"]
+        answer: "mga kahon at arrow mula sa Shapes"
+        why: "Magagawa rin ang dayagram gamit ang mga hugis."
+      - ask: "Gusto ng guro na may malabong salitang \"HALIMBAWA\" sa likod ng teksto. Ano ang gagamitin?"
+        level: hard
+        choices: ["Table", "Shapes", "Watermark"]
+        answer: "Watermark"
+        why: "Ang watermark ay malabong salita o larawan sa likod ng teksto."
+  - name: "Ayusin ang dokumento"
+    questions:
+      - ask: "Saang tab karaniwang makikita ang Pictures, Shapes at Table?"
+        level: easy
+        choices: ["Save", "Insert", "Design"]
+        answer: "Insert"
+        why: "Insert ang tab para magdagdag ng mga bahagi."
+      - ask: "Ano ang hihilahin para lumaki ang larawan nang hindi nababanat?"
+        level: easy
+        choices: ["ang kanto", "ang gilid sa kaliwa", "ang pamagat"]
+        answer: "ang kanto"
+        why: "Sabay nagbabago ang lapad at taas kapag kanto ang hinila."
+      - ask: "Ano ang mabuting gawin muna bago gumamit ng computer?"
+        level: easy
+        choices: ["pumili ng sampung kulay", "mag-print", "magplano sa papel"]
+        answer: "magplano sa papel"
+        why: "Mas mabilis gumawa kapag may plano."
+      - ask: "Bakit kailangang i-save ang dokumento?"
+        level: easy
+        choices: ["para lumaki ang screen", "para hindi mawala ang ginawa", "para magkaroon ng larawan"]
+        answer: "para hindi mawala ang ginawa"
+        why: "Puwedeng buksan ulit ang dokumentong nai-save."
+      - ask: "Ano ang dapat gawin bago gamitin ang larawan ng kaklase mo?"
+        level: easy
+        choices: ["magpaalam sa kaniya", "ipadala muna sa iba", "palitan ang pangalan niya"]
+        answer: "magpaalam sa kaniya"
+        why: "Kailangan ang pahintulot ng taong nasa larawan."
+      - ask: "Dilaw na mapusyaw ang pahina. Aling kulay ng teksto ang pinakamadaling basahin?"
+        level: hard
+        choices: ["itim", "puti", "mas mapusyaw na dilaw"]
+        answer: "itim"
+        why: "Malaki ang pagkakaiba ng itim at ng mapusyaw na dilaw."
+      - ask: "May 9 na larawan, 6 na kulay at 4 na salita ang poster ni Jed tungkol sa pulong. Hindi malaman ng mga tao kung kailan ito. Ano ang dapat niyang gawin?"
+        level: hard
+        choices: ["magdagdag ng isa pang larawan", "bawasan ang mga larawan at idagdag ang petsa at oras", "gawing mas matingkad ang mga kulay"]
+        answer: "bawasan ang mga larawan at idagdag ang petsa at oras"
+        why: "Mas mahalaga ang impormasyong kailangan ng mambabasa."
+      - ask: "Tinatakpan ng larawan ang ilang salita. Ano ang dapat baguhin?"
+        level: hard
+        choices: ["ang Wrap Text ng larawan", "ang pangalan ng dokumento", "ang Page Color"]
+        answer: "ang Wrap Text ng larawan"
+        why: "Inaayos ng Wrap Text ang teksto sa paligid ng larawan."
+      - ask: "Nakakita si Liza ng magandang larawan sa internet. May nakasulat na \"Bawal gamitin nang walang pahintulot.\" Ano ang tama?"
+        level: hard
+        choices: ["gamitin nang hindi nagpapaalam", "gumuhit o kumuha ng sariling larawan", "gamitin at burahin ang babala"]
+        answer: "gumuhit o kumuha ng sariling larawan"
+        why: "Iginagalang natin ang gawa ng iba."
+      - ask: "Aling ayos ng paggawa ang pinakamabuti?"
+        level: hard
+        choices: ["suriin, magplano, magdagdag ng larawan, isulat ang teksto", "magdagdag ng larawan, suriin, magplano, isulat ang teksto", "magplano, isulat ang teksto, magdagdag ng larawan, suriin"]
+        answer: "magplano, isulat ang teksto, magdagdag ng larawan, suriin"
+        why: "Plano muna, at pagsusuri sa huli."

@@ -74,6 +74,32 @@ const boldWords = (ask: string) => [...ask.matchAll(/\*\*(.+?)\*\*/g)].map((m) =
 
 const wordsIn = (text: string) => [...text.toLowerCase().matchAll(/\p{L}+/gu)].map((m) => m[0]);
 
+/** Questions about putting Filipino sounds together, and changing one. */
+const putTogether: Solver = (ask) => {
+  const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
+  const [word] = boldWords(ask);
+  if (/Pagsamahin/.test(ask)) return sounds.join('');
+  if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
+  return /Palitan/.test(ask) ? word.replace(sounds[1], sounds[0]) : undefined;
+};
+
+/** Which one move takes one shape on a grid to another: every move keeps sizes, and only a flip reverses the order of the corners. */
+type Corner = [number, number];
+const sameCorners = (a: Corner[], b: Corner[]) => [...a].map(String).sort().join(' ') === [...b].map(String).sort().join(' ');
+const onGrid = (ask: string) => Object.fromEntries(picture(ask).slice(3).map((mark) => [mark.split(':')[0], mark.split(':')[1].split('/').map((p) => p.split(',').map(Number) as Corner)]));
+function moveOf(a: Corner[], b: Corner[]): string {
+  const turned = (points: Corner[], quarter: number) => Array.from({ length: quarter }).reduce<Corner[]>((all) => all.map(([x, y]) => [y, -x]), points);
+  const shifted = (from: Corner[], to: Corner[]) => {
+    const low = (points: Corner[]) => [Math.min(...points.map((p) => p[0])), Math.min(...points.map((p) => p[1]))];
+    const [f, t] = [low(from), low(to)];
+    return sameCorners(from.map(([x, y]) => [x - f[0] + t[0], y - f[1] + t[1]]), to);
+  };
+  if (shifted(a, b)) return 'slide';
+  if ([1, 2, 3].some((quarter) => shifted(turned(a, quarter), b))) return 'turn';
+  const mirrored = a.map(([x, y]): Corner => [-x, y]);
+  return [0, 1, 2, 3].some((quarter) => shifted(turned(mirrored, quarter), b)) ? 'flip' : 'none';
+}
+
 /** Questions about the sounds of short English words, such as cat and hen. */
 const shortWords: Solver = (ask, choices) => {
   const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
@@ -749,13 +775,8 @@ const solvers: Record<string, Solver> = {
     if (/dapat sumunod/.test(ask)) return pick(choices, (c) => rhyme(/(\p{L}+)\.$/u.exec(c)![1]) === rhyme(/(\p{L}+),/u.exec(ask)![1]));
     return /magkatugmang\*\* dulo/.test(ask) ? pick(choices, (c) => same([...c.matchAll(/(\p{L}+)[,.]/gu)].map((m) => m[1]))) : undefined;
   },
-  'ang-tuta-ni-tito': (ask) => {
-    const sounds = [...ask.matchAll(/\/(\w)\//g)].map((m) => m[1]);
-    const [word] = boldWords(ask);
-    if (/Pagsamahin/.test(ask)) return sounds.join('');
-    if (/unang tunog/.test(ask)) return sounds[0] + word.slice(1);
-    return /Palitan/.test(ask) ? word.replace(sounds[1], sounds[0]) : undefined;
-  },
+  'ang-tuta-ni-tito': putTogether,
+  'ang-kubo-ni-lola': putTogether,
   'read-short-words': shortWords,
   'the-red-hen': shortWords,
   'cover-a-surface-with-shapes': (ask, choices) => {
@@ -853,6 +874,44 @@ const solvers: Record<string, Solver> = {
     if (/How much ice is needed/.test(ask)) return `${n[0] * n[1]} kg`;
     if (/How much more ice/.test(ask)) return `${n[0] * n[1] - n[2]} kg`;
     return /How many more kilograms should they catch/.test(ask) ? `${n[0] + n[1] - n[2]} kg` : undefined;
+  },
+  'slide-flip-turn': (ask, choices) => {
+    const marks = onGrid(ask);
+    const n = wholeNumbers(ask);
+    if (/takes A to B/.test(ask)) return moveOf(marks.A, marks.B);
+    if (marks.A) {
+      const [[cx, cy]] = marks.dot ?? marks.line ?? [[0, 0]];
+      const image = marks.A.map(([x, y]): Corner =>
+        marks.line ? [2 * cx - x, y] : /half turn/.test(ask) ? [2 * cx - x, 2 * cy - y] : /clockwise/.test(ask) ? [cx + y - cy, cy - x + cx] : [x + n[0], y]);
+      return pick(choices, (c) => sameCorners(marks[c], image));
+    }
+    if (/left edge/.test(ask)) return `${n[0] + n[1]} squares`;
+    if (/longest side of its image/.test(ask)) return `${Math.max(...n)} squares`;
+    if (/then it slides/.test(ask)) return `${n[0] + n[1]} squares to the right of the line`;
+    return /Two upright mirror lines/.test(ask) ? `${n[0] - n[1]} squares` : undefined;
+  },
+  'circles-halves-and-quarters': (ask, choices) => {
+    const about: Record<string, { name: string; straight: number }> = {
+      circle: { name: 'circle', straight: 0 }, 'half-circle': { name: 'half circle', straight: 1 }, 'quarter-circle': { name: 'quarter circle', straight: 2 },
+    };
+    const [kind, ...drawn] = picture(ask);
+    if (kind && /What shape is this/.test(ask)) return about[kindOf(drawn[0])].name;
+    if (/What is each part called/.test(ask)) return drawn[0] === 'circle-halves' ? 'half circle' : 'quarter circle';
+    if (/has 2 straight sides/.test(ask)) return pick(choices, (c) => about[kindOf(drawn[c.charCodeAt(0) - 65])].straight === 2);
+    if (/How many half circles are here/.test(ask)) return drawn.filter((s) => kindOf(s) === 'half-circle').length;
+    if (/\*\*not\*\* cut into/.test(ask)) return pick(choices, (c) => drawn[c.charCodeAt(0) - 65] === 'circle-uneven');
+    const n = wholeNumbers(ask);
+    if (/How many half circles make/.test(ask)) return n[0] * 2;
+    return /^How many straight sides do/.test(ask) && n.length === 1 ? n[0] * 2 : undefined;
+  },
+  'sell-fish-safely': (ask) => {
+    const n = wholeNumbers(ask.replace(/(\d),(\d)/g, '$1$2'));
+    if (/How much more ice/.test(ask)) return `${n[0] * n[1] - n[2] * n[3]} kg`;
+    if (/How much is 2 kg/.test(ask)) return `₱${n[0] * n[1]}`;
+    if (/buyer owes/.test(ask)) return `₱${n[1] - n[0]}`;
+    if (/What price should they set/.test(ask)) return `₱${n[0] / n[1] + n[2]}`;
+    if (/gets \d+ kg of fish at/.test(ask)) return `₱${n[2] - n[0] * n[1]}`;
+    return /How much profit/.test(ask) ? `₱${(n.at(-2)! - n[0]) * n.at(-4)!}` : undefined;
   },
 };
 

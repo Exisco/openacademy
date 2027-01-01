@@ -1,0 +1,112 @@
+plan: how-vaccines-protect-us
+minutes: 10
+each: 3
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "How a vaccine works"
+    questions:
+      - ask: "What does a vaccine help the body do?"
+        level: easy
+        choices: ["stop needing sleep", "grow taller in one day", "get ready for a germ"]
+        answer: "get ready for a germ"
+        why: "The body practices before the real germ comes."
+      - ask: "What is the **immune system**?"
+        level: easy
+        choices: ["a kind of food", "the bones in our legs", "the body's defenders against germs"]
+        answer: "the body's defenders against germs"
+        why: "It finds and fights germs."
+      - ask: "What are **antibodies** like?"
+        level: easy
+        choices: ["a blanket over the skin", "shoes that fit everyone", "keys that fit one germ"]
+        answer: "keys that fit one germ"
+        why: "Each kind of antibody fits a certain germ."
+      - ask: "Why do some vaccines need more than one dose?"
+        level: easy
+        choices: ["to help the body remember better", "to make the arm stronger", "because the first one was lost"]
+        answer: "to help the body remember better"
+        why: "Another dose can make the protection stronger and longer."
+      - ask: "Which feeling is common for a day or two after a vaccine?"
+        level: easy
+        choices: ["a sore arm", "a broken bone", "a new tooth"]
+        answer: "a sore arm"
+        why: "A sore arm, tiredness or a small fever is common, and it usually goes away."
+      - ask: "Two children meet the same measles germ. Only Jomar was vaccinated against it. Whose body can probably fight it faster, and why?"
+        level: hard
+        choices: ["Jomar's, because his defenders remember it", "neither, because vaccines only work on the day of the shot", "the other child's, because it is new to them"]
+        answer: "Jomar's, because his defenders remember it"
+        why: "Jomar's defenders learned about the germ from the vaccine."
+      - ask: "Liza is vaccinated against tetanus. A flu germ enters her body. What is true?"
+        level: hard
+        choices: ["She can never get flu", "Her tetanus vaccine doesn't prepare her for flu", "Her tetanus vaccine stops every germ"]
+        answer: "Her tetanus vaccine doesn't prepare her for flu"
+        why: "Each vaccine gets the body ready for certain diseases only."
+      - ask: "A basketball team practices before a game. How is this like a vaccine?"
+        level: hard
+        choices: ["Both happen only after you lose", "Both get you ready before the real thing comes", "Both make you tired for a month"]
+        answer: "Both get you ready before the real thing comes"
+        why: "A vaccine lets the body practice before it meets the germ."
+      - ask: "Ana had a vaccine but still got a mild case of the disease. Which sentence explains this best?"
+        level: hard
+        choices: ["Vaccines never work", "No vaccine protects everyone perfectly, but it can make illness less serious", "She had too many antibodies"]
+        answer: "No vaccine protects everyone perfectly, but it can make illness less serious"
+        why: "A vaccinated person can sometimes get sick, but a serious illness is much less likely."
+      - ask: "Which shows the right order of how a vaccine works?"
+        level: hard
+        choices: ["the body remembers, the vaccine shows the germ, the body makes antibodies", "the body makes antibodies, the body remembers, the vaccine shows the germ", "the vaccine shows the germ, the body makes antibodies, the body remembers"]
+        answer: "the vaccine shows the germ, the body makes antibodies, the body remembers"
+        why: "First the vaccine shows the germ. Then the body makes antibodies, remembers, and can fight faster later."
+  - name: "Protecting myself and others"
+    questions:
+      - ask: "Who decides with a health worker if you will have a vaccine?"
+        level: easy
+        choices: ["a stranger online", "my classmates", "my parent or guardian"]
+        answer: "my parent or guardian"
+        why: "Your parent or guardian decides and signs the form."
+      - ask: "You have an allergy. Who needs to know before you get a vaccine?"
+        level: easy
+        choices: ["the health worker", "nobody", "only my best friend"]
+        answer: "the health worker"
+        why: "The health worker uses this to keep you safe."
+      - ask: "After a vaccine, you suddenly have trouble breathing. What should you do?"
+        level: easy
+        choices: ["Go to sleep alone", "Wait a week", "Get help from an adult right away"]
+        answer: "Get help from an adult right away"
+        why: "This is rare, but it needs medical help at once."
+      - ask: "What is **community protection**?"
+        level: easy
+        choices: ["many vaccinated people make it harder for a germ to spread", "everyone stays indoors forever", "one person guards the whole town"]
+        answer: "many vaccinated people make it harder for a germ to spread"
+        why: "The germ finds fewer people to move to."
+      - ask: "A classmate missed a vaccine. How should you treat them?"
+        level: easy
+        choices: ["by telling everyone", "by teasing them", "kindly, as always"]
+        answer: "kindly, as always"
+        why: "There are many reasons for missing a vaccine, such as illness or distance."
+      - ask: "Liza's classmate has an illness and can't have a certain vaccine. The germ spreads between people. Which action helps protect the classmate?"
+        level: hard
+        choices: ["The classmate takes an adult's medicine", "The people around the classmate complete their own vaccines", "Everyone shares one cup"]
+        answer: "The people around the classmate complete their own vaccines"
+        why: "When the people nearby are protected, the germ is less likely to reach the classmate."
+      - ask: "Ana had a measles vaccine. Her friend has a cough and offers her a used spoon. Ana says, \"I'm vaccinated, so it's safe.\" What is wrong with this?"
+        level: hard
+        choices: ["Nothing is wrong with it", "A spoon stops vaccines from working", "Other germs can still make her sick"]
+        answer: "Other germs can still make her sick"
+        why: "Her vaccine works against measles only. The spoon can carry other germs."
+      - ask: "Your family reads a scary post about a vaccine and isn't sure it is true. What is the best next step?"
+        level: hard
+        choices: ["Ask a doctor, nurse or midwife", "Share it with everyone", "Believe it because it is online"]
+        answer: "Ask a doctor, nurse or midwife"
+        why: "Health workers can check the facts and answer questions."
+      - ask: "The school gives Paolo a vaccine form. He is afraid of the shot, so he wants to hide it. What is the best choice?"
+        level: hard
+        choices: ["Sign it himself", "Give it to his parent and say that he is scared", "Throw it away"]
+        answer: "Give it to his parent and say that he is scared"
+        why: "His parent decides, and can help him with his fear."
+      - ask: "In which barangay will a germ that passes between people spread **least** easily?"
+        level: hard
+        choices: ["one where only one person is vaccinated against it", "one where nearly everyone is vaccinated against it", "one where nobody is vaccinated against it"]
+        answer: "one where nearly everyone is vaccinated against it"
+        why: "The more people are protected, the fewer people the germ can pass through."
