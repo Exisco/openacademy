@@ -84,6 +84,10 @@ export function resend(key: string) {
     const look = async () => isPausedOn(today, await ask<Contact>('GET', `contacts/${id}`));
     /** What Resend last confirmed to us here: if they are on a list. */
     const confirmed = new Map<string, boolean>();
+    /** The lists that they were on after we asked for that. */
+    const added = new Set<string>();
+    /** Why Resend last refused to add them to a list. */
+    const refusals = new Map<string, Error>();
     let waits = 0;
     for (let turn = 1; ; turn++) {
       let isPaused = await look();
@@ -97,16 +101,22 @@ export function resend(key: string) {
       const lists = await listsOf(id);
       const leaves = wrong !== undefined && lists.includes(wrong);
       const isRight = lists.includes(right) && !leaves;
+      const refusal = refusals.get(right);
       if (isRight || turn > 6) {
         // Resend may have taken our changes and still show the old lists. That is enough for a parent, but not before the emails go out: the daily run tries again.
         const isDone = (lists.includes(right) || confirmed.get(right) === true) && (!leaves || confirmed.get(wrong) === false);
-        if (!isRight && (wanted === undefined || !isDone)) throw new Error('The lists of a parent keep changing');
+        if (!isRight && (wanted === undefined || !isDone)) throw new Error(`The lists of a parent keep changing${refusal ? `: ${refusal.message}` : ''}`);
         if (wanted !== undefined && isPaused !== wanted) throw new Error('Resend doesn\'t show the new date of a parent');
         return isPaused;
       }
-      let isOn = true;
-      if (!lists.includes(right)) await ask('POST', `contacts/${id}/segments/${right}`).then(() => {
+      let isOn = lists.includes(right);
+      // Asking again doesn't help after these answers, so from then on it only looks.
+      const isFinal = refusal instanceof Refused && [403, 404, 429].includes(refusal.status);
+      if (!isOn && !isFinal) await ask('POST', `contacts/${id}/segments/${right}`).then(() => {
+        isOn = true;
         confirmed.set(right, true);
+        added.add(right);
+        refusals.delete(right);
         if (!isPaused) putBack.add(id);
       }, async (error) => {
         // They may be on it already, through us or somebody else at the same moment. Resend doesn't say so, so its lists have to show it.
@@ -114,15 +124,17 @@ export function resend(key: string) {
         isOn = (await listsOf(id)).includes(right);
         if (isOn) {
           confirmed.set(right, true);
+          added.add(right);
           return;
         }
         // Not the error itself, because a 404 about the list would read as if the parent were deleted.
-        if (!confirmed.has(right)) throw new Error(`A parent can't be put on a list: ${error instanceof Error ? error.message : ''}`);
-        // We put them on it before, so the lists may only be old: look again. Only a 409 can mean that they are on it. After any other answer, just the lists can show that.
-        if (!(error instanceof Refused && error.status === 409)) confirmed.set(right, false);
-        // Somebody else may have put them back on the wrong list since we took them off it.
-        if (leaves) confirmed.delete(wrong);
+        if (!added.has(right)) throw new Error(`A parent can't be put on a list: ${error instanceof Error ? error.message : ''}`);
+        refusals.set(right, error);
+        // We put them on it before, so the lists may only be old: look again. Only a 409 can mean that they are still on it. After any other answer, just the lists can show if they are.
+        if (!(error instanceof Refused && error.status === 409 && confirmed.get(right))) confirmed.delete(right);
       });
+      // Somebody else may have put them back on the wrong list since we took them off it.
+      if (leaves && !isOn) confirmed.delete(wrong);
       // Never off one list before they are on the other, because no later run finds someone who is on neither.
       if (leaves && isOn) await ask('DELETE', `contacts/${id}/segments/${wrong}`).then(() => {
         confirmed.set(wrong, false);
