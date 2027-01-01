@@ -39,7 +39,7 @@ Tik, tak! Umuulan. Basahin natin ang tugma nang **sabay-sabay**.
 1. **Makinig** sa lider at sa mga kasama.
 2. **Magsimula at tumigil** kasabay ng lahat.
 3. **Itama ang lakas.** Hindi pabulong, hindi pasigaw.
-4. **Gumalaw** kung may kilos. Patakin ang mga daliri sa *tik, tak*.
+4. **Gumalaw** kung may kilos. Igalaw ang mga daliri na parang patak ng ulan sa *tik, tak*.
 
 **Paano magsisimula nang sabay?**
 
@@ -83,7 +83,7 @@ Puwede siyang **bumagal at makinig** sa mga kasama.
 
 **Nahihiyang bumigkas si Popoy. Paano siya makakasali?**
 
-Puwede siyang magsimula sa kilos: papatakin niya ang mga daliri.
+Puwede siyang magsimula sa kilos: igagalaw niya ang mga daliri na parang patak ng ulan.
 
 Kasali na siya! Pagkatapos, puwede siyang sumabay sa "**Kami! Kami!**"
 
@@ -140,7 +140,7 @@ Itaas ang hinlalaki kung nagawa mo.
 
 **Kaya mo na ba?**
 
-Apat na hinlalaki? Ang galing! Kung may kulang, ulitin ang tugma at subukan ang isang iyon.
+Apat na hinlalaki? Ang galing! Kung may kulang, ulitin ang tugma at subukang gawin ang hindi mo pa nagawa.
 
 ## Note for the parent or facilitator
 

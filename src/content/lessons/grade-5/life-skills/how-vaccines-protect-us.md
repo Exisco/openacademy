@@ -70,7 +70,7 @@ No. She needs a **measles vaccine** for that.
 
 **Baby Ino is too young for one of the vaccines. How can his family help protect him?**
 
-The germ has to reach Ino through another person.
+This germ passes from person to person, so Ino can catch it from the people near him.
 
 His family can make sure that **their own vaccines are complete**. Then fewer people near him can pass on the germ.
 
@@ -98,7 +98,8 @@ His vaccines work only against certain diseases. Other germs can still make him 
    - c. The body makes antibodies.
 2. Why is a vaccine like a fire drill?
 3. Your classmate says, "One vaccine stops all sickness." What is the right information?
-4. Write one question that you would ask a health worker about vaccines.
+4. Lola is ill and can't have a certain vaccine. How do her vaccinated neighbors help protect her?
+5. Write one question that you would ask a health worker about vaccines.
 
 ## Self-check
 
@@ -113,7 +114,8 @@ His vaccines work only against certain diseases. Other germs can still make him 
 1. b, c, a
 2. The body practices before the real danger comes.
 3. Each vaccine works against certain diseases only.
-4. Any real question is good. Example: "What will I feel after the shot?"
+4. The germ finds fewer people to move to, so it is less likely to reach her.
+5. Any real question is good. Example: "What will I feel after the shot?"
 
 **Check yourself**
 

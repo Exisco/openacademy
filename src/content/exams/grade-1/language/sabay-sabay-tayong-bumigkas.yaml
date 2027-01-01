@@ -43,17 +43,17 @@ concepts:
         choices: ["lalakasan", "bibilisan", "hihinaan din"]
         answer: "hihinaan din"
         why: "Sumasabay tayo sa lakas ng grupo."
-      - ask: "Nagkamali ng salita si Ana sa gitna ng kanta. Ano ang pinakamabuti?"
+      - ask: "Nagkamali si Ana at tumigil siya. Nasa huling linya na ang grupo. Ano ang pinakamabuti niyang gawin?"
         level: hard
-        choices: ["sumabay ulit sa susunod na salita", "umalis sa grupo", "sisihin ang katabi"]
-        answer: "sumabay ulit sa susunod na salita"
-        why: "Ayos lang magkamali. Sumabay lang ulit."
+        choices: ["makinig at sumabay sa huling linya", "umalis sa grupo", "sisihin ang katabi"]
+        answer: "makinig at sumabay sa huling linya"
+        why: "Ayos lang magkamali. Hanapin kung nasaan ang grupo, saka sumabay ulit."
       - ask: "May dalawang grupo. Sabay-sabay ang Grupo 1. Sa Grupo 2, iba-iba ang bilis ng bawat isa. Ano ang kailangan ng Grupo 2?"
         level: hard
         choices: ["sumigaw ang bawat isa", "magdagdag ng mas mahabang tugma", "makinig sa isa't isa at sundan ang iisang bilis"]
         answer: "makinig sa isa't isa at sundan ang iisang bilis"
         why: "Nagiging sabay ang grupo kapag iisa ang bilis."
-      - ask: "Aling ayos ang tama?"
+      - ask: "Magsisimula na ang sabayang bigkas. Alin ang tamang pagkakasunod-sunod ng gagawin mo?"
         level: hard
         choices: ["huminga, bumigkas, makinig sa hudyat", "makinig sa hudyat, huminga, bumigkas", "bumigkas, makinig sa hudyat, huminga"]
         answer: "makinig sa hudyat, huminga, bumigkas"
@@ -70,7 +70,7 @@ concepts:
         choices: ["magbigay ng ideya para sa kilos", "itulak ang katabi", "magtago ng tugma"]
         answer: "magbigay ng ideya para sa kilos"
         why: "Mas masaya ang tugma kapag may mga ideya."
-      - ask: "May gustong magsalita na kasama mo. Ano ang gagawin mo?"
+      - ask: "Nagsasalita ang kasama mo. May gusto ka ring sabihin. Ano ang gagawin mo?"
         level: easy
         choices: ["hintayin siyang matapos", "sabayan siya ng sigaw", "talikuran siya"]
         answer: "hintayin siyang matapos"
@@ -80,11 +80,11 @@ concepts:
         choices: ["umuwi", "pumalakpak kasabay ng kanta", "pagtawanan ang iba"]
         answer: "pumalakpak kasabay ng kanta"
         why: "Kasali rin ang pumapalakpak."
-      - ask: "Ang galing ng kasama mong lider! Ano ang sasabihin mo?"
+      - ask: "Nahihiya kang kumanta. Ano ang isa pang paraan para makasali?"
         level: easy
-        choices: ["\"Ang husay mo!\"", "\"Ayoko na!\"", "\"Ako dapat iyan!\""]
-        answer: "\"Ang husay mo!\""
-        why: "Pinupuri natin ang mga kasama."
+        choices: ["gumawa ng kilos", "magtago sa likod", "takpan ang tainga"]
+        answer: "gumawa ng kilos"
+        why: "Kasali rin ang gumagawa ng kilos."
       - ask: "Lahat ay gustong maging lider. Ano ang makatarungang gawin?"
         level: hard
         choices: ["wala nang bibigkas", "magpalit-palit ng lider", "ang pinakamalakas sumigaw ang lider"]

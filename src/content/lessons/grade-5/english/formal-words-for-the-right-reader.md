@@ -48,7 +48,7 @@ The second letter is **formal**. Its tone is polite and serious. The **mood**, w
 Ask about three things.
 
 1. **Purpose:** to request, report, apologize or apply for something
-2. **Context:** an official event, a letter, a speech or a school report
+2. **Context:** an official event, an official letter, a speech at a ceremony or a school report
 3. **Audience:** a principal, an official, a company or someone you don't know well
 
 **How do we sound formal?**
@@ -149,7 +149,7 @@ Read your letter in number 5 and check.
 2. Formal, informal, formal
 3. Example: May I please have the results?
 4. *children*; *many*
-5. Example: Dear Mrs. Santos: I am Ana Cruz from Grade 5. May we plant a small vegetable garden behind our classroom? We will water it every day and share the harvest with the canteen. Thank you for considering our request. Respectfully yours, Ana Cruz
+5. Example: Dear Mrs. Santos: I am Ana Cruz from Grade 5. May we plant a small vegetable garden behind our classroom? We want to learn how to grow food and share the harvest with the canteen. Thank you for considering our request. Respectfully yours, Ana Cruz
 6. Examples: respect, trust, interest
 
 **Check yourself**

@@ -14,7 +14,7 @@ We will learn how to keep our teeth strong, so they don't hurt.
 
 ## Prior knowledge
 
-You have teeth. You use them to bite and chew. Smile and look at them in a mirror!
+You have teeth. You use them to bite and chew. Smile, and touch your front teeth with your tongue!
 
 ## Explanation
 
@@ -119,6 +119,6 @@ Put the toothpaste on the brush yourself, and keep the tube out of reach. Choose
 
 Sing a song for two minutes while you brush together. Each person needs their own toothbrush.
 
-If your child has never seen a dentist, ask your health center or school about a dental check-up. Many give one for free or at a low cost. Go soon if a tooth hurts, or if the gums or face are swollen. Loose baby teeth at this age are normal.
+If your child has never seen a dentist, ask your health center or school about a dental check-up. Many give one for free or at a low cost. Go soon if a tooth hurts or the gums are swollen. If the face is swollen, or your child also has a fever, get care the same day. If your child has trouble breathing or swallowing, go to a hospital emergency room right away. Loose baby teeth at this age are normal.
 
 Please don't blame a child for a bad tooth. Lito, Lola and Mina are made up.

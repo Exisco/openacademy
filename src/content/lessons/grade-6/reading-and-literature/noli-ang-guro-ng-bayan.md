@@ -18,9 +18,9 @@ Sa **Noli Me Tangere** ni José Rizal, umuwi si Ibarra mula sa Europa. Nalaman n
 
 ## Explanation
 
-Ang **kura** ay ang paring namamahala sa parokya. Ang **kumbento** rito ay ang bahay ng kura. Ang **karwahe** ay sasakyang hinihila ng kabayo. Ang **sahod** ay bayad sa trabaho. Ang **katesismo** ay aklat ng mga aral ng simbahan. Si **Pilosopo Tasyo** ay matandang palaaral sa bayan.
+Ang **kura** ay ang paring namamahala sa parokya. Ang **kumbento** rito ay ang bahay ng kura. Ang **karwahe** ay sasakyang hinihila ng kabayo. Ang **sahod** ay bayad sa trabaho. Ang **katesismo** ay aklat ng mga aral ng simbahan. Ang **tribunal** dito ay ang bahay-pamahalaan ng bayan, hindi hukuman. Si **Pilosopo Tasyo** ay matandang palaaral sa bayan.
 
-May bahagi rito tungkol sa pagpalo sa mga bata. Hindi tama ang manakit ng bata. Puwede kang huminto at makipag-usap sa kasama mo anumang oras.
+May bahagi rito tungkol sa pagpalo sa mga bata. Hindi tama ang manakit ng bata. Puwede kang huminto anumang oras. Kung may nananakit sa iyo o sa kakilala mo, hindi ninyo iyon kasalanan. Sabihin agad sa nakatatandang pinagkakatiwalaan mo.
 
 Narito ang eksena mula sa Kabanata 19, sa sarili naming salita.
 
@@ -73,12 +73,14 @@ day: gentleman 34, man 64 flip
 Nagduda ang guro, pero tumango siya. "Tingnan po natin."
 ```
 
+Ang "hiram na damit" ay ang wikang Espanyol. Ang ibig sabihin ng kura, hindi raw bagay sa guro ang wikang iyon.
+
 **Ano ang mga hadlang na nakita ng guro?**
 
 | Hadlang | Ano ang sinubukan ng guro? |
 | --- | --- |
 | **Lugar:** walang silid-aralan, at nasa silong sila sa tabi ng karwahe | Nagturo pa rin siya |
-| **Wika:** nagkakabisado ang mga bata nang hindi nakauunawa | Maiikling salita, at mga aklat sa Tagalog |
+| **Wika:** nagsasaulo ang mga bata nang hindi nakauunawa | Maiikling salita, at mga aklat sa Tagalog |
 | **Takot:** pamalo ang inaasahan sa guro | Papuri sa pagsisikap |
 | **Kura:** hawak nito ang trabaho ng guro | Nag-aral pa siya, at nagkuwento kay Ibarra |
 
@@ -149,7 +151,7 @@ Mas tama ito: "**Napilitan ang guro na ibalik ang pamalo, dahil sa kura at sa il
 3. Ano ang ginawa ng guro para maunawaan ng mga bata ang aralin? Magbigay ng dalawa.
 4. Bakit gusto ng ilang magulang ang pamalo? Ano ang masasabi mo sa kanila?
 5. Sumulat ng tatlo o apat na pangungusap **mula sa panig ng isang mag-aaral** sa araw na bumalik ang pamalo.
-6. Gumawa ng talahanayang *Noon* at *Ngayon*. Maglagay ng tatlong paghahambing tungkol sa paaralan.
+6. Puwedeng gawin bukas: gumawa ng talahanayang *Noon* at *Ngayon*. Maglagay ng tatlong paghahambing tungkol sa paaralan.
 
 ## Self-check
 
@@ -163,7 +165,7 @@ Mas tama ito: "**Napilitan ang guro na ibalik ang pamalo, dahil sa kura at sa il
 
 1. Mahigit dalawandaan ang nasa listahan. Mga dalawampu't lima ang pumapasok.
 2. Sa silong ng kumbento, sa tabi ng karwahe. Hindi sila makapagbasa nang malakas, at sinisigawan sila.
-3. Alinman sa dalawa: nagturo ng maiikling salita at pangungusap, gumamit ng mga aklat sa Tagalog, gumuhit ng mapa
+3. Alinmang dalawa sa mga ito: nagturo ng maiikling salita at pangungusap, gumamit ng mga aklat sa Tagalog, gumuhit ng mapa
 4. Halimbawa: Ganoon sila lumaki. Masasabi ko na mas maraming pumasok at natuto noong walang pamalo.
 5. Halimbawa: Masaya ako kahapon dahil pinuri ako ni Maestro. Ngayon, nasa mesa na ulit ang pamalo. Natatakot akong magkamali, kaya hindi na ako nagtaas ng kamay. Nakita kong malungkot din siya.
 6. Halimbawa: Noon, sa silong; ngayon, may silid-aralan. Noon, pamalo; ngayon, bawal manakit. Noon, kabisado lang; ngayon, puwedeng magtanong.

@@ -17,7 +17,7 @@ concepts:
         level: easy
         choices: ["solid", "gas", "liquid"]
         answer: "solid"
-        why: "It keeps its form when you move it."
+        why: "It keeps its shape when you move it."
       - ask: "What state is milk in?"
         level: easy
         choices: ["solid", "gas", "liquid"]
@@ -37,12 +37,12 @@ concepts:
         level: hard
         choices: ["ice, rainwater, air", "air, rainwater, ice", "rainwater, ice, air"]
         answer: "ice, rainwater, air"
-        why: "Ice keeps its form, rainwater flows, and air spreads out."
-      - ask: "A diver swims with an iron tank. Inside the tank is air to breathe. Around it is the sea. Which one is right?"
+        why: "Ice keeps its shape, rainwater flows, and air spreads out."
+      - ask: "A diver swims with a steel tank. Inside the tank is air to breathe. Around it is the sea. Which one is right?"
         level: hard
         choices: ["The tank is a liquid, the air is a gas, and the sea is a solid.", "The tank is a solid, the air is a liquid, and the sea is a gas.", "The tank is a solid, the air is a gas, and the sea is a liquid."]
         answer: "The tank is a solid, the air is a gas, and the sea is a liquid."
-        why: "Iron keeps its form, air spreads out, and seawater flows."
+        why: "Steel keeps its shape, air spreads out, and seawater flows."
       - ask: "A bottle is half full of juice, with its cap on. What is in the other half?"
         level: hard
         choices: ["juice that we can't see", "air, which is a gas", "nothing at all"]
@@ -53,11 +53,11 @@ concepts:
         choices: ["Jar 3", "none of them", "Jar 2"]
         answer: "none of them"
         why: "Jar 3 holds air. Air is matter too."
-      - ask: "Ice melts in a glass. What happened to the matter?"
+      - ask: "A glass holds ice and water, with air above them. Which states of matter are there?"
         level: hard
-        choices: ["It was a solid, and now it is a gas.", "It was a liquid, and now it is a gas.", "It was a solid, and now it is a liquid."]
-        answer: "It was a solid, and now it is a liquid."
-        why: "Ice is solid water. When it melts, it flows."
+        choices: ["only a solid and a liquid", "only a liquid", "a solid, a liquid and a gas"]
+        answer: "a solid, a liquid and a gas"
+        why: "Ice is a solid, water is a liquid, and air is a gas."
   - name: "Think about particles"
     questions:
       - ask: "What is all matter made of?"
@@ -74,7 +74,7 @@ concepts:
         level: easy
         choices: ["gas", "solid", "liquid"]
         answer: "solid"
-        why: "They can only shiver in place, so a solid keeps its form."
+        why: "They can only shiver in place, so a solid keeps its shape."
       - ask: "Why can a liquid flow?"
         level: easy
         choices: ["Its particles can move past one another.", "It has no particles.", "Its particles never move."]
@@ -90,11 +90,11 @@ concepts:
         choices: ["gas", "liquid", "solid"]
         answer: "liquid"
         why: "Close together but moving past one another is how liquid particles act."
-      - ask: "Why is it easy to walk through air but not through a wall?"
+      - ask: "Why can a spoon move through soup but not through a wooden table?"
         level: hard
-        choices: ["Air particles are far apart, and wall particles are close together and stay in place.", "Air particles are close together, and wall particles are far apart.", "Air has no particles, and a wall has many."]
-        answer: "Air particles are far apart, and wall particles are close together and stay in place."
-        why: "In a gas, there is a lot of space between particles."
+        choices: ["Soup particles can move past one another, and wood particles stay in place.", "Soup particles stay in place, and wood particles move past one another.", "Soup has no particles, and wood has many."]
+        answer: "Soup particles can move past one another, and wood particles stay in place."
+        why: "Soup is a liquid, so its particles make way for the spoon. Wood is a solid."
       - ask: "Someone opens a jar of bagoong at one end of a room. Soon people at the other end can smell it. What does this show?"
         level: hard
         choices: ["Solid particles stay in place.", "Gas particles spread out through the room.", "The jar has no matter."]
@@ -105,8 +105,8 @@ concepts:
         choices: ["a liquid, then a solid", "a solid, then a gas", "a gas, then a liquid"]
         answer: "a solid, then a gas"
         why: "Neat, close rows show a solid. Dots that are far apart show a gas."
-      - ask: "Water vapor becomes liquid water. What happens to the distance between the particles?"
+      - ask: "One jar holds water vapor. Another holds the same kind of matter, but you can pour it. In which jar are the particles closer together?"
         level: hard
-        choices: ["They come closer together.", "They move farther apart.", "They disappear."]
-        answer: "They come closer together."
-        why: "Gas particles are far apart. In a liquid, they are close together."
+        choices: ["the jar that you can pour from", "the jar with water vapor", "the same in both"]
+        answer: "the jar that you can pour from"
+        why: "What you can pour is a liquid. Its particles are close together, and those of a gas are far apart."

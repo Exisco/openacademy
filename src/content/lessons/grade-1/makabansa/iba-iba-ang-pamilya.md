@@ -32,7 +32,7 @@ Magkakaiba sila. Pero **pamilya** silang lahat!
 
 **Ano ang pamilya?**
 
-Ang pamilya ay mga taong nagmamahalan at nag-aalaga sa isa't isa. Puwede silang magkadugo. Puwede ring pinili nilang maging pamilya, gaya ng sa pag-ampon.
+Ang pamilya ay mga taong nagmamahalan at nag-aalaga sa isa't isa. Puwede silang magkakadugo. Puwede ring hindi, gaya ng batang inampon at ng mga umampon sa kaniya.
 
 **Iba-iba ang bumubuo ng pamilya**
 
@@ -40,7 +40,7 @@ Ang pamilya ay mga taong nagmamahalan at nag-aalaga sa isa't isa. Puwede silang 
 | --- | --- |
 | **May dalawang magulang** | dalawang magulang at ang anak o mga anak |
 | **May solo parent** | isang magulang at ang anak o mga anak |
-| **Extended family** (malaking pamilya) | magulang, anak at iba pang kamag-anak, gaya ng lolo, lola, tito, tita o pinsan |
+| **Extended family** (may iba pang kamag-anak) | magulang, anak at iba pang kamag-anak, gaya ng lolo, lola, tito, tita o pinsan |
 | **Iba pa** | mga batang inaalagaan ng lolo at lola, ng kamag-anak o ng umampon sa kanila |
 
 May mga magulang na nagtatrabaho sa malayo. **Kasama pa rin sila** sa pamilya.
@@ -103,8 +103,8 @@ Tingnan sina Lena at Mama. Dalawa lang sila, pero nag-aalagaan sila.
 
 1. Iguhit ang iyong pamilya. Isama ang mga nag-aalaga sa iyo.
 2. Ituro ang bawat isa. Sabihin kung sino siya.
-3. Kasama ni Ben sa bahay sina Nanay, Tatay, Lolo at dalawang pinsan. Anong uri ng pamilya ito?
-4. Kasama ni Ana sa bahay ang tatay niya at ang kapatid niya. Anong uri ng pamilya ito?
+3. Kasama ni Ben sa bahay sina Nanay, Tatay, Lolo at dalawang pinsan. Anong uri ng pamilya ito? Paano mo nalaman?
+4. Kasama ni Ana sa bahay ang tatay niya at ang kapatid niya. Anong uri ng pamilya ito? Paano mo nalaman?
 5. Tapusin: "Pamilya kami kasi ___."
 
 ## Self-check
@@ -119,14 +119,14 @@ Tingnan sina Lena at Mama. Dalawa lang sila, pero nag-aalagaan sila.
 
 1. Tama ang anumang guhit ng mga taong nag-aalaga sa bata.
 2. Tama kung nasabi kung sino ang bawat isa.
-3. Extended family
-4. Pamilyang may solo parent
+3. Extended family, kasi may lolo at mga pinsan
+4. Pamilyang may solo parent, kasi isa ang magulang
 5. Halimbawa: nagmamahalan kami
 
 **Kaya mo na ba?**
 
 1. Mga taong nagmamahalan at nag-aalaga sa isa't isa
-2. Alinman sa dalawa: may dalawang magulang, may solo parent, extended family, inaalagaan ng lolo at lola o ng umampon
+2. Tama ang alinmang dalawa sa mga ito: may dalawang magulang, may solo parent, extended family, inaalagaan ng lolo at lola o ng umampon
 3. Halimbawa: Ang saya ng pamilya mo! Kuwentuhan mo ako.
 
 ## Note for the parent or facilitator

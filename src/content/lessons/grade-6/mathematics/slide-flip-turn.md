@@ -1,7 +1,7 @@
 ---
 plan: slide-flip-turn
 minutes: 30
-materials: "Graphing paper, or paper with squares that you draw, a pencil, a ruler, scissors and a pin or a second pencil"
+materials: "Graphing paper, or paper with squares that you draw, thin paper for tracing, a pencil, a ruler and scissors"
 author: mulat
 aiUse: drafted
 review:
@@ -22,7 +22,7 @@ Jomar designs a border for a banig. He draws one triangle, and then repeats it b
 
 ### 1. Do it
 
-Draw a right triangle on squared paper, 3 squares long and 2 squares high. Cut out a copy of it, and mark its top side with a dot.
+Make Jomar's triangle. Draw a right triangle on squared paper, 3 squares long and 2 squares high. Cut out a copy of it. Lay it flat, and draw a dot on the face that you can see.
 
 1. **Slide** the copy to the right without turning it. The dot stays on top.
 2. Put it back. **Flip** it over, like turning the page of a book. The dot is now underneath.
@@ -32,7 +32,7 @@ Did the copy grow or shrink? No. In all three moves, the size and the shape stay
 
 ### 2. Draw it
 
-To draw an image, move one corner at a time. Then join the corners with a ruler.
+Now draw the triangle in its new place on the banig. Move one corner at a time. Then join the corners with a ruler.
 
 **Slide: 6 squares right, 2 squares up**
 
@@ -61,6 +61,8 @@ The dot is the **center** of the turn, and it does not move. A makes a quarter t
 Is a turn hard to see? Trace the shape on thin paper, hold the dot down with a pencil, and turn the paper.
 
 ### 3. Write it
+
+Jomar can write a name for each move in his border.
 
 | Move | Name in mathematics | To draw it, you need |
 | --- | --- | --- |

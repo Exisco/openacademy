@@ -35,14 +35,14 @@ concepts:
         why: "Flies carry germs."
       - ask: "Two fish cost the same. Fish 1 has clear eyes and firm flesh. Fish 2 has cloudy eyes and brown gills. Which is the better one to buy?"
         level: hard
-        choices: ["Fish 1, because its signs are fresh", "Fish 2, because its gills are darker", "either one, because the price is the same"]
-        answer: "Fish 1, because its signs are fresh"
+        choices: ["Fish 1, because it shows the signs of fresh fish", "Fish 2, because its gills are darker", "either one, because the price is the same"]
+        answer: "Fish 1, because it shows the signs of fresh fish"
         why: "Clear eyes and firm flesh are signs of fresh fish."
       - ask: "A seller takes money, and then touches the fish with the same hand. What is the best way to fix this?"
         level: hard
         choices: ["One person takes the money, and another handles the fish.", "The seller wipes the hand on the apron.", "The seller works faster."]
         answer: "One person takes the money, and another handles the fish."
-        why: "Money carries germs, so it must stay away from the fish. A wipe does not remove germs."
+        why: "Money carries germs, so it must stay away from the fish. Wiping leaves germs on the hand, and a used apron can add more."
       - ask: "At 9:00 a.m. most of the ice has melted, and the fish sit in the water. What should the seller do?"
         level: hard
         choices: ["leave the fish in the water until noon", "move the fish into the sun to dry", "drain the water and add new ice"]

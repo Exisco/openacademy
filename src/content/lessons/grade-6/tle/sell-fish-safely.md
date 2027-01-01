@@ -1,7 +1,7 @@
 ---
 plan: sell-fish-safely
 minutes: 30
-materials: "Paper, pencil, and a picture or a drawing of a fish"
+materials: "Paper, a pencil, scissors, a box lid as a pretend scale, and pieces of paper as play money"
 author: mulat
 aiUse: drafted
 review:
@@ -22,7 +22,7 @@ At 5 o'clock in the morning, Aling Nena and her son Paolo open their stall. They
 
 **Before selling: prepare**
 
-1. **Clean.** Wash the table, knives, trays and weighing scale with soap and clean water. Wash your hands. Wear a clean apron.
+1. **Clean.** Wash the table, trays and weighing scale with soap and clean water. An adult washes the knives. Wash your hands. Wear a clean apron.
 2. **Chill.** Pack the fish in layers of clean crushed ice. On a long trip, use about as much ice as fish: 1 kg of ice for 1 kg of fish.
 3. **Sort.** Put fish of the same kind and size together. Take out any that are soft or smell bad.
 4. **Set the price.** Add up all the costs, divide by the kilograms, and add a fair profit.
@@ -61,7 +61,7 @@ Aling Nena spent ₱2,000 on 20 kg of fish: feed, fingerlings, ice and transport
 - An adult uses the knives. Older children can practice with a dull table knife and a paper fish.
 - Keep the floor dry, so no one slips. Wear shoes or boots with a good grip.
 - Fins and spines are sharp. Use gloves. If you get a cut, stop, wash it with soap and clean water, and tell an adult.
-- Keep electric lights, fans and wires away from water.
+- Keep electric lights, fans and wires away from water. If a wire is already in water, stay back. An adult turns off the power from a dry place.
 - Children help only with an adult beside them, and not during school hours.
 
 ## Worked examples
@@ -126,7 +126,7 @@ He should **wash his hands first**, or let his mother handle the money.
 2. Write two signs of fresh fish and two signs of fish that is not fresh.
 3. A family spent ₱1,800 on 15 kg of fish. They want a profit of ₱25 for each kilogram. What is their price?
 4. A buyer gets 2 kg of fish at ₱140 a kilogram, and gives ₱300. How much is the change?
-5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller greets the buyer, shows that the scale is at 0, weighs the fish, says the price and counts the change.
+5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller washes the table and hands, puts the fish on paper "ice" in the shade and covers them. Then the seller greets the buyer, tells when the fish were caught, shows that the scale is at 0, weighs the fish and says the price. The seller takes the money, counts the change and washes hands again.
 
 ## Self-check
 

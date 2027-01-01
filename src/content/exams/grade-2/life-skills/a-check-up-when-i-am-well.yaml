@@ -53,11 +53,11 @@ concepts:
         choices: ["Ask, \"What is that for?\"", "Run out to the street", "Grab the tool"]
         answer: "Ask, \"What is that for?\""
         why: "You can ask questions. Knowing what a tool does can help you feel less scared."
-      - ask: "The nurse wants to know if Mia is growing. Which two things does she check?"
+      - ask: "Last year, Mia was 110 cm tall. Today she is 116 cm tall. What did the nurse find out?"
         level: hard
-        choices: ["height and weight", "name and age", "hair and shoes"]
-        answer: "height and weight"
-        why: "Height and weight help show if a child is growing well."
+        choices: ["Mia is growing", "Mia needs glasses", "Mia has a fever"]
+        answer: "Mia is growing"
+        why: "116 is more than 110, so Mia is taller now."
   - name: "Why we go early"
     questions:
       - ask: "Can you have a check-up when you feel well?"

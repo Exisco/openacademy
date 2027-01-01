@@ -43,7 +43,7 @@ concepts:
         choices: ["floodwater", "hands and things we touch", "insects"]
         answer: "hands and things we touch"
         why: "The germ moved on the towel and on hands."
-      - ask: "Mara coughs into her hand, then hands out pencils. Which route does she open **with the pencils**?"
+      - ask: "Mara coughs into her hand, then gives pencils to her classmates. Which route can the germs take **on the pencils**?"
         level: hard
         choices: ["floodwater", "insects", "hands and things we touch"]
         answer: "hands and things we touch"
@@ -53,11 +53,11 @@ concepts:
         choices: ["Germs are too small to see", "Clear water is always too cold to drink", "Clear water has no taste"]
         answer: "Germs are too small to see"
         why: "Water can look clean and still carry germs."
-      - ask: "Tonyo's seatmate moves away because Tonyo has asthma. Which reply is true?"
+      - ask: "One child has flu, and another has an allergy to dust. A classmate is afraid to sit beside them. Which reply is true?"
         level: hard
-        choices: ["\"Asthma can't spread to you.\"", "\"You will catch it tomorrow.\"", "\"It spreads only through pencils.\""]
-        answer: "\"Asthma can't spread to you.\""
-        why: "Asthma isn't communicable, so sitting together is safe."
+        choices: ["\"Flu can spread to you, but an allergy can't.\"", "\"You can catch both of them.\"", "\"An allergy can spread to you, but flu can't.\""]
+        answer: "\"Flu can spread to you, but an allergy can't.\""
+        why: "A germ causes flu. No germ passes between people with an allergy."
   - name: "Block the route"
     questions:
       - ask: "Where should you cough if you have no tissue?"

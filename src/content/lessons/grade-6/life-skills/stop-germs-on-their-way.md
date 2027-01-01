@@ -32,7 +32,7 @@ A germ can't make you sick until it reaches you. If you know its **route**, you 
 | **Hands and things** we touch | colds, flu, sore eyes | wash hands with soap, don't share towels |
 | **Food and water** | diarrhea, typhoid fever | drink safe water, cook food well, use a toilet and wash hands |
 | **Insects** | dengue, malaria | remove still water, avoid bites |
-| **Floodwater** | leptospirosis | stay out of floods, cover wounds |
+| **Floodwater** | leptospirosis | stay out of floods, cover wounds; if you walked in one, wash and tell an adult right away |
 
 Some diseases use **more than one** route. Flu can travel in droplets and on hands. Vaccines add protection against some of these diseases, such as measles and flu.
 
@@ -74,11 +74,11 @@ They should each use **their own towel**, wash their hands often, and not rub th
 
 Germs are too small to see, so clear water can still carry them. The route is **food and water**.
 
-Not yet. An adult makes it safe first, for example by **boiling** it, or the family uses water from a safe source.
+The water isn't safe to drink yet. The family uses water from **a safe source** until a health worker says that the well is safe. An adult can kill germs by **boiling** water, but boiling doesn't remove chemicals that a flood may bring.
 
 ### Example 4
 
-**Mara coughs into her hand and then opens the classroom door. Which two routes did the germs get?**
+**Mara coughs into her hand and then opens the classroom door. Which two routes can the germs take?**
 
 The cough sends droplets into the **air**. Her hand leaves germs on the **door handle**.
 

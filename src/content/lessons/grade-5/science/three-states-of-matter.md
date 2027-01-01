@@ -23,8 +23,8 @@ Tatay comes home with a block of ice, a bottle of water and an empty sack. "Ever
 **Try three things**
 
 1. **Move a stone or a spoon** from one cup to another. Look at it closely. It is the same.
-2. **Pour water** from one cup into the other. Its top stays level, and it takes the form of the new cup.
-3. **Open a plastic bag wide, and twist the top closed.** Press it gently. Something pushes back! It is air.
+2. **Pour water** from one cup into the other. Its top stays level, and it takes the shape of the new cup.
+3. **With an adult beside you, open a plastic bag wide, and twist the top closed.** Keep it away from your head and face. Press it gently. Something pushes back! It is air.
 
 Never put a plastic bag over your head or face.
 
@@ -32,7 +32,7 @@ You have met matter in its three **states**. A state is the form that matter is 
 
 | State | What you notice | Examples |
 | --- | --- | --- |
-| **Solid** | It holds together and keeps its form when you move it | ice, wood, stone, salt grains |
+| **Solid** | It holds together and keeps its shape when you move it | ice, wood, stone, salt grains |
 | **Liquid** | It flows, and you can pour it | water, milk, cooking oil |
 | **Gas** | It spreads out in every direction. Most gases can't be seen | air, oxygen, the gas in a balloon |
 
@@ -60,7 +60,7 @@ Solid, liquid and gas are the three states that you meet every day.
 
 **What state is a wooden chair in?**
 
-Move it to another room. It keeps its form, and it does not flow.
+Move it to another room. It keeps its shape, and it does not flow.
 
 A wooden chair is a **solid**.
 

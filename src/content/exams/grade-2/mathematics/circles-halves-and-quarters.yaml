@@ -135,7 +135,7 @@ concepts:
         choices: ["A", "B", "C"]
         answer: "B"
         why: "B has a small part and a big part."
-      - ask: "You cut each half circle into 2 parts of the same size. You start with 2 half circles. How many quarter circles do you get?"
+      - ask: "You have 2 half circles. You cut each one into 2 parts of the same size. How many quarter circles do you get?"
         level: hard
         choices: ["8", "4", "2"]
         answer: "4"

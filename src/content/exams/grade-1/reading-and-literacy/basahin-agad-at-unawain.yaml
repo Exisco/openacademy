@@ -43,7 +43,7 @@ concepts:
         choices: ["3", "1", "2"]
         answer: "2"
         why: "Nasa \"sa bus\" at \"sa palengke\" ito. Ibang salita ang siya."
-      - ask: "Nawawala ang isang letra: **i_aw**. Ano ang letra para mabuo ang **ikaw**?"
+      - ask: "Nawawala ang isang letra: **i_aw**. Ito ang tawag sa kausap mo. Ano ang letra?"
         level: hard
         choices: ["k", "s", "t"]
         answer: "k"
@@ -72,7 +72,7 @@ concepts:
         why: "May ay mayroon. Wala ang kabaligtaran nito."
       - ask: "Aling salita ang bubuo sa pangungusap? \"Bumili si Nanay ng bigas ___ gulay.\""
         level: easy
-        choices: ["at", "ito", "hindi"]
+        choices: ["at", "ito", "dito"]
         answer: "at"
         why: "Pinagdurugtong ng at ang dalawang binili."
       - ask: "Aling salita ang bubuo sa pangungusap? \"Natulog ang bata ___ kama.\""
@@ -80,7 +80,7 @@ concepts:
         choices: ["ikaw", "sa", "may"]
         answer: "sa"
         why: "Sinasabi ng sa kung saan natulog ang bata."
-      - ask: "Basahin: \"May ibon ang puno.\" Ano ang mayroon sa puno?"
+      - ask: "Basahin: \"May ibon sa puno.\" Ano ang mayroon sa puno?"
         level: easy
         choices: ["wala", "aso", "ibon"]
         answer: "ibon"
@@ -89,7 +89,7 @@ concepts:
         level: hard
         choices: ["pula at asul", "pula", "asul"]
         answer: "asul"
-        why: "Sinasabi ng hindi na hindi pula ang bola."
+        why: "Sabi ng hindi, hindi pula ang bola. Sabi sa kasunod na pangungusap: Asul ito."
       - ask: "Basahin: \"May payong si Ana. Walang payong si Leo.\" Sino ang walang payong?"
         level: hard
         choices: ["si Leo", "silang dalawa", "si Ana"]

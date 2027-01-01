@@ -33,7 +33,7 @@ The years when a child's body starts to become an adult's body are called **pube
 | **Thinking** | You ask deeper questions, and you can plan ahead. |
 | **Friends** | You want more time with friends, and more privacy. |
 
-**These changes are part of becoming an adult.** Each one prepares you for the next part of your life. A stronger body can do more work. Deeper thinking helps you to make wise choices.
+**These changes are part of becoming an adult.** Many of them prepare you for the next part of your life. A stronger body can do more work. Deeper thinking helps you to make wise choices.
 
 **Everyone has their own timetable.** A friend may change earlier or later than you. Neither one is better. So we don't tease anyone about their body, and we don't compare.
 
@@ -109,7 +109,7 @@ Being shorter now **does not mean that something is wrong**. If Ramon is worried
 ## Practice
 
 1. Draw yourself at age 5 and now. Write two things that changed in your body, and one in how you think.
-2. Write **body**, **feelings** or **friends**: *I need bigger shoes. I feel shy today. I want to talk with my group more.*
+2. Is the change in the **body**, **feelings** or **friends**? Write one word for each sentence. *I need bigger shoes. I feel shy today. I want to talk with my group more.*
 3. Choose one change. How does it prepare you for later?
 4. Write the names of two adults you can ask about growing up.
 5. Make a care plan: one thing for the morning, one for after play and one for bedtime. Ask an adult at home to read it and add one idea.
@@ -133,7 +133,7 @@ Being shorter now **does not mean that something is wrong**. If Ramon is worried
 **Check yourself**
 
 1. Notice, ask and take care
-2. Example: "Stop. It happens to all of us." Then I stay with my friend, and tell a teacher if it goes on.
+2. Example: "Stop. Pimples are common when we grow up." Then I stay with my friend, and tell a teacher if it goes on.
 3. A good answer has one piece of advice and a day to start.
 
 ## Note for the parent or facilitator
@@ -142,6 +142,6 @@ Read this lesson before your child does. Share a small story of your own, such a
 
 If your child asks about periods, wet dreams or other changes, answer simply and truthfully, in words that fit your family and your faith. A girl may have her first period at this age, so show her where the pads are and say that it is normal. If you aren't sure, ask a health worker or the school nurse together.
 
-Visit the health center if changes started before age 8 in a girl or 9 in a boy, if your child is in pain, or if your child is sad or worried most of the time. For a hard time, the National Center for Mental Health has a free crisis hotline, day and night: 1553 from a landline. Its numbers for mobile phones are on its official page.
+Visit the health center if changes started before age 8 in a girl or 9 in a boy, if your child is in pain, or if your child is sad or worried most of the time. For a hard time, the National Center for Mental Health has a free crisis hotline, day and night: 1553 from a landline. Its numbers for mobile phones are on its official page. With no landline or internet, ask the health center for them.
 
 If your child tells you about a touch or a message that felt wrong, stay calm, believe your child, and ask for help from the barangay or the police. The people in this lesson are made up.

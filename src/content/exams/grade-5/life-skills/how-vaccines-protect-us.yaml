@@ -43,11 +43,11 @@ concepts:
         choices: ["She can never get flu", "Her tetanus vaccine doesn't prepare her for flu", "Her tetanus vaccine stops every germ"]
         answer: "Her tetanus vaccine doesn't prepare her for flu"
         why: "Each vaccine gets the body ready for certain diseases only."
-      - ask: "Why is a vaccine like a fire drill?"
+      - ask: "A basketball team practices before a game. How is this like a vaccine?"
         level: hard
-        choices: ["You do it only during a fire", "You practice before the danger comes", "It puts out fires"]
-        answer: "You practice before the danger comes"
-        why: "Both prepare you while you are safe."
+        choices: ["Both happen only after you lose", "Both get you ready before the real thing comes", "Both make you tired for a month"]
+        answer: "Both get you ready before the real thing comes"
+        why: "A vaccine lets the body practice before it meets the germ."
       - ask: "Ana had a vaccine but still got a mild case of the disease. Which sentence explains this best?"
         level: hard
         choices: ["Vaccines never work", "No vaccine protects everyone perfectly, but it can make illness less serious", "She had too many antibodies"]
@@ -85,16 +85,16 @@ concepts:
         choices: ["by telling everyone", "by teasing them", "kindly, as always"]
         answer: "kindly, as always"
         why: "There are many reasons for missing a vaccine, such as illness or distance."
-      - ask: "Baby Ino is too young for a vaccine. Which action protects him from a germ that spreads between people?"
+      - ask: "Liza's classmate has an illness and can't have a certain vaccine. The germ spreads between people. Which action helps protect the classmate?"
         level: hard
-        choices: ["His family gives him an adult's medicine", "His family completes their own vaccines", "Many visitors kiss him"]
-        answer: "His family completes their own vaccines"
-        why: "When the people near him are protected, the germ is less likely to reach him."
-      - ask: "Jomar says, \"I'm vaccinated, so I don't need soap.\" What is wrong with this?"
+        choices: ["The classmate takes an adult's medicine", "The people around the classmate complete their own vaccines", "Everyone shares one cup"]
+        answer: "The people around the classmate complete their own vaccines"
+        why: "When the people nearby are protected, the germ is less likely to reach the classmate."
+      - ask: "Ana had a measles vaccine. Her friend has a cough and offers her a used spoon. Ana says, \"I'm vaccinated, so it's safe.\" What is wrong with this?"
         level: hard
-        choices: ["Nothing is wrong with it", "Soap stops vaccines from working", "Other germs can still make him sick"]
-        answer: "Other germs can still make him sick"
-        why: "Vaccines work against certain diseases. Clean hands remove many other germs."
+        choices: ["Nothing is wrong with it", "A spoon stops vaccines from working", "Other germs can still make her sick"]
+        answer: "Other germs can still make her sick"
+        why: "Her vaccine works against measles only. The spoon can carry other germs."
       - ask: "Your family reads a scary post about a vaccine and isn't sure it is true. What is the best next step?"
         level: hard
         choices: ["Ask a doctor, nurse or midwife", "Share it with everyone", "Believe it because it is online"]

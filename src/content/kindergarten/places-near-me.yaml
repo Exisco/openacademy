@@ -4,7 +4,7 @@ materials:
   fil: Tatlong bagay na pananda ng tatlong lugar, tulad ng banig, kahon at unan
 about:
   en: Visit a market, a health center, a school and a playground, and play at going from one to the next.
-  fil: Dumalaw sa palengke, health center, paaralan at palaruan, at maglaro ng pagpunta sa bawat isa.
+  fil: Pumunta sa palengke, health center, paaralan at palaruan, at magkunwaring naglilibot sa mga ito.
 screens:
   - kind: cover
     scene: "day: house 16, hand-in-hand 44, market 78"
@@ -29,7 +29,7 @@ screens:
       - Nurses help us stay well here.
     fil:
       - Ito ang *health center*.
-      - Tinutulungan tayo ng mga nars dito na manatiling malusog.
+      - Dito tayo inaalagaan ng mga nars.
     tip:
       en: "Say: “We go when we are sick, and for a check-up when we are well.” It is all right to feel a little scared."
       fil: "Sabihin: “Pumupunta tayo rito kapag may sakit, at para magpatingin kahit malusog.” Ayos lang na matakot nang kaunti."
@@ -54,7 +54,7 @@ screens:
       - Dito tayo tumatakbo at nagpapadulas.
     tip:
       en: "Say: “We go with a grown-up, and we take turns.” If there is no playground near you, say where your child plays."
-      fil: "Sabihin: “May kasama tayong nakatatanda, at naghihintay tayo ng pagkakataon.” Kung walang palaruan sa inyo, sabihin kung saan naglalaro ang bata."
+      fil: "Sabihin: “May kasama tayong nakatatanda, at salitan tayo sa paglalaro.” Kung walang palaruan sa inyo, sabihin kung saan naglalaro ang bata."
   - kind: play
     scenes:
       - "plain: market 50"

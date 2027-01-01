@@ -137,14 +137,14 @@ concepts:
         why: "The side that went 3 left from the dot now goes 3 up."
       - ask: |
           ```picture
-          grid 8 6 A:4,3/1,3/1,5 dot:4,3 B:4,3/4,0/2,0 C:4,3/7,3/7,1 D:4,3/4,6/6,6
+          grid 8 6 A:0,4/3,4/3,6 dot:4,3 B:8,4/5,4/5,6 C:8,2/5,2/5,0 D:0,2/3,2/3,0
           ```
 
           A makes a half turn around the dot. Which shape is its image?
         level: hard
         choices: ["B", "C", "D"]
         answer: "C"
-        why: "3 left becomes 3 right, and 2 up becomes 2 down."
+        why: "Every corner crosses to the opposite side of the dot. 4 left and 1 up becomes 4 right and 1 down."
       - ask: "A corner is 2 squares to the left of an upright mirror line. The shape is flipped over the line, and then it slides 3 squares to the right. Where is the corner now?"
         level: hard
         choices: ["1 square to the right of the line", "5 squares to the right of the line", "3 squares to the right of the line"]

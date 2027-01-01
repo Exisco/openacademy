@@ -28,7 +28,7 @@ Let's read the story.
 
 "I know," says Papa. "Today is a **check-up**."
 
-The nurse smiles at Nena. First, she checks how **tall** Nena is. Next, she checks how **heavy** Nena is. Then Nena covers one eye and reads letters on a wall.
+The nurse smiles at Nena. First, she checks how **tall** Nena is. Next, Nena steps on a scale. It shows how **heavy** she is. Then Nena covers one eye and reads letters on a wall.
 
 "I can't read the small ones," says Nena.
 
@@ -146,4 +146,4 @@ Signs that eyes need a check: sitting very close to a screen or board, closing t
 
 Stay with your child during the check-up. Tell them the truth about what will happen, and never use a nurse or an injection as a threat. Please don't compare your child's height or weight with another child's. Ask the health worker instead.
 
-If the trip is hard because of distance or cost, ask a barangay health worker when they next visit your area. The people in this lesson are made up.
+If the trip is hard because of distance or cost, ask a barangay health worker when they next visit your area. If your child needs glasses or other care, ask the health center or the school about free or low-cost help. The people in this lesson are made up.

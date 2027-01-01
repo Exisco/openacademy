@@ -38,7 +38,7 @@ concepts:
         choices: ["Ayaw na niya sa mga bata.", "Labag sa loob niya ang ginawa.", "Natuwa siya sa pamalo."]
         answer: "Labag sa loob niya ang ginawa."
         why: "Napilitan siya dahil sa kura at sa ilang magulang."
-      - ask: "Ano ang pinakamalamang na dahilan kaya hindi lumaban nang hayagan ang guro?"
+      - ask: "Ano ang pinakamalamang na dahilan kung bakit hindi lumaban nang hayagan ang guro?"
         level: hard
         choices: ["Hindi niya narinig ang insulto.", "Puwede siyang mawalan ng trabaho.", "Sang-ayon siya sa kura."]
         answer: "Puwede siyang mawalan ng trabaho."
@@ -94,7 +94,7 @@ concepts:
         level: hard
         choices: ["insulto ng kura", "takot sa pamalo", "kulang sa gamit at lugar ang paaralan"]
         answer: "kulang sa gamit at lugar ang paaralan"
-        why: "Kakulangan sa kailangan sa pag-aaral ang pareho."
+        why: "Parehong kulang ang mga gamit na kailangan sa pag-aaral."
       - ask: "Aling pagbabago ang pinakamakatutulong sa batang takot magkamali?"
         level: hard
         choices: ["Pinagtatawanan ang mali niya.", "Pinupuri ang pagsisikap niya.", "Pinaaalis siya sa klase."]

@@ -29,7 +29,7 @@ Walang computer? Gawin ang lahat sa papel. Iguhit ang pahina, at isulat kung ano
 | **Larawan** (Pictures) | ipakita ang hitsura ng isang bagay | Insert |
 | **Hugis** (Shapes) | kahon, arrow o bituin para bigyang-diin ang isang bahagi | Insert |
 | **SmartArt** | handang dayagram para sa mga hakbang, siklo o grupo | Insert |
-| **Talahanayan** (Table) | ayusin ang impormasyon sa mga hanay at hilera | Insert |
+| **Talahanayan** (Table) | ayusin ang impormasyon sa mga column (patayo) at row (pahalang) | Insert |
 | **Background ng pahina** | kulay (Page Color), border (Page Borders) o malabong salita sa likod (Watermark) | Design |
 
 Ganito ang ayos sa maraming word processor. Maaaring iba nang kaunti ang pangalan o puwesto sa gamit mo. Kung walang SmartArt, gumawa ng mga kahon at arrow gamit ang Shapes.
@@ -74,11 +74,11 @@ Maglalagay siya ng **larawan**: Insert, saka Pictures.
 
 ### Halimbawa 2
 
-**May listahan si Ela ng limang aklat at ng mga sumulat nito. Ano ang bagay na gamitin?**
+**May listahan si Ela ng limang aklat at ng mga sumulat nito. Ano ang pinakaangkop na gamitin?**
 
 Dalawa ang impormasyon sa bawat aklat: pamagat at sumulat.
 
-**Talahanayan** ang bagay, na may 2 column. Kailangan nito ng 1 row para sa mga pamagat ng column at 5 para sa mga aklat, kaya **6 na row**.
+**Talahanayan** ang angkop, na may 2 column. Kailangan nito ng 1 row para sa mga pamagat ng column at 5 para sa mga aklat, kaya **6 na row**.
 
 ### Halimbawa 3
 
@@ -113,7 +113,7 @@ Gawin sa computer o sa papel.
 1. Isulat kung ano ang gagamitin: *isang arrow, iskedyul ng klase, litrato ng hardin, tatlong hakbang na may mga kahon.*
 2. Gumuhit ng talahanayang may 3 column at 4 na row.
 3. Saang tab makikita ang Table? Saan naman ang Page Color?
-4. Gumawa ng isang pahina tungkol sa paborito mong halaman o hayop. Maglagay ng pamagat, larawan, isang hugis, isang talahanayan, isang dayagram na may tatlong kahon, at border.
+4. Puwede mo itong gawin sa ibang araw. Gumawa ng isang pahina tungkol sa paborito mong halaman o hayop. Maglagay ng pamagat, larawan, isang hugis, isang talahanayan, isang dayagram na may tatlong kahon, at border.
 
 ## Self-check
 
@@ -121,7 +121,7 @@ Tingnan ang pahina mo.
 
 1. Malinaw ba ang pamagat kahit sa malayo?
 2. May dahilan ba ang bawat larawan at hugis?
-3. Madaling basahin ba ang teksto sa kulay ng likod?
+3. Madali bang basahin ang teksto kahit may kulay ang likod ng pahina?
 4. Alam mo ba kung kanino galing ang larawan?
 5. Nai-save mo ba, o naitabi sa ligtas na lugar?
 

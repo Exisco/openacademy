@@ -70,7 +70,7 @@ concepts:
         choices: ["ang kanto", "ang gilid sa kaliwa", "ang pamagat"]
         answer: "ang kanto"
         why: "Sabay nagbabago ang lapad at taas kapag kanto ang hinila."
-      - ask: "Ano ang unang magandang gawin bago gumamit ng computer?"
+      - ask: "Ano ang mabuting gawin muna bago gumamit ng computer?"
         level: easy
         choices: ["pumili ng sampung kulay", "mag-print", "magplano sa papel"]
         answer: "magplano sa papel"
@@ -102,7 +102,7 @@ concepts:
         why: "Inaayos ng Wrap Text ang teksto sa paligid ng larawan."
       - ask: "Nakakita si Liza ng magandang larawan sa internet. May nakasulat na \"Bawal gamitin nang walang pahintulot.\" Ano ang tama?"
         level: hard
-        choices: ["gamitin nang walang nagsasabi", "gumuhit o kumuha ng sariling larawan", "gamitin at burahin ang babala"]
+        choices: ["gamitin nang hindi nagpapaalam", "gumuhit o kumuha ng sariling larawan", "gamitin at burahin ang babala"]
         answer: "gumuhit o kumuha ng sariling larawan"
         why: "Iginagalang natin ang gawa ng iba."
       - ask: "Aling ayos ng paggawa ang pinakamabuti?"

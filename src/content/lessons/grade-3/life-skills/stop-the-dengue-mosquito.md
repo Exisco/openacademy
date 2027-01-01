@@ -75,9 +75,9 @@ She keeps it **tightly covered** (*takip*). When it is empty, she scrubs the sid
 
 **Migo turned over all the pails on Saturday. It rained on Monday. Is his job finished until next month?**
 
-New rain can fill other things. Mosquitoes can grow in about a week.
+No, it isn't finished. New rain can fill other things, and mosquitoes can grow in about a week.
 
-No. Migo's family should look again **every week**, and after it rains.
+Migo's family should look again **every week**, and after it rains.
 
 ### Example 4
 
@@ -102,6 +102,7 @@ Dengue mosquitoes are small and easy to miss, and they bite **mostly in the dayt
    - a. an empty pail standing in the yard
    - b. a jar of drinking water
    - c. rainwater in a coconut shell
+   - d. a wet basin that someone just emptied
 3. Why do we look for water every week, and not once a year?
 4. Your little brother wants to look inside a deep drum. What do you say and do?
 
@@ -116,7 +117,7 @@ Dengue mosquitoes are small and easy to miss, and they bite **mostly in the dayt
 **Practice**
 
 1. Answers will be different. Some places to look: plant saucers, tires, cans, bottles and leaves that hold water.
-2. a. *Taob*: turn it over. b. *Takip*: cover it. c. *Taktak*: pour it out.
+2. a. *Taob*: turn it over. b. *Takip*: cover it. c. *Taktak*: pour it out. d. *Tuyo*: dry it.
 3. New mosquitoes can grow in about a week.
 4. Example: "Stop, you could fall in." Stay with him, and call an adult.
 
@@ -134,4 +135,4 @@ Take a person with a fever to a health center early. Ask the health worker which
 
 Get emergency help right away for strong belly pain, vomiting that doesn't stop, bleeding from the nose or gums, fast breathing, or a person who is very weak, restless or cold. These signs can appear **after the fever goes down**, when the person seems to be getting better.
 
-Dengue isn't a sign of a dirty family. Many homes store water because the supply is weak. Covering it well is enough. The people in this lesson are made up.
+Dengue isn't a sign of a dirty family. Many homes store water because the supply is weak. Cover it tightly, and empty and scrub the container once a week when you can. The people in this lesson are made up.

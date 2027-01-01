@@ -25,9 +25,9 @@ Nanay makes a round bibingka. First, she will share it with Lolo. Then two more 
 Let a paper circle be the bibingka.
 
 1. Put a plate or a cup on paper. Draw around it. Cut it out with a grown-up. This is a **circle**.
-2. Fold the circle so the edges match. Open it. Cut on the fold.
+2. Fold the circle so the edges match. Open it. Cut on the fold with a grown-up.
 3. Put one piece on top of the other. They are the same size! Each piece is a **half circle**.
-4. Fold each half circle so the edges match. Cut on the folds.
+4. Fold each half circle so the edges match. Cut on the folds with a grown-up.
 5. Now there are 4 pieces of the same size. Each piece is a **quarter circle**.
 
 Move your finger around each piece. Where is it straight? Where is it curved?
@@ -62,8 +62,8 @@ A **corner** is where two edges meet.
 
 All three have one **curved** edge.
 
-- **2** half circles make 1 circle.
-- **4** quarter circles make 1 circle.
+- Nanay cuts the bibingka for 2 people. **2** half circles make 1 circle.
+- She cuts it for 4 people. **4** quarter circles make 1 circle.
 - **2** quarter circles make 1 half circle.
 
 The parts must be the **same size**. If one part is bigger, they are not halves or quarters.
@@ -160,7 +160,7 @@ If one is different, pick up your paper pieces. Touch the sides and count again.
 
 **Your turn!**
 
-1. The straight sides touch, and the curved edge goes all around the top.
+1. One straight side of each piece touches. The other two make one long straight side.
 2. There are no gaps in the circle.
 3. The line goes through the middle. The 2 parts are the same size.
 4. The two lines cross in the middle. The 4 parts are the same size.

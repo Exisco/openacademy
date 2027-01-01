@@ -1,7 +1,7 @@
 ---
 plan: basahin-agad-at-unawain
 minutes: 20
-materials: "Lapis at 10 maliliit na papel"
+materials: "Lapis, isang papel at 10 maliliit na papel"
 author: mulat
 aiUse: drafted
 review:
@@ -47,7 +47,7 @@ Narito ang sampung salita. Makinig muna, saka basahin.
 - **At**: nagdurugtong ng dalawa.
 - **Sa**: nagsasabi kung saan.
 
-**Paano makikilala agad?**
+**Paano makikilala agad?** Subukan ito sa dalawang salita.
 
 1. **Tingnan** ang lahat ng letra.
 2. **Sabihin** ang salita.
@@ -105,18 +105,18 @@ Nakita natin ang salitang **hindi**. Binabago nito ang ibig sabihin!
 
 **Hanapin ang mali.**
 
-Nakasulat: "**Wala** akong lapis." Binasa ito ni Gab na "May akong lapis."
+Nakasulat: "**Ito** ang lapis ko." Binasa ito ni Gab na "Dito ang lapis ko."
 
-Tingnan ang unang letra. **W** ito, hindi m.
+Tingnan ang unang letra. **I** ito, hindi d.
 
-"**Wala** akong lapis." Kailangan niya ng lapis!
+"**Ito** ang lapis ko." Ang lapis ang itinuturo, hindi ang lugar!
 
 ## Practice
 
 1. Isulat ang sampung salita sa maliliit na papel. Isang salita sa bawat papel.
 2. Ikalat ang mga papel. Magpasabi ng salita sa kasama mo. Kunin ang tamang papel!
 3. Baligtarin ang mga papel. Buksan ang isa. Basahin ito agad.
-4. Tapusin gamit ang **may** o **wala**: "___ akong dalawang kamay."
+4. Tapusin gamit ang **may** o **wala**: "___ pakpak ang ibon."
 5. Tapusin gamit ang **at** o **sa**: "Kumain ako ng kanin ___ isda."
 
 ## Self-check
@@ -143,9 +143,9 @@ Tingnan ang unang letra. **W** ito, hindi m.
 
 ## Note for the parent or facilitator
 
-Ikaw ang bumasa ng mga paliwanag. Hayaang ang bata ang bumasa ng mga salitang madilim ang sulat.
+Ikaw ang bumasa ng mga paliwanag. Hayaang ang bata ang bumasa ng mga salitang makapal ang pagkakasulat.
 
-Mas mabuti ang limang minuto araw-araw kaysa isang mahabang upuan. Magsimula sa limang salita kung marami ang sampu, at gawin ang lima pa bukas.
+Mas mabuti ang limang minuto araw-araw kaysa sa isang beses na matagal na pag-aaral. Magsimula sa limang salita kung marami ang sampu, at gawin ang lima pa bukas.
 
 Kapag mali ang basa, ituro ang letrang naiba at ipasubok ulit. Laging itanong: "Ano ang ibig sabihin?" Gusto nating maunawaan ng bata ang binabasa, hindi lang masabi ang salita.
 

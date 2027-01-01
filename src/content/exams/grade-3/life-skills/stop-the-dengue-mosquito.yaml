@@ -33,11 +33,11 @@ concepts:
         choices: ["a flat, dry board", "a hanging shirt", "an old tire"]
         answer: "an old tire"
         why: "Rain collects inside a tire and stays there."
-      - ask: "A family needs the water in their drum for washing. Which step fits?"
+      - ask: "A family has a drum of water for washing, and an old can full of rainwater. What should an adult do?"
         level: hard
-        choices: ["cover it tightly", "pour it all out", "leave it open"]
-        answer: "cover it tightly"
-        why: "They need the water, so they keep it and cover it well."
+        choices: ["cover the drum and pour out the can", "pour out both", "cover the can and leave the drum open"]
+        answer: "cover the drum and pour out the can"
+        why: "They need the water in the drum, so they cover it. Nobody needs the water in the can."
       - ask: "Migo emptied a pail and left it standing up in the yard. It may rain tonight. What should he do next?"
         level: hard
         choices: ["Leave it standing up", "Turn it over", "Put a little water in it"]

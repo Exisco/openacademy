@@ -33,16 +33,16 @@ concepts:
         choices: ["ang malaking pamilya", "ang maliit na pamilya", "pare-parehong mahalaga"]
         answer: "pare-parehong mahalaga"
         why: "Walang pamilyang mas magaling sa iba."
-      - ask: "Inampon si Lea ng mag-asawang Cruz. Minamahal at inaalagaan nila siya. Alin ang totoo?"
+      - ask: "Inampon si Lea ng mag-asawang Cruz. May anak din silang si Joel. Alin ang totoo?"
         level: hard
-        choices: ["Bisita lang si Lea.", "Pamilya sila.", "Magkaklase sila."]
-        answer: "Pamilya sila."
+        choices: ["Si Joel lang ang kapamilya nila.", "Pamilya silang apat.", "Bisita lang si Lea."]
+        answer: "Pamilya silang apat."
         why: "Pamilya rin ang nag-ampon at ang inampon."
-      - ask: "Magkatabi sa bus ang limang tao. Hindi sila magkakakilala. Pamilya ba sila?"
+      - ask: "Magkakatabi sa bus ang limang tao. Hindi sila magkakakilala. Pamilya ba sila?"
         level: hard
-        choices: ["Hindi, kasi hindi sila nag-aalaga sa isa't isa", "Oo, kasi lima sila", "Oo, kasi magkatabi sila"]
+        choices: ["Hindi, kasi hindi sila nag-aalaga sa isa't isa", "Oo, kasi lima sila", "Oo, kasi magkakatabi sila"]
         answer: "Hindi, kasi hindi sila nag-aalaga sa isa't isa"
-        why: "Hindi bilang o lugar ang gumagawa ng pamilya."
+        why: "Hindi sila pamilya dahil lang marami sila o magkakatabi."
       - ask: "Sabi ni Dan, \"Kakaiba ang pamilya mo, kasi walang lolo.\" Ano ang mabuting sagot?"
         level: hard
         choices: ["\"Iba-iba ang pamilya, at ayos lang iyon.\"", "\"Oo, mali ang pamilya ko.\"", "\"Mas magaling ang pamilya ko sa iyo.\""]
@@ -65,12 +65,12 @@ concepts:
         choices: ["may solo parent", "may dalawang magulang", "extended family"]
         answer: "may dalawang magulang"
         why: "Dalawa ang magulang: si Nanay at si Tatay."
-      - ask: "Si Papa lang ang magulang na kasama ni Ina. Anong uri ng pamilya ito?"
+      - ask: "Si Papa lang ang magulang na kasama ni Nena. Anong uri ng pamilya ito?"
         level: easy
         choices: ["may solo parent", "extended family", "may dalawang magulang"]
         answer: "may solo parent"
         why: "Isa ang magulang, kaya solo parent."
-      - ask: "Sino ang idinaragdag sa **extended family**?"
+      - ask: "Sino pa ang kasama sa **extended family** bukod sa magulang at anak?"
         level: easy
         choices: ["mga kamag-anak, gaya ng lolo at tita", "mga tindera", "mga kaklase"]
         answer: "mga kamag-anak, gaya ng lolo at tita"

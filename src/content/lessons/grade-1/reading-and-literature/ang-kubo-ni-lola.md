@@ -124,13 +124,13 @@ boxes ka-mo-te
 
 ### Halimbawa 5
 
-Palitan ang isang tunog para makagawa ng bagong salita.
+Palitan ang unang tunog para makagawa ng bagong salita.
 
-Basahin: **kubo**
+Basahin: **baso**
 
-Palitan ng /l/ ang /k/. Palitan ng /o/ ang /u/.
+Palitan ng /l/ ang /b/.
 
-/l/ /o/ /b/ /o/ ... **lobo**!
+/l/ /a/ /s/ /o/ ... **laso**!
 
 ### Halimbawa 6
 
@@ -152,7 +152,7 @@ Gumawa ng sarili mong munting aklat.
    - Si Lola ito.
    - "Lola! Ako ito!"
    - "Salamat, Lola!"
-3. Pumili ng isang bahagi at iguhit ang nangyari. Puwedeng ituloy bukas ang iba pang guhit.
+3. Pumili ng isang bahagi at iguhit ang nangyari. Puwedeng ituloy bukas ang iba pang guhit at pangungusap.
 4. Basahin ang aklat mo sa isang kasama sa bahay.
 
 ## Self-check
@@ -182,10 +182,10 @@ Gumawa ng sarili mong munting aklat.
 
 Bago magbasa, ikuwento ito: "Umuulan. May kumakatok sa kubo ni Lola. Sino kaya?" Hayaang ang bata ang bumasa sa munting aklat. Ikaw ang bumasa nang malakas ng pamagat, mga panuto at mga tanong. Sa pagsusulit, basahin mo sa bata ang mga pagpipiliang may ibang letra.
 
-Mga letrang m, s, a, i, o, b, e, t, u, k at l lang ang nasa loob ng munting aklat. Hindi pa napag-aaralan ng bata ang **n** sa pamagat. Nasa araling ito ang buong kuwento, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento.
+Mga letrang m, s, a, i, o, b, e, t, u, k at l lang ang nasa loob ng munting aklat. Hindi pa napag-aaralan ng bata ang **n** at **ng** sa pamagat. Nasa araling ito ang buong kuwento, kaya hindi kailangan ng iba pang libro. Puwede ring i-print ang kuwento.
 
 Sabihin ang tunog ng letra at hindi ang pangalan nito. Maikli ang /k/. Huwag gawing "ka". Mahaba naman ang lll.
 
-Kung naiba ang diin ng bata, gaya ng sa *basa*, sabihin nang tama ang salita at ipaulit. Sa kuwento, *basa* ang may tubig sa katawan o damit.
+Kung naiba ang diin ng bata, gaya ng sa *basa*, sabihin nang tama ang salita at ipaulit. Sa kuwento, nasa dulo ang diin ng *basa* (ba-SA): nabasa ng tubig. Iba ito sa BA-sa, na pagbabasa ng aklat.
 
 Palamigin muna ang mainit na kamote bago ibigay sa bata. Basahin ulit ang aklat bukas. Bagong likha ang munting aklat na ito. Kathang-isip sina Lola, Lito at Mimi.

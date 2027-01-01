@@ -105,8 +105,8 @@ concepts:
         choices: ["Wait until it stops", "Tell Mama now", "Hide and cry"]
         answer: "Tell Mama now"
         why: "It is not his fault. Mama can help him when she knows."
-      - ask: "Why do we brush when our teeth do **not** hurt?"
+      - ask: "Ben says, \"My teeth feel fine. I will brush when they hurt.\" What is the best answer?"
         level: hard
-        choices: ["To make our food sweet", "To make our teeth grow fast", "To stop holes before they start"]
-        answer: "To stop holes before they start"
-        why: "We care for our teeth early, so that they stay strong."
+        choices: ["\"Yes, wait until they hurt.\"", "\"Brush only on Sundays.\"", "\"Brush today, before a hole starts.\""]
+        answer: "\"Brush today, before a hole starts.\""
+        why: "A hole can start before a tooth hurts, so we brush every day."

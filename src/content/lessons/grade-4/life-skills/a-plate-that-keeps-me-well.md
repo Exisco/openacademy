@@ -33,8 +33,8 @@ Food does more than fill your stomach. It helps your body grow, gives you energy
 Nutrition experts in the Philippines made a guide called ***Pinggang Pinoy***. Picture your plate:
 
 - about **half** is Glow food, vegetables and fruit together
-- about **one fourth** is Go food
-- about **one fourth** is Grow food
+- about **one third** is Go food
+- about **one sixth** is Grow food, a smaller part than Go
 
 Drink **clean water** with your meal and through the day.
 
@@ -68,7 +68,7 @@ Rice is Go. Fish is Grow. He has no vegetables or fruit.
 
 **Dina's plate is almost full of rice, with one small piece of egg and two leaves of *pechay*. She has all three kinds. Is it balanced?**
 
-Look at **how much** there is of each. Go food should be about one fourth, and Glow food about half.
+Look at **how much** there is of each. Go food should be about one third, and Glow food about half.
 
 Not yet. She can take **less rice and more *pechay***, and a little more egg if there is some.
 
@@ -92,8 +92,8 @@ Vegetables help his body, but **no food stops every sickness**. Karlo still need
 
 1. Sort these foods into Go, Grow and Glow: corn, guava, chicken, *malunggay*, *tokwa*, rice.
 2. A plate has rice and *kangkong*. Which kind is missing? Name one food to add.
-3. Draw a circle. Divide it as *Pinggang Pinoy* shows. Draw foods that your family can get.
-4. Your cousin drinks a soft drink at every meal. What kind advice can you give?
+3. Draw a circle. Divide it as *Pinggang Pinoy* shows. Draw foods that your family can get. Then tell how each part helps your body.
+4. Your cousin drinks a soft drink at every meal. What can you say, in a gentle way, to help?
 
 ## Self-check
 
@@ -107,7 +107,7 @@ Vegetables help his body, but **no food stops every sickness**. Karlo still need
 
 1. Go: corn, rice. Grow: chicken, *tokwa*. Glow: guava, *malunggay*.
 2. Grow food is missing. Examples: egg, fish, *munggo*.
-3. About half is Glow, one fourth is Go and one fourth is Grow.
+3. About half is Glow, one third is Go and one sixth is Grow. Example: rice gives me energy, fish builds my body, and *kangkong* helps me stay well.
 4. Example: "Let's drink water with our meals, and have a soft drink only sometimes."
 
 **Check yourself**
@@ -118,10 +118,10 @@ Vegetables help his body, but **no food stops every sickness**. Karlo still need
 
 ## Note for the parent or facilitator
 
-Let your child help plan or serve one meal. An adult does the cutting and the cooking. The guide is for a day of eating, so one meal doesn't have to be perfect.
+Let your child help plan or serve one meal. An adult does the cutting and the cooking. The guide shows what to aim for at each meal, but one meal doesn't have to be perfect. Add what is missing at the next one.
 
 Talk about what food **does**, not about anyone's body size. Please don't call a child fat or thin, and don't use food as a punishment. If you worry about your child's weight or eating, ask a health worker.
 
-When food is hard to get, ask your school about its feeding program, and your barangay health center or nutrition worker about help. A child with an allergy needs a doctor's advice about what to avoid.
+When food is hard to get, ask your school about its feeding program, and your barangay health center or nutrition worker about help. A child with an allergy needs a doctor's advice about what to avoid. If a child has trouble breathing, or a swollen face, lips or tongue after eating, go to the nearest hospital right away.
 
 Karlo, Dina and Bea are made up.

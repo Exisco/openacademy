@@ -67,9 +67,9 @@ concepts:
         why: "Vegetables and fruit together fill about half."
       - ask: "About how much of the plate is Go food?"
         level: easy
-        choices: ["one fourth", "all of it", "one half"]
-        answer: "one fourth"
-        why: "Go food is about one fourth of the plate."
+        choices: ["one third", "all of it", "one half"]
+        answer: "one third"
+        why: "Go food is about one third of the plate."
       - ask: "Which drink is the best choice with a meal?"
         level: easy
         choices: ["clean water", "sweet powdered juice", "a soft drink"]
@@ -89,7 +89,7 @@ concepts:
         level: hard
         choices: ["more rice and less *pechay*", "more rice and no fish at all", "less rice and more *pechay*"]
         answer: "less rice and more *pechay*"
-        why: "Go should be about one fourth, and Glow about half."
+        why: "Go should be about one third, and Glow about half."
       - ask: "Karlo says, \"I eat vegetables, so I can't get sick.\" What is the best answer?"
         level: hard
         choices: ["He is wrong, because vegetables make people sick", "Good food helps, but it can't stop every sickness", "He is right, because vegetables stop every sickness"]
@@ -107,6 +107,6 @@ concepts:
         why: "One meal doesn't have to be perfect. She can add what is missing later."
       - ask: "Which plate is closest to *Pinggang Pinoy*?"
         level: hard
-        choices: ["half rice, half chicken", "half egg, one fourth rice, one fourth squash", "half squash and papaya, one fourth rice, one fourth egg"]
-        answer: "half squash and papaya, one fourth rice, one fourth egg"
-        why: "About half is Glow, one fourth is Go and one fourth is Grow."
+        choices: ["half rice, half chicken", "half egg, one third rice, one sixth squash", "half squash and papaya, one third rice, one sixth egg"]
+        answer: "half squash and papaya, one third rice, one sixth egg"
+        why: "About half is Glow, one third is Go and one sixth is Grow."

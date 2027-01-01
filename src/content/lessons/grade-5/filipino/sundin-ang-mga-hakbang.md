@@ -22,19 +22,19 @@ Gusto ni Tope na magtanim ng sibuyas na mura sa bahay. Binasa niya ang tekstong 
 
 > **Paano magpatubo ng sibuyas na mura sa baso**
 >
-> *Mga kailangan:* limang ugat ng sibuyas na mura, isang basong malinaw, tubig
+> *Mga kailangan:* limang sibuyas na mura na may ugat pa, isang basong malinaw, tubig
 >
 > **Una**, putulin ng nakatatanda ang dahon ng sibuyas. Magtira ng mga limang sentimetro mula sa ugat.
 >
 > **Ikalawa**, ilagay sa baso ang mga sibuyas nang nakababa ang ugat.
 >
-> **Pagkatapos**, lagyan ng tubig ang baso hanggang matakpan ang ugat lang.
+> **Pagkatapos**, lagyan ng tubig ang baso hanggang sa ugat lang ang nakalubog.
 >
 > **Sunod**, ilagay ang baso sa tabi ng bintanang naaarawan.
 >
 > **Habang** lumalaki ang sibuyas, palitan ang tubig araw-araw.
 >
-> **Panghuli**, anihin ang dahon kapag mahaba na, makalipas ang isa o dalawang linggo.
+> **Panghuli**, anihin ang dahon kapag mahaba na, makalipas ang isa o dalawang linggo. Nakatatanda ang puputol.
 
 Isa itong **tekstong impormatibo**. Nagbibigay ito ng totoong impormasyon. Inilalahad nito ang paraan ng paggawa, nang sunod-sunod.
 
@@ -109,7 +109,7 @@ Bakit? **Para maalis ang alikabok at dumi.** Kailangang gawin ito *bago* isaing,
 
 Dalawang bagay ang sabay na nangyayari: kumukulo ang lugaw, at hinahalo ito.
 
-Hindi ito *pagkatapos kumulo*. **Sabay** ang dalawa, para hindi dumikit ang lugaw sa kaldero.
+Hindi ito *pagkatapos kumulo*. **Sabay** ang dalawa, para hindi dumikit ang lugaw sa kaldero. Mainit ito, kaya nakatatanda ang naghahalo.
 
 ### Halimbawa 6
 
@@ -127,7 +127,7 @@ Mas tama ito: "**Una, isulat ang liham. Ikalawa, ilagay ito sa sobre. Panghuli, 
 2. Pagsunod-sunurin: *banlawan ang buhok, basain ang buhok, lagyan ng shampoo ang buhok, patuyuin ang buhok.*
 3. Ipaliwanag sa sariling salita: "Ilagay ang baso sa tabi ng bintanang naaarawan." Bakit kailangan ito?
 4. Ano ang kulang? *Una, hiwain ng nakatatanda ang pakwan. Ikalawa, kainin ito. Panghuli, itapon ang balat.* Isipin ang kalinisan.
-5. Sumulat ng apat na hakbang ng isang gawain sa bahay. Gumamit ng mga salitang hudyat.
+5. Sumulat ng apat na hakbang ng isang ligtas na gawain sa bahay, gaya ng pagwawalis o pagtutupi ng damit. Huwag pumili ng gawaing may apoy, kutsilyo, kuryente o kemikal. Gumamit ng mga salitang hudyat.
 
 ## Self-check
 
@@ -157,4 +157,4 @@ Masayang laro ang bilang 3 sa huling bahagi. Sundin nang eksakto ang isinulat ng
 
 Puwede ninyong subukan ang pagpapatubo ng sibuyas. Ikaw ang gumamit ng kutsilyo. Palitan ang tubig araw-araw, at itapon ang sibuyas na malansa o malambot na ang ugat.
 
-Tungkol sa pagsunod-sunod ng mga hakbang ang araling ito. Sa ibang aralin pag-aaralan ang layon ng teksto. Kathang-isip sina Tope at Wena.
+Tungkol sa pagsusunod-sunod ng mga hakbang ang araling ito. Sa ibang aralin pag-aaralan ang layon ng teksto. Kathang-isip sina Tope at Wena.
