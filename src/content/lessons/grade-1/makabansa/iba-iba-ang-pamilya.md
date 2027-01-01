@@ -45,7 +45,7 @@ Ang pamilya ay mga taong nagmamahalan at nag-aalaga sa isa't isa. Puwede silang 
 
 May mga magulang na nagtatrabaho sa malayo. **Kasama pa rin sila** sa pamilya.
 
-**Walang uri ng pamilya na mas magaling sa iba.** Ang mahalaga, may pagmamahal at pag-aalaga.
+**Pare-parehong mahalaga ang lahat ng uri ng pamilya.** Sa bawat isa, may pagmamahal at pag-aalaga.
 
 ## Worked examples
 
@@ -97,7 +97,7 @@ Sabi ni Rod, "Hindi pamilya ang dalawang tao. Kulang iyan!"
 
 Tingnan sina Lena at Mama. Dalawa lang sila, pero nag-aalagaan sila.
 
-**Pamilya rin ang dalawang tao.** Hindi bilang ang mahalaga.
+**Pamilya rin ang dalawang tao.** Hindi ang dami ng tao ang mahalaga.
 
 ## Practice
 
@@ -111,7 +111,7 @@ Tingnan sina Lena at Mama. Dalawa lang sila, pero nag-aalagaan sila.
 
 1. Ano ang pamilya?
 2. Magsabi ng dalawang uri ng pamilya.
-3. May kaklase kang iba ang pamilya sa iyo. Ano ang sasabihin mo sa kaniya?
+3. Magkaiba ang pamilya ninyo ng kaklase mo. Ano ang sasabihin mo sa kaniya?
 
 ## Answer key
 

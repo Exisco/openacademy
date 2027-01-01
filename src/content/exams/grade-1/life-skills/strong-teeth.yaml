@@ -48,7 +48,7 @@ concepts:
         choices: ["Get one brush for each child", "Share the brush every day", "Stop brushing"]
         answer: "Get one brush for each child"
         why: "Each child needs their own brush. A grown-up can help them get one."
-      - ask: "Lito brushed his teeth. He counted to five. Then he stopped. Then he stopped. What is right?"
+      - ask: "Lito brushed his teeth. He counted to five. Then he stopped. What is right?"
         level: hard
         choices: ["He brushed too long", "He needs more time", "He is all done"]
         answer: "He needs more time"

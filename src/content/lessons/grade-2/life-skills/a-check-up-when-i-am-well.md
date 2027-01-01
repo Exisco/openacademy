@@ -112,10 +112,11 @@ Carlo's ear hurts **now**. He should tell a grown-up **right away**.
 
 ## Practice
 
-1. Play "health center" at home. Stand straight against a wall. Stand straight against a wall. Ask a grown-up to hold a paper on the wall behind your head, and to make a small mark on it at the top of your head.
+1. Play "health center" at home. Stand straight, with your heels at the wall. Ask a grown-up to hold a paper on the wall behind your head, and to make a small mark on it at the top of your head.
 2. Name two things that a health worker checks.
 3. Lina can't hear her teacher well. Who can she tell?
 4. What question will you ask at your next check-up?
+5. Ben says, "I feel well, so I don't need a check-up." What will you tell him?
 
 ## Self-check
 
@@ -131,6 +132,7 @@ Carlo's ear hurts **now**. He should tell a grown-up **right away**.
 2. Any two: my height, my weight, my eyes, my ears, my teeth
 3. Her teacher and her family
 4. Any question is good. Example: "How tall am I now?"
+5. A check-up can find a small problem early, even when you feel well.
 
 **Can you do it?**
 

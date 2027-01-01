@@ -30,7 +30,7 @@ Narito ang eksena mula sa Kabanata 19, sa sarili naming salita.
 day: mountain 78, gentleman 36, man 62 flip
 Maagang-maaga sa tabi ng lawa. Nag-uusap si Ibarra at ang batang guro ng San Diego.
 
-"Malaki ang utang na loob ko sa inyong ama," sabi ng guro. "Inihanap niya ako ng bahay. Nagbigay siya ng mga aklat at papel sa mga batang mahirap na masipag mag-aral."
+"Malaki ang utang na loob ko sa inyong ama," sabi ng guro. "Inihanap niya ako ng bahay. Nagbigay siya ng mga aklat at papel sa mahihirap na batang masisipag mag-aral."
 ---
 day: gentleman 32, man 64 flip
 "Ilan po ang pumapasok sa klase ninyo?" tanong ni Ibarra.
@@ -140,7 +140,7 @@ Ngayon, **puwede kang magtanong, gumuhit at magpaliwanag**. Kung kabisado mo ang
 
 Isinulat ni Bea: "Gusto ng guro ang pamalo, dahil ibinalik niya ito."
 
-Tingnan ang sumunod. Umuwi siya, umiyak at nagkasakit.
+Tingnan ang sumunod na nangyari sa kuwento. Umuwi siya, umiyak at nagkasakit.
 
 Mas tama ito: "**Napilitan ang guro na ibalik ang pamalo, dahil sa kura at sa ilang magulang.**"
 
@@ -157,7 +157,7 @@ Mas tama ito: "**Napilitan ang guro na ibalik ang pamalo, dahil sa kura at sa il
 
 1. Ano ang pinakamalaking hadlang sa guro, sa palagay mo? Magbigay ng patunay.
 2. Alin sa mga hadlang ang nakikita pa rin ngayon?
-3. Kung ikaw ang kasama sa pulong, ano ang isang bagay na hihilingin mo para sa paaralan?
+3. Kung kasama ka sa pulong, ano ang isang bagay na hihilingin mo para sa paaralan?
 
 ## Answer key
 

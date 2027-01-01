@@ -31,7 +31,7 @@ A germ can't make you sick until it reaches you. If you know its **route**, you 
 | **Air and droplets** from coughs and sneezes | flu, measles, TB | cover coughs, open windows, stay home when sick |
 | **Hands and things** we touch | colds, flu, sore eyes | wash hands with soap, don't share towels |
 | **Food and water** | diarrhea, typhoid fever | drink safe water, cook food well, use a toilet and wash hands |
-| **Insects** | dengue, malaria | remove still water, avoid bites |
+| **Insects** | dengue, malaria | avoid bites, sleep under a mosquito net; for dengue, also remove still water |
 | **Floodwater** | leptospirosis | stay out of floods, cover wounds; if you walked in one, wash and tell an adult right away |
 
 Some diseases use **more than one** route. Flu can travel in droplets and on hands. Vaccines add protection against some of these diseases, such as measles and flu.

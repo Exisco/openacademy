@@ -18,7 +18,7 @@ concepts:
         choices: ["kapag nagbigay ng hudyat ang lider", "kahit kailan ko gusto", "kapag tapos na ang lahat"]
         answer: "kapag nagbigay ng hudyat ang lider"
         why: "Sabay-sabay ang simula kapag may hudyat."
-      - ask: "Gaano kalakas ang boses mo sa grupo?"
+      - ask: "Gaano dapat kalakas ang boses mo kapag bumibigkas kasama ng grupo?"
         level: easy
         choices: ["mas malakas sa lahat", "kapantay ng boses ng iba", "hindi naririnig"]
         answer: "kapantay ng boses ng iba"

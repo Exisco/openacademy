@@ -97,9 +97,9 @@ concepts:
         why: "The narrator sees into both minds."
       - ask: "A story says, *I don't know why Lola looked sad.* Why can't this narrator tell us what Lola feels?"
         level: hard
-        choices: ["The narrator is omniscient.", "The narrator is a character who sees only from outside.", "Lola is the narrator."]
-        answer: "The narrator is a character who sees only from outside."
-        why: "A first person narrator knows only his or her own thoughts."
+        choices: ["The narrator is omniscient.", "The narrator is a character who knows only his or her own thoughts.", "Lola is the narrator."]
+        answer: "The narrator is a character who knows only his or her own thoughts."
+        why: "The narrator says I, so this is first person. A first person narrator can't see into Lola's mind."
       - ask: "You want readers to feel that **they** are walking through a haunted house. Which opening fits best?"
         level: hard
         choices: ["He pushed the door. It creaked behind him.", "You push the door. It creaks behind you.", "They pushed the door. It creaked behind them."]

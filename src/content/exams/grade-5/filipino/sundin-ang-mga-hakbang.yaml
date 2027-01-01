@@ -95,7 +95,7 @@ concepts:
         choices: ["bago mag-7:00", "pagkalipas ng 7:30", "habang kumakain, 7:15"]
         answer: "pagkalipas ng 7:30"
         why: "Ang pagkatapos kumain ay kapag tapos na siya, 7:30."
-      - ask: "\"Huwag buksan ang hurno habang nagluluto ng tinapay.\" Binuksan ito ni Lando nang tatlong beses, at hindi umalsa ang tinapay. Bakit mahalaga ang panuto?"
+      - ask: "\"Huwag buksan ang hurno habang nagluluto ng tinapay.\" Tatlong beses itong binuksan ng tatay ni Lando, at hindi umalsa ang tinapay. Bakit mahalaga ang panuto?"
         level: hard
         choices: ["nagiging matamis ang tinapay", "nauubos ang harina", "lumalabas ang init kapag binubuksan"]
         answer: "lumalabas ang init kapag binubuksan"
@@ -105,7 +105,7 @@ concepts:
         choices: ["Maglagay ng kaunting asukal sa tubig.", "Lagyan ng asukal ang baso.", "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."]
         answer: "Maglagay ng dalawang kutsarang asukal sa isang basong tubig."
         why: "Malinaw ang dami at ang paglalagyan."
-      - ask: "Mali ang gawa ni Rey. Sabi sa panuto: \"Gupitin ang papel **saka** kulayan.\" Ano ang ginawa niya kung mali ang ayos?"
+      - ask: "Sabi sa panuto: \"Gupitin ang papel **saka** kulayan.\" Nagkamali si Rey sa pagkakasunod-sunod ng mga hakbang. Ano ang ginawa niya?"
         level: hard
         choices: ["ginupit lang sa tamang sukat", "kinulayan muna bago ginupit", "ginupit muna bago kinulayan"]
         answer: "kinulayan muna bago ginupit"

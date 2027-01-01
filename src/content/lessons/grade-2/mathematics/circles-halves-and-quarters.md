@@ -26,11 +26,11 @@ Let a paper circle be the bibingka.
 
 1. Put a plate or a cup on paper. Draw around it. Cut it out with a grown-up. This is a **circle**.
 2. Fold the circle so the edges match. Open it. Cut on the fold with a grown-up.
-3. Put one piece on top of the other. They are the same size! Each piece is a **half circle**.
+3. Put one piece on top of the other. They are the same size! Each piece is a **half circle**. Move your finger around one. Where is it straight? Where is it curved?
 4. Fold each half circle so the edges match. Cut on the folds with a grown-up.
 5. Now there are 4 pieces of the same size. Each piece is a **quarter circle**.
 
-Move your finger around each piece. Where is it straight? Where is it curved?
+Now move your finger around one quarter circle. How many straight sides can you feel?
 
 ### 2. Draw it
 

@@ -97,7 +97,7 @@ concepts:
         why: "Sabi sa pangungusap: umubo si Lola. Si Lito ang kumatok."
       - ask: "Sa aklat, bakit sinabi ni Lola, \"Basa ka!\"?"
         level: hard
-        choices: ["Naligo si Lito sa ilog", "Nabasa si Lito sa ulan", "Natapon ang tubig kay Lito"]
+        choices: ["Naligo si Lito sa ilog", "Nabasa si Lito sa ulan", "Natapunan ng tubig si Lito"]
         answer: "Nabasa si Lito sa ulan"
         why: "Umuulan sa larawan nang dumating si Lito."
       - ask: "Ano ang nangyari **pagkatapos** sabihin ni Lola, \"Basa ka!\"?"

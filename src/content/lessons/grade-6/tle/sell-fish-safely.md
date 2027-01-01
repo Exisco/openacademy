@@ -126,7 +126,7 @@ He should **wash his hands first**, or let his mother handle the money.
 2. Write two signs of fresh fish and two signs of fish that is not fresh.
 3. A family spent ₱1,800 on 15 kg of fish. They want a profit of ₱25 for each kilogram. What is their price?
 4. A buyer gets 2 kg of fish at ₱140 a kilogram, and gives ₱300. How much is the change?
-5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller checks that the floor is dry, puts on pretend gloves, washes the table, puts the fish on paper "ice" in the shade and covers them. Then the seller greets the buyer, says when the fish were caught, shows that the scale is at 0, weighs the fish and says the price. The seller takes the money, counts the change and washes hands again.
+5. Act it out. Draw three fish and cut them out. One person sells, and one person buys. The seller checks that the floor is dry, washes the table, washes hands, puts on pretend gloves, puts the fish on paper "ice" in the shade and covers them. Then the seller greets the buyer, says when the fish were caught, shows that the scale is at 0, weighs the fish and says the price. The seller takes the money, counts the change and washes hands again.
 
 ## Self-check
 

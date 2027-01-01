@@ -117,7 +117,7 @@ The **second** one is polite, and it gives the details that the reader needs.
 
 **Find the mistake.**
 
-Dina writes to her best friend: "Dear Miss Flores: I hereby request your presence at my residence."
+Dina writes to her best friend, Bel Flores: "Dear Miss Flores: I would like to request that you visit my home."
 
 The grammar is right, but the audience is wrong. Formal words make a best friend feel like a stranger.
 

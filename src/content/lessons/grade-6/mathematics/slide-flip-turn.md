@@ -100,7 +100,7 @@ Check: the long side is still 3 squares, and the short side is still 2.
 grid 8 6 A:2,4/6,4/2,6 line:0,3/8,3 B:2,2/6,2/2,0
 ```
 
-This mirror line is level, so count up and down. Two corners are 1 square above it, so they go 1 square below. One corner is 3 above, so it goes 3 below.
+This mirror line is level, so count up and down. Two corners are 1 square above it, so they go 1 square below. One corner is 3 above, so it goes 3 below. A corner **on** the line would stay where it is.
 
 The image is **B**.
 
@@ -216,6 +216,6 @@ If one is different, go back to the paper copy. Make the move with your hands, a
 
 No squared paper? Help your child draw lines 1 cm apart, or use the squares of a tiled floor and a paper triangle.
 
-Ask your child to say the move while doing it: "3 left becomes 3 right." If a turn is hard, go back to tracing. Seeing it comes before counting it.
+Ask your child to say each move while doing it. For a slide: "6 right, 2 up." For a flip over an upright line: "3 left of the line becomes 3 right of the line." If a turn is hard, go back to tracing. Seeing it comes before counting it.
 
 It is fine to use two days: slides and flips first, then turns. The people in this lesson are made up.

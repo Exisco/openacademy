@@ -77,8 +77,8 @@ concepts:
         why: "May patakaran ang DepEd para protektahan ang mga bata."
       - ask: "Sino ang namamahala sa mga pampublikong paaralan ngayon?"
         level: easy
-        choices: ["ang simbahan", "DepEd", "ang Espanya"]
-        answer: "DepEd"
+        choices: ["ang simbahan", "ang DepEd", "ang Espanya"]
+        answer: "ang DepEd"
         why: "Kagawaran ng Edukasyon ang DepEd."
       - ask: "Sino ang sumulat ng Noli Me Tangere?"
         level: easy

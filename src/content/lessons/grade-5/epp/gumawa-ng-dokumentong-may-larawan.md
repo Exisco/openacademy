@@ -37,7 +37,7 @@ Ganito ang ayos sa Microsoft Word. Maaaring iba ang pangalan o puwesto sa ibang 
 **Gawin ang anunsiyo**
 
 1. **Magplano sa papel.** Ano ang pamagat? Ano ang kailangang malaman ng mambabasa?
-2. **Isulat ang teksto.** Gawing malaki ang pamagat. I-save agad ang dokumento, at bigyan ng malinaw na pangalan, gaya ng *pista-ng-aklat*.
+2. **Isulat ang teksto.** Gawing malaki ang pamagat. I-save agad ang dokumento, at bigyan ito ng malinaw na pangalan, gaya ng *pista-ng-aklat*.
 3. **Maglagay ng larawan.** Insert, Pictures, piliin ang larawan. Hilahin ang **kanto** para lumaki o lumiit ito nang hindi nababanat.
 4. **Ayusin ang teksto sa paligid.** Piliin ang larawan, pindutin ang Wrap Text, saka piliin ang Square. Lilipat ang teksto sa paligid ng larawan.
 5. **Magdagdag ng hugis.** Insert, Shapes, piliin ang bituin. I-drag sa pahina. Isulat sa loob: "Libre!"

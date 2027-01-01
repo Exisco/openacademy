@@ -42,12 +42,12 @@ concepts:
         level: hard
         choices: ["We sincerely appreciate your donation of books.", "Your books are awesome, thanks!", "You should donate more books."]
         answer: "We sincerely appreciate your donation of books."
-        why: "Sincerely appreciate shows thanks in formal words."
+        why: "The words *sincerely appreciate* show thanks in a formal way."
       - ask: "One sentence does not fit this formal report: \"The river rose after the storm. Many families moved to the school. It was super scary, guys. Volunteers brought food.\" Which one?"
         level: hard
         choices: ["Many families moved to the school.", "It was super scary, guys.", "The river rose after the storm."]
         answer: "It was super scary, guys."
-        why: "Super scary and guys are informal."
+        why: "The words *super scary* and *guys* are informal."
       - ask: "\"Fix the gate now. You always forget.\" The words have no slang. Why is this not a good letter to an office?"
         level: hard
         choices: ["It uses a title and a name.", "It is too polite.", "The tone is rude."]
@@ -74,7 +74,7 @@ concepts:
         level: easy
         choices: ["to ask permission", "to tell a joke", "to say sorry"]
         answer: "to ask permission"
-        why: "May we asks for permission."
+        why: "The words *May we* ask for permission."
       - ask: "Which one needs formal language?"
         level: easy
         choices: ["a speech at a school ceremony", "a note to your sister", "a chat with a cousin"]

@@ -14,7 +14,7 @@ Sasali tayo sa pag-awit at sabay-sabay na pagbigkas, at tutulong tayo sa grupo.
 
 ## Prior knowledge
 
-Alam mo nang bumigkas ng tugma. May paborito ka bang kanta? Kantahin ang simula nito!
+Marunong ka nang bumigkas ng tugma. May paborito ka bang kanta? Kantahin ang simula nito!
 
 ## Explanation
 
@@ -38,7 +38,7 @@ Tik, tak! Umuulan. Basahin natin ang tugma nang **sabay-sabay**.
 
 1. **Makinig** sa lider at sa mga kasama.
 2. **Magsimula at tumigil** kasabay ng lahat.
-3. **Itama ang lakas.** Hindi pabulong, hindi pasigaw.
+3. **Ipantay ang lakas ng boses sa mga kasama.** Hindi pabulong, hindi pasigaw.
 4. **Gumalaw** kung may kilos. Igalaw ang mga daliri na parang patak ng ulan sa *tik, tak*.
 
 **Paano magsisimula nang sabay?**
@@ -47,7 +47,7 @@ Bibilang ang lider: "**Isa, dalawa, tatlo!**" Huminga, saka bumigkas.
 
 **Paano kung nagkamali ako?**
 
-Ayos lang! Makinig, hanapin kung nasaan na ang grupo, at sumabay ulit.
+Ayos lang! Pakinggan kung aling linya na ang binibigkas ng grupo, at sumabay ulit.
 
 **May iba pang paraan para makasali.** Puwede kang pumalakpak, gumalaw o magmungkahi ng bagong linya. Kailangan ng grupo ang bawat isa.
 

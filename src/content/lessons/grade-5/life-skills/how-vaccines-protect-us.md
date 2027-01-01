@@ -25,7 +25,7 @@ A **vaccine** lets them practice first.
 **How it works**
 
 1. A vaccine **safely shows** the body what a germ looks like. Many vaccines use a small part of the germ, or a germ that was made weak or inactive.
-2. The defenders learn what it looks like. They make **antibodies**, which are like keys that fit only that germ.
+2. The defenders learn what it looks like. They make **antibodies**, which help the body fight the germ. Antibodies are like keys that fit only that germ.
 3. Some defenders **remember** the germ, often for years.
 4. If the real germ comes, the body can fight it **faster**. You may not get sick, or you may get less sick.
 
@@ -70,7 +70,7 @@ No. She needs a **measles vaccine** for that.
 
 **Baby Ino is too young for one of the vaccines. How can his family help protect him?**
 
-This germ passes from person to person, so Ino can catch it from the people near him.
+The germ that this vaccine works against passes from person to person, so Ino can catch it from the people near him.
 
 His family can make sure that **their own vaccines are complete**. Then fewer people near him can pass on the germ.
 

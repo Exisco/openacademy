@@ -123,7 +123,7 @@ Write **first**, **second** or **third** person.
 1. Our kite got stuck in the mango tree, so we called Kuya.
 2. You hear a tap on the window. You turn around slowly.
 3. The carabao wished for a cool mud bath. The farmer worried about it, and he let it rest.
-4. "You are late," said the driver. He closed the door of the jeepney.
+4. "You are late," said the driver. He started the jeepney.
 
 Now write.
 

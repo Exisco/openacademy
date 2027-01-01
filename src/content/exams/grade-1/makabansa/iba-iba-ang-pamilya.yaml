@@ -10,7 +10,7 @@ concepts:
     questions:
       - ask: "Ano ang pamilya?"
         level: easy
-        choices: ["mga taong nagmamahalan at nag-aalaga sa isa't isa", "mga taong sabay sumakay sa dyip", "mga taong magkakapareho ng damit"]
+        choices: ["mga taong nagmamahalan at nag-aalaga sa isa't isa", "mga taong sabay-sabay na sumakay sa dyip", "mga taong magkakapareho ng damit"]
         answer: "mga taong nagmamahalan at nag-aalaga sa isa't isa"
         why: "Pagmamahal at pag-aalaga ang bumubuo sa pamilya."
       - ask: "Alin ang ginagawa ng isang pamilya?"
@@ -32,7 +32,7 @@ concepts:
         level: easy
         choices: ["ang malaking pamilya", "ang maliit na pamilya", "pare-parehong mahalaga"]
         answer: "pare-parehong mahalaga"
-        why: "Walang pamilyang mas magaling sa iba."
+        why: "Pare-parehong mahalaga ang mga pamilya."
       - ask: "Inampon si Lea ng mag-asawang Cruz. May anak din silang si Joel. Alin ang totoo?"
         level: hard
         choices: ["Si Joel lang ang kapamilya nila.", "Pamilya silang apat.", "Bisita lang si Lea."]

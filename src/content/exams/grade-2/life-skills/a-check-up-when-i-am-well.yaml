@@ -102,9 +102,9 @@ concepts:
         why: "She feels sick now. A grown-up should know right away."
       - ask: "Carlo says, \"Only sick people go to the health center.\" What is the best answer?"
         level: hard
-        choices: ["\"Well people go too, to stay well.\"", "\"Nobody should go there.\"", "\"Yes, only sick people go.\""]
-        answer: "\"Well people go too, to stay well.\""
-        why: "Check-ups help well people stay well."
+        choices: ["\"People who feel well go too, to stay well.\"", "\"Nobody should go there.\"", "\"Yes, only sick people go.\""]
+        answer: "\"People who feel well go too, to stay well.\""
+        why: "Check-ups help people who feel well to stay well."
       - ask: "Mia closes her eyes a little to read and gets headaches. Her friend says, \"Just sit in front.\" What else should Mia do?"
         level: hard
         choices: ["Stop reading forever", "Hide it from her family", "Have her eyes checked"]

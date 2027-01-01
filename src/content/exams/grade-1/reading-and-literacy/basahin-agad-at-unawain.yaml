@@ -53,7 +53,7 @@ concepts:
         choices: ["Dito ang lapis.", "Ito ang papel ko.", "Lapis at papel ito."]
         answer: "Lapis at papel ito."
         why: "Lapis **at** papel **ito**. Nasa pangungusap ang dalawa."
-      - ask: "Basahin ang mga salita: **umiiyak**, **siya**, **hindi**. Aling pangungusap ang gumamit sa tatlong salita?"
+      - ask: "Basahin ang mga salita: **umiiyak**, **siya**, **hindi**. Aling pangungusap ang may tatlong salitang ito?"
         level: hard
         choices: ["Hindi siya umiiyak.", "Hindi ako umiiyak.", "Umiiyak siya dito."]
         answer: "Hindi siya umiiyak."
