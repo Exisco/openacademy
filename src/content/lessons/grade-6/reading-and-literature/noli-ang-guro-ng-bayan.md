@@ -75,12 +75,12 @@ Nagduda ang guro, pero tumango siya. "Tingnan po natin."
 
 **Ano ang mga hadlang na nakita ng guro?**
 
-| Hadlang | Ano ang nangyari? | Ano ang sinubukan ng guro? |
-| --- | --- | --- |
-| **Lugar** | Walang silid-aralan. Nasa silong sila, sa tabi ng karwahe | Nagturo pa rin siya |
-| **Wika** | Nagkakabisado ang mga bata nang hindi nakauunawa | Maiikling salita, at mga aklat sa Tagalog |
-| **Takot** | Pamalo ang inaasahan sa guro | Papuri sa pagsisikap |
-| **Kapangyarihan** | Hawak ng kura ang trabaho ng guro | Nag-aral pa siya, at nagsalita kay Ibarra |
+| Hadlang | Ano ang sinubukan ng guro? |
+| --- | --- |
+| **Lugar:** walang silid-aralan, at nasa silong sila sa tabi ng karwahe | Nagturo pa rin siya |
+| **Wika:** nagkakabisado ang mga bata nang hindi nakauunawa | Maiikling salita, at mga aklat sa Tagalog |
+| **Takot:** pamalo ang inaasahan sa guro | Papuri sa pagsisikap |
+| **Kura:** hawak nito ang trabaho ng guro | Nag-aral pa siya, at nagkuwento kay Ibarra |
 
 **Noon at ngayon**
 

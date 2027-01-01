@@ -2,13 +2,11 @@
 /** A Kindergarten lesson in a list: its cover, and its name in the site's language with the other one below. */
 import { speak } from '../config/language';
 import { lessonUrl } from '../lessons/library';
-import { drawScene } from '../lessons/scenes';
 import type { WrittenBook } from '../kindergarten/library';
-interface Props { book: WrittenBook }
-const { book: { plan, facts } } = Astro.props;
+interface Props { book: WrittenBook; cover: string }
+const { book: { plan, facts }, cover } = Astro.props;
 const { language, to, say } = speak(Astro.url);
 const [own, other] = language === 'en' ? (['en', 'fil'] as const) : (['fil', 'en'] as const);
-const cover = drawScene(facts.screens[0].kind === 'cover' ? facts.screens[0].scene : '', 'en', (message) => new Error(message)).alone;
 ---
 <li class="card book-card">
   <div class="book-cover" set:html={cover} />

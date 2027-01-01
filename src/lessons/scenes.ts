@@ -295,11 +295,21 @@ const places = {
   plain: { en: '', fil: '', art: '' },
 } as const;
 
-/** Draws a scene and says it in words, or explains what is wrong with the line. `alone` is the drawing without its words, for a page that says them itself. */
-export function drawScene(source: string, language: Language, fail: (message: string) => Error): { art: string; label: string; alone: string } {
+/**
+ * Draws a scene and says it in words, or explains what is wrong with the line. `alone` is the drawing without its words, for a page that says them itself.
+ * A page with many scenes passes one `drawn` set for all of them: what an earlier scene drew is then pointed to, not written out again, which keeps the page light.
+ */
+export function drawScene(source: string, language: Language, fail: (message: string) => Error, drawn?: Set<string>): { art: string; label: string; alone: string } {
   const [, place = '', who = ''] = /^([a-z]+)(?::\s*(.+))?$/.exec(source.trim()) ?? [];
   if (!Object.hasOwn(places, place)) throw fail(`Start a scene with a place: ${Object.keys(places).join(', ')}. For example, night: child 25, dog 70.`);
   const setting = places[place as keyof typeof places];
+  const once = (id: string, art: string) => {
+    if (!drawn || !art) return art;
+    if (drawn.has(id)) return `<use href="#drawn-${id}"/>`;
+    drawn.add(id);
+    return `<g id="drawn-${id}">${art}</g>`;
+  };
+  const scenery = once(`place-${place}`, setting.art);
   const seen: string[] = [];
   const actors = who.split(',').filter((s) => s.trim()).map((part) => {
     const [name, ...how] = part.trim().split(/\s+/);
@@ -312,9 +322,9 @@ export function drawScene(source: string, language: Language, fail: (message: st
     const size = words.includes('big') ? 1.45 : words.includes('small') ? 0.7 : 1;
     const actor = cast[name as keyof typeof cast];
     if (!seen.includes(actor[language])) seen.push(actor[language]);
-    return `<g transform="translate(${Math.round(across * width) / 100} ${ground - Math.round(up * height) / 100}) scale(${words.includes('flip') ? -size : size} ${size})">${actor.art}</g>`;
+    return `<g transform="translate(${Math.round(across * width) / 100} ${ground - Math.round(up * height) / 100}) scale(${words.includes('flip') ? -size : size} ${size})">${once(name, actor.art)}</g>`;
   });
-  const body = `<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${setting.art}${actors.join('')}</g>`;
+  const body = `<g stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${scenery}${actors.join('')}</g>`;
   const label = [setting[language], seen.join(', ')].filter(Boolean).join(': ');
   return { art: `<div class="picture"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${body}</svg></div>`, label, alone: `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true">${body}</svg>` };
 }

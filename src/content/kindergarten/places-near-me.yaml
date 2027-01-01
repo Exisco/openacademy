@@ -7,7 +7,7 @@ about:
   fil: Dumalaw sa palengke, health center, paaralan at palaruan, at maglaro ng pagpunta sa bawat isa.
 screens:
   - kind: cover
-    scene: "day: house 24, hand-in-hand 54, market 84"
+    scene: "day: house 16, hand-in-hand 44, market 78"
     tip:
       en: Sit together, with a mat, a box and a pillow close by. It takes about 10 minutes, and half of it is play away from the screen.
       fil: Magtabi kayo, at ihanda ang banig, kahon at unan. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
@@ -141,11 +141,11 @@ screens:
     scene: "day: school 22, child-waving 52, market 82"
     en:
       - There are many places near us.
-      - People help us in each one.
+      - We do different things in each one.
       - Next time we go out, name a place!
     fil:
       - Maraming lugar na malapit sa atin.
-      - May tumutulong sa atin sa bawat isa.
+      - Iba-iba ang ginagawa natin sa bawat isa.
       - Sa susunod nating paglabas, magsabi ng isang lugar!
 signs:
   en:
