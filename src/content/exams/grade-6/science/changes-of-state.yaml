@@ -1,0 +1,133 @@
+plan: changes-of-state
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the change"
+    questions:
+      - ask: "Ice cream drips down the cone on a hot day. Which change is this?"
+        level: easy
+        choices: ["condensation", "melting", "freezing"]
+        answer: "melting"
+        why: "The solid ice cream takes in heat and becomes liquid."
+      - ask: "Wet hair dries in the wind. What happens to the water?"
+        level: easy
+        choices: ["It freezes", "It melts", "It evaporates"]
+        answer: "It evaporates"
+        why: "The liquid water becomes water vapor and goes into the air."
+      - ask: "Which change turns a liquid into a solid?"
+        level: easy
+        choices: ["melting", "freezing", "evaporation"]
+        answer: "freezing"
+        why: "A liquid that gives off enough heat becomes a solid. This is freezing."
+      - ask: "Which change turns a gas into a liquid?"
+        level: easy
+        choices: ["evaporation", "condensation", "melting"]
+        answer: "condensation"
+        why: "A gas that gives off heat becomes a liquid. This is condensation."
+      - ask: "What happens to heat when something melts?"
+        level: easy
+        choices: ["It stays the same", "It is given off", "It is taken in"]
+        answer: "It is taken in"
+        why: "A solid takes in heat to become a liquid."
+      - ask: "A cold bottle from the refrigerator gets wet on the outside. Where does the water come from?"
+        level: hard
+        choices: ["water that leaks through the bottle", "water vapor in the air", "ice that melts in the refrigerator"]
+        answer: "water vapor in the air"
+        why: "Water vapor in the air touches the cold bottle, gives off heat and condenses."
+      - ask: "Which two changes **give off** heat?"
+        level: hard
+        choices: ["condensation and freezing", "melting and freezing", "melting and evaporation"]
+        answer: "condensation and freezing"
+        why: "Gas to liquid and liquid to solid both give off heat."
+      - ask: "Melted wax drips from a candle and becomes hard on the table. Which change happens **on the table**?"
+        level: hard
+        choices: ["freezing", "condensation", "melting"]
+        answer: "freezing"
+        why: "The liquid wax gives off heat and becomes solid. Turning from liquid to solid is called freezing, even when it isn't icy cold."
+      - ask: "Water in a pot is only warm, not boiling. After two days without a lid, there is less water. Why?"
+        level: hard
+        choices: ["It condensed into the pot", "It evaporated from the surface", "It froze and shrank"]
+        answer: "It evaporated from the surface"
+        why: "Evaporation happens at any temperature, from the surface of the liquid."
+      - ask: "A kettle boils. Right at the spout there is a clear gap, and above the gap there is a white cloud. What is in the clear gap?"
+        level: hard
+        choices: ["nothing at all", "water vapor", "tiny drops of water"]
+        answer: "water vapor"
+        why: "Water vapor is a gas that we can't see. Higher up, it cools and condenses into tiny drops, and those make the white cloud. The clear gap is very hot and can burn you, so never go near the spout."
+  - name: "Read and complete flowcharts"
+    questions:
+      - ask: |
+          Which word completes the flowchart?
+
+          > ice (solid) → ___ → water (liquid)
+        level: easy
+        choices: ["melting", "condensation", "evaporation"]
+        answer: "melting"
+        why: "From solid to liquid is melting."
+      - ask: |
+          Which word completes the flowchart?
+
+          > water (liquid) → ___ → water vapor (gas)
+        level: easy
+        choices: ["freezing", "evaporation", "condensation"]
+        answer: "evaporation"
+        why: "From liquid to gas is evaporation."
+      - ask: |
+          Which word completes the flowchart?
+
+          > soup (liquid) → freezing → block of soup (___)
+        level: easy
+        choices: ["gas", "solid", "liquid"]
+        answer: "solid"
+        why: "Freezing turns a liquid into a solid, so the last box says solid."
+      - ask: "What does an arrow in a flowchart tell you?"
+        level: easy
+        choices: ["which color to use", "what happens next", "how heavy something is"]
+        answer: "what happens next"
+        why: "Each arrow means \"then\". It leads to the next step."
+      - ask: |
+          Which word completes the flowchart?
+
+          > water vapor (gas) → ___ → drops on a window (liquid)
+        level: easy
+        choices: ["condensation", "evaporation", "melting"]
+        answer: "condensation"
+        why: "From gas to liquid is condensation."
+      - ask: "Which flowchart is right for a puddle that dries, and then becomes part of a cloud?"
+        level: hard
+        choices: ["liquid → condensation → gas → evaporation → liquid", "solid → melting → liquid → freezing → solid", "liquid → evaporation → gas → condensation → liquid"]
+        answer: "liquid → evaporation → gas → condensation → liquid"
+        why: "The puddle evaporates into a gas. In the cool air, the vapor condenses into cloud drops."
+      - ask: |
+          What is wrong here?
+
+          > water (liquid) → melting → ice (solid)
+        level: hard
+        choices: ["The change should be freezing", "Water should be a gas", "Ice should be a liquid"]
+        answer: "The change should be freezing"
+        why: "From liquid to solid is freezing. Melting goes the other way."
+      - ask: |
+          Which two words complete the flowchart, in order?
+
+          > ice → ___ → water → ___ → water vapor
+        level: hard
+        choices: ["melting, evaporation", "freezing, condensation", "evaporation, melting"]
+        answer: "melting, evaporation"
+        why: "Solid to liquid is melting. Liquid to gas is evaporation."
+      - ask: |
+          In which step is heat given off?
+
+          > ice → (1) → water → (2) → water vapor → (3) → drops
+        level: hard
+        choices: ["step 1", "step 3", "step 2"]
+        answer: "step 3"
+        why: "Step 3 is condensation, which gives off heat. Steps 1 and 2 take in heat."
+      - ask: "You melt chocolate, pour it into a mold and let it harden. Which flowchart is right?"
+        level: hard
+        choices: ["solid → liquid → solid", "liquid → gas → liquid", "solid → gas → solid"]
+        answer: "solid → liquid → solid"
+        why: "The solid chocolate melts into a liquid, and then becomes solid in the mold."

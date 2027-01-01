@@ -1,0 +1,2 @@
+# Finder on a Mac leaves this file in folders. Cloudflare would put it on the site.
+.DS_Store

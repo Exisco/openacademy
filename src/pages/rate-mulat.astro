@@ -1,0 +1,35 @@
+---
+/** Where parents and teachers score Mulat from 0 to 10. Lessons ask the same in a window: see AskToRate.astro. */
+import Base from '../layouts/Base.astro';
+import RateForm from '../components/RateForm.astro';
+import { speak } from '../config/language';
+
+const { say } = speak(Astro.url);
+const words = say({
+  en: {
+    title: 'Rate Mulat', description: 'Parents and teachers: tell us how likely you are to recommend Mulat. Two quick questions, with no name and no account.',
+    lede: 'Two quick questions for parents and teachers. Your score helps us see if Mulat is getting better.',
+    script: 'This page needs JavaScript to send your score.',
+  },
+  fil: {
+    title: 'I-rate ang Mulat', description: 'Mga magulang at guro: sabihin sa amin kung gaano kalamang na irerekomenda mo ang Mulat. Dalawang mabilis na tanong, walang pangalan at walang account.',
+    lede: 'Dalawang mabilis na tanong para sa mga magulang at guro. Tinutulungan kami ng score mo na makita kung humuhusay ang Mulat.',
+    script: 'Kailangan ng JavaScript ng pahinang ito para maipadala ang score mo.',
+  },
+  ceb: {
+    title: 'Hatagi og score ang Mulat', description: 'Mga ginikanan ug magtutudlo: sultihi mi kon unsa ka posible nga imong irekomenda ang Mulat. Duha ka dali nga pangutana, walay ngalan ug walay account.',
+    lede: 'Duha ka dali nga pangutana para sa mga ginikanan ug magtutudlo. Makatabang ang imong score aron makita namo kon nag-ayo ba ang Mulat.',
+    script: 'Kinahanglan og JavaScript kining panid aron mapadala ang imong score.',
+  },
+});
+---
+<Base title={words.title} description={words.description}>
+  <div class="masthead"><div class="container-narrow">
+    <h1 class="masthead-title">{words.title}</h1>
+    <p class="masthead-lede">{words.lede}</p>
+  </div></div>
+  <div class="container-narrow py-10 md:py-12">
+    <noscript><p class="mb-8 text-body">{words.script}</p></noscript>
+    <RateForm />
+  </div>
+</Base>

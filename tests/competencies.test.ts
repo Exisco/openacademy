@@ -7,7 +7,7 @@ import { competencySubjectIn } from '../src/curriculum/names';
 const all = competencyLists.flatMap(({ level, subject, competencies }) => competencies.map((c) => ({ ...c, level, subject })));
 
 it('lists every competency we mapped, each once', () => {
-  expect(all).toHaveLength(1465);
+  expect(all).toHaveLength(1496);
   expect(new Set(all.map((c) => c.id)).size).toBe(all.length);
 });
 

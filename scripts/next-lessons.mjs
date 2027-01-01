@@ -4,15 +4,34 @@
  * that has the fewest written, so that every grade grows together. Then it takes the
  * grade with the fewest lessons, and that grade's first DepEd competency without one.
  * Subjects that src/curriculum/catalogue.ts doesn't have yet are listed at the end.
+ * Kindergarten comes first, with the picture books that src/kindergarten/plan.ts has and nobody has written yet.
  */
 import { plannedLessons, subjects } from '../src/curriculum/catalogue.ts';
-import { lists, pairs, written } from './curriculum.mjs';
+import { existsSync } from 'node:fs';
+import { groups, pictureBooks } from '../src/kindergarten/plan.ts';
+import { lists as everyList, pairs, written } from './curriculum.mjs';
+
+const lists = everyList.filter((l) => l.level !== 'kinder');
 
 const each = Number(process.argv[2] ?? 1);
 if (!Number.isInteger(each) || each < 1) throw new Error('Say how many lessons per subject, for example: npm run next-lessons -- 2');
 
 const nameHere = (subject) => (subject === 'gmrc' ? 'life-skills' : subject);
 const covered = new Set(Object.values(pairs));
+
+const books = groups.map((group) => {
+  const all = pictureBooks.filter((b) => b.group === group.id);
+  const left = all.filter((b) => !existsSync(`src/content/kindergarten/${b.id}.yaml`));
+  return { name: group.name.en, left, done: all.length - left.length };
+});
+console.log(`Kindergarten: ${books.reduce((n, g) => n + g.left.length, 0)} planned picture books without a file`);
+for (let n = 0; n < each; n++) {
+  const group = books.filter((g) => g.left.length).sort((a, b) => a.done - b.done)[0];
+  if (!group) break;
+  group.done++;
+  const { id, title, aim, goals } = group.left.shift();
+  console.log(`- ${group.name}: ${id}, "${title.en}" / "${title.fil}": ${aim} (${goals.join(', ')})`);
+}
 
 for (const { id, name } of subjects) {
   const planned = plannedLessons.filter((p) => p.subject === id && !written(p));

@@ -44,8 +44,8 @@ describe.each(english)('%s', (page) => {
     for (const href of links) expect(existsSync(join('dist', href.split('#')[0], 'index.html')), href).toBe(true);
   });
 
-  // A lesson's title and description come from the lesson, which keeps its own language. A contributor's title is a name.
-  it.skipIf(/^lessons\//.test(page))('has its own title and description in every language', () => {
+  // The title and description of a lesson or a game come from it, and it keeps its own language. A contributor's title is a name.
+  it.skipIf(/^(lessons\/|games\/.+\/)/.test(page))('has its own title and description in every language', () => {
     const description = (html: string) => html.match(/<meta name="description" content="([^"]*)"/)![1];
     const title = (html: string) => html.match(/<title>([^<]*)</)![1];
     const translated = translations.map((language) => read(`${language}/${page}`));
@@ -57,5 +57,9 @@ describe.each(english)('%s', (page) => {
 
 it.each(translations)('names the same companies in "%s" as in the English of what we count', (language) => {
   const [en, other] = [read('what-we-count/index.html'), read(`${language}/what-we-count/index.html`)];
-  for (const company of ['Google', 'Firebase', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
+  for (const company of ['Google', 'Cloudflare']) expect(other.includes(company), company).toBe(en.includes(company));
+});
+
+it.each([['', 'the forms in the teacher area.'], ['fil', 'ang mga form sa bahagi para sa mga guro.'], ['ceb', 'ang mga form sa bahin para sa mga magtutudlo.']])('says in what we count ("%s") that the teacher forms keep something of an internet address, also while the emails are closed', (language, words) => {
+  expect(read(join(language, 'what-we-count/index.html'))).toContain(words);
 });

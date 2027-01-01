@@ -7,7 +7,10 @@ let server: Awaited<ReturnType<typeof unstable_startWorker>>;
 let site: URL;
 /** Stands in for a video of our own, because the site may have none: 5,000 bytes that tell where they are. */
 const video = 'dist/videos/test-only.mp4';
+/** Finder on a Mac leaves such a file. */
+const finder = 'dist/voice/.DS_Store';
 beforeAll(async () => {
+  writeFileSync(finder, 'test');
   mkdirSync('dist/videos', { recursive: true });
   writeFileSync(video, Uint8Array.from({ length: 5000 }, (_, at) => at % 251));
   server = await unstable_startWorker({ config: 'wrangler.jsonc', dev: { server: { port: 0 }, inspector: false, logLevel: 'error' } });
@@ -15,6 +18,7 @@ beforeAll(async () => {
 }, 30_000);
 afterAll(async () => {
   rmSync(video, { force: true });
+  rmSync(finder, { force: true });
   await server?.dispose();
 });
 
@@ -49,10 +53,21 @@ it.each(['/no-such-page/', '/no-such-page', '/lessons/no-such-lesson/'])('%s say
   expect(await answer.text()).toContain("Let's find your lesson");
 });
 
+it('leaves out the files of Finder', async () => {
+  expect((await get('/voice/.DS_Store')).status).toBe(404);
+});
+
 it('keeps styles, scripts and fonts on the device, but asks for a fresh page each time', async () => {
   const kept = await get(`/assets/${readdirSync('dist/assets')[0]}`);
   expect(kept.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
   expect((await get('/')).headers.get('cache-control')).toBe('public, max-age=0, must-revalidate');
+});
+
+it('keeps the Kindergarten voice on the device, but the voice of a game only for a day, also when it is missing', async () => {
+  const kept = async (address: string) => (await get(address)).headers.get('cache-control');
+  const recording = (folder: string) => `/${folder}/${readdirSync(`dist/${folder}`).find((name) => name.endsWith('.mp3'))}`;
+  expect(await kept(recording('voice'))).toBe('public, max-age=31536000, immutable');
+  for (const address of [recording('voice/games'), '/voice/games/no-such-recording.mp3']) expect(await kept(address), address).toBe('public, max-age=86400');
 });
 
 it('sends a video in pieces, which iPhones need, and with the same security settings', async () => {

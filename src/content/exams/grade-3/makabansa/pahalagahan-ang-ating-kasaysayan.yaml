@@ -1,0 +1,112 @@
+plan: pahalagahan-ang-ating-kasaysayan
+minutes: 7
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pahalagahan ang kasaysayan"
+    questions:
+      - ask: "Ano ang ibig sabihin ng **pagpapahalaga**?"
+        level: easy
+        choices: ["paglimot sa nangyari noon", "pagkilala na mahalaga ang isang bagay, at pagpapakita nito sa gawa", "pagbebenta ng lumang gamit"]
+        answer: "pagkilala na mahalaga ang isang bagay, at pagpapakita nito sa gawa"
+        why: "Kinikilala at ipinakikita sa gawa ang kahalagahan."
+      - ask: "Alin ang nagpapakita ng pag-aalaga sa lumang gusali?"
+        level: easy
+        choices: ["hindi ito sinusulatan", "tinatanggalan ito ng bato", "iniiwanan ito ng basura"]
+        answer: "hindi ito sinusulatan"
+        why: "Napananatiling maayos ang gusali kapag hindi ito sinusulatan."
+      - ask: "Gusto mong malaman ang tungkol sa pista noon. Kanino ka puwedeng magtanong?"
+        level: easy
+        choices: ["sa sanggol", "sa pusa", "kay Lola"]
+        answer: "kay Lola"
+        why: "Nakita at naaalala ng matatanda ang mga nangyari noon."
+      - ask: "Ano ang magagawa mo para hindi makalimutan ang kuwento ni Lolo?"
+        level: easy
+        choices: ["palitan ang nangyari", "isulat ito", "itago ito sa lahat"]
+        answer: "isulat ito"
+        why: "Mababasa ng iba ang kuwentong nakasulat."
+      - ask: "Araw ng bayan ngayon. Paano ka makikilahok?"
+        level: easy
+        choices: ["sisirain ang mga palamuti", "matutulog buong araw", "sasama sa pagdiriwang"]
+        answer: "sasama sa pagdiriwang"
+        why: "Ang pagsama sa pagdiriwang ay pakikilahok."
+      - ask: "Nakita ni Lia na may nagsusulat sa pananda ng plaza. Ano ang **pinakamabuting** gawin?"
+        level: hard
+        choices: ["sabihin ito sa nakatatanda o sa barangay", "makipag-away sa nagsusulat", "sumulat din sa tabi nito"]
+        answer: "sabihin ito sa nakatatanda o sa barangay"
+        why: "Matutulungan siya ng nakatatanda, at ligtas ito para sa kaniya."
+      - ask: "Bakit nakatutulong sa atin **ngayon** ang kuwento tungkol sa baha noon?"
+        level: hard
+        choices: ["Nalalaman natin kung paano maghanda.", "Nababago natin ang nangyari noon.", "Natitiyak nating hindi na babaha."]
+        answer: "Nalalaman natin kung paano maghanda."
+        why: "May natututuhan tayo sa nangyari, pero hindi natin ito mababago."
+      - ask: "Magkaiba ang kuwento ng dalawang lola tungkol sa lumang tulay. Ano ang mabuting gawin?"
+        level: hard
+        choices: ["itigil ang pag-aaral ng tulay", "magtanong pa sa iba at tumingin sa nakasulat", "piliin ang mas nakatatawa"]
+        answer: "magtanong pa sa iba at tumingin sa nakasulat"
+        why: "Mas malinaw ang kasaysayan kapag maraming pinagkunan."
+      - ask: "Dalawang bata ang bumisita sa lumang bahay. Alin ang nagpapakita ng pagpapahalaga?"
+        level: hard
+        choices: ["Umakyat si Rex sa lumang mesa para magpakuha ng larawan.", "Kinuha ni Rex ang lumang susi bilang alaala.", "Nakinig si Ivy sa gabay at gumuhit sa kuwaderno."]
+        answer: "Nakinig si Ivy sa gabay at gumuhit sa kuwaderno."
+        why: "Natuto si Ivy nang walang nasisira o nawawala."
+      - ask: "Bakit pinahahalagahan ang mga taong **hindi sikat** sa kasaysayan ng pook?"
+        level: hard
+        choices: ["dahil sila lang ang nakatira rito", "dahil nakatulong din sila sa komunidad", "dahil ayaw natin sa mga sikat"]
+        answer: "dahil nakatulong din sila sa komunidad"
+        why: "Mahalaga ang nagawa ng isang tao, sikat man siya o hindi."
+  - name: "Pahalagahan ang mga pagbabago"
+    questions:
+      - ask: "May bagong parke sa barangay. Paano mo ito pahahalagahan?"
+        level: easy
+        choices: ["babaliin ko ang mga halaman", "iiwan ko ang basura sa upuan", "itatapon ko sa basurahan ang kalat"]
+        answer: "itatapon ko sa basurahan ang kalat"
+        why: "Nananatiling malinis ang parke para sa lahat."
+      - ask: "Nanghiram ka ng aklat sa bagong aklatan. Ano ang dapat mong gawin?"
+        level: easy
+        choices: ["itago ito habambuhay", "ingatan at isauli ito", "sulatan ito"]
+        answer: "ingatan at isauli ito"
+        why: "Para sa lahat ang mga aklat."
+      - ask: "Nagtulungan ang mga tao para sa bagong tulay. Ano ang mabuting ipakita sa kanila?"
+        level: easy
+        choices: ["galit", "inggit", "pasasalamat"]
+        answer: "pasasalamat"
+        why: "Naging posible ang tulay dahil sa kanila."
+      - ask: "May sira ang bagong poso. Ano ang dapat gawin?"
+        level: easy
+        choices: ["ipaalam ito sa barangay", "sirain pa ito", "huwag itong sabihin kahit kanino"]
+        answer: "ipaalam ito sa barangay"
+        why: "Maaayos ito kapag alam ng barangay."
+      - ask: "Alin ang tama tungkol sa luma at bago?"
+        level: easy
+        choices: ["Luma lang ang mahalaga.", "Puwedeng pahalagahan ang dalawa.", "Bago lang ang mahalaga."]
+        answer: "Puwedeng pahalagahan ang dalawa."
+        why: "Iniingatan natin ang luma, at ginagamit nang maayos ang bago."
+      - ask: "Magtatayo ng pamilihan sa palaruan ng mga bata. Ano ang **unang** dapat gawin?"
+        level: hard
+        choices: ["bawalan ang lahat ng bagong gusali", "itayo agad nang walang tanong", "pag-usapan kung sino ang matutulungan at mahihirapan"]
+        answer: "pag-usapan kung sino ang matutulungan at mahihirapan"
+        why: "Kapag napag-usapan, puwedeng makahanap ng lugar para sa pareho."
+      - ask: "Alin ang nagpapahalaga sa **luma at bago** nang sabay?"
+        level: hard
+        choices: ["Giniba ang lumang bahay nang walang nakaaalam.", "Isinara ang lumang bahay, at hindi na inayos ang bubong.", "Ginawang aklatan ang lumang bahay, at inalagaan ang mga pader nito."]
+        answer: "Ginawang aklatan ang lumang bahay, at inalagaan ang mga pader nito."
+        why: "May bagong gamit ang bahay, at buhay pa ang kasaysayan nito."
+      - ask: "Dati, bangka ang gamit sa pagtawid. May tulay na ngayon, kaya nabawasan ang kita ng mga bangkero. Ano ang makatarungang gawin?"
+        level: hard
+        choices: ["pagtawanan ang mga bangkero", "tulungan ang mga bangkero na makahanap ng ibang kita", "sirain ang tulay sa gabi"]
+        answer: "tulungan ang mga bangkero na makahanap ng ibang kita"
+        why: "Nakatutulong ang tulay, at dapat ding isipin ang mga nahirapan."
+      - ask: "Pinayagan ni Lola si Nilo na irekord sa cellphone ang kuwento niya. Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["Hindi na kailangan si Lola.", "Mas mahalaga ang cellphone kaysa sa kuwento.", "Nakatutulong ang bagong gamit para maingatan ang lumang kuwento."]
+        answer: "Nakatutulong ang bagong gamit para maingatan ang lumang kuwento."
+        why: "Napagsasama ni Nilo ang luma at bago."
+      - ask: "Sabi ni Tess, \"Sementado na ang daan, kaya puwede nang magkalat dito.\" Ano ang isasagot mo?"
+        level: hard
+        choices: ["Tama, dahil bago naman ito.", "Hindi, dahil dapat nating panatilihing malinis ang bagong daan.", "Mas mabuti kung sa ilog magkalat."]
+        answer: "Hindi, dahil dapat nating panatilihing malinis ang bagong daan."
+        why: "Kasama sa pagpapahalaga ang maayos na paggamit."

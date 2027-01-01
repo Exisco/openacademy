@@ -1,0 +1,129 @@
+/* Kindergarten lessons: a picture book (docs/DESIGN.md, "Picture books"). The page shows every screen as a card.
+   The player (src/kindergarten/player.ts) shows one screen at a time over the whole window. */
+@font-face {
+  font-family: "Grandstander";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("../assets/fonts/grandstander-latin.woff2") format("woff2");
+}
+/* One language at a time. The teachers' review page shows both. */
+[data-language="en"]:not(.inbox *) [data-in="fil"], [data-language="fil"]:not(.inbox *) [data-in="en"] { display: none; }
+
+.pb-start { height: auto; min-height: 3.75rem; padding-inline: 2rem; font: 700 1.5rem/1.2 var(--font-reading); --face: var(--color-pencil); --edge: var(--color-pencil-dark); --words: var(--color-ink); }
+.pb-start:hover { --face: var(--color-pencil-tint); }
+.pb-languages { display: flex; padding: 0.1875rem; border-radius: 0.875rem; background: var(--color-white); color: var(--color-ink); }
+.pb-languages[hidden] { display: none; }
+.pb-languages button { min-height: 2.75rem; padding-inline: 0.875rem; border-radius: 0.6875rem; font: 700 1rem/1 var(--font-reading); cursor: pointer; }
+.pb-languages [aria-pressed="true"] { background: var(--color-beam); color: var(--color-white); }
+
+.pb { font-family: var(--font-reading); color: var(--color-ink); }
+.pb-top, .pb-foot { display: none; }
+.pb-stage { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.pb-screen { display: flex; flex-direction: column; gap: 0.875rem; padding: 1rem; border-radius: var(--radius-card); background: var(--color-white); break-inside: avoid; }
+.pb-screen:focus { outline: none; }
+.pb-pictures { display: grid; gap: 0.75rem; }
+.pb-has-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pb-has-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pb-picture { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 0.75rem; background: var(--color-white); }
+.pb-picture svg { display: block; width: 100%; height: auto; }
+.pb-words { text-align: center; font: 700 1.375rem/1.4 var(--font-reading); text-wrap: balance; }
+.pb-words b { padding-inline: 0.2em; border-radius: 0.3em; background: var(--color-pencil); }
+.pb-words [data-then], .pb-reply { margin-top: 0.375rem; font-weight: 400; font-size: 1.125rem; }
+.pb-right p:first-child::before { content: "✓ "; font-weight: 700; color: var(--color-leaf); }
+.pb-reply p { display: inline; }
+.pb-reply p + p::before { content: " "; }
+.pb-cover .pb-words { font: 800 2rem/1.1 "Grandstander", var(--font-reading); }
+.pb-tip { padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--color-leaf-tint); font: 400 1.0625rem/1.5 var(--font-reading); }
+.pb-tip strong { color: var(--color-leaf-dark); }
+.pb-tip ul { margin-block: 0.25rem; padding-left: 1.25rem; list-style: disc; }
+.pb-after { padding: 1.5rem clamp(1.125rem, 4vw, 2.25rem) 2rem; margin-top: 1.25rem; border-radius: var(--radius-card); background: var(--color-white); }
+@media (min-width: 48rem) {
+  .pb-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-play { grid-column: 1 / -1; }
+}
+
+/* One tip is enough for all the "tap" screens together. */
+.book-lesson:not([data-open]) .pb-tap ~ .pb-tap .pb-tip { display: none; }
+
+/* The player */
+@media screen {
+  html:has(.book-lesson[data-open]) { overflow: hidden; }
+  .book-lesson[data-open] {
+    .pb { position: fixed; inset: 0; z-index: 40; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: #bfe8dc; }
+    .pb-top { display: flex; align-items: center; gap: 0.75rem; width: 100%; max-width: 62.5rem; margin-inline: auto; padding: 0.625rem 1rem; }
+    .pb-top progress { appearance: none; flex: 1; min-width: 2rem; height: 0.75rem; border: 0; border-radius: 0.5rem; background: var(--color-white); overflow: hidden; }
+    .pb-top progress::-webkit-progress-bar { background: var(--color-white); }
+    .pb-top progress::-webkit-progress-value { border-radius: 0.5rem; background: var(--color-leaf); }
+    .pb-top progress::-moz-progress-bar { border-radius: 0.5rem; background: var(--color-leaf); }
+    .pb-close { display: flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 3rem; min-height: 3rem; padding-inline: 0.75rem; border-radius: 0.875rem; background: var(--color-white); font: 700 1rem/1 var(--font-reading); cursor: pointer; }
+    .pb-stage { display: block; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .pb-screen { display: none; min-height: 100%; width: 100%; max-width: 62.5rem; margin-inline: auto; padding: 0.25rem 1rem 1rem; justify-content: center; border-radius: 0; background: none; }
+    .pb-screen[data-now] { display: flex; }
+    .pb-pictures { gap: 0.875rem; justify-content: center; grid-template-columns: minmax(0, calc(42dvh * 1.6)); }
+    .pb-has-2 { grid-template-columns: repeat(2, minmax(0, calc(38dvh * 1.6))); }
+    .pb-has-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pb-picture { border: 6px solid var(--color-white); border-radius: 1.25rem; }
+    button.pb-picture { box-shadow: 0 6px 0 #7fbfae; cursor: pointer; }
+    button.pb-picture:active { translate: 0 4px; box-shadow: 0 2px 0 #7fbfae; }
+    .pb-picture[data-mark="saying"], .pb-picture[data-mark="tried"] { border-color: var(--color-pencil); }
+    .pb-picture[data-mark="tried"] svg { opacity: 0.55; }
+    .pb-picture[data-mark="right"] { border-color: var(--color-leaf); }
+    .pb-picture[data-mark="right"]::after { content: ""; position: absolute; right: 0.625rem; top: 0.625rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat; }
+    .pb-words { min-height: 1.5em; font-size: clamp(1.6rem, 1.1rem + 2.3vw, 2.6rem); line-height: 1.42; }
+    .pb-cover .pb-words { font-size: clamp(2.4rem, 1.5rem + 4vw, 4rem); line-height: 1.05; }
+    .pb-words p[data-saying] { color: var(--color-leaf-dark); }
+    .pb-tap [data-said] p:last-child, .pb-reply:not(.pb-right) p:last-child { font-weight: 400; font-size: 0.68em; line-height: 1.5; }
+    .pb-reply, .pb-words [data-then] { margin: 0; font-size: inherit; font-weight: inherit; }
+    .pb-reply p { display: block; }
+    .pb-reply p::before { content: none; }
+    .pb-screen:not([data-shows="then"]) [data-then], .pb-screen[data-shows] [data-said] { display: none; }
+    .pb-reply:not([data-now]) { display: none; }
+    .pb-show { align-self: center; height: auto; min-height: 3.5rem; font: 700 1.25rem/1.2 var(--font-reading); }
+    .pb-show[hidden] { display: none; }
+    .pb-tip { width: 100%; max-width: 41.25rem; margin-inline: auto; background: var(--color-white); }
+    .pb-foot { display: flex; gap: 0.75rem; justify-content: center; padding: 1rem 1rem calc(0.875rem + env(safe-area-inset-bottom)); background: linear-gradient(var(--color-wood-dark) 0 0.5rem, var(--color-beam) 0); }
+    .pb-foot .btn { height: auto; min-height: 4rem; padding-inline: 1.25rem; font: 700 1.25rem/1.2 var(--font-reading); }
+    .pb-foot .btn[hidden] { display: none; }
+    .pb-foot .btn .icon { width: 1.75rem; height: 1.75rem; }
+    .pb-foot :focus-visible { outline-color: var(--color-white); }
+    .pb-foot .pb-next { flex: 1; max-width: 17.5rem; font-size: 1.5rem; --face: var(--color-pencil); --edge: var(--color-pencil-dark); --words: var(--color-ink); }
+    .pb-foot .pb-next[data-waits] { --face: var(--color-white); --edge: var(--color-rule-strong); }
+    #book-hear[data-busy] { --face: var(--color-pencil); }
+    &[data-at="first"] .pb-next span:is([data-middle], [data-last]), &[data-at="middle"] .pb-next span:is([data-first], [data-last]), &[data-at="last"] .pb-next span:is([data-first], [data-middle]) { display: none; }
+  }
+  @media (max-width: 35rem) {
+    .book-lesson[data-open] {
+      .pb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .pb-has-2 { grid-template-columns: minmax(0, calc(25dvh * 1.6)); }
+      .pb-has-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pb-has-3 .pb-picture:nth-child(3) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.4375rem); }
+      .pb-play .pb-has-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+      .pb-play .pb-has-3 .pb-picture:nth-child(3) { grid-column: auto; width: 100%; }
+      .pb-play .pb-picture { border-width: 4px; border-radius: 0.75rem; }
+      .pb-top, .pb-screen { padding-inline: 0.75rem; }
+      .pb-languages button { padding-inline: 0.625rem; }
+    }
+  }
+}
+/* On paper, two pictures to a row, to cut out as cards. */
+@media print {
+  .book-lesson { padding: 0; }
+  .pb-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin: 0; }
+  .pb-screen { padding: 4mm; border: 1px solid var(--color-rule-strong); color: var(--color-black); }
+  .pb-play { grid-column: 1 / -1; }
+  .pb-words { font-size: 15pt; }
+  .pb-tip { background: none; padding: 0; font-size: 10pt; }
+  .pb-after { padding: 0; }
+  .pb-picture { print-color-adjust: exact; }
+}
+
+/* The Kinder room: src/pages/kinder.astro */
+.lesson-grid > .book-card { grid-row: span 5; }
+.book-cover { margin: -0.25rem -0.25rem 0.25rem; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 0.75rem; }
+.book-cover svg, .board-picture svg, .poster-scene svg { display: block; width: 100%; height: auto; }
+.board-picture { width: 100%; max-width: 25rem; margin-inline: auto; overflow: hidden; border: 0.375rem solid var(--color-white); border-radius: 0.75rem; }
+.poster-art .poster-scene { width: min(100%, 11rem); overflow: hidden; border-radius: 0.5rem; background: var(--color-white); }
+/* Teachers read both languages, one above the other. */
+.inbox span[data-in] { display: block; }
+.inbox .pb-words [lang="fil"] { margin-top: 0.375rem; color: var(--color-leaf-dark); }

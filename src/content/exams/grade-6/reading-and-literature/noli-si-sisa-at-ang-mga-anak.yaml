@@ -1,0 +1,112 @@
+plan: noli-si-sisa-at-ang-mga-anak
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ang nangyari sa pamilya"
+    questions:
+      - ask: "Ano ang trabaho nina Basilio at Crispin?"
+        level: easy
+        choices: ["mga guwardiya", "mga sakristan", "mga mangingisda"]
+        answer: "mga sakristan"
+        why: "Nagpapatunog sila ng kampana sa tore ng simbahan bilang mga sakristan."
+      - ask: "Ano ang ibinibintang kay Crispin?"
+        level: easy
+        choices: ["Sinira raw niya ang kampana", "Nagnakaw raw siya ng ginto", "Tumakas daw siya sa paaralan"]
+        answer: "Nagnakaw raw siya ng ginto"
+        why: "Pinagbintangan siyang kumuha ng dalawang pirasong ginto ng simbahan."
+      - ask: "Sino ang kumain ng halos lahat ng handa ni Sisa?"
+        level: easy
+        choices: ["si Basilio", "ang asawa niya", "si Pilosopo Tasyo"]
+        answer: "ang asawa niya"
+        why: "Dumating ang asawa niya at kinain ang halos lahat, saka umalis."
+      - ask: "Ano ang nangyari sa noo ni Basilio?"
+        level: easy
+        choices: ["Nadaplisan ito ng bala", "Kinagat ito ng aso", "Nauntog ito sa kampana"]
+        answer: "Nadaplisan ito ng bala"
+        why: "Nagpaputok ang mga guwardiya sibil nang tumakbo siya."
+      - ask: "Sino ang naiwan sa kumbento?"
+        level: easy
+        choices: ["si Crispin", "si Sisa", "si Basilio"]
+        answer: "si Crispin"
+        why: "Sabi ni Basilio sa ina, \"Naiwan po si Crispin sa kumbento.\""
+      - ask: "Alin ang **nauna**?"
+        level: hard
+        choices: ["Nilinis ni Sisa ang sugat ni Basilio", "Bumaba si Basilio mula sa tore gamit ang lubid", "Hinila ng sakristan mayor si Crispin"]
+        answer: "Hinila ng sakristan mayor si Crispin"
+        why: "Kinuha muna si Crispin. Pagkatapos, bumaba si Basilio at saka nakauwi."
+      - ask: "Bakit hindi mababayaran ng magkapatid ang nawawalang ginto?"
+        level: hard
+        choices: ["Naibigay na nila ang pera kay Sisa", "Kaunti ang sahod, at nababawasan pa ng multa", "Ayaw nilang ibigay ang ipon nila"]
+        answer: "Kaunti ang sahod, at nababawasan pa ng multa"
+        why: "Dalawang piso lang isang buwan ang sahod ni Basilio, at may mga multa pa."
+      - ask: "Bakit gusto ni Basilio na sabihin ng ina na nahulog siya sa puno?"
+        level: hard
+        choices: ["Para bigyan siya ng pagkain", "Para hindi siya pagalitan dahil sa pag-akyat", "Para hindi siya hulihin dahil sa pagtakas"]
+        answer: "Para hindi siya hulihin dahil sa pagtakas"
+        why: "Natatakot siyang malaman ng mga guwardiya sibil na siya ang tumakbo."
+      - ask: "Alin ang nagpapakitang inaalala ni Basilio ang nararamdaman ng ina?"
+        level: hard
+        choices: ["Hindi niya sinabing sinasaktan si Crispin", "Tumakbo siya mula sa mga guwardiya", "Bumaba siya mula sa tore gamit ang lubid"]
+        answer: "Hindi niya sinabing sinasaktan si Crispin"
+        why: "Ayaw niyang lalong mag-alala ang ina, kaya hindi niya ito sinabi."
+      - ask: "Alin ang **pinakamagandang** buod ng mga eksena?"
+        level: hard
+        choices: ["Nagluto si Sisa ng kanin, isda at kamatis para sa hapunan.", "Pinagbintangan at pinigil si Crispin, nakatakas si Basilio, at nagdusa ang naghihintay na ina.", "Nagpatunog ng kampana ang dalawang sakristan habang umuulan."]
+        answer: "Pinagbintangan at pinigil si Crispin, nakatakas si Basilio, at nagdusa ang naghihintay na ina."
+        why: "Kasama rito ang mahahalagang pangyayari sa magkapatid at sa ina."
+  - name: "Ipaliwanag at iugnay sa panahon"
+    questions:
+      - ask: "Hindi kumain si Sisa para may matira sa mga anak. Ano ang ipinakikita nito?"
+        level: easy
+        choices: ["pagkainis", "pagmamahal", "pagmamataas"]
+        answer: "pagmamahal"
+        why: "Inuna niya ang mga anak bago ang sarili."
+      - ask: "Aling bansa ang sumasakop sa Pilipinas noong panahon ng kuwento?"
+        level: easy
+        choices: ["Amerika", "Hapon", "Espanya"]
+        answer: "Espanya"
+        why: "Isinulat ni Rizal ang nobela noong sakop pa ng Espanya ang Pilipinas."
+      - ask: "Sino ang sumulat ng Noli Me Tangere?"
+        level: easy
+        choices: ["Andres Bonifacio", "Francisco Balagtas", "José Rizal"]
+        answer: "José Rizal"
+        why: "Si José Rizal ang sumulat ng Noli Me Tangere."
+      - ask: "Ano ang gustong maging trabaho ni Basilio sa halip na sakristan?"
+        level: easy
+        choices: ["pastol ng mga baka", "guwardiya sibil", "mananahi"]
+        answer: "pastol ng mga baka"
+        why: "Hihilingin niya kay Don Crisostomo na gawin siyang pastol."
+      - ask: "Ano ang pangarap ni Basilio para kay Crispin?"
+        level: easy
+        choices: ["manatili sa kumbento", "makapag-aral", "maging sugarol"]
+        answer: "makapag-aral"
+        why: "Gusto niyang mag-aral si Crispin kay Pilosopo Tasyo."
+      - ask: "Bakit masasabing **hindi makatarungan** ang ginawa kay Crispin?"
+        level: hard
+        choices: ["Pinarusahan siya bago napatunayan ang bintang", "Hindi siya pinayagang maging pastol", "Pinatugtog siya ng kampana habang umuulan"]
+        answer: "Pinarusahan siya bago napatunayan ang bintang"
+        why: "Walang ipinakitang patunay, pero hindi na siya pinauwi."
+      - ask: "Bakit halos walang malapitan si Sisa?"
+        level: hard
+        choices: ["Ang mga dapat tumulong ang mismong kinatatakutan niya", "Ayaw niyang makipag-usap sa ibang tao", "Malayo ang kubo niya sa lahat ng bahay sa Pilipinas"]
+        answer: "Ang mga dapat tumulong ang mismong kinatatakutan niya"
+        why: "Malaki noon ang kapangyarihan ng simbahan at ng guwardiya sibil sa mahihirap."
+      - ask: "Hindi binanggit ni Basilio ang ama sa plano niya. Ano ang **pinakamalamang** na dahilan?"
+        level: hard
+        choices: ["Kasama na nito si Crispin", "Hindi ito maaasahan ng pamilya", "Nakalimutan niyang may ama siya"]
+        answer: "Hindi ito maaasahan ng pamilya"
+        why: "Sugarol ang ama, bihirang umuwi, at inubos pa ang handa para sa mga anak."
+      - ask: "Ngayon, may isang batang pinagbintangang nagnakaw. Alin ang makatarungang unang hakbang?"
+        level: hard
+        choices: ["Ikulong siya hanggang umamin", "Bawasan ang baon niya bilang multa", "Pakinggan siya at alamin ang totoo"]
+        answer: "Pakinggan siya at alamin ang totoo"
+        why: "Karapatan ng bata na marinig ang panig niya. Hindi siya dapat parusahan dahil lang sa bintang."
+      - ask: "Bakit kaya ikinuwento ni Rizal ang pamilya ni Sisa?"
+        level: hard
+        choices: ["Para makita ang hirap ng maraming pamilya noon", "Para turuan ang mambabasa na magluto", "Para ipakitang masaya ang lahat noon"]
+        answer: "Para makita ang hirap ng maraming pamilya noon"
+        why: "Ang isang pamilya sa kuwento ay larawan ng marami pang pamilyang nagdurusa noon."

@@ -1,0 +1,112 @@
+plan: mga-batas-at-tulong-sa-paghahalaman
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Batas at ordinansa"
+    questions:
+      - ask: "Saan ipinatutupad ang **batas** tulad ng RA 10068?"
+        level: easy
+        choices: ["sa isang bahay lang", "sa buong bansa", "sa isang barangay lang"]
+        answer: "sa buong bansa"
+        why: "Sinusunod sa buong Pilipinas ang batas."
+      - ask: "Ano ang **ordinansa**?"
+        level: easy
+        choices: ["isang uri ng pataba", "tuntunin para sa isang lungsod, bayan o barangay", "tuntunin para sa buong mundo"]
+        answer: "tuntunin para sa isang lungsod, bayan o barangay"
+        why: "Para sa isang lugar lang ang ordinansa."
+      - ask: "Tungkol saan ang RA 10068?"
+        level: easy
+        choices: ["organikong agrikultura", "pangingisda", "paggawa ng kalsada"]
+        answer: "organikong agrikultura"
+        why: "Pinalalaganap nito ang organikong agrikultura."
+      - ask: "Tungkol saan ang RA 7308?"
+        level: easy
+        choices: ["alagang aso", "mga sasakyan", "binhi"]
+        answer: "binhi"
+        why: "Pinauunlad nito ang industriya ng binhi."
+      - ask: "Saan pinoprotektahan ng RA 3571 ang mga puno at halaman?"
+        level: easy
+        choices: ["sa pampublikong lugar", "sa ibang bansa", "sa loob ng refrigerator"]
+        answer: "sa pampublikong lugar"
+        why: "Kasama rito ang plasa, parke at paaralan."
+      - ask: "Gumagamit si Aling Luz ng kompost sa halip na kemikal na pataba. Aling batas ang nagpapalaganap ng ganitong pagtatanim?"
+        level: hard
+        choices: ["RA 3571, tungkol sa mga puno at halaman sa pampublikong lugar", "RA 10068, tungkol sa organikong agrikultura", "RA 7308, tungkol sa binhi"]
+        answer: "RA 10068, tungkol sa organikong agrikultura"
+        why: "Organikong pagtatanim ang ginagawa niya."
+      - ask: "Binunot ni Edgar ang mga santan sa parke para itanim sa bahay niya. Bakit mali ito?"
+        level: hard
+        choices: ["Protektado ang mga halaman sa pampublikong lugar.", "Dapat sa gabi ito gawin.", "Bawal magtanim ng santan sa bahay."]
+        answer: "Protektado ang mga halaman sa pampublikong lugar."
+        why: "Sakop ng RA 3571 ang mga halaman sa parke."
+      - ask: "May tuntunin ang Bayan A na dapat may gulay sa bawat bakuran. Lumipat si Nena sa Bayan B. Ano ang dapat niyang gawin?"
+        level: hard
+        choices: ["sundin pa rin ang tuntunin ng Bayan A", "alamin ang tuntunin sa Bayan B", "isiping walang tuntunin kahit saan"]
+        answer: "alamin ang tuntunin sa Bayan B"
+        why: "Ordinansa ito ng Bayan A. Maaaring iba ang sa Bayan B."
+      - ask: "Ginawang taniman ni Mang Tino ang bakanteng lote niya sa Quezon City, pero itinigil niya ito pagkatapos ng isang buwan. Bakit hindi ito sapat para sa ordinansa tungkol sa buwis?"
+        level: hard
+        choices: ["Bawal magtanim sa lungsod.", "Para lang ito sa mga nakatira sa bukid.", "Tatlong taon o higit pa ang hinihingi nito."]
+        answer: "Tatlong taon o higit pa ang hinihingi nito."
+        why: "Kailangang magtagal ang pagiging taniman ng lote."
+      - ask: "Alin ang **ordinansa** at hindi batas ng bansa?"
+        level: hard
+        choices: ["tuntunin ng Lungsod C tungkol sa mga taniman nito", "RA 7308 tungkol sa binhi", "RA 3571 tungkol sa mga puno"]
+        answer: "tuntunin ng Lungsod C tungkol sa mga taniman nito"
+        why: "Para sa Lungsod C lang ang tuntuning iyon. Para sa buong bansa ang RA 7308 at RA 3571."
+  - name: "Mga ahensiya at NGO"
+    questions:
+      - ask: "Aling **ahensiya ng gobyerno** ang nagbibigay ng **pagsasanay** sa paghahalaman?"
+        level: easy
+        choices: ["ATI", "NGO", "RA 3571"]
+        answer: "ATI"
+        why: "Agricultural Training Institute ang ATI."
+      - ask: "Aling ahensiya ang nag-aaral tungkol sa mga pananim at tumutulong sa binhi?"
+        level: easy
+        choices: ["RA 7308", "BPI", "IIRR"]
+        answer: "BPI"
+        why: "Bureau of Plant Industry ang BPI."
+      - ask: "Ano ang ibig sabihin ng **NGO**?"
+        level: easy
+        choices: ["tanggapan ng pangulo", "batas tungkol sa halaman", "samahang hindi bahagi ng gobyerno"]
+        answer: "samahang hindi bahagi ng gobyerno"
+        why: "Tumutulong ang NGO, pero hindi ito bahagi ng gobyerno."
+      - ask: "Alin ang NGO?"
+        level: easy
+        choices: ["DA", "IIRR", "BPI"]
+        answer: "IIRR"
+        why: "Mga ahensiya ng gobyerno ang DA at BPI."
+      - ask: "Ano ang DA?"
+        level: easy
+        choices: ["Department of Art", "Department of Agriculture", "Daily Allowance"]
+        answer: "Department of Agriculture"
+        why: "Pinamumunuan ng DA ang mga programa sa pagsasaka."
+      - ask: "Nangingitim ang dahon ng mga talong ni Mang Obet. Alin ang **pinakamalapit** na mapagtatanungan niya?"
+        level: hard
+        choices: ["ang tanggapan ng agrikultura ng bayan", "ang istasyon ng pulis", "ang Kongreso"]
+        answer: "ang tanggapan ng agrikultura ng bayan"
+        why: "Nagpapayo ang tanggapan tungkol sa lupa, peste at pagtatanim."
+      - ask: "Ano ang **pagkakapareho** ng ATI at East-West Seed Foundation?"
+        level: hard
+        choices: ["Parehong gumagawa ng batas.", "Parehong nagtuturo tungkol sa pagtatanim.", "Parehong bahagi ng gobyerno."]
+        answer: "Parehong nagtuturo tungkol sa pagtatanim."
+        why: "Nagbibigay ng pagsasanay ang dalawa. ATI lang ang bahagi ng gobyerno."
+      - ask: "Sabi ni Lita, \"Gobyerno lang ang tumutulong sa mga nagtatanim.\" Alin ang nagpapakita na kulang ang sinabi niya?"
+        level: hard
+        choices: ["May BPI na tumutulong sa binhi.", "May ATI na nagbibigay ng pagsasanay.", "May mga NGO na nagtuturo sa mga paaralan."]
+        answer: "May mga NGO na nagtuturo sa mga paaralan."
+        why: "Hindi bahagi ng gobyerno ang NGO, pero tumutulong din ito."
+      - ask: "Gusto ng klase na magtayo ng gulayan sa bakanteng lote. Alin ang dapat **mauna**?"
+        level: hard
+        choices: ["magpaalam sa may-ari at sa barangay", "ibenta ang aanihin", "itanim ang mga binhi"]
+        answer: "magpaalam sa may-ari at sa barangay"
+        why: "Kailangan muna ang pahintulot bago gamitin ang lote."
+      - ask: "May libreng binhi noong isang taon. Bakit dapat magtanong muna ngayong taon?"
+        level: hard
+        choices: ["Nagbabago ang mga programa.", "Hindi na tumutubo ang mga binhi.", "Bawal nang magtanim."]
+        answer: "Nagbabago ang mga programa."
+        why: "Maaaring iba na ang serbisyo ngayon, kaya alamin muna."

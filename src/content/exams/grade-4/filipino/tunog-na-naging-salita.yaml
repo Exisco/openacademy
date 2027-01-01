@@ -1,0 +1,164 @@
+plan: tunog-na-naging-salita
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Hanapin ang onomatopeya"
+    questions:
+      - ask: "\"Kalansing ng mga susi ang narinig ni Rey.\" Alin ang onomatopeya?"
+        level: easy
+        choices: ["susi", "kalansing", "narinig"]
+        answer: "kalansing"
+        why: "Ginagaya ng kalansing ang tunog ng nagbabanggaang susi."
+      - ask: "\"Tilaok ng tandang ang hudyat ng umaga.\" Alin ang onomatopeya?"
+        level: easy
+        choices: ["tilaok", "tandang", "umaga"]
+        answer: "tilaok"
+        why: "Ginagaya ng tilaok ang tunog ng tandang."
+      - ask: "\"Lagaslas ng tubig ang naririnig sa gubat.\" Alin ang onomatopeya?"
+        level: easy
+        choices: ["tubig", "gubat", "lagaslas"]
+        answer: "lagaslas"
+        why: "Tunog ng umaagos na tubig ang lagaslas."
+      - ask: "Ano ang ginagawa ng onomatopeya?"
+        level: easy
+        choices: ["sinasabi ang kulay", "ginagaya ang tunog", "binibilang ang bagay"]
+        answer: "ginagaya ang tunog"
+        why: "Ang onomatopeya ay salitang gumagaya sa tunog."
+      - ask: "\"Kalabog! Nahulog ang sako ng bigas.\" Alin ang onomatopeya?"
+        level: easy
+        choices: ["bigas", "sako", "kalabog"]
+        answer: "kalabog"
+        why: "Tunog ng mabigat na bagay na bumagsak ang kalabog."
+      - ask: "Aling pangungusap ang may onomatopeya?"
+        level: hard
+        choices: ["Sagitsit ng isda sa kawali ang narinig ko.", "Masarap ang pritong isda ni Nanay.", "Mainit ang kawali sa kalan."]
+        answer: "Sagitsit ng isda sa kawali ang narinig ko."
+        why: "Ginagaya ng sagitsit ang tunog ng pagpiprito."
+      - ask: "Aling pangungusap ang **walang** onomatopeya?"
+        level: hard
+        choices: ["Kumalampag ang yero sa hangin.", "Tik-tak ng orasan ang kasama ko.", "Maingay ang mga tao sa palengke."]
+        answer: "Maingay ang mga tao sa palengke."
+        why: "Naglalarawan ang maingay. Hindi nito ginagaya ang tunog."
+      - ask: "\"Malakas ang ulan. Dumagundong ang langit, at nagtago ang pusa.\" Alin ang galing sa onomatopeya?"
+        level: hard
+        choices: ["dumagundong", "malakas", "nagtago"]
+        answer: "dumagundong"
+        why: "Galing ito sa dagundong, na ginagaya ang malakas na tunog."
+      - ask: "Sabi ni Lea: \"Onomatopeya ang *malakas* dahil tungkol ito sa tunog.\" Ano ang isasagot mo?"
+        level: hard
+        choices: ["Oo, dahil lahat ng salitang tungkol sa tunog ay onomatopeya.", "Hindi, dahil inilalarawan nito ang tunog pero hindi ginagaya.", "Oo, dahil mahaba ang salita."]
+        answer: "Hindi, dahil inilalarawan nito ang tunog pero hindi ginagaya."
+        why: "Dapat ginagaya ng salita ang mismong tunog."
+      - ask: "Aling dalawang salita ang **parehong** onomatopeya?"
+        level: hard
+        choices: ["ngiyaw at kaluskos", "pusa at dahon", "tahimik at maingay"]
+        answer: "ngiyaw at kaluskos"
+        why: "Ginagaya ng ngiyaw ang tunog ng pusa, at ginagaya ng kaluskos ang tunog ng gumagalaw na dahon."
+  - name: "Ano ang gumagawa ng tunog?"
+    questions:
+      - ask: "Ano ang gumagawa ng tunog na **tik-tak**?"
+        level: easy
+        choices: ["orasan", "ibon", "ilog"]
+        answer: "orasan"
+        why: "Tik-tak ang tunog ng orasan."
+      - ask: "Ano ang gumagawa ng tunog na **pagaspas**?"
+        level: easy
+        choices: ["kulog", "mga barya", "pakpak ng ibon"]
+        answer: "pakpak ng ibon"
+        why: "Pagaspas ang tunog ng pakpak na gumagalaw."
+      - ask: "Ano ang gumagawa ng tunog na **langitngit**?"
+        level: easy
+        choices: ["umaagos na tubig", "lumang pinto", "asong tumatahol"]
+        answer: "lumang pinto"
+        why: "Langitngit ang tunog ng lumang pinto o sahig na kahoy."
+      - ask: "Ano ang gumagawa ng tunog na **kalampag**?"
+        level: easy
+        choices: ["tuyong dahon", "kalderong nahulog", "natutulog na sanggol"]
+        answer: "kalderong nahulog"
+        why: "Kalampag ang tunog ng metal na pinapalo o nahuhulog."
+      - ask: "Ano ang gumagawa ng tunog na **ngiyaw**?"
+        level: easy
+        choices: ["tandang", "baka", "pusa"]
+        answer: "pusa"
+        why: "Ngiyaw ang tunog ng pusa."
+      - ask: "\"___ sa bulsa ni Tina habang tumatakbo siya. Naroon pa pala ang sukli niya.\" Alin ang bagay sa patlang?"
+        level: hard
+        choices: ["Kalansing", "Lagaslas", "Tilaok"]
+        answer: "Kalansing"
+        why: "Barya ang sukli, at kalansing ang tunog ng mga barya."
+      - ask: "\"May ___ ng papel sa likod ko. Binubuksan pala ni Omar ang regalo.\" Alin ang bagay sa patlang?"
+        level: hard
+        choices: ["kaluskos", "tahol", "dagundong"]
+        answer: "kaluskos"
+        why: "Mahinang tunog ng papel ang kaluskos."
+      - ask: "Dumaan ang malaking trak, at nanginig ang mga bintana. Aling tunog ang bagay?"
+        level: hard
+        choices: ["kaluskos", "dagundong", "ngiyaw"]
+        answer: "dagundong"
+        why: "Malakas at malalim na tunog ang dagundong."
+      - ask: "Ayaw ni Ben na magising ang sanggol. Aling tunog ang **pinakamahina**?"
+        level: hard
+        choices: ["kalampag ng kaldero", "kalabog ng pinto", "kaluskos ng papel"]
+        answer: "kaluskos ng papel"
+        why: "Mahina ang kaluskos. Malakas ang dalawa pang tunog."
+      - ask: "Sumulat si Mira: \"Lagaslas ng orasan ang gumising sa akin.\" Ano ang dapat ipalit sa **lagaslas**?"
+        level: hard
+        choices: ["sagitsit", "tik-tak", "pagaspas"]
+        answer: "tik-tak"
+        why: "Tunog ng tubig ang lagaslas. Tik-tak ang sa orasan."
+  - name: "Ano ang ibig sabihin ng pahayag?"
+    questions:
+      - ask: "\"Sagitsit ang sumalubong kay Ana sa kusina.\" Ano ang nangyayari?"
+        level: easy
+        choices: ["May natutulog.", "May naglalaba.", "May nagpiprito."]
+        answer: "May nagpiprito."
+        why: "Tunog ng mainit na mantika ang sagitsit."
+      - ask: "\"Dagundong ang narinig nila, at dumilim ang langit.\" Ano ang paparating?"
+        level: easy
+        choices: ["umaga", "malakas na ulan", "tag-araw"]
+        answer: "malakas na ulan"
+        why: "Dagundong ang tunog ng kulog."
+      - ask: "\"Aw! Aw! Tumakbo si Bantay sa tarangkahan.\" Ano ang ginagawa ni Bantay?"
+        level: easy
+        choices: ["tumatahol", "natutulog", "umaawit"]
+        answer: "tumatahol"
+        why: "Aw-aw ang tunog ng tahol ng aso."
+      - ask: "\"Hilik ni Tatay ang naririnig sa buong bahay.\" Ano ang ginagawa ni Tatay?"
+        level: easy
+        choices: ["nagbabasa", "natutulog", "nagluluto"]
+        answer: "natutulog"
+        why: "Naririnig ang hilik kapag natutulog ang tao."
+      - ask: "\"Lagaslas! Malapit na tayo,\" sabi ng gabay sa gubat. Saan sila malapit?"
+        level: easy
+        choices: ["sa ilog o talon", "sa palengke", "sa paaralan"]
+        answer: "sa ilog o talon"
+        why: "Tunog ng umaagos na tubig ang lagaslas."
+      - ask: "\"Tik-tak, tik-tak. Nakatingin si Lito sa papel. Wala pa siyang naisusulat.\" Ano ang ipinapakita ng tik-tak?"
+        level: hard
+        choices: ["Tapos na ang ginagawa niya.", "Sira ang orasan.", "Lumilipas ang oras habang nag-iisip siya."]
+        answer: "Lumilipas ang oras habang nag-iisip siya."
+        why: "Lumilipas ang oras, pero wala pa siyang naisusulat."
+      - ask: "\"Kalabog! Pagkatapos, umiyak ang bata sa tabi ng upuan.\" Ano ang pinakamalamang na nangyari?"
+        level: hard
+        choices: ["Kumakain ang bata.", "Nahulog ang bata sa upuan.", "Umaawit ang bata."]
+        answer: "Nahulog ang bata sa upuan."
+        why: "Tunog ng bumagsak ang kalabog, at umiyak ang bata sa tabi ng upuan."
+      - ask: "\"Pagaspas! Wala nang laman ang sanga.\" Ano ang nangyari?"
+        level: hard
+        choices: ["Nahinog ang bunga.", "Naputol ang sanga.", "Lumipad ang ibon."]
+        answer: "Lumipad ang ibon."
+        why: "Pagaspas ang tunog ng pakpak, kaya lumipad ang ibon mula sa sanga."
+      - ask: "\"Langitngit... langitngit... Bawat hakbang ni Tina sa sahig ay lalo niyang binagalan.\" Bakit siya nagdahan-dahan?"
+        level: hard
+        choices: ["Ayaw niyang makagawa ng ingay.", "Gusto niyang sumayaw.", "Mabigat ang dala niyang tubig."]
+        answer: "Ayaw niyang makagawa ng ingay."
+        why: "Tumutunog ang sahig na kahoy, kaya binagalan niya ang hakbang."
+      - ask: "Pinalitan ng manunulat ang \"Tumunog ang yero\" ng \"Kumalampag ang yero.\" Ano ang nadagdag?"
+        level: hard
+        choices: ["Naging mas tahimik ang eksena.", "Mas naririnig natin kung gaano kalakas ang tunog.", "Nalaman natin ang kulay ng yero."]
+        answer: "Mas naririnig natin kung gaano kalakas ang tunog."
+        why: "Ginagaya ng kalampag ang malakas na tunog ng metal."

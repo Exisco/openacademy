@@ -92,7 +92,8 @@ function row(item: Item) {
   li.append(link);
   return li;
 }
-const placeOf = (item: Item) => [item.gradeName, item.subject, item.termName, words.languages[item.language as 'en' | 'fil']].filter(Boolean).join(' · ');
+/** A Kindergarten lesson is in both languages. */
+const placeOf = (item: Item) => [item.gradeName, item.subject, item.termName, item.grade ? words.languages[item.language as 'en' | 'fil'] : Object.values(words.languages).join(', ')].filter(Boolean).join(' · ');
 
 function showList() {
   const query = search.value.trim();
@@ -117,6 +118,10 @@ async function read(path: string) {
   if (!response.ok) throw new Error(`${response.status}`);
   const main = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main')!;
   const article = main.querySelector('article')!;
+  // The bonus question waits with the marks, which are hidden. A reviewer reads it after the others.
+  const bonus = article.querySelector('.exam-bonus');
+  bonus?.classList.remove('no-print');
+  if (bonus) article.querySelector('.exam-key')!.before(bonus);
   // The title is already above, and buttons do nothing here. What is hidden waits for the page's own script.
   for (const element of article.querySelectorAll('script, .no-print, .lesson-title, .drafter, [hidden], .print\\:inline')) element.remove();
   for (const element of article.querySelectorAll('[id]:not([id^="ask-"])')) element.removeAttribute('id');
@@ -137,7 +142,7 @@ async function read(path: string) {
 function showAnswers(show: boolean) {
   answers.setAttribute('aria-pressed', String(show));
   answers.textContent = show ? words.hide : words.show;
-  for (const question of preview.querySelectorAll<HTMLElement>('.exam-question')) {
+  for (const question of preview.querySelectorAll<HTMLElement>('.exam-question, .exam-bonus')) {
     if (show) question.dataset.result = 'review';
     else delete question.dataset.result;
   }
@@ -194,7 +199,7 @@ function fillIn(draft: Draft) {
 }
 const formUrl = () =>
   reviewFormUrl(
-    { id: idOf(open!), title: open!.title, level: `grade-${open!.grade}` },
+    { id: idOf(open!), title: open!.title, level: open!.grade ? `grade-${open!.grade}` : 'kinder' },
     { lesson: (chosen('lesson') ?? 'back') as Exclude<Result, 'skip'>, exam: (open!.exam && chosen('exam')) || 'skip', changes: changes.value, name: name.value },
   );
 
@@ -280,7 +285,7 @@ async function start() {
   try {
     const response = await fetch(new URL('search.json', home));
     if (!response.ok) throw new Error(`${response.status}`);
-    lessons = ((await response.json()) as Item[]).filter((item) => !item.isExam);
+    lessons = ((await response.json()) as Item[]).filter((item) => !item.isExam && !item.isGame);
   } catch {
     status.textContent = words.offline;
     return;

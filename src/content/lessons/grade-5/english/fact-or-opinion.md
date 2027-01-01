@@ -42,6 +42,8 @@ Clue words help, but always read the whole sentence. "Ana believes in the plan" 
 
 **Why does this matter?** A fact tells you what is so. An opinion tells you what someone thinks about it. When an opinion comes with facts, you can check the facts and then decide if you agree.
 
+**Who wrote it?** Sentences can come from a person, a book or an **AI helper**, a computer program that writes answers to questions. An AI helper can be useful, and it can also be wrong. The same question works for all of them: "How could I check this?"
+
 ## Worked examples
 
 ### Example 1
@@ -79,9 +81,11 @@ An opinion with a fact behind it is a **fact-based opinion**.
 
 **Find the mistake.**
 
-Dino read, "A week has eight days." He said, "That is wrong, so it is an opinion."
+Dino read this answer from an AI helper: "Mayon Volcano is the tallest mountain in the Philippines." He looked in a Science book and found that Mount Apo is taller. He said, "The answer is wrong, so it is an opinion."
 
-We can check a calendar, so this is not an opinion. It is a **false statement**. A week has seven days.
+Dino was right to check. But a sentence that we can check is not an opinion. It is a **false statement**.
+
+The answer sounded sure, and it was still wrong. That is why we check.
 
 ## Practice
 
@@ -125,8 +129,8 @@ Read the text.
 
 ## Note for the parent or facilitator
 
-Listen to the news or read a sign or an ad together. Ask, "Can we check that? How?" Then ask, "Is someone telling us what to think? What facts do they give?"
+Listen to the news or read a sign or an ad together. Ask, "Can we check that? How?" Then ask, "Is someone telling us what to think? What facts do they give?" If you use an AI helper at home, read one of its answers aloud and check it together in a book.
 
 Opinions are not bad. Your child has good ones. Help your child add a reason that can be checked: "I think so because ..."
 
-The barangay, the library and the children in this lesson are made up.
+The barangay, the library and the children in this lesson are made up, and so is the AI helper's answer.

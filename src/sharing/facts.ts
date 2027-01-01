@@ -6,7 +6,9 @@ import { aiLabel, type Lesson } from '../lessons/library';
 import type { Contributor } from '../contributors/credits';
 import { siteAddress } from '../config/address';
 import { repository, site } from '../config/site';
-import { getLevel, type SiteLanguage } from '../curriculum/levels';
+import { pageAddress } from '../lessons/facebook';
+import { channelAddress } from '../lessons/video-upload';
+import { getLevel, type Language, type SiteLanguage } from '../curriculum/levels';
 import type { PlannedLesson } from '../curriculum/catalogue';
 
 /** What Facebook asks for. src/sharing/card.ts draws it. */
@@ -19,11 +21,10 @@ const whoWeAre = { '@type': 'Organization', '@id': `${siteAddress}/#organization
 /** For the home page, which says the most about us. */
 export const siteFacts = (language: SiteLanguage, description: string): Facts[] => [
   {
-    ...whoWeAre, alternateName: `${site.name} ${site.by}`, logo: `${siteAddress}/mulat.png`, description,
-    parentOrganization: { '@type': 'Organization', name: 'BetterGov.ph', url: 'https://bettergov.ph/' },
-    sameAs: ['https://www.youtube.com/channel/UCxHLyXVF7cPj0gWIJAeFqkg', repository],
+    ...whoWeAre, logo: `${siteAddress}/mulat.png`, description,
+    sameAs: [channelAddress, pageAddress, repository],
   },
-  { '@type': 'WebSite', '@id': `${siteAddress}/#website`, name: site.name, alternateName: `${site.name} ${site.by}`, url: `${siteAddress}/`, inLanguage: language, publisher: whoWeAre },
+  { '@type': 'WebSite', '@id': `${siteAddress}/#website`, name: site.name, url: `${siteAddress}/`, inLanguage: language, publisher: whoWeAre },
 ];
 
 /** The way from the home page to this one. Give each step's name and address. */
@@ -39,12 +40,14 @@ interface Work {
   address: string;
   minutes: number;
   subject: string;
-  plans: PlannedLesson[];
+  plans: Pick<PlannedLesson, 'level' | 'language' | 'competency'>[];
+  /** When the page has more than one. */
+  languages?: Language[];
   facts: Pick<Lesson['facts'], 'aiUse' | 'review'>;
   author: Contributor;
 }
 
-export const workFacts = ({ kind, title, description, address, minutes, subject, plans, facts, author }: Work): Facts => {
+export const workFacts = ({ kind, title, description, address, minutes, subject, plans, languages, facts, author }: Work): Facts => {
   const level = getLevel(plans[0].level);
   return {
     '@type': 'LearningResource',
@@ -52,7 +55,7 @@ export const workFacts = ({ kind, title, description, address, minutes, subject,
     description,
     url: siteAddress + address,
     learningResourceType: kind,
-    inLanguage: plans[0].language,
+    inLanguage: languages ?? plans[0].language,
     educationalLevel: level.name,
     typicalAgeRange: level.ages.replace(/^Ages? /, '').replace(' to ', '-'),
     about: subject,

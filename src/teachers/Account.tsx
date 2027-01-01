@@ -146,7 +146,7 @@ export function LogIn({ backend }: { backend: Backend }) {
       <div role="status">
         <h1 className="masthead-title">Check your email</h1>
         <p className="mt-4 text-body">If {sentTo} has an account, we've sent it a login link. It works once, for 15 minutes.</p>
-        <p className="mt-3 text-body">Nothing after a few minutes? Check your spam folder, then <button type="button" className="link" onClick={() => setSentTo('')}>ask again</button>.</p>
+        <p className="mt-3 text-body">Nothing after a few minutes? Check your spam folder, then <button type="button" className="link" onClick={() => setSentTo('')}>ask again</button>. We send one link a minute at most.</p>
       </div>
     );
   return (

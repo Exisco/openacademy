@@ -10,21 +10,34 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addVideo, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, lessonFile, readClient, setPrivacy, setThumbnail, signInUrl, Stop, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
-import { checkVoice, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
+import { madeName, readDates, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
 import { thumbnailPage } from '../src/lessons/video-thumbnail.ts';
 
 const help = `npm run video -- <command>
 
   login <client file>        Sign in to YouTube, once. The file comes from Google Cloud: see docs/MAINTAINING.md
+  login --for-github         Make a second sign-in that can only add videos, and copy it for GitHub's secret YOUTUBE_SIGN_IN. For a Mac
+  login --for-playlists      Make one that can also fill playlists, and so change or delete videos, for its secret YOUTUBE_PLAYLIST_SIGN_IN
   next [<how many>]          List the lessons that should get a video next
   make <lesson>              Make the lesson's video, Short and thumbnail, check them, and save two pictures to look at.
                              Needs the lesson's files in scripts/full, scripts/short and scripts/thumbnail, and all that the commands below need
+  waiting --since <commit>   Print the lessons whose video GitHub should make because their scripts changed since then, as JSON.
+  waiting <lesson>           Print that lesson the same way, or stop if GitHub still keeps its finished files. For the workflow "Lesson video"
+  watch <folder> <lesson>... Join the finished files in a folder into watch.mp4 there: each lesson's thumbnail, video and Short
+  post [--dry-run]           Upload the finished videos of merged lessons, once each. For the workflow "Post lesson videos"
   watermark <video>          Save a copy with Mulat in the corner, next to the video. Needs ffmpeg
   short <lesson> <js>        Make the lesson's Short from a puzzle: see scripts/short. Needs ffmpeg, and Khan Explainer in KHAN_EXPLAINER
   upload <lesson> <video> [<short>]  Upload a video, its upright Short or both, as unlisted and made for kids, and add them to the lesson
+  upload <lesson> <video> --at <time>  Upload one file as private, and have YouTube make it public at that Philippine time,
+                             such as 2026-12-28T17:00
+  reschedule <video> <time>  Move a scheduled video to another Philippine time
+  status <video>...          Say whether each video is public, unlisted or private, and when a scheduled one goes public
   publish <lesson>           Make the lesson's video and Short public
+  playlist <lesson>...       Put public lesson videos in their grade's playlist, subject by subject
+  playlist --public          Do that for every lesson whose video is public. For the workflow "Post lesson videos"
   unlist <video>...          Take replaced videos off the channel's page, by address or id. Their links still work
   thumbnail <lesson> <html>  Make a thumbnail from a picture, in the look for the lesson's grade. Needs Chrome
   use-thumbnail <lesson> <png>  Put a thumbnail on the lesson's video on YouTube
@@ -70,6 +83,9 @@ function ffmpeg(problem, ...options) {
   if (made.status !== 0) throw new Stop(`ffmpeg ${problem}: ${made.stderr}`);
 }
 
+/** What Khan Explainer and its packages must never get from us, because others write them. Node leaves out a variable that is undefined. */
+const secrets = { ELEVENLABS_API_KEY: undefined, YOUTUBE_SIGN_IN: undefined, FACEBOOK_SIGN_IN: undefined, GH_TOKEN: undefined, GITHUB_TOKEN: undefined, CLAUDE_CODE_OAUTH_TOKEN: undefined };
+
 /** Has Khan Explainer make a video from a scene. Gives the video, and what was printed. */
 function render(id, name, scene) {
   const khan = join(process.env.KHAN_EXPLAINER ?? '', 'scripts', 'render.js');
@@ -78,7 +94,7 @@ function render(id, name, scene) {
   const work = join(tmpdir(), 'openacademy-videos', id);
   mkdirSync(work, { recursive: true });
   writeFileSync(join(work, `${name}.js`), scene);
-  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8' });
+  const made = spawnSync('node', [khan, `${name}.js`, `${name}.mp4`], { cwd: work, encoding: 'utf8', env: { ...process.env, ...secrets } });
   if (made.status !== 0) throw new Stop(`Khan Explainer couldn't make the video: ${made.stderr || made.stdout}`);
   console.log(made.stdout);
   return { video: join(work, `${name}.mp4`), printed: made.stdout };
@@ -98,6 +114,11 @@ function measure(file) {
 }
 
 async function signedIn() {
+  // GitHub gives the sign-in as a secret.
+  if (process.env.YOUTUBE_SIGN_IN) {
+    const { client, token } = JSON.parse(process.env.YOUTUBE_SIGN_IN);
+    return accessToken(client, token);
+  }
   if (!existsSync(saved)) throw new Stop('Sign in first: npm run video -- login <client file>');
   const { client, token } = JSON.parse(readFileSync(saved, 'utf8'));
   return accessToken(client, token);
@@ -110,8 +131,41 @@ function show({ snippet }) {
   console.log(`Title: ${snippet.title}\n\n${snippet.description}\n`);
 }
 
+const scripts = (id) => [`scripts/full/${id}.js`, `scripts/short/${id}.js`, `scripts/thumbnail/${id}.html`];
+
+/** The lessons whose video is written, and isn't on the lesson's page yet. */
+function waiting(dates) {
+  return waitingVideos((plan) => existsSync(lessonFile(plan)) && scripts(plan.id).every((file) => existsSync(file)), (plan) => hasVideo(read(lessonFile(plan))), dates);
+}
+
+/** What GitHub calls the finished files of a lesson. A change to its scripts, or to the kits, gives another name. */
+const madeAs = (id) => madeName(id, [...scripts(id), 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css'].map(read));
+
+const gh = (...args) => {
+  const asked = spawnSync('gh', ['api', ...args], { maxBuffer: 256 * 1024 * 1024 });
+  if (asked.status !== 0) throw new Stop(`GitHub refused: ${asked.stderr ?? asked.error}`);
+  return asked.stdout;
+};
+
+/** The finished files that GitHub keeps under a name. Ones made for someone else's copy of the repository don't count. */
+function findMade(name) {
+  const { artifacts } = JSON.parse(gh(`repos/${process.env.GITHUB_REPOSITORY}/actions/artifacts?per_page=100&name=${name}`));
+  return artifacts.find(({ expired, workflow_run: run }) => !expired && run.head_repository_id === run.repository_id);
+}
+
+/** The public video of each lesson that has one. */
+function publicLessonVideos(uploads) {
+  // The title doesn't need the lesson's text, which may be half-written.
+  const lessons = plannedLessons.filter((plan) => existsSync(lessonFile(plan)))
+    .map((plan) => ({ id: plan.id, title: describeVideo(plan.id, '', siteAddress, siteName).snippet.title, named: videoOf(read(lessonFile(plan))) }));
+  return publicVideos(lessons, uploads);
+}
+
 const commands = {
   async login(file) {
+    const secret = { '--for-github': 'YOUTUBE_SIGN_IN', '--for-playlists': 'YOUTUBE_PLAYLIST_SIGN_IN' }[file];
+    if (secret) file = undefined;
+    const wanted = secret === 'YOUTUBE_SIGN_IN' ? uploadScope : scope;
     if (!file && !existsSync(saved)) throw new Stop('Name the JSON file that you downloaded from Google Cloud.');
     if (file && !existsSync(file)) throw new Stop(`There is no file at ${file}.`);
     const client = file ? readClient(readFileSync(file, 'utf8')) : JSON.parse(readFileSync(saved, 'utf8')).client;
@@ -121,7 +175,7 @@ const commands = {
     const server = createServer();
     await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
     const redirect = `http://127.0.0.1:${server.address().port}`;
-    const address = signInUrl(client, redirect, state, createHash('sha256').update(verifier).digest('base64url'));
+    const address = signInUrl(client, redirect, state, createHash('sha256').update(verifier).digest('base64url'), wanted);
     console.log(`Sign in, and pick the channel for lesson videos. If your browser doesn't open, go to:\n\n${address}\n`);
     execFile(process.platform === 'darwin' ? 'open' : 'xdg-open', [address], () => {});
     const code = await new Promise((resolve, reject) => {
@@ -133,8 +187,14 @@ const commands = {
         else reject(new Stop('The sign-in was cancelled.'));
       });
     }).finally(() => server.close());
-    const token = await finishSignIn(client, code, verifier, redirect);
+    const token = await finishSignIn(client, code, verifier, redirect, fetch, wanted);
     const channel = await checkChannel(await accessToken(client, token));
+    if (secret) {
+      const copied = spawnSync('pbcopy', { input: JSON.stringify({ client, token }) });
+      if (copied.status !== 0) throw new Stop('The sign-in could not be copied, because this needs a Mac. Nothing was saved.');
+      console.log(`Signed in to ${channel}. The sign-in is on your clipboard and nowhere else. Paste it as the secret ${secret} on GitHub, then copy something else.`);
+      return;
+    }
     mkdirSync(dirname(saved), { recursive: true, mode: 0o700 });
     writeFileSync(saved, JSON.stringify({ client, token }), { mode: 0o600 });
     chmodSync(saved, 0o600);
@@ -189,7 +249,7 @@ const commands = {
     if (missing.length) throw new Stop(`Write these first: ${missing.join(', ')}. The other files beside them are examples.`);
     const video = resolve(`${id}-video.mp4`), short = resolve(`${id}-short.mp4`);
 
-    const full = render(id, 'full', `${read('scripts/full/kit.js')}\n${read(files.full)}`);
+    const full = render(id, 'full', fullScene(id, { kit: read('scripts/full/kit.js'), lesson: read(files.full), mulat: read('public/mulat-face.svg'), siteName }));
     addWatermark(full.video, video);
     console.log(`Saved ${video}`);
     const shortPrinted = commands.short(id, files.short);
@@ -208,6 +268,125 @@ const commands = {
     ];
     if (problems.length) throw new Stop(`\nFix these and run it again:\n- ${problems.join('\n- ')}`);
     console.log(`\nThe sizes, lengths, voice and text are fine. Now look at ${id}-check-video.jpg (the board after each line) and ${id}-check-short.jpg (the Short and the thumbnail).`);
+  },
+
+  waiting(id, main) {
+    if (id === '--since') {
+      // Videos of merged lessons may be on YouTube already, and wait there for their day.
+      const changed = spawnSync('git', ['diff', '--name-only', main, 'HEAD', '--', 'scripts/full', 'scripts/short', 'scripts/thumbnail'], { encoding: 'utf8' });
+      if (changed.status !== 0) throw new Stop(`git couldn't compare with ${main}: ${changed.stderr}`);
+      const files = changed.stdout.split('\n');
+      const lessons = waiting(readDates(read('scripts/video-dates.json'))).filter((plan) => scripts(plan.id).some((file) => files.includes(file)));
+      return console.log(JSON.stringify(lessons.map((plan) => ({ lesson: plan.id, name: madeAs(plan.id) })).filter(({ name }) => !findMade(name))));
+    }
+    if (id) {
+      readLesson(id);
+      const name = madeAs(id);
+      // A person may have approved those files, and new ones would get the same name.
+      if (findMade(name)) throw new Stop(`GitHub still keeps finished files for ${id}, named ${name}. To make them again, delete those first.`);
+      return console.log(JSON.stringify([{ lesson: id, name }]));
+    }
+    throw new Stop('Name a lesson, or --since and a commit.');
+  },
+
+  watch(folder, ...ids) {
+    if (!folder || !ids.length) throw new Stop('Name the folder with the finished files, and the lessons.');
+    const fit = 'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1,setsar=1,fps=30,format=yuv420p';
+    const parts = ids.flatMap((id) => [
+      ['-loop', '1', '-t', '2', '-i', join(folder, `${id}-thumbnail.png`), '-f', 'lavfi', '-t', '2', '-i', 'anullsrc=r=48000:cl=stereo'],
+      ['-i', join(folder, `${id}-video.mp4`)],
+      ['-i', join(folder, `${id}-short.mp4`)],
+    ]);
+    const work = mkdtempSync(join(tmpdir(), 'watch-'));
+    try {
+      const names = parts.map((input, i) => {
+        const name = join(work, `${i}.mp4`);
+        ffmpeg("couldn't join the videos", '-y', ...input, '-map', '0:v', '-map', input.includes('lavfi') ? '1:a' : '0:a', '-vf', fit, '-af', 'aresample=48000,aformat=channel_layouts=stereo', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-shortest', name);
+        return name;
+      });
+      writeFileSync(join(work, 'list.txt'), names.map((name) => `file '${name}'\n`).join(''));
+      ffmpeg("couldn't join the videos", '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'list.txt'), '-c', 'copy', '-movflags', '+faststart', join(folder, 'watch.mp4'));
+    } finally {
+      rmSync(work, { recursive: true, force: true });
+    }
+    console.log(`Saved ${join(folder, 'watch.mp4')}`);
+  },
+
+  async post(flag) {
+    const dryRun = flag === '--dry-run';
+    const dates = readDates(read('scripts/video-dates.json'));
+    const lessons = waiting(dates);
+    // Also on a day without videos, so that a sign-in that stopped working shows before it's needed.
+    const access = dryRun ? undefined : await signedIn();
+    if (access) {
+      console.log(`Channel: ${await checkChannel(access)}`);
+      const page = spawnSync('node', ['scripts/facebook.mjs', 'check'], { encoding: 'utf8' });
+      if (page.status !== 0) throw new Stop(`Facebook's sign-in doesn't work: ${page.stderr}`);
+      console.log(page.stdout.trim());
+    }
+    if (!lessons.length) return console.log('No video is waiting.');
+    const there = access ? await channelVideos(access) : new Map();
+    const problems = [], uploaded = [];
+    let full = false;
+    for (const { id } of lessons) {
+      const step = stepFor(dates.get(id));
+      const lesson = readLesson(id);
+      const details = { youtube: lesson.details('youtube'), short: lesson.details('short') };
+      // YouTube's own list says what is done, so running this again never makes a second copy.
+      const missing = (dates.has(id) ? ['youtube', 'short'] : ['youtube']).filter((kind) => !there.has(details[kind].snippet.title));
+      const work = mkdtempSync(join(tmpdir(), 'post-'));
+      try {
+        if (!missing.length || full) continue;
+        if (step.when === 'later') { console.log(`${id}: goes up nearer its date, ${dates.get(id)}.`); continue; }
+        if (step.when === 'passed') throw new Stop(`its date, ${dates.get(id)}, has passed. Give it another in scripts/video-dates.json, or take its line out to have it unlisted.`);
+        const made = findMade(madeAs(id));
+        if (!made) throw new Stop('GitHub has no finished files for its scripts as they are now. Open a pull request that touches them, and watch the new video.');
+        writeFileSync(join(work, 'made.zip'), gh(`repos/${process.env.GITHUB_REPOSITORY}/actions/artifacts/${made.id}/zip`));
+        if (spawnSync('unzip', ['-q', join(work, 'made.zip'), '-d', work]).status !== 0) throw new Stop("its finished files couldn't be opened.");
+        for (const kind of missing) {
+          const file = join(work, `${id}-${kind === 'youtube' ? 'video' : 'short'}.mp4`);
+          if (kindOfFile(file) !== kind) throw new Stop(`${file} doesn't have the shape of a ${names[kind]}.`);
+          const at = step.when === 'at' ? publishTime(step[kind]) : undefined;
+          const when = at ? `public on ${philippineTime(at)}, Philippine time` : 'unlisted';
+          if (dryRun) { console.log(`${id}: would upload the ${names[kind]}, ${when}.`); continue; }
+          const video = await uploadVideo(new Uint8Array(readFileSync(file)), at ? publishLater(details[kind], at) : details[kind], access);
+          there.set(details[kind].snippet.title, { id: video.id, privacy: video.privacy });
+          console.log(`${id}: uploaded the ${names[kind]}, ${when}: https://youtu.be/${video.id}`);
+          if (kind === 'youtube') await setThumbnail(video.id, new Uint8Array(readFileSync(join(work, `${id}-thumbnail.png`))), access);
+          // Only right after its Short went up, so it can't be posted twice.
+          else {
+            const posted = spawnSync('node', ['scripts/facebook.mjs', 'post', id, file, '--at', step.short], { encoding: 'utf8' });
+            console.log(posted.stdout);
+            if (posted.status !== 0) throw new Stop(`the Short is on YouTube, but not on Facebook: ${posted.stderr}`);
+          }
+        }
+        if (!dryRun) uploaded.push({ id, made, videos: ['youtube', ...(dates.has(id) ? ['short'] : [])].map((kind) => there.get(details[kind].snippet.title).id), reel: missing.includes('short') });
+      } catch (error) {
+        if (error instanceof LimitReached) {
+          full = true;
+          console.log(`${error.message} The rest goes up in the next daily run.`);
+        } else if (error instanceof Stop) problems.push(`${id}: ${error.message}`);
+        else throw error;
+      } finally {
+        rmSync(work, { recursive: true, force: true });
+        // A private video doesn't play on the lesson's page.
+        const video = there.get(details.youtube.snippet.title);
+        if (video && ['public', 'unlisted'].includes(video.privacy)) writeFileSync(lesson.path, addVideo(lesson.text, video.id));
+      }
+    }
+    // The files go only once YouTube and Facebook have finished with them. If that takes too long, GitHub deletes them after 90 days.
+    const finished = async ({ id, videos, reel }) => {
+      for (const video of videos) if ((await findVideo(video, access)).status.uploadStatus !== 'processed') return false;
+      return !reel || spawnSync('node', ['scripts/facebook.mjs', 'ready', id]).status === 0;
+    };
+    const until = Date.now() + 10 * 60_000;
+    for (const upload of uploaded) {
+      let done;
+      while (!(done = await finished(upload)) && Date.now() < until) await new Promise((next) => setTimeout(next, 20_000));
+      if (done) gh('-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/actions/artifacts/${upload.made.id}`);
+      console.log(done ? `${upload.id}: every upload is complete, so its finished files are deleted.` : `${upload.id}: an upload isn't complete yet, so its finished files stay.`);
+    }
+    if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
   },
 
   thumbnail(id, file) {
@@ -242,6 +421,9 @@ const commands = {
   },
 
   async upload(id, ...files) {
+    const flag = files.indexOf('--at');
+    const at = flag < 0 ? undefined : publishTime(files.splice(flag, 2)[1] ?? '');
+    if (at && files.length !== 1) throw new Stop('With --at, name one file, because the video and its Short go out on different days.');
     if (!id || files.length < 1 || files.length > 2) throw new Stop('Name the lesson, and the video, its Short or both.');
     const lesson = readLesson(id);
     const videos = files.map((file) => ({ file, kind: kindOfFile(file) }));
@@ -252,14 +434,39 @@ const commands = {
     const access = await signedIn();
     console.log(`Uploading to ${await checkChannel(access)}...`);
     for (const { file, kind } of videos) {
-      const video = await uploadVideo(new Uint8Array(readFileSync(file)), lesson.details(kind), access);
+      const video = await uploadVideo(new Uint8Array(readFileSync(file)), at ? publishLater(lesson.details(kind), at) : lesson.details(kind), access);
       // Said first, so the address isn't lost if the lesson can't be changed.
       console.log(`Uploaded the ${names[kind]}: https://youtu.be/${video.id}`);
       lesson.text = addVideo(lesson.text, video.id, kind);
       writeFileSync(lesson.path, lesson.text);
       console.log(`Added to ${lesson.path}. YouTube needs a few minutes before it plays.`);
-      if (video.privacy !== 'unlisted' || video.madeForKids !== true)
-        console.log(`Check it in YouTube Studio: it should be unlisted and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+      const wanted = at ? 'private' : 'unlisted';
+      const inTime = !at || new Date(video.publishAt ?? NaN).getTime() === at.getTime();
+      if (at && inTime) console.log(`YouTube makes it public at ${at.toISOString()}.${kind === 'youtube' ? " Until then it won't play on the lesson's page, so merge its line after that." : ''}`);
+      if (!inTime) console.log(`Check it in YouTube Studio: it should be scheduled for ${at.toISOString()}, but YouTube says "${video.publishAt}".`);
+      if (video.privacy !== wanted || video.madeForKids !== true)
+        console.log(`Check it in YouTube Studio: it should be ${wanted} and made for kids, but YouTube says "${video.privacy}" and made for kids "${video.madeForKids}".`);
+    }
+  },
+
+  async reschedule(video, time) {
+    if (!video || !time) throw new Stop('Name the video, by address or id, and its new time.');
+    const id = videoId(video);
+    const at = publishTime(time);
+    const access = await signedIn();
+    await checkChannel(access);
+    await reschedule(id, at, access);
+    console.log(`Moved: YouTube makes https://youtu.be/${id} public on ${philippineTime(at)}, Philippine time.`);
+  },
+
+  async status(...given) {
+    if (given.length === 0) throw new Stop('Name the videos, by address or id.');
+    const access = await signedIn();
+    await checkChannel(access);
+    for (const id of given.map(videoId)) {
+      const { title, status } = await findVideo(id, access);
+      const when = status.publishAt ? `, public on ${philippineTime(new Date(status.publishAt))}, Philippine time` : '';
+      console.log(`https://youtu.be/${id}  ${status.privacyStatus}${when}  ${title}`);
     }
   },
 
@@ -274,6 +481,40 @@ const commands = {
       await setPrivacy(video, 'public', access);
       console.log(`Public now: https://youtu.be/${video}`);
     }
+  },
+
+  async playlist(...ids) {
+    if (ids.length === 0) throw new Stop('Name the lessons, or --public for all of them.');
+    const all = ids[0] === '--public';
+    const named = all ? [] : ids.map((id) => [id, videoOf(readLesson(id).text)]);
+    const access = await signedIn();
+    const lists = new Map();
+    const problems = [];
+    try {
+      await checkChannel(access);
+      const videos = publicLessonVideos(await channelUploads(access));
+      // Never another video than the one on the lesson's page. addToPlaylist asks YouTube whether it's public.
+      for (const [id, video] of named) if (video) videos.set(id, video);
+      const missing = all ? [] : ids.filter((id) => !videos.has(id));
+      if (missing.length) throw new Stop(`These have no public video yet: ${missing.join(', ')}.`);
+      for (const id of all ? videos.keys() : ids) {
+        try {
+          const { title, id: list, added } = await addToPlaylist(id, videos, siteName, access, lists);
+          if (added || !all) console.log(`${added ? 'Added to' : 'Already in'} "${title}": https://youtu.be/${videos.get(id)}\nhttps://www.youtube.com/playlist?list=${list}`);
+        } catch (error) {
+          if (error instanceof LimitReached) throw error;
+          problems.push(`${id}: ${error.message}`);
+          // A change may have arrived without a clear answer, so only a new run knows what is there.
+          if (error instanceof Unclear || !(error instanceof Stop)) break;
+        }
+      }
+      if (all && !problems.length) console.log(`All ${videos.size} public lesson videos are in their playlists.`);
+    } catch (error) {
+      if (!(error instanceof LimitReached)) throw error;
+      if (all) console.log(`${error.message} The rest waits for the next run.`);
+      else problems.push(error.message);
+    }
+    if (problems.length) throw new Stop(`\nThese need a look:\n- ${problems.join('\n- ')}`);
   },
 
   async unlist(...given) {

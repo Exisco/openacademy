@@ -1,0 +1,19 @@
+---
+/** A Kindergarten lesson in a list: its cover, and its name in the site's language with the other one below. */
+import { speak } from '../config/language';
+import { lessonUrl } from '../lessons/library';
+import { drawScene } from '../lessons/scenes';
+import type { WrittenBook } from '../kindergarten/library';
+interface Props { book: WrittenBook }
+const { book: { plan, facts } } = Astro.props;
+const { language, to, say } = speak(Astro.url);
+const [own, other] = language === 'en' ? (['en', 'fil'] as const) : (['fil', 'en'] as const);
+const cover = drawScene(facts.screens[0].kind === 'cover' ? facts.screens[0].scene : '', 'en', (message) => new Error(message)).alone;
+---
+<li class="card book-card">
+  <div class="book-cover" set:html={cover} />
+  <h3 class="card-title" lang={own}><a class="card-link" href={to(lessonUrl(plan.id))}>{plan.title[own]}</a></h3>
+  <p class="label" lang={other}>{plan.title[other]}</p>
+  <p class="card-desc" lang={own}>{facts.about[own]}</p>
+  <p class="card-meta mt-auto"><span>{facts.minutes} {say({ en: 'minutes', fil: 'minuto', ceb: 'ka minuto' })}</span><span lang={own}>{facts.materials[own]}</span></p>
+</li>

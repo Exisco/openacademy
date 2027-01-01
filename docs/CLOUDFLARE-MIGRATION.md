@@ -1,6 +1,6 @@
 # Plan: move OpenAcademy from Firebase to Cloudflare
 
-Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
+Status: Phases 1 and 2 are live. Of Phase 3, login by emailed link, logout (story 5.2), requests, approval and joining (story 5.3), limits on repeated requests (story 5.4), drafts (story 6.3) and returning lessons (story 6.4) are written and closed on the live site. Phase 5 is done in this repository: no Firebase code, settings or packages are left. The rest is plan only. Written 2026-12-23 against the Cloudflare documentation of that date.
 
 ## Result
 
@@ -18,7 +18,7 @@ Browser
 
 ## What replaces what
 
-| Today | On Cloudflare |
+| Before | On Cloudflare |
 | --- | --- |
 | Firebase Hosting | Workers Static Assets |
 | Headers in `firebase.json` | `public/_headers` for pages, Worker code for `/api/*` |
@@ -79,7 +79,7 @@ Create one D1 database named `openacademy` with the `apac` location hint. Wrangl
 | `requests` | `id`, `name`, `email`, `role`, `interests`, `asked_at` | |
 | `invites` | `code`, `name`, `email`, `expires_at`, `used_by`, `used_at` | `code` is the primary key |
 | `teachers` | `user_id`, `region`, `teaching_status`, `status`, `invite_code`, `accepted_terms_at` | `invite_code` is unique. The name and email are in the users table |
-| `tries` | `key`, `n`, `ends_at` | Counts for the limits. `key` is a hash with the session secret, so no internet address is stored. Deleted within a day after the hour or day ends |
+| `tries` | `key`, `n`, `ends_at` | Counts for the limits, and the wait of one minute between two login links. `key` is a hash with the session secret, or with the Resend key for the parents' sign-up, so no internet address is stored. Three keys a day can be read, `rows <day>` for counts, exams and ratings, `forms <day>` for the teacher area's public forms, and `sign-up <day>` for parents who ask for new lessons by email: their `n` is the number of rows set aside that day by everyone together, and deleting one starts that day's limit again. Deleted within a day after the hour, day or wait ends |
 | `drafts` | `user_id`, `plan_id`, `status`, `minutes`, `materials`, `ai_use`, `parts` (JSON), `saved_by`, `updated_at`, `note` | One per teacher and plan. `saved_by` is a random code for the open page that saved last. `note` says what to fix in a returned lesson |
 | `lesson_counts` | `id`, `started`, `finished` | Totals only |
 | `exam_counts` | `id`, `not_passed`, `passed`, `perfect` | Totals only |
@@ -103,11 +103,11 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 | `GET /api/teachers/counts/:kind` | Approver | `readCounts` |
 | `POST /api/count` | Anyone | `count` |
 
-`watchSession` gets live updates today. The new version asks for the session at page load and at each return to the page. The Worker still checks status on every write, so a paused teacher is blocked immediately.
+`watchSession` got live updates from Firebase. The new version asks for the session at page load and at each return to the page. The Worker still checks status on every write, so a paused teacher is blocked immediately.
 
 ## Security rules to keep
 
-`firestore.rules` protects all data today. D1 has no such rules, so the Worker must enforce each one.
+`firestore.rules` protected all data on Firebase. D1 has no such rules, so the Worker must enforce each one. The file and its tests are deleted, and `tests/site/teachers.test.ts` and `tests/site/count.test.ts` test the same rules on the Worker. One is still to come: `GET /api/teachers/counts/:kind` isn't built, and when it is, only approvers may read it.
 
 - Take the user ID from the session. Never accept it from the request body.
 - Teachers read and change only their own drafts.
@@ -121,8 +121,8 @@ These routes match the `Backend` interface in `src/teachers/backend/types.ts`. T
 - Joining also logs the person in, because the code went only to their email. It never opens an account that a teacher or an approver already uses, since approvers can see the codes.
 - A failed code returns the same message for every cause.
 - Asking for a login link returns the same message for known and unknown email addresses.
-- A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute.
-- Keep every length and value limit from the rules file.
+- A login link works once, for 15 minutes, and never creates an account. One email address gets at most one link per minute, and 30 a day, of which 10 from one internet connection. One connection gets at most 80 a day for everyone on it.
+- Keep every length and value limit that the rules file had.
 - Accept only known lesson and exam IDs in `/api/count`, and add exactly 1.
 
 Also add these controls:
@@ -130,7 +130,8 @@ Also add these controls:
 - Use prepared statements with bound values for all SQL.
 - Set session cookies to `HttpOnly`, `Secure` and `SameSite=Lax`.
 - If the `Origin` header of a write is not our site, reject the write.
-- Limit `requests`, `join`, `login-links` and `login` for each internet connection, login links for each account, and requests from everyone together. (Done, in `src/api/limits.ts`.) We count in D1 and not with Cloudflare's rate limiting binding: that one counts for a minute at most, separately in each location, and its page does not say if the free plan includes it.
+- Limit `requests`, `join`, `login-links` and `login` for each internet connection, login links for each account, requests from everyone together, and the rows that counting these tries writes in a day. (Done, in `src/api/limits.ts`.) When those rows are used up, the hourly limits for each connection stop until midnight UTC and the forms stay open, so a flood can't keep teachers out. The other limits still hold, also the links a day from one connection, 10 to one person and 80 to everyone. The parents' sign-up for emails has its own rows for the day, and answers 503 when they are used up. We count in D1 and not with Cloudflare's rate limiting binding: that one counts for a minute at most, separately in each location, and its page does not say if the free plan includes it.
+- Limit `/api/count`, `/api/exam`, `/api/lesson-ratings`, `/api/ratings` and any later address that anyone can write to: messages in a minute from each internet connection and from each kind of browser on it, their length, and rows written by all of them in a day. A child who finishes a lesson and its exam writes about 13 rows, so the day's 75,000 are enough for about 5,500 children. (Done, in `src/api/worker.ts` and `src/api/limits.ts`.) The first uses Cloudflare's binding, because `/what-we-count/` promises that we keep no internet addresses. It is approximate and a script can use many connections, so the daily total is what protects the database. One connection can still use up that total in about half an hour, which stops counting until midnight UTC. We accept this, because a daily limit for each connection would mean storing something about its address. A refused message still uses one of the day's Worker requests, which only a rule in Cloudflare's dashboard can prevent: see "Lesson and exam numbers" in `docs/MAINTAINING.md`.
 - Store the session secret and the Resend key as Worker secrets.
 
 ## Privacy
@@ -138,11 +139,11 @@ Also add these controls:
 `src/pages/what-we-count.astro` promises no cookies for learners, no stored IP addresses, no list of the times of tries, and no record of one child's answers together. `/api/exam` receives a whole try, so never store or log its body.
 
 - Set cookies only in the teacher area.
-- Keep Workers Logs and Traces off. A log entry for each count makes a list of those times, with the visitor's IP address in its headers. One route cannot be excluded. The dashboard still shows the number of requests and errors. Before Phase 3 turns on logs for the teacher routes, find a way to leave `/api/count` and `/api/exam` out, for example a second Worker.
+- Keep Workers Logs and Traces off. A log entry for each count makes a list of those times, with the visitor's IP address in its headers. One route cannot be excluded. The dashboard still shows the number of requests and errors. Before Phase 3 turns on logs for the teacher routes, find a way to leave `/api/count`, `/api/exam`, `/api/lesson-ratings` and `/api/ratings` out, for example a second Worker.
 - D1 can restore the database to any minute of the last 7 days, or 30 on the paid plan. It holds totals only, and the "What we count" page says that older copies exist.
 - Never log names, email addresses, codes or draft text.
 - Leave Cloudflare Web Analytics off.
-- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host.
+- Replace the paragraph about Google's Firebase service on that page. Name Cloudflare as the host. (Done.)
 
 ### What the privacy notice promises
 
@@ -198,7 +199,7 @@ Exit test: a finished exam adds 1 to one total. The logs show no record of it.
 2. Build the remaining routes with their permission checks.
 3. Add `src/teachers/backend/cloudflare.ts` and select it in `index.ts`. Keep the demo backend. (Done. `firebase.ts` is deleted, because the site already blocked it.)
 4. Keep the forms in `Account.tsx`, without the passwords. (Done.)
-5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime.
+5. Rewrite `tests/rules/firestore.test.ts` as API tests that run in the Workers runtime. (Done, in `tests/site/`. The numbers page needs its own test when its route is built.)
 6. Rewrite `scripts/admin.mjs`. Keep `drafts`, `collect` and `return`. (Done. `return` now needs a note, and `read` is new.) The commands to create an approver and to make a login link are in `scripts/accounts.mjs`. (Done.)
 
 Exit test: every rule in the old test file has a passing API test.
@@ -215,14 +216,14 @@ If there is no live Firebase project, skip steps 1 to 3.
 6. Connect the GitHub repository to Workers Builds. Run the tests before each deployment.
 7. Give branch previews their own D1 database, so that tests never change live data.
 
-To undo the switch, point the domain back to Firebase. Changes made in D1 after the switch do not copy back. Keep Firebase unchanged for 30 days.
+If the new site fails, `npm run undo` brings back the version of the Worker before it. Only if a Firebase project was live, you can point the domain back to it instead. Changes made in D1 after the switch do not copy back. Keep that project unchanged for 30 days.
 
 ### Phase 5: remove Firebase
 
-1. Delete `firebase.json` and `firestore.rules`.
-2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`.
-3. Update `README.md`, `.env.example` and the privacy page.
-4. Delete the service account key, then the Firebase project.
+1. Delete `firebase.json` and `firestore.rules`. (Done.)
+2. Remove `firebase`, `firebase-tools` and `@firebase/rules-unit-testing`. (Done.)
+3. Update `README.md`, `.env.example` and the privacy page. (Done.)
+4. If there ever was a Firebase project, delete its service account key, then the project. This repository does not show one.
 
 ### Phase 6: email invitations
 
@@ -250,7 +251,7 @@ The owner holds the Cloudflare account and the domain. The owner can invite a de
 3. Point the domain to the Worker.
 4. Test a lesson, an exam, a login and an approval on the real domain.
 
-If the new site fails, point the domain back to Firebase. Changes made in D1 after the switch do not copy back.
+If the new site fails, undo it as at the end of Phase 4.
 
 ### After the switch
 

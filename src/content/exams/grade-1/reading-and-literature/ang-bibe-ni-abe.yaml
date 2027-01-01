@@ -1,0 +1,164 @@
+plan: ang-bibe-ni-abe
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsamahin ang mga tunog"
+    questions:
+      - ask: "Pagsamahin ang mga tunog: /i/ /b/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["iba", "aba", "isa"]
+        answer: "iba"
+        why: "i-ba ... iba."
+      - ask: "Pagsamahin ang mga tunog: /b/ /a/ /s/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["baso", "maso", "basa"]
+        answer: "baso"
+        why: "ba-so ... baso."
+      - ask: "Pagsamahin ang mga tunog: /m/ /e/ /s/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["masa", "mesa", "misa"]
+        answer: "mesa"
+        why: "me-sa ... mesa."
+      - ask: "Pagsamahin ang mga tunog: /b/ /i/ /b/ /e/. Ano ang salita?"
+        level: easy
+        choices: ["Abe", "Bibo", "bibe"]
+        answer: "bibe"
+        why: "bi-be ... bibe."
+      - ask: "Pagsamahin ang mga tunog: /s/ /a/ /b/ /i/. Ano ang salita?"
+        level: easy
+        choices: ["saba", "basa", "sabi"]
+        answer: "sabi"
+        why: "sa-bi ... sabi."
+      - ask: "Pagsamahin ang mga tunog: /b/ /a/ /b/ /a/ /e/. Ano ang salita?"
+        level: hard
+        choices: ["bibe", "babae", "aba"]
+        answer: "babae"
+        why: "ba-ba-e ... babae."
+      - ask: "Pagsamahin ang mga tunog: /m/ /a/ /b/ /i/ /s/ /a/. Ano ang salita?"
+        level: hard
+        choices: ["mabisa", "bisa", "masa"]
+        answer: "mabisa"
+        why: "ma-bi-sa ... mabisa. Nakagagaling ang mabisang gamot."
+      - ask: "Ang salita ay **masa**. Palitan ng /b/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["sama", "basa", "mesa"]
+        answer: "basa"
+        why: "/b/ /a/ /s/ /a/ ... basa."
+      - ask: "Ang salita ay **misa**. Palitan ng /e/ ang tunog na /i/. Ano ang bagong salita?"
+        level: hard
+        choices: ["bisa", "masa", "mesa"]
+        answer: "mesa"
+        why: "/m/ /e/ /s/ /a/ ... mesa."
+      - ask: "Ang salita ay **saba**. Palitan ng /i/ ang huling tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["iba", "sabi", "basa"]
+        answer: "sabi"
+        why: "/s/ /a/ /b/ /i/ ... sabi."
+  - name: "Basahin ang pangungusap"
+    questions:
+      - ask: "Alin ang may salitang **bibe**?"
+        level: easy
+        choices: ["Si Abe.", "\"Bibo? Bibo?\"", "Bibe si Bibo."]
+        answer: "Bibe si Bibo."
+        why: "Hanapin ang bi-be."
+      - ask: "Aling pangungusap ang nagsasabing naulanan si Abe?"
+        level: easy
+        choices: ["Basa si Abe.", "Sama si Abe.", "Si Abe."]
+        answer: "Basa si Abe."
+        why: "Kapag naulanan, basa."
+      - ask: "Aling pangalan ang **Abe**?"
+        level: easy
+        choices: ["Abe", "Aba", "Ama"]
+        answer: "Abe"
+        why: "A-be ... Abe. Tingnan ang lahat ng letra."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"Mama si ___!\" Siya ang bibe."
+        level: easy
+        choices: ["Bibo", "Abe", "Sami"]
+        answer: "Bibo"
+        why: "Bibo ang pangalan ng bibe."
+      - ask: "Ilang salita ang nasa pangungusap? \"Bibe si Bibo.\""
+        level: easy
+        choices: ["4", "2", "3"]
+        answer: "3"
+        why: "Bibe ... si ... Bibo. Tatlong salita."
+      - ask: "Basahin: \"Aba! Basa si Ama!\" Sino ang basa?"
+        level: hard
+        choices: ["si Abe", "si Bibo", "si Ama"]
+        answer: "si Ama"
+        why: "Sabi sa pangungusap: basa si Ama."
+      - ask: "Basahin: \"Sa mesa si Bibo.\" Nasaan si Bibo?"
+        level: hard
+        choices: ["sa bao", "sa mesa", "sa baso"]
+        answer: "sa mesa"
+        why: "Sabi sa pangungusap: sa mesa."
+      - ask: "Basahin: \"Iba si Abe. Iba si Bibo.\" Ano ang sinasabi nito?"
+        level: hard
+        choices: ["Magkapareho sila.", "Magkaiba sila.", "Basa sila."]
+        answer: "Magkaiba sila."
+        why: "Ang iba ay hindi pareho."
+      - ask: "Basahin: \"Sasama si Bibo. Basa si Abe.\" Sino ang sasama?"
+        level: hard
+        choices: ["si Bibo", "si Abe", "si Sami"]
+        answer: "si Bibo"
+        why: "Sabi sa pangungusap: sasama si Bibo."
+      - ask: "Aling salita ang bubuo sa pangungusap? \"May tubig sa ___.\""
+        level: hard
+        choices: ["basa", "baso", "Abe"]
+        answer: "baso"
+        why: "Ang baso ay lalagyan ng tubig."
+  - name: "Ang munting aklat"
+    questions:
+      - ask: "Ano si Bibo?"
+        level: easy
+        choices: ["bibe", "aso", "pusa"]
+        answer: "bibe"
+        why: "Sabi sa aklat: \"Bibe si Bibo.\""
+      - ask: "Sino ang may bibe?"
+        level: easy
+        choices: ["si Miso", "si Omi", "si Abe"]
+        answer: "si Abe"
+        why: "Si Abe ang kasama ni Bibo sa aklat."
+      - ask: "Sino ang basa sa ulan?"
+        level: easy
+        choices: ["si Bibo lang", "si Abe at si Bibo", "si Abe lang"]
+        answer: "si Abe at si Bibo"
+        why: "Sabi sa aklat: \"Basa si Abe. Basa si Bibo!\""
+      - ask: "Ano ang sinabi ni Abe nang makita niya si Bibo?"
+        level: easy
+        choices: ["\"Mesa! Mesa!\"", "\"Oso! Oso!\"", "\"Aba! Si Bibo!\""]
+        answer: "\"Aba! Si Bibo!\""
+        why: "Nagulat siya, kaya \"Aba!\""
+      - ask: "Sino ang mama sa aklat?"
+        level: easy
+        choices: ["si Omi", "si Abe", "si Bibo"]
+        answer: "si Bibo"
+        why: "Sabi sa aklat: \"Mama si Bibo!\""
+      - ask: "Bakit sinabi ni Abe, \"Bibo? Bibo?\""
+        level: hard
+        choices: ["Hinahanap niya si Bibo", "Pagod na siya", "Gutom na siya"]
+        answer: "Hinahanap niya si Bibo"
+        why: "Hindi niya makita si Bibo, kaya tinawag niya ito."
+      - ask: "Ano ang ibig sabihin ng \"Mama si Bibo!\""
+        level: hard
+        choices: ["Malaki na si Abe", "May mga inakay na si Bibo", "Nawala si Bibo"]
+        answer: "May mga inakay na si Bibo"
+        why: "Nakita ni Abe ang maliliit na bibe."
+      - ask: "Ano ang nangyari **bago** nakita ni Abe ang mga inakay?"
+        level: hard
+        choices: ["Hinanap niya si Bibo", "Sumama ang mga inakay kay Miso", "Natulog siya"]
+        answer: "Hinanap niya si Bibo"
+        why: "Tinawag niya muna si Bibo, saka niya nakita."
+      - ask: "Ano ang naramdaman ni Abe nang hindi niya makita si Bibo?"
+        level: hard
+        choices: ["galit", "inaantok", "malungkot"]
+        answer: "malungkot"
+        why: "Malungkot ang mukha niya sa larawan."
+      - ask: "Ano kaya ang mangyayari pagkatapos ng huling pahina?"
+        level: hard
+        choices: ["Iiwan ni Abe ang mga inakay", "Uuwi sila nang magkakasama", "Magiging aso si Bibo"]
+        answer: "Uuwi sila nang magkakasama"
+        why: "Sabi ni Abe, \"Sama, Bibo!\" May bahay rin sa larawan."

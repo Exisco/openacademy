@@ -7,10 +7,11 @@ import { getMigrations } from 'better-auth/db/migration';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPlatformProxy, unstable_startWorker } from 'wrangler';
 import { createAuth } from '../../src/api/auth';
-import { isTooMany, sourceOf } from '../../src/api/limits';
+import { formRowsADay, isTooMany, sourceOf, startWait } from '../../src/api/limits';
 import { teacherArea } from '../../src/api/teachers';
 import worker, { type Env } from '../../src/api/worker';
 import { emptyParts } from '../../src/lessons/format';
+import { connectToCloudflare } from '../../src/teachers/backend/cloudflare';
 import type { ApprovalLists, SavedDraft } from '../../src/teachers/backend/types';
 
 // A slow computer can need more than Vitest's usual 5 seconds. A test that is cut off keeps writing, which locks the database for the next ones.
@@ -56,7 +57,7 @@ beforeEach(async () => {
  * Asks for login links with the same code and database, but run here, so the emails can be caught instead of sent.
  * Returns the answer and what would have reached Resend.
  */
-async function ask(...emails: unknown[]) {
+async function askFrom(address: string, ...emails: unknown[]) {
   const sent: { url: string; headers: Record<string, string>; body: { from: string; to: string[]; subject: string; text: string } }[] = [];
   const later: Promise<unknown>[] = [];
   vi.stubGlobal('fetch', async (url: string, { headers, body }: { headers: Record<string, string>; body: string }) => {
@@ -66,7 +67,7 @@ async function ask(...emails: unknown[]) {
   const env = { ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: 'Mulat <hello@example.org>' } as Env;
   const answers = [];
   for (const email of emails) {
-    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org' }, body: JSON.stringify({ email }) });
+    const request = new Request('https://example.org/api/teachers/login-links', { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify({ email }) });
     const answer = await teacherArea(request, env, (work) => void later.push(work));
     answers.push([answer.status, await answer.text()]);
     await Promise.all(later);
@@ -74,6 +75,9 @@ async function ask(...emails: unknown[]) {
   vi.unstubAllGlobals();
   return { answers, sent, tokens: sent.map(({ body }) => /#enter-(\w+)/.exec(body.text)![1]) };
 }
+const ask = (...emails: unknown[]) => askFrom('203.0.113.50', ...emails);
+/** The wait between two links is tested by itself. */
+const endWaits = () => sql('UPDATE tries SET ends_at = 0');
 afterEach(() => vi.unstubAllGlobals());
 
 /** A browser: it keeps the cookie it was given. */
@@ -95,8 +99,7 @@ function visitor() {
 }
 async function loggedIn(uid: string) {
   const browser = visitor();
-  // The wait between two links is tested by itself.
-  await sql('DELETE FROM verification');
+  await endWaits();
   const { tokens } = await ask(`${uid}@example.com`);
   expect(await browser.post('login', { token: tokens[0] })).toBe(204);
   return browser;
@@ -121,8 +124,18 @@ describe('asking for a login link', () => {
 
   it('sends one link a minute at most', async () => {
     expect((await ask('ana@example.com', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com', 'cora@example.com']);
-    await sql('UPDATE verification SET createdAt = ?', new Date(Date.now() - 61_000).toISOString());
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
+    expect(await startWait(env, 'link', 'ana@example.com', 60, Date.now() + 50_000)).toBe(false);
+    expect(await startWait(env, 'link', 'ana@example.com', 60, Date.now() + 61_000)).toBe(true);
+    await endWaits();
     expect((await ask('ana@example.com')).sent).toHaveLength(1);
+  });
+
+  it('sends one link to many who ask at the same moment', async () => {
+    const env = { ...database.env, BETTER_AUTH_SECRET: secret } as Env;
+    const started = await Promise.all(Array.from({ length: 8 }, () => startWait(env, 'link', 'ana@example.com', 60)));
+    expect(started.filter(Boolean)).toHaveLength(1);
+    expect((await ask('ana@example.com')).sent).toEqual([]);
   });
 
   it('answers the same if the email cannot be sent, and logs no address', async () => {
@@ -358,7 +371,10 @@ describe('floods', () => {
   const env = () => ({ ...database.env, BETTER_AUTH_SECRET: secret, RESEND_API_KEY: 'test-key', EMAIL_FROM: '' }) as Env;
   const from = async (address: string, path: string, body: unknown = {}) => {
     const request = new Request(`https://example.org/api/teachers/${path}`, { method: 'POST', headers: { Origin: 'https://example.org', 'CF-Connecting-IP': address }, body: JSON.stringify(body) });
-    return (await teacherArea(request, env(), () => {})).status;
+    const later: Promise<unknown>[] = [];
+    const { status } = await teacherArea(request, env(), (work) => void later.push(work));
+    await Promise.all(later);
+    return status;
   };
 
   it.each([['requests', 30], ['join', 60], ['login-links', 60], ['login', 60]])('of %s from one connection stop at %i an hour, while others go on', async (path, most) => {
@@ -378,18 +394,81 @@ describe('floods', () => {
     expect(await isTooMany(env(), 'test', 'ana', 5, 1, hour + 3_600_000)).toBe(false);
   });
 
-  it('of links to one person stop at 10 a day, and look the same from outside', async () => {
-    const answers = [];
-    let sent = 0;
-    for (let i = 0; i < 12; i++) {
-      await sql('DELETE FROM verification');
-      const asked = await ask('ana@example.com');
-      answers.push(...asked.answers);
-      sent += asked.sent.length;
+  it('of links stop at a daily limit that a stranger on one connection cannot use up for a teacher', async () => {
+    const answers: unknown[] = [];
+    const many = async (address: string, times: number, email = 'ana@example.com') => {
+      let sent = 0;
+      for (let i = 0; i < times; i++) {
+        await endWaits();
+        const asked = await askFrom(address, email);
+        answers.push(...asked.answers);
+        sent += asked.sent.length;
+      }
+      return sent;
+    };
+    expect(await many('203.0.113.1', 12)).toBe(10);
+    // Someone past their limit doesn't start the wait again, so Ana can ask at once.
+    expect((await askFrom('203.0.113.2', 'ana@example.com')).sent).toHaveLength(1);
+    expect(await many('203.0.113.2', 11)).toBe(9);
+    expect(await many('203.0.113.3', 12)).toBe(10);
+    expect(await many('203.0.113.4', 2)).toBe(0);
+    expect((await askFrom('203.0.113.4', 'cora@example.com')).sent).toHaveLength(1);
+    // From outside, all of it looks the same.
+    expect(answers).toEqual(Array(answers.length).fill([204, '']));
+
+    // With the forms' rows for the day used up too, asking from new connections writes nothing, whether Ana's links are used up or Cora must wait.
+    await endWaits();
+    const today = Math.floor(Date.now() / 86_400_000);
+    await sql('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay, (today + 1) * 86_400_000);
+    expect((await askFrom('203.0.113.5', 'cora@example.com')).sent).toHaveLength(1);
+    const before = await sql('SELECT * FROM tries ORDER BY key');
+    for (const address of ['203.0.113.6', '203.0.113.7']) expect((await askFrom(address, 'ana@example.com', 'cora@example.com')).sent).toEqual([]);
+    expect(await sql('SELECT * FROM tries ORDER BY key')).toEqual(before);
+  });
+
+  it('of links for some people do not stop links for others on the same connection', async () => {
+    await addPerson('flor', 'teacher');
+    for (const uid of ['ana', 'dan', 'ian', 'flor']) {
+      for (let i = 0; i < 10; i++) {
+        await endWaits();
+        expect((await askFrom('203.0.113.1', `${uid}@example.com`)).sent).toHaveLength(1);
+      }
     }
-    expect(sent).toBe(10);
-    expect(answers).toEqual(Array(12).fill([204, '']));
-    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+    expect((await askFrom('203.0.113.1', 'cora@example.com')).sent).toHaveLength(1);
+  });
+
+  it('of links from one connection stop at 80 a day, before they use up our emails', async () => {
+    for (let i = 0; i < 79; i++) await isTooMany(env(), 'links from here', '203.0.113.1', 80, 24);
+    expect((await askFrom('203.0.113.1', 'ana@example.com', 'cora@example.com')).sent.map(({ body }) => body.to[0])).toEqual(['ana@example.com']);
+    expect((await askFrom('203.0.113.2', 'cora@example.com')).sent).toHaveLength(1);
+  });
+
+  it('of links from one connection do not show whether someone else has an account', async () => {
+    for (const other of ['cora@example.com', 'nobody@example.com']) {
+      await sql('DELETE FROM tries');
+      for (let i = 0; i < 78; i++) await isTooMany(env(), 'links from here', '203.0.113.1', 80, 24);
+      // Asked twice within the minute, it counts once, with or without an account.
+      await askFrom('203.0.113.1', other, other);
+      expect((await askFrom('203.0.113.1', 'ana@example.com')).sent, other).toHaveLength(1);
+      await endWaits();
+      expect((await askFrom('203.0.113.1', 'ana@example.com')).sent, other).toHaveLength(0);
+    }
+  });
+
+  it('of links for one unknown email set rows aside only once a minute', async () => {
+    await askFrom('203.0.113.1', ...Array(3).fill('eva@example.com'));
+    // 2 for each try of the form, and 5 for the one that started the wait.
+    expect(await sql("SELECT n FROM tries WHERE key LIKE 'forms %'")).toEqual([{ n: 11 }]);
+  });
+
+  it('of links asked for before someone joins do not use up their links', async () => {
+    for (let i = 0; i < 10; i++) {
+      await endWaits();
+      expect((await askFrom('203.0.113.1', 'flor@example.com')).sent).toEqual([]);
+    }
+    await addPerson('flor', 'teacher');
+    await endWaits();
+    expect((await askFrom('203.0.113.1', 'flor@example.com')).sent).toHaveLength(1);
   });
 
   it('of requests from many connections stop at 200 a day', async () => {
@@ -404,16 +483,45 @@ describe('floods', () => {
     await ask('ana@example.com');
     const rows = await sql('SELECT * FROM tries');
     expect(rows.length).toBeGreaterThan(1);
-    for (const { key } of rows) expect(key).toMatch(/^[0-9a-f]{64}$/);
+    // The day's total for everyone together is the only key that can be read.
+    for (const { key } of rows) expect(key).toMatch(/^([0-9a-f]{64}|forms \d+)$/);
+  });
+
+  it('from many connections neither use up the database for the day nor keep teachers out', async () => {
+    const { tokens: [token] } = await ask('ana@example.com');
+    await invite('GOODCODE22', flor.email);
+    const today = Math.floor(Date.now() / 86_400_000);
+    await sql('INSERT OR REPLACE INTO tries (key, n, ends_at) VALUES (?, ?, ?)', `forms ${today}`, formRowsADay - 2, (today + 1) * 86_400_000);
+    expect(await from('203.0.113.1', 'login')).toBe(400);
+    const before = await sql('SELECT * FROM tries ORDER BY key');
+    const links = await count('verification');
+    for (const path of ['login', 'join', 'login-links', 'requests']) expect(await from('203.0.113.2', path), path).toBe(400);
+    expect(await from('203.0.113.2', 'login', { token: 'made-up' })).toBe(410);
+    expect(await from('203.0.113.2', 'join', { ...details, code: 'NOSUCHCODE' })).toBe(410);
+    expect(await from('203.0.113.2', 'login-links', { email: 'eva@example.com' })).toBe(204);
+    expect(await sql('SELECT * FROM tries ORDER BY key')).toEqual(before);
+    expect(await count('verification')).toBe(links);
+
+    expect(await from('203.0.113.2', 'login', { token })).toBe(204);
+    expect(await from('203.0.113.2', 'join', { ...details, code: 'GOODCODE22' })).toBe(204);
+    expect((await ask('cora@example.com')).sent).toHaveLength(1);
+    expect(await from('203.0.113.2', 'requests', flor)).toBe(204);
+  });
+
+  it('of text are not read', async () => {
+    expect(await from('203.0.113.7', 'login', { token: 'x'.repeat(5000) })).toBe(413);
+    expect(await from('203.0.113.7', 'drafts', { parts: 'x'.repeat(500_000) })).toBe(413);
+    expect(await from('203.0.113.7', 'drafts', { parts: 'x'.repeat(5000) })).toBe(401);
   });
 
   it('see one home as one connection', () => {
     const source = (address: string) => sourceOf(new Request('https://example.org', { headers: { 'CF-Connecting-IP': address } }));
     expect(source('203.0.113.7')).toBe('203.0.113.7');
-    for (const same of ['2001:db8:0:12::1', '2001:DB8::12:a:b:c:d', '2001:0db8:0000:0012:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
-    expect(source('2001:db8:0:13::1')).toBe('2001:db8:0:13');
-    expect(source('2001:db8::1')).toBe('2001:db8:0:0');
-    expect(source('::1')).toBe('0:0:0:0');
+    for (const same of ['2001:db8:0:1200::1', '2001:DB8::1201:a:b:c:d', '2001:0db8:0000:12ff:ffff:1:2:3']) expect(source(same), same).toBe('2001:db8:0:12');
+    expect(source('2001:db8:0:1300::1')).toBe('2001:db8:0:13');
+    expect(source('2001:db8:0:0123::1')).toBe('2001:db8:0:1');
+    for (const same of ['2001:db8::1', '2001:db8:0:12::1', '2001:db8:0:0012::1']) expect(source(same), same).toBe('2001:db8:0:');
+    expect(source('::1')).toBe('0:0:0:');
   });
 });
 
@@ -608,7 +716,7 @@ it('closing an account deletes everything about that person, and nothing else', 
     await invite(`${uid}UNUSED`, `${uid}@example.com`);
     await invite(`${uid}USED`, `${uid}@example.com`);
     await sql('UPDATE invites SET used_by = ?, used_at = 0 WHERE code = ?', uid, `${uid}USED`);
-    await sql("DELETE FROM verification WHERE json_extract(value, '$.email') = ?", `${uid}@example.com`);
+    await endWaits();
     await ask(`${uid}@example.com`);
   }
   // Every table, so one that is added later can't be forgotten.
@@ -684,6 +792,12 @@ describe('npm run admin', () => {
     expect(existsSync(join(folder, `src/content/exams/${place}.yaml`))).toBe(true);
     expect(() => run('collect', 'make-ten', 'maria', 'ana@example.com')).toThrow(/already exists/);
   });
+});
+
+it('the teacher screens take any good answer with nothing in it as done', async () => {
+  vi.stubGlobal('fetch', async (path: string) => (path.endsWith('/session') ? Response.json({ state: 'signed-out' }) : new Response(null, { status: 201 })));
+  const backend = await connectToCloudflare();
+  expect(await backend!.askForLink('ana@example.com')).toBeUndefined();
 });
 
 it('the tables have everything this version of Better Auth needs', async () => {

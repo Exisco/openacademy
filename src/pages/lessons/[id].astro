@@ -1,6 +1,7 @@
 ---
 import '../../styles/book.css';
 import Base from '../../layouts/Base.astro';
+import AskToRate from '../../components/AskToRate.astro';
 import Icon from '../../components/Icon.astro';
 import DraftedByAi from '../../components/DraftedByAi.astro';
 import CreditRows from '../../components/CreditRows.astro';
@@ -99,6 +100,7 @@ const forSearch = [
       </section>
       <p id="listen-note" class="no-print mt-6 max-w-[50ch] text-ui text-ink-3" role="status" data-none={ui.noVoice} data-install={ui.install} data-failed={ui.failed} hidden></p>
       <section class="lesson-adult"><h2>{headings.adultNote}</h2><div class="lesson-text" set:html={html('adultNote')} /></section>
+      <AskToRate large={level.reading === 'early'} />
       </div>
       <div class="lesson-move no-print">
         <button type="button" id="step-back" aria-keyshortcuts="ArrowLeft" class="btn btn-ghost"><Icon name="arrow-left" /><span>{ui.back}</span></button>

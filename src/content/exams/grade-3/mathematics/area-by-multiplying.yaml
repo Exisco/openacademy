@@ -1,0 +1,180 @@
+plan: area-by-multiplying
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Find the pattern"
+    questions:
+      - ask: "A mat has 2 rows with 9 tiles in each row. Which number sentence gives the area?"
+        level: easy
+        choices: ["9 − 2 = 7", "2 × 9 = 18", "2 + 9 = 11"]
+        answer: "2 × 9 = 18"
+        why: "There are 2 equal rows of 9, so multiply."
+      - ask: |
+          ```picture
+          tiles 3 6
+          ```
+           Which number sentence gives the area?
+        level: easy
+        choices: ["3 × 6 = 18", "6 − 3 = 3", "3 + 6 = 9"]
+        answer: "3 × 6 = 18"
+        why: "There are 3 rows with 6 tiles in each row."
+      - ask: |
+          ```picture
+          tiles 5 4
+          ```
+           How many rows are there?
+        level: easy
+        choices: ["4", "5", "20"]
+        answer: "5"
+        why: "Count the rows from top to bottom."
+      - ask: |
+          ```picture
+          tiles 2 7
+          ```
+           What is the length of one row?
+        level: easy
+        choices: ["2 tiles", "14 tiles", "7 tiles"]
+        answer: "7 tiles"
+        why: "Count the tiles in one row."
+      - ask: |
+          ```picture
+          tiles 5 5
+          ```
+           Which number sentence gives the area?
+        level: easy
+        choices: ["5 − 5 = 0", "5 + 5 = 10", "5 × 5 = 25"]
+        answer: "5 × 5 = 25"
+        why: "There are 5 rows with 5 tiles in each row."
+      - ask: "Rosa makes a table. Width 3, length 7, area 21. Width 3, length 8, area 24. What is the area for width 3 and length 9?"
+        level: hard
+        choices: ["27", "25", "12"]
+        answer: "27"
+        why: "Multiply the width by the length: 3 × 9 = 27."
+      - ask: "Karlo makes a table of squares. Side 2, area 4. Side 3, area 9. Which side gives an area of 49?"
+        level: hard
+        choices: ["7", "9", "12"]
+        answer: "7"
+        why: "7 × 7 = 49."
+      - ask: "Each mat has 4 rows. Mat A has 5 tiles in each row. Mat B has 6 tiles in each row. How many **more** tiles does Mat B have?"
+        level: hard
+        choices: ["6", "4", "1"]
+        answer: "4"
+        why: "Each of the 4 rows gets one more tile. 24 − 20 = 4."
+      - ask: "Ella adds one more row to a mat with 3 rows of 8. What is the new area?"
+        level: hard
+        choices: ["25 square tiles", "24 square tiles", "32 square tiles"]
+        answer: "32 square tiles"
+        why: "Now there are 4 rows of 8. 4 × 8 = 32."
+      - ask: "Which row of a table does **not** follow the rule for area?"
+        level: hard
+        choices: ["width 4, length 7, area 11", "width 2, length 9, area 18", "width 5, length 6, area 30"]
+        answer: "width 4, length 7, area 11"
+        why: "4 × 7 = 28. The number 11 comes from adding."
+  - name: "Choose the right rule"
+    questions:
+      - ask: "What is the rule for the area of a rectangle?"
+        level: easy
+        choices: ["length + width", "length × width", "length − width"]
+        answer: "length × width"
+        why: "The length tells the tiles in a row, and the width tells the rows."
+      - ask: "What is the rule for the area of a square?"
+        level: easy
+        choices: ["side − side", "side + side", "side × side"]
+        answer: "side × side"
+        why: "In a square, the length and the width are the same."
+      - ask: "A rectangle is 8 tiles long and 2 tiles wide. What do we do to find the area?"
+        level: easy
+        choices: ["Multiply 8 and 2", "Take 2 away from 8", "Add 8 and 2"]
+        answer: "Multiply 8 and 2"
+        why: "Area = length × width."
+      - ask: "A square has sides 9 tiles long. Which rule gives its area?"
+        level: easy
+        choices: ["side + side", "length + width", "side × side"]
+        answer: "side × side"
+        why: "The shape is a square, so use side × side."
+      - ask: "In the rule length × width, what does the length tell you?"
+        level: easy
+        choices: ["how many tiles are in one row", "how many tiles there are in all", "how thick the tiles are"]
+        answer: "how many tiles are in one row"
+        why: "The length is the number of tiles in one row."
+      - ask: "Why does length × width give the area?"
+        level: hard
+        choices: ["It counts only the first row", "It counts equal rows of tiles", "It counts the tiles around the edge"]
+        answer: "It counts equal rows of tiles"
+        why: "Every row has the same number of tiles, so we can multiply."
+      - ask: "Mark says, \"I can use length × width for a square too.\" Is he right?"
+        level: hard
+        choices: ["No, because the answer is too big", "No, because a square has no length", "Yes, because the length and the width of a square are the same"]
+        answer: "Yes, because the length and the width of a square are the same"
+        why: "For a square with sides of 4 tiles, both rules say 4 × 4."
+      - ask: "Tess turns a mat that was 9 tiles long and 4 tiles wide. Now it has 9 rows of 4. What happens to the area?"
+        level: hard
+        choices: ["It gets bigger", "It stays the same", "It gets smaller"]
+        answer: "It stays the same"
+        why: "9 × 4 and 4 × 9 are both 36."
+      - ask: "A mat is 6 tiles long and 3 tiles wide. Leo writes 6 + 3 = 9. What should he do?"
+        level: hard
+        choices: ["Add again, because a mat has four sides", "Multiply, because there are 3 rows of 6", "Take away, because 6 is more than 3"]
+        answer: "Multiply, because there are 3 rows of 6"
+        why: "6 × 3 = 18. The area is 18 square tiles."
+      - ask: "Which question can you answer with length × width?"
+        level: hard
+        choices: ["How heavy are the tiles?", "How many tiles go around the edge of the floor?", "How many tiles cover the floor?"]
+        answer: "How many tiles cover the floor?"
+        why: "Length × width gives the area, the space that is covered."
+  - name: "Use the rule"
+    questions:
+      - ask: "A rectangle is 6 tiles long and 4 tiles wide. What is its area?"
+        level: easy
+        choices: ["24 square tiles", "10 square tiles", "20 square tiles"]
+        answer: "24 square tiles"
+        why: "6 × 4 = 24."
+      - ask: "A rectangle is 9 tiles long and 3 tiles wide. What is its area?"
+        level: easy
+        choices: ["12 square tiles", "24 square tiles", "27 square tiles"]
+        answer: "27 square tiles"
+        why: "9 × 3 = 27."
+      - ask: "A square has sides 4 tiles long. What is its area?"
+        level: easy
+        choices: ["16 square tiles", "8 square tiles", "12 square tiles"]
+        answer: "16 square tiles"
+        why: "4 × 4 = 16."
+      - ask: "A square has sides 10 tiles long. What is its area?"
+        level: easy
+        choices: ["20 square tiles", "100 square tiles", "40 square tiles"]
+        answer: "100 square tiles"
+        why: "10 × 10 = 100."
+      - ask: "A rectangle is 7 tiles long and 5 tiles wide. What is its area?"
+        level: easy
+        choices: ["30 square tiles", "35 square tiles", "12 square tiles"]
+        answer: "35 square tiles"
+        why: "7 × 5 = 35."
+      - ask: "Mat A is 8 tiles long and 4 tiles wide. Mat B is a square with sides 6 tiles long. Which mat has the bigger area?"
+        level: hard
+        choices: ["They are the same", "Mat B", "Mat A"]
+        answer: "Mat B"
+        why: "Mat A: 8 × 4 = 32. Mat B: 6 × 6 = 36."
+      - ask: "Mat A is 9 tiles long and 4 tiles wide. Mat B is a square with sides 6 tiles long. Which mat has the bigger area?"
+        level: hard
+        choices: ["They are the same", "Mat B", "Mat A"]
+        answer: "They are the same"
+        why: "Mat A: 9 × 4 = 36. Mat B: 6 × 6 = 36."
+      - ask: "A rectangle is 8 tiles long. Its area is 40 square tiles. How wide is it?"
+        level: hard
+        choices: ["32 tiles", "6 tiles", "5 tiles"]
+        answer: "5 tiles"
+        why: "Think: 8 times what number is 40? 8 × 5 = 40."
+      - ask: "Kuya Ben joins two mats. Each mat is 7 tiles long and 3 tiles wide. What is the area of the two mats together?"
+        level: hard
+        choices: ["21 square tiles", "20 square tiles", "42 square tiles"]
+        answer: "42 square tiles"
+        why: "One mat: 7 × 3 = 21. Two mats: 21 + 21 = 42."
+      - ask: "A floor is 9 tiles long and 7 tiles wide. A box covers 3 of the tiles. How many tiles can you still see?"
+        level: hard
+        choices: ["60", "63", "13"]
+        answer: "60"
+        why: "9 × 7 = 63, and 63 − 3 = 60."

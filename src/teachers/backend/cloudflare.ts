@@ -13,7 +13,10 @@ async function call<T = void>(method: 'GET' | 'POST', path: string, body?: objec
   } catch {
     throw new FriendlyError(offline);
   }
-  if (response.ok) return (response.status === 204 ? undefined : await response.json()) as T;
+  if (response.ok) {
+    const answer = await response.text();
+    return (answer ? JSON.parse(answer) : undefined) as T;
+  }
   const known: Record<number, string> = { 401: 'You are logged out. Log in and try again.', 403: "Your account doesn't have access to do that.", 429: 'Too many tries from your internet connection, which you may share with others. Try again in an hour.', ...messages };
   throw known[response.status] ? new FriendlyError(known[response.status]) : new Error(`${method} ${path} answered ${response.status}`);
 }

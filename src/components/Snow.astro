@@ -1,0 +1,19 @@
+---
+/** Christmas snow on the wall of a scene, and the button on its floor that stops it. Outside the season nothing shows: see snow.ts. */
+import { speak } from '../config/language';
+
+const { say } = speak(Astro.url);
+const words = say({
+  en: { stop: 'Stop the snow', start: 'Let it snow' },
+  fil: { stop: 'Ihinto ang niyebe', start: 'Magpaulan ng niyebe' },
+  ceb: { stop: 'Hunonga ang niyebe', start: 'Magpaulan og niyebe' },
+});
+---
+<button type="button" class="scene-button scene-button-dark snow-button no-print" data-stop={words.stop} data-start={words.start} hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3M3.2 10.4l4.1-1.1-1.1-4.1M20.8 13.6l-4.1 1.1 1.1 4.1M17.8 5.2l-1.1 4.1 4.1 1.1M6.2 18.8l1.1-4.1-4.1-1.1" /></svg>
+  <span></span>
+</button>
+<script>
+  import { startSnow } from './snow';
+  document.querySelectorAll<HTMLButtonElement>('.snow-button').forEach(startSnow);
+</script>

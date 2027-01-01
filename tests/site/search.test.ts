@@ -9,9 +9,9 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
   const home = join('dist', language === 'en' ? '' : language);
   const items = JSON.parse(readFileSync(join(home, 'search.json'), 'utf8')) as Item[];
 
-  it('has every lesson and exam, at an address that opens', () => {
+  it('has every lesson, exam and game, at an address that opens', () => {
     const addresses = items.flatMap((i) => [i.path, ...(i.exam ? [i.exam] : [])]);
-    const published = ['lessons', 'exams'].flatMap((kind) =>
+    const published = ['lessons', 'exams', 'games'].flatMap((kind) =>
       readdirSync(join(home, kind), { withFileTypes: true }).filter((f) => f.isDirectory()).map((f) => `${kind}/${f.name}/`));
     expect(addresses.sort()).toEqual(published.sort());
     for (const address of addresses) expect(existsSync(join(home, address, 'index.html')), address).toBe(true);
@@ -27,12 +27,17 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
     }
   });
 
-  it('says the grade and subject of every result, and the term of all but our own topics', () => {
+  it('says the grade or ages, and the subject, of every result, and the term of all but our own topics', () => {
     for (const item of items) {
-      expect(item.gradeName).toBe(`Grade ${item.grade}`);
+      if (item.isGame) expect(item.gradeName).toMatch(/^(Ages|Edad) \d/);
+      else expect(item.gradeName).toBe(item.grade ? `Grade ${item.grade}` : 'Kinder');
       expect(item.subject).toBeTruthy();
     }
     expect(items.some((i) => i.termName)).toBe(true);
+  });
+
+  it('finds a game by "kinder" only if it is for that age', () => {
+    for (const { title, words, grades } of items.filter((i) => i.isGame)) expect(words[1].includes('kinder'), title).toBe(grades!.includes(0));
   });
 
   it.each(items.map((i) => [i.title, i.path]))('finds "%s" first by its title', (title, path) => {

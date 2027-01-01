@@ -1,0 +1,194 @@
+plan: una-at-huling-tunog
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Unang tunog"
+    questions:
+      - ask: |
+          ```picture
+          words house
+          ```
+
+          Ano ang **unang tunog**?
+        level: easy
+        choices: ["/y/", "/b/", "/a/"]
+        answer: "/b/"
+        why: "**B**-ahay. Ang unang tunog ay /b/."
+      - ask: |
+          ```picture
+          words star
+          ```
+
+          Ano ang **unang tunog**?
+        level: easy
+        choices: ["/b/", "/n/", "/t/"]
+        answer: "/b/"
+        why: "**B**-ituin. Ang unang tunog ay /b/."
+      - ask: "Ano ang unang tunog ng **sabaw**?"
+        level: easy
+        choices: ["/s/", "/w/", "/b/"]
+        answer: "/s/"
+        why: "**S**-abaw. Ang unang tunog ay /s/."
+      - ask: "Ano ang unang tunog ng **langgam**?"
+        level: easy
+        choices: ["/m/", "/l/", "/g/"]
+        answer: "/l/"
+        why: "**L**-anggam. Ang unang tunog ay /l/."
+      - ask: "Ano ang unang tunog ng **kahon**?"
+        level: easy
+        choices: ["/n/", "/h/", "/k/"]
+        answer: "/k/"
+        why: "**K**-ahon. Ang unang tunog ay /k/."
+      - ask: "Aling salita ang may unang tunog na kapareho ng sa **dahon**?"
+        level: hard
+        choices: ["nanay", "daliri", "bahay"]
+        answer: "daliri"
+        why: "Nagsisimula sa /d/ ang dahon at ang daliri."
+      - ask: "Aling salita ang may **naiibang** unang tunog?"
+        level: hard
+        choices: ["ulan", "gulay", "gatas"]
+        answer: "ulan"
+        why: "Nagsisimula sa /u/ ang ulan. Nagsisimula sa /g/ ang gatas at gulay."
+      - ask: "Aling salita ang nagsisimula sa **/ng/**?"
+        level: hard
+        choices: ["gabi", "nanay", "ngipin"]
+        answer: "ngipin"
+        why: "Ang ng sa ngipin ay iisang tunog."
+      - ask: "Aling dalawang salita ang may **parehong** unang tunog?"
+        level: hard
+        choices: ["pusa at pinto", "pusa at bola", "pinto at lapis"]
+        answer: "pusa at pinto"
+        why: "Nagsisimula sa /p/ ang pusa at pinto."
+      - ask: "Aling salita ang nagsisimula sa **/t/**?"
+        level: hard
+        choices: ["balat", "tubig", "dagat"]
+        answer: "tubig"
+        why: "May /t/ sa dulo ng dagat at balat. Sa tubig, nasa unahan ito."
+  - name: "Huling tunog"
+    questions:
+      - ask: |
+          ```picture
+          words egg
+          ```
+
+          Ano ang **huling tunog**?
+        level: easy
+        choices: ["/i/", "/l/", "/g/"]
+        answer: "/g/"
+        why: "Itlo-**g**. Ang huling tunog ay /g/."
+      - ask: |
+          ```picture
+          words hand
+          ```
+
+          Ano ang **huling tunog**?
+        level: easy
+        choices: ["/m/", "/k/", "/y/"]
+        answer: "/y/"
+        why: "Kama-**y**. Ang huling tunog ay /y/."
+      - ask: "Ano ang huling tunog ng **lapis**?"
+        level: easy
+        choices: ["/p/", "/s/", "/l/"]
+        answer: "/s/"
+        why: "Lapi-**s**. Ang huling tunog ay /s/."
+      - ask: "Ano ang huling tunog ng **ulan**?"
+        level: easy
+        choices: ["/n/", "/l/", "/u/"]
+        answer: "/n/"
+        why: "Ula-**n**. Ang huling tunog ay /n/."
+      - ask: "Ano ang huling tunog ng **aklat**?"
+        level: easy
+        choices: ["/t/", "/a/", "/k/"]
+        answer: "/t/"
+        why: "Akla-**t**. Ang huling tunog ay /t/."
+      - ask: "Aling salita ang nagtatapos sa **/ng/**?"
+        level: hard
+        choices: ["sabon", "itlog", "singsing"]
+        answer: "singsing"
+        why: "Ang ng sa dulo ng singsing ay iisang tunog."
+      - ask: "Aling salita ang may huling tunog na kapareho ng sa **manok**?"
+        level: hard
+        choices: ["bulaklak", "medyas", "kamay"]
+        answer: "bulaklak"
+        why: "Nagtatapos sa /k/ ang manok at ang bulaklak."
+      - ask: "Aling salita ang may **naiibang** huling tunog?"
+        level: hard
+        choices: ["gatas", "anim", "walis"]
+        answer: "anim"
+        why: "Nagtatapos sa /m/ ang anim. Nagtatapos sa /s/ ang walis at gatas."
+      - ask: "Aling dalawang salita ang may **parehong** huling tunog?"
+        level: hard
+        choices: ["araw at ulap", "araw at sitaw", "sitaw at sahig"]
+        answer: "araw at sitaw"
+        why: "Nagtatapos sa /w/ ang araw at sitaw."
+      - ask: "Aling salita ang nagtatapos sa **/p/**?"
+        level: hard
+        choices: ["payong", "sarap", "pusa"]
+        answer: "sarap"
+        why: "May /p/ sa unahan ng pusa at payong. Sa sarap, nasa dulo ito."
+  - name: "Una at huli"
+    questions:
+      - ask: |
+          ```picture
+          words cloud
+          ```
+
+          Ano ang **una** at **huling** tunog?
+        level: easy
+        choices: ["/p/ at /u/", "/l/ at /p/", "/u/ at /p/"]
+        answer: "/u/ at /p/"
+        why: "**U**-la-**p**. Una ang /u/, at huli ang /p/."
+      - ask: |
+          ```picture
+          words sun
+          ```
+
+          Ano ang **una** at **huling** tunog?
+        level: easy
+        choices: ["/w/ at /a/", "/a/ at /w/", "/r/ at /w/"]
+        answer: "/a/ at /w/"
+        why: "**A**-ra-**w**. Una ang /a/, at huli ang /w/."
+      - ask: "Ano ang **una** at **huling** tunog ng **buhok**?"
+        level: easy
+        choices: ["/h/ at /k/", "/k/ at /b/", "/b/ at /k/"]
+        answer: "/b/ at /k/"
+        why: "**B**-uho-**k**. Una ang /b/, at huli ang /k/."
+      - ask: "Ano ang **una** at **huling** tunog ng **sahig**?"
+        level: easy
+        choices: ["/s/ at /g/", "/g/ at /s/", "/s/ at /h/"]
+        answer: "/s/ at /g/"
+        why: "**S**-ahi-**g**. Una ang /s/, at huli ang /g/."
+      - ask: "Ano ang **una** at **huling** tunog ng **pinggan**?"
+        level: easy
+        choices: ["/p/ at /g/", "/p/ at /n/", "/n/ at /p/"]
+        answer: "/p/ at /n/"
+        why: "**P**-ingga-**n**. Una ang /p/, at huli ang /n/."
+      - ask: "Aling salita ang nagsisimula sa **/k/** at nagtatapos sa **/y/**?"
+        level: hard
+        choices: ["kahoy", "baboy", "kutsilyo"]
+        answer: "kahoy"
+        why: "**K**-aho-**y**. Sa baboy, /b/ ang simula. Sa kutsilyo, /o/ ang dulo."
+      - ask: "Aling salita ang **pareho** ang una at huling tunog?"
+        level: hard
+        choices: ["sabon", "medyas", "sapatos"]
+        answer: "sapatos"
+        why: "**S**-apato-**s**. Nagsisimula at nagtatapos ito sa /s/."
+      - ask: "Ang huling tunog ng **buwan** ay unang tunog ng alin?"
+        level: hard
+        choices: ["walis", "bola", "nanay"]
+        answer: "nanay"
+        why: "Nagtatapos sa /n/ ang buwan. Nagsisimula sa /n/ ang nanay."
+      - ask: "Ang unang tunog ng **lapis** ay huling tunog ng alin?"
+        level: hard
+        choices: ["sipilyo", "dahon", "bukol"]
+        answer: "bukol"
+        why: "Nagsisimula sa /l/ ang lapis. Nagtatapos sa /l/ ang bukol."
+      - ask: "Sabi ni Mina, nagsisimula sa **/g/** ang **bibig**. Ano ang tama?"
+        level: hard
+        choices: ["Nagtatapos ito sa /g/.", "Walang /g/ sa bibig.", "Tama siya."]
+        answer: "Nagtatapos ito sa /g/."
+        why: "**B**-ibi-**g**. Ang /b/ ang unang tunog, at ang /g/ ang huli."

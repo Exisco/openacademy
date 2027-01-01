@@ -1,7 +1,7 @@
 /** The Short of a lesson, for `npm run video -- short` (scripts/video.mjs). The drawing is in scripts/short/. */
 import { getPlannedLesson, getSubject } from '../curriculum/catalogue.ts';
 import { getLevel } from '../curriculum/levels.ts';
-import { checkVoice } from './video-full.ts';
+import { checkVoice, faceForCanvas, narrator, sayName } from './video-full.ts';
 import { Stop } from './video-upload.ts';
 
 export interface ShortParts {
@@ -12,9 +12,6 @@ export interface ShortParts {
   font: Uint8Array; mulat: string; siteName: string;
 }
 
-/** How to spell a name so that the English voice says it right. Only the voice gets this: the screen shows the name itself. */
-const spoken: Record<string, string> = { Mulat: 'Moolaht' };
-
 /** A scene for Khan Explainer that needs no other file. */
 export function shortScene(planId: string, { kit, puzzle, look, font, mulat, siteName }: ShortParts): string {
   checkVoice(planId);
@@ -22,14 +19,11 @@ export function shortScene(planId: string, { kit, puzzle, look, font, mulat, sit
   const level = getLevel(plan.level);
   const colors = look.match(new RegExp(`^\\.${level.reading} \\{(.*)\\}`, 'm'))![1];
   const color = (name: string) => colors.match(new RegExp(`--${name}: ([^;]+);`))![1];
-  const base64 = (data: Uint8Array | string) => Buffer.from(data).toString('base64');
   const facts = {
     back: color('back'), text: color('text'),
     title: plan.title, lesson: `${level.name} ${getSubject(plan.subject).name}`,
-    site: siteName, siteSpoken: spoken[siteName] ?? siteName.replace(/([a-z])([A-Z])/g, '$1 $2'),
-    font: base64(font),
-    // A canvas cuts a drawing off at its edge, and Mulat's ears reach past it.
-    mulat: base64(mulat.replace('viewBox="0 0 120 120"', 'viewBox="-8 -8 136 136" width="544" height="544"')),
+    site: siteName, siteSpoken: sayName(siteName),
+    font: Buffer.from(font).toString('base64'), mulat: faceForCanvas(mulat), voice: { phonon: narrator },
   };
   return `const LOOK = ${JSON.stringify(facts)};\n${kit}\n${puzzle}`;
 }

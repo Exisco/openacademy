@@ -1,9 +1,11 @@
 /** What search can find, in one language of the site. Built to /search.json, /fil/search.json and /ceb/search.json. */
 import { getSubject, plannedLessons, topicOf } from '../curriculum/catalogue';
 import { getLevel, siteLanguages, type SiteLanguage } from '../curriculum/levels';
-import { groupIn, scienceIdeaIn, subjectIn, termIn } from '../curriculum/names';
+import { areaIn, groupIn, scienceIdeaIn, subjectIn, termIn } from '../curriculum/names';
 import { topics } from '../curriculum/topics';
 import { examUrl, getExams } from '../exams/library';
+import { agesIn, gameUrl, getGames, gradesFor } from '../games/library';
+import { getPictureBooks } from '../kindergarten/library';
 import { getLessons, lessonUrl } from '../lessons/library';
 import type { Item } from './match';
 
@@ -49,5 +51,31 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
     isExam: true,
     words: [exam.title, '', subjectWords(exam.subject), exam.concepts.map((c) => c.name).join(' ')],
   }));
-  return [...found, ...mixed];
+  /** A picture book is in both languages, so its title follows the reader's. */
+  const books = (await getPictureBooks()).map(({ plan, facts, goals }): Item => {
+    const own = language === 'en' ? 'en' : 'fil';
+    return {
+      path: fromHome(lessonUrl(plan.id)),
+      title: plan.title[own],
+      language: own,
+      about: facts.about[own],
+      grade: 0,
+      gradeName: getLevel('kinder').name,
+      subject: areaIn(language, 'kinder', plan.group),
+      ...(facts.review.status === 'pending' && { toReview: true }),
+      words: [`${plan.title.en} ${plan.title.fil}`, 'kinder kindergarten preschool picture book', siteLanguages.map((each) => areaIn(each, 'kinder', plan.group)).join(' '), [plan.aim, facts.about.en, facts.about.fil, ...goals.map((goal) => goal.text)].join(' ')],
+    };
+  });
+  const games = (await getGames()).map(({ id, facts }): Item => ({
+    path: fromHome(gameUrl(id)),
+    title: facts.title,
+    language: 'en',
+    about: facts.about,
+    grades: gradesFor(facts.ages),
+    gradeName: agesIn(language, facts.ages),
+    subject: subjectIn(language, 'life-skills').name,
+    isGame: true,
+    words: [facts.title, `${facts.skill} game games play laro dula${gradesFor(facts.ages).includes(0) ? ' kinder kindergarten preschool' : ''}`, subjectWords('life-skills'), [facts.about, ...facts.learn].join(' ')],
+  }));
+  return [...books, ...found, ...mixed, ...games];
 }

@@ -1,0 +1,112 @@
+plan: magpadala-ng-email-nang-ligtas
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga bahagi ng email"
+    questions:
+      - ask: "Saan inilalagay ang email address ng padadalhan?"
+        level: easy
+        choices: ["Subject", "Attach", "To"]
+        answer: "To"
+        why: "Ang To ay para sa address ng tatanggap."
+      - ask: "Ano ang inilalagay sa **Subject**?"
+        level: easy
+        choices: ["ang larawan", "ang paksa ng email", "ang password"]
+        answer: "ang paksa ng email"
+        why: "Sinasabi ng Subject kung tungkol saan ang email."
+      - ask: "Ano ang pipindutin para ikabit ang isang larawan o file?"
+        level: easy
+        choices: ["Send", "Cc", "Attach"]
+        answer: "Attach"
+        why: "Attach ang para sa mga ikakabit."
+      - ask: "Aling simbolo ang laging nasa email address?"
+        level: easy
+        choices: ["@", "&", "#"]
+        answer: "@"
+        why: "Nasa pagitan ng pangalan at serbisyo ang @."
+      - ask: "Ano ang mangyayari kapag pinindot ang **Send**?"
+        level: easy
+        choices: ["Ipadadala ang email.", "Magbabago ang password.", "Mabubura ang computer."]
+        answer: "Ipadadala ang email."
+        why: "Send ang pinipindot para ipadala ang email."
+      - ask: "Gustong ipadala ni Rosa ang ulat niya sa guro, at gusto niyang may kopya si Nanay. Nakikita dapat ng guro na may kopya si Nanay. Saan ilalagay ang address ni Nanay?"
+        level: hard
+        choices: ["Cc", "Subject", "Attach"]
+        answer: "Cc"
+        why: "Ang nasa Cc ay tumatanggap din, at nakikita ito ng lahat."
+      - ask: "\"Heto po ang ulat ko,\" sulat ni Dan. Natanggap ng guro ang email, pero walang kasamang file. Ano ang malamang na nakalimutan ni Dan?"
+        level: hard
+        choices: ["ikabit ang file", "pindutin ang Send", "isulat ang address"]
+        answer: "ikabit ang file"
+        why: "Dumating ang mensahe, kaya naipadala ito. File lang ang kulang."
+      - ask: "Tama ang mensahe ni Lito, pero ibang tao ang nakatanggap. Ano ang malamang na mali?"
+        level: hard
+        choices: ["masyadong mahaba ang paksa", "walang pasasalamat sa dulo", "may maling letra sa address"]
+        answer: "may maling letra sa address"
+        why: "Kahit isang maling letra lang sa address, puwede na itong mapunta sa iba."
+      - ask: "Tatlong email ang dumating sa guro. Aling paksa ang pinakamadaling maintindihan?"
+        level: hard
+        choices: ["Basahin po ninyo", "Liham ng pagliban ni Ana, Hunyo 5", "Mahalaga ito!!!"]
+        answer: "Liham ng pagliban ni Ana, Hunyo 5"
+        why: "Sinasabi nito kung tungkol saan, kanino at kailan."
+      - ask: "Sumulat si Ben sa guro: \"Magandang umaga po. Ano po ang takdang-aralin natin? Maraming salamat po.\" Ano ang kulang sa mensahe niya?"
+        level: hard
+        choices: ["ang pasasalamat", "ang pangalan niya", "ang pagbati"]
+        answer: "ang pangalan niya"
+        why: "Hindi malalaman ng guro kung sino ang sumulat."
+  - name: "Ligtas at responsable"
+    questions:
+      - ask: "Humihingi ng password mo ang isang email. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Huwag sumagot, at sabihin sa nakatatanda.", "Ipasa ito sa mga kaklase.", "Ibigay ang password."]
+        answer: "Huwag sumagot, at sabihin sa nakatatanda."
+        why: "Hindi ibinibigay ang password sa email."
+      - ask: "Ano ang **phishing**?"
+        level: easy
+        choices: ["pekeng mensahe na nanloloko", "paghahanap ng larawan", "pagbati sa kaibigan"]
+        answer: "pekeng mensahe na nanloloko"
+        why: "Gusto nitong makuha ang password o pera mo."
+      - ask: "Ano ang dapat gawin pagkatapos gumamit ng email sa hiniram na computer?"
+        level: easy
+        choices: ["iwang bukas ang account", "mag-log out", "isulat ang password sa mesa"]
+        answer: "mag-log out"
+        why: "Kapag nag-log out ka, hindi mabubuksan ng iba ang account mo."
+      - ask: "Ano ang dapat gawin bago pindutin ang Send?"
+        level: easy
+        choices: ["Isara ang mga mata.", "Burahin ang paksa.", "Suriin ang address at mensahe."]
+        answer: "Suriin ang address at mensahe."
+        why: "Mahirap nang bawiin ang naipadala na."
+      - ask: "May attachment mula sa hindi mo kilala. Ano ang ligtas na gawin?"
+        level: easy
+        choices: ["Buksan ito agad.", "Huwag itong buksan, at ipakita sa nakatatanda.", "Ipadala ito sa guro."]
+        answer: "Huwag itong buksan, at ipakita sa nakatatanda."
+        why: "Baka may virus ito."
+      - ask: "\"Ako ito, ang pinsan mo. Bagong email ko ito. Ipadala mo ang password mo, bilis!\" Ano ang pinakamabuting gawin?"
+        level: hard
+        choices: ["Ipadala ang password, dahil pinsan mo siya.", "Magpadala ng ibang password para subukan siya.", "Huwag sumagot, at magpatulong sa nakatatanda na tanungin ang totoong pinsan."]
+        answer: "Huwag sumagot, at magpatulong sa nakatatanda na tanungin ang totoong pinsan."
+        why: "Puwedeng magpanggap ang iba. Nagmamadali ito at humihingi ng password."
+      - ask: "Galit si Jun sa kaklase niya. Nakasulat na siya ng masakit na email. Ano ang pinakamabuting gawin?"
+        level: hard
+        choices: ["Huwag itong ipadala, magpahinga muna, at kausapin ang kaklase nang mahinahon.", "Ipadala ito sa buong klase.", "Ipadala ito agad bago mawala ang galit."]
+        answer: "Huwag itong ipadala, magpahinga muna, at kausapin ang kaklase nang mahinahon."
+        why: "Hindi na madaling bawiin ang masakit na salita kapag naipadala na."
+      - ask: "Nakatanggap si Mina ng larawan ng pinsan niya. Gusto niya itong ipasa sa mga kaibigan. Ano ang **unang** dapat gawin?"
+        level: hard
+        choices: ["Ipasa muna, saka magpaalam.", "Humingi ng pahintulot sa pinsan at magtanong sa magulang.", "Palitan ang pangalan sa larawan at ipasa."]
+        answer: "Humingi ng pahintulot sa pinsan at magtanong sa magulang."
+        why: "Sa pinsan niya ang larawan, kaya kailangan ng pahintulot."
+      - ask: "Alin sa mga email na ito ang **pinakakahina-hinala**?"
+        level: hard
+        choices: ["\"Magandang umaga. Bukas ang miting sa paaralan. Gng. Cruz\"", "\"Salamat sa tulong mo sa proyekto. Kita tayo sa klase. Ana\"", "\"Nanalo ka! Pindutin ang link at ilagay ang password mo ngayon din.\""]
+        answer: "\"Nanalo ka! Pindutin ang link at ilagay ang password mo ngayon din.\""
+        why: "May link, nagmamadali, at humihingi ito ng password."
+      - ask: "Nagpaalam si Carla kay Nanay. Isinulat niya ang email, sinuri ang address, at pinindot agad ang Send. Aling hakbang ang nalaktawan niya?"
+        level: hard
+        choices: ["magpaalam sa magulang", "ipabasa ito sa nakatatanda", "suriin ang address"]
+        answer: "ipabasa ito sa nakatatanda"
+        why: "Bago ipadala, may nakatatandang babasa muna ng email."

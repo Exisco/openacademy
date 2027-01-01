@@ -5,18 +5,20 @@ import ExamList from '../components/ExamList.astro';
 import Contribute from '../components/Contribute.astro';
 import GradeRoom from '../components/GradeRoom.astro';
 import LessonCard from '../components/LessonCard.astro';
+import NewLessons from '../components/NewLessons.astro';
 import StudyRoom from '../components/StudyRoom.astro';
 import { speak } from '../config/language';
 import { groupOf, plannedLessons, subjectsFor, type PlannedLesson } from '../curriculum/catalogue';
-import { levels, type Level } from '../curriculum/levels';
+import { gradeLevels, type Level } from '../curriculum/levels';
 import { gradeTitle, groupIn, subjectIn, termIn } from '../curriculum/names';
 import { site } from '../config/site';
 import { pathFacts } from '../sharing/facts';
 import { getExams } from '../exams/library';
 import { getLessons } from '../lessons/library';
 
+/** Kindergarten has a page of its own: kinder.astro. */
 export function getStaticPaths() {
-  return levels.filter((l) => l.open).map((level) => ({ params: { level: level.id }, props: { level } }));
+  return gradeLevels.map((level) => ({ params: { level: level.id }, props: { level } }));
 }
 const { level } = Astro.props as { level: Level };
 const { language, to, say } = speak(Astro.url);
@@ -104,5 +106,6 @@ const room = {
       </div>
     </section>
   )}
+  <NewLessons level={level} />
   <Contribute level={level} />
 </Base>

@@ -1,18 +1,20 @@
-/** Joins lessons and exams to the people who wrote and reviewed them. */
-import { levels, type Language, type SiteLanguage } from '../curriculum/levels';
+/** Joins lessons, exams and games to the people who wrote and reviewed them. */
+import { levels, type Language, type Level, type SiteLanguage } from '../curriculum/levels';
 import type { Credits } from '../lessons/credits';
 import type { Helped } from './format';
 
 export interface Contributor { id: string; name: string; team: boolean; ai: boolean; href: string; helped?: Helped[] }
 
-/** A published lesson or exam, as far as credits are concerned. */
+/** A published lesson, exam or game, as far as credits are concerned. */
 export interface Work {
-  kind: 'lesson' | 'exam';
+  kind: 'lesson' | 'exam' | 'game';
   /** The lesson's id in the catalogue. A mixed exam has none. */
   lesson?: string;
   title: string;
   language: Language;
-  level: string;
+  /** A game has ages instead. */
+  level?: string;
+  ages?: [from: number, to: number];
   subject: string;
   href: string;
   credits: Credits;
@@ -48,7 +50,7 @@ export interface Profile {
 
 /** Everyone with published work, people before teams and the AI last, each with what they wrote, reviewed and helped improve. */
 export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
-  const grade = (work: Work) => levels.findIndex((l) => l.id === work.level);
+  const grade = (work: Work) => (work.level ? levels.findIndex((l) => l.id === work.level) : levels.length);
   const credited = works
     .map((work) => ({ ...work, ...nameCredits(work.credits, people) }))
     .sort((a, b) => grade(a) - grade(b) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title));
@@ -71,21 +73,45 @@ export function profilesFrom(works: Work[], people: Contributor[]): Profile[] {
     .sort((a, b) => Number(a.person.ai) - Number(b.person.ai) || Number(a.person.team) - Number(b.person.team) || a.person.name.localeCompare(b.person.name));
 }
 
-const counted: Record<SiteLanguage, { lesson: (n: number) => string; exam: (n: number) => string; and: string }> = {
-  en: { lesson: (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, exam: (n) => `${n} ${n === 1 ? 'exam' : 'exams'}`, and: 'and' },
-  fil: { lesson: (n) => `${n} aralin`, exam: (n) => `${n} pagsusulit`, and: 'at' },
-  ceb: { lesson: (n) => `${n} ka leksyon`, exam: (n) => `${n} ka pasulit`, and: 'ug' },
+/** Splits what one person wrote by grade, youngest first. Each part is a page of its own for the AI, which drafts too much for one page. A game has no grade, so it is in none. */
+export function byGrade(works: CreditedWork[]): { level: Level; works: CreditedWork[] }[] {
+  return levels.map((level) => ({ level, works: works.filter((w) => w.level === level.id) })).filter((grade) => grade.works.length);
+}
+
+export interface Row { work: CreditedWork; exam?: CreditedWork }
+
+/**
+ * Puts works with the same reviewers together, so a page can say once who has reviewed them. Those that nobody has reviewed come first.
+ * An exam shares a row with its lesson if both are in the same part.
+ */
+export function byReview(works: CreditedWork[]): { reviewers: Contributor[]; rows: Row[] }[] {
+  const reviewers = (work: CreditedWork) => work.reviewers.map((r) => r.person).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  const key = (work: CreditedWork) => reviewers(work).map((p) => p.id).join();
+  return [...new Set(works.map(key))].sort().map((same) => {
+    const part = works.filter((w) => key(w) === same);
+    const partner = (work: CreditedWork, kind: Work['kind']) => part.find((w) => w.kind === kind && w.lesson && w.lesson === work.lesson);
+    return {
+      reviewers: reviewers(part[0]),
+      rows: part.filter((w) => w.kind === 'lesson' || !partner(w, 'lesson')).map((work) => ({ work, exam: work.kind === 'lesson' ? partner(work, 'exam') : undefined })),
+    };
+  });
+}
+
+const counted: Record<SiteLanguage, Record<Work['kind'], (n: number) => string> & { and: string }> = {
+  en: { lesson: (n) => `${n} ${n === 1 ? 'lesson' : 'lessons'}`, exam: (n) => `${n} ${n === 1 ? 'exam' : 'exams'}`, game: (n) => `${n} ${n === 1 ? 'game' : 'games'}`, and: 'and' },
+  fil: { lesson: (n) => `${n} aralin`, exam: (n) => `${n} pagsusulit`, game: (n) => `${n} laro`, and: 'at' },
+  ceb: { lesson: (n) => `${n} ka leksyon`, exam: (n) => `${n} ka pasulit`, game: (n) => `${n} ka dula`, and: 'ug' },
 };
 
 /** "2 lessons and 1 exam". One that is listed twice counts once. */
 export function countWorks(listed: Pick<Work, 'kind'>[], language: SiteLanguage = 'en'): string {
   const words = counted[language];
   const works = [...new Set(listed)];
-  return (['lesson', 'exam'] as const)
+  const parts = (['lesson', 'exam', 'game'] as const)
     .map((kind) => ({ kind, n: works.filter((w) => w.kind === kind).length }))
     .filter(({ n }) => n)
-    .map(({ kind, n }) => words[kind](n))
-    .join(` ${words.and} `);
+    .map(({ kind, n }) => words[kind](n));
+  return [parts.slice(0, -1).join(', '), ...parts.slice(-1)].filter(Boolean).join(` ${words.and} `);
 }
 
 export const longDate = (date: Date, language: SiteLanguage = 'en') => date.toLocaleDateString(`${language}-PH`, { dateStyle: 'long', timeZone: 'UTC' });

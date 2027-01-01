@@ -291,7 +291,7 @@ Breakpoints are Tailwind's: 640 px (record rows go two-column, search stops fill
 
 ## Elevation & Depth
 
-Flat. Nothing floats. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
+Flat. Nothing floats, except the install banner. Separation comes from sheets of paper on a coloured wall, wooden frames, hairline rules and space. Gradients only draw hard-edged stripes, such as a skirting board. The only `box-shadow` values are focus and state rings, and solid bands inside a drawing.
 
 ### Shadow Vocabulary
 - **Input focus ring** (`box-shadow: 0 0 0 1px #08714A, 0 0 0 4px #DDF2E4`): inputs, selects, textareas on focus.
@@ -354,17 +354,18 @@ Bordered, round, icon-led, 16 px padding, 15 px text.
 Mulat is a tarsier with an antenna and a screen on its chest, and stands for the AI that drafts lessons (chosen by Ian, 22 Dec 2026). It is school green with pencil-yellow eyes (chosen by Ian, 26 Dec 2026). On the green boards it stands on white, because green on green hides its tail and feet. The drawings keep their colours in the files: `mulat.svg` and `mulat-face.svg` in `public/`, and `scripts/video-watermark.png` for videos. Beside a lesson or an exam it appears only where AI drafted the work: in full beside the words that say so, and as a face of 40 px or more beside the credit. The words always come with it, because the picture alone doesn't say "AI", and because the same face on a yellow tile is the site's logo (`favicon.svg`). Mulat never appears as a teacher or a reviewer, never holds a check mark, and never talks with children.
 
 ### Navigation
-- **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones; "by BetterGov" stands under the name in small Inter, in English on every page in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
+- **Site header:** beam green with white text; the logo, Mulat's face on a pencil-yellow tile, is 44 px beside the name and 36 px on phones, which is in Figtree 700, 22 px, on every page. The current page has a 3 px yellow underline and `aria-current="page"`. Phones wrap the menu below the name.
 - **Pre-launch strip:** leaf-dark band above the header with a tint flag and one sentence.
 - **Guide contents:** sticky 15rem sidebar from 1024 px; groups by atomic level, sub-items indented behind a 1 px rule; folds to a Contents disclosure on phones.
+- **Install banner** (`InstallBanner.astro`): the one thing that floats, asked for by Ian on 28 Dec 2026. A small blackboard with a wooden frame along the bottom of the window: the logo, one sentence, a yellow Install button and a close button. It has no shadow. It shows only where the browser can install the site, or with the steps on iPhones and iPads, and never comes back on a device where someone closed it. Lessons, picture books and exams never show it.
 - **Language switch:** segmented links in a dark-green well, each named in its own language; the current one is yellow. Sits after the main nav, and beside the name on phones.
-- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The logo, the name and one sentence that says the project is independent and not a government website, then a row of white icons for our social media accounts (YouTube so far), each named for screen readers; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Under the links, "Licences" says in plain words what people may do with the lessons (CC BY-NC-SA 4.0) and the code (MIT), what is not included, and whose fonts and icons these are. The README credits the BETTERGOV.PH guidelines.
+- **Footer** (`SiteFooter.astro`): beam-dark band under a wooden skirting. The logo, the name and the credit to BetterGov and Exisco, a line that says the project is independent and not a government website, then a row of white icons for our social media accounts (YouTube so far), each named for screen readers; a square number block for each open grade, in the colour of its door on the home page (never an arched outline: on dark green that reads as a headstone); links for teachers and about the project; and a chalk drawing of a school that stands on the last line of the page. Headings are pencil yellow. Four columns from 1024 px. Under the links, "Licences" says in plain words what people may do with the lessons (CC BY-NC-SA 4.0) and the code (MIT), what is not included, and whose fonts and icons these are. The README credits the BETTERGOV.PH guidelines.
 
 ### Section Header
 A title row: Section-style Figtree heading on the left, a wrapping meta group (14 px ink-3 text, which can carry an arrow link beside it, as on the landing page's "How it works") on the right, baseline-aligned at the bottom edge, wrapping under the title on phones. On green bands the title goes white and the meta chalk-dust.
 
 ### Share Picture
-What Facebook, Messenger and other apps show beside a link: 1200 by 630 px, drawn by `src/sharing/card.ts`. The title is in white Grandstander on a wood-framed blackboard, as large as fits, with the subject above it in chalk yellow. The grade's own door stands at the right, on that grade's wall and floor. Pages without a grade show Mulat there. The logo, "Mulat by BetterGov" and the address are on the floor.
+What Facebook, Messenger and other apps show beside a link: 1200 by 630 px, drawn by `src/sharing/card.ts`. The title is in white Grandstander on a wood-framed blackboard, as large as fits, with the subject above it in chalk yellow. The grade's own door stands at the right, on that grade's wall and floor. Pages without a grade show Mulat there. The logo, "Mulat" and the address are on the floor.
 
 ### Lesson Search
 A dark-green button in the header (44 px, search icon and "Search"; full width under the menu on phones) opens a native `<dialog>`: 44rem wide and at most 80% of the screen tall, or the whole screen on phones, in a wooden frame over a green backdrop. The field and a close button stay at the top, then a line that says how many results there are, then ruled rows. Each row is a title link, flags for the grade, term and subject beneath it, the lesson's objective, and a link to its practice exam. There is no shadow and no animation. When only some of the words match, the line says "close matches".
@@ -402,10 +403,35 @@ Each page is a place in the school.
 - **Things work:** a door, poster, book or blackboard is always a real link with its name and lesson count written on it. Decoration (the window, bell, gecko, plant and broom) is hidden from screen readers and never carries meaning.
 - **The corridor:** the home page. One door for each grade, taller from grade to grade. On phones and tablets the corridor becomes a building, with two or four doors on each floor. A door swings open under a mouse or keyboard focus, and stays still for people who ask for less motion.
 - **Rooms of Grades 1 to 4** (`GradeRoom.astro`): the blackboard shows one lesson and a Start button. Four subjects hang on the wall, and the others lie on the desk with the exams. Grades 1 and 2 have their name on bunting, tilted posters, a plant and a broom. Grades 3 and 4 have a plain sign and straight posters.
+- **The Kinder room** (`src/pages/kinder.astro`): like Grades 1 and 2, but each poster is a group of picture books, and the cards below show each book's cover.
 - **Rooms of Grades 5 and 6** (`StudyRoom.astro`): the board lists the first lesson of each subject, and every subject is a book on a shelf. The letters are the site's own.
+- **Christmas snow** (`Snow.astro`): white paper snowflakes fall down the walls of the corridor and the rooms from 1 December to 6 January, by the date on the visitor's device. They pass behind the doors, boards and posters, and a button on the floor stops them. Lessons, exams and pages for adults have none, and neither do people who ask for less motion.
 - **A new subject** needs a colour in `subject-looks.ts`, and a drawing in `ClassroomArt.astro` if a room of Grades 1 to 4 has it.
+- **Picture books** (`src/styles/kindergarten.css`): on the page, every screen is a white card, and the cards print two to a row. Start opens one screen at a time over the whole window, on the Kinder room's mint wall: the pictures, one or two lines in large Andika, then a white note for the grown-up. Back, Hear it and Next stay on a green ledge at the bottom, 64 pixels high. A picture that was tapped gets a yellow edge, and the right one a green edge and a tick. Nothing is ever red.
 - **Type:** Grandstander 800 for signs, and Andika for what children up to Grade 4 read in a room. Grandstander is self-hosted and covers basic Latin only.
 - **Contrast:** 4.5:1 for text everywhere, or 3:1 when large.
+
+## Games
+
+A game's pictures are richer than any other drawing on the site: warm light from a window, soft shading, true materials and small movements. That stops at the picture's white frame. The buttons, words and pages around it follow the rest of this guide.
+
+Each game is made for one age group and has one look. There is no switch between looks. [Make a game](GAMES.md) has the rules for the rest: words, voice, music and steps. The pace in this table is the free voice's. The ElevenLabs voice has its own speeds in `src/games/voice.ts`: from age 7, a little faster than its own pace.
+
+| Ages | Pictures | Words and voice |
+| --- | --- | --- |
+| 5 to 7 | Big, round shapes in bright colours, very few things, large places to tap | Almost no text. Very short, warm sentences, said slowly |
+| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short, friendly line at a time, said a little slower than the voice's own pace |
+| 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact words, with more of the why, said at the voice's own pace |
+
+- **On the page:** one screen without scrolling, like an app on an iPad: the kitchen fills one side, and the title, a big Play and three buttons stand beside it, or below it when the screen is upright. The buttons open white sheets over the page: what to know before, the real task, and who made the game. The site's header and footer stay away, and **All games** leads back. Without a script and on paper, the same page is one column with every step as a card.
+- **While playing** (`src/styles/games.css`): one step at a time over the whole window. There is no Back or Next: when a step is done and its words are said, the next one comes. Without the voice, it waits long enough to read them. Every step can be done with single taps, so nobody is stuck. On wide screens the words stand beside the picture. Only the end has buttons, on a green ledge.
+- **Background:** never a plain colour. Each game has its own, about what the game is about: soap suds and dishes on turquoise here. The page of all games has toys on sunny yellow. Its drawings are pale or flat, so the picture in front stays the richest thing, and all words stand on a white card.
+- **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. Bubbles drift slowly behind it all. People who ask for less motion get none of it.
+- **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button opens the real task. No points, badges or streaks.
+- **A different answer** gets its own kind words, and never red, a cross or a buzzer.
+- **Sound:** voice, sounds and music each have a switch. Nothing plays before the first tap, and the music goes quiet under the voice. Every spoken word is also on the screen.
+- **Mulat** doesn't appear in games, because he never speaks to children.
+- **Drawings** are gradients and shapes in SVG, without filters, which are slow on cheap phones. Each is on a page once, and `<use>` shows it wherever it is needed.
 
 ## Do's and Don'ts
 
@@ -420,7 +446,7 @@ Each page is a place in the school.
 - **Do** keep buttons and inputs at the shared 44 px height.
 
 ### Don't:
-- **Don't** use soft gradients, glows or soft shadows for depth. A hard edge, as on a button, is fine.
+- **Don't** use soft gradients, glows or soft shadows for depth. A hard edge, as on a button, is fine. The pictures inside a game are the one exception.
 - **Don't** add another corner size; use the three in the scale.
 - **Don't** use red for emphasis; it means urgent or wrong.
 - **Don't** set ink-4 (#7C928B) or gold (#B8893A) as text.
@@ -428,4 +454,4 @@ Each page is a place in the school.
 - **Don't** put a small caps label above a heading.
 - **Don't** introduce colours outside the token set; the default Tailwind palette is deliberately absent.
 - **Don't** mark do and don't lists with coloured side bars.
-- **Don't** present Mulat as a government site, or use BetterGov's marks beyond the words "by BetterGov" under the name. BetterGov has agreed to the credit (Ian, 26 Dec 2026).
+- **Don't** present Mulat as a government site, or use BetterGov's marks beyond the credit in words: a sentence in the footer, "by BetterGov" on printed pages, and never beside the logo. BetterGov has agreed to the credit (Ian, 26 Dec 2026).

@@ -5,6 +5,7 @@ export interface Email {
   to: string;
   subject: string;
   text: string;
+  html?: string;
 }
 
 const isThisComputer = (origin: string) => ['localhost', '127.0.0.1'].includes(new URL(origin).hostname);
@@ -22,7 +23,7 @@ export async function sendEmail({ RESEND_API_KEY, EMAIL_FROM }: Env, email: Emai
     method: 'POST',
     // Resend refuses a request that doesn't name its program.
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json', 'User-Agent': 'openacademy' },
-    body: JSON.stringify({ from: EMAIL_FROM, to: [email.to], subject: email.subject, text: email.text }),
+    body: JSON.stringify({ from: EMAIL_FROM, to: [email.to], subject: email.subject, text: email.text, html: email.html }),
   });
   // Its explanation can repeat the address, so only the number is kept.
   if (!answer.ok) throw new Error(`Resend answered ${answer.status}`);

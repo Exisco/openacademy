@@ -1,0 +1,155 @@
+minutes: 10
+materials:
+  en: Six spoons, or six other things of one kind, and a plate
+  fil: Anim na kutsara, o anim na iba pang magkakaparehong bagay, at isang plato
+about:
+  en: Count chicks, balls and spoons up to six, and find out that the last number tells how many.
+  fil: Magbilang ng sisiw, bola at kutsara hanggang anim, at tuklasin na ang huling bilang ang nagsasabi kung ilan.
+screens:
+  - kind: cover
+    scene: "day: chick 10 small, chick 26 small, chick 42 small, chick 58 small, chick 74 small, chick 90 small"
+    tip:
+      en: Sit together, with six spoons and a plate close by. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang anim na kutsara at isang plato. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: chick 20 big, chick 50 big, chick 80 big"
+    en:
+      - "One, two, three."
+      - "*Three* chicks."
+    fil:
+      - "Isa, dalawa, tatlo."
+      - "*Tatlong* sisiw."
+    tip:
+      en: "You know this one! Touch each chick once as you count together."
+      fil: "Alam na ninyo ito! Pindutin nang tig-isang beses ang bawat sisiw habang sabay na nagbibilang."
+  - kind: look
+    scene: "day: chick 14, chick 38, chick 62, chick 86"
+    en:
+      - One more chick comes.
+      - "One, two, three, four. *Four* chicks!"
+    fil:
+      - May dumating na isa pang sisiw.
+      - "Isa, dalawa, tatlo, apat. *Apat* na sisiw!"
+    tip:
+      en: "Say the last number again: “Four. Four chicks.” It tells how many there are."
+      fil: "Ulitin ang huling bilang: “Apat. Apat na sisiw.” Ito ang nagsasabi kung ilan ang lahat."
+  - kind: look
+    scene: "day: chick 11 small, chick 30 small, chick 50 small, chick 69 small, chick 88 small"
+    en:
+      - One more!
+      - "One, two, three, four, five. *Five* chicks!"
+    fil:
+      - Isa pa!
+      - "Isa, dalawa, tatlo, apat, lima. *Limang* sisiw!"
+    tip:
+      en: "Hold up one hand. Touch each finger as you count to five."
+      fil: "Itaas ang isang kamay. Hawakan ang bawat daliri habang nagbibilang hanggang lima."
+  - kind: look
+    scene: "day: chick 10 small, chick 26 small, chick 42 small, chick 58 small, chick 74 small, chick 90 small"
+    en:
+      - And one more!
+      - "One, two, three, four, five, six. *Six* chicks!"
+    fil:
+      - At isa pa!
+      - "Isa, dalawa, tatlo, apat, lima, anim. *Anim* na sisiw!"
+    tip:
+      en: "Count slowly, with one number for each chick. Then ask: “How many?” If your child counts again from one, that is fine. Say: “Yes, six!”"
+      fil: "Magbilang nang dahan-dahan, isang bilang sa bawat sisiw. Pagkatapos, itanong: “Ilan?” Ayos lang kung magbilang ulit ang bata mula sa isa. Sabihin: “Oo, anim!”"
+  - kind: play
+    scenes:
+      - "home: child-reaching 50"
+      - "home: child-clapping 50"
+      - "home: child-waving 50"
+    en:
+      - Now you!
+      - Put *four* spoons on the plate.
+      - Put *one more*. How many now?
+      - Put *one more*. How many now?
+    fil:
+      - Ikaw naman!
+      - Maglagay ng *apat* na kutsara sa plato.
+      - Magdagdag ng *isa pa*. Ilan na?
+      - Magdagdag ng *isa pa*. Ilan na?
+    tip:
+      en: "Put the screen down and play. Count each spoon as it lands on the plate. When there are six, spread them out in a long line and count again. It is still six! Then clap six times together, or take six big steps."
+      fil: "Itabi muna ang cellphone o tablet at maglaro. Bilangin ang bawat kutsara paglapag nito sa plato. Kapag anim na, paglayo-layuin ang mga ito sa isang mahabang hanay at bilangin ulit. Anim pa rin! Pagkatapos, sabay na pumalakpak nang anim na beses, o humakbang nang malaki nang anim na beses."
+  - kind: tap
+    ask:
+      en: Which picture has four?
+      fil: Aling larawan ang may apat?
+    right: 1
+    pictures:
+      - scene: "day: ball 10, ball 26, ball 42, ball 58, ball 74, ball 90"
+        en: Six balls.
+        fil: Anim na bola.
+      - scene: "day: ball 14, ball 38, ball 62, ball 86"
+        en: Four balls.
+        fil: Apat na bola.
+  - kind: tap
+    ask:
+      en: Which picture has five?
+      fil: Aling larawan ang may lima?
+    right: 0
+    pictures:
+      - scene: "day: chick 11 small, chick 30 small, chick 50 small, chick 69 small, chick 88 small"
+        en: Five chicks.
+        fil: Limang sisiw.
+      - scene: "day: chick 20 big, chick 50 big, chick 80 big"
+        en: Three chicks.
+        fil: Tatlong sisiw.
+      - scene: "day: chick 10 small, chick 26 small, chick 42 small, chick 58 small, chick 74 small, chick 90 small"
+        en: Six chicks.
+        fil: Anim na sisiw.
+  - kind: tap
+    ask:
+      en: Which picture has six?
+      fil: Aling larawan ang may anim?
+    right: 2
+    pictures:
+      - scene: "day: ball 14, ball 38, ball 62, ball 86"
+        en: Four balls.
+        fil: Apat na bola.
+      - scene: "day: ball 10, ball 30, ball 50, ball 70, ball 90"
+        en: Five balls.
+        fil: Limang bola.
+      - scene: "day: ball 10, ball 26, ball 42, ball 58, ball 74, ball 90"
+        en: Six balls.
+        fil: Anim na bola.
+  - kind: say
+    scene: "day: ball 10, ball 30, ball 50, ball 70, ball 90"
+    en:
+      - How many balls?
+      - You tell us!
+    fil:
+      - Ilan ang bola?
+      - Sabihin mo nga!
+    then:
+      en: "One, two, three, four, five. *Five* balls."
+      fil: "Isa, dalawa, tatlo, apat, lima. *Limang* bola."
+    tip:
+      en: "Wait, and let your child touch and count. If one is missed or counted twice, count again together, slowly. Showing five fingers is a good answer too."
+      fil: "Maghintay, at hayaang hawakan at bilangin ng bata ang bawat isa. Kung may nalaktawan o nabilang nang dalawang beses, sabay ulit kayong magbilang nang dahan-dahan. Magandang sagot din ang pagpapakita ng limang daliri."
+  - kind: done
+    scene: "day: child-waving 50, heart 24 44, heart 76 44"
+    en:
+      - You counted to six!
+      - Today, count the plates or the slippers at home with your grown-up.
+    fil:
+      - Nakabilang ka hanggang anim!
+      - Ngayong araw, bilangin ninyo ng kasama mo ang mga plato o tsinelas sa bahay.
+signs:
+  en:
+    - Counts to six, one number for each thing
+    - Says the last number when you ask “How many?”
+    - Finds the picture with four, five or six
+  fil:
+    - Nakabibilang hanggang anim, isang bilang sa bawat bagay
+    - Sinasabi ang huling bilang kapag itinanong mo ang “Ilan?”
+    - Nahahanap ang larawang may apat, lima o anim
+after:
+  en: If two of these come easily, go on to a new lesson. If not, count to four for a few days, then add one more. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magbilang muna hanggang apat nang ilang araw, saka magdagdag ng isa. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

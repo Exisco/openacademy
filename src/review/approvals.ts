@@ -31,6 +31,8 @@ export const pathOf = (part: Part, { level, subject, id }: PlannedLesson) =>
 
 /** The questions of the review form that are read here. tests/approvals.test.ts checks that the form still asks them. */
 export const questions = { lesson: 'Which lesson?', lessonResult: 'Your result for the lesson', examResult: 'Your result for the practice exam', changes: 'What needs to change?' };
+/** And what the form for a mistake says when it is in a game. */
+export const inGame = { question: 'Where is the mistake?', answer: 'In the game' };
 
 /** The result that approves. Only these words do, or "Approve" alone, so "Approve once the typo is fixed" doesn't. */
 export const approve = 'Approve: all six areas pass';
@@ -51,6 +53,7 @@ export function readForm(body: string) {
     || (wantsChanges && !sendsBack(results.lesson) && !sendsBack(results.exam));
   return {
     plan: plannedLessons.find((p) => p.id === id),
+    aboutGame: answer(inGame.question) === inGame.answer || /\/games\/[a-z0-9-]+/.test(answer(questions.lesson)),
     checked: partsWhere((r) => approves(r) || sendsBack(r)),
     approved: unclear ? [] : partsWhere(approves),
     unclear,

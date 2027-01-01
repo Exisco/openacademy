@@ -1,0 +1,196 @@
+plan: tunog-ng-mga-letra
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sabihin ang tunog ng letra"
+    questions:
+      - ask: "Tingnan ang letra: **m**. Ano ang tunog nito?"
+        level: easy
+        choices: ["/s/", "/m/", "/a/"]
+        answer: "/m/"
+        why: "Isara ang bibig: mmmm."
+      - ask: "Tingnan ang letra: **s**. Ano ang tunog nito?"
+        level: easy
+        choices: ["/b/", "/i/", "/s/"]
+        answer: "/s/"
+        why: "Parang ahas: ssss."
+      - ask: "Tingnan ang letra: **a**. Ano ang tunog nito?"
+        level: easy
+        choices: ["/i/", "/a/", "/p/"]
+        answer: "/a/"
+        why: "Ibuka ang bibig: aaaa."
+      - ask: "Tingnan ang letra: **i**. Ano ang tunog nito?"
+        level: easy
+        choices: ["/i/", "/a/", "/m/"]
+        answer: "/i/"
+        why: "Ngumiti: iiii."
+      - ask: "Tingnan ang letra: **p**. Ano ang tunog nito?"
+        level: easy
+        choices: ["/a/", "/s/", "/p/"]
+        answer: "/p/"
+        why: "Maikli lang ito: /p/."
+      - ask: "Tingnan ang letra: **B**. Ano ang tunog nito?"
+        level: hard
+        choices: ["/b/", "/m/", "/p/"]
+        answer: "/b/"
+        why: "Malaki ito, pero kapareho ng tunog ng maliit na b."
+      - ask: "Tingnan ang mga letra: **m a**. Ano ang mga tunog, mula sa una?"
+        level: hard
+        choices: ["/m/ /a/", "/a/ /m/", "/m/ /i/"]
+        answer: "/m/ /a/"
+        why: "Una ang m, saka ang a."
+      - ask: "Tingnan ang mga letra: **i s a**. Ano ang mga tunog, mula sa una?"
+        level: hard
+        choices: ["/a/ /s/ /i/", "/i/ /m/ /a/", "/i/ /s/ /a/"]
+        answer: "/i/ /s/ /a/"
+        why: "Isa-isahin ang mga letra mula sa kaliwa."
+      - ask: "Tingnan ang mga letra: **A M A**. Ano ang mga tunog, mula sa una?"
+        level: hard
+        choices: ["/m/ /a/ /m/", "/a/ /b/ /a/", "/a/ /m/ /a/"]
+        answer: "/a/ /m/ /a/"
+        why: "Malalaki ang mga letra, pero pareho ang tunog."
+      - ask: "Tingnan ang mga letra: **b i s a**. Ano ang mga tunog, mula sa una?"
+        level: hard
+        choices: ["/p/ /i/ /s/ /a/", "/b/ /i/ /s/ /a/", "/b/ /a/ /s/ /i/"]
+        answer: "/b/ /i/ /s/ /a/"
+        why: "Nasa itaas ang guhit ng b, kaya /b/ ang tunog."
+  - name: "Hanapin ang letra ng tunog"
+    questions:
+      - ask: "Aling letra ang may tunog na /m/?"
+        level: easy
+        choices: ["m", "s", "a"]
+        answer: "m"
+        why: "Ang tunog ng m ay mmmm."
+      - ask: "Aling letra ang may tunog na /a/?"
+        level: easy
+        choices: ["i", "a", "b"]
+        answer: "a"
+        why: "Ang tunog ng a ay aaaa."
+      - ask: "Aling letra ang may tunog na /s/?"
+        level: easy
+        choices: ["s", "m", "p"]
+        answer: "s"
+        why: "Ang tunog ng s ay ssss."
+      - ask: "Aling letra ang may tunog na /i/?"
+        level: easy
+        choices: ["m", "a", "i"]
+        answer: "i"
+        why: "Ang tunog ng i ay iiii."
+      - ask: "Aling letra ang may tunog na /b/?"
+        level: easy
+        choices: ["s", "b", "a"]
+        answer: "b"
+        why: "Maikli ang tunog ng b: /b/."
+      - ask: "Aling letra ang may tunog na /p/?"
+        level: hard
+        choices: ["m", "p", "b"]
+        answer: "p"
+        why: "Magkahawig ang p at b. Nasa ibaba ang guhit ng p."
+      - ask: "Aling dalawang letra ang magkapareho ng tunog?"
+        level: hard
+        choices: ["P at b", "A at i", "S at s"]
+        answer: "S at s"
+        why: "Iisang letra ang malaking S at maliit na s."
+      - ask: "Aling dalawang letra ang magkaiba ng tunog?"
+        level: hard
+        choices: ["p at B", "M at m", "I at i"]
+        answer: "p at B"
+        why: "Ang p ay /p/. Ang B ay /b/."
+      - ask: "Pakinggan: /s/ /a/. Aling mga letra ito, mula sa una?"
+        level: hard
+        choices: ["m a", "a s", "s a"]
+        answer: "s a"
+        why: "Una ang /s/, saka ang /a/."
+      - ask: "Pakinggan: /a/ /m/ /i/. Aling mga letra ito, mula sa una?"
+        level: hard
+        choices: ["i m a", "a m i", "a s i"]
+        answer: "a m i"
+        why: "Isa-isahin ang mga tunog: a, m, i."
+  - name: "Tunog sa simula ng salita"
+    questions:
+      - ask: |
+          ```picture
+          words mango
+          ```
+           Ano ang unang tunog?
+        level: easy
+        choices: ["/s/", "/m/", "/b/"]
+        answer: "/m/"
+        why: "mmm ... mangga."
+      - ask: |
+          ```picture
+          words ball
+          ```
+           Ano ang unang tunog?
+        level: easy
+        choices: ["/b/", "/a/", "/i/"]
+        answer: "/b/"
+        why: "/b/ ... bola."
+      - ask: |
+          ```picture
+          words sun
+          ```
+           Ano ang unang tunog?
+        level: easy
+        choices: ["/i/", "/s/", "/a/"]
+        answer: "/a/"
+        why: "aaa ... araw."
+      - ask: |
+          ```picture
+          words egg
+          ```
+           Ano ang unang tunog?
+        level: easy
+        choices: ["/i/", "/a/", "/m/"]
+        answer: "/i/"
+        why: "iii ... itlog."
+      - ask: |
+          ```picture
+          words umbrella
+          ```
+           Ano ang unang tunog?
+        level: easy
+        choices: ["/p/", "/s/", "/m/"]
+        answer: "/p/"
+        why: "/p/ ... payong."
+      - ask: |
+          ```picture
+          words house
+          ```
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
+        level: hard
+        choices: ["i", "p", "b"]
+        answer: "b"
+        why: "/b/ ... bahay. Ang letra ay b."
+      - ask: |
+          ```picture
+          words fish
+          ```
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
+        level: hard
+        choices: ["s", "i", "a"]
+        answer: "i"
+        why: "iii ... isda. Ang letra ay i."
+      - ask: |
+          ```picture
+          words tree
+          ```
+           Sabihin kung ano ang nasa larawan. Aling letra ang simula ng salita?
+        level: hard
+        choices: ["p", "b", "s"]
+        answer: "p"
+        why: "/p/ ... puno. Ang letra ay p."
+      - ask: "Aling salita ang nagsisimula sa tunog ng letrang **s**?"
+        level: hard
+        choices: ["mesa", "susi", "bibig"]
+        answer: "susi"
+        why: "sss ... susi. May /s/ din sa mesa, pero wala sa simula."
+      - ask: "Aling salita ang nagsisimula sa tunog ng letrang **m**?"
+        level: hard
+        choices: ["lima", "pusa", "mata"]
+        answer: "mata"
+        why: "mmm ... mata. May /m/ din sa lima, pero nasa gitna."

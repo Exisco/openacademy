@@ -1,0 +1,164 @@
+plan: paksa-at-mga-detalye
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Paksa at pangunahing ideya"
+    questions:
+      - ask: "\"Masarap ang mangga. Matamis ito kapag hinog. Maasim naman ito kapag hilaw.\" Ano ang paksa?"
+        level: easy
+        choices: ["ang mga puno", "ang mangga", "ang asukal"]
+        answer: "ang mangga"
+        why: "Tungkol sa mangga ang lahat ng pangungusap."
+      - ask: "Ano ang itinatanong natin para malaman ang **paksa**?"
+        level: easy
+        choices: ["Tungkol saan ang buong teksto?", "Sino ang nagbasa ng teksto?", "Ilan ang pangungusap sa teksto?"]
+        answer: "Tungkol saan ang buong teksto?"
+        why: "Ang paksa ang pinag-uusapan sa buong teksto."
+      - ask: "\"Malinis ang aming silid. Nakasalansan ang mga aklat. Walang kalat sa sahig.\" Aling pangungusap ang pangunahing ideya?"
+        level: easy
+        choices: ["Malinis ang aming silid.", "Walang kalat sa sahig.", "Nakasalansan ang mga aklat."]
+        answer: "Malinis ang aming silid."
+        why: "Ipinakikita ng dalawang detalye na malinis ang silid."
+      - ask: "Ano ang ginagawa ng pangunahing ideya?"
+        level: easy
+        choices: ["sinasabi kung sino ang sumulat", "sinasabi ang pinakamahalaga tungkol sa paksa", "nagbibigay ng isang maliit na detalye"]
+        answer: "sinasabi ang pinakamahalaga tungkol sa paksa"
+        why: "Sinasaklaw nito ang lahat ng detalye."
+      - ask: "\"Maraming gamit ang bao ng niyog. Nagiging mangkok ito. Nagiging sandok din ito.\" Aling pangungusap ang pangunahing ideya?"
+        level: easy
+        choices: ["Nagiging mangkok ito.", "Maraming gamit ang bao ng niyog.", "Nagiging sandok din ito."]
+        answer: "Maraming gamit ang bao ng niyog."
+        why: "Mga gamit ang mangkok at sandok. Sinasaklaw ang mga ito ng unang pangungusap."
+      - ask: "\"Malamig ang simoy sa Baguio. Maraming puno ng pino roon. May mga hardin ng bulaklak. Kaya paborito itong pasyalan.\" Nasaan ang pangunahing ideya?"
+        level: hard
+        choices: ["sa ikalawang pangungusap", "sa unang pangungusap", "sa huling pangungusap"]
+        answer: "sa huling pangungusap"
+        why: "Mga dahilan ang unang tatlo. Pinagsasama ng huli ang lahat."
+      - ask: "\"May sungay ang kalabaw. Makapal ang balat nito. Malakas itong humila ng araro.\" Alin ang angkop na pangunahing ideya?"
+        level: hard
+        choices: ["Malakas at matibay na hayop ang kalabaw.", "Maraming hayop sa bukid.", "Matulis ang sungay ng kalabaw."]
+        answer: "Malakas at matibay na hayop ang kalabaw."
+        why: "Sinasaklaw nito ang sungay, balat at lakas. Masyadong makitid o malawak ang iba."
+      - ask: "\"Nagbubukas ang palengke bago sumikat ang araw. Sari-sari ang paninda. Maririnig ang tawaran kahit saan.\" Alin ang angkop na pangunahing ideya?"
+        level: hard
+        choices: ["Mura ang isda sa palengke.", "Maagang nagbubukas ang palengke.", "Buhay na buhay ang palengke."]
+        answer: "Buhay na buhay ang palengke."
+        why: "Oras lang ang sinasabi ng maagang pagbubukas. Wala sa teksto ang presyo ng isda."
+      - ask: "Nagbasa si Ina ng teksto tungkol sa tuka, pakpak at balahibo ng maya. Alin ang pinakaangkop na **pamagat**?"
+        level: hard
+        choices: ["Ang Tuka ng Maya", "Ang Katawan ng Maya", "Mga Hayop sa Mundo"]
+        answer: "Ang Katawan ng Maya"
+        why: "Tatlong bahagi ng katawan ng maya ang inilarawan."
+      - ask: "\"May asul, pula at puti ang watawat.\" Bakit **hindi** ito sapat na pangunahing ideya ng tekstong tungkol sa kulay, araw at mga bituin ng watawat?"
+        level: hard
+        choices: ["Masyado itong malawak.", "Hindi ito tungkol sa watawat.", "Hindi nito nasasaklaw ang araw at mga bituin."]
+        answer: "Hindi nito nasasaklaw ang araw at mga bituin."
+        why: "Kulay lang ang sinasabi nito. Dapat masaklaw ang lahat ng detalye."
+  - name: "Mga detalye at impormasyon"
+    questions:
+      - ask: "\"Maliit ang sampagita. Puti ito at mabango.\" Ano ang kulay ng sampagita?"
+        level: easy
+        choices: ["puti", "dilaw", "pula"]
+        answer: "puti"
+        why: "Sinabi sa teksto: puti ito."
+      - ask: "\"Matulungin si Kuya Rey. Binubuhat niya ang bilao ni Lola. Tinuturuan niya ako sa takdang-aralin.\" Alin ang **pansuportang detalye**?"
+        level: easy
+        choices: ["Tinuturuan niya ako sa takdang-aralin.", "Masungit si Kuya Rey.", "Matulungin si Kuya Rey."]
+        answer: "Tinuturuan niya ako sa takdang-aralin."
+        why: "Ipinakikita nito kung paano siya tumutulong."
+      - ask: "\"Nagbubukas ang aklatan nang ika-8 ng umaga. Tahimik dito.\" Kailan nagbubukas ang aklatan?"
+        level: easy
+        choices: ["ika-8 ng gabi", "tanghali", "ika-8 ng umaga"]
+        answer: "ika-8 ng umaga"
+        why: "Nasa unang pangungusap ang sagot."
+      - ask: "\"Gawa sa pawid ang bubong ng kubo. Kawayan ang sahig.\" Saan gawa ang bubong?"
+        level: easy
+        choices: ["pawid", "semento", "kawayan"]
+        answer: "pawid"
+        why: "Pawid ang bubong. Kawayan naman ang sahig."
+      - ask: "Ano ang ginagawa ng mga pansuportang detalye?"
+        level: easy
+        choices: ["nagsasabi ng pamagat lang", "nagpapaliwanag sa pangunahing ideya", "nagpapalit ng paksa"]
+        answer: "nagpapaliwanag sa pangunahing ideya"
+        why: "Parang mga paa ng mesa ang mga detalye."
+      - ask: "\"Mainam na pasalubong ang pastilyas. Matamis ito. Magaan itong dalhin. Mataas ang bundok.\" Aling pangungusap ang hindi kabilang?"
+        level: hard
+        choices: ["Matamis ito.", "Magaan itong dalhin.", "Mataas ang bundok."]
+        answer: "Mataas ang bundok."
+        why: "Tungkol sa pastilyas ang teksto, hindi sa bundok."
+      - ask: "Pangunahing ideya: \"Masipag ang mga langgam.\" Alin ang susuporta rito?"
+        level: hard
+        choices: ["May anim na paa ang langgam.", "Maliit at itim ang mga langgam.", "Buong araw silang naghahakot ng pagkain."]
+        answer: "Buong araw silang naghahakot ng pagkain."
+        why: "Ang paghahakot buong araw ang nagpapakita ng sipag."
+      - ask: "\"Malawak ang plaza. May entablado sa gitna. Sa kanan nito ang simbahan, at sa kaliwa ang munisipyo.\" Ano ang nasa kaliwa ng entablado?"
+        level: hard
+        choices: ["ang munisipyo", "ang plaza", "ang simbahan"]
+        answer: "ang munisipyo"
+        why: "Sa kanan ang simbahan, at sa kaliwa ang munisipyo."
+      - ask: "\"Malaki at bilog ang pakwan. Berde ang balat nito. Pula at makatas ang laman.\" Alin ang tamang impormasyon mula rito?"
+        level: hard
+        choices: ["Tuyo ang laman ng pakwan.", "Pula ang balat ng pakwan.", "Magkaiba ang kulay ng balat at ng laman."]
+        answer: "Magkaiba ang kulay ng balat at ng laman."
+        why: "Berde ang balat, at pula ang laman."
+      - ask: "Susulat ka ng teksto. Ang pangunahing ideya nito ay \"Ligtas ang aming paaralan.\" Aling detalye ang idadagdag mo?"
+        level: hard
+        choices: ["Asul ang pinta ng mga silid.", "May bantay sa tarangkahan buong araw.", "Marami akong kaibigan doon."]
+        answer: "May bantay sa tarangkahan buong araw."
+        why: "Ang bantay ang nagpapakita na ligtas ang paaralan."
+  - name: "Sariling reaksiyon"
+    questions:
+      - ask: "Ano ang **reaksiyon**?"
+        level: easy
+        choices: ["ang naiisip o nararamdaman mo sa nabasa", "ang bilang ng mga pangungusap", "ang pamagat ng teksto"]
+        answer: "ang naiisip o nararamdaman mo sa nabasa"
+        why: "Sarili mong naisip o naramdaman ang reaksiyon."
+      - ask: "Alin ang reaksiyon?"
+        level: easy
+        choices: ["May bahay ang pagong.", "Apat ang paa ng pagong.", "Humanga ako sa pagong."]
+        answer: "Humanga ako sa pagong."
+        why: "Sinasabi ng \"Humanga ako\" ang naramdaman. Impormasyon ang dalawang iba pa."
+      - ask: "Aling salita ang tumutulong magbigay ng dahilan?"
+        level: easy
+        choices: ["dahil", "kailan", "saan"]
+        answer: "dahil"
+        why: "\"Humanga ako, dahil...\" Kasunod nito ang dahilan."
+      - ask: "Alin ang impormasyon at **hindi** reaksiyon?"
+        level: easy
+        choices: ["Nagulat ako sa laki ng silid.", "Tatlo ang bintana ng silid.", "Natuwa ako sa silid."]
+        answer: "Tatlo ang bintana ng silid."
+        why: "Mabibilang ang mga bintana. Damdamin ang sinasabi ng dalawang iba pa."
+      - ask: "\"Nalungkot ako sa nabasa ko.\" Ano ang kulang para maging mas malinaw ang reaksiyon?"
+        level: easy
+        choices: ["ang pangalan ng guro", "ang dahilan", "ang petsa ngayon"]
+        answer: "ang dahilan"
+        why: "Mas malinaw ang reaksiyon kapag may dahilan."
+      - ask: "\"Marami nang plastik sa ilog. Nahihirapan ang mga isda.\" Aling reaksiyon ang may dahilan mula sa teksto?"
+        level: hard
+        choices: ["Nabahala ako, dahil nahihirapan ang mga isda.", "Nabahala ako, dahil mahal ang plastik.", "Nabahala ako. Tapos na."]
+        answer: "Nabahala ako, dahil nahihirapan ang mga isda."
+        why: "Nasa teksto ang paghihirap ng mga isda. Wala roon ang presyo."
+      - ask: "Natuwa si Ana sa teksto, pero nalungkot si Ben. Pareho silang may dahilan mula rito. Sino ang tama?"
+        level: hard
+        choices: ["Wala, dahil iba-iba ang sagot nila.", "Si Ana lang, dahil masaya siya.", "Puwedeng tama silang dalawa."]
+        answer: "Puwedeng tama silang dalawa."
+        why: "Magkakaiba ang reaksiyon ng mga tao. Mahalaga ang dahilan."
+      - ask: "\"Kayang mabuhay ng buto sa tuyong lupa nang matagal. Tumutubo ito kapag umulan.\" Aling reaksiyon ang **hindi** tugma sa teksto?"
+        level: hard
+        choices: ["Natuwa ako, dahil tumutubo ito kapag umulan.", "Nainis ako, dahil ayaw tumubo ng buto kahit umulan.", "Namangha ako, dahil nakapaghihintay ang buto."]
+        answer: "Nainis ako, dahil ayaw tumubo ng buto kahit umulan."
+        why: "Sinabi sa teksto na tumutubo ang buto kapag umulan."
+      - ask: "Sinabi ni Rico: \"Nagustuhan ko ang teksto, dahil maikli ang pangalan ko.\" Ano ang dapat niyang baguhin?"
+        level: hard
+        choices: ["wala, dahil may \"dahil\" na", "ang dahilan, para tungkol ito sa teksto", "ang salitang \"nagustuhan\" lang"]
+        answer: "ang dahilan, para tungkol ito sa teksto"
+        why: "Dapat galing sa binasa ang dahilan."
+      - ask: "\"Isang araw lang nabubuhay ang bulaklak ng gumamela.\" Alin ang reaksiyon na may dahilan?"
+        level: hard
+        choices: ["Isang araw lang nabubuhay ang bulaklak.", "Bulaklak ang gumamela, dahil may talulot ito.", "Nagulat ako, dahil isang araw lang pala ang buhay nito."]
+        answer: "Nagulat ako, dahil isang araw lang pala ang buhay nito."
+        why: "Sinasabi ng \"Nagulat ako\" ang naramdaman, at mula sa teksto ang dahilan. Impormasyon ang iba."

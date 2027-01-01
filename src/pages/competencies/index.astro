@@ -2,35 +2,35 @@
 /** For teachers: where to find every mapped competency, by grade and subject. */
 import { speak } from '../../config/language';
 import { competencyLists } from '../../curriculum/competencies';
-import { getLevel } from '../../curriculum/levels';
+import { levels } from '../../curriculum/levels';
 import { competencySubjectIn } from '../../curriculum/names';
 import Base from '../../layouts/Base.astro';
 
 const { language, to, say } = speak(Astro.url);
 const words = say({
   en: {
-    title: 'Competencies for Grades 1 to 6', description: "DepEd's MATATAG competencies for Grades 1 to 6, by subject and term, and the lessons we have for them.",
+    title: 'Competencies from Kindergarten to Grade 6', description: "DepEd's MATATAG competencies from Kindergarten to Grade 6, by subject and term, and the lessons we have for them.",
     lede: 'What DepEd asks children to learn in each grade, by subject and term. Teachers can see which competencies already have a lesson here.',
     source: "We copied these from DepEd's three-term Budget of Work for school year 2026-2027, using the copies on CEAP's website. We haven't compared them with DepEd's own files yet, and that document gives no competency codes.",
     missing: 'Not listed yet: Araling Panlipunan, Music and Arts, and PE and Health for Grades 4 to 6, and Grade 5 EPP except ICT.',
     count: (n: number) => `${n} competencies`,
   },
   fil: {
-    title: 'Mga kasanayan para sa Grade 1 hanggang 6', description: 'Ang mga kasanayan sa MATATAG ng DepEd para sa Grade 1 hanggang 6, ayon sa asignatura at termino, at ang mga aralin namin para sa mga ito.',
+    title: 'Mga kasanayan mula Kindergarten hanggang Grade 6', description: 'Ang mga kasanayan sa MATATAG ng DepEd mula Kindergarten hanggang Grade 6, ayon sa asignatura at termino, at ang mga aralin namin para sa mga ito.',
     lede: 'Ang ipinatututuhan ng DepEd sa mga bata sa bawat grade, ayon sa asignatura at termino. Makikita ng mga guro kung aling kasanayan ang may aralin na rito.',
     source: 'Kinopya namin ang mga ito sa three-term Budget of Work ng DepEd para sa taong panuruan 2026-2027, mula sa mga kopya sa website ng CEAP. Hindi pa namin naihahambing ang mga ito sa sariling files ng DepEd, at walang code ng kasanayan ang dokumentong iyon.',
     missing: 'Wala pa rito: Araling Panlipunan, Music and Arts, at PE and Health para sa Grade 4 hanggang 6, at ang EPP ng Grade 5 maliban sa ICT.',
     count: (n: number) => `${n} kasanayan`,
   },
   ceb: {
-    title: 'Mga kahanas para sa Grade 1 hangtod 6', description: 'Ang mga kahanas sa MATATAG sa DepEd para sa Grade 1 hangtod 6, sumala sa asignatura ug termino, ug ang among mga leksyon para niini.',
+    title: 'Mga kahanas gikan sa Kindergarten hangtod sa Grade 6', description: 'Ang mga kahanas sa MATATAG sa DepEd gikan sa Kindergarten hangtod sa Grade 6, sumala sa asignatura ug termino, ug ang among mga leksyon para niini.',
     lede: 'Ang gipakat-on sa DepEd sa mga bata sa matag grade, sumala sa asignatura ug termino. Makita sa mga magtutudlo kon asa nga kahanas ang aduna nay leksyon dinhi.',
     source: 'Gikopya namo kini gikan sa three-term Budget of Work sa DepEd para sa tuig sa pagtungha 2026-2027, gamit ang mga kopya sa website sa CEAP. Wala pa namo kini ikumpara sa kaugalingong mga file sa DepEd, ug walay code sa kahanas ang maong dokumento.',
     missing: 'Wala pa dinhi: Araling Panlipunan, Music and Arts, ug PE and Health para sa Grade 4 hangtod 6, ug ang EPP sa Grade 5 gawas sa ICT.',
     count: (n: number) => `${n} ka kahanas`,
   },
 });
-const grades = [...new Set(competencyLists.map((list) => list.level))].map((id) => ({ level: getLevel(id), lists: competencyLists.filter((list) => list.level === id) }));
+const grades = levels.map((level) => ({ level, lists: competencyLists.filter((list) => list.level === level.id) }));
 ---
 <Base title={words.title} description={words.description}>
   <div class="masthead">

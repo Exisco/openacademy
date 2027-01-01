@@ -27,6 +27,14 @@ it.each(pages)('%s has no script written into the page, which the security polic
   expect(readFileSync(join('dist', page), 'utf8').replaceAll('<script type="application/ld+json">', '')).not.toMatch(/<script(?![^>]*\ssrc=)|\son\w+="/);
 });
 
+it('keeps a bonus question out of the marked questions', () => {
+  const read = (file: string) => readFileSync(join('dist/exams', file), 'utf8');
+  const name = 'grade-5-english-fact-or-opinion';
+  const html = read(`${name}/index.html`);
+  expect(html.match(/<section[^>]*id="bonus"/)![0]).not.toContain('exam-question');
+  expect(read(`${name}/key.json`)).not.toContain('AI helper');
+});
+
 it('has no sample people, who belong only in the preview', () => {
   expect(pages.length).toBeGreaterThan(0);
   expect(pages.filter((page) => page.startsWith('samples') || readFileSync(join('dist', page), 'utf8').includes('/samples/'))).toEqual([]);
@@ -63,4 +71,12 @@ it.each(pages.filter((p) => /^((fil|ceb)\/)?submit-lesson\/index/.test(p)))('%s 
   const html = readFileSync(join('dist', page), 'utf8');
   const id = teacherVideos['submit-lesson'];
   expect(html.slice(0, html.indexOf('id="choose"'))).toContain(id ? `data-video="${id}"` : 'src="/videos/submit-lesson.mp4"');
+});
+
+it('serves the recordings of the voice that its games have and of the free voice, and no others', () => {
+  const said = pages.filter((f) => f.startsWith('games/')).flatMap((f) => [...readFileSync(join('dist', f), 'utf8').matchAll(/data-voice="\/voice\/games\/([^"]+)"/g)].map(([, file]) => file));
+  expect(said.length).toBeGreaterThan(0);
+  // Finder on a Mac may leave a .DS_Store.
+  const recordings = (folder: string) => readdirSync(folder).filter((name) => name !== '.DS_Store');
+  expect(recordings('dist/voice/games').sort()).toEqual([...new Set([...said, ...recordings('src/content/game-voices/kokoro')])].sort());
 });

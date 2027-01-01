@@ -1,5 +1,5 @@
 // The board of a lesson's full video, 1280 by 720. `npm run video -- make` joins this and a scene from this folder, and Khan Explainer renders it.
-// `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
+// `SITE` has the site's name, Mulat's face and the voice. `write`, `stroke`, `g`, `C`, `seg` and `scene` are Khan Explainer's. Don't reuse its names, such as `line`, `box`, `ring` and `check`.
 //
 // Everything below that draws gives back "ink": a function that draws more as its line is spoken. Colors are names: yellow, blue, orange, pink, green,
 // red, purple and white. x runs 60..1220 and y 60..690. The lower right corner, from x 1170 and y 585, belongs to Mulat's watermark.
@@ -70,9 +70,73 @@ const boxes = (n, x, y, color = 'white') => inTurn(...Array.from({ length: n }, 
 /** Colors in a row of `n` boxes, one by one. */
 const fillBoxes = (n, x, y, color) => inTurn(...Array.from({ length: n }, (_, i) => (p) => { if (p > 0) box1(x + i * STEP, y, color, 1, p); }));
 
+/** Points along an SVG path of one piece, drawn around 0, 0. Put it in its place with `at`. */
+function along(d) {
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', d);
+  const long = path.getTotalLength(), n = Math.ceil(long / 4);
+  return Array.from({ length: n + 1 }, (_, i) => { const { x, y } = path.getPointAtLength(long * i / n); return [x, y]; });
+}
+/** Points around an ellipse, or along a part of it, in degrees. 0 is at the right and 90 at the bottom. */
+const ellipse = (x, y, rx, ry, a = 0, b = 360) => Array.from({ length: 41 }, (_, i) => {
+  const r = (a + (b - a) * i / 40) * Math.PI / 180;
+  return [x + rx * Math.cos(r), y + ry * Math.sin(r)];
+});
+/** An open line through points. */
+const trail = (points, color = 'white', width = 7) => (p) => stroke(points, p, { color: C[color], width });
+/** A closed outline that fills with its color at the end. */
+const blob = (points, color, much = .3) => (p) => { tint(points, color, much * seg(p, .7, 1)); trail(points, color)(seg(p, 0, .8)); };
+/** Ink that is there from the start of its line, such as a drawing that stays after the board was wiped. */
+const ready = (ink) => () => ink(1);
+/** Ink that was drawn around 0, 0, put at x and y. `flip` mirrors it, and `turn` is in degrees. Not for words. */
+const at = (x, y, size, ink, { flip = false, turn = 0 } = {}) => (p) => {
+  const m = new DOMMatrix().translate(x, y).rotate(turn).scale(flip ? -size : size, size), before = pen;
+  pen = null;
+  g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f); ink(p); g.restore();
+  // The glowing tip of the chalk is drawn later, without this place and size.
+  if (pen) { const tip = m.transformPoint(new DOMPoint(...pen)); pen = [tip.x, tip.y]; } else pen = before;
+};
+const together = (...ink) => (p) => ink.forEach((draw) => draw(p));
+/** A person around 0, 0, the middle of the head: 40 up and 200 down. `hair` is short, long, bunches, bun or gray. `hands` is where each hand ends. */
+function someone(color, { hair = 'short', hands = [[-62, 112], [62, 112]] } = {}) {
+  const skirt = ['long', 'bunches', 'bun'].includes(hair) ? 50 : 32;
+  const locks = {
+    short: [trail(ellipse(0, 0, 40, 40, 185, 355), color, 18)],
+    long: [trail(along('M-44 52C-56 -10 -48 -44 0 -44C48 -44 56 -10 44 52'), color, 15)],
+    bunches: [blob(ellipse(-52, -14, 15, 22), color, .6), blob(ellipse(52, -14, 15, 22), color, .6), trail(ellipse(0, 0, 40, 40, 200, 340), color, 15)],
+    bun: [blob(ellipse(0, -56, 18, 15), color, .6), trail(ellipse(0, 0, 40, 40, 190, 350), color, 15)],
+    gray: [trail(ellipse(0, 0, 41, 41, 150, 215), 'white', 13), trail(ellipse(0, 0, 41, 41, -35, 30), 'white', 13), trail(ellipse(-14, -4, 12, 11), 'white', 4), trail(ellipse(14, -4, 12, 11), 'white', 4)],
+  }[hair];
+  return inTurn(
+    trail(ellipse(0, 0, 40, 40)),
+    together(...locks),
+    together(...[-14, 14].map((x) => trail(ellipse(x, -4, 3, 4), 'white', 6)), trail(ellipse(0, 8, 18, 14, 160, 20))),
+    shape([[-32, 48], [32, 48], [skirt, 140], [-skirt, 140]], color),
+    together(...hands.map(([x, y], i) => rule([i ? 26 : -26, 66], [x, y], 'white', 7))),
+    together(rule([-16, 142], [-16, 198], 'white', 7), rule([16, 142], [16, 198], 'white', 7)),
+  );
+}
+
+const mulat = new Image();
+mulat.src = `data:image/svg+xml;base64,${SITE.mulat}`;
+/** Mulat's face, which grows into place. */
+const face = (x, y, r) => (p) => {
+  const size = r * (1 - (1 - p) ** 3);
+  if (size <= 0) return;
+  for (const [wide, color] of [[1, '#fff'], [.93, '#e6f6ea']]) { g.fillStyle = color; g.beginPath(); g.arc(x, y, size * wide, 0, 7); g.fill(); }
+  if (mulat.complete) g.drawImage(mulat, x - size * .95, y - size * .95, size * 1.9, size * 1.9);
+};
+/** The end of every video. YouTube's own end screens and notification bell are off for videos made for kids, so this is drawn and spoken, without a bell. */
+const OUTRO = [
+  [`Follow ${SITE.spoken} for more free lessons!`, during(0, .3, face(640, 220, 140)), during(.1, .8, label(`Follow ${SITE.name} for more free lessons!`, 640, 470, 'white', 60))],
+  ['Grown-ups, please subscribe!', during(0, .7, label('Grown-ups, please subscribe!', 640, 580, 'yellow', 60))],
+  1.5,
+];
+
 /**
- * boards   one or two of them, each { title, lines }. A new board wipes the last one
+ * boards   one or two of them, or three for a story, each { title, lines }. A new board wipes the last one
  * turn     the lines after "Your turn!", which the kit says and writes at the top. Ask one thing, and leave room to think
+ *          The kit adds the end, which asks to follow and subscribe
  *
  * A line is ['What the voice says.', ...ink]. A number on its own is a silence in seconds.
  * The voice makes each line's drawing as long as the line, so nothing here needs a time. Split long sentences at commas.
@@ -88,8 +152,8 @@ function lesson({ boards, turn }) {
     return [{ ...beat([say, ink.length ? during(0, .4, heading) : heading, ...ink]), clear: i > 0 }, ...rest.map(beat)];
   };
   scene({
-    phonon: 'Juniper', rate: 150, gap: .35,
-    beats: [...boards.flatMap(board), { ...beat(['Your turn!', label('Your turn!', 640, 130, 'yellow', 80)]), clear: true }, ...turn.map(beat), { dur: 1.5 }],
+    ...SITE.voice, rate: 150, gap: .35,
+    beats: [...boards.flatMap(board), { ...beat(['Your turn!', label('Your turn!', 640, 130, 'yellow', 80)]), clear: true }, ...turn.map(beat), { dur: 1.5 }, ...OUTRO.map((line, i) => ({ ...beat(line), clear: i === 0 }))],
   });
 }
 

@@ -1,0 +1,196 @@
+minutes: 10
+materials:
+  en: Room to move
+  fil: Maluwag na lugar para makagalaw
+about:
+  en: Two tiny stories, a seed and a muddy dog, about what comes first, next and last.
+  fil: Dalawang maikling kuwento, isang buto at isang asong maputik, tungkol sa kung ano ang una, sunod at huli.
+screens:
+  - kind: cover
+    scene: "day: pot-seed 20, pot-sprout 50, flower-pot 80"
+    tip:
+      en: Sit together. You need room to move. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo. Kailangan ninyo ng maluwag na lugar para makagalaw. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "home: child 34, pot-seed 66"
+    en:
+      - "*First*, Ana plants a seed."
+    fil:
+      - "*Una*, nagtanim ng buto si Ana."
+    tip:
+      en: "Hold up one finger and say “first”. Ask: “What do you think will happen?”"
+      fil: "Itaas ang isang daliri at sabihin ang “una”. Itanong: “Ano kaya ang mangyayari?”"
+  - kind: look
+    scene: "home: child-watering 34, pot-seed 68"
+    en:
+      - "*Next*, Ana waters it."
+    fil:
+      - "*Sunod*, diniligan niya ito."
+    tip:
+      en: "Hold up two fingers and say “next”. Ask: “Why does the seed need water?”"
+      fil: "Itaas ang dalawang daliri at sabihin ang “sunod”. Itanong: “Bakit kailangan ng tubig ang buto?”"
+  - kind: look
+    scene: "day: child-waving 32, flower-pot 68"
+    en:
+      - "*Last*, a flower grows."
+    fil:
+      - "*Huli*, tumubo ang isang bulaklak."
+    tip:
+      en: Hold up three fingers and say “last”. Tell the whole story again with your fingers.
+      fil: Itaas ang tatlong daliri at sabihin ang “huli”. Ikuwento ulit ang lahat gamit ang mga daliri.
+  - kind: play
+    scenes:
+      - "home: pot-seed 50 big"
+      - "day: pot-sprout 50 big"
+      - "day: flower-pot 50 big"
+    en:
+      - Be a seed!
+      - "*First*, curl up small."
+      - "*Next*, stretch up tall."
+      - "*Last*, open your arms like a flower."
+    fil:
+      - Maging buto tayo!
+      - "*Una*, mamaluktot at magpaliit."
+      - "*Sunod*, tumayo at umunat pataas."
+      - "*Huli*, ibuka ang mga braso na parang bulaklak."
+    tip:
+      en: Put the screen down and play. Do it two or three times, and let your child say “first, next, last” the last time.
+      fil: Ibaba ang screen at maglaro. Gawin ito nang dalawa o tatlong beses, at sa dulo, ang bata naman ang magsasabi ng “una, sunod, huli”.
+  - kind: look
+    scene: "day: dog-muddy 50 big"
+    en:
+      - Here is another story.
+      - "*First*, Miso is muddy."
+    fil:
+      - May isa pang kuwento.
+      - "*Una*, maputik si Miso."
+    tip:
+      en: "Ask: “What does Miso need now?” Let your child guess."
+      fil: "Itanong: “Ano ang kailangan ni Miso ngayon?” Hayaang humula ang bata."
+  - kind: look
+    scene: "home: dog-bath 50 big"
+    en:
+      - "*Next*, Miso takes a bath."
+    fil:
+      - "*Sunod*, naligo si Miso."
+    tip:
+      en: "Ask: “Did you guess it?” Then: “What will Miso look like after the bath?”"
+      fil: "Itanong: “Nahulaan mo ba?” Pagkatapos: “Ano ang magiging hitsura ni Miso pagkatapos maligo?”"
+  - kind: look
+    scene: "home: dog 50 big"
+    en:
+      - "*Last*, Miso is clean."
+    fil:
+      - "*Huli*, malinis na si Miso."
+    tip:
+      en: "Tell the whole story together with three fingers: first, next, last."
+      fil: "Sabay na ikuwento ang lahat gamit ang tatlong daliri: una, sunod, huli."
+  - kind: play
+    scenes:
+      - "day: dog-muddy 50 big"
+      - "home: dog-bath 50 big"
+      - "home: dog 50 big"
+    en:
+      - Be Miso!
+      - "*First*, play in the mud."
+      - "*Next*, wash and scrub."
+      - "*Last*, shake yourself dry."
+    fil:
+      - Magkunwari tayong si Miso!
+      - "*Una*, maglaro sa putik."
+      - "*Sunod*, maligo at magkuskos."
+      - "*Huli*, ipagpag ang tubig sa katawan."
+    tip:
+      en: Put the screen down and act it out, with pretend mud and pretend water. Then swap, and let your child tell you what to do first, next and last.
+      fil: Ibaba ang screen at iarte ito, gamit ang kunwaring putik at kunwaring tubig. Pagkatapos, magpalit kayo, at ang bata ang magsasabi kung ano ang una, sunod at huli.
+  - kind: tap
+    ask:
+      en: What was Miso like at first?
+      fil: Ano ang hitsura ni Miso noong una?
+    right: 0
+    pictures:
+      - scene: "day: dog-muddy 50 big"
+        en: Miso is muddy.
+        fil: Maputik si Miso.
+      - scene: "home: dog 50 big"
+        en: Miso is clean.
+        fil: Malinis na si Miso.
+  - kind: tap
+    ask:
+      en: Miso is muddy. What happens next?
+      fil: Maputik si Miso. Ano ang susunod na mangyayari?
+    right: 1
+    pictures:
+      - scene: "home: dog 50 big"
+        en: Miso is clean.
+        fil: Malinis na si Miso.
+      - scene: "home: dog-bath 50 big"
+        en: Miso takes a bath.
+        fil: Naliligo si Miso.
+  - kind: tap
+    ask:
+      en: Think of Ana’s seed. What happens last?
+      fil: Isipin ang buto ni Ana. Ano ang huling nangyari?
+    right: 2
+    pictures:
+      - scene: "home: pot-seed 50 big"
+        en: Ana plants a seed.
+        fil: Nagtanim ng buto si Ana.
+      - scene: "home: child-watering 34, pot-seed 68"
+        en: Ana waters the seed.
+        fil: Diniligan ni Ana ang buto.
+      - scene: "day: flower-pot 50 big"
+        en: A flower grows.
+        fil: Tumubo ang isang bulaklak.
+  - kind: tap
+    ask:
+      en: What does Ana do first?
+      fil: Ano ang unang ginawa ni Ana?
+    right: 0
+    pictures:
+      - scene: "home: pot-seed 50 big"
+        en: Ana plants a seed.
+        fil: Nagtanim ng buto si Ana.
+      - scene: "day: flower-pot 50 big"
+        en: A flower grows.
+        fil: Tumubo ang isang bulaklak.
+  - kind: say
+    scene: "home: dog-bath 50 big"
+    en:
+      - Miso takes a bath. What happens last?
+      - You tell us!
+    fil:
+      - Naligo si Miso. Ano ang nangyari sa huli?
+      - Sabihin mo nga!
+    then:
+      en: "*Last*, Miso is clean."
+      fil: "*Huli*, malinis na si Miso."
+    tip:
+      en: Wait, and count to five in your head. “Clean!” is a good answer. Say the whole sentence together.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot ang “malinis!” Sabay ninyong sabihin ang buong pangungusap.
+  - kind: done
+    scene: "day: flower-pot 20, child-waving 46, dog 74 flip"
+    en:
+      - You can tell a story in order!
+      - "When you wash your hands, say it:"
+      - "“First, wet. Next, soap. Last, rinse!”"
+    fil:
+      - Kaya mo nang magkuwento nang sunod-sunod!
+      - "Kapag naghuhugas ka ng kamay, sabihin mo:"
+      - "“Una, basain ang kamay. Sunod, magsabon. Huli, magbanlaw!”"
+signs:
+  en:
+    - Does the three moves in order
+    - Finds what comes first, next or last
+    - Tells a story in order, first, next and last, in any language
+  fil:
+    - Nagagawa ang tatlong galaw nang sunod-sunod
+    - Nahahanap ang una, sunod o huli
+    - Naikukuwento nang sunod-sunod ang una, sunod at huli, sa anumang wika
+after:
+  en: If two of these come easily, go on to a new lesson. If not, say “first, next, last” while you dress or cook, and play again tomorrow. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, sabihin ang “una, sunod, huli” habang nagbibihis o nagluluto, at maglaro ulit bukas. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

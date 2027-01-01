@@ -17,7 +17,7 @@ export const subjectColours: Record<string, string> = {
 
 /** Each grade's door in the corridor, and its number block at the foot of the page. */
 export const gradeColours: Record<string, string> = {
-  kinder: '#e3c08c',
+  kinder: '#b3306b',
   'grade-1': '#d8352a',
   'grade-2': '#c85600',
   'grade-3': '#1b7f45',
@@ -28,6 +28,7 @@ export const gradeColours: Record<string, string> = {
 
 /** Each grade's walls and floor. They get calmer as children get older. */
 export const roomColours: Record<string, string> = {
+  kinder: '--wall: #c9ecdd; --panel: #f2a65a; --floor: #a5672f; --skirting: #7a4a1e',
   'grade-1': '--wall: #ffdd75; --panel: #46b3a0; --floor: #b23a2a; --skirting: #8c2a1d',
   'grade-2': '--wall: #ffc9a3; --panel: #4f9fd0; --floor: #8a5a2b; --skirting: #6b431d',
   'grade-3': '--wall: #cdebae; --panel: #eab54a; --floor: #7a4a1e; --skirting: #5c3614',
@@ -38,7 +39,7 @@ export const roomColours: Record<string, string> = {
 
 /** The thing in the window of each grade's door, with a colour of its own. */
 export const gradeDoors: Record<string, [thing: Parameters<typeof objectAlone>[0], fill: string]> = {
-  kinder: ['star', '#ffffff'],
+  kinder: ['star', '#ffd15c'],
   'grade-1': ['mango', '#ffd15c'],
   'grade-2': ['fish', '#8ed6f0'],
   'grade-3': ['sprout', '#9bdb6b'],

@@ -121,10 +121,69 @@ describe('lesson text', () => {
 });
 
 describe('pictures', () => {
-  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15', 'groups cap 5 3', 'row 5 3', 'bar 18 ? = 52', 'bar 18 34 = ?', 'bar 5 5 5 = ?', 'compare Ana 45 Ben 28 = ?', 'compare Ana 45 Ben ? = 17'])('"%s" is drawn with a description', (line) =>
+  it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'protractor 60', 'protractor 135 left', 'shapes parallelogram rhombus trapezoid trapezoid-turned kite four-sides', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15', 'groups cap 5 3', 'row 5 3', 'bar 18 ? = 52', 'bar 18 34 = ?', 'bar 5 5 5 = ?', 'compare Ana 45 Ben 28 = ?', 'compare Ana 45 Ben ? = 17'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'protractor', 'protractor 0', 'protractor 62', 'protractor 180', 'protractor 60 right', 'protractor 60 left 5', 'shapes diamond', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
+});
+
+describe('shapes with four sides', () => {
+  /** The sides of a shape, in order, each as its slope and its length. */
+  const sides = (name: string) => {
+    // Every new one is one path of corners, with H and V for level and upright sides.
+    const path = /<path d="([^"]+)z"/.exec(renderPicture(`shapes ${name}`, 'en'))![1];
+    let [x, y] = [0, 0];
+    const corners = [...path.matchAll(/([MLHV ])([\d.]+)(?: ([\d.]+))?/g)].map(([, kind, a, b]) => {
+      if (kind === 'H') x = +a;
+      else if (kind === 'V') y = +a;
+      else [x, y] = [+a, +b];
+      return [x, y];
+    });
+    expect(corners).toHaveLength(4);
+    return corners.map(([x, y], i) => [corners[(i + 1) % 4][0] - x, corners[(i + 1) % 4][1] - y]);
+  };
+  const parallel = (name: string) => {
+    const [a, b, c, d] = sides(name);
+    return [[a, c], [b, d]].filter(([p, q]) => p[0] * q[1] === p[1] * q[0]).length;
+  };
+  const lengths = (name: string) => sides(name).map(([x, y]) => +Math.hypot(x, y).toFixed(2));
+  it('have the pairs of parallel sides that their names promise', () => {
+    expect(Object.fromEntries(['parallelogram', 'rhombus', 'trapezoid', 'trapezoid-turned', 'kite', 'four-sides'].map((name) => [name, parallel(name)])))
+      .toEqual({ parallelogram: 2, rhombus: 2, trapezoid: 1, 'trapezoid-turned': 1, kite: 0, 'four-sides': 0 });
+  });
+  it('have equal sides only where they should', () => {
+    expect(new Set(lengths('rhombus')).size).toBe(1);
+    expect(new Set(lengths('parallelogram')).size).toBe(2);
+    const [a, b, c, d] = lengths('kite');
+    expect([a === d, b === c, a === b]).toEqual([true, true, false]);
+    // Far enough apart to see, and to measure on paper.
+    const sorted = lengths('four-sides').sort((p, q) => p - q);
+    for (const i of [1, 2, 3]) expect(sorted[i] - sorted[i - 1]).toBeGreaterThan(2);
+  });
+  it('are named in Filipino in a Filipino lesson', () => expect(renderPicture('shapes square trapezoid-turned', 'fil')).toContain('aria-label="A: parisukat; B: trapezoid na nakapihit"'));
+});
+
+it.each([['60', 60], ['60 left', 120], ['135', 135], ['5', 5], ['175 left', 5]])('the line of "protractor %s" points at its number', (words, turn) => {
+  const html = renderPicture(`protractor ${words}`, 'en');
+  const [x, y] = /cx="([\d.]+)" cy="([\d.]+)" r="4"/.exec(html)!.slice(1).map(Number);
+  const ends = [...html.matchAll(new RegExp(`M${x} ${y}L([\\d.]+) ([\\d.]+)(?=M|" fill="none")`, 'g'))].map(([, a, b]) => (Math.atan2(y - +b, +a - x) * 180) / Math.PI);
+  expect(ends).toHaveLength(2);
+  expect(ends[1]).toBeCloseTo(turn, 1);
+  const [degrees, side] = words.split(' ');
+  expect(html).toContain(`${degrees}-degree angle`);
+  const numbers = [...html.matchAll(/<text x="([\d.]+)" y="([\d.]+)">(\d+)<\/text>/g)];
+  // The numbers at the two ends hang below the base line, so a 5-degree line never runs through them.
+  const atEnds = numbers.filter(([, , , value]) => value === '0' || value === '180');
+  expect(atEnds).toHaveLength(4);
+  for (const [, , b] of atEnds) expect(+b - y).toBeGreaterThan(12);
+  // Only every tenth degree has a number. The two on the line, from the inner row to the outer one:
+  if (turn % 10) return;
+  const onLine = numbers
+    .map(([, a, b, value]) => ({ value, far: Math.hypot(+a - x, y - +b), turn: (Math.atan2(y - +b, +a - x) * 180) / Math.PI }))
+    .filter((n) => Math.abs(n.turn - turn) < 5)
+    .sort((p, q) => p.far - q.far);
+  expect(onLine).toHaveLength(2);
+  expect(onLine[side ? 1 : 0].value).toBe(degrees);
 });
 
 it('a bar never gives away the number to find', () => {

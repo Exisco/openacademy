@@ -20,7 +20,7 @@ export interface Level {
 }
 
 export const levels: Level[] = [
-  { id: 'kinder', name: 'Kinder', ages: 'Age 5', reading: 'early', open: false },
+  { id: 'kinder', name: 'Kinder', ages: 'Age 5', reading: 'early', open: true },
   { id: 'grade-1', name: 'Grade 1', ages: 'Ages 6 to 7', reading: 'early', open: true },
   { id: 'grade-2', name: 'Grade 2', ages: 'Ages 7 to 8', reading: 'early', open: true },
   { id: 'grade-3', name: 'Grade 3', ages: 'Ages 8 to 9', reading: 'middle', open: true },
@@ -28,6 +28,9 @@ export const levels: Level[] = [
   { id: 'grade-5', name: 'Grade 5', ages: 'Ages 10 to 11', reading: 'upper', open: true },
   { id: 'grade-6', name: 'Grade 6', ages: 'Ages 11 to 12', reading: 'upper', open: true },
 ];
+
+/** The grades that have subjects and exams. Kindergarten has picture books instead: see src/kindergarten/. */
+export const gradeLevels = levels.filter((l) => l.open && l.id !== 'kinder');
 
 export function getLevel(id: string): Level {
   const level = levels.find((l) => l.id === id);

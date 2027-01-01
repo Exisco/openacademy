@@ -1,0 +1,112 @@
+plan: mahalaga-ang-bawat-isa
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Natatangi at mahalaga ang bawat isa"
+    questions:
+      - ask: "Ano ang ibig sabihin ng **natatangi**?"
+        level: easy
+        choices: ["laging mag-isa", "pinakamabilis sa lahat", "walang ibang katulad na katulad mo"]
+        answer: "walang ibang katulad na katulad mo"
+        why: "Walang ibang taong katulad na katulad mo. Kaya natatangi ka."
+      - ask: "Sino ang mahalaga?"
+        level: easy
+        choices: ["ang bawat tao", "ang mga matatangkad lang", "ang mga nananalo lang"]
+        answer: "ang bawat tao"
+        why: "Mahalaga ang bawat tao, anuman ang kaya niya."
+      - ask: "Magkaiba ang gusto nina Ella at Noel. Ayos lang ba iyon?"
+        level: easy
+        choices: ["Hindi, dapat pareho sila", "Oo, magkakaiba ang mga tao", "Hindi, dapat gayahin ni Noel si Ella"]
+        answer: "Oo, magkakaiba ang mga tao"
+        why: "May sariling gusto ang bawat tao."
+      - ask: "Alin ang magandang sabihin sa sarili?"
+        level: easy
+        choices: ["Wala akong silbi.", "Dapat pareho ako ng iba.", "Mahalaga ako."]
+        answer: "Mahalaga ako."
+        why: "Pinahahalagahan mo ang sarili kapag sinasabi mong mahalaga ka."
+      - ask: "Bakit natin tinatawag ang tao sa pangalan niya?"
+        level: easy
+        choices: ["para magalit siya", "para ipakita ang paggalang", "para matakot siya"]
+        answer: "para ipakita ang paggalang"
+        why: "May sariling pangalan ang bawat tao. Iginagalang natin siya kapag ginagamit natin ito."
+      - ask: "Natalo si Tess sa takbuhan. Ano ang totoo?"
+        level: hard
+        choices: ["Mahalaga pa rin siya", "Mas mahalaga na ang nanalo", "Hindi na siya dapat maglaro"]
+        answer: "Mahalaga pa rin siya"
+        why: "Hindi nababawasan ang halaga ng tao kapag natalo."
+      - ask: "Ayaw na ni Ivan ng krayola niya, dahil iba ang gamit ng mga kaklase. Gusto lang niya silang gayahin. Ano ang masasabi mo?"
+        level: hard
+        choices: ["Kunin mo ang sa kanila.", "Itapon mo na iyan.", "Ayos lang na iba ang gamit mo."]
+        answer: "Ayos lang na iba ang gamit mo."
+        why: "Hindi kailangang gayahin ang iba para maging mahalaga."
+      - ask: "Magaling kumanta si Fe. Magaling magtanim si Gil. Sino ang mas mahalaga?"
+        level: hard
+        choices: ["si Gil", "Pareho silang mahalaga", "si Fe"]
+        answer: "Pareho silang mahalaga"
+        why: "Magkaiba ang kakayahan nila, pero pareho silang mahalaga."
+      - ask: "Magkakaiba ang gawa ng apat na bata para sa isang dula. Bakit mabuti ito?"
+        level: hard
+        choices: ["Mas mabilis silang mag-aaway", "Nakatutulong ang kakayahan ng bawat isa", "Isa lang ang kailangang gumawa"]
+        answer: "Nakatutulong ang kakayahan ng bawat isa"
+        why: "Mas maganda ang nabubuo kapag may naiaambag ang bawat isa."
+      - ask: "Kambal sina Ara at Ana. Magkamukha sila. Natatangi ba ang bawat isa?"
+        level: hard
+        choices: ["Si Ara lang ang natatangi", "Hindi, dahil magkamukha sila", "Oo, may sarili silang gusto at isip"]
+        answer: "Oo, may sarili silang gusto at isip"
+        why: "Kahit magkamukha, magkaiba pa rin silang tao."
+  - name: "Ipakitang mahalaga ang iba"
+    questions:
+      - ask: "Nagsasalita ang kaklase mo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["Tatalikod ako", "Makikinig ako", "Sisigaw ako"]
+        answer: "Makikinig ako"
+        why: "Pinahahalagahan natin ang tao kapag nakikinig tayo."
+      - ask: "Mag-isa si Nilo sa palaruan. Ano ang puwede mong sabihin?"
+        level: easy
+        choices: ["\"Gusto mo bang sumali?\"", "\"Hindi ka puwede rito.\"", "\"Umalis ka riyan.\""]
+        answer: "\"Gusto mo bang sumali?\""
+        why: "Isali natin ang iba. Tanungin muna kung gusto niya."
+      - ask: "Maganda ang ginawa ng kaibigan mo. Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Mas maganda ang sa akin.\"", "\"Ang ganda ng gawa mo!\"", "\"Pangit iyan.\""]
+        answer: "\"Ang ganda ng gawa mo!\""
+        why: "Pinupuri natin ang mabuting ginawa ng iba."
+      - ask: "May bagong batang kapitbahay. Iba ang wika niya. Kasama mo si Nanay. Ano ang tama?"
+        level: easy
+        choices: ["Ngumiti at makipagkilala", "Pagtawanan ang salita niya", "Huwag siyang pansinin"]
+        answer: "Ngumiti at makipagkilala"
+        why: "Igalang ang wika ng iba. Puwede ka pang matuto ng bagong salita."
+      - ask: "Alin ang nakasasakit sa iba?"
+        level: easy
+        choices: ["pagbati", "panunukso", "pakikinig"]
+        answer: "panunukso"
+        why: "Nakasasakit ang panunukso. Iwasan natin ito."
+      - ask: "Tinutukso si Pia dahil sa buhok niya. Nakita mo ito. Ano ang pinakamabuti?"
+        level: hard
+        choices: ["Umalis at huwag magsabi kahit kanino", "Makitawa para hindi ka tuksuhin", "Samahan si Pia at magsabi sa guro"]
+        answer: "Samahan si Pia at magsabi sa guro"
+        why: "Kailangan ni Pia ng kakampi, at makatutulong ang guro."
+      - ask: "Gumagamit ng wheelchair si Rey. Gusto ninyong maglaro. Ano ang unang gagawin?"
+        level: hard
+        choices: ["Sabihing manood na lang siya", "Itanong kay Rey kung anong laro ang gusto niya", "Itulak ang wheelchair nang walang paalam"]
+        answer: "Itanong kay Rey kung anong laro ang gusto niya"
+        why: "Siya ang mas nakaaalam ng gusto at kaya niya. Magtanong muna."
+      - ask: "Natawa ka sa damit ng kaklase mo, pero hindi mo sinasadya. Nalungkot siya. Ano ang gagawin mo?"
+        level: hard
+        choices: ["Tatawa ulit ako", "Hihingi ako ng paumanhin", "Sasabihin kong kasalanan niya"]
+        answer: "Hihingi ako ng paumanhin"
+        why: "Kapag nakasakit tayo, humihingi tayo ng paumanhin."
+      - ask: "Magkaiba ang paraan ng pagdarasal nina Sari at Joy. Alin ang nagpapakita ng paggalang?"
+        level: hard
+        choices: ["Tahimik na paghihintay habang nagdarasal ang isa", "Pagtawa sa dasal ng isa", "Pagpilit sa isa na magpalit"]
+        answer: "Tahimik na paghihintay habang nagdarasal ang isa"
+        why: "Iginagalang natin ang pananampalataya ng bawat isa."
+      - ask: "Mahiyain si Kim at ayaw niyang kumanta sa harap. Ano ang paraan para maisali siya?"
+        level: hard
+        choices: ["Bigyan siya ng ibang gawaing gusto niya", "Pilitin siyang kumanta", "Alisin siya sa pangkat"]
+        answer: "Bigyan siya ng ibang gawaing gusto niya"
+        why: "May ibang maiaambag si Kim, tulad ng pagguhit o pagtambol."

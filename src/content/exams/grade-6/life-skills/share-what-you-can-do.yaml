@@ -1,0 +1,164 @@
+plan: share-what-you-can-do
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Dignity and being unique"
+    questions:
+      - ask: "What is **dignity**?"
+        level: easy
+        choices: ["a prize for winning", "the worth every person has", "a kind of dance"]
+        answer: "the worth every person has"
+        why: "People have dignity just by being people."
+      - ask: "What does **unique** mean?"
+        level: easy
+        choices: ["You are better than everyone.", "You are the same as everyone.", "There is no one else exactly like you."]
+        answer: "There is no one else exactly like you."
+        why: "Each person has their own mix of talents and stories."
+      - ask: "Who has dignity?"
+        level: easy
+        choices: ["every person", "only winners", "only adults"]
+        answer: "every person"
+        why: "Nobody has to earn dignity."
+      - ask: "Lito lost a race. What happened to his dignity?"
+        level: easy
+        choices: ["It got smaller.", "It stayed the same.", "It went to the winner."]
+        answer: "It stayed the same."
+        why: "A race can't take away a person's worth."
+      - ask: "Ella likes science, and her twin likes basketball. What is a respectful way to see this?"
+        level: easy
+        choices: ["Only one of them is right.", "One of them must change.", "Each one has her own interests."]
+        answer: "Each one has her own interests."
+        why: "Even twins are unique."
+      - ask: "A new classmate speaks with a different accent. Some children copy it to laugh at her. Which action shows respect for her dignity?"
+        level: hard
+        choices: ["saying \"Please stop\" and inviting her to join you", "telling her to stop talking", "laughing, but quietly"]
+        answer: "saying \"Please stop\" and inviting her to join you"
+        why: "It protects her and includes her. If the teasing goes on, or you don't feel safe speaking up, tell an adult you trust."
+      - ask: "Kuya says, \"I didn't finish school, so I don't matter.\" Which answer fits what dignity means?"
+        level: hard
+        choices: ["\"You matter only if you win something.\"", "\"You will matter when you earn more.\"", "\"You matter because you are a person.\""]
+        answer: "\"You matter because you are a person.\""
+        why: "Dignity doesn't depend on school or money."
+      - ask: "Why can knowing that **you** are unique help you respect **others**?"
+        level: hard
+        choices: ["They should become like you.", "They are unique in their own way too.", "They have no talents."]
+        answer: "They are unique in their own way too."
+        why: "The same reason for valuing yourself applies to them."
+      - ask: "Which sentence shows self-respect **and** respect for others?"
+        level: hard
+        choices: ["\"I'd like a turn too, please.\"", "\"My turn matters most.\"", "\"Never mind me. I don't count.\""]
+        answer: "\"I'd like a turn too, please.\""
+        why: "It speaks up for yourself and stays kind."
+      - ask: "Ana got the highest score. Ben got the lowest. Which statement is true?"
+        level: hard
+        choices: ["Ben has no talents.", "Ana has more dignity.", "They have equal worth as people."]
+        answer: "They have equal worth as people."
+        why: "A score measures one test, not a person."
+  - name: "Growing a talent"
+    questions:
+      - ask: "What is a **habit**?"
+        level: easy
+        choices: ["something you do once", "something you buy", "something you do often"]
+        answer: "something you do often"
+        why: "A habit is repeated until it feels natural."
+      - ask: "Which is a talent that isn't done on a stage?"
+        level: easy
+        choices: ["listening well to a sad friend", "singing in a concert", "acting in a play"]
+        answer: "listening well to a sad friend"
+        why: "It helps someone, even without a crowd."
+      - ask: "Which question can help you find your talent?"
+        level: easy
+        choices: ["\"What is the most expensive?\"", "\"What do I enjoy doing?\"", "\"Who can I beat?\""]
+        answer: "\"What do I enjoy doing?\""
+        why: "Things you enjoy are a good place to look."
+      - ask: "What helps a talent grow?"
+        level: easy
+        choices: ["hiding it forever", "waiting for luck", "regular practice"]
+        answer: "regular practice"
+        why: "Practice makes a skill stronger."
+      - ask: "How long is a good **first** practice plan for a busy child?"
+        level: easy
+        choices: ["10 minutes a day", "10 hours a day", "no time at all"]
+        answer: "10 minutes a day"
+        why: "A small plan is easier to keep."
+      - ask: "Which plan says **when, what and how long**?"
+        level: hard
+        choices: ["I will play the guitar more.", "After breakfast, I will play the guitar for 15 minutes.", "I will be the best guitar player."]
+        answer: "After breakfast, I will play the guitar for 15 minutes."
+        why: "It has a time, an action and a length."
+      - ask: "Joy plans to read after dinner, but she always falls asleep. What is the best change?"
+        level: hard
+        choices: ["Read after lunch instead.", "Read for three hours after dinner.", "Stop reading for good."]
+        answer: "Read after lunch instead."
+        why: "The habit stays, and the time fits her better."
+      - ask: "Dan missed one day of practice. Which thought helps him keep the habit?"
+        level: hard
+        choices: ["\"I must practice all night.\"", "\"One miss means I failed.\"", "\"I'll start again today.\""]
+        answer: "\"I'll start again today.\""
+        why: "One missed day doesn't end a habit."
+      - ask: "Mara says, \"I drew badly at first, so I have no talent.\" What did she forget?"
+        level: hard
+        choices: ["Only singing is a talent.", "A talent can grow with practice.", "Talents are only for adults."]
+        answer: "A talent can grow with practice."
+        why: "Skills often start small."
+      - ask: "People often ask Rey to explain math to them. He says he has no talent. What could his talent be?"
+        level: hard
+        choices: ["teaching others", "cooking rice", "running fast"]
+        answer: "teaching others"
+        why: "What people ask you for can be a clue."
+  - name: "Sharing with others"
+    questions:
+      - ask: "Which one is **sharing** a talent?"
+        level: easy
+        choices: ["saying you are the best", "hiding your work from everyone", "teaching your cousin to fold a paper boat"]
+        answer: "teaching your cousin to fold a paper boat"
+        why: "It helps your cousin learn."
+      - ask: "Which one is **showing off**?"
+        level: easy
+        choices: ["\"Would you like to try?\"", "\"None of you can do this. Only I can.\"", "\"Thank you for watching.\""]
+        answer: "\"None of you can do this. Only I can.\""
+        why: "It makes others feel small."
+      - ask: "Someone praises your cooking. Which is an honest and kind answer?"
+        level: easy
+        choices: ["\"Thank you. I practiced a lot.\"", "\"I know. You can't cook.\"", "\"No, it's terrible.\""]
+        answer: "\"Thank you. I practiced a lot.\""
+        why: "It accepts the praise and tells the truth."
+      - ask: "You feel shy about singing. What is a small first step?"
+        level: easy
+        choices: ["Never sing again.", "Sing for one person you trust.", "Shout at people who listen."]
+        answer: "Sing for one person you trust."
+        why: "A small step can make sharing easier."
+      - ask: "Who should decide which talent **you** share?"
+        level: easy
+        choices: ["a stranger", "the loudest classmate", "you"]
+        answer: "you"
+        why: "It is your talent, so you choose."
+      - ask: "Leo fixes bikes. Which action uses his talent to help his community?"
+        level: hard
+        choices: ["helping a neighbor repair a flat tire", "keeping his tools locked up", "telling everyone that his bike is the best"]
+        answer: "helping a neighbor repair a flat tire"
+        why: "His skill solves someone's problem."
+      - ask: "Nina finished her artwork early. Which choice shows sharing, not showing off?"
+        level: hard
+        choices: ["holding it up and laughing at others' work", "asking a friend if they would like help", "doing a friend's work without asking"]
+        answer: "asking a friend if they would like help"
+        why: "Asking first is helpful and respectful."
+      - ask: "Your friend writes poems but doesn't want them read in class. What is the respectful thing to do?"
+        level: hard
+        choices: ["Let your friend decide.", "Post them online for your friend.", "Read them aloud as a surprise."]
+        answer: "Let your friend decide."
+        why: "The poems belong to your friend."
+      - ask: "Paolo wants to post a dance video online. What should he do **first**?"
+        level: hard
+        choices: ["Send it to strangers.", "Add his school and address.", "Talk about it with a parent or guardian."]
+        answer: "Talk about it with a parent or guardian."
+        why: "A trusted adult can help keep him safe."
+      - ask: "Two friends want to make a gift for their teacher. Ina draws well, and Sol writes well. Which plan values both talents?"
+        level: hard
+        choices: ["Ina draws the card, and Sol writes the message.", "Ina does it all, and Sol watches.", "They argue about who is better."]
+        answer: "Ina draws the card, and Sol writes the message."
+        why: "Each one shares what they do well."

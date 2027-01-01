@@ -42,6 +42,7 @@ const questions = concepts.flatMap((c, concept) =>
   c.questions.map((q) => ({
     ...q, concept, right: q.choices.indexOf(q.answer), html: { ask: html(q.ask), choices: q.choices.map(html), answer: html(q.answer), why: html(q.why) },
   })));
+const bonus = 'bonus' in facts ? facts.bonus : undefined;
 /** Practising one concept asks up to this many at a time. */
 const more = 5;
 const longestTry = Math.max(exam.length, lesson ? more : 0);
@@ -124,6 +125,28 @@ const forSearch = [
         {lesson && readable.includes(lesson.id) && <a class="btn btn-ghost exam-btn" href={to(lessonUrl(lesson.id))}>{words.lesson}</a>}
         {!lesson && <a class="btn btn-ghost exam-btn" href={to(`/exams/#${level.id}`)} lang={siteLanguage}>{page.all}</a>}
       </p>
+      {bonus && (
+        <section class="exam-bonus no-print" id="bonus" aria-labelledby="bonus-title" data-answer={bonus.choices.indexOf(bonus.answer)}>
+          <h3 id="bonus-title">{words.bonus}</h3>
+          <p class="mt-1 text-small">{words.bonusNote}</p>
+          <div class="lesson-text" id="ask-bonus" set:html={html(bonus.ask)} />
+          <div class="exam-choices" role="radiogroup" aria-labelledby="ask-bonus">
+            {bonus.choices.map((choice, c) => (
+              <label data-right={choice === bonus.answer ? '' : undefined}>
+                <input class="check" type="radio" name="bonus" value={c} />
+                <span set:html={html(choice)} />
+                {choice === bonus.answer && <Icon name="check" class="exam-tick" shared />}
+              </label>
+            ))}
+          </div>
+          <button type="button" class="no-print btn exam-btn mt-4" id="check-bonus" disabled>{words.checkBonus}</button>
+          <div class="exam-why" id="bonus-why" tabindex="-1">
+            <p class="exam-verdict" data-for="right"><Icon name="check" shared />{words.right}</p>
+            <p class="exam-verdict" data-for="other"><span>{words.wrong}</span><span>{words.answer} {bonus.answer.replace(/\.$/, '')}.</span></p>
+            <div class="lesson-text" set:html={html(bonus.why)} />
+          </div>
+        </section>
+      )}
       <div id="topics">
         <h3 class="mt-8 text-section font-semibold">{words.topics}</h3>
         <ul class="exam-topics">

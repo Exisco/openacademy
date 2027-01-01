@@ -1,0 +1,184 @@
+plan: tessellation
+minutes: 12
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Gaps and overlaps"
+    questions:
+      - ask: "What does it mean when a shape **tessellates**?"
+        level: easy
+        choices: ["It can be cut into two equal parts", "Copies of it cover a flat surface with no gaps and no overlaps", "It has four equal sides"]
+        answer: "Copies of it cover a flat surface with no gaps and no overlaps"
+        why: "Both things must be true: no gaps and no overlaps."
+      - ask: "Tiles cover a floor, but there are small open spaces between them. What are the open spaces called?"
+        level: easy
+        choices: ["gaps", "overlaps", "corners"]
+        answer: "gaps"
+        why: "A gap is a space that no tile covers."
+      - ask: "Two paper tiles lie partly on top of each other. What is this called?"
+        level: easy
+        choices: ["a gap", "an overlap", "a full turn"]
+        answer: "an overlap"
+        why: "Tiles overlap when one covers part of another."
+      - ask: |
+          ```picture
+          tiles 4 6
+          ```
+           These square tiles cover a wall. What do you see?
+        level: easy
+        choices: ["overlaps but no gaps", "gaps but no overlaps", "no gaps and no overlaps"]
+        answer: "no gaps and no overlaps"
+        why: "The squares touch along their whole sides."
+      - ask: |
+          ```picture
+          shapes circle circle circle circle
+          ```
+           Round plates touch each other on a table. What is always left between them?
+        level: easy
+        choices: ["overlaps", "nothing", "gaps"]
+        answer: "gaps"
+        why: "Circles have curved edges, so they can't fill the space between them."
+      - ask: "Ella covers a box with paper triangles. Some triangles lie on top of others so that no space shows. Did she make a tessellation?"
+        level: hard
+        choices: ["No, because the triangles overlap", "Yes, because there are no gaps", "No, because triangles never tessellate"]
+        answer: "No, because the triangles overlap"
+        why: "There must be no gaps and no overlaps at the same time."
+      - ask: "Nilo covers a tray with squares, but he cuts the squares at the edge of the tray to fit. Do squares still tessellate?"
+        level: hard
+        choices: ["No, because a tile may never be cut", "No, because the tray is too small", "Yes, because we look at the middle, and it has no gaps or overlaps"]
+        answer: "Yes, because we look at the middle, and it has no gaps or overlaps"
+        why: "Cutting tiles at the edge is fine. The middle shows if the shape tessellates."
+      - ask: "Mia covers a tray with circles. She fills every gap with a small cut piece of paper. Do the circles tessellate?"
+        level: hard
+        choices: ["Yes, because the tray is covered", "No, because circles must be cut in half", "No, because the gaps need another shape"]
+        answer: "No, because the gaps need another shape"
+        why: "Copies of the circle alone leave gaps. The small pieces are another shape."
+      - ask: "Which surface shows a tessellation made with **one** shape?"
+        level: hard
+        choices: ["a table covered with coins", "a wall of same-size rectangular tiles with no spaces", "a basket of round fruit"]
+        answer: "a wall of same-size rectangular tiles with no spaces"
+        why: "Rectangles can cover the wall with no gaps. Round things leave gaps."
+      - ask: "A floor uses octagons, and small squares fill the spaces between them. What does this tell you about the octagon used **alone**?"
+        level: hard
+        choices: ["It leaves gaps", "It overlaps the squares", "It tessellates"]
+        answer: "It leaves gaps"
+        why: "The squares are there to fill the gaps that the octagons leave."
+  - name: "Corners around a point"
+    questions:
+      - ask: "How many degrees are there all the way around a point?"
+        level: easy
+        choices: ["180°", "360°", "90°"]
+        answer: "360°"
+        why: "One full turn is 360°."
+      - ask: "Each corner of a square is 90°. How many square corners fit exactly around a point?"
+        level: easy
+        choices: ["4", "3", "6"]
+        answer: "4"
+        why: "360 ÷ 90 = 4."
+      - ask: "Each corner of a regular triangle is 60°. How many of these corners fit exactly around a point?"
+        level: easy
+        choices: ["6", "4", "3"]
+        answer: "6"
+        why: "360 ÷ 60 = 6."
+      - ask: "Each corner of a regular hexagon is 120°. How many of these corners fit exactly around a point?"
+        level: easy
+        choices: ["4", "6", "3"]
+        answer: "3"
+        why: "360 ÷ 120 = 3."
+      - ask: "You want to test a regular shape. What do you divide by one of its angles?"
+        level: easy
+        choices: ["100", "360", "180"]
+        answer: "360"
+        why: "All the way around a point is 360°, so divide 360 by the angle."
+      - ask: "Three corners of 108° meet at a point. How many degrees are left open?"
+        level: hard
+        choices: ["36°", "108°", "252°"]
+        answer: "36°"
+        why: "3 × 108 = 324, and 360 − 324 = 36."
+      - ask: "Two corners of a regular octagon meet at a point. Each corner is 135°. Which corner fits exactly in the space left?"
+        level: hard
+        choices: ["a corner of a regular triangle", "a corner of a regular hexagon", "a corner of a square"]
+        answer: "a corner of a square"
+        why: "2 × 135 = 270, and 360 − 270 = 90. A square corner is 90°."
+      - ask: "Two corners of 150° meet at a point. How many degrees are left open?"
+        level: hard
+        choices: ["210°", "60°", "30°"]
+        answer: "60°"
+        why: "2 × 150 = 300, and 360 − 300 = 60."
+      - ask: "Two corners of 140° meet at a point. How many degrees are left open?"
+        level: hard
+        choices: ["40°", "80°", "220°"]
+        answer: "80°"
+        why: "2 × 140 = 280, and 360 − 280 = 80."
+      - ask: "Each angle of a regular 10-sided shape is 144°. Two corners meet at a point. Does a third corner fit, and does the shape tessellate?"
+        level: hard
+        choices: ["No, only 72° is left, so it does not tessellate", "Yes, 144° is left, so it tessellates", "No, only 36° is left, so it does not tessellate"]
+        answer: "No, only 72° is left, so it does not tessellate"
+        why: "2 × 144 = 288, and 360 − 288 = 72. A third corner needs 144°."
+  - name: "Does it tessellate?"
+    questions:
+      - ask: |
+          ```picture
+          shapes square
+          ```
+           Does this shape tessellate?
+        level: easy
+        choices: ["Yes", "No", "Only if it is big"]
+        answer: "Yes"
+        why: "Four corners of 90° fit exactly around a point."
+      - ask: |
+          ```picture
+          shapes circle
+          ```
+           Does this shape tessellate?
+        level: easy
+        choices: ["Only if it is small", "Yes", "No"]
+        answer: "No"
+        why: "Circles always leave gaps or overlap."
+      - ask: |
+          ```picture
+          shapes triangle
+          ```
+           Does this shape tessellate?
+        level: easy
+        choices: ["Only if it is small", "No", "Yes"]
+        answer: "Yes"
+        why: "Every triangle tessellates."
+      - ask: "Which regular shape does **not** tessellate?"
+        level: easy
+        choices: ["hexagon", "pentagon", "square"]
+        answer: "pentagon"
+        why: "360 cannot be divided by 108 with a whole-number answer."
+      - ask: "Which regular shape tessellates?"
+        level: easy
+        choices: ["octagon", "pentagon", "hexagon"]
+        answer: "hexagon"
+        why: "360 ÷ 120 = 3, a whole number."
+      - ask: "A regular shape has 9 sides. Each angle is 140°. Does it tessellate, and why?"
+        level: hard
+        choices: ["Yes, because 9 is a whole number", "No, because 360 ÷ 140 is not a whole number", "Yes, because all its angles are equal"]
+        answer: "No, because 360 ÷ 140 is not a whole number"
+        why: "Two corners cover 280°. The 80° left is too small for another corner."
+      - ask: "A triangle has angles of 30°, 50° and 100°. Does it tessellate?"
+        level: hard
+        choices: ["Yes, because every triangle does", "No, because 360 ÷ 50 is not a whole number", "No, because its angles are not equal"]
+        answer: "Yes, because every triangle does"
+        why: "Two copies make a shape with four sides that lines up in rows. The test with 360 is for regular shapes only."
+      - ask: "Ben says, \"A regular pentagon has straight sides, so it tessellates.\" What is wrong?"
+        level: hard
+        choices: ["Straight sides are not enough. The corners must also fit around a point", "A pentagon has curved sides", "Only shapes with an odd number of sides tessellate"]
+        answer: "Straight sides are not enough. The corners must also fit around a point"
+        why: "Three corners of 108° leave a gap of 36°."
+      - ask: "Aling Rosa has four boxes of tiles. Each box has one shape: regular triangles, squares, regular hexagons or regular octagons. Which box can **not** cover the table alone?"
+        level: hard
+        choices: ["regular hexagons", "regular octagons", "regular triangles"]
+        answer: "regular octagons"
+        why: "Each octagon corner is 135°. Two corners leave 90° open, and a third doesn't fit."
+      - ask: "A kite-shaped tile has four straight sides, and its sides are not all equal. What is the best thing to say?"
+        level: hard
+        choices: ["It doesn't tessellate, because only squares and rectangles do", "It doesn't tessellate, because its sides are not all equal", "It tessellates, because every shape with four straight sides does"]
+        answer: "It tessellates, because every shape with four straight sides does"
+        why: "Every shape with four straight sides tessellates. You can turn the copies to make them fit."

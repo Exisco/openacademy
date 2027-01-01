@@ -1,8 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { plannedLessons } from '../src/curriculum/catalogue';
-import { accessToken, addVideo, channelId, checkChannel, describeVideo, finishSignIn, hasVideo, kindOf, readClient, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload';
-import { problemsOf, videoQueue } from '../src/lessons/video-full';
+import { accessToken, addToPlaylist, addVideo, channelId, checkChannel, describeVideo, finishSignIn, gradeOrder, hasVideo, kindOf, philippineTime, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, uploadVideo, videoId, videoOf, type Playlist } from '../src/lessons/video-upload';
+import { fullScene, problemsOf, videoQueue } from '../src/lessons/video-full';
 import { shortScene, soundTimes } from '../src/lessons/video-short';
 import { thumbnailPage } from '../src/lessons/video-thumbnail';
 
@@ -121,6 +124,115 @@ describe('the thumbnail', () => {
   });
 });
 
+describe('a scheduled video', () => {
+  it('is private until its time, which is Philippine time', () => {
+    const at = publishTime('2026-12-28T17:00', new Date('2026-12-26T12:00:00Z'));
+    expect(publishLater(details, at)).toEqual({ ...details, status: { ...details.status, privacyStatus: 'private', publishAt: '2026-12-28T09:00:00.000Z' } });
+  });
+  it('needs a full time that has not passed', () => {
+    for (const given of ['', '2026-12-28', '2026-13-28T17:00', 'Monday']) expect(() => publishTime(given)).toThrow('Philippine time');
+    expect(() => publishTime('2026-12-28T17:00', new Date('2026-12-28T09:00:00Z'))).toThrow('has passed');
+  });
+  it('is not made public early', async () => {
+    const answers = [json({ items: [{ status: { privacyStatus: 'private', publishAt: '2026-12-28T09:00:00Z' } }] })];
+    await expect(setPrivacy('AbCdEfGh123', 'public', 'token', (async () => answers.shift()!) as unknown as typeof fetch)).rejects.toThrow('scheduled');
+  });
+  const move = async (...statuses: object[]) => {
+    const asked: RequestInit[] = [];
+    await reschedule('AbCdEfGh123', new Date('2026-12-30T09:00:00Z'), 'token', (async (_: string, init: RequestInit) => {
+      asked.push(init);
+      const status = statuses.shift()!;
+      return json(init.method === 'PUT' ? { status } : { items: [{ status }] });
+    }) as unknown as typeof fetch);
+    return asked;
+  };
+  const scheduled = { privacyStatus: 'private', publishAt: '2026-12-31T09:00:00Z', selfDeclaredMadeForKids: true, embeddable: true };
+  it('moves to another time and keeps its other settings', async () => {
+    const [, change] = await move(scheduled, { ...scheduled, publishAt: '2026-12-30T09:00:00Z' });
+    expect(JSON.parse(String(change.body))).toEqual({ id: 'AbCdEfGh123', status: { ...scheduled, publishAt: '2026-12-30T09:00:00.000Z' } });
+    expect(philippineTime(new Date('2026-12-30T09:00:00Z'))).toBe('Wed, 30 Dec 2026, 17:00');
+  });
+  it('is the only kind that can move, and YouTube has to confirm the time', async () => {
+    await expect(move({ privacyStatus: 'public', selfDeclaredMadeForKids: true })).rejects.toThrow("isn't scheduled");
+    await expect(move(scheduled, scheduled)).rejects.toThrow('should be scheduled for');
+  });
+});
+
+describe('a grade\'s playlist', () => {
+  const [first, second, third] = gradeOrder('grade-1');
+  const videos = new Map([[first, 'video-of-1-'], [second, 'video-of-2-'], [third, 'video-of-3-']]);
+  const run = (planId: string, ...answers: object[]) => runWith(new Map(), planId, ...answers);
+  const runWith = async (lists: Map<string, Playlist>, planId: string, ...answers: object[]) => {
+    const asked: { url: string; method?: string; body: any }[] = [];
+    const result = await addToPlaylist(planId, videos, 'Mulat', 'token', lists, (async (url: string, init: RequestInit) => {
+      asked.push({ url, method: init.method, body: init.body && JSON.parse(String(init.body)) });
+      const answer = answers.shift()!;
+      return answer instanceof Response ? answer : json(answer);
+    }) as unknown as typeof fetch, async () => {});
+    return { result, made: asked.filter(({ method }) => method === 'POST') };
+  };
+  const isPublic = { items: [{ status: { privacyStatus: 'public' } }] };
+  const list = { id: 'list', snippet: { title: 'Grade 1 lessons | Mulat' } };
+  const inside = (...ids: string[]) => ({ items: ids.map((videoId) => ({ snippet: { resourceId: { videoId } } })) });
+  it('holds every lesson of the grade, one subject after another', () => {
+    const order = gradeOrder('grade-1').map((id) => plannedLessons.find((plan) => plan.id === id)!);
+    expect(order).toHaveLength(plannedLessons.filter((plan) => plan.level === 'grade-1').length);
+    const changes = order.filter((plan, i) => plan.subject !== order[i - 1]?.subject);
+    expect(changes).toHaveLength(new Set(order.map((plan) => plan.subject)).size);
+  });
+  it('is made for the first video', async () => {
+    const { result, made } = await run(first, isPublic, { items: [] }, list, {});
+    expect(result).toEqual({ title: 'Grade 1 lessons | Mulat', id: 'list', added: true });
+    expect(made.map(({ body }) => body)).toEqual([
+      { snippet: { title: 'Grade 1 lessons | Mulat' }, status: { privacyStatus: 'public' } },
+      { snippet: { playlistId: 'list', position: 0, resourceId: { kind: 'youtube#video', videoId: 'video-of-1-' } } },
+    ]);
+  });
+  it('keeps the order of the lessons, also when YouTube gives it in pages', async () => {
+    const { made } = await run(second, isPublic, { items: [], nextPageToken: 'more' }, { items: [list] }, inside('video-of-1-', 'video-of-3-'), {});
+    expect(made.map(({ body }) => body.snippet.position)).toEqual([1]);
+    expect((await run(third, isPublic, { items: [list] }, inside('video-of-1-'), {})).made[0].body.snippet.position).toBe(1);
+  });
+  it('tries again when a new playlist refuses its first video, but never adds it twice', async () => {
+    const refused = () => new Response(JSON.stringify({ error: { message: 'Requested entity already exists' } }), { status: 409 });
+    const again = await run(first, isPublic, { items: [] }, list, refused(), inside(), {});
+    expect(again.result.added).toBe(true);
+    expect(again.made).toHaveLength(3);
+    const there = await run(first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect(there.result.added).toBe(true);
+    expect(there.made).toHaveLength(2);
+    await expect(run(first, isPublic, { items: [list] }, inside(), refused(), inside(), refused(), inside(), refused(), inside(), refused())).rejects.toThrow("isn't in it yet");
+    // What it sees then decides the place, also for later lessons.
+    const lists = new Map<string, Playlist>();
+    const moved = await runWith(lists, second, isPublic, { items: [list] }, inside('video-of-1-', 'removed'), refused(), inside('video-of-1-'), {});
+    expect(moved.made.map(({ body }) => body.snippet.position)).toEqual([2, 1]);
+    expect(lists.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // But YouTube can be late to show what this run added.
+    const late = new Map<string, Playlist>();
+    await runWith(late, first, isPublic, { items: [] }, list, {});
+    const kept = await runWith(late, second, isPublic, refused(), inside(), {});
+    expect(kept.made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
+    expect(late.get('Grade 1 lessons | Mulat')?.inside).toEqual(['video-of-1-', 'video-of-2-']);
+    // Also one that went in although YouTube refused it.
+    const tookIt = new Map<string, Playlist>();
+    await runWith(tookIt, first, isPublic, { items: [] }, list, refused(), inside('video-of-1-'));
+    expect((await runWith(tookIt, second, isPublic, refused(), inside(), {})).made.map(({ body }) => body.snippet.position)).toEqual([1, 1]);
+  });
+  it('is looked up and made once in a run, because YouTube can show it late', async () => {
+    const lists = new Map<string, Playlist>();
+    await runWith(lists, first, isPublic, { items: [] }, list, {});
+    await runWith(lists, third, isPublic, {});
+    const { made } = await runWith(lists, second, isPublic, {});
+    expect(made.map(({ body }) => body.snippet)).toEqual([{ playlistId: 'list', position: 1, resourceId: { kind: 'youtube#video', videoId: 'video-of-2-' } }]);
+  });
+  it('takes a video once, and only a public one', async () => {
+    const { result, made } = await run(first, isPublic, { items: [list] }, inside('video-of-1-'));
+    expect(result.added).toBe(false);
+    expect(made).toEqual([]);
+    await expect(run(first, { items: [{ status: { privacyStatus: 'private' } }] })).rejects.toThrow("isn't public yet");
+  });
+});
+
 describe('a replaced video', () => {
   it('becomes unlisted and stays made for kids', async () => {
     const asked: RequestInit[] = [];
@@ -141,7 +253,7 @@ describe('the Short', () => {
   const parts = { kit: 'kit', puzzle: 'puzzle', look: file('scripts/thumbnail/look.css'), font: new Uint8Array([1]), mulat: file('public/mulat-face.svg'), siteName: 'Mulat' };
   const look = (id: string) => JSON.parse(shortScene(id, parts).match(/^const LOOK = (.*);\nkit\npuzzle$/)![1]);
   it('has the lesson\'s name, and the colors of its thumbnail', () => {
-    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'Mulat', siteSpoken: 'Moolaht' });
+    expect(look('which-has-more')).toMatchObject({ title: 'Which has more?', lesson: 'Grade 1 Mathematics', back: '#ffce3d', text: '#08286e', site: 'Mulat', siteSpoken: 'Moolaht', voice: { phonon: 'Juniper' } });
     expect(look('kinds-of-angles').back).toBe('#0c8577');
     expect(Buffer.from(look('which-has-more').mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
   });
@@ -157,6 +269,13 @@ describe('the Short', () => {
 });
 
 describe('the full video', () => {
+  it('gets the site\'s name for the board, how to say it, and Mulat\'s face', () => {
+    const parts = { kit: 'kit', lesson: 'lesson', mulat: readFileSync('public/mulat-face.svg', 'utf8'), siteName: 'Mulat' };
+    const site = JSON.parse(fullScene('which-has-more', parts).match(/^const SITE = (.*);\nkit\nlesson$/)![1]);
+    expect(site).toMatchObject({ name: 'Mulat', spoken: 'Moolaht', voice: { phonon: 'Juniper' } });
+    expect(Buffer.from(site.mulat, 'base64').toString()).toContain('viewBox="-8 -8 136 136"');
+    expect(() => fullScene(plannedLessons.find((p) => p.language === 'fil')!.id, parts)).toThrow('only English');
+  });
   const printed = 'voice Phonon Juniper\nbeat 1  0.30s  +1.00s  Words\nok';
   const good = { width: 1920, height: 1080, seconds: 50, volume: -20 };
   it('passes when the size, length, voice and warnings are fine', () => {
@@ -166,6 +285,22 @@ describe('the full video', () => {
   it('says what is wrong, also when the voice is missing', () => {
     expect(problemsOf('youtube', `${printed.replace('Phonon Juniper', 'Samantha')}\nWARN labels overlap: "A" and "B"`, { width: 1080, height: 1920, seconds: 90, volume: NaN }))
       .toEqual([expect.stringContaining('labels overlap'), expect.stringContaining('Samantha'), expect.stringContaining('1920 by 1080'), expect.stringContaining('90 seconds'), expect.stringContaining('silent')]);
+    expect(problemsOf('youtube', printed, { ...good, seconds: NaN })).toEqual(['it lasts NaN seconds, not 30 to 75']);
+  });
+  it('is made without our keys and sign-ins, and with the other variables', { timeout: 30_000 }, () => {
+    const folder = mkdtempSync(join(tmpdir(), 'khan-'));
+    try {
+      mkdirSync(join(folder, 'scripts'));
+      writeFileSync(join(folder, 'scripts', 'render.js'), 'console.error("saw " + Object.keys(process.env).join(" ")); process.exitCode = 1;');
+      const { stderr } = spawnSync('node', ['scripts/video.mjs', 'short', 'which-has-more', 'scripts/short/kit.js'], {
+        encoding: 'utf8', env: { ...process.env, TMPDIR: folder, KHAN_EXPLAINER: folder, CHROME: 'x', ELEVENLABS_API_KEY: 'x', YOUTUBE_SIGN_IN: 'x', FACEBOOK_SIGN_IN: 'x', GH_TOKEN: 'x', GITHUB_TOKEN: 'x', CLAUDE_CODE_OAUTH_TOKEN: 'x' },
+      });
+      const seen = stderr.match(/saw (.*)/)![1].split(' ');
+      expect(seen).toEqual(expect.arrayContaining(['CHROME', 'KHAN_EXPLAINER']));
+      for (const secret of ['ELEVENLABS_API_KEY', 'YOUTUBE_SIGN_IN', 'FACEBOOK_SIGN_IN', 'GH_TOKEN', 'GITHUB_TOKEN', 'CLAUDE_CODE_OAUTH_TOKEN']) expect(seen).not.toContain(secret);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
   });
   it('spreads the next videos over the subjects, and leaves out what the voice can\'t speak', () => {
     const queue = videoQueue(() => true, (plan) => plan.subject === 'mathematics' && plan.level === 'grade-1');
