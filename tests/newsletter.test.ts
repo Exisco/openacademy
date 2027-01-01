@@ -633,8 +633,31 @@ describe('the list in Resend', () => {
       if (options.method === 'DELETE') moved = true, people['ana@example.com'].segments = [];
       return given;
     });
-    expect(await resend('key').endPauses('2027-02-06')).toMatchObject({ failed: 1 });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const count = await resend('key').endPauses('2027-02-06');
+    const logged = [...log.mock.calls];
+    log.mockRestore();
+    expect(count).toMatchObject({ failed: 1 });
+    expect(logged).toEqual([['A parent can\'t be put on a list: Resend answered 404 to POST contacts']]);
     expect(people['ana@example.com'].segments).toEqual(once ? [] : [paused]);
+  });
+  it('adds a parent again whom somebody else took off the list, if Resend refused that only before it showed them there', async () => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-03-06') });
+    await resend('key').setUp();
+    skipWaits();
+    const answer = fetch;
+    const shown: Record<number, string[]> = { 2: [paused], 3: [paused], 4: [parents, paused] };
+    let [looks, adds, removals] = [0, 0, 0];
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (options.method === 'GET' && /ana.*\/segments/.test(url) && shown[++looks]) return Response.json({ data: shown[looks].map((id) => ({ id })), has_more: false });
+      if (options.method === 'POST' && ++adds === 2) return new Response(null, { status: 403 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE' && ++removals === 2) people['ana@example.com'].segments = [];
+      return given;
+    });
+    await resend('key').resume('ana@example.com');
+    expect(adds).toBe(3);
+    expect(people['ana@example.com'].segments).toEqual([parents]);
   });
   // Seven looks last through the fifth turn.
   it.each([[409, 2], [500, 2], [409, 7]])('starts the emails again if Resend adds the parent but answers %i, and then shows the old lists %i times', async (status, times) => {

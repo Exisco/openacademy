@@ -101,6 +101,8 @@ export function resend(key: string) {
       const lists = await listsOf(id);
       const leaves = wrong !== undefined && lists.includes(wrong);
       const isRight = lists.includes(right) && !leaves;
+      // They got on it after all, so the refusal says nothing about a later try.
+      if (lists.includes(right)) refusals.delete(right);
       const refusal = refusals.get(right);
       if (isRight || turn > 6) {
         // Resend may have taken our changes and still show the old lists. That is enough for a parent, but not before the emails go out: the daily run tries again.
@@ -125,6 +127,7 @@ export function resend(key: string) {
         if (isOn) {
           confirmed.set(right, true);
           added.add(right);
+          refusals.delete(right);
           return;
         }
         // Not the error itself, because a 404 about the list would read as if the parent were deleted.
@@ -151,8 +154,9 @@ export function resend(key: string) {
   /** How many seconds until a second try, for Resend to recover. What the daily run does before the emails go out is tried twice, because a mistake there changes who gets them. */
   const pauseBetween = 5;
   const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
-  /** Does this for each parent, and then once more for those where it failed. Trouble with one doesn't stop the others. Returns how many failed both times. */
+  /** Does this for each parent, and then once more for those where it failed. Trouble with one doesn't stop the others. Returns how many failed both times, and logs each reason once. */
   const eachTwice = async (ids: string[], work: (id: string) => Promise<void>) => {
+    const reasons = new Set<string>();
     for (let turn = 1; turn <= 2; turn++) {
       if (turn === 2 && ids.length) await wait(pauseBetween);
       const failed: string[] = [];
@@ -162,11 +166,14 @@ export function resend(key: string) {
           await work(id);
         } catch (error) {
           // Deleted meanwhile.
-          if (!(error instanceof Refused && error.status === 404)) failed.push(id);
+          if (error instanceof Refused && error.status === 404) continue;
+          failed.push(id);
+          if (turn === 2) reasons.add(error instanceof Error ? error.message : '');
         }
       }
       ids = failed;
     }
+    for (const reason of reasons) console.error(reason);
     return ids.length;
   };
 
