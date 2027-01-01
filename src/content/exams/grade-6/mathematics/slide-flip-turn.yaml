@@ -1,0 +1,157 @@
+plan: slide-flip-turn
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the move"
+    questions:
+      - ask: |
+          ```picture
+          grid 10 5 A:1,1/4,1/1,2 B:6,2/9,2/6,3
+          ```
+
+          Which move takes A to B?
+        level: easy
+        choices: ["flip", "turn", "slide"]
+        answer: "slide"
+        why: "Every corner moves 5 right and 1 up. The sides point the same way as before."
+      - ask: |
+          ```picture
+          grid 10 5 A:1,1/4,1/4,3 B:9,1/6,1/6,3 line:5,0/5,5
+          ```
+
+          Which move takes A to B?
+        level: easy
+        choices: ["turn", "flip", "slide"]
+        answer: "flip"
+        why: "Each corner is as far from the line as before, on the other side."
+      - ask: |
+          ```picture
+          grid 8 6 A:4,2/1,2/1,3 B:4,2/4,5/5,5 dot:4,2
+          ```
+
+          Which move takes A to B?
+        level: easy
+        choices: ["turn", "slide", "flip"]
+        answer: "turn"
+        why: "A makes a quarter turn clockwise around the dot."
+      - ask: "What is another name for a **reflection**?"
+        level: easy
+        choices: ["turn", "slide", "flip"]
+        answer: "flip"
+        why: "A reflection is a flip over a mirror line."
+      - ask: "A blade of an electric fan goes around its center. Which move is this?"
+        level: easy
+        choices: ["translation", "rotation", "reflection"]
+        answer: "rotation"
+        why: "It turns around a center point."
+      - ask: |
+          ```picture
+          grid 10 6 A:1,1/4,1/1,3 B:9,4/6,4/9,2
+          ```
+
+          No line or dot is drawn here. Which one move takes A to B?
+        level: hard
+        choices: ["turn", "slide", "flip"]
+        answer: "turn"
+        why: "A makes a half turn. Left becomes right, and up becomes down."
+      - ask: |
+          ```picture
+          grid 8 6 A:2,4/5,4/5,5 B:2,2/5,2/5,1
+          ```
+
+          No line or dot is drawn here. Which one move takes A to B?
+        level: hard
+        choices: ["slide", "turn", "flip"]
+        answer: "flip"
+        why: "The mirror line is level, halfway between the shapes. Each corner is as far above it as its image is below it."
+      - ask: "A shape makes 3 quarter turns clockwise around a dot. Which one move gives the same image?"
+        level: hard
+        choices: ["a quarter turn counterclockwise", "a quarter turn clockwise", "a half turn clockwise"]
+        answer: "a quarter turn counterclockwise"
+        why: "3 × 90 = 270, and 360 − 270 = 90. It is a quarter turn the other way."
+      - ask: "A shape is flipped over a line. Then the image is flipped over the same line. Where is the shape now?"
+        level: hard
+        choices: ["back where it started", "upside down on the other side", "twice as far from the line"]
+        answer: "back where it started"
+        why: "The second flip undoes the first."
+      - ask: "A paper shape is red on top and white underneath. It makes one move on the table, and now the white side is on top. Which move was it?"
+        level: hard
+        choices: ["rotation", "reflection", "translation"]
+        answer: "reflection"
+        why: "Only a flip turns the paper over."
+  - name: "Draw the image"
+    questions:
+      - ask: "A corner is 2 squares from the left edge of the grid. The shape slides 4 squares to the right. How far from the left edge is the corner now?"
+        level: easy
+        choices: ["2 squares", "4 squares", "6 squares"]
+        answer: "6 squares"
+        why: "2 + 4 = 6."
+      - ask: "A corner is 3 squares to the left of an upright mirror line. Where is its image?"
+        level: easy
+        choices: ["6 squares to the right of the line", "3 squares to the right of the line", "3 squares to the left of the line"]
+        answer: "3 squares to the right of the line"
+        why: "The image is just as far from the line, on the other side."
+      - ask: "A corner is **on** the mirror line. Where is its image?"
+        level: easy
+        choices: ["in the same place", "1 square to the left", "1 square to the right"]
+        answer: "in the same place"
+        why: "It is 0 squares from the line, so it stays there."
+      - ask: |
+          ```picture
+          grid 14 6 A:0,1/2,1/0,4 B:4,1/6,1/4,4 C:8,1/10,1/8,4 D:12,1/14,1/12,4
+          ```
+
+          A slides 8 squares to the right. Which shape is its image?
+        level: easy
+        choices: ["B", "C", "D"]
+        answer: "C"
+        why: "Count 8 squares from any corner of A."
+      - ask: "A triangle has sides of 6, 8 and 10 squares. It makes a quarter turn. How long is the longest side of its image?"
+        level: easy
+        choices: ["20 squares", "10 squares", "5 squares"]
+        answer: "10 squares"
+        why: "A turn does not change the size."
+      - ask: |
+          ```picture
+          grid 12 6 A:1,3/3,3/1,5 line:4,0/4,6 B:7,3/5,3/7,5 C:5,0/7,0/5,2 D:9,3/11,3/9,5
+          ```
+
+          A is flipped over the dashed line. Which shape is its image?
+        level: hard
+        choices: ["B", "C", "D"]
+        answer: "B"
+        why: "The corners that are 3 squares to the left of the line go 3 squares to the right."
+      - ask: |
+          ```picture
+          grid 8 6 A:4,3/1,3/1,5 dot:4,3 B:4,3/4,6/6,6 C:4,3/7,3/7,1 D:4,3/4,0/2,0
+          ```
+
+          A makes a quarter turn clockwise around the dot. Which shape is its image?
+        level: hard
+        choices: ["B", "C", "D"]
+        answer: "B"
+        why: "The side that went 3 left from the dot now goes 3 up."
+      - ask: |
+          ```picture
+          grid 8 6 A:4,3/1,3/1,5 dot:4,3 B:4,3/4,0/2,0 C:4,3/7,3/7,1 D:4,3/4,6/6,6
+          ```
+
+          A makes a half turn around the dot. Which shape is its image?
+        level: hard
+        choices: ["B", "C", "D"]
+        answer: "C"
+        why: "3 left becomes 3 right, and 2 up becomes 2 down."
+      - ask: "A corner is 2 squares to the left of an upright mirror line. The shape is flipped over the line, and then it slides 3 squares to the right. Where is the corner now?"
+        level: hard
+        choices: ["1 square to the right of the line", "5 squares to the right of the line", "3 squares to the right of the line"]
+        answer: "5 squares to the right of the line"
+        why: "After the flip it is 2 to the right. 2 + 3 = 5."
+      - ask: "Two upright mirror lines are 5 squares apart. A corner is 1 square to the left of the first line. It is flipped over the first line, and then over the second line, on the right. How far to the right of the second line is it?"
+        level: hard
+        choices: ["4 squares", "1 square", "6 squares"]
+        answer: "4 squares"
+        why: "After the first flip, it is 1 square past the first line, and 5 − 1 = 4 squares before the second. So it lands 4 squares after it."

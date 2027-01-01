@@ -1,0 +1,147 @@
+plan: circles-halves-and-quarters
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Know the shape"
+    questions:
+      - ask: |
+          ```picture
+          shapes quarter-circle
+          ```
+
+          What shape is this?
+        level: easy
+        choices: ["half circle", "quarter circle", "circle"]
+        answer: "quarter circle"
+        why: "It has 2 straight sides and 1 curved edge."
+      - ask: |
+          ```picture
+          shapes half-circle
+          ```
+
+          What shape is this?
+        level: easy
+        choices: ["half circle", "circle", "quarter circle"]
+        answer: "half circle"
+        why: "It has 1 straight side and 1 curved edge."
+      - ask: "How many straight sides does a circle have?"
+        level: easy
+        choices: ["0", "2", "1"]
+        answer: "0"
+        why: "A circle is curved all the way around."
+      - ask: "How many straight sides does a quarter circle have?"
+        level: easy
+        choices: ["1", "0", "2"]
+        answer: "2"
+        why: "The two cuts make 2 straight sides."
+      - ask: "How many corners does a half circle have?"
+        level: easy
+        choices: ["2", "4", "0"]
+        answer: "2"
+        why: "There is a corner at each end of the straight side."
+      - ask: |
+          ```picture
+          shapes half-circle quarter-circle-turned circle
+          ```
+
+          Which one has 2 straight sides?
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B is a quarter circle that is turned. It still has 2 straight sides."
+      - ask: "I have 1 curved edge. I have 1 straight side too. What am I?"
+        level: hard
+        choices: ["a circle", "a half circle", "a quarter circle"]
+        answer: "a half circle"
+        why: "A circle has no straight side. A quarter circle has 2."
+      - ask: |
+          ```picture
+          shapes quarter-circle half-circle-turned half-circle
+          ```
+
+          How many half circles are here?
+        level: hard
+        choices: ["3", "1", "2"]
+        answer: "2"
+        why: "B and C are half circles. B is turned. A is a quarter circle."
+      - ask: "How many straight sides do 2 separate quarter circles have in all?"
+        level: hard
+        choices: ["4", "3", "2"]
+        answer: "4"
+        why: "Each one has 2 straight sides. 2 + 2 = 4."
+      - ask: "Mia puts a half circle and a quarter circle on the table. They do not touch. How many corners do they have in all?"
+        level: hard
+        choices: ["4", "5", "3"]
+        answer: "5"
+        why: "The half circle has 2, and the quarter circle has 3. 2 + 3 = 5."
+  - name: "Put parts together"
+    questions:
+      - ask: "How many half circles make 1 circle?"
+        level: easy
+        choices: ["2", "4", "3"]
+        answer: "2"
+        why: "Two halves of the same size make a whole circle."
+      - ask: "How many quarter circles make 1 half circle?"
+        level: easy
+        choices: ["1", "2", "4"]
+        answer: "2"
+        why: "Two quarter circles fit in a half circle."
+      - ask: |
+          ```picture
+          shapes circle-quarters
+          ```
+
+          What is each part called?
+        level: easy
+        choices: ["half circle", "circle", "quarter circle"]
+        answer: "quarter circle"
+        why: "There are 4 parts of the same size."
+      - ask: |
+          ```picture
+          shapes circle-halves
+          ```
+
+          What is each part called?
+        level: easy
+        choices: ["quarter circle", "half circle", "circle"]
+        answer: "half circle"
+        why: "There are 2 parts of the same size."
+      - ask: "A pizza is cut into 4 parts of the same size. What shape is each slice?"
+        level: easy
+        choices: ["half circle", "circle", "quarter circle"]
+        answer: "quarter circle"
+        why: "4 parts of the same size are quarters."
+      - ask: "How many half circles make 3 whole circles?"
+        level: hard
+        choices: ["3", "6", "5"]
+        answer: "6"
+        why: "Each circle needs 2 half circles. 2 + 2 + 2 = 6."
+      - ask: "Dan has 1 half circle and 1 quarter circle from the same circle. What does he need to make the whole circle?"
+        level: hard
+        choices: ["1 half circle", "2 quarter circles", "1 quarter circle"]
+        answer: "1 quarter circle"
+        why: "A half circle is like 2 quarter circles. He has 3 quarters, so he needs 1 more."
+      - ask: |
+          ```picture
+          shapes circle-halves circle-uneven circle-quarters
+          ```
+
+          Which circle is **not** cut into parts of the same size?
+        level: hard
+        choices: ["A", "B", "C"]
+        answer: "B"
+        why: "B has a small part and a big part."
+      - ask: "You cut each half circle into 2 parts of the same size. You start with 2 half circles. How many quarter circles do you get?"
+        level: hard
+        choices: ["8", "4", "2"]
+        answer: "4"
+        why: "Each half circle makes 2 quarter circles. 2 + 2 = 4."
+      - ask: "Ana has 6 quarter circles of the same size. She makes 1 whole circle. What can she make with the ones that are left?"
+        level: hard
+        choices: ["1 half circle", "1 whole circle", "3 half circles"]
+        answer: "1 half circle"
+        why: "6 − 4 = 2, and 2 quarter circles make 1 half circle."

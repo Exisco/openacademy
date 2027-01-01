@@ -1,0 +1,112 @@
+plan: sabay-sabay-tayong-bumigkas
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Sumabay sa grupo"
+    questions:
+      - ask: "Ano ang **sabayang bigkas**?"
+        level: easy
+        choices: ["pagsusulat nang mag-isa", "pagtulog ng buong klase", "sabay-sabay na pagbigkas ng maraming tao"]
+        answer: "sabay-sabay na pagbigkas ng maraming tao"
+        why: "Parang iisang malaking boses ang grupo."
+      - ask: "Kailan ka magsisimulang bumigkas?"
+        level: easy
+        choices: ["kapag nagbigay ng hudyat ang lider", "kahit kailan ko gusto", "kapag tapos na ang lahat"]
+        answer: "kapag nagbigay ng hudyat ang lider"
+        why: "Sabay-sabay ang simula kapag may hudyat."
+      - ask: "Gaano kalakas ang boses mo sa grupo?"
+        level: easy
+        choices: ["mas malakas sa lahat", "kapantay ng boses ng iba", "hindi naririnig"]
+        answer: "kapantay ng boses ng iba"
+        why: "Magkakapantay ang lakas para iisa ang tunog."
+      - ask: "Kumakanta ang grupo. Ano ang ginagawa ng mga tainga mo?"
+        level: easy
+        choices: ["nagpapahinga", "nakikinig sa telebisyon", "nakikinig sa mga kasama"]
+        answer: "nakikinig sa mga kasama"
+        why: "Nakikinig tayo para makasabay."
+      - ask: "Tumigil na ang grupo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["bibilis", "titigil din", "magsisimula ulit"]
+        answer: "titigil din"
+        why: "Sabay-sabay ang simula at ang tigil."
+      - ask: "Bumibigkas ang klase. Nasa ikatlong linya na sila, pero nasa unang linya pa si Lino. Ano ang dapat niyang gawin?"
+        level: hard
+        choices: ["ituloy ang unang linya nang malakas", "makinig at sumabay sa ikatlong linya", "patigilin ang buong klase"]
+        answer: "makinig at sumabay sa ikatlong linya"
+        why: "Hinahanap niya kung nasaan na ang grupo, saka siya sasabay."
+      - ask: "Mahina ang boses ng lahat sa linyang \"Tulog na ang sanggol.\" Ano ang gagawin mo sa boses mo?"
+        level: hard
+        choices: ["lalakasan", "bibilisan", "hihinaan din"]
+        answer: "hihinaan din"
+        why: "Sumasabay tayo sa lakas ng grupo."
+      - ask: "Nagkamali ng salita si Ana sa gitna ng kanta. Ano ang pinakamabuti?"
+        level: hard
+        choices: ["sumabay ulit sa susunod na salita", "umalis sa grupo", "sisihin ang katabi"]
+        answer: "sumabay ulit sa susunod na salita"
+        why: "Ayos lang magkamali. Sumabay lang ulit."
+      - ask: "May dalawang grupo. Sabay-sabay ang Grupo 1. Sa Grupo 2, iba-iba ang bilis ng bawat isa. Ano ang kailangan ng Grupo 2?"
+        level: hard
+        choices: ["sumigaw ang bawat isa", "magdagdag ng mas mahabang tugma", "makinig sa isa't isa at sundan ang iisang bilis"]
+        answer: "makinig sa isa't isa at sundan ang iisang bilis"
+        why: "Nagiging sabay ang grupo kapag iisa ang bilis."
+      - ask: "Aling ayos ang tama?"
+        level: hard
+        choices: ["huminga, bumigkas, makinig sa hudyat", "makinig sa hudyat, huminga, bumigkas", "bumigkas, makinig sa hudyat, huminga"]
+        answer: "makinig sa hudyat, huminga, bumigkas"
+        why: "Hudyat muna, saka hinga, saka bigkas."
+  - name: "Tumulong sa grupo"
+    questions:
+      - ask: "Tanong ng lider: \"Sino ang handa?\" Ano ang isasagot ng lahat?"
+        level: easy
+        choices: ["\"Paalam!\"", "\"Kami! Kami!\"", "\"Salamat po!\""]
+        answer: "\"Kami! Kami!\""
+        why: "Ang lahat ang sumasagot sa tanong ng lider."
+      - ask: "Alin ang tulong sa grupo?"
+        level: easy
+        choices: ["magbigay ng ideya para sa kilos", "itulak ang katabi", "magtago ng tugma"]
+        answer: "magbigay ng ideya para sa kilos"
+        why: "Mas masaya ang tugma kapag may mga ideya."
+      - ask: "May gustong magsalita na kasama mo. Ano ang gagawin mo?"
+        level: easy
+        choices: ["hintayin siyang matapos", "sabayan siya ng sigaw", "talikuran siya"]
+        answer: "hintayin siyang matapos"
+        why: "Naghihintay tayo ng pagkakataon."
+      - ask: "Nahihiyang kumanta si Paolo. Ano ang puwede niyang gawin para makasali?"
+        level: easy
+        choices: ["umuwi", "pumalakpak kasabay ng kanta", "pagtawanan ang iba"]
+        answer: "pumalakpak kasabay ng kanta"
+        why: "Kasali rin ang pumapalakpak."
+      - ask: "Ang galing ng kasama mong lider! Ano ang sasabihin mo?"
+        level: easy
+        choices: ["\"Ang husay mo!\"", "\"Ayoko na!\"", "\"Ako dapat iyan!\""]
+        answer: "\"Ang husay mo!\""
+        why: "Pinupuri natin ang mga kasama."
+      - ask: "Lahat ay gustong maging lider. Ano ang makatarungang gawin?"
+        level: hard
+        choices: ["wala nang bibigkas", "magpalit-palit ng lider", "ang pinakamalakas sumigaw ang lider"]
+        answer: "magpalit-palit ng lider"
+        why: "Nabibigyan ng pagkakataon ang bawat isa."
+      - ask: "Ang tugma ay tungkol sa hangin. Aling kilos ang bagay?"
+        level: hard
+        choices: ["ikaway nang dahan-dahan ang mga braso", "magkunwaring kumakain", "magkunwaring nagsusulat"]
+        answer: "ikaway nang dahan-dahan ang mga braso"
+        why: "Parang hinihipan ng hangin ang mga brasong kumakaway."
+      - ask: "Kulang ang isang linya: \"**Lider:** Sino ang tutulong? **Lahat:** ___\" Alin ang babagay?"
+        level: hard
+        choices: ["\"Asul ang dagat!\"", "\"Umaga na!\"", "\"Tutulong kami!\""]
+        answer: "\"Tutulong kami!\""
+        why: "Sinasagot nito ang tanong na \"Sino ang tutulong?\""
+      - ask: "Bago sa klase si Amina at hindi pa niya alam ang awit. Paano mo siya tutulungan?"
+        level: hard
+        choices: ["kumanta nang mas mabilis", "sabihing huwag na siyang sumali", "dahan-dahang ituro ang isang linya sa kaniya"]
+        answer: "dahan-dahang ituro ang isang linya sa kaniya"
+        why: "Kapag natuto siya ng isang linya, makakasabay na siya."
+      - ask: "May ideya ka para sa kilos, at may ideya rin si Jun. Ano ang magandang gawin?"
+        level: hard
+        choices: ["subukan ang dalawang ideya", "sabihing pangit ang kay Jun", "huwag nang sabihin ang ideya mo"]
+        answer: "subukan ang dalawang ideya"
+        why: "Parehong nakakatulong sa grupo ang dalawang ideya."

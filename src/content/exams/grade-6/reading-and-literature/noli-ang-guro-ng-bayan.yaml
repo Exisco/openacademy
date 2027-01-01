@@ -1,0 +1,112 @@
+plan: noli-ang-guro-ng-bayan
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ang eksena at ang guro"
+    questions:
+      - ask: "Sino ang kausap ng guro sa tabi ng lawa?"
+        level: easy
+        choices: ["si Ibarra", "si Padre Damaso", "si Pilosopo Tasyo"]
+        answer: "si Ibarra"
+        why: "Ikinuwento ng guro kay Ibarra ang nangyari sa paaralan."
+      - ask: "Saan nagkaklase ang guro?"
+        level: easy
+        choices: ["sa tribunal", "sa bahay ni Ibarra", "sa silong ng kumbento"]
+        answer: "sa silong ng kumbento"
+        why: "Walang silid-aralan, kaya sa silong sila, sa tabi ng karwahe."
+      - ask: "Sino ang nagpahiram ng mga aklat sa guro?"
+        level: easy
+        choices: ["si Pilosopo Tasyo", "ang bagong kura", "si Padre Damaso"]
+        answer: "si Pilosopo Tasyo"
+        why: "Nag-aral pa ang guro gamit ang mga aklat ni Pilosopo Tasyo."
+      - ask: "Ano ang ginawa ni Padre Damaso nang batiin siya ng guro sa Espanyol?"
+        level: easy
+        choices: ["Binigyan niya ito ng aklat", "Tinawanan niya ang guro", "Pinuri niya ang guro"]
+        answer: "Tinawanan niya ang guro"
+        why: "Ininsulto niya ang guro at pinagsalita sa sariling wika."
+      - ask: "Ano ang nangyari nang itabi ng guro ang pamalo?"
+        level: easy
+        choices: ["Dumami ang pumapasok", "Nagsara ang paaralan", "Nagalit ang mga bata"]
+        answer: "Dumami ang pumapasok"
+        why: "Sumaya ang klase at dumami ang pumapasok."
+      - ask: "Ibinalik ng guro ang pamalo, saka siya umiyak sa bahay. Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["Ayaw na niya sa mga bata.", "Labag sa loob niya ang ginawa.", "Natuwa siya sa pamalo."]
+        answer: "Labag sa loob niya ang ginawa."
+        why: "Napilitan siya dahil sa kura at sa ilang magulang."
+      - ask: "Ano ang pinakamalamang na dahilan kaya hindi lumaban nang hayagan ang guro?"
+        level: hard
+        choices: ["Hindi niya narinig ang insulto.", "Puwede siyang mawalan ng trabaho.", "Sang-ayon siya sa kura."]
+        answer: "Puwede siyang mawalan ng trabaho."
+        why: "Nakasalalay sa kura ang trabaho at sahod niya."
+      - ask: "Aling pangyayari ang patunay na nagsikap ang guro kahit may mga hadlang?"
+        level: hard
+        choices: ["Tumango siya kay Ibarra.", "Maaga siyang umuwi at nagkasakit.", "Gumuhit siya ng mapa at gumamit ng mga aklat sa Tagalog."]
+        answer: "Gumuhit siya ng mapa at gumamit ng mga aklat sa Tagalog."
+        why: "Humanap siya ng ibang paraan para maunawaan ng mga bata."
+      - ask: "Mula sa panig ng ilang magulang, bakit dapat ibalik ang pamalo?"
+        level: hard
+        choices: ["Ayaw nila sa Espanyol.", "Gusto nilang isara ang paaralan.", "Iyon ang alam nilang paraan ng pagkatuto."]
+        answer: "Iyon ang alam nilang paraan ng pagkatuto."
+        why: "Sabi nila, sa palo natuto ang mga tao noon."
+      - ask: "Nagduda ang guro sa pulong, pero sinabi niya, \"Tingnan po natin.\" Ano ang ipinakikita nito?"
+        level: hard
+        choices: ["May kaunti pa siyang pag-asa.", "Ayaw niyang tumulong.", "Sigurado siyang magtatagumpay."]
+        answer: "May kaunti pa siyang pag-asa."
+        why: "Nagdududa siya, pero handa siyang subukan."
+  - name: "Noon at ngayon"
+    questions:
+      - ask: "Sino ang may malaking kapangyarihan sa paaralan sa kuwento?"
+        level: easy
+        choices: ["ang mga mag-aaral", "ang kura", "ang mga magsasaka"]
+        answer: "ang kura"
+        why: "Hawak ng kura ang trabaho ng guro."
+      - ask: "Sa anong wika nakasulat ang karamihan sa mga aklat ng mga bata sa kuwento?"
+        level: easy
+        choices: ["Espanyol", "Ingles", "Cebuano"]
+        answer: "Espanyol"
+        why: "Kinakabisado nila ang Espanyol nang hindi nauunawaan."
+      - ask: "Ano ang patakaran ngayon tungkol sa pananakit bilang parusa sa paaralan?"
+        level: easy
+        choices: ["Kailangan ito", "Puwede kung payag ang guro", "Bawal ito"]
+        answer: "Bawal ito"
+        why: "May patakaran ang DepEd para protektahan ang mga bata."
+      - ask: "Sino ang namamahala sa mga pampublikong paaralan ngayon?"
+        level: easy
+        choices: ["ang simbahan", "DepEd", "ang Espanya"]
+        answer: "DepEd"
+        why: "Kagawaran ng Edukasyon ang DepEd."
+      - ask: "Sino ang sumulat ng Noli Me Tangere?"
+        level: easy
+        choices: ["José Rizal", "Francisco Balagtas", "Crisostomo Ibarra"]
+        answer: "José Rizal"
+        why: "Si Rizal ang sumulat. Tauhan sa nobela si Ibarra."
+      - ask: "Kabisado ng isang bata ngayon ang kahulugan ng isang salita, pero hindi niya ito maipaliwanag. Alin sa kuwento ang katulad nito?"
+        level: hard
+        choices: ["Nagkaklase sila sa tabi ng karwahe.", "Binabasa ng mga bata ang Espanyol nang hindi nauunawaan.", "Inihanap ng bahay ang guro."]
+        answer: "Binabasa ng mga bata ang Espanyol nang hindi nauunawaan."
+        why: "Pareho silang may kabisado, pero walang pag-unawa."
+      - ask: "May 40 bata sa isang klase ngayon, at 8 lang ang aklat. Alin sa mga hadlang sa kuwento ang pinakamalapit dito?"
+        level: hard
+        choices: ["insulto ng kura", "takot sa pamalo", "kulang sa gamit at lugar ang paaralan"]
+        answer: "kulang sa gamit at lugar ang paaralan"
+        why: "Kakulangan sa kailangan sa pag-aaral ang pareho."
+      - ask: "Aling pagbabago ang pinakamakatutulong sa batang takot magkamali?"
+        level: hard
+        choices: ["Pinagtatawanan ang mali niya.", "Pinupuri ang pagsisikap niya.", "Pinaaalis siya sa klase."]
+        answer: "Pinupuri ang pagsisikap niya."
+        why: "Ito ang ginawa ng guro nang itabi niya ang pamalo."
+      - ask: "Bakit kaya hindi binigyan ni Rizal ng pangalan ang guro?"
+        level: hard
+        choices: ["dahil masama siyang tauhan", "dahil ayaw ni Rizal sa mga guro", "para kumatawan siya sa maraming guro"]
+        answer: "para kumatawan siya sa maraming guro"
+        why: "Maraming guro noon ang dumanas ng ganito. Hula natin ito mula sa eksena."
+      - ask: "Aling paghahambing ang tama?"
+        level: hard
+        choices: ["Noon, kura ang may hawak sa paaralan. Ngayon, DepEd ang namamahala sa mga pampublikong paaralan.", "Noon, kumpleto ang mga silid. Ngayon, wala nang paaralan.", "Noon, bawal ang pamalo. Ngayon, kailangan ito."]
+        answer: "Noon, kura ang may hawak sa paaralan. Ngayon, DepEd ang namamahala sa mga pampublikong paaralan."
+        why: "Nagbago ang namamahala. Baligtad sa totoo ang iba pang pagpipilian."

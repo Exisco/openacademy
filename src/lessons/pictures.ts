@@ -59,6 +59,13 @@ const shapes = {
   // No two sides are parallel or equal, so it has no name of its own.
   'four-sides': { en: 'shape with four different sides', fil: 'hugis na may apat na magkakaibang gilid', art: '<path d="M5 16 32 5 45 40 12 30z"/>' },
   circle: { en: 'circle', fil: 'bilog', art: '<circle cx="24" cy="24" r="20"/>' },
+  'half-circle': { en: 'half circle', fil: 'kalahating bilog', art: '<path d="M4 34a20 20 0 0 1 40 0z"/>' },
+  'half-circle-turned': { en: 'half circle, turned', fil: 'kalahating bilog na nakapihit', art: '<path d="M14 4a20 20 0 0 1 0 40z"/>' },
+  'quarter-circle': { en: 'quarter circle', fil: 'sangkapat na bilog', art: '<path d="M8 40V8a32 32 0 0 1 32 32z"/>' },
+  'quarter-circle-turned': { en: 'quarter circle, turned', fil: 'sangkapat na bilog na nakapihit', art: '<path d="M40 8v32a32 32 0 0 1-32-32z"/>' },
+  'circle-halves': { en: 'circle cut into 2 equal parts', fil: 'bilog na hinati sa 2 magkasinlaking bahagi', art: '<circle cx="24" cy="24" r="20"/><path d="M24 4v40"/>' },
+  'circle-quarters': { en: 'circle cut into 4 equal parts', fil: 'bilog na hinati sa 4 na magkasinlaking bahagi', art: '<circle cx="24" cy="24" r="20"/><path d="M24 4v40M4 24h40"/>' },
+  'circle-uneven': { en: 'circle cut into a small part and a big part', fil: 'bilog na hinati sa isang maliit at isang malaking bahagi', art: '<circle cx="24" cy="24" r="20"/><path d="M36 8v32"/>' },
 } as const;
 
 type ShapeName = keyof typeof shapes;
@@ -306,6 +313,44 @@ export function renderPicture(source: string, lang: Language): string {
       const label = lang === 'fil' ? `${rows} hanay na may tig-${across} tisa` : `${rows} rows of ${across} square tiles`;
       return svg(across * 34 + 2, rows * 34 + 2, label, `<g fill="${TINT}" stroke="${INK}" stroke-width="1.5">${body}</g>`);
     }
+    case 'grid': {
+      // Shapes by their corners, counted in squares from the bottom left: grid 10 6 A:1,1/3,1/1,4 B:6,1/8,1/6,4
+      // `line:5,0/5,6` adds a dashed mirror line, and `dot:5,3` a turning point. A is shaded, the others are white.
+      const [across, high] = [amount(args[0], 4, 14), amount(args[1], 4, 12)];
+      const cell = 26;
+      const marks = args.slice(2).map((arg) => {
+        const [, name, list] = /^([A-E]|line|dot):(\d+,\d+(?:\/\d+,\d+)*)$/.exec(arg) ?? [];
+        if (!name) throw new PictureError(`"${arg}" must be a letter from A to E with its corners, for example A:1,1/3,1/1,4, or line:5,0/5,6, or dot:5,3.`);
+        const points = list.split('/').map((p) => p.split(',').map(Number));
+        if (points.some(([x, y]) => x > across || y > high)) throw new PictureError(`"${arg}" goes outside the grid of ${across} by ${high}.`);
+        if (name === 'dot' ? points.length !== 1 : name === 'line' ? points.length !== 2 : points.length < 3) throw new PictureError(`"${arg}" has the wrong number of points.`);
+        return { name, points, at: points.map(([x, y]) => [x * cell + 1, (high - y) * cell + 1]) };
+      });
+      if (!marks.some((m) => m.name === 'A')) throw new PictureError('Draw shape A first, for example grid 10 6 A:1,1/3,1/1,4.');
+      const [w, h] = [across * cell, high * cell];
+      const lines = Array.from({ length: across + 1 }, (_, i) => `M${i * cell + 1} 1v${h}`).join('') + Array.from({ length: high + 1 }, (_, i) => `M1 ${i * cell + 1}h${w}`).join('');
+      const body = marks
+        .map(({ name, at }) => {
+          const path = at.map((p) => p.join(' ')).join('L');
+          if (name === 'dot') return `<circle cx="${at[0][0]}" cy="${at[0][1]}" r="5" fill="${INK}"/>`;
+          if (name === 'line') return `<path d="M${path}" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>`;
+          // The letter goes at the middle of the area, which lies inside every triangle.
+          const next = (i: number) => at[(i + 1) % at.length];
+          const cross = at.map(([x, y], i) => x * next(i)[1] - next(i)[0] * y);
+          const area = cross.reduce((a, b) => a + b, 0) * 3;
+          const middle = (axis: number) => +(at.reduce((sum, p, i) => sum + (p[axis] + next(i)[axis]) * cross[i], 0) / area).toFixed(1);
+          return `<path d="M${path}z" fill="${name === 'A' ? TINT : '#fff'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>${text(middle(0), middle(1) + 6, name, 17)}`;
+        })
+        .join('');
+      const corners = (points: number[][]) => points.map((p) => p.join(', ')).join('; ');
+      const fil = lang === 'fil';
+      const said = marks.map(({ name, points }) =>
+        name === 'dot' ? `${fil ? 'Tuldok sa' : 'A dot at'} ${corners(points)}`
+        : name === 'line' ? `${fil ? 'Putol-putol na linya mula' : 'A dashed line from'} ${points.map((p) => p.join(', ')).join(fil ? ' hanggang ' : ' to ')}`
+        : `${fil ? 'Hugis' : 'Shape'} ${name}, ${fil ? 'mga kanto sa' : 'corners at'} ${corners(points)}`);
+      const label = `${fil ? `Grid na ${across} ang lapad at ${high} ang taas. Bilangin ang mga parisukat mula sa kaliwa, saka mula sa ibaba` : `A grid ${across} squares wide and ${high} high. Count the squares from the left, then from the bottom`}. ${said.join('. ')}`;
+      return svg(w + 2, h + 2, label, `<path d="${lines}" fill="none" stroke="#9aa7b8" stroke-width="1"/>${body}`);
+    }
     case 'angles': {
       if (!args.length || args.length > 4) throw new PictureError('Give one to four angles in degrees, for example angles 90 45.');
       const lettered = args.length > 1;
@@ -441,6 +486,6 @@ export function renderPicture(source: string, lang: Language): string {
       return svg(140, 140, lang === 'fil' ? `Orasan: ${args[0]}` : `Clock showing ${args[0]}`, face + hand((hour + minute / 60) / 12, 28, 5) + hand(minute / 60, 40, 3));
     }
     default:
-      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, row, bar, compare, shapes, words, boxes, chart, jumps, tiles, angles, protractor, plant, pictograph, measure, grow or clock.`);
+      throw new PictureError(`Unknown picture "${kind}". Use count, takeaway, groups, row, bar, compare, shapes, words, boxes, chart, jumps, tiles, grid, angles, protractor, plant, pictograph, measure, grow or clock.`);
   }
 }

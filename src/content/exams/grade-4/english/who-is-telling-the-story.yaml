@@ -1,0 +1,112 @@
+plan: who-is-telling-the-story
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "First, second or third person?"
+    questions:
+      - ask: "What is the point of view? \"I washed my shoes, and I left them in the sun.\""
+        level: easy
+        choices: ["first person", "second person", "third person"]
+        answer: "first person"
+        why: "The clue words are I and my."
+      - ask: "What is the point of view? \"You step into the cave. Water drips on your head.\""
+        level: easy
+        choices: ["first person", "second person", "third person"]
+        answer: "second person"
+        why: "The clue words are you and your."
+      - ask: "What is the point of view? \"Rosa planted a seed. She watered it every morning.\""
+        level: easy
+        choices: ["third person", "second person", "first person"]
+        answer: "third person"
+        why: "The narrator is outside the story and says Rosa and she."
+      - ask: "Which words are clues to first person?"
+        level: easy
+        choices: ["we, our", "they, their", "you, your"]
+        answer: "we, our"
+        why: "In first person, the narrator is in the story and says I, we, my or our."
+      - ask: "What is a **narrator**?"
+        level: easy
+        choices: ["the place where the story happens", "the one who tells the story", "the problem in the story"]
+        answer: "the one who tells the story"
+        why: "The narrator is the voice that tells the story."
+      - ask: "What is the point of view? \"I am not afraid!\" said Lito. His knees were shaking."
+        level: hard
+        choices: ["second person", "first person", "third person"]
+        answer: "third person"
+        why: "I is inside the quotation marks. The narrator says Lito and his."
+      - ask: "What is the point of view? \"My cousin thinks he can sing. He practices beside my window every night.\""
+        level: hard
+        choices: ["third person", "second person", "first person"]
+        answer: "first person"
+        why: "The narrator says my, so the narrator is in the story. He is the cousin."
+      - ask: "What is the point of view? \"Did you feed the hens?\" Nanay asked. I shook my head."
+        level: hard
+        choices: ["first person", "third person", "second person"]
+        answer: "first person"
+        why: "Cover Nanay's words. What is left has I and my."
+      - ask: "Which sentence is in third person?"
+        level: hard
+        choices: ["We shared our umbrella.", "You share your umbrella.", "The twins shared their umbrella."]
+        answer: "The twins shared their umbrella."
+        why: "The twins and their are about people other than the narrator."
+      - ask: "Which sentence changes \"I lost my key\" to third person?"
+        level: hard
+        choices: ["You lost your key.", "We lost our key.", "Carlo lost his key."]
+        answer: "Carlo lost his key."
+        why: "In third person, I becomes a name or he, and my becomes his."
+  - name: "What the narrator knows"
+    questions:
+      - ask: "What does **omniscient** mean?"
+        level: easy
+        choices: ["knowing everything", "speaking softly", "telling a joke"]
+        answer: "knowing everything"
+        why: "An omniscient narrator knows what every character thinks and feels."
+      - ask: "Where is a third person narrator?"
+        level: easy
+        choices: ["outside the story", "in the story, as the main character", "in the story, as a friend"]
+        answer: "outside the story"
+        why: "A third person narrator tells about others and is not a character."
+      - ask: "In first person, who tells the story?"
+        level: easy
+        choices: ["someone outside the story", "a character in the story", "the person who reads it"]
+        answer: "a character in the story"
+        why: "The narrator says I because the narrator is in the story."
+      - ask: "Who does a second person narrator talk to?"
+        level: easy
+        choices: ["nobody", "only the main character's mother", "you, the reader"]
+        answer: "you, the reader"
+        why: "The narrator says you, as if you are in the story."
+      - ask: "An omniscient narrator tells about a teacher and a pupil. Whose thoughts can this narrator tell?"
+        level: easy
+        choices: ["only the teacher's thoughts", "the thoughts of both", "nobody's thoughts"]
+        answer: "the thoughts of both"
+        why: "Omniscient means knowing everything, so the narrator knows both minds."
+      - ask: "Which one shows a third person **omniscient** narrator?"
+        level: hard
+        choices: ["Ben held up the cup. His sister clapped.", "Ben felt proud. His sister secretly wished she had won.", "I felt proud, and my sister clapped."]
+        answer: "Ben felt proud. His sister secretly wished she had won."
+        why: "We learn what both Ben and his sister feel inside. One of the others shows only actions, and one is first person."
+      - ask: "\"The dog wanted the fish. The cat planned to take it first.\" How do we know that the narrator is omniscient?"
+        level: hard
+        choices: ["It uses the word fish.", "It is a story about animals.", "It knows what the dog wants and what the cat plans."]
+        answer: "It knows what the dog wants and what the cat plans."
+        why: "The narrator sees into both minds."
+      - ask: "A story says, \"I don't know why Lola looked sad.\" Why can't this narrator tell us what Lola feels?"
+        level: hard
+        choices: ["The narrator is omniscient.", "The narrator is a character who sees only from outside.", "Lola is the narrator."]
+        answer: "The narrator is a character who sees only from outside."
+        why: "A first person narrator knows only his or her own thoughts."
+      - ask: "You want readers to feel that **they** are walking through a haunted house. Which opening fits best?"
+        level: hard
+        choices: ["He pushed the door. It creaked behind him.", "You push the door. It creaks behind you.", "They pushed the door. It creaked behind them."]
+        answer: "You push the door. It creaks behind you."
+        why: "Second person puts the reader in the story."
+      - ask: "Ella writes, \"I ran home. She was hungry.\" Ella means the same girl, herself, in both sentences. How can she fix it?"
+        level: hard
+        choices: ["I ran home. I was hungry.", "You ran home. She was hungry.", "She ran home. I was hungry."]
+        answer: "I ran home. I was hungry."
+        why: "Both sentences are about the narrator, so both need I."

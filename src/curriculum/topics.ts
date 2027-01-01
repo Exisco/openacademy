@@ -202,6 +202,7 @@ export const topics: Topic[] = [
     'g5-filipino-mito-epiko': 'Mga mito at epiko',
     'g5-filipino-maikling-kuwento': 'Mga maikling kuwento at dula',
     'g5-filipino-balita': 'Mga balita',
+    'g5-filipino-impormasyon': 'Pagbasa para sa impormasyon',
     'g5-filipino-pangungusap': "Iba't ibang pangungusap",
     'g5-filipino-pandiwa': 'Mga pandiwa',
     'g5-filipino-tayutay': 'Mga tayutay',

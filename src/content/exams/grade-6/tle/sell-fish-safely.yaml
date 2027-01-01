@@ -1,0 +1,112 @@
+plan: sell-fish-safely
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Keep the fish fresh and safe"
+    questions:
+      - ask: "What should the seller put the fish on?"
+        level: easy
+        choices: ["dry newspaper in the sun", "warm water", "ice"]
+        answer: "ice"
+        why: "Ice keeps fish cold, and cold slows down spoiling."
+      - ask: "What do the gills of a fresh fish look like?"
+        level: easy
+        choices: ["brown", "gray", "bright red or pink"]
+        answer: "bright red or pink"
+        why: "Gills turn brown or gray as the fish spoils."
+      - ask: "What happens when you press fresh fish gently?"
+        level: easy
+        choices: ["A dent stays.", "The flesh springs back.", "The flesh falls apart."]
+        answer: "The flesh springs back."
+        why: "Fresh fish is firm."
+      - ask: "What should a seller do with a fish that smells bad?"
+        level: easy
+        choices: ["sell it at a low price", "throw it away", "hide it under the fresh fish"]
+        answer: "throw it away"
+        why: "Spoiled fish can make people sick."
+      - ask: "Why should the fish be covered?"
+        level: easy
+        choices: ["to change its color", "to make it heavier", "to keep flies off"]
+        answer: "to keep flies off"
+        why: "Flies carry germs."
+      - ask: "Two fish cost the same. Fish 1 has clear eyes and firm flesh. Fish 2 has cloudy eyes and brown gills. Which is the better one to buy?"
+        level: hard
+        choices: ["Fish 1, because its signs are fresh", "Fish 2, because its gills are darker", "either one, because the price is the same"]
+        answer: "Fish 1, because its signs are fresh"
+        why: "Clear eyes and firm flesh are signs of fresh fish."
+      - ask: "A seller takes money, and then touches the fish with the same hand. What is the best way to fix this?"
+        level: hard
+        choices: ["One person takes the money, and another handles the fish.", "The seller wipes the hand on the apron.", "The seller works faster."]
+        answer: "One person takes the money, and another handles the fish."
+        why: "Money carries germs, so it must stay away from the fish. A wipe does not remove germs."
+      - ask: "At 9:00 a.m. most of the ice has melted, and the fish sit in the water. What should the seller do?"
+        level: hard
+        choices: ["leave the fish in the water until noon", "move the fish into the sun to dry", "drain the water and add new ice"]
+        answer: "drain the water and add new ice"
+        why: "The fish must stay cold, and the melted water must drain away."
+      - ask: "A worker steps on a wet floor near an electric fan whose wire lies in the water. What should happen first?"
+        level: hard
+        choices: ["Someone picks up the wire quickly.", "Everyone stays back, and an adult turns off the power from a dry place.", "Someone mops around the wire."]
+        answer: "Everyone stays back, and an adult turns off the power from a dry place."
+        why: "Electricity and water together can kill, so the power goes off first."
+      - ask: "A delivery of 18 kg of fish needs 1 kg of ice for each kilogram of fish. The seller has 3 bags with 5 kg of ice each. How much more ice is needed?"
+        level: hard
+        choices: ["3 kg", "15 kg", "13 kg"]
+        answer: "3 kg"
+        why: "3 × 5 = 15 and 18 − 15 = 3."
+  - name: "Sell honestly and count well"
+    questions:
+      - ask: "What should an empty scale show?"
+        level: easy
+        choices: ["100 g", "0", "1 kg"]
+        answer: "0"
+        why: "The buyer must pay only for the fish."
+      - ask: "What is a **Timbangan ng Bayan** for?"
+        level: easy
+        choices: ["keeping ice", "checking the weight of what you bought", "washing fish"]
+        answer: "checking the weight of what you bought"
+        why: "It is a public scale that buyers can use in a market."
+      - ask: "Fish costs ₱120 a kilogram. How much is 2 kg?"
+        level: easy
+        choices: ["₱240", "₱60", "₱122"]
+        answer: "₱240"
+        why: "2 × 120 = 240."
+      - ask: "A buyer owes ₱150 and gives ₱200. How much is the change?"
+        level: easy
+        choices: ["₱50", "₱350", "₱150"]
+        answer: "₱50"
+        why: "200 − 150 = 50."
+      - ask: "A buyer asks, \"When was this caught?\" It was yesterday. What should the seller say?"
+        level: easy
+        choices: ["\"Don't ask.\"", "\"Yesterday. It has been on ice since then.\"", "\"Just now.\""]
+        answer: "\"Yesterday. It has been on ice since then.\""
+        why: "An honest seller tells the truth, and buyers come back."
+      - ask: "A family spent ₱3,000 on 25 kg of fish. They want a profit of ₱20 for each kilogram. What price should they set for 1 kg?"
+        level: hard
+        choices: ["₱120", "₱145", "₱140"]
+        answer: "₱140"
+        why: "3,000 ÷ 25 = 120 and 120 + 20 = 140."
+      - ask: "A buyer gets 4 kg of fish at ₱135 a kilogram, and gives ₱1,000. How much is the change?"
+        level: hard
+        choices: ["₱460", "₱540", "₱865"]
+        answer: "₱460"
+        why: "4 × 135 = 540 and 1,000 − 540 = 460."
+      - ask: "The cost of the fish is ₱110 a kilogram. By 11:00 a.m., 5 kg of good fish are left. The seller lowers the price from ₱150 to ₱130. How much profit does the seller make on those 5 kg?"
+        level: hard
+        choices: ["₱650", "₱100", "₱200"]
+        answer: "₱100"
+        why: "130 − 110 = 20 for each kilogram, and 5 × 20 = 100."
+      - ask: "An empty scale shows 200 g, and the seller does not fix it. A buyer pays for 1 kg. About how much fish does the buyer really get?"
+        level: hard
+        choices: ["1,200 g", "1,000 g", "800 g"]
+        answer: "800 g"
+        why: "1 kg is 1,000 g, and 1,000 − 200 = 800."
+      - ask: "Which list of steps is in the right order?"
+        level: hard
+        choices: ["wash the table, set the price, weigh the fish, give the change", "weigh the fish, give the change, wash the table, set the price", "give the change, set the price, weigh the fish, wash the table"]
+        answer: "wash the table, set the price, weigh the fish, give the change"
+        why: "Clean and prepare first. Then weigh, and take the payment."

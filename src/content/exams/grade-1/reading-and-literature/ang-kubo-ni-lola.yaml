@@ -1,0 +1,112 @@
+plan: ang-kubo-ni-lola
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pagsamahin ang mga tunog"
+    questions:
+      - ask: "Pagsamahin ang mga tunog: /l/ /o/ /l/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["lola", "lolo", "lobo"]
+        answer: "lolo"
+        why: "lo-lo ... lolo."
+      - ask: "Pagsamahin ang mga tunog: /k/ /u/ /k/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["kubo", "kumot", "kuko"]
+        answer: "kuko"
+        why: "ku-ko ... kuko."
+      - ask: "Pagsamahin ang mga tunog: /s/ /a/ /k/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["sabi", "sako", "kaso"]
+        answer: "sako"
+        why: "sa-ko ... sako."
+      - ask: "Pagsamahin ang mga tunog: /u/ /l/ /o/. Ano ang salita?"
+        level: easy
+        choices: ["oo", "ulo", "ubo"]
+        answer: "ulo"
+        why: "u-lo ... ulo."
+      - ask: "Pagsamahin ang mga tunog: /t/ /e/ /l/ /a/. Ano ang salita?"
+        level: easy
+        choices: ["tela", "lata", "tila"]
+        answer: "tela"
+        why: "te-la ... tela."
+      - ask: "Pagsamahin ang mga tunog: /k/ /a/ /b/ /u/ /t/ /e/. Ano ang salita?"
+        level: hard
+        choices: ["kubo", "kamote", "kabute"]
+        answer: "kabute"
+        why: "ka-bu-te ... kabute."
+      - ask: "Pagsamahin ang mga tunog: /k/ /a/ /l/ /a/ /b/ /a/ /s/ /a/. Ano ang salita?"
+        level: hard
+        choices: ["bakasa", "kasama", "kalabasa"]
+        answer: "kalabasa"
+        why: "ka-la-ba-sa ... kalabasa."
+      - ask: "Ang salita ay **bola**. Palitan ng /k/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["kola", "bala", "kama"]
+        answer: "kola"
+        why: "/k/ /o/ /l/ /a/ ... kola."
+      - ask: "Ang salita ay **luto**. Palitan ng /b/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["buto", "lobo", "bato"]
+        answer: "buto"
+        why: "/b/ /u/ /t/ /o/ ... buto."
+      - ask: "Ang salita ay **mata**. Palitan ng /l/ ang unang tunog. Ano ang bagong salita?"
+        level: hard
+        choices: ["lola", "lata", "mula"]
+        answer: "lata"
+        why: "/l/ /a/ /t/ /a/ ... lata."
+  - name: "Basahin at unawain"
+    questions:
+      - ask: "Aling salita ang **kubo**?"
+        level: easy
+        choices: ["kubo", "kuko", "lobo"]
+        answer: "kubo"
+        why: "ku-bo ... kubo. Tingnan ang lahat ng letra."
+      - ask: "Alin ang may salitang **Lola**?"
+        level: easy
+        choices: ["Si Lito ito.", "Kubo ito.", "Si Lola ito."]
+        answer: "Si Lola ito."
+        why: "Hanapin ang Lo-la."
+      - ask: "Nasaan si Lola sa aklat?"
+        level: easy
+        choices: ["sa ilog", "sa kubo", "sa bus"]
+        answer: "sa kubo"
+        why: "Nasa loob ng kubo si Lola."
+      - ask: "Sino ang kumatok sa kubo?"
+        level: easy
+        choices: ["si Mimi", "si Tuti", "si Lito"]
+        answer: "si Lito"
+        why: "Sabi niya, \"Ako ito, si Lito!\""
+      - ask: "Ano ang ibinigay ni Lola kay Lito?"
+        level: easy
+        choices: ["bola", "lobo", "kamote"]
+        answer: "kamote"
+        why: "Sabi ni Lola, \"Kamote ito, Lito.\""
+      - ask: "Basahin: \"Si Lolo? Sa kama! Kamote? Sa sako!\" Nasaan ang kamote?"
+        level: hard
+        choices: ["sa sako", "sa kubo", "sa kama"]
+        answer: "sa sako"
+        why: "Ang sagot sa \"Kamote?\" ay \"Sa sako!\" Si Lolo ang nasa kama."
+      - ask: "Basahin: \"Kumatok si Lito. Umubo si Lola.\" Sino ang umubo?"
+        level: hard
+        choices: ["si Lito", "si Lola", "si Lolo"]
+        answer: "si Lola"
+        why: "Sabi sa pangungusap: umubo si Lola. Si Lito ang kumatok."
+      - ask: "Sa aklat, bakit sinabi ni Lola, \"Basa ka!\"?"
+        level: hard
+        choices: ["Naligo si Lito sa ilog", "Nabasa si Lito sa ulan", "Natapon ang tubig kay Lito"]
+        answer: "Nabasa si Lito sa ulan"
+        why: "Umuulan sa larawan nang dumating si Lito."
+      - ask: "Ano ang nangyari **pagkatapos** sabihin ni Lola, \"Basa ka!\"?"
+        level: hard
+        choices: ["Binigyan niya ng kamote si Lito", "Kumatok si Lito", "Nagsimula ang ulan"]
+        answer: "Binigyan niya ng kamote si Lito"
+        why: "Una ang ulan at ang katok. Pagkatapos ng \"Basa ka!\" ang kamote."
+      - ask: "Paano ipinakita ni Lola na mahal niya si Lito?"
+        level: hard
+        choices: ["Pinakain niya si Lito", "Kinuha niya ang bola ni Lito", "Hindi niya binuksan ang pinto"]
+        answer: "Pinakain niya si Lito"
+        why: "Pinapasok niya si Lito at binigyan ng kamote."

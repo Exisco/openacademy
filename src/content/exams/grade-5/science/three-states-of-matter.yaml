@@ -1,0 +1,112 @@
+plan: three-states-of-matter
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Name the state"
+    questions:
+      - ask: "What are the three states of matter?"
+        level: easy
+        choices: ["hot, warm and cold", "big, medium and small", "solid, liquid and gas"]
+        answer: "solid, liquid and gas"
+        why: "Most matter that we meet every day is in one of these three states."
+      - ask: "What state is a brick in?"
+        level: easy
+        choices: ["solid", "gas", "liquid"]
+        answer: "solid"
+        why: "It keeps its form when you move it."
+      - ask: "What state is milk in?"
+        level: easy
+        choices: ["solid", "gas", "liquid"]
+        answer: "liquid"
+        why: "Milk flows, and you can pour it."
+      - ask: "What state is the matter inside a balloon that you blew up?"
+        level: easy
+        choices: ["liquid", "gas", "solid"]
+        answer: "gas"
+        why: "It is the air that you breathed out."
+      - ask: "Which one is a gas?"
+        level: easy
+        choices: ["cooking oil", "salt", "oxygen"]
+        answer: "oxygen"
+        why: "Oxygen is a part of the air."
+      - ask: "Which list goes solid, liquid, gas?"
+        level: hard
+        choices: ["ice, rainwater, air", "air, rainwater, ice", "rainwater, ice, air"]
+        answer: "ice, rainwater, air"
+        why: "Ice keeps its form, rainwater flows, and air spreads out."
+      - ask: "A diver swims with an iron tank. Inside the tank is air to breathe. Around it is the sea. Which one is right?"
+        level: hard
+        choices: ["The tank is a liquid, the air is a gas, and the sea is a solid.", "The tank is a solid, the air is a liquid, and the sea is a gas.", "The tank is a solid, the air is a gas, and the sea is a liquid."]
+        answer: "The tank is a solid, the air is a gas, and the sea is a liquid."
+        why: "Iron keeps its form, air spreads out, and seawater flows."
+      - ask: "A bottle is half full of juice, with its cap on. What is in the other half?"
+        level: hard
+        choices: ["juice that we can't see", "air, which is a gas", "nothing at all"]
+        answer: "air, which is a gas"
+        why: "The space above the juice is full of air."
+      - ask: "Three jars are closed. Jar 1 holds marbles, Jar 2 holds honey, and Jar 3 looks empty. Which jar has **no** matter inside?"
+        level: hard
+        choices: ["Jar 3", "none of them", "Jar 2"]
+        answer: "none of them"
+        why: "Jar 3 holds air. Air is matter too."
+      - ask: "Ice melts in a glass. What happened to the matter?"
+        level: hard
+        choices: ["It was a solid, and now it is a gas.", "It was a liquid, and now it is a gas.", "It was a solid, and now it is a liquid."]
+        answer: "It was a solid, and now it is a liquid."
+        why: "Ice is solid water. When it melts, it flows."
+  - name: "Think about particles"
+    questions:
+      - ask: "What is all matter made of?"
+        level: easy
+        choices: ["tiny particles", "only air", "only water"]
+        answer: "tiny particles"
+        why: "The particles are too small to see."
+      - ask: "In which state are the particles far apart?"
+        level: easy
+        choices: ["liquid", "solid", "gas"]
+        answer: "gas"
+        why: "Gas particles move all over the space that they have."
+      - ask: "In which state do the particles stay in place, close together?"
+        level: easy
+        choices: ["gas", "solid", "liquid"]
+        answer: "solid"
+        why: "They can only shiver in place, so a solid keeps its form."
+      - ask: "Why can a liquid flow?"
+        level: easy
+        choices: ["Its particles can move past one another.", "It has no particles.", "Its particles never move."]
+        answer: "Its particles can move past one another."
+        why: "The particles are close together, but they are not fixed in place."
+      - ask: "What do we call water when it is a gas?"
+        level: easy
+        choices: ["water vapor", "ice", "dew"]
+        answer: "water vapor"
+        why: "Water vapor is water in the air. We can't see it."
+      - ask: "Pupils act as particles. They stand close together, but they walk slowly past one another. Which state do they show?"
+        level: hard
+        choices: ["gas", "liquid", "solid"]
+        answer: "liquid"
+        why: "Close together but moving past one another is how liquid particles act."
+      - ask: "Why is it easy to walk through air but not through a wall?"
+        level: hard
+        choices: ["Air particles are far apart, and wall particles are close together and stay in place.", "Air particles are close together, and wall particles are far apart.", "Air has no particles, and a wall has many."]
+        answer: "Air particles are far apart, and wall particles are close together and stay in place."
+        why: "In a gas, there is a lot of space between particles."
+      - ask: "Someone opens a jar of bagoong at one end of a room. Soon people at the other end can smell it. What does this show?"
+        level: hard
+        choices: ["Solid particles stay in place.", "Gas particles spread out through the room.", "The jar has no matter."]
+        answer: "Gas particles spread out through the room."
+        why: "Particles from the bagoong mix with the air and spread in every direction."
+      - ask: "A drawing shows 10 dots in neat rows, touching one another. Another shows 10 dots far apart. What do they show, in order?"
+        level: hard
+        choices: ["a liquid, then a solid", "a solid, then a gas", "a gas, then a liquid"]
+        answer: "a solid, then a gas"
+        why: "Neat, close rows show a solid. Dots that are far apart show a gas."
+      - ask: "Water vapor becomes liquid water. What happens to the distance between the particles?"
+        level: hard
+        choices: ["They come closer together.", "They move farther apart.", "They disappear."]
+        answer: "They come closer together."
+        why: "Gas particles are far apart. In a liquid, they are close together."

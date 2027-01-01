@@ -1,0 +1,165 @@
+minutes: 10
+materials:
+  en: Three things to mark three places, such as a mat, a box and a pillow
+  fil: Tatlong bagay na pananda ng tatlong lugar, tulad ng banig, kahon at unan
+about:
+  en: Visit a market, a health center, a school and a playground, and play at going from one to the next.
+  fil: Dumalaw sa palengke, health center, paaralan at palaruan, at maglaro ng pagpunta sa bawat isa.
+screens:
+  - kind: cover
+    scene: "day: house 24, hand-in-hand 54, market 84"
+    tip:
+      en: Sit together, with a mat, a box and a pillow close by. It takes about 10 minutes, and half of it is play away from the screen.
+      fil: Magtabi kayo, at ihanda ang banig, kahon at unan. Mga 10 minuto ito, at kalahati nito ay larong hindi gumagamit ng screen.
+  - kind: look
+    scene: "day: market 62, hand-in-hand 22"
+    en:
+      - This is the *market*.
+      - We buy food here.
+    fil:
+      - Ito ang *palengke*.
+      - Dito tayo bumibili ng pagkain.
+    tip:
+      en: "Ask: “What do we buy at the market?” If you go to a store instead, say its name."
+      fil: "Itanong: “Ano ang binibili natin sa palengke?” Kung sa tindahan kayo pumupunta, sabihin ang pangalan nito."
+  - kind: look
+    scene: "day: health-center 64, woman-baby 22"
+    en:
+      - This is the *health center*.
+      - Nurses help us stay well here.
+    fil:
+      - Ito ang *health center*.
+      - Tinutulungan tayo ng mga nars dito na manatiling malusog.
+    tip:
+      en: "Say: “We go when we are sick, and for a check-up when we are well.” It is all right to feel a little scared."
+      fil: "Sabihin: “Pumupunta tayo rito kapag may sakit, at para magpatingin kahit malusog.” Ayos lang na matakot nang kaunti."
+  - kind: look
+    scene: "day: school 64, child-waving 20"
+    en:
+      - This is the *school*.
+      - Children learn and play here.
+    fil:
+      - Ito ang *paaralan*.
+      - Dito nag-aaral at naglalaro ang mga bata.
+    tip:
+      en: "Ask: “What do you want to do at school?” Point to the flag in the picture."
+      fil: "Itanong: “Ano ang gusto mong gawin sa paaralan?” Ituro ang watawat sa larawan."
+  - kind: look
+    scene: "day: slide 62, child-clapping 22"
+    en:
+      - This is the *playground*.
+      - We run and slide here.
+    fil:
+      - Ito ang *palaruan*.
+      - Dito tayo tumatakbo at nagpapadulas.
+    tip:
+      en: "Say: “We go with a grown-up, and we take turns.” If there is no playground near you, say where your child plays."
+      fil: "Sabihin: “May kasama tayong nakatatanda, at naghihintay tayo ng pagkakataon.” Kung walang palaruan sa inyo, sabihin kung saan naglalaro ang bata."
+  - kind: play
+    scenes:
+      - "plain: market 50"
+      - "plain: health-center 50"
+      - "plain: school 50"
+    en:
+      - Let’s go around our town!
+      - The mat is the *market*. Buy a banana!
+      - The box is the *health center*. Show the nurse your arm.
+      - The pillow is the *school*. Sing a song!
+    fil:
+      - Maglibot tayo sa bayan natin!
+      - Ang banig ang *palengke*. Bumili ng saging!
+      - Ang kahon ang *health center*. Ipakita ang braso mo sa nars.
+      - Ang unan ang *paaralan*. Kumanta tayo!
+    tip:
+      en: Put the screen down. Set the three things around the room, away from stairs and the stove. Hold hands and walk to each one. You are the seller, the nurse and the teacher. Then swap.
+      fil: Ibaba ang screen. Ilagay ang tatlong bagay sa paligid ng silid, malayo sa hagdan at kalan. Maghawak-kamay at lumakad papunta sa bawat isa. Ikaw ang tindera, ang nars at ang guro. Pagkatapos, magpalit kayo.
+  - kind: tap
+    right: 0
+    pictures:
+      - scene: "plain: school 50"
+        en: This is the school.
+        fil: Ito ang paaralan.
+      - scene: "plain: market 50"
+        en: This is the market.
+        fil: Ito ang palengke.
+  - kind: tap
+    ask:
+      en: We need fish and vegetables. Where do we go?
+      fil: Kailangan natin ng isda at gulay. Saan tayo pupunta?
+    right: 1
+    pictures:
+      - scene: "plain: slide 50"
+        en: We run and slide at the playground.
+        fil: Tumatakbo at nagpapadulas tayo sa palaruan.
+      - scene: "plain: market 50"
+        en: We buy food at the market.
+        fil: Bumibili tayo ng pagkain sa palengke.
+  - kind: tap
+    ask:
+      en: Ben is sick. Where can a nurse help him?
+      fil: May sakit si Ben. Saan siya matutulungan ng nars?
+    right: 2
+    pictures:
+      - scene: "plain: market 50"
+        en: We buy food at the market.
+        fil: Bumibili tayo ng pagkain sa palengke.
+      - scene: "plain: slide 50"
+        en: We run and slide at the playground.
+        fil: Tumatakbo at nagpapadulas tayo sa palaruan.
+      - scene: "plain: health-center 50"
+        en: Nurses help us at the health center.
+        fil: Tinutulungan tayo ng mga nars sa health center.
+  - kind: play
+    scenes:
+      - "plain: hand-in-hand-looking 50"
+    en:
+      - Let’s look outside!
+      - What place can you *see*?
+      - What do people do there?
+    fil:
+      - Tumingin tayo sa labas!
+      - Anong lugar ang *nakikita* mo?
+      - Ano ang ginagawa ng mga tao roon?
+    tip:
+      en: Put the screen down. Look from a door or a safe window, and hold your child’s hand. A store, a church, a mosque, a farm or a neighbor’s house all count. If it is dark, remember a place you went to today.
+      fil: Ibaba ang screen. Tumingin mula sa pinto o ligtas na bintana, at hawakan ang kamay ng bata. Puwede ang tindahan, simbahan, moske, bukid o bahay ng kapitbahay. Kung madilim na, alalahanin ang lugar na pinuntahan ninyo ngayong araw.
+  - kind: say
+    scene: "day: slide 60, child 20"
+    en:
+      - What place is this?
+      - You tell us!
+    fil:
+      - Anong lugar ito?
+      - Sabihin mo nga!
+    then:
+      en: This is the *playground*. We play here!
+      fil: Ito ang *palaruan*. Naglalaro tayo rito!
+    tip:
+      en: Wait, and count to five in your head. “Park” or “slide” is a good answer too. Then ask where your child likes to go.
+      fil: Maghintay, at magbilang hanggang lima sa isip. Magandang sagot din ang “parke” o “padulasan.” Pagkatapos, itanong kung saan gustong pumunta ng bata.
+  - kind: done
+    scene: "day: school 22, child-waving 52, market 82"
+    en:
+      - There are many places near us.
+      - People help us in each one.
+      - Next time we go out, name a place!
+    fil:
+      - Maraming lugar na malapit sa atin.
+      - May tumutulong sa atin sa bawat isa.
+      - Sa susunod nating paglabas, magsabi ng isang lugar!
+signs:
+  en:
+    - Names two or more places
+    - Says what people do in one of them
+    - Goes to the right place in the game
+  fil:
+    - Nasasabi ang pangalan ng dalawa o higit pang lugar
+    - Nasasabi kung ano ang ginagawa ng mga tao sa isa sa mga ito
+    - Napupuntahan ang tamang lugar sa laro
+after:
+  en: If two of these come easily, go on to a new lesson. If not, name one place each time you go out together. There are no marks.
+  fil: Kung madali na ang dalawa rito, magpatuloy sa bagong aralin. Kung hindi pa, magsabi ng isang lugar tuwing lalabas kayo nang magkasama. Walang marka rito.
+author: mulat
+aiUse: drafted
+review:
+  status: pending
