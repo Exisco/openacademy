@@ -433,7 +433,7 @@ Parents choose grades at `/new-lessons/`, and open a link that we email them to 
 
 Each email also has a link that pauses the emails until a day the parent chooses, up to half a year ahead. Resend has no pause of its own, so the parent waits in the segment "Paused parents", which gets no emails, and keeps their grades. The daily run puts them back in "Parents" on that day, before it sends anything. On a weekend it also gives a pause link to each parent who has none, such as one you added by hand, and takes anyone off "Parents" whose `paused_until` is still to come. That date alone decides which of the two segments a parent belongs to. Once it is past, it stays on the contact and changes nothing, until the parent pauses or signs up again. Signing up again also ends a pause.
 
-**The site offers the sign-up already**, because both lines of `src/config/contact.ts` are filled in. Do steps 1 to 5 before that goes online, or at once after. Until then every parent's request fails, and so does the daily run.
+**The site offers the sign-up already**, because both lines of `src/config/contact.ts` are filled in. Do steps 1 to 6 before that goes online, or at once after. Until then every parent's request fails, and so does the daily run.
 
 1. In Resend, open **Domains** and add two, with the records that each one shows:
 
@@ -445,9 +445,9 @@ Each email also has a link that pauses the emails until a day the parent chooses
    Wait until both say **Verified**.
 2. Create an API key with **Full access**. One that can only send can't add anyone to the list. Never put it in this repository, chat or email.
 3. In a copy of this repository, run `RESEND_API_KEY=<the key> npm run newsletter -- setup`. It makes the segments "Parents" and "Paused parents", a topic for each grade, and the contact properties `pause_link` and `paused_until`. Resend's free plan has room for 3 segments. If you ran it before pausing was added, run it again, or the pause link doesn't work. Don't rename them or change a topic's description in Resend, because we find them by those. If "Parents" was ever deleted, run the command again, and at once put back everyone who was in it, also those with no grade left or who unsubscribed. Until then they get no emails, and those who stop may not be deleted. The next daily run deletes those who had stopped. Its log also counts those who unsubscribed and have no segment and no grade, because it can't tell whether they were parents. Look for them in Resend under **Contacts**, and delete each one that you didn't add yourself. Run the command again each time a new grade opens on the site: until then nobody can sign up for that grade, and it gets no email.
-4. Run `npx wrangler secret put RESEND_API_KEY` and paste the key.
-5. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
-6. Read the [privacy notice](#privacy-notice) once more, and check that both lines of `src/config/contact.ts` are still right: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. The sign-up is open while both are filled in. It doesn't wait for a lawyer's check of the notice: Ian decided that on 1 January 2027.
+4. Read the [privacy notice](#privacy-notice) once more, and check that both lines of `src/config/contact.ts` are still right: who answers for the list, and a real postal address, which [Resend requires](https://resend.com/legal/acceptable-use) in every email to a list. If something is wrong, put the correction online before you go on. The sign-up doesn't wait for a lawyer's check of the notice: Ian decided that on 1 January 2027.
+5. Run `npx wrangler secret put RESEND_API_KEY` and paste the key. This opens the sign-up: from now on, parents who ask on the live site can join the list.
+6. On GitHub, under **Settings > Environments**, make `newsletter`, allow only the branch `main`, and add the same key as the secret `RESEND_API_KEY`.
 7. Sign up yourself, with an address of your own, and check that the first email arrives, and that its button and its pause link work.
 
 - **To see the emails first**, run `npm run newsletter -- preview`. It saves last week's as web pages in `dist-emails/`, and sends nothing.
@@ -542,7 +542,15 @@ The tables are `exam_results` and `answer_results`, explained in `migrations/000
 
 ## Privacy notice
 
-`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. No lawyer has checked it yet. Ian decided on 1 January 2027 to take the draft label off and open the parents' sign-up before that check, which stays on the [plan](PLAN.md) as story 7.6. If we want to keep something new about parents or use their details in a new way, also after that check, email them before the changed notice or the new use goes live, as the notice promises. In Resend, under **Broadcasts**, send the message to the segment "Parents" and again to "Paused parents", who get no weekly emails.
+`/privacy/` (`src/pages/privacy.astro`) tells teachers, and parents who ask for our emails, what is kept, why, for how long and who can see it. No lawyer has checked it yet. Ian decided on 1 January 2027 to take the draft label off and open the parents' sign-up before that check, which stays on the [plan](PLAN.md) as story 7.6. If we want to keep something new about parents or use their details in a new way, also after that check, email them before the changed notice or the new use goes live, as the notice promises. Do the same if the lawyer's check changes anything else that the notice promises them, such as how long we keep details, who sees them or how to stop.
+
+To email them, open **Broadcasts** in Resend, and send the message to the segment "Parents" and again to "Paused parents", who get no weekly emails. Resend adds none of this by itself:
+
+- Send it from `Mulat <lessons@news.mulat.ph>`, with the email address of `dataContact` in `src/config/contact.ts` as the reply-to.
+- Choose no topic, because a grade's topic leaves out the parents of the other grades.
+- End the message with the `postalAddress` from the same file, a link to `{{{RESEND_UNSUBSCRIBE_URL}}}` to change grades or unsubscribe, and a link to `https://mulat.ph/new-lessons/#pause-{{{contact.pause_link}}}` to pause the emails.
+
+For the page itself:
 
 - Before teacher accounts open, have a Philippine lawyer check the notice (story 7.6), build what [the plan](CLOUDFLARE-MIGRATION.md) lists under "What the privacy notice promises", and change the note at the top of the page.
 - Change the page whenever the site keeps something new. A new field on the request or profile form fails `npm run check` until the page names it.
