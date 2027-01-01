@@ -66,8 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- src/content/lessons; then echo 'No lesson needs a new video line.'; exit; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Show new videos on their lesson pages' -- src/content/lessons
+          if git diff --quiet -- src/content/lessons scripts/video-ids.json; then echo 'No lesson needs a new video line.'; exit; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Show new videos on their lesson pages' -- src/content/lessons scripts/video-ids.json
           git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/videos/links
       # Its own sign-in, because YouTube lets the one above add videos, but not put them in a playlist.
       - if: ${{ !cancelled() && steps.setup.outputs.playlists }}
