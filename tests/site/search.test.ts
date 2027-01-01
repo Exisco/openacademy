@@ -2,7 +2,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { plannedLessons, topicOf } from '../../src/curriculum/catalogue';
 import { siteLanguages } from '../../src/curriculum/levels';
+import { topics } from '../../src/curriculum/topics';
 import { searchIn, type Item } from '../../src/search/match';
 
 describe.each(siteLanguages)('search in "%s"', (language) => {
@@ -38,6 +40,15 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
 
   it('finds a game by "kinder" only if it is for that age', () => {
     for (const { title, words, grades } of items.filter((i) => i.isGame)) expect(words[1].includes('kinder'), title).toBe(grades!.includes(0));
+  });
+
+  it.each(['health', 'kalusugan', 'panglawas'])('finds the lessons on staying healthy first by "%s", and no game', (query) => {
+    const healthy = plannedLessons.filter(({ id }) => topics.find((t) => t.id === topicOf(id))?.group === 'Staying healthy').map(({ id }) => `lessons/${id}/`);
+    const written = items.map((i) => i.path).filter((path) => healthy.includes(path));
+    const found = searchIn(items)(query).items;
+    expect(written.length).toBeGreaterThan(0);
+    expect(found.slice(0, written.length).map((i) => i.path).sort()).toEqual(written.sort());
+    expect(found.filter((i) => i.isGame)).toEqual([]);
   });
 
   it.each(items.map((i) => [i.title, i.path]))('finds "%s" first by its title', (title, path) => {

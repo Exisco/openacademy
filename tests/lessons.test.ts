@@ -123,8 +123,40 @@ describe('lesson text', () => {
 describe('pictures', () => {
   it.each(['count mango 5', 'groups egg 3 2', 'takeaway fish 6 2', 'shapes triangle square', 'words house sun', 'coins 10 5 1', 'boxes ba-hay', 'chart 1 50', 'jumps 5 30', 'tiles 3 4', 'angles 90 45', 'protractor 60', 'protractor 135 left', 'grid 10 6 A:1,1/3,1/1,4 B:6,1/8,1/6,4 line:5,0/5,6 dot:5,3', 'shapes half-circle quarter-circle circle-halves circle-quarters circle-uneven', 'shapes parallelogram rhombus trapezoid trapezoid-turned kite four-sides', 'plant', 'plant letters', 'clock 3:30', 'pictograph sun 3 cloud 2', 'measure leaf 6', 'measure bean 6 4', 'grow 4 9 15', 'groups cap 5 3', 'row 5 3', 'bar 18 ? = 52', 'bar 18 34 = ?', 'bar 5 5 5 = ?', 'compare Ana 45 Ben 28 = ?', 'compare Ana 45 Ben ? = 17'])('"%s" is drawn with a description', (line) =>
     expect(renderPicture(line, 'en')).toMatch(/aria-label="[^"]+"/));
-  it.each(['grid 10 6', 'grid 10 6 B:1,1/3,1/1,4', 'grid 10 6 A:1,1/3,1', 'grid 10 6 A:1,1/11,1/1,4', 'grid 10 6 A:1,1/3,1/1,4 line:5,0', 'jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'protractor', 'protractor 0', 'protractor 62', 'protractor 180', 'protractor 60 right', 'protractor 60 left 5', 'shapes diamond', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
+  it.each(['grid 10 6', 'grid 10 6 B:1,1/3,1/1,4', 'grid 10 6 A:1,1/3,1', 'grid 10 6 A:1,1/11,1/1,4', 'grid 10 6 A:1,1/3,1/1,4 line:5,0', 'grid 10 6 A:1,1/3,1/1,4 line:5,5/5,5', 'grid 10 6 A:1,1/2,2/3,3', 'grid 10 6 A:1,1/3,1/1,1', 'grid 10 6 A:1,1/4,1/1,3/4,3', 'grid 10 6 A:1,1/3,1/1,4 A:6,1/8,1/6,4', 'jumps 7 30', 'tiles 0 4', 'tiles 99999 4', 'angles 200', 'protractor', 'protractor 0', 'protractor 62', 'protractor 180', 'protractor 60 right', 'protractor 60 left 5', 'shapes diamond', 'clock 25:00', 'clock', 'plant tree', 'coins 3', 'coins', 'pictograph sun', 'pictograph sun 3', 'measure rock 4', 'measure leaf', 'grow 4', 'grow 4 99', 'row 15 6', 'bar 18 = 52', 'bar 18 30 = 52', 'bar ? ? = 52', 'bar 60 ? = 52', 'compare Ana 28 Ben 45 = ?', 'compare Ana 45 Ben 28', 'nonsense'])('"%s" is refused', (line) =>
     expect(() => renderPicture(line, 'en')).toThrow());
+  it('show the pieces of a circle in their true sizes', () => {
+    const html = renderPicture('shapes half-circle half-circle-turned quarter-circle quarter-circle-turned', 'en');
+    expect([...html.matchAll(/a(\d+) \1 /g)].map(([, radius]) => radius)).toEqual(['20', '20', '20', '20']);
+  });
+  it('name 4 equal parts of a circle in Filipino', () => expect(renderPicture('shapes circle-quarters', 'fil')).toContain('4 na magkakasinlaking bahagi'));
+});
+
+describe('a grid', () => {
+  it('draws lines and dots over the shapes, whatever comes first', () => {
+    const html = renderPicture('grid 8 6 dot:4,3 line:4,0/4,6 A:4,3/1,3/1,5 B:4,3/4,6/6,6', 'en');
+    const [shape, line, dot] = ['stroke-width="2.5"', 'stroke-dasharray', '<circle'].map((mark) => html.lastIndexOf(mark));
+    expect(shape).toBeGreaterThan(0);
+    expect(line).toBeGreaterThan(shape);
+    expect(dot).toBeGreaterThan(line);
+  });
+  it('has room for a whole dot in its corners', () => {
+    const html = renderPicture('grid 8 6 A:0,0/3,0/3,2 dot:0,0 dot:8,6', 'en');
+    const [width, height] = /viewBox="0 0 (\d+) (\d+)"/.exec(html)!.slice(1).map(Number);
+    const dots = [...html.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/g)].map((dot) => dot.slice(1).map(Number));
+    expect(dots).toHaveLength(2);
+    for (const [x, y, r] of dots) expect(Math.min(x, y, width - x, height - y)).toBeGreaterThanOrEqual(r);
+  });
+  // An L, a thin L and a U. The letter belongs in the bottom row of the first two, and in the lowest row of the U.
+  it.each([['grid 10 6 A:0,0/4,0/4,1/1,1/1,4/0,4', 2, 0.5], ['grid 10 8 A:1,1/5,1/5,2/2,2/2,6/1,6', 3, 1.5], ['grid 10 6 A:0,0/5,0/5,5/4,5/4,1/1,1/1,5/0,5', 2.5, 0.5]])('keeps the letter of "%s" inside the shape', (line, across, up) => {
+    const html = renderPicture(line, 'en');
+    const [left, bottom] = /<path d="M(\d+) (\d+)L/.exec(html)!.slice(1).map(Number);
+    const [x, y] = /<text x="([\d.]+)" y="([\d.]+)"/.exec(html)!.slice(1).map(Number);
+    const [startAcross, startUp] = /A:(\d+),(\d+)/.exec(line)!.slice(1).map(Number);
+    expect(x).toBeCloseTo(left + (across - startAcross) * 26, 1);
+    // The letter stands a little under the middle, so that it looks centred.
+    expect(y - 6).toBeCloseTo(bottom - (up - startUp) * 26, 1);
+  });
 });
 
 describe('shapes with four sides', () => {

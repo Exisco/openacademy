@@ -24,7 +24,7 @@ This is a list to choose from, not a promise to build.
 | [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Fill, plant, water, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
 | [Sukli Superstar](#sukli-superstar) | Counting change | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
 | [Baon Boss](#baon-boss) | Planning a week's baon | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
-| [Brush, Brush, Bungisngis!](#brush-brush-bungisngis) | Brushing your teeth | K to 1 (5 to 7) | Squeeze, brush, spit | `g1-gmrc-t1-07` | Idea | Jan 2027 |
+| [Brush, Brush, Bungisngis!](#brush-brush-bungisngis) | Brushing your teeth | K to 1 (5 to 7) | Brush, spit | `g1-gmrc-t1-07` | Idea | Jan 2027 |
 | [Puff and Phew, Palaka!](#puff-and-phew-palaka) | Calming down with slow breaths | K to 1 (5 to 7) | Notice, breathe slowly | `g5-gmrc-t2-09` | Idea | Jan 2027 |
 | [Banda Kaldero](#banda-kaldero) | Keeping a steady beat | 2 to 4 (7 to 10) | Tap a beat, repeat, make a pattern | `g1-math-t3-01` | Idea | Jan 2027 |
 | [Bayad Po, Para Po!](#bayad-po-para-po) | Riding a jeepney with an adult | 2 to 4 (7 to 10) | Choose a seat, pass the fare, watch for the stop | `k-t2-01` | Idea | Jan 2027 |
@@ -197,7 +197,7 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 ### Brush, Brush, Bungisngis!
 
 - **Skill:** Brushing your teeth.
-- **Play:** Bungisngis, a friendly giant who loves to giggle, has very big teeth. Squeeze out toothpaste the size of a pea, then brush the outsides, the insides and the tops until they all shine. Spit out the foam, and leave the last of the toothpaste on the teeth without rinsing.
+- **Play:** Bungisngis, a friendly giant who loves to giggle, has very big teeth. An adult puts toothpaste the size of a pea on the brush. Then brush the outsides, the insides and the tops until they all shine. Spit out the foam, and leave the last of the toothpaste on the teeth without rinsing.
 - **Why it matters:** Toothpaste with fluoride protects teeth, and rinsing washes it away.
 - **At home:** Brush side by side tonight, for about two minutes. February is [National Dental Health Month](https://newsinfo.inquirer.net/1223721/did-you-know-february-is-national-dental-health-month/amp), a good time to make it a habit.
 - **Care:** An adult puts the toothpaste on the brush and watches the brushing. Children don't swallow or lick toothpaste, and stand still with a brush in the mouth. The amounts and times follow [NHS advice](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/).

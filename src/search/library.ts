@@ -11,8 +11,8 @@ import type { Item } from './match';
 
 const fromHome = (url: string) => url.slice(1);
 
-/** Words families use that our own names lack. */
-const alsoCalled: Record<string, string> = { mathematics: 'math maths', 'life-skills': 'gmrc values money pera health kalusugan panglawas', 'reading-and-literature': 'phonics stories books kuwento panitikan' };
+/** Words families use that our own names lack, for a subject or for a group of topics in it. */
+const alsoCalled: Record<string, string> = { mathematics: 'math maths', 'life-skills': 'gmrc values money pera', 'Staying healthy': 'health kalusugan panglawas','reading-and-literature': 'phonics stories books kuwento panitikan' };
 
 export async function searchItems(language: SiteLanguage): Promise<Item[]> {
   const exams = await getExams();
@@ -30,7 +30,7 @@ export async function searchItems(language: SiteLanguage): Promise<Item[]> {
   const found = lessons.map(({ plan, facts, parts }): Item => {
     const exam = exams.find((e) => e.lesson?.id === plan.id);
     const topic = topics.find((t) => t.id === topicOf(plan.id));
-    const groups = topic?.group ? siteLanguages.map((each) => groupIn(each, topic.group!)) : [];
+    const groups = topic?.group ? [...siteLanguages.map((each) => groupIn(each, topic.group!)), alsoCalled[topic.group]] : [];
     const ideas = siteLanguages.map((each) => scienceIdeaIn(each, plan.id));
     return {
       path: fromHome(lessonUrl(plan.id)),
