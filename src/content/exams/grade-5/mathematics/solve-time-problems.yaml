@@ -1,0 +1,164 @@
+plan: solve-time-problems
+minutes: 10
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "How long?"
+    questions:
+      - ask: "A class starts at 08:10 and ends at 08:50. How long is it?"
+        level: easy
+        choices: ["50 minutes", "60 minutes", "40 minutes"]
+        answer: "40 minutes"
+        why: "From 10 to 50 minutes past 8 is 40 minutes."
+      - ask: "A nap starts at 13:00 and ends at 14:30. How long is it?"
+        level: easy
+        choices: ["1 hour", "1 hour and 30 minutes", "2 hours and 30 minutes"]
+        answer: "1 hour and 30 minutes"
+        why: "From 13:00 to 14:00 is 1 hour. Then 30 minutes more."
+      - ask: "A program starts at 9:00 a.m. and ends at 11:00 a.m. How long is it?"
+        level: easy
+        choices: ["3 hours", "20 hours", "2 hours"]
+        answer: "2 hours"
+        why: "From 9 to 11 is 2 hours."
+      - ask: "A store is open from 07:00 to 19:00. How long is it open?"
+        level: easy
+        choices: ["12 hours", "26 hours", "10 hours"]
+        answer: "12 hours"
+        why: "19 − 7 = 12."
+      - ask: "A ride starts at 16:15 and ends at 16:40. How long is it?"
+        level: easy
+        choices: ["35 minutes", "25 minutes", "55 minutes"]
+        answer: "25 minutes"
+        why: "From 15 to 40 minutes past 4 in the afternoon is 25 minutes."
+      - ask: "A movie starts at 6:50 p.m. and ends at 20:35. How long is it?"
+        level: hard
+        choices: ["2 hours and 15 minutes", "1 hour and 85 minutes", "1 hour and 45 minutes"]
+        answer: "1 hour and 45 minutes"
+        why: "6:50 p.m. is 18:50. 10 minutes to 19:00, 1 hour to 20:00, and 35 minutes more."
+      - ask: "A boat leaves at 11:35 a.m. and arrives at 14:20. How long is the trip?"
+        level: hard
+        choices: ["3 hours and 15 minutes", "2 hours and 45 minutes", "2 hours and 55 minutes"]
+        answer: "2 hours and 45 minutes"
+        why: "25 minutes to 12:00, 2 hours to 14:00, and 20 minutes more."
+      - ask: "A nurse works from 10:30 p.m. to 06:15 the next day. How long does the nurse work?"
+        level: hard
+        choices: ["16 hours and 15 minutes", "7 hours and 45 minutes", "8 hours and 15 minutes"]
+        answer: "7 hours and 45 minutes"
+        why: "1 hour and 30 minutes to midnight, then 6 hours and 15 minutes."
+      - ask: "A train leaves at 09:40 and arrives at 1:05 p.m. How long is the trip?"
+        level: hard
+        choices: ["3 hours and 25 minutes", "3 hours and 65 minutes", "4 hours and 25 minutes"]
+        answer: "3 hours and 25 minutes"
+        why: "1:05 p.m. is 13:05. 20 minutes to 10:00, 3 hours to 13:00, and 5 minutes more."
+      - ask: "A baby sleeps from 9:45 p.m. to 05:10 the next day. How long does the baby sleep?"
+        level: hard
+        choices: ["6 hours and 55 minutes", "7 hours and 25 minutes", "8 hours and 25 minutes"]
+        answer: "7 hours and 25 minutes"
+        why: "2 hours and 15 minutes to midnight, then 5 hours and 10 minutes."
+  - name: "When does it end?"
+    questions:
+      - ask: "A lesson starts at 10:05 and lasts 30 minutes. When does it end?"
+        level: easy
+        choices: ["10:30", "11:35", "10:35"]
+        answer: "10:35"
+        why: "5 + 30 = 35."
+      - ask: "Soup cooks for 20 minutes from 17:15. When is it ready?"
+        level: easy
+        choices: ["17:35", "18:35", "17:20"]
+        answer: "17:35"
+        why: "15 + 20 = 35."
+      - ask: "A trip starts at 06:30 and lasts 2 hours. When does it end?"
+        level: easy
+        choices: ["06:32", "07:30", "08:30"]
+        answer: "08:30"
+        why: "6 + 2 = 8. The minutes stay the same."
+      - ask: "A game starts at 14:00 and lasts 1 hour and 10 minutes. When does it end?"
+        level: easy
+        choices: ["16:10", "15:10", "14:10"]
+        answer: "15:10"
+        why: "1 hour later is 15:00. Then 10 minutes more."
+      - ask: "A bath starts at 7:20 p.m. and lasts 15 minutes. When does it end?"
+        level: easy
+        choices: ["7:35 p.m.", "7:45 p.m.", "7:35 a.m."]
+        answer: "7:35 p.m."
+        why: "20 + 15 = 35. It is still the evening."
+      - ask: "A concert starts at 5:40 p.m. and lasts 1 hour and 35 minutes. When does it end, on the 24-hour clock?"
+        level: hard
+        choices: ["19:15", "07:15", "18:75"]
+        answer: "19:15"
+        why: "5:40 p.m. is 17:40. 1 hour later is 18:40, and 35 minutes more is 19:15."
+      - ask: "A bus leaves at 23:20. The trip lasts 3 hours and 50 minutes. When does it arrive the next day?"
+        level: hard
+        choices: ["02:70", "04:10", "03:10"]
+        answer: "03:10"
+        why: "40 minutes to midnight. 3 hours and 10 minutes are left, so it arrives at 03:10."
+      - ask: "Bread bakes for 45 minutes from 11:50 a.m. When is it ready, on the 12-hour clock?"
+        level: hard
+        choices: ["12:35 p.m.", "12:35 a.m.", "11:95 a.m."]
+        answer: "12:35 p.m."
+        why: "10 minutes to noon, then 35 minutes more. After noon is p.m."
+      - ask: "A test starts at 13:45. Part 1 lasts 25 minutes, and Part 2 lasts 30 minutes. When does the test end?"
+        level: hard
+        choices: ["14:40", "14:15", "13:55"]
+        answer: "14:40"
+        why: "25 + 30 = 55. 15 minutes to 14:00, then 40 minutes more."
+      - ask: "A ferry leaves at 9:55 a.m. The trip lasts 4 hours and 20 minutes. When does it arrive, on the 24-hour clock?"
+        level: hard
+        choices: ["02:15", "13:75", "14:15"]
+        answer: "14:15"
+        why: "4 hours later is 13:55, and 20 minutes more is 14:15."
+  - name: "When does it start?"
+    questions:
+      - ask: "A class ends at 15:00. It lasts 1 hour. When does it start?"
+        level: easy
+        choices: ["13:00", "16:00", "14:00"]
+        answer: "14:00"
+        why: "One hour before 15:00 is 14:00."
+      - ask: "Lunch ends at 12:45 and lasts 30 minutes. When does it start?"
+        level: easy
+        choices: ["12:15", "13:15", "12:30"]
+        answer: "12:15"
+        why: "45 − 30 = 15."
+      - ask: "Rina must be home at 5:30 p.m. The walk takes 20 minutes. When must she leave?"
+        level: easy
+        choices: ["5:20 p.m.", "5:10 p.m.", "5:50 p.m."]
+        answer: "5:10 p.m."
+        why: "30 − 20 = 10. She leaves before she arrives."
+      - ask: "A trip lasts 3 hours and ends at 20:15. When does it start?"
+        level: easy
+        choices: ["23:15", "17:15", "17:18"]
+        answer: "17:15"
+        why: "20 − 3 = 17. The minutes stay the same."
+      - ask: "A song ends at 09:58 and lasts 4 minutes. When does it start?"
+        level: easy
+        choices: ["05:58", "09:62", "09:54"]
+        answer: "09:54"
+        why: "58 − 4 = 54."
+      - ask: "A cake must be ready at 14:00. It bakes for 55 minutes. When must it go into the oven?"
+        level: hard
+        choices: ["13:05", "14:55", "13:45"]
+        answer: "13:05"
+        why: "One hour before is 13:00. 55 minutes is 5 minutes less than 1 hour, so 13:05."
+      - ask: "A meeting ends at 1:20 p.m. It lasts 1 hour and 45 minutes. When does it start, on the 24-hour clock?"
+        level: hard
+        choices: ["11:75", "11:35", "12:35"]
+        answer: "11:35"
+        why: "1:20 p.m. is 13:20. One hour before is 12:20, and 45 minutes before that is 11:35."
+      - ask: "A bus arrives at 01:30. The trip lasts 5 hours. When did it leave the day before?"
+        level: hard
+        choices: ["21:30", "20:30", "06:30"]
+        answer: "20:30"
+        why: "1 hour and 30 minutes back to midnight. 3 hours and 30 minutes are left, and that is 20:30."
+      - ask: "Classes start at 7:15 a.m. Ben needs 35 minutes to get ready and 25 minutes to walk. What is the latest time that he can wake up?"
+        level: hard
+        choices: ["6:15 a.m.", "6:50 a.m.", "6:40 a.m."]
+        answer: "6:15 a.m."
+        why: "35 + 25 = 60 minutes, or 1 hour. One hour before 7:15 is 6:15."
+      - ask: "A plane lands at 18:10. The flight lasts 1 hour and 25 minutes. When did it leave, on the 12-hour clock?"
+        level: hard
+        choices: ["4:45 a.m.", "4:45 p.m.", "5:35 p.m."]
+        answer: "4:45 p.m."
+        why: "One hour before is 17:10, and 25 minutes before that is 16:45, or 4:45 p.m."

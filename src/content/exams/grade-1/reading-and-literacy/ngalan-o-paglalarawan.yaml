@@ -1,0 +1,122 @@
+plan: ngalan-o-paglalarawan
+minutes: 6
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Mga salitang nagsasabi ng ngalan"
+    questions:
+      - ask: |
+          ```picture
+          words tree
+          ```
+
+          Ano ang ngalan nito?
+        level: easy
+        choices: ["luntian", "mataas", "puno"]
+        answer: "puno"
+        why: "Puno ang tawag dito. Ang mataas at luntian ay mga katangian."
+      - ask: "Alin ang ngalan ng tao?"
+        level: easy
+        choices: ["mabait", "matangkad", "guro"]
+        answer: "guro"
+        why: "Guro ang tawag sa taong nagtuturo."
+      - ask: "Alin ang ngalan ng lugar?"
+        level: easy
+        choices: ["tahimik", "paaralan", "malinis"]
+        answer: "paaralan"
+        why: "Paaralan ang tawag sa lugar kung saan tayo nag-aaral."
+      - ask: "Alin ang ngalan ng hayop?"
+        level: easy
+        choices: ["kalabaw", "itim", "malakas"]
+        answer: "kalabaw"
+        why: "Kalabaw ang tawag sa hayop."
+      - ask: "Alin ang ngalan ng bagay?"
+        level: easy
+        choices: ["luma", "mahaba", "walis"]
+        answer: "walis"
+        why: "Walis ang tawag sa gamit na panlinis."
+      - ask: "\"Maingay ang palengke tuwing umaga.\" Alin ang ngalan ng lugar?"
+        level: hard
+        choices: ["umaga", "maingay", "palengke"]
+        answer: "palengke"
+        why: "Palengke ang tawag sa lugar. Maingay ang katangian nito."
+      - ask: "Alin ang ngalan ng nararamdaman?"
+        level: hard
+        choices: ["lungkot", "bata", "sapatos"]
+        answer: "lungkot"
+        why: "Lungkot ang tawag sa isang nararamdaman. Tao ang bata, at bagay ang sapatos."
+      - ask: "Aling pares ang **parehong** ngalan?"
+        level: hard
+        choices: ["araw at mainit", "ulan at basa", "ulan at araw"]
+        answer: "ulan at araw"
+        why: "Tawag sa mga bagay sa langit at panahon ang ulan at araw. Naglalarawan ang basa at mainit."
+      - ask: "\"Matamis ang hinog na bayabas.\" Alin ang ngalan?"
+        level: hard
+        choices: ["matamis", "hinog", "bayabas"]
+        answer: "bayabas"
+        why: "Bayabas ang tawag sa prutas. Dalawa ang naglalarawan dito: matamis at hinog."
+      - ask: "\"Mabilis ang takbo ni Ana.\" Alin ang tawag sa ginagawa ni Ana?"
+        level: hard
+        choices: ["takbo", "Ana", "mabilis"]
+        answer: "takbo"
+        why: "Takbo ang tawag sa ginagawa. Mabilis ang katangian nito."
+  - name: "Mga salitang naglalarawan"
+    questions:
+      - ask: "Alin ang naglalarawan sa yelo?"
+        level: easy
+        choices: ["baso", "malamig", "tubig"]
+        answer: "malamig"
+        why: "Malamig ang katangian ng yelo."
+      - ask: |
+          ```picture
+          words sun
+          ```
+
+          Aling salita ang naglalarawan dito?
+        level: easy
+        choices: ["langit", "bituin", "mainit"]
+        answer: "mainit"
+        why: "Mainit ang katangian ng araw."
+      - ask: "\"Pula ang payong.\" Alin ang naglalarawan?"
+        level: easy
+        choices: ["pula", "ang", "payong"]
+        answer: "pula"
+        why: "Pula ang kulay ng payong."
+      - ask: "Aling salita ang naglalarawan ng lasa?"
+        level: easy
+        choices: ["kalamansi", "mesa", "maasim"]
+        answer: "maasim"
+        why: "Maasim ang lasa. Mga bagay ang mesa at kalamansi."
+      - ask: "\"Mataas ang bundok.\" Alin ang naglalarawan?"
+        level: easy
+        choices: ["bundok", "ang", "mataas"]
+        answer: "mataas"
+        why: "Mataas ang katangian ng bundok."
+      - ask: "\"Dahan-dahan ang lakad ng pagong.\" Ano ang inilalarawan ng *dahan-dahan*?"
+        level: hard
+        choices: ["ang kulay ng pagong", "ang lakad", "ang bahay ng pagong"]
+        answer: "ang lakad"
+        why: "Sinasabi nito kung paano ang lakad ng pagong."
+      - ask: "Aling pares ang **parehong** naglalarawan?"
+        level: hard
+        choices: ["unan at puti", "malambot at puti", "unan at kama"]
+        answer: "malambot at puti"
+        why: "Katangian ang malambot at puti. Mga bagay ang unan at kama."
+      - ask: "\"Maliit at bilog ang butones ni Tatay.\" Ilang salita ang naglalarawan sa butones?"
+        level: hard
+        choices: ["2", "3", "1"]
+        answer: "2"
+        why: "Maliit at bilog ang naglalarawan sa butones."
+      - ask: "\"Masaya ang kaarawan ni Lito.\" Alin ang naglalarawan sa nangyari?"
+        level: hard
+        choices: ["kaarawan", "Lito", "masaya"]
+        answer: "masaya"
+        why: "Kaarawan ang nangyari. Masaya ang katangian nito."
+      - ask: "Aling pangungusap ang may salitang naglalarawan?"
+        level: hard
+        choices: ["Malinis ang sahig.", "May aso si Ben.", "Nasa mesa ang tasa."]
+        answer: "Malinis ang sahig."
+        why: "Malinis ang katangian ng sahig. Walang katangiang sinasabi sa dalawa."

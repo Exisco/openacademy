@@ -1,0 +1,169 @@
+plan: pag-ugnayin-ang-mga-ideya
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Pareho o magkaiba?"
+    questions:
+      - ask: "Pula ang bola ni Ana. Pula rin ang bola ni Ben. Ano ang masasabi sa kulay ng mga bola?"
+        level: easy
+        choices: ["Magkaiba ang kulay.", "Pareho ang kulay.", "Walang kulay."]
+        answer: "Pareho ang kulay."
+        why: "Pula ang dalawang bola."
+      - ask: "Bilog ang plato. Parisukat ang mesa. Ano ang masasabi sa hugis nila?"
+        level: easy
+        choices: ["Bilog silang dalawa.", "Magkaiba ang hugis.", "Pareho ang hugis."]
+        answer: "Magkaiba ang hugis."
+        why: "Bilog ang isa, at parisukat ang isa."
+      - ask: |
+          ```picture
+          words fish butterfly
+          ```
+
+          Ano ang pareho sa kanila?
+        level: easy
+        choices: ["Hayop silang dalawa.", "Nakatira sila sa tubig.", "Lumilipad silang dalawa."]
+        answer: "Hayop silang dalawa."
+        why: "Hayop ang isda at ang paruparo. Paruparo lang ang lumilipad."
+      - ask: "\"Mainit ang sabaw, ___ malamig ang tubig.\" Ano ang kulang?"
+        level: easy
+        choices: ["pero", "una", "bukas"]
+        answer: "pero"
+        why: "Pero ang ginagamit kapag magkaiba ang dalawang ideya."
+      - ask: "Malaki ang elepante at maliit ang daga. Alin ang tama?"
+        level: easy
+        choices: ["Mas malaki ang daga.", "Mas malaki ang elepante.", "Pareho ang laki nila."]
+        answer: "Mas malaki ang elepante."
+        why: "Mas ang ginagamit sa paghahambing ng dalawa."
+      - ask: "May pakpak ang ibon at ang paruparo. May tuka ang ibon. Ano ang **pagkakaiba** nila?"
+        level: hard
+        choices: ["Ibon lang ang may pakpak.", "Paruparo lang ang may pakpak.", "Ibon lang ang may tuka."]
+        answer: "Ibon lang ang may tuka."
+        why: "Pareho silang may pakpak. Ibon lang ang may tuka."
+      - ask: "Aling pangungusap ang nagsasabi ng pareho **at** ng magkaiba?"
+        level: hard
+        choices: ["Magkaiba ang laki, at magkaiba ang kulay.", "Pareho silang sapatos, pero mas maliit ang isa.", "Pareho silang sapatos, at pareho silang itim."]
+        answer: "Pareho silang sapatos, pero mas maliit ang isa."
+        why: "Pareho silang sapatos, at magkaiba ang laki."
+      - ask: "Mas mataas ang puno kaysa sa bahay. Mas mataas ang bahay kaysa sa bakod. Alin ang pinakamataas?"
+        level: hard
+        choices: ["ang puno", "ang bakod", "ang bahay"]
+        answer: "ang puno"
+        why: "Mas mataas ang puno kaysa sa bahay, at mas mataas ang bahay kaysa sa bakod."
+      - ask: "Ang araw at ang lampara: ano ang **pareho** sa kanila?"
+        level: hard
+        choices: ["Pareho silang nasa langit.", "Pareho silang nagbibigay ng liwanag.", "Pareho silang nasa mesa."]
+        answer: "Pareho silang nagbibigay ng liwanag."
+        why: "Magkaiba ang laki at ang lugar nila, pero nagbibigay ng liwanag ang dalawa."
+      - ask: "\"Mahilig si Mia sa gulay, pero ___.\" Alin ang angkop na kasunod?"
+        level: hard
+        choices: ["gulay ang gusto ni Mia", "mahilig din si Leo sa gulay", "ayaw ni Leo ng gulay"]
+        answer: "ayaw ni Leo ng gulay"
+        why: "Pagkatapos ng pero, may ibang ideya. Magkaiba sina Mia at Leo."
+  - name: "Bakit nangyari?"
+    questions:
+      - ask: "\"Uminom ng tubig si Rico ___ nauuhaw siya.\" Ano ang kulang?"
+        level: easy
+        choices: ["bukas", "pero", "kasi"]
+        answer: "kasi"
+        why: "Uhaw ang dahilan. Kasi ang nasa harap ng dahilan."
+      - ask: "\"Madilim ang silid, ___ binuksan ni Nanay ang ilaw.\" Ano ang kulang?"
+        level: easy
+        choices: ["mas", "kaya", "kahapon"]
+        answer: "kaya"
+        why: "Kaya ang nasa harap ng nangyari."
+      - ask: "Umiyak si Bunso kasi nahulog ang laruan niya. **Bakit** siya umiyak?"
+        level: easy
+        choices: ["Nahulog ang laruan niya.", "Gutom siya.", "Inaantok siya."]
+        answer: "Nahulog ang laruan niya."
+        why: "Kasunod ng kasi ang dahilan."
+      - ask: "Hindi nadiligan ang halaman, kaya nalanta ito. **Ano ang nangyari** sa halaman?"
+        level: easy
+        choices: ["Tumaas ito.", "Nalanta ito.", "Namulaklak ito."]
+        answer: "Nalanta ito."
+        why: "Kasunod ng kaya ang nangyari."
+      - ask: "Alin ang dahilan kung bakit nagsusuot ng tsinelas?"
+        level: easy
+        choices: ["para hindi masugatan ang paa", "para makarinig nang mabuti", "para hindi mabasa ang buhok"]
+        answer: "para hindi masugatan ang paa"
+        why: "Pinoprotektahan ng tsinelas ang paa."
+      - ask: "Natapon ang tubig sa sahig. Alin ang puwedeng mangyari **dahil dito**?"
+        level: hard
+        choices: ["Didilim ang langit.", "May madudulas.", "May tutubong puno."]
+        answer: "May madudulas."
+        why: "Madulas ang basang sahig, kaya punasan ito agad."
+      - ask: "\"Napuyat si Nico, kaya inantok siya.\" Alin ang **kapareho** nito?"
+        level: hard
+        choices: ["Inantok si Nico kasi napuyat siya.", "Napuyat si Nico kasi inantok siya.", "Inantok si Nico, kaya napuyat siya."]
+        answer: "Inantok si Nico kasi napuyat siya."
+        why: "Ang pagpupuyat ang dahilan. Kasunod ito ng kasi."
+      - ask: "Basa ang daan, pero walang ulan. May bukás na gripo. Bakit basa ang daan?"
+        level: hard
+        choices: ["kasi umulan", "kasi mainit ang araw", "kasi may tubig mula sa gripo"]
+        answer: "kasi may tubig mula sa gripo"
+        why: "Walang ulan. Ang gripo ang pinanggalingan ng tubig."
+      - ask: "\"Nagsuot ng dyaket si Lola kasi ___.\" Ano ang angkop na kasunod?"
+        level: hard
+        choices: ["nasa bahay ang aso", "mainit na mainit", "malamig ang hangin"]
+        answer: "malamig ang hangin"
+        why: "Isinusuot ang dyaket kapag malamig."
+      - ask: "\"Tumunog ang kampana, kaya pumila ang mga bata.\" Alin ang **dahilan**?"
+        level: hard
+        choices: ["ang pagpila ng mga bata", "ang pagtunog ng kampana", "ang pag-uwi ng mga bata"]
+        answer: "ang pagtunog ng kampana"
+        why: "Una ang kampana. Pumila sila dahil dito."
+  - name: "Kailan nangyari?"
+    questions:
+      - ask: "Aling salita ang ginagamit sa **simula** ng sunod-sunod na gawain?"
+        level: easy
+        choices: ["pagkatapos", "sa huli", "una"]
+        answer: "una"
+        why: "Una ang gamit sa simula."
+      - ask: "Martes ngayon. Naglaro si Ben noong Lunes, ang araw bago mag-Martes. Kailan siya naglaro?"
+        level: easy
+        choices: ["kahapon", "bukas", "ngayon"]
+        answer: "kahapon"
+        why: "Kahapon ang tawag sa araw bago ngayon."
+      - ask: "\"Maghugas ng kamay ___ kumain.\" Ano ang tamang salita para malinis ang kamay sa pagkain?"
+        level: easy
+        choices: ["bago", "pagkatapos", "habang"]
+        answer: "bago"
+        why: "Nauuna ang paghuhugas."
+      - ask: "\"___, pupunta kami kay Lola.\" Hindi pa ito nangyayari. Ano ang kulang?"
+        level: easy
+        choices: ["Kahapon", "Kagabi", "Bukas"]
+        answer: "Bukas"
+        why: "Bukas ang araw na darating pa lang."
+      - ask: "Nagsuot ng medyas si Ana. Pagkatapos, nagsapatos siya. Ano ang **nauna**?"
+        level: easy
+        choices: ["ang sapatos", "sabay ang dalawa", "ang medyas"]
+        answer: "ang medyas"
+        why: "Medyas ang isinuot niya. Saka siya nagsapatos."
+      - ask: "\"Naligo ako bago ako nagbihis.\" Ano ang **ikalawang** ginawa?"
+        level: hard
+        choices: ["nagbihis", "natulog", "naligo"]
+        answer: "nagbihis"
+        why: "Naligo muna, saka nagbihis. Kaya pagbibihis ang ikalawa."
+      - ask: "Una, nagtanim si Lolo ng buto. Pagkatapos, diniligan niya ito. Ano ang mangyayari sa huli?"
+        level: hard
+        choices: ["Maghuhukay siya para sa buto.", "Bibili siya ng buto.", "Tutubo ang halaman."]
+        answer: "Tutubo ang halaman."
+        why: "Tumutubo ang buto pagkatapos itanim at diligan."
+      - ask: "Kahapon ang kaarawan ni Tala. Alin ang tama tungkol sa kaarawan niya?"
+        level: hard
+        choices: ["Tapos na ito.", "Hindi pa ito dumarating.", "Ngayon ito."]
+        answer: "Tapos na ito."
+        why: "Lumipas na ang kahapon."
+      - ask: "Aling kuwento ang tama ang pagkakasunod-sunod?"
+        level: hard
+        choices: ["Una, kinain ko ang saging. Pagkatapos, binalatan ko ito.", "Una, itinapon ko ang balat. Pagkatapos, binalatan ko ang saging.", "Una, binalatan ko ang saging. Pagkatapos, kinain ko ito."]
+        answer: "Una, binalatan ko ang saging. Pagkatapos, kinain ko ito."
+        why: "Binabalatan muna ang saging bago kainin."
+      - ask: "\"Nagsipilyo si Leo pagkatapos kumain. Natulog siya pagkatapos magsipilyo.\" Ano ang **una** niyang ginawa?"
+        level: hard
+        choices: ["natulog", "kumain", "nagsipilyo"]
+        answer: "kumain"
+        why: "Kumain siya, nagsipilyo, saka natulog."

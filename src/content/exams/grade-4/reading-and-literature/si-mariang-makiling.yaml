@@ -1,0 +1,112 @@
+plan: si-mariang-makiling
+minutes: 8
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Ano ang nangyari?"
+    questions:
+      - ask: "Sino si Maria sa alamat?"
+        level: easy
+        choices: ["ang ina ni Tinang", "ang diwata ng Bundok Makiling", "ang asawa ni Berto"]
+        answer: "ang diwata ng Bundok Makiling"
+        why: "Siya ang diwatang nag-aalaga ng bundok."
+      - ask: "Saan nakalagay ang mga damit na ipinahihiram ni Maria?"
+        level: easy
+        choices: ["sa isang baul", "sa isang balon", "sa isang bangka"]
+        answer: "sa isang baul"
+        why: "Puno ng magagandang damit at alahas ang baul."
+      - ask: "Ano ang dala ni Tinang nang ibalik niya ang damit?"
+        level: easy
+        choices: ["isang manok", "isang basket ng bayabas", "isang supot ng luya"]
+        answer: "isang basket ng bayabas"
+        why: "May dala siyang bayabas para kay Maria."
+      - ask: "Ano ang ibinigay ni Maria kay Berto?"
+        level: easy
+        choices: ["palay", "luya", "sapatos"]
+        answer: "luya"
+        why: "Isang supot ng luya ang ibinigay niya para sa asawa ni Berto."
+      - ask: "Naging ano ang luya sa bahay ni Berto?"
+        level: easy
+        choices: ["ginto", "bulaklak", "bato"]
+        answer: "ginto"
+        why: "Kumikinang na ginto ang natirang luya."
+      - ask: "Alin ang tamang pagkakasunod-sunod?"
+        level: hard
+        choices: ["ibinalik ni Tinang ang damit, naligaw si Berto, naubos ang laman ng baul", "naligaw si Berto, naubos ang laman ng baul, ibinalik ni Tinang ang damit", "naubos ang laman ng baul, ibinalik ni Tinang ang damit, naligaw si Berto"]
+        answer: "ibinalik ni Tinang ang damit, naligaw si Berto, naubos ang laman ng baul"
+        why: "Nauna si Tinang, sumunod si Berto, at naubos ang laman ng baul nang marami na ang hindi nagbalik."
+      - ask: "Ano sana ang nangyari kung iniuwi ni Berto ang buong supot?"
+        level: hard
+        choices: ["Hindi sana gumaling ang asawa niya.", "Magagalit sana si Maria.", "Mas marami sana siyang ginto."]
+        answer: "Mas marami sana siyang ginto."
+        why: "Naging ginto ang luyang iniuwi niya. Itinapon niya ang karamihan."
+      - ask: "Alin sa mga ito ang **unang** nangyari?"
+        level: hard
+        choices: ["Naghintay ang ikalawang dalaga hanggang dumilim.", "May narinig na tugtog sa gubat.", "May mga pumutol ng puno sa bundok."]
+        answer: "May mga pumutol ng puno sa bundok."
+        why: "Nangyari ang dalawang iba pa noong hindi na nagpapakita si Maria."
+      - ask: "Ano ang dahilan kung bakit dumami ang umaakyat sa bundok?"
+        level: hard
+        choices: ["Nagkasakit ang lahat ng tao.", "Kumalat ang balita tungkol sa tulong at ginto.", "Inanyayahan ni Maria ang buong bayan."]
+        answer: "Kumalat ang balita tungkol sa tulong at ginto."
+        why: "Nabalitaan nila ang nangyari kina Tinang at Berto."
+      - ask: "Ano ang naging bunga nang hindi ibalik ng marami ang hiniram nila?"
+        level: hard
+        choices: ["Naging ginto ang mga damit.", "Yumaman si Tinang.", "Wala nang maipahiram si Maria."]
+        answer: "Wala nang maipahiram si Maria."
+        why: "Naubos ang laman ng baul, kaya wala nang magagamit ang iba."
+  - name: "Bakit iyon ginawa ng tauhan?"
+    questions:
+      - ask: "Ano ang **palatandaan** sa kuwento?"
+        level: easy
+        choices: ["bilang ng mga pahina", "pangalan ng sumulat", "detalye na tumutulong sa pag-unawa"]
+        answer: "detalye na tumutulong sa pag-unawa"
+        why: "Ginagamit natin ito para maunawaan ang hindi direktang sinabi."
+      - ask: "Sabi ni Maria, \"Ibalik mo para may magamit din ang iba.\" Sino ang iniisip niya?"
+        level: easy
+        choices: ["ang mga hayop", "ang iba pang manghihiram", "ang sarili lang niya"]
+        answer: "ang iba pang manghihiram"
+        why: "Gusto niyang makagamit din ang iba."
+      - ask: "\"Luya lang naman ito,\" sabi ni Berto. Ano ang tingin niya sa luya?"
+        level: easy
+        choices: ["mapanganib", "walang gaanong halaga", "napakamahal"]
+        answer: "walang gaanong halaga"
+        why: "Ipinakikita ng salitang \"lang\" na hindi niya ito pinahalagahan."
+      - ask: "Pinakain ni Maria si Berto ng mainit na lugaw. Anong uri siya ng tauhan?"
+        level: easy
+        choices: ["mabait", "tamad", "maramot"]
+        answer: "mabait"
+        why: "Tinutulungan niya ang nangangailangan."
+      - ask: "Bakit pumutol ng mga puno ang ilang tao?"
+        level: easy
+        choices: ["para magtanim ng bulaklak", "para maghanap ng ginto", "para gumawa ng tulay"]
+        answer: "para maghanap ng ginto"
+        why: "Gusto nilang makakita ng ginto sa bundok."
+      - ask: "Alin ang palatandaan na **tapat sa usapan** si Tinang, at hindi lang magalang magsalita?"
+        level: hard
+        choices: ["Ibinalik niya ang damit pagkatapos ng kasal.", "Gumamit siya ng \"po\".", "Sinabi niyang ikakasal na siya."]
+        answer: "Ibinalik niya ang damit pagkatapos ng kasal."
+        why: "Iyon ang napag-usapan nila ni Maria. Magalang ang \"po\", pero hindi nito ipinakikita kung tumutupad siya."
+      - ask: "\"Wala siyang sinabi,\" ayon sa kuwento, nang isara ni Maria ang baul. Ano ang pinakaangkop na paliwanag?"
+        level: hard
+        choices: ["Labis ang lungkot niya.", "Masaya siya sa mga tao.", "Nakalimutan niya ang mga damit."]
+        answer: "Labis ang lungkot niya."
+        why: "Matagal niyang tiningnan ang baul na walang laman. Ganito kumilos ang taong nasaktan."
+      - ask: "Alin ang patunay na **mahal pa rin** ni Maria ang bundok sa dulo?"
+        level: hard
+        choices: ["Isinara niya ang baul.", "Hindi na siya nagpakita sa mga tao.", "Binabantayan pa rin daw niya ito."]
+        answer: "Binabantayan pa rin daw niya ito."
+        why: "Ayon sa matatanda, naroon pa siya at nagbabantay."
+      - ask: "Magkaiba ang ginawa nina Tinang at Berto sa bilin ni Maria. Alin ang tama?"
+        level: hard
+        choices: ["Sinunod ni Tinang ang bilin, pero hindi ito sinunod nang buo ni Berto.", "Pareho nilang sinunod nang buo ang bilin.", "Sinunod ni Berto ang bilin, pero hindi ito sinunod ni Tinang."]
+        answer: "Sinunod ni Tinang ang bilin, pero hindi ito sinunod nang buo ni Berto."
+        why: "Ibinalik ni Tinang ang damit. Itinapon naman ni Berto ang karamihan ng luya."
+      - ask: "Sabi ni Lina, \"Nagtago si Maria dahil naubos ang pasensiya niya sa mga hindi tumutupad sa usapan.\" Aling detalye ang **pinakamalinaw** na patunay?"
+        level: hard
+        choices: ["Marami ang hindi nagbalik ng hiniram.", "Maliwanag ang buwan.", "Mahaba ang itim niyang buhok."]
+        answer: "Marami ang hindi nagbalik ng hiniram."
+        why: "Ito ang nangyari bago siya nawala, at tungkol ito sa hindi pagtupad sa usapan."

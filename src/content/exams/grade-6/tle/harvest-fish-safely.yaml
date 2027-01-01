@@ -1,0 +1,164 @@
+plan: harvest-fish-safely
+minutes: 9
+each: 2
+author: mulat
+aiUse: drafted
+review:
+  status: pending
+concepts:
+  - name: "Before and during the harvest"
+    questions:
+      - ask: "What does **harvesting** fish mean?"
+        level: easy
+        choices: ["putting young fish into a pond", "giving fish more feed", "catching the fish that are big enough"]
+        answer: "catching the fish that are big enough"
+        why: "Harvesting is catching fish to eat or sell."
+      - ask: "When is a good time of day to harvest?"
+        level: easy
+        choices: ["at 2 o'clock in the afternoon", "at noon", "early in the morning"]
+        answer: "early in the morning"
+        why: "It is cool in the early morning, so the fish stay fresh longer."
+      - ask: "What is a **partial harvest**?"
+        level: easy
+        choices: ["draining the pond and leaving it dry", "catching only some of the fish", "catching all the fish"]
+        answer: "catching only some of the fish"
+        why: "The small ones stay in the pond and grow."
+      - ask: "About how long before the harvest should feeding stop?"
+        level: easy
+        choices: ["one day", "one minute", "one month"]
+        answer: "one day"
+        why: "After about a day without feed, the stomachs are empty."
+      - ask: "What is a **seine**?"
+        level: easy
+        choices: ["a box for ice", "a long net that is pulled through the water", "a pump that adds air"]
+        answer: "a long net that is pulled through the water"
+        why: "Adults pull a seine from the deep end to the shallow end."
+      - ask: "Mang Tino wants to catch big fish and let the small ones swim out of the net. Which net should he use?"
+        level: hard
+        choices: ["a net with wide holes", "a net with very small holes", "a sheet of plastic"]
+        answer: "a net with wide holes"
+        why: "Small fish can pass through wide holes. Fine holes catch them all."
+      - ask: "Most of the fish are big, and the pond bottom needs cleaning. Which way is best?"
+        level: hard
+        choices: ["a partial harvest of 5 fish", "a total harvest by draining", "no harvest this year"]
+        answer: "a total harvest by draining"
+        why: "Draining catches all the fish and lets the workers clean the bottom."
+      - ask: "A net caught 96 fish. One fourth of them were small and went back. How many fish were kept?"
+        level: hard
+        choices: ["72", "92", "24"]
+        answer: "72"
+        why: "96 ÷ 4 = 24 went back. 96 − 24 = 72."
+      - ask: "A buyer wants 30 kg of fish on Friday morning. When should feeding stop?"
+        level: hard
+        choices: ["on Thursday morning", "on Monday morning", "on Friday at noon"]
+        answer: "on Thursday morning"
+        why: "Feeding stops about one day before the harvest."
+      - ask: "Which list is in the right order?"
+        level: hard
+        choices: ["stop feeding, sort the fish, find buyers, pull the net", "find buyers, stop feeding, pull the net, sort the fish", "pull the net, stop feeding, sort the fish, find buyers"]
+        answer: "find buyers, stop feeding, pull the net, sort the fish"
+        why: "Plan and prepare first, then catch, then sort."
+  - name: "After the harvest"
+    questions:
+      - ask: "What keeps fish fresh right after the catch?"
+        level: easy
+        choices: ["warm water", "ice", "sunlight"]
+        answer: "ice"
+        why: "Cold slows down spoiling."
+      - ask: "How much ice is needed for 10 kg of fish, at 1 kg of ice for each kilogram?"
+        level: easy
+        choices: ["10 kg", "1 kg", "100 kg"]
+        answer: "10 kg"
+        why: "10 × 1 = 10."
+      - ask: "Where should the fish wait for the buyer?"
+        level: easy
+        choices: ["in the sun", "in the shade, covered", "on the hot ground"]
+        answer: "in the shade, covered"
+        why: "Heat spoils fish quickly."
+      - ask: "What should the fish be rinsed with?"
+        level: easy
+        choices: ["clean water", "soapy water", "muddy pond water"]
+        answer: "clean water"
+        why: "Clean water washes away mud and germs."
+      - ask: "What should be written down after the harvest?"
+        level: easy
+        choices: ["the color of the buckets", "the names of the clouds", "the number and the weight of the fish"]
+        answer: "the number and the weight of the fish"
+        why: "Records help the fish raiser plan the next harvest."
+      - ask: "A box has one thick layer of ice at the bottom, and all the fish are piled on top. How can it be better?"
+        level: hard
+        choices: ["put the box in the sun", "take out all the ice", "put ice and fish in layers, with ice on top"]
+        answer: "put ice and fish in layers, with ice on top"
+        why: "Layers keep every fish cold, not only the ones at the bottom."
+      - ask: "The harvest is 35 kg of fish. Each kilogram of fish needs 1 kg of ice. There is only 20 kg of ice. How much more ice is needed?"
+        level: hard
+        choices: ["15 kg", "55 kg", "20 kg"]
+        answer: "15 kg"
+        why: "35 − 20 = 15."
+      - ask: "Two crates hold fish that were caught at the same time. Crate A was dropped, and its fish are bruised. What will most likely happen?"
+        level: hard
+        choices: ["The fish in Crate A will grow.", "The fish in Crate B will spoil sooner.", "The fish in Crate A will spoil sooner."]
+        answer: "The fish in Crate A will spoil sooner."
+        why: "Bruised fish spoil sooner, so workers handle them gently."
+      - ask: "A family can sell 12 kg and eat 3 kg today. They have already caught 6 kg. How many more kilograms should they catch today?"
+        level: hard
+        choices: ["9 kg", "15 kg", "21 kg"]
+        answer: "9 kg"
+        why: "12 + 3 = 15 and 15 − 6 = 9. More than that may spoil."
+      - ask: "Fish were caught at 5:00 a.m., but they got ice only at 11:00 a.m. What went wrong?"
+        level: hard
+        choices: ["They got too much ice.", "They were caught too early.", "They were chilled too late."]
+        answer: "They were chilled too late."
+        why: "Fish must be chilled at once. Six hours without ice can spoil them."
+  - name: "Work safely"
+    questions:
+      - ask: "Who should enter the pond to pull the net?"
+        level: easy
+        choices: ["children", "trained adults with partners", "one person alone"]
+        answer: "trained adults with partners"
+        why: "Water is dangerous, so adults work together."
+      - ask: "What protects the hands from sharp fins?"
+        level: easy
+        choices: ["thick gloves", "a paper bag", "a wet cloth"]
+        answer: "thick gloves"
+        why: "Tilapia and catfish have sharp spines."
+      - ask: "What must be done with an electric pump before people enter the water?"
+        level: easy
+        choices: ["put it in the water", "unplug it", "turn it up"]
+        answer: "unplug it"
+        why: "Electricity and water together can kill."
+      - ask: "What should everyone do when there is lightning?"
+        level: easy
+        choices: ["stop and go to a safe place", "hold the net higher", "work faster"]
+        answer: "stop and go to a safe place"
+        why: "Being near water in lightning is very dangerous."
+      - ask: "What should you do after touching pond water or fish?"
+        level: easy
+        choices: ["wash with soap", "wipe your eyes", "eat right away"]
+        answer: "wash with soap"
+        why: "Soap removes germs."
+      - ask: "An adult has an open cut on the foot. What job is safest?"
+        level: hard
+        choices: ["cleaning the muddy pond bottom", "pulling the net in the pond", "writing the records away from the water"]
+        answer: "writing the records away from the water"
+        why: "Germs in mud and pond water can enter a cut."
+      - ask: "A catfish spine stings a worker's hand. What should the worker do first?"
+        level: hard
+        choices: ["get out, wash the wound, and tell someone", "hide it and go on", "put pond mud on it"]
+        answer: "get out, wash the wound, and tell someone"
+        why: "The wound needs washing and a visit to the health center."
+      - ask: "Someone says, \"Let us use electricity. It is faster.\" What is the best answer?"
+        level: hard
+        choices: ["Yes, if we wear boots.", "Yes, if it is early in the morning.", "No. It can kill people, and it is against the law."]
+        answer: "No. It can kill people, and it is against the law."
+        why: "Fishing with electricity is dangerous and illegal."
+      - ask: "A worker slips into deep water. What should a partner standing on the edge of the pond do?"
+        level: hard
+        choices: ["reach out with a pole or rope, and call for help", "go home and wait", "jump in right away without help"]
+        answer: "reach out with a pole or rope, and call for help"
+        why: "A pole or rope helps without putting a second person in danger."
+      - ask: "A crate of fish weighs 25 kg. What is the safest way to move it?"
+        level: hard
+        choices: ["one adult lifts it with a bent back", "two adults lift it with bent knees", "a child drags it along the edge of the pond"]
+        answer: "two adults lift it with bent knees"
+        why: "Sharing the weight and bending the knees protects the back."
