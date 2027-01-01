@@ -24,6 +24,11 @@ This is a list to choose from, not a promise to build.
 | [Grow, Munggo, Grow!](#grow-munggo-grow) | Growing a plant | K to 1 (5 to 7) | Fill, plant, water, wait | `g4-epp-afa-fcs-ia-t1-09` | Idea | Dec 2026 |
 | [Sukli Superstar](#sukli-superstar) | Counting change | 2 to 4 (7 to 10) | Count, drag | `g2-math-t2-09` | Idea | Dec 2026 |
 | [Baon Boss](#baon-boss) | Planning a week's baon | 5 to 6 (10 to 12) | Choose, plan | `g5-gmrc-t1-03` | Idea | Dec 2026 |
+| [Brush, Brush, Bungisngis!](#brush-brush-bungisngis) | Brushing your teeth | K to 1 (5 to 7) | Squeeze, brush, spit | `g1-gmrc-t1-07` | Idea | Jan 2027 |
+| [Puff and Phew, Palaka!](#puff-and-phew-palaka) | Calming down with slow breaths | K to 1 (5 to 7) | Notice, breathe slowly | `g5-gmrc-t2-09` | Idea | Jan 2027 |
+| [Banda Kaldero](#banda-kaldero) | Keeping a steady beat | 2 to 4 (7 to 10) | Tap a beat, repeat, make a pattern | `g1-math-t3-01` | Idea | Jan 2027 |
+| [Bayad Po, Para Po!](#bayad-po-para-po) | Riding a jeepney with an adult | 2 to 4 (7 to 10) | Choose a seat, pass the fare, watch for the stop | `k-t2-01` | Idea | Jan 2027 |
+| [Two Ways Out](#two-ways-out) | Planning a fire escape at home | 5 to 6 (10 to 12) | Draw a map, trace two routes, test them | `g5-gmrc-t3-03` | Idea | Jan 2027 |
 
 The competency is the closest match in `src/curriculum/competencies/`. Its grade is where DepEd teaches it, which can differ from the game's age group.
 
@@ -188,6 +193,46 @@ Whatever **Care** leaves to an adult, the game itself also tells the child, in w
 - **Why it matters:** Choosing what can wait is easier with a plan.
 - **At home:** Plan one real week together, with any amount, or with bottle caps in place of money.
 - **Care:** No child should feel that their family has too little. The amounts are made up, and every plan can end well.
+
+### Brush, Brush, Bungisngis!
+
+- **Skill:** Brushing your teeth.
+- **Play:** Bungisngis, a friendly giant who loves to giggle, has very big teeth. Squeeze out toothpaste the size of a pea, then brush the outsides, the insides and the tops until they all shine. Spit out the foam, and leave the last of the toothpaste on the teeth without rinsing.
+- **Why it matters:** Toothpaste with fluoride protects teeth, and rinsing washes it away.
+- **At home:** Brush side by side tonight, for about two minutes. February is [National Dental Health Month](https://newsinfo.inquirer.net/1223721/did-you-know-february-is-national-dental-health-month/amp), a good time to make it a habit.
+- **Care:** An adult puts the toothpaste on the brush and watches the brushing. Children don't swallow or lick toothpaste, and stand still with a brush in the mouth. The amounts and times follow [NHS advice](https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/).
+
+### Puff and Phew, Palaka!
+
+- **Skill:** Calming down with slow breaths.
+- **Play:** A little frog is cross, scared or too excited, and puffs up. Find the feeling on its face, then breathe with it: in as if smelling a flower, out as if blowing out a candle. The frog grows and shrinks slowly to show the way, and hops off calmly after four breaths.
+- **Why it matters:** In [a study of young children](https://ed.stanford.edu/node/16428), a few slow breaths calmed the body within about a minute.
+- **At home:** Be frogs together before bed, while everyone is calm. Then it is easier to remember on a hard day.
+- **Care:** Breaths are easy and never held. A child who feels dizzy or unwell stops and tells an adult. The flower and the candle are only imagined. All feelings are fine, and a child who stays upset goes to an adult for a hug and a talk.
+
+### Banda Kaldero
+
+- **Skill:** Keeping a steady beat.
+- **Play:** The street is getting ready for a fiesta, and the band plays pots, spoons and tins. Tap along with the leader's slow beat, repeat a short pattern, then make one for the band to follow. Each beat also lights up, so the child can play by eye. A missed beat just comes around again.
+- **Why it matters:** Playing together means listening to others. A pattern in music repeats, as patterns do in mathematics.
+- **At home:** Make a band with a pot, a wooden spoon and a closed plastic jar. The adult keeps the beat, and the child makes the pattern.
+- **Care:** An adult chooses what to play. Use empty, cool pots, and nothing made of glass, sharp or still on the stove. Play softly, and never close to anyone's ears.
+
+### Bayad Po, Para Po!
+
+- **Skill:** Riding a jeepney with an adult.
+- **Play:** Wait for the jeepney to stop, get in with Lola and choose a seat inside. Say "Bayad po" and pass the fares along from hand to hand. Watch the window for the landmark near your stop, say "Para po!", and stay seated until the jeepney has stopped.
+- **Why it matters:** Polite words and passing the fare help everybody on a shared ride.
+- **At home:** On your next ride, let the child pass the fare, spot the landmark and say "Para po!". Without a ride, line up chairs and play it.
+- **Care:** A child rides only with an adult, who chooses the jeepney and the stop, and holds the child's hand getting on and off. Sit inside, never on the step or in the front seat. By [law](https://lawphil.net/statutes/repacts/ra2019/ra_11229_2019.html), children of 12 and below don't sit in front, with an exception for tall ones. Hands and head stay inside.
+
+### Two Ways Out
+
+- **Skill:** Planning a fire escape at home.
+- **Play:** Draw the map of a home: rooms, doors and windows. Trace two ways out of each room to one meeting place outside. Then test the map: the kitchen door is blocked, so which way is left? Move what stands in the way, and try again.
+- **Why it matters:** A family that has planned and practised doesn't have to work it out in the smoke.
+- **At home:** Draw your own home together, walk both ways out and agree on a meeting place. Be ready before March, which is [Fire Prevention Month](https://www.sunstar.com.ph/cebu/fire-prevention-month-7-safety-tips-every-household-should-know).
+- **Care:** The adult decides which ways are safe, checks that window grilles open from the inside, and leads the practice. Nobody climbs out of a window to practise. The game shows calm maps, with no flames and nobody hurt. It also shows what a child who is alone does: get out, stay out, and call 911 from outside. Whoever builds the game takes the full steps, also for a child who can't get out, from the Bureau of Fire Protection or another official source first.
 
 ## Before you add an idea
 
