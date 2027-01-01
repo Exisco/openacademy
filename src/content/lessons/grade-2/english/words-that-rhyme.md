@@ -6,6 +6,8 @@ author: mulat
 aiUse: drafted
 review:
   status: pending
+youtube: "ol9Z81QWYR4"
+short: "MRMKZPp87oQ"
 ---
 
 ## Objective
