@@ -254,8 +254,13 @@ it('limits tries to pause from one connection and with one link', async () => {
   onList(['Parents']);
   const until = dateIn(28);
   const answers: number[] = [];
-  for (let n = 0; n < 11; n++) answers.push(await post('pauses', { link: pauseLink, until }));
+  const rowsUsed = async () => (await database.env.DB.prepare("SELECT n FROM tries WHERE key LIKE 'sign-up %'").first<{ n: number }>())!.n;
+  for (let n = 0; n < 10; n++) answers.push(await post('pauses', { link: pauseLink, until }));
+  const before = await rowsUsed();
+  answers.push(await post('pauses', { link: pauseLink, until }));
   expect(answers).toEqual([...Array(10).fill(201), 423]);
+  // Only for counting the try: a link past its limit must not use up everyone's rows.
+  expect(await rowsUsed() - before).toBe(2);
   for (let n = 11; n < 20; n++) await post('pauses', { link: `ana-id.${'b'.repeat(32)}`, until });
   expect(await post('pauses', { link: pauseLink, until })).toBe(429);
   expect(JSON.stringify(await allTries())).not.toMatch(/ana|192\.0/);

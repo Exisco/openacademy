@@ -372,6 +372,24 @@ describe('the list in Resend', () => {
     expect(await resend('key').endPauses('2027-02-06')).toEqual({ resumed: 0, failed: 0 });
     expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
   });
+  // Without the repair they would stay on the wrong list, with nobody to notice: they aren't among the paused any more.
+  it.each([1, 9])('repairs or reports a parent whose move broke off %i times after a new pause', async (times) => {
+    const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
+    await resend('key').setUp();
+    const answer = fetch;
+    let moved = false;
+    let failures = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => {
+      if (moved && url.includes('ana') && failures < times) return failures++, new Response(null, { status: 500 });
+      const given = await answer(url, options);
+      if (options.method === 'DELETE') moved = true, people['ana@example.com'].properties!.paused_until = '2027-03-06';
+      return given;
+    });
+    const count = await resend('key').endPauses('2027-02-06');
+    if (times > 1) return expect(count).toEqual({ resumed: 0, failed: 1 });
+    expect(count).toEqual({ resumed: 0, failed: 0 });
+    expect(people['ana@example.com']).toMatchObject({ segments: [paused], properties: { paused_until: '2027-03-06' } });
+  });
   it.each([['ends the old one', parents], ['takes only the date away', paused]])('keeps a new pause when the daily run %s at the same moment', async (_, segment) => {
     const { people } = fakeResend({ 'ana@example.com': pausedAna('2027-02-06') });
     await resend('key').setUp();
