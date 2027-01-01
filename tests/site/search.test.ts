@@ -42,12 +42,14 @@ describe.each(siteLanguages)('search in "%s"', (language) => {
     for (const { title, words, grades } of items.filter((i) => i.isGame)) expect(words[1].includes('kinder'), title).toBe(grades!.includes(0));
   });
 
-  it.each(['health', 'kalusugan', 'panglawas'])('finds the lessons on staying healthy first by "%s", and no game', (query) => {
+  it.each(['health', 'kalusugan', 'panglawas'])('finds the lessons on staying healthy first by "%s", then our values lessons on health, and no game', (query) => {
     const healthy = plannedLessons.filter(({ id }) => topics.find((t) => t.id === topicOf(id))?.group === 'Staying healthy').map(({ id }) => `lessons/${id}/`);
     const written = items.map((i) => i.path).filter((path) => healthy.includes(path));
     const found = searchIn(items)(query).items;
     expect(written.length).toBeGreaterThan(0);
     expect(found.slice(0, written.length).map((i) => i.path).sort()).toEqual(written.sort());
+    const values = ['my-family-keeps-me-well', 'i-take-care-of-my-life', 'my-changing-self'].map((id) => `lessons/${id}/`);
+    expect(found.map((i) => i.path)).toEqual(expect.arrayContaining(values));
     expect(found.filter((i) => i.isGame)).toEqual([]);
   });
 
