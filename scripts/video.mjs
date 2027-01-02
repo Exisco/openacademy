@@ -352,11 +352,13 @@ const commands = {
     if (gone.length) {
       const found = `The branch videos/links has videos of lessons that main doesn't know: ${gone.join(', ')}.`;
       // One without an id may be the renamed lesson. Nothing is written before this, so the branch keeps the ids.
-      if (lessons.some(({ id }) => wantedFor(id).some((kind) => !ids[id]?.[kind]))) throw new Stop(`${found} Nothing was uploaded, because a second copy could go up. In a pull request, merge origin/videos/links, and in ${idsFile} give each of these lessons its new id, or take it out if the lesson is gone. Once that is merged, delete the branch videos/links and run this again.`);
+      if (lessons.some(({ id }) => wantedFor(id).some((kind) => !ids[id]?.[kind]))) throw new Stop(`${found} Nothing was uploaded, because a second copy could go up. In a pull request, merge origin/videos/links, and in ${idsFile} give each of these lessons its new id, or take it out if the lesson is gone. Once that is merged, check that no run is under way and that the branch videos/links hasn't changed since you merged it. Then delete the branch and run this again.`);
       console.log(found);
     }
     const uploads = access ? await channelUploads(access) : [];
-    const known = access ? await findVideos(lessons.flatMap(({ id }) => Object.values(ids[id] ?? {})), access) : new Map();
+    // A page may name its Short before its video.
+    const written = lessons.flatMap((plan) => [videoOf(read(lessonFile(plan)), 'short'), ...Object.values(ids[plan.id] ?? {})]).filter(Boolean);
+    const known = access ? await findVideos([...new Set(written)], access) : new Map();
     const problems = [], uploaded = [];
     let full = false;
     for (const { id } of lessons) {
@@ -368,7 +370,7 @@ const commands = {
       // A video that another lesson has may still have the title that this one has now.
       const others = new Set([...inPages, ...Object.entries(ids).flatMap(([other, videos]) => (other === id ? [] : Object.values(videos)))]);
       const free = uploads.filter((one) => !others.has(one.id));
-      const found = Object.fromEntries(wanted.map((kind) => [kind, lessonVideo(free, details[kind].snippet.title, known.get(ids[id]?.[kind]))]));
+      const found = Object.fromEntries(wanted.map((kind) => [kind, lessonVideo(free, details[kind].snippet.title, known.get(videoOf(lesson.text, kind)) ?? known.get(ids[id]?.[kind]))]));
       const there = new Map(wanted.flatMap((kind) => (found[kind].video ? [[kind, found[kind].video]] : [])));
       const missing = wanted.filter((kind) => !there.has(kind));
       const work = mkdtempSync(join(tmpdir(), 'post-'));
@@ -411,6 +413,7 @@ const commands = {
         const link = (one) => `https://youtu.be/${one.id}`;
         if (rivals.length) console.log(`::warning::${id}: its page gets no video, because ${rivals.map(link).join(' and ')} may be newer than ${link(video)}. If this stays so tomorrow, look in YouTube Studio which one is right, and put its "youtube" line in the lesson's file once it is public or unlisted.`);
         else if (['public', 'unlisted'].includes(video?.privacy)) writeFileSync(lesson.path, addVideo(lesson.text, video.id));
+        else if (video && !dates.has(id)) console.log(`::warning::${id}: its page has no video yet, because ${link(video)} is still private. Unless it is scheduled, make it unlisted in YouTube Studio.`);
         if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
         // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.
         if (access) writeFileSync(idsFile, `${JSON.stringify(Object.fromEntries(lessons.flatMap((plan) => (ids[plan.id] ? [[plan.id, ids[plan.id]]] : []))), null, 2)}\n`);

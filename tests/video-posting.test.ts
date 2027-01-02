@@ -94,9 +94,10 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
   try {
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
     // `privacy` is what YouTube says of the video by id. `uploads` is its list of the channel's videos.
-    const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = [], dates = {}) => {
+    const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = [], dates = {}, short?: string) => {
       put('scripts/video-dates.json', JSON.stringify(dates));
-      const text = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
+      const bare = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
+      const text = short ? addVideo(bare, short, 'short') : bare;
       put(lesson, named ? addVideo(text, named) : text);
       put(ids, JSON.stringify(main));
       put('bin/gh', `#!/bin/sh\ncase "$*" in\n*artifacts*) echo '{"artifacts":[]}';;\n*) ${branch ? `echo '${JSON.stringify(branch)}'` : 'echo "gh: Not Found (HTTP 404)" >&2; exit 1'};;\nesac\n`);
@@ -107,7 +108,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
         globalThis.fetch = async (url, { method } = {}) => {
           if (url.includes('/token')) return json({ access_token: 'x' });
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-          if (url.includes('/videos?')) return json({ items: ${privacy ? `[{ id: 'the-video-1', status: { privacyStatus: '${privacy}' } }]` : '[]'} });
+          if (url.includes('/videos?')) return json({ items: ${privacy ? `new URL(url).searchParams.get('id').split(',').map((id) => ({ id, status: { privacyStatus: '${privacy}' } }))` : '[]'} });
           if (method) throw new Error('Nothing may go up.');
           return json({ items: ${JSON.stringify(uploads)} });
         };`);
@@ -115,9 +116,13 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     };
     const written = { 'talas-snack': { youtube: 'the-video-1' } };
     const page = () => videoOf(readFileSync(at(lesson), 'utf8'));
-    expect(post(written, undefined, 'private')).toMatchObject({ status: 0, stderr: '' });
+    // Without a date, nothing makes a private video play, so a person has to know.
+    expect(post(written, undefined, 'private')).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private/m) });
     expect(page()).toBeUndefined();
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // A Short that only the lesson's own page names doesn't go up again. With a date, a private video just waits.
+    expect(post(written, undefined, 'private', undefined, [], { 'talas-snack': '2027-01-18' }, 'the-short-1')).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-1', short: 'the-short-1' } });
     // The id may still wait on the branch, and has to stay in the file there.
     expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-1');
