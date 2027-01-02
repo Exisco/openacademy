@@ -415,8 +415,6 @@ const commands = {
           there.set('youtube', video);
           writeFileSync(lesson.path, addVideo(lesson.text, video.id));
         } else if (newest) {
-          // The one that we wrote down may play first, and only its id lets a later run put it on the page.
-          if (written) there.set('youtube', written);
           console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${newest.id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
         }
         if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
