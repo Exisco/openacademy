@@ -10,6 +10,8 @@ import { gradeColours, gradeDoors, roomColours } from '../components/subject-loo
 import { siteAddress } from '../config/address';
 import { site } from '../config/site';
 import { getLevel } from '../curriculum/levels';
+import { sceneOf, sheet } from '../games/drawings-7-to-10';
+import type { GameFile } from '../games/format';
 import { objectAlone } from '../lessons/pictures';
 import { cardSize } from './facts';
 
@@ -19,6 +21,8 @@ export interface Card {
   above?: string;
   /** Whose door and walls to draw. Without one, Mulat stands there. */
   level?: string;
+  /** For a game: its last picture, in place of the door, and the word on the button under the title. */
+  game?: { finish: GameFile['finish']; play: string; /** Puts Mulat in the picture, for the page with all the games. */ withMulat?: boolean };
 }
 
 function readFont(file: string) {
@@ -89,22 +93,38 @@ function door(id: string) {
 ${write(word, 1025, 312, 46, '#fff', 'middle')}${write(number, 1025, 462, 190, '#fff', 'middle')}<circle cx="1113" cy="418" r="9" fill="#ffd15c"/>`;
 }
 
-export function drawCard({ title, above, level }: Card) {
+/** The last picture of a game, from the wall's edge to the floor. Mulat stands in for the things in its left half. */
+function gamePicture({ finish, withMulat }: NonNullable<Card['game']>) {
+  const things = withMulat ? finish.things.filter(({ at: [x] }) => x > 200) : finish.things;
+  return `${sheet([finish.place, ...things.map(({ art }) => art)])}<svg x="480" y="0" width="720" height="540" viewBox="0 0 400 300">${sceneOf({ place: finish.place, things })}
+${withMulat ? `<svg x="40" y="92" width="176" height="176" viewBox="${mulatBox}">${mulat}</svg>` : ''}</svg>`;
+}
+
+/** The yellow button that starts a game, as on its page. */
+function playButton(word: string, x: number, y: number) {
+  const width = widthOf(word, 44) + 118;
+  return `<rect x="${x}" y="${y + 6}" width="${width}" height="76" rx="22" fill="#c98a14"/><rect x="${x}" y="${y}" width="${width}" height="76" rx="22" fill="#ffd15c"/>
+${write(word, x + 32, y + 54, 44, '#1c2b28')}<path d="M${x + width - 62} ${y + 22}l28 16-28 16z" fill="#1c2b28" stroke="#1c2b28" stroke-width="5" stroke-linejoin="round"/>`;
+}
+
+export function drawCard({ title, above, level, game }: Card) {
   const [wall, panel, floor, skirting] = roomColours[level ?? 'grade-1'].match(/#\w+/g)!;
-  const board = { x: 52, y: 52, width: 800, height: 430 };
+  const board = { x: 52, y: 52, width: game ? 500 : 800, height: 430 };
+  // A game's button takes the foot of the board.
+  const foot = game ? 100 : 0;
   const left = board.x + 52;
-  const { size, lines } = fit(title, board.width - 104, above ? 270 : 330);
+  const { size, lines } = fit(title, board.width - 104, (above ? 270 : 330) - foot);
   const height = lines.length * size * 1.08;
-  const top = board.y + (above ? 112 + (board.height - 112 - height) / 2 - 16 : (board.height - height) / 2);
+  const top = board.y + (above ? 112 + (board.height - 112 - foot - height) / 2 - 16 : (board.height - foot - height) / 2);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${cardSize.width}" height="${cardSize.height}">
 <rect width="1200" height="630" fill="${wall}"/><rect y="372" width="1200" height="168" fill="${panel}"/><rect y="362" width="1200" height="10" fill="#fff"/>
 <rect y="540" width="1200" height="90" fill="${floor}"/><rect y="540" width="1200" height="10" fill="${skirting}"/>
-<rect x="${board.x}" y="${board.y}" width="${board.width}" height="${board.height}" rx="24" fill="#a5672f"/>
+${game ? gamePicture(game) : ''}<rect x="${board.x}" y="${board.y}" width="${board.width}" height="${board.height}" rx="24" fill="#a5672f"/>
 <rect x="${board.x + 16}" y="${board.y + 16}" width="${board.width - 32}" height="${board.height - 32}" rx="10" fill="#14524a"/>
-<rect x="690" y="455" width="72" height="11" rx="4" fill="#fff"/><rect x="774" y="455" width="40" height="11" rx="4" fill="#ffd15c"/>
+<rect x="${board.width - 110}" y="455" width="72" height="11" rx="4" fill="#fff"/><rect x="${board.width - 26}" y="455" width="40" height="11" rx="4" fill="#ffd15c"/>
 ${above ? write(above, left, board.y + 86, Math.min(40, (40 * (board.width - 104)) / widthOf(above, 40)), '#ffd15c') : ''}
 ${lines.map((line, i) => write(line, left, top + size * (0.82 + i * 1.08), size, '#fff')).join('')}
-${level ? door(level) : `<svg x="860" y="232" width="332" height="332" viewBox="${mulatBox}">${mulat}</svg>`}
+${game ? playButton(game.play, left, 358) : level ? door(level) : `<svg x="860" y="232" width="332" height="332" viewBox="${mulatBox}">${mulat}</svg>`}
 <svg x="52" y="558" width="60" height="60" viewBox="-8 -4 136 136">${logo}</svg>${write(site.name, 128, 602, 40, '#fff')}
 ${write(new URL(siteAddress).host, 1148, 602, 40, '#fff', 'right')}</svg>`;
 }

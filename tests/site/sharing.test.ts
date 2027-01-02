@@ -23,6 +23,13 @@ it.each(pages)('%s has a picture, a title and a description for other apps to sh
   expect(existsSync(join('dist', picture.slice(siteAddress.length))), picture).toBe(true);
 });
 
+it('shows a game, and not the home page\'s picture, beside a link to the games', () => {
+  const pictureOf = (page: string) => tag(read(page), 'og:image')!.split('/').at(-1);
+  expect(pictureOf('games/index.html')).toBe('games-en.png');
+  expect(pictureOf('fil/games/index.html')).toBe('games-fil.png');
+  expect(pictureOf('games/washing-the-dishes/index.html')).toBe('game-washing-the-dishes.png');
+});
+
 it.each(pages.filter((page) => /(^|\/)(lessons|exams)\/[^/]+\/index/.test(page)))('%s has facts that match the page', (page) => {
   const html = read(page);
   const { '@graph': facts } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);

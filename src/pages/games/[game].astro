@@ -55,7 +55,7 @@ const address = to(gameUrl(id));
 const steps = facts.steps.length + 1;
 const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['music', 'music', 'Music']] as const;
 ---
-<Base title={`${facts.title} ${facts.skill}`} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
+<Base title={`${facts.title} ${facts.skill}`} description={facts.about} card={`game-${id}`} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
   <Fragment set:html={sheet(drawingsUsed)} />
   <article class="game container-narrow py-8 md:py-12" data-game={id} data-background={facts.background} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
     <div class="game-home">

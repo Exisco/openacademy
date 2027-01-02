@@ -184,6 +184,13 @@ export const places = {
   table: `${box(0, 0, 400, 300, 0, '#5f9c8a')}${box(0, 0, 400, 300, 0, paint('tiles'))}${box(18, 46, 372, 250, 28, '#0d2b24', 'fill-opacity=".35"')}${box(12, 36, 376, 250, 28, paint('wood-dark'))}<g transform="translate(16 38)">${drawn('table-top')}</g>${box(0, 0, 400, 300, 0, paint('corners'))}`,
 } as const;
 
+/** A place with its things in it. The page or picture around it holds the drawings, from sheet(). */
+export const sceneOf = ({ place, things }: { place: string; things: { art: string; at: readonly [number, number] }[] }) =>
+  drawn(place) + things.map(({ art, at: [x, y] }) => {
+    const { w, h } = drawings[art];
+    return `<g transform="translate(${x - w / 2} ${y - h})">${drawn(art)}</g>`;
+  }).join('');
+
 const artOf = (name: string) => parts[name] ?? places[name as keyof typeof places] ?? drawings[name].art;
 /** Leaves out what the browser takes as given, so that the page stays light. */
 const slim = (art: string) => art.replace(/\n\s*/g, '').replace(/ (?:(?:x|y|cx|cy|rx)="0"|stroke-opacity="1")/g, '').replace(/(?<=[" (])0\./g, '.').replaceAll(' />', '/>');
