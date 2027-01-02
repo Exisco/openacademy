@@ -131,7 +131,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
       expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringContaining(`the-short-1, is ${privacy} and won't go public by itself`)]);
     }
     // After its date, a video that is still private needs a person.
-    expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.* make it public/m) });
+    expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.*taken back because of a mistake, leave it so.* make it public/m) });
     // The id may still wait on the branch, and has to stay in the file there.
     expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-1');
