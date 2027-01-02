@@ -4,14 +4,13 @@
  * A place is 400 by 300. A thing has its own size in the same units, and its foot is the middle of its lower edge.
  * Every shade is a gradient, because a blur is slow on cheap phones. A page holds each drawing once, in `sheet`, and points to it with `drawn`.
  */
-type Stop = [at: number, colour: string, opacity?: number];
-const stops = (list: Stop[]) => list.map(([at, colour, opacity]) => `<stop offset="${at}" stop-color="${colour}"${opacity === undefined ? '' : ` stop-opacity="${opacity}"`}/>`).join('');
-/** From top to bottom, unless it is turned. */
-const linear = (id: string, list: Stop[], turn = 90) => `<linearGradient id="${id}"${turn === 90 ? ' x2="0" y2="1"' : turn ? ` gradientTransform="rotate(${turn} .5 .5)"` : ''}>${stops(list)}</linearGradient>`;
-/** From a light spot outward. */
-const radial = (id: string, list: Stop[], x = 0.5, y = 0.5, r = 0.5) => `<radialGradient id="${id}" cx="${x}" cy="${y}" r="${r}">${stops(list)}</radialGradient>`;
+import { box, circle, drawn, ellipse, line, linear, paint, put, radial, rod, round, shade, shape, star, type Drawing } from './drawing-kit.ts';
+import * as jeepney from './drawings-jeepney.ts';
+
+export { drawn };
 
 const paints = [
+  ...jeepney.paints,
   radial('g-shade', [[0, '#3b1f0a', 0.42], [0.55, '#3b1f0a', 0.22], [1, '#3b1f0a', 0]]),
   radial('g-shine', [[0, '#fff', 0.95], [1, '#fff', 0]]),
   linear('g-gloss', [[0, '#fff', 0.85], [1, '#fff', 0.05]]),
@@ -54,29 +53,14 @@ const paints = [
   radial('g-star', [[0, '#fff'], [0.5, '#fff0a8'], [1, '#ffc93d']]),
   `<pattern id="g-terrazzo" width="70" height="64" patternUnits="userSpaceOnUse">${[[9, 12, 40], [30, 40, 100], [48, 9, 160], [61, 50, 20], [16, 56, 75], [52, 30, 130]].map(([x, y, turn], i) => `<ellipse cx="${x}" cy="${y}" rx="${3 + (i % 3)}" ry="2" fill="${['#c9b48e', '#9fc7b8', '#e0a27c'][i % 3]}" fill-opacity=".5" transform="rotate(${turn} ${x} ${y})"/>`).join('')}</pattern>`,
   '<pattern id="g-tiles" width="50" height="46" patternUnits="userSpaceOnUse"><path d="M1 1h48v44H1z" fill="#fff" fill-opacity=".16"/><path d="M1.500 45V1.500H49" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M1 45h48V1" fill="none" stroke="#3f8f78" stroke-opacity=".28"/></pattern>',
-].join('');
+];
 
-const circle = (x: number, y: number, r: number, fill: string, more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${more}/>`;
-const ellipse = (x: number, y: number, rx: number, ry: number, fill: string, more = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${more}/>`;
-const box = (x: number, y: number, w: number, h: number, r: number, fill: string, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
-const shape = (d: string, fill: string, more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;
-const round = ' stroke-linecap="round" stroke-linejoin="round"';
-const line = (d: string, colour: string, thick = 2, opacity = 1) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${thick}" stroke-opacity="${opacity}"${round}/>`;
-const paint = (name: string) => `url(#g-${name})`;
-/** Points to a drawing, a place or a part in the sheet. */
-export const drawn = (name: string) => `<use href="#d-${name}"/>`;
-/** The same, moved and scaled. */
-const put = (name: string, x: number, y: number, size = 1) => `<use href="#d-${name}" transform="translate(${x} ${y})${size === 1 ? '' : `scale(${+size.toFixed(2)})`}"/>`;
-/** Where a thing touches the table. */
-const shade = (x: number, y: number, rx: number, ry: number) => ellipse(x, y, rx, ry, paint('shade'));
 const bubble = (x: number, y: number, r: number) => put('bubble', x, y, r / 10);
 /** The same places every time, without a list of numbers: a sunflower's spiral. */
 const spiral = (count: number, radius: number) => Array.from({ length: count }, (_, i) => {
   const turn = i * 2.39996, far = radius * Math.sqrt((i + 0.5) / count);
   return [Math.round(105 + far * Math.cos(turn)), Math.round(105 + far * Math.sin(turn))] as const;
 });
-const star = (x: number, y: number, size: number) => put('star', x, y, size);
-
 /** A painted plate from above, 210 wide. */
 const garland = Array.from({ length: 16 }, (_, i) => `<g transform="rotate(${i * 22.5} 105 105)"><path d="M105 14c5 2 7 7 5 12-5-1-8-6-5-12z" fill="#3d87b8"/><path d="M118 17c5 0 8 4 8 8-5 1-9-3-8-8z" fill="#7db8d8"/></g>`).join('');
 const plateBase = `${ellipse(110, 116, 116, 112, paint('shade'))}${circle(105, 105, 104, paint('plate'))}${circle(105, 105, 99, 'none', 'stroke="#3d87b8" stroke-width="2.500"')}${garland}${circle(105, 105, 70, paint('well'))}${circle(105, 105, 70, 'none', 'stroke="#b7c7ce" stroke-width="1.200"')}`;
@@ -106,7 +90,6 @@ const hand = `<g transform="rotate(-34)">${shape('M-17 22c-1 26-2 44-4 66h44c-2-
 
 /** A plate that stands on its edge, around its middle. */
 const standingPlate = (x: number, y: number) => `${ellipse(x + 4, y + 1, 41, 48, paint('under'))}${ellipse(x, y, 41, 48, paint('plate'))}${ellipse(x, y, 37, 44, 'none', 'stroke="#3d87b8" stroke-width="2"')}${Array.from({ length: 12 }, (_, i) => circle(Math.round(x + 32 * Math.cos(i * 0.5236)), Math.round(y + 38 * Math.sin(i * 0.5236)), 2.2, i % 2 ? '#7db8d8' : '#3d87b8')).join('')}${ellipse(x, y, 25, 31, paint('well'))}${shape(`M${x - 22} ${y - 20}q8-18 20-20 2 5-4 8-8 5-11 14-4 3-5-2z`, paint('gloss'))}`;
-const rod = (d: string, thick = 4) => `${line(d, '#71848e', thick)}${line(d, '#f3f8fa', thick * 0.35, 0.9)}`;
 const rackBack = rod('M16 96V58M44 96V48M72 96V46M100 96V45M128 96V46M156 96V48M184 96V58M16 58q84-26 168 0');
 const rackFront = `${shape('M10 94h180l-7 32H17z', '#dfe9ed', 'fill-opacity=".45"')}${rod('M10 92l7 34h166l7-34M30 94l5 31M56 94l3 31M83 94l1 31M117 94l-1 31M144 94l-3 31M170 94l-5 31')}${rod('M6 90h188', 6)}${rod('M28 128v6M172 128v6', 6)}`;
 
@@ -120,7 +103,8 @@ const leaf = `${shade(32, 37, 28, 5)}${shape('M4 35C2 12 26-1 57 5c0 25-23 39-48
 const top = `${box(0, 0, 368, 242, 25, paint('wood'))}${line('M12 30q90-10 170 0t174-2M12 84q100 10 180 0t164 2M12 138q90-12 170 0t174-4M12 196q110 8 180 0t164 2', '#a86a2c', 1.6, 0.35)}${line('M30 56q100-8 180 0M150 112q90 6 180 0M30 168q80 6 150 0M220 216q60-6 120 0', '#fff', 1.4, 0.22)}`;
 const puddle = (d: string) => `<g transform="translate(2 4)">${shape(d, '#6d3f18', 'fill-opacity=".3"')}</g>${shape(d, paint('water'), 'fill-opacity=".86"')}`;
 
-export const drawings: Record<string, { w: number; h: number; art: string; /** The point of a tool that does the work. */ tip?: readonly [number, number] }> = {
+export const drawings: Record<string, Drawing> = {
+  ...jeepney.drawings,
   cup: { w: 76, h: 70, art: `${shade(32, 65, 36, 7)}${line('M52 22c28-6 28 30 0 28', '#2f7cab', 9)}${line('M52 20c26-5 26 28 0 26', '#9ad6f0', 3, 0.8)}${shape('M3 9h54l-5 50c-1 8-43 8-44 0z', paint('blue'))}${ellipse(30, 9, 27, 7, '#dff2fa')}${ellipse(30, 10.5, 22, 4.500, '#27689a')}${shape('M12 24c4-1 6 0 6 3l3 26c-4 2-6 1-7-2z', '#fff', 'fill-opacity=".45"')}` },
   knife: { w: 140, h: 38, art: `${shade(70, 32, 72, 6)}${shape('M52 7h62c14 3 23 12 25 22H52z', paint('blade'))}${line('M56 28h80', '#fff', 2)}${box(0, 6, 56, 21, 9, paint('wood-dark'))}${line('M8 11h38', '#e2a566', 3, 0.6)}${circle(15, 17, 3, '#ffd98a')}${circle(38, 17, 3, '#ffd98a')}` },
   spoon: { w: 128, h: 36, art: `${shade(64, 30, 64, 6)}${shape('M52 14c30 4 50-3 70-1 8 1 8 9 0 9-24 2-44-4-70-1z', paint('steel'))}${ellipse(31, 17, 30, 14, paint('steel'))}${ellipse(30, 18, 22, 9, '#90a3ad')}${ellipse(34, 20, 17, 6, '#e9f1f4')}${ellipse(22, 13, 8, 2.6, '#fff')}` },
@@ -157,6 +141,7 @@ export const drawings: Record<string, { w: number; h: number; art: string; /** T
 const thrown = ['bubble', 'drop', 'star'];
 /** What several drawings share. */
 const parts: Record<string, string> = {
+  ...jeepney.parts,
   hand, 'plate-base': plateBase, 'plate-standing': standingPlate(0, 0), 'rack-back': rackBack, 'rack-front': rackFront,
   'pail-back': pailBack, 'pail-front': pailFront, 'sponge-body': sponge(132, 66), 'table-top': top, pane: box(0, 0, 21, 21, 2, paint('capiz')),
 };
@@ -166,6 +151,7 @@ const vine = (x: number, y: number, turn: number, size = 1) => `<path transform=
 const jar = (x: number, fill: string) => `${box(x, 34, 24, 30, 5, '#eaf7fb', 'fill-opacity=".75"')}${box(x + 2, 44, 20, 18, 3, fill)}${box(x - 1, 28, 26, 8, 3, paint('wood-dark'))}${box(x + 4, 38, 3, 22, 1.5, '#fff', 'fill-opacity=".8"')}`;
 
 export const places = {
+  ...jeepney.places,
   /** The wall and the worktop, with afternoon light through a capiz shell window. Things stand between 220 and 270. */
   kitchen: `${box(0, 0, 400, 200, 0, paint('wall'))}${box(0, 0, 400, 184, 0, paint('tiles'))}${ellipse(200, 64, 190, 120, paint('glow'))}
     ${box(118, 2, 164, 116, 5, paint('wood-dark'))}${box(126, 9, 148, 101, 3, '#8a5322')}${panes}${line('M200 9v101', '#7a4a1e', 5)}${box(108, 114, 184, 10, 3, paint('wood'))}
@@ -198,5 +184,7 @@ export function sheet(names: string[]): string {
   const wanted = new Set([...names, ...thrown]);
   // A set goes on to what is added while it is read.
   for (const name of wanted) for (const [, part] of artOf(name).matchAll(/#d-([a-z-]+)/g)) wanted.add(part);
-  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${slim(paints)}${[...wanted].map(group).join('')}</defs></svg>`;
+  const art = [...wanted].map(group).join('');
+  const used = paints.filter((each) => art.includes(`url(#${/id="([^"]+)"/.exec(each)![1]})`));
+  return `<svg width="0" height="0" class="game-sheet" aria-hidden="true"><defs>${slim(used.join(''))}${art}</defs></svg>`;
 }

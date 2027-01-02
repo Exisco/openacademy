@@ -77,6 +77,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       nextBit = now + 70;
       throwBits(sceneOf(step), step.dataset.throws!, x, y, 2);
     },
+    passing: () => void sound.rub(sounds[step.dataset.rubbing!]),
     done: () => {
       throwBits(sceneOf(step), game.dataset.cheers!, 0.5, 0.6, 14);
       sound.play(sounds.done);
@@ -88,7 +89,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
     at = index;
     const step = steps[at];
     for (const each of steps) each.toggleAttribute('data-now', each === step);
-    resets[at]?.();
+    resets[at]?.(true);
     // Bits that were hidden on their way would fly again.
     for (const bit of stage.querySelectorAll('[data-bit]')) bit.remove();
     game.dataset.at = at === last ? 'last' : 'middle';
@@ -104,12 +105,20 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   }
 
   const linesOf = (step: HTMLElement | undefined, what: string) => [...(step?.querySelectorAll<HTMLElement>(`[data-words="${what}"] [data-voice]`) ?? [])].map((line) => line.dataset.voice!);
+  /** Pictures wait until their step is near. */
+  const fetchPictures = (step: HTMLElement | undefined) => {
+    for (const picture of step?.querySelectorAll('img') ?? []) picture.loading = 'eager';
+    // Those that are rubbed lie in a drawing, which a browser leaves alone while nobody sees it.
+    for (const picture of step?.querySelectorAll('image') ?? []) new Image().src = picture.href.baseVal;
+  };
   /** Fetches what this step and the start of the next one need, before the child gets there. On a slow connection, the words that are said now come first. */
   async function getReady(step: HTMLElement, index: number) {
+    fetchPictures(step);
     if (sound.on.voice) await Promise.all(linesOf(step, 'say').map((line) => sound.load(line)));
     if (at !== index || !isOpen()) return;
     for (const name of [step.dataset.sound, step.dataset.rubbing, 'done']) if (name && sound.on.sounds) sound.load(sounds[name]);
     if (sound.on.voice) for (const line of [...linesOf(step, 'done'), ...linesOf(steps[index + 1], 'say')]) sound.load(line);
+    fetchPictures(steps[index + 1]);
     sound.playMusic();
   }
 
@@ -126,7 +135,7 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
       stay();
       sound.sleep();
       // The page can be printed, so every step looks new again. This also lets go of what was being dragged.
-      for (const reset of resets) reset?.();
+      for (const reset of resets) reset?.(false);
       player.setAttribute('role', 'group');
       player.removeAttribute('aria-modal');
       start.focus({ preventScroll: true });
@@ -143,6 +152,8 @@ export function startGame(game: HTMLElement, { cover, doItForReal }: Around) {
   const addEntry = () => history.pushState({ game: true }, '');
 
   start.hidden = false;
+  // The first pictures are there before Play is tapped.
+  addEventListener('load', () => fetchPictures(steps[0]));
   // A page that was loaded again during a game keeps the entry of that game, but the game is closed.
   if (history.state?.game) history.replaceState(null, '');
   start.addEventListener('click', () => {

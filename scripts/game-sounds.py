@@ -29,6 +29,10 @@ d=read('a/5-257349-A-15.wav'); save('bubbles',cut(band(d,200,9000),.3,1.7,.01,.3
 s=read('a/2-96904-A-27.wav'); save('scrub',loop(cut(band(s,350,8000),1.8,3.8,.001,.001)),rms=.12)
 save('wipe',loop(cut(band(s,200,1500),1.8,3.8,.001,.001)),rms=.1)
 w=read('a/3-154439-A-17.wav'); save('water',loop(cut(band(w,180,11000),.7,4.4,.001,.001)),rms=.13)
+# The coins are from Kenney's RPG Audio
+save('coins',hit('handleCoins2.ogg',.9),peak=.5)
+h=read('a/2-54086-A-43.wav'); save('horn',cut(h,onset(h),onset(h)+.7,.005,.12),peak=.4)
+e=read('a/3-128160-A-44.wav'); save('engine',loop(cut(band(e,60,2500),.5,4.5,.001,.001),.5),rms=.1)
 # Three notes of a marimba, for a step that is done
 hz=lambda m:440*2**((m-69)/12)
 def mallet(m,sec=1.4):

@@ -39,6 +39,11 @@
 .game-place { display: block; width: 100%; height: 100%; }
 .game-thing, .game-tool { position: absolute; display: block; padding: 0; }
 .game-thing svg, .game-tool svg { display: block; width: 100%; height: auto; overflow: visible; }
+.game-thing img { display: block; max-width: none; height: auto; pointer-events: none; }
+.game-seen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.game-views { position: relative; display: block; overflow: hidden; border-radius: 0.25rem; }
+.game-views [data-strip] { position: relative; display: flow-root; }
+.game-views img + img { position: absolute; top: 0; }
 .game-thing [data-after] { position: absolute; bottom: 0; visibility: hidden; }
 .game-words { margin-top: 0.75rem; padding-inline: 0.5rem; font: 700 1.1875rem/1.4 var(--font-reading); }
 .game-words .game-how { display: none; }
@@ -52,6 +57,10 @@
   --behind: url("../games/backgrounds/foam.svg") 50% 100% / 26rem auto repeat-x, url("../games/backgrounds/dish-things.svg") 50% 0 / 24rem, linear-gradient(#4fc3dd, #9be3e6 60%, #c9f3e4);
   --floats: url("../games/backgrounds/bubbles.svg");
 }
+[data-background="road"] {
+  --behind: url("../games/backgrounds/town.svg") 50% 100% / 30rem auto repeat-x, url("../games/backgrounds/jeepney-things.svg") 50% 0 / 24rem, linear-gradient(#ff9a5a, #ffc36b 60%, #ffe3a1);
+  --floats: url("../games/backgrounds/clouds.svg");
+}
 /* Behind all the games: toys and things from every age, on a sunny yellow. */
 body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 / 25rem, #ffe08a; }
 /* The page to browse games: a low blackboard, so that the pictures are on the first screen. */
@@ -60,7 +69,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
 /* A game's card has a row more than a lesson's: the skill. */
 .lesson-grid > .game-card { grid-row: span 6; }
 .game-cover { margin: -0.25rem -0.25rem 0.25rem; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 0.75rem; }
-.game-cover svg { display: block; width: 100%; height: auto; }
+.game-cover img { display: block; width: 100%; height: auto; }
 
 @media screen {
   html:has(.game[data-open]) { overflow: hidden; }
@@ -106,28 +115,35 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
     /* A thing that is thin still has room for a finger. */
     button.game-thing::after { content: ""; position: absolute; inset: 50% -0.25rem auto; height: max(100%, 3.5rem); translate: 0 -50%; }
     [data-choice][data-found]::before { content: attr(data-found); position: absolute; z-index: 1; left: 50%; bottom: calc(100% + 0.25rem); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; translate: -50%; border-radius: 0.75rem; background: var(--color-leaf); color: var(--color-white); font: 700 1.375rem/1 var(--font-reading); }
+    /* What becomes another drawing shows by itself that it was right. */
+    [data-found]:has([data-after])::before { display: none; }
     [data-load] { z-index: 2; transition: translate 200ms, scale 150ms; }
     [data-load][data-moving] { z-index: 3; transition: scale 150ms; scale: 1.08; cursor: grabbing; }
     [data-load][aria-pressed="true"]:not([data-moving]) { scale: 1.12; }
     :is([data-load][aria-pressed="true"]:not([data-moving]), [data-place][data-waits]) { outline: 4px dashed var(--color-leaf); outline-offset: 5px; }
     [data-load][hidden] { display: none; }
-    [data-changed] [data-before] { visibility: hidden; }
-    [data-changed] [data-after] { visibility: visible; animation: game-pop 350ms cubic-bezier(0.16, 1, 0.3, 1); }
+    [data-mover] { z-index: 3; pointer-events: none; transition: left 600ms cubic-bezier(0.16, 1, 0.3, 1), top 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+    [data-strip] { transition: translate 100ms linear; }
+    :is([data-changed], [data-found]) [data-before] { visibility: hidden; }
+    :is([data-changed], [data-found]) [data-after] { visibility: visible; animation: game-pop 350ms cubic-bezier(0.16, 1, 0.3, 1); }
     .game-tool { z-index: 2; pointer-events: none; }
     [data-bit] { position: absolute; z-index: 4; width: 9%; translate: -50% -50%; pointer-events: none; overflow: visible; animation: game-bit 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     /* Each thing lands on the table as its step opens. */
-    .game-step[data-now] .game-thing > svg:not([data-after]) { animation: game-land 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    .game-step[data-now] .game-thing > :is(svg, img):not([data-after]) { animation: game-land 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
     [data-changed] .game-tool { visibility: hidden; }
   }
   /* Bubbles drift up behind everything, by one tile, and start again where nobody sees it. */
   :is(.game:not([data-open]) .game-home, .game[data-open] .game-player)::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -35rem; background: var(--floats) 50% 0 / 32.5rem 35rem; animation: game-float 50s linear infinite; }
+  /* Clouds go sideways, as they do when you ride. */
+  [data-background="road"]:is(.game:not([data-open]), .game[data-open]) :is(.game-home, .game-player)::before { inset: 0 -32.5rem 0 0; background-repeat: repeat-x; animation-name: game-drift; }
+  @keyframes game-drift { to { translate: -32.5rem; } }
   @keyframes game-float { to { translate: 0 -35rem; } }
   @keyframes game-pop { from { scale: 0.85; } }
   @keyframes game-land { from { translate: 0 -8%; opacity: 0; } }
   @keyframes game-bit { from { scale: 0.2; opacity: 1; } 60% { opacity: 1; } to { translate: calc(-50% + var(--bit-x)) calc(-50% + var(--bit-y)); scale: var(--bit-size); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     :is(.game-home, .game-player)::before { animation: none !important; }
-    .game[data-open] :is([data-load], .game-thing > svg) { transition: none !important; animation: none !important; }
+    .game[data-open] :is([data-load], [data-mover], [data-strip], .game-thing > :is(svg, img)) { transition: none !important; animation: none !important; }
     .game[data-open] .game-top progress::-webkit-progress-value { transition: none; }
   }
   @media (max-width: 40rem) {
@@ -204,7 +220,7 @@ body:has(.game-shelf) { background: url("../games/backgrounds/toys.svg") 50% 0 /
 @media screen and (scripting: enabled) { :where(.game[data-app]) {
   .game-home { position: relative; isolation: isolate; overflow: clip; background: var(--behind); display: grid; grid-template: minmax(8rem, 1fr) auto / minmax(0, 1fr); min-height: 100dvh; }
   .game-view { position: relative; display: block; overflow: hidden; border-bottom: 0.5rem solid var(--color-wood-dark); }
-  .game-view svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .game-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   .game-back { position: absolute; z-index: 1; top: calc(0.875rem + env(safe-area-inset-top)); left: calc(0.875rem + env(safe-area-inset-left)); text-decoration: none; }
   .game-welcome { display: grid; justify-items: center; gap: clamp(0.625rem, 1.8dvh, 1.25rem); width: calc(100% - 1.5rem); max-width: 44rem; margin: 0.75rem auto calc(0.75rem + env(safe-area-inset-bottom)); padding: clamp(0.75rem, 2dvh, 1.75rem) 1rem; border-radius: 1.5rem; background: var(--color-white); box-shadow: 0 0.375rem 0 rgb(13 90 110 / 0.18); text-align: center; }
   .game-welcome > * { margin: 0; }

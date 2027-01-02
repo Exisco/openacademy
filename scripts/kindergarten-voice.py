@@ -14,6 +14,8 @@ voice, lines, recordings, *named = sys.argv[1:]
 model, speaker = named or ("kokoro-v1.0.int8", "af_heart")
 # Names that the voice would say wrongly, spelled as they sound.
 said_as = {"Miso": "Meeso", "Tatay": "Tahtye"}
+# Words that no English spelling gets right: what the voice makes of them, and what it should say, in its own sound letters.
+sounds_like = {"Bayad po": "bˈɑːjɑd pˈoʊ", "Para po": "pˈɑːɾɑ pˈoʊ", "Salamat po": "sɑlˈɑːmɑt pˈoʊ", "carabao": "kˌæɹəbˈaʊ"}
 
 kokoro = Kokoro(f"{voice}/{model}.onnx", f"{voice}/voices-v1.0.bin")
 with open(lines, encoding="utf-8") as file:
@@ -23,7 +25,17 @@ with tempfile.TemporaryDirectory() as scratch:
         text = line.replace("’", "'").replace("“", "").replace("”", "")
         for word, sound in said_as.items():
             text = text.replace(word, sound)
-        samples, rate = kokoro.create(text, voice=speaker, speed=speed[0] if speed else 0.82, lang="en-us")
+        pace = speed[0] if speed else 0.82
+        if any(word in text for word in sounds_like):
+            sounds = kokoro.tokenizer.phonemize(text, "en-us")
+            for word, sound in sounds_like.items():
+                wrong = kokoro.tokenizer.phonemize(word, "en-us")
+                if word in text and wrong not in sounds:
+                    raise SystemExit(f"{word} sounds different in: {line}")
+                sounds = sounds.replace(wrong, sound)
+            samples, rate = kokoro.create(sounds, voice=speaker, speed=pace, is_phonemes=True)
+        else:
+            samples, rate = kokoro.create(text, voice=speaker, speed=pace, lang="en-us")
         wav = os.path.join(scratch, "line.wav")
         soundfile.write(wav, samples, rate)
         mp3 = os.path.join(recordings, f"{name}.mp3")

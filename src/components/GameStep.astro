@@ -2,6 +2,7 @@
 /** One step of a game: its scene, its words and what the child does. The data attributes are what src/games/engine looks for. */
 import { drawings, drawn } from '../games/drawings-7-to-10';
 import type { GameFile, GameStep, GameThing } from '../games/format';
+import { pictureOf, room } from '../games/pictures';
 interface Props { recordingOf: (line: string) => string; step: GameStep | (GameFile['finish'] & { play?: undefined }); number: number; count: number }
 const { recordingOf, step, number, count } = Astro.props;
 const { play } = step;
@@ -9,10 +10,12 @@ const { play } = step;
 /** How to do it, for a child who can't use one of the ways. */
 const how = !play ? '' : play.kind === 'pick'
   ? play.order.length > 1 ? 'Tap them one by one.' : ''
+  : play.kind === 'watch' ? 'Take your time. It waits for you.'
   : play.kind === 'carry' ? 'Drag with your finger. Or tap the thing, and then tap the place where it goes.' : 'Rub with your finger. You can also tap again and again.';
 /** What a thing is for in this step. A thing with no part in it is only a picture. */
-const partOf = ({ id }: GameThing) => {
-  if (play?.kind === 'pick') return { 'data-choice': id, 'aria-pressed': 'false' as const };
+const partOf = ({ id, hand }: GameThing) => {
+  if (play?.kind === 'pick') return play.moves === id ? undefined : { 'data-choice': id, 'aria-pressed': 'false' as const, 'data-hand': hand && moved(hand) };
+  if (play?.kind === 'watch') return play.window === id ? { 'data-watch': id, 'data-names': JSON.stringify(play.views.map(({ name }) => name)) } : undefined;
   if (play?.kind === 'carry') return play.to === id ? { 'data-place': '' } : play.things.includes(id) ? { 'data-load': '', 'aria-pressed': 'false' as const } : undefined;
   return play?.thing === id ? { 'data-rub': play.shape } : undefined;
 };
@@ -21,15 +24,24 @@ const placed = ({ art, at: [x, y] }: Pick<GameThing, 'art' | 'at'>) => {
   const { w, h } = drawings[art];
   return `left:${share(x - w / 2, 400)};top:${share(y - h, 300)};width:${share(w, 400)}`;
 };
+/** Where the thing that moves goes, to lie in a hand. */
+const moved = (hand: [number, number]) => {
+  const thing = step.things.find(({ id }) => play?.kind === 'pick' && play.moves === id)!;
+  const { w, h } = drawings[thing.art];
+  return `${share(hand[0] - w / 2, 400)} ${share(hand[1] - h, 300)}`;
+};
 const draw = ({ art, becomes }: Pick<GameThing, 'art' | 'becomes'>) => {
   const { w, h } = drawings[art];
-  const svg = (name: string, more = '') => `<svg viewBox="0 0 ${drawings[name].w} ${drawings[name].h}" aria-hidden="true" ${more}>${drawn(name)}</svg>`;
-  if (!becomes) return svg(art);
+  /** A picture has a little room around its drawing, which lies over the edge of the thing. */
+  const img = (name: string, more = '', style = '') => `<img src="${pictureOf(name)}" alt="" width="${drawings[name].w + 2 * room}" height="${drawings[name].h + 2 * room}" loading="lazy" draggable="false" ${more} style="width:${share(drawings[name].w + 2 * room, w)};margin:${share(-room, w)};${style}"/>`;
+  if (play?.kind === 'watch') return `<span class="game-views"><span data-strip>${[art, ...play.views.map((view) => view.art)].map((name, i) => img(name, '', `left:${-100 * i}%`)).join('')}</span></span>`;
+  if (!becomes) return img(art);
   const after = drawings[becomes].w;
-  if (play?.kind !== 'rub') return svg(art, 'data-before') + svg(becomes, `data-after style="width:${share(after, w)};left:${share((w - after) / 2, w)}"`);
+  if (play?.kind !== 'rub') return img(art, 'data-before') + img(becomes, 'data-after', `left:${share((w - after) / 2, w)}`);
   // Rubbing cuts a hole in the upper drawing, and the lower one shows through.
   const mask = `wiped-${number}`;
-  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${drawn(becomes)}<g data-before><mask id="${mask}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${w + 40}" height="${h + 40}"><path d="M-20-20h${w + 40}v${h + 40}h-${w + 40}z" fill="#fff"/><path data-wiped fill="none" stroke="#000" stroke-width="${play.shape === 'round' ? 62 : 100}" stroke-linecap="round"/></mask><g mask="url(#${mask})">${drawn(art)}</g></g></svg>`;
+  const inside = (name: string) => `<image href="${pictureOf(name)}" x="${-room}" y="${-room}" width="${w + 2 * room}" height="${h + 2 * room}"/>`;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${inside(becomes)}<g data-before><mask id="${mask}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${w + 40}" height="${h + 40}"><path d="M-20-20h${w + 40}v${h + 40}h-${w + 40}z" fill="#fff"/><path data-wiped fill="none" stroke="#000" stroke-width="${play.shape === 'round' ? 62 : 100}" stroke-linecap="round"/></mask><g mask="url(#${mask})">${inside(art)}</g></g></svg>`;
 };
 /** The tool waits at the corner of the thing until a finger comes. The point that does the work follows the finger. */
 const tool = play?.kind === 'rub' ? { ...drawings[play.with], art: play.with } : undefined;
@@ -37,16 +49,17 @@ const [tipX, tipY] = tool?.tip ?? [0, 0];
 const toolPlace = tool && `left:74%;top:70%;width:${share(tool.w, 400)};translate:${share(-tipX, tool.w)} ${share(-tipY, tool.h)}`;
 const line = (words: string) => ({ 'data-voice': `/voice/games/${recordingOf(words)}` });
 ---
-<section class="game-step" data-step={play?.kind ?? 'finish'} data-order={play?.kind === 'pick' ? play.order.join(' ') : undefined} data-sound={play?.sound} data-rubbing={play?.kind === 'rub' ? play.rubbing : undefined} data-throws={play?.kind === 'rub' ? `d-${play.throws}` : undefined} role="group" aria-label={`Step ${number} of ${count}`} tabindex="-1">
+<section class="game-step" data-step={play?.kind ?? 'finish'} data-order={play?.kind === 'pick' ? play.order.join(' ') : undefined} data-sound={play?.sound} data-rubbing={play?.kind === 'rub' ? play.rubbing : play?.kind === 'watch' ? play.passing : undefined} data-throws={play?.kind === 'rub' ? `d-${play.throws}` : undefined} role="group" aria-label={`Step ${number} of ${count}`} tabindex="-1">
   <div class="game-scene" data-scene>
-    <svg class="game-place" viewBox="0 0 400 300" aria-hidden="true" set:html={drawn(step.place)} />
+    <img class="game-place" src={pictureOf(step.place)} alt="" width="400" height="300" loading="lazy" draggable="false" />
     {step.things.map((thing) => {
       const part = partOf(thing);
       return part
         ? <button type="button" class="game-thing" style={placed(thing)} aria-label={thing.name} disabled {...part} set:html={draw(thing)} />
-        : <span class="game-thing" style={placed(thing)} set:html={draw(thing)} />;
+        : <span class="game-thing" data-mover={play?.kind === 'pick' ? '' : undefined} style={placed(thing)} set:html={draw(thing)} />;
     })}
-    {tool && <span class="game-tool" data-tool style={toolPlace} aria-hidden="true" set:html={draw(tool)} />}
+    {play?.kind === 'watch' && <span class="game-seen" aria-live="polite" data-seen></span>}
+    {tool && <span class="game-tool" data-tool style={toolPlace} aria-hidden="true"><svg viewBox={`0 0 ${tool.w} ${tool.h}`} set:html={drawn(tool.art)} /></span>}
   </div>
   <div class="game-side">
     <div class="game-words" aria-live="polite">

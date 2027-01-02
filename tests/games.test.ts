@@ -8,6 +8,7 @@ import { elevenLabsOn, missingLines, recordingsOf, voiceFile, voiceOf } from '..
 import { always, makers, musicCredits, soundNames } from '../src/games/sounds';
 
 const games = readdirSync('src/content/games').map((name) => ({ name, facts: gameSchema.parse(parse(readFileSync(`src/content/games/${name}`, 'utf8'))) }));
+const dishes = games.find(({ name }) => name === 'washing-the-dishes.yaml')!;
 
 describe('the engine', () => {
   it('imports nothing from outside its folder, so that it can move out', () => {
@@ -60,7 +61,7 @@ describe.each(games)('$name', ({ facts }) => {
 });
 
 it('refuses steps that a child could never finish', () => {
-  const [{ facts }] = games;
+  const { facts } = dishes;
   const accepted = (play: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === (play as { kind: string }).kind ? { ...step, play: { ...step.play, ...play } } : step)) }).success;
   const carry = facts.steps.flatMap(({ play }) => (play.kind === 'carry' ? play : []))[0];
   const pick = facts.steps.flatMap(({ play }) => (play.kind === 'pick' ? play : []))[0];
@@ -70,7 +71,7 @@ it('refuses steps that a child could never finish', () => {
 });
 
 it('refuses words and drawings that a step never uses', () => {
-  const [{ facts }] = games;
+  const { facts } = dishes;
   const accepted = (kind: string, more: object) => gameSchema.safeParse({ ...facts, steps: facts.steps.map((step) => (step.play.kind === kind ? { ...step, things: step.things.map((thing) => ({ ...thing, ...more })) } : step)) }).success;
   expect(accepted('pick', {})).toBe(true);
   // The first thing in the order would have one too, and nobody would hear it.
@@ -89,8 +90,18 @@ it('refuses words and drawings that a step never uses', () => {
   for (const more of [{ reply: 'Look again.' }, { becomes: 'cup' }]) expect(atTheEnd(more)).toBe(false);
 });
 
+it('refuses a fare that nobody can take, and a window with nothing to say', () => {
+  const ride = games.find(({ facts }) => facts.steps.some(({ play }) => play.kind === 'watch'))!.facts;
+  const accepted = (change: (step: (typeof ride.steps)[number]) => object) => gameSchema.safeParse({ ...ride, steps: ride.steps.map((step) => ({ ...step, ...change(step) })) }).success;
+  const moves = ({ play }: (typeof ride.steps)[number]) => play.kind === 'pick' && play.moves;
+  expect(accepted(() => ({}))).toBe(true);
+  expect(accepted((step) => (moves(step) ? { things: step.things.map((thing) => ({ ...thing, hand: undefined })) } : {}))).toBe(false);
+  expect(accepted((step) => (moves(step) ? { play: { ...step.play, moves: undefined } } : {}))).toBe(false);
+  expect(accepted((step) => (step.play.kind === 'watch' ? { things: step.things.map((thing) => ({ ...thing, reply: undefined })) } : {}))).toBe(false);
+});
+
 it('takes ages from 5 to 12, the youngest first', () => {
-  const [{ facts }] = games;
+  const { facts } = dishes;
   const accepted = (...ages: number[]) => gameSchema.safeParse({ ...facts, ages }).success;
   expect(accepted(5, 12)).toBe(true);
   for (const [from, to] of [[10, 7], [7, 7], [4, 7], [10, 13]]) expect(accepted(from, to), `${from} to ${to}`).toBe(false);
@@ -110,7 +121,7 @@ it('has ElevenLabs only where it is turned on, and never on a pull request', () 
 
 it('keeps the free voice for a game with a line that ElevenLabs has not said', () => {
   const on = { ELEVENLABS_ENABLED: 'true' };
-  const [{ facts }] = games;
+  const { facts } = dishes;
   // As if ElevenLabs had said every line. A real game may have new words that it hasn't.
   expect(voiceOf(facts, on, [])).toBe('elevenlabs');
   expect(voiceOf(facts, {}, [])).toBe('kokoro');

@@ -35,6 +35,12 @@ async function open(page: Page, game: string) {
 type Way = (page: Page, now: Locator, kind: string) => Promise<void>;
 const picks = async (now: Locator) => (await now.getAttribute('data-order'))!.split(' ').map((id) => now.locator(`[data-choice=${id}]`));
 
+/** Lets everything go by, until the last view has come. */
+const waitForIt = async (page: Page, now: Locator) => {
+  for (let i = 0; i < 60 && (await now.getAttribute('data-there')) === null; i++) await page.clock.runFor(500);
+  await expect(now).toHaveAttribute('data-there');
+};
+
 const drag: Way = async (page, now, kind) => {
   if (kind === 'pick') for (const thing of await picks(now)) await thing.click();
   if (kind === 'carry') {
@@ -53,6 +59,10 @@ const drag: Way = async (page, now, kind) => {
     for (let row = 0.05; row < 1; row += 0.1) for (const across of [0.03, 0.97]) await page.mouse.move(x + width * across, y + height * row, { steps: 6 });
     await page.mouse.up();
   }
+  if (kind === 'watch') {
+    await waitForIt(page, now);
+    await now.locator('[data-watch]').click();
+  }
 };
 const tap: Way = async (page, now, kind) => {
   if (kind === 'pick') for (const thing of await picks(now)) await thing.click();
@@ -63,6 +73,7 @@ const tap: Way = async (page, now, kind) => {
     }
   }
   for (let taps = 0; kind === 'rub' && taps < 40 && !(await now.getAttribute('data-changed').then((done) => done !== null)); taps++) await now.locator('[data-rub]').click();
+  if (kind === 'watch') await drag(page, now, kind);
 };
 const keyboard: Way = async (page, now, kind) => {
   const press = async (thing: Locator) => {
@@ -79,6 +90,10 @@ const keyboard: Way = async (page, now, kind) => {
     }
   }
   for (let taps = 0; kind === 'rub' && taps < 40 && !(await now.getAttribute('data-changed').then((done) => done !== null)); taps++) await press(now.locator('[data-rub]'));
+  if (kind === 'watch') {
+    await waitForIt(page, now);
+    await press(now.locator('[data-watch]'));
+  }
 };
 
 /** Does the step that is open, and lets the next one come. */
@@ -308,6 +323,47 @@ test('a second finger rubs nothing', async ({ page }) => {
     return [first, second, wiped()];
   });
   expect(lines).toEqual([1, 1, 2]);
+});
+
+test('the fare goes from hand to hand, and is back at the start when the game is played again', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'riding-a-jeepney');
+  while (!(await step(page).locator('[data-mover]').count())) await finish(page, tap);
+  const now = step(page);
+  const at = async () => (await middle(now.locator('[data-mover]')))[0];
+  const start = await at();
+  // Nobody can reach past the next rider.
+  await now.getByRole('button', { name: 'The driver' }).click();
+  await expect(now.getByText('The driver is too far to reach.')).toBeVisible();
+  expect(await at()).toBe(start);
+  let before = start;
+  for (const rider of await picks(now)) {
+    await rider.click();
+    expect(await at()).toBeLessThan(before);
+    before = await at();
+  }
+  await part(page, 'close').click();
+  await part(page, 'start').click();
+  await expect.poll(at).toBe(start);
+});
+
+test('the church waits at the window, and a tap before it comes gets kind words', async ({ page }) => {
+  await open(page, 'riding-a-jeepney');
+  while ((await step(page).getAttribute('data-step')) !== 'watch') await finish(page, tap);
+  // The clock went on, and the church is there already. Opening the game again starts the ride from the beginning.
+  await part(page, 'close').click();
+  await part(page, 'start').click();
+  const now = step(page);
+  await now.locator('[data-watch]').click();
+  await expect(now.getByText('Not yet.')).toBeVisible();
+  await expect(now.locator('[data-words=done]')).toBeHidden();
+  await page.clock.runFor(3000);
+  await expect(now.locator('[data-seen]')).toHaveText('The market');
+  // However long the child waits, the church is still there.
+  await page.clock.runFor(120_000);
+  await expect(now.locator('[data-seen]')).toHaveText('The church');
+  await now.locator('[data-watch]').click();
+  await expect(now.getByText('There it is!')).toBeVisible();
 });
 
 test('a game that is closed and opened again quickly stays open, and Back still closes it', async ({ page }) => {
@@ -675,7 +731,7 @@ test('every step can be read when the script never arrives', async ({ page }) =>
 
 test('the games are easy to find', async ({ page }) => {
   await page.goto('/subjects/life-skills/');
-  const card = page.locator('.game-card');
+  const card = page.locator('.game-card').filter({ hasText: 'Make It Squeak!' });
   // Every part of the card has a row of its own.
   const rows = await card.locator('> *').evaluateAll((parts) => parts.map((each) => each.getBoundingClientRect()).map(({ top, bottom }) => [top, bottom]));
   for (const [i, [top]] of rows.entries()) if (i) expect(top).toBeGreaterThanOrEqual(rows[i - 1][1]);

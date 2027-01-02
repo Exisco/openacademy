@@ -37,7 +37,7 @@ const page = say({
   ceb: { all: 'Tanang dula', keeps: 'Walay gitipigan mahitungod sa bata, ug walay puntos.', print: 'I-print ang mga lakang', about: 'Mahitungod niining dulaa', ai: 'Paggamit sa AI', teaches: 'Ang gitudlo niini', sound: 'Tingog', mistake: 'Isulti ang sayop', account: 'Sa GitHub kini buhaton, gamit ang libre nga account.' },
 });
 const files = import.meta.glob<string>('../../games/sounds/*.mp3', { eager: true, query: '?url', import: 'default' });
-const heard = facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : [play.sound]));
+const heard = facts.steps.flatMap(({ play }) => ('rubbing' in play ? [play.sound, play.rubbing] : 'passing' in play ? [play.sound, play.passing] : [play.sound]));
 const used = new Set<string>([...always, ...heard]);
 const recordedBy = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(new Set(heard.map((name) => makers[name])));
 const delivery = deliveryOf(facts);
@@ -45,21 +45,18 @@ const voice = voiceOf(facts);
 const recordingOf = (line: string) => voiceFile(voice, facts, line);
 const fileOf = (name: string) => files[`../../games/sounds/${name}.mp3`];
 const sounds = { ...Object.fromEntries([...used].map((name) => [name, fileOf(name)])), music: fileOf(`music-${delivery}`) };
-/** Every drawing that the steps point to. */
-const drawingsUsed = [
-  ...[...facts.steps, facts.finish].flatMap(({ place, things }) => [place, ...things.flatMap(({ art, becomes }) => (becomes ? [art, becomes] : [art]))]),
-  ...facts.steps.flatMap(({ play }) => (play.kind === 'rub' ? [play.with] : [])),
-];
+/** The tools are in the page itself, because their hands reach far over their edge. Every other drawing is a file, fetched when its step comes. */
+const tools = facts.steps.flatMap(({ play }) => (play.kind === 'rub' ? [play.with] : []));
 const named = nameCredits(facts, await getContributors());
 const address = to(gameUrl(id));
 const steps = facts.steps.length + 1;
 const layers = [['voice', 'voice', 'Voice'], ['sounds', 'speaker', 'Sounds'], ['music', 'music', 'Music']] as const;
 ---
 <Base title={`${facts.title} ${facts.skill}`} description={facts.about} facts={[pathFacts([[site.name, to('/')], [page.all, to('/games/')], [facts.title, address]])]} look="middle">
-  <Fragment set:html={sheet(drawingsUsed)} />
+  <Fragment set:html={sheet(tools)} />
   <article class="game container-narrow py-8 md:py-12" data-game={id} data-background={facts.background} data-cheers="d-star" data-sounds={JSON.stringify(sounds)}>
     <div class="game-home">
-      <div class="game-view"><GameCover finish={facts.finish} fills /></div>
+      <div class="game-view"><GameCover finish={facts.finish} first /></div>
       <a class="game-back no-print" href={to('/games/')}><Icon name="arrow-left" />{page.all}</a>
       <div class="game-welcome">
         <hgroup lang="en"><h1>{facts.title}</h1><p class="game-skill">{facts.skill}</p></hgroup>

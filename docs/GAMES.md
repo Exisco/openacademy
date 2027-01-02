@@ -28,16 +28,17 @@ A game is a skill that a child practises on the screen beside a grown-up, and th
 
 ## What a game's file holds
 
-`src/content/games/washing-the-dishes.yaml` is a good one to copy. `src/games/format.ts` has the rules. A game holds:
+`src/content/games/washing-the-dishes.yaml` is a good one to copy, and `riding-a-jeepney.yaml` has the newer kinds of steps. `src/games/format.ts` has the rules. A game holds:
 
 - `title` and `skill`: a playful name that makes a child of that age want to play, and the skill in plain words for the grown-up. Search first, because a name must not be one that another children's game has. The page's address says the skill.
 - `ages`: the youngest and the oldest, from 5 to 12. The voice and the music follow from the youngest age.
 - `background`: what is behind the game, drawn in `src/games/backgrounds/` and named in `src/styles/games.css`.
 - `before`: for the grown-up, why it matters, how to invite the child, and what to do beside them.
-- `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of three:
-  - `pick`: tap the right things, in `order`. Every thing but the first in `order` needs a `reply` that helps the child look again. The first can't have one, because nobody would hear it.
+- `steps`: what to do (`say`), what the child hears after it (`done`), why it matters (`why`), and one `tip` for the grown-up. `play` is one of four:
+  - `pick`: tap the right things, in `order`. Every thing but the first in `order` needs a `reply` that helps the child look again. The first can't have one, because nobody would hear it. A thing in `order` can have a drawing that it `becomes`. With `moves`, one more thing goes to the `hand` of each one that is tapped, as a fare does.
   - `carry`: bring `things` to a place. It `becomes` another drawing when all of them are there.
   - `rub`: rub all over a thing with a tool, until what it `becomes` shows.
+  - `watch`: `views` go by behind a window, and the child taps it at the last one. That one stays, so nobody can be too late. A tap before that gets the window's `reply`.
 - `finish`: the last picture. The game isn't the end, so `mission` hands over the real task as an invitation for today, with a small challenge in it. `tip` helps the grown-up to start it right away.
 - `after`: the same real task again on the page, words of praise, a question to talk about, and how to keep it safe.
 

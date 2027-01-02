@@ -1,0 +1,127 @@
+# A game for a child and a grown-up. docs/GAMES.md says what each part means.
+title: Bayad Po, Para Po!
+skill: Riding a jeepney
+background: road
+minutes: 5
+ages: [7, 10]
+about: Ride a jeepney with Lola. Pass the fare, watch for your stop, and call “Para po!”
+learn:
+  - Say “Bayad po” and pass the fare from hand to hand.
+  - Watch for a landmark and call “Para po!” before the stop.
+  - Know how to sit safely until the jeepney has stopped.
+before:
+  why: Polite words and passing the fare help everybody on a shared ride. A child who knows what to do feels at ease, and watches the way with you.
+  invite: “Next time we ride, I'd love you to pass the fare and call our stop. Shall we practise together first?”
+  beside: Sit beside your child and let them do the tapping. Say “Bayad po” and “Para po” aloud together, as loud as you would in a real jeepney.
+steps:
+  - place: street
+    say: Lola says our jeepney goes to the plaza. Tap the one with that sign.
+    done: Plaza! This one is ours.
+    why: The sign says where a jeepney goes. Your grown-up always chooses which one you ride.
+    tip: On the street, read the signs together. Which places do they name?
+    things:
+      - { id: market, name: Jeepney with the sign Market, art: jeep-market, at: [67, 270], reply: "This one goes to the market. Look for the sign that says Plaza." }
+      - { id: plaza, name: Jeepney with the sign Plaza, art: jeep-plaza, at: [200, 270] }
+      - { id: pier, name: Jeepney with the sign Pier, art: jeep-pier, at: [333, 270], reply: "This one goes to the pier, where the boats are. Look for the sign that says Plaza." }
+    play: { kind: pick, order: [plaza], sound: horn }
+  - place: street
+    say: It has stopped. Take Lola's hand, and go to the back step.
+    done: Up you go!
+    why: Wait until the jeepney stops. Then hold on with one hand as you climb in at the back.
+    tip: Hold your child's hand from the side of the road until you both sit.
+    things:
+      - { id: both, name: You and Lola, art: lola-and-child, at: [84, 294] }
+      - { id: jeepney, name: The back step of the jeepney, art: jeep-rear, becomes: jeep-rear-full, at: [276, 276] }
+    play: { kind: carry, things: [both], to: jeepney, sound: soft }
+  - place: riders
+    say: Where is a safe seat for you? Tap it.
+    done: Right beside Lola!
+    why: Sit inside, beside your grown-up. There you stay steady when the jeepney turns or stops.
+    tip: Children of 12 and below don't sit in front. Choose a seat away from the way out.
+    things:
+      - { id: front, name: The seat in front, art: spot, at: [93, 222], reply: "The front seat is not for children. Look for a seat inside, beside Lola." }
+      - { id: inside, name: The seat beside Lola, art: spot, becomes: child-seated, at: [318, 256] }
+      - { id: step, name: The step at the back, art: spot, at: [371, 286], reply: "You could fall from the step. Look for a seat inside, beside Lola." }
+    play: { kind: pick, order: [inside], sound: soft }
+  - place: lap
+    say: Lola needs sixteen pesos. Tap three coins, the largest first.
+    done: Ten, five and one make sixteen!
+    why: With the right coins ready, the driver can watch the road.
+    tip: Real fares differ, and they change. Count the coins before you get in.
+    things:
+      - { id: five, name: Five pesos, art: coin-five, at: [66, 234], reply: "Five pesos helps, but it comes second. Start with the ten." }
+      - { id: twenty, name: Twenty pesos, art: coin-twenty, at: [158, 262], reply: "Twenty pesos is more than sixteen. Look for smaller coins." }
+      - { id: one, name: One peso, art: coin-one, at: [246, 226], reply: "One peso comes last. Look for a larger coin first." }
+      - { id: ten, name: Ten pesos, art: coin-ten, at: [334, 254] }
+    play: { kind: pick, order: [ten, five, one], sound: coins }
+  - place: jeepney
+    say: "Say it aloud: Bayad po! Then tap each rider, from Lola to the driver, to pass the fare."
+    done: The driver has it. Salamat po!
+    why: Bayad po means, here is my payment. Everybody helps, so that the driver can keep driving.
+    tip: Say “Bayad po” together before you tap. “Po” makes it polite.
+    things:
+      - { id: driver, name: The driver, art: driver, at: [34, 290], hand: [26, 216], reply: "The driver is too far to reach. Tap the rider who is closest to the coins." }
+      - { id: man, name: The man in the blue shirt, art: kuya, at: [150, 268], hand: [150, 216], reply: "He is too far to reach. Tap the rider who is closest to the coins." }
+      - { id: woman, name: The woman in the green blouse, art: ate, at: [207, 268], hand: [207, 216], reply: "She is too far to reach. Tap the rider who is closest to the coins." }
+      - { id: lola, name: Lola, art: lola, at: [263, 268], hand: [263, 216] }
+      - { id: you, name: You, art: child, at: [318, 256], reply: "That is you! Pass the fare to the next rider, closer to the driver." }
+      - { id: fare, name: The fare, art: fare, at: [318, 216] }
+    play: { kind: pick, order: [lola, woman, man, driver], moves: fare, sound: coins }
+  - place: hands
+    say: "A rider says: Bayad po. Pass her coins to the next hand."
+    done: Salamat po! You helped.
+    why: Salamat po means thank you. Passing the fare is a small help that everybody can give.
+    tip: On a real ride, let your child pass the coins on. Stay close, in case one falls.
+    things:
+      - { id: coins, name: Her coins, art: coins-to-pass, at: [290, 184] }
+      - { id: hand, name: The next hand, art: open-hand, becomes: open-hand-coins, at: [98, 234] }
+    play: { kind: carry, things: [coins], to: hand, sound: coins }
+  - place: window
+    say: Rain made our window misty. Wipe it from the inside.
+    done: Now we can see. Hello, carabao!
+    why: Hands and heads always stay inside. Other cars pass very close.
+    tip: Ask your child to watch the way with you. What do you always pass?
+    things:
+      - { id: window, name: Misty window, art: window-misty, becomes: window-clear, at: [200, 230] }
+    play: { kind: rub, thing: window, with: cloth-hand, throws: drop, shape: box, sound: soft, rubbing: wipe }
+  - place: window
+    say: Our stop is at the church. Tap the window when the church comes.
+    done: "There it is! Say it aloud: Para po!"
+    why: Para po means, please stop. Say it loud and clear, a little before your stop.
+    tip: Say “Para po!” together, so loud that a driver would hear you.
+    things:
+      - { id: window, name: The window, art: view-field, at: [200, 230], reply: "Not yet. Look for the church with the tall bell tower." }
+    play: { kind: watch, window: window, views: [{ art: view-market, name: The market }, { art: view-school, name: The school }, { art: view-church, name: The church }], sound: soft, passing: engine }
+  - place: jeepney
+    say: The jeepney is still slowing down. Who waits safely? Tap the one.
+    done: Yes! She sits and holds on.
+    why: Stay in your seat until the jeepney has stopped. Then get off slowly, hand in hand with Lola.
+    tip: Get off first, and then help your child down, on the side away from the cars.
+    things:
+      - { id: reaching, name: A boy who puts his arm out of the window, art: child-arm-out, at: [176, 256], reply: "His arm goes out of the window, and that is not safe. Look for somebody who sits and holds on." }
+      - { id: holding, name: A girl who sits and holds on, art: child-holding, at: [262, 256] }
+      - { id: standing, name: A girl who stands at the way out, art: child-standing, at: [336, 272], reply: "She stands up too soon, and she could fall. Look for somebody who sits and holds on." }
+    play: { kind: pick, order: [holding], sound: soft }
+finish:
+  place: plaza
+  things:
+    - { id: jeepney, name: The jeepney, art: jeep-side, at: [164, 260] }
+    - { id: both, name: You and Lola at the plaza, art: lola-and-child-wave, at: [294, 294] }
+  say: We are at the plaza! What a good ride.
+  mission: "Your mission today: make a jeepney from chairs at home. Who will say Bayad po?"
+  tip: Line up a few chairs right now. Sit behind your child, and pass some coins.
+after:
+  task: Today, make a jeepney from chairs and pass the fare. On your next real ride, let your child pass the fare, look for the landmark and call “Para po!”
+  praise:
+    - “You said it so clearly that the driver heard you.”
+    - “Thank you for passing the fare. You helped everybody.”
+  talk: What do we always pass just before our stop?
+  safety:
+    - Ride together, always. You choose the jeepney and the stop.
+    - Hold your child's hand when you get on and off, and only when the jeepney has stopped.
+    - Sit inside, never on the step. Children of 12 and below don't sit in front.
+    - Hands and heads stay inside the window.
+author: mulat
+aiUse: drafted
+review:
+  status: pending

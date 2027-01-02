@@ -12,3 +12,7 @@
 # Only a day, because a missing file gets this too, and a recording comes back when its voice is turned on again.
 /voice/games/*
   Cache-Control: public, max-age=86400
+
+# As long as the recordings, for the same reason. A picture that changes gets a new name.
+/game-pictures/*
+  Cache-Control: public, max-age=86400

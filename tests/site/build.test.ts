@@ -11,7 +11,8 @@ it.each(pages)('%s is light and loads nothing from other sites', (page) => {
   const html = readFileSync(join('dist', page), 'utf8');
   // The addresses of the page in each language are links, not something the browser loads. A phone gets the big icon only to put the site on its home screen.
   // A video loads only its picture until someone plays it.
-  const loaded = [...html.matchAll(/<(?:script|link(?! rel="(?:alternate|canonical|apple-touch-icon)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
+  // A game's pictures wait until their step is near, like its recordings.
+  const loaded = [...html.replace(/<img[^>]*\ssrc="\/game-pictures\/[^>]*\sloading="lazy"[^>]*>/g, '').matchAll(/<(?:script|link(?! rel="(?:alternate|canonical|apple-touch-icon)")|img|iframe|video)[^>]*?\s(?:(?<!<video[^>]*)src|href|poster)="([^"]+)"/g)].map((m) => m[1]);
   for (const [video] of html.matchAll(/<video[^>]*>/g)) expect(video).toContain('preload="none"');
   for (const address of loaded) expect(address).toMatch(/^\/(?!\/)/);
 

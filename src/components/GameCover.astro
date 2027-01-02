@@ -1,12 +1,8 @@
 ---
-/** The picture of a game: its last step. The page around it holds the drawings. */
-import { drawings, drawn } from '../games/drawings-7-to-10';
+/** The picture of a game: its last step. */
 import type { GameFile } from '../games/format';
-interface Props { finish: GameFile['finish']; /** Lets the picture fill its box, and cuts off what is too much. */ fills?: boolean }
-const { finish: { place, things }, fills } = Astro.props;
-const picture = things.map(({ art, at: [x, y] }) => {
-  const { w, h } = drawings[art];
-  return `<g transform="translate(${x - w / 2} ${y - h})">${drawn(art)}</g>`;
-}).join('');
+import { coverOf } from '../games/pictures';
+interface Props { finish: GameFile['finish']; /** Fetched at once, because it is the first thing on the page. */ first?: boolean }
+const { finish, first } = Astro.props;
 ---
-<svg viewBox="0 0 400 300" aria-hidden="true" preserveAspectRatio={fills ? 'xMidYMax slice' : undefined} set:html={drawn(place) + picture} />
+<img src={coverOf(finish)} alt="" width="400" height="300" loading={first ? undefined : 'lazy'} />

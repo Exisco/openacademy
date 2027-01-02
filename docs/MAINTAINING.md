@@ -396,7 +396,7 @@ Every English line of a [Kindergarten lesson](../README.md#kindergarten) has a r
 1. Run `pip install kokoro-onnx soundfile`.
 2. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from [its release page](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into one folder.
 3. Run `npm run kindergarten-voice -- <folder>`. It records only new lines, about one every two seconds, and deletes recordings that no lesson uses. `npm run kindergarten-voice -- --check` only says what is missing.
-4. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again.
+4. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, or under `sounds_like` there in the voice's own sound letters, delete its recording and run it again.
 
 ## Record the voice of a game
 
@@ -406,7 +406,7 @@ The voice is Kokoro, the free one that reads the Kindergarten lessons.
 
 1. Get the voice, with steps 1 and 2 [above](#record-the-kindergarten-voice).
 2. Run `npm run game-voice -- <folder>`. It records only new lines, and deletes this voice's recordings that no game uses. `npm run game-voice -- --check` only says what each voice is missing, and which recordings no game uses.
-3. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, delete its recording and run it again. Once a recording is on the site, change the line's words instead, because browsers keep a recording for a day.
+3. Listen to the new ones. If a name sounds wrong, spell it as it sounds under `said_as` in `scripts/kindergarten-voice.py`, or under `sounds_like` there in the voice's own sound letters, delete its recording and run it again. Once a recording is on the site, change the line's words instead, because browsers keep a recording for a day.
 
 ### Turn on the ElevenLabs voice
 

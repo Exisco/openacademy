@@ -1,5 +1,5 @@
 /**
- * The three things a child can do in a step: pick, carry and rub. Each one also works with single taps and with the keyboard.
+ * The things a child can do in a step: pick, carry, rub and watch. Each one also works with single taps and with the keyboard.
  * They find their parts by data attributes, which src/components/GameStep.astro writes.
  */
 import { Coverage, judgePick } from './rules.ts';
@@ -12,10 +12,12 @@ export interface Report {
   other(id: string): void;
   /** Where the tool is, as shares of the scene. */
   rubbing(x: number, y: number): void;
+  /** Something goes by, for as long as this is called again and again. */
+  passing(): void;
   done(): void;
 }
-/** Starts a step's action once, and gives back what puts it as it was. */
-export type Action = (step: HTMLElement, report: Report) => () => void;
+/** Starts a step's action once, and gives back what puts it as it was: `playing` when the step opens, and not when the game closes. */
+export type Action = (step: HTMLElement, report: Report) => (playing: boolean) => void;
 
 const things = (step: HTMLElement, kind: string) => [...step.querySelectorAll<HTMLButtonElement>(`[data-${kind}]`)];
 
@@ -25,6 +27,9 @@ const afterClick = (forget: () => void) => window.setTimeout(forget, 100);
 const pick: Action = (step, report) => {
   const order = step.dataset.order!.split(' ');
   const buttons = things(step, 'choice');
+  /** What goes to the hand of each one that is picked. */
+  const mover = step.querySelector<HTMLElement>('[data-mover]');
+  const starts = mover?.style.cssText;
   let found = 0;
   for (const button of buttons) {
     button.addEventListener('click', () => {
@@ -34,12 +39,14 @@ const pick: Action = (step, report) => {
       found++;
       button.dataset.found = order.length > 1 ? String(found) : '✓';
       button.setAttribute('aria-pressed', 'true');
+      if (mover) [mover.style.left, mover.style.top] = button.dataset.hand!.split(' ');
       report.right();
       if (found === order.length) report.done();
     });
   }
   return () => {
     found = 0;
+    if (mover) mover.style.cssText = starts!;
     for (const button of buttons) {
       delete button.dataset.found;
       button.setAttribute('aria-pressed', 'false');
@@ -211,4 +218,52 @@ const rub: Action = (step, report) => {
   };
 };
 
-export const actions: Record<string, Action> = { pick, carry, rub };
+/** How long one view takes to give way to the next, in tenths of a second. */
+const perView = 45;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** Watch what goes by, and tap when the last view is there. It stays, so there is no hurry. */
+const watch: Action = (step, report) => {
+  const [pane] = things(step, 'watch');
+  const strip = pane.querySelector<HTMLElement>('[data-strip]')!;
+  const seen = step.querySelector<HTMLElement>('[data-seen]')!;
+  const names: string[] = JSON.parse(pane.dataset.names!);
+  const end = names.length * perView;
+  let gone = 0;
+  let going = 0;
+  let done = false;
+  const show = () => {
+    const far = gone / perView;
+    // Without motion, one view simply takes the place of another.
+    strip.style.translate = `${(still.matches ? Math.round(far) : far) * 100}%`;
+    const name = names[Math.round(far) - 1] ?? '';
+    if (seen.textContent !== name) seen.textContent = name;
+    step.toggleAttribute('data-there', far > names.length - 0.5);
+  };
+  pane.addEventListener('click', () => {
+    if (done) return;
+    if (!step.hasAttribute('data-there')) return report.other(pane.dataset.watch!);
+    done = true;
+    clearInterval(going);
+    gone = end;
+    show();
+    report.right();
+    report.done();
+  });
+  return (playing) => {
+    clearInterval(going);
+    gone = 0;
+    done = false;
+    show();
+    if (!playing) return;
+    going = window.setInterval(() => {
+      if (document.hidden) return;
+      gone++;
+      show();
+      report.passing();
+      if (gone === end) clearInterval(going);
+    }, 100);
+  };
+};
+
+export const actions: Record<string, Action> = { pick, carry, rub, watch };

@@ -24,15 +24,19 @@ const thing = z.object({
   at: z.tuple([z.number().min(0).max(400), z.number().min(0).max(300)]),
   /** What a child hears after picking it too early, or by mistake. */
   reply: text.optional(),
+  /** The hand of someone who passes things on, where the thing that `moves` goes. */
+  hand: z.tuple([z.number().min(0).max(400), z.number().min(0).max(300)]).optional(),
 }).strict();
 
 const play = z.discriminatedUnion('kind', [
-  /** Tap the right things, in this order. */
-  z.object({ kind: z.literal('pick'), order: ids, sound }).strict(),
+  /** Tap the right things, in this order. What `moves` goes to the hand of each one. */
+  z.object({ kind: z.literal('pick'), order: ids, moves: id.optional(), sound }).strict(),
   /** Bring things to a place. */
   z.object({ kind: z.literal('carry'), things: ids, to: id, sound }).strict(),
   /** Rub all over a thing, until what is under it shows. Small bubbles or drops fly off. */
   z.object({ kind: z.literal('rub'), thing: id, with: art, shape: z.enum(['round', 'box']), sound, rubbing: sound, throws: z.enum(['bubble', 'drop']) }).strict(),
+  /** Watch `views` go by behind a window, and tap it at the last one. The window's own drawing is what it shows first. The last view stays until the tap, so nobody can be too late. */
+  z.object({ kind: z.literal('watch'), window: id, views: z.array(z.object({ art, /** Said by screen readers as it comes by. */ name: text }).strict()).min(1), sound, passing: sound }).strict(),
 ]);
 
 const step = z.object({ place, say: text, done: text, why: text, tip: text, things: z.array(thing).min(1), play }).strict().superRefine(({ things, play }, context) => {
@@ -42,13 +46,30 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
   if (play.kind === 'pick') {
     play.order.forEach(find);
     // The first one is only ever tapped at the right time.
+    const { moves, order } = play;
+    if (moves) {
+      find(moves);
+      if (order.includes(moves)) problem(`"${moves}" can't be picked, because it moves to what is picked`);
+      for (const t of things) if (order.includes(t.id) && !t.hand) problem(`Say where the hand of "${t.id}" is, for "${moves}" to go to`);
+    }
     for (const t of things) {
+      if (t.id === moves) {
+        if (t.reply || t.becomes) problem(`"${t.id}" can't have a reply or become anything, because nobody can tap it`);
+        continue;
+      }
       if (play.order[0] !== t.id && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
       if (play.order[0] === t.id && t.reply) problem(`"${t.id}" can't have a reply, because it comes first and is never tapped too early`);
     }
-    for (const t of things) if (t.becomes) problem(`"${t.id}" can't become anything, because picking changes no drawing`);
+    for (const t of things) if (t.becomes && !order.includes(t.id)) problem(`"${t.id}" can't become anything, because it isn't in the order`);
+  } else if (play.kind === 'watch') {
+    for (const t of things) {
+      if (t.becomes) problem(`"${t.id}" can't become anything, because the views change by themselves`);
+      if (t.id === play.window && !t.reply) problem(`"${t.id}" needs a reply, for a child who taps it too early`);
+      if (t.id !== play.window && t.reply) problem(`"${t.id}" can't have a reply, because only the window can be tapped`);
+    }
+    find(play.window);
   } else {
-    for (const t of things) if (t.reply) problem(`"${t.id}" can't have a reply, because only a step with "pick" says it`);
+    for (const t of things) if (t.reply) problem(`"${t.id}" can't have a reply, because nobody can tap it by mistake`);
     const target = play.kind === 'carry' ? play.to : play.thing;
     if (play.kind === 'carry') {
       play.things.forEach(find);
@@ -59,6 +80,7 @@ const step = z.object({ place, say: text, done: text, why: text, tip: text, thin
     const found = find(target);
     if (found && !found.becomes) problem(`Say what "${target}" becomes`);
   }
+  if (play.kind !== 'pick' || !play.moves) for (const t of things) if (t.hand) problem(`"${t.id}" needs no hand, because nothing moves to it`);
 });
 
 export const gameSchema = z.object({
@@ -67,7 +89,7 @@ export const gameSchema = z.object({
   /** What it really teaches, in the grown-up's words. It stands beside the title everywhere, and in search results. */
   skill: text,
   /** What is behind the game, in src/styles/games.css. It suits the game's age group and what the game is about. */
-  background: z.enum(['suds']),
+  background: z.enum(['suds', 'road']),
   minutes: z.number().int().min(2).max(15),
   ages: z.tuple([age, age]).refine(([from, to]) => from < to, 'Write the youngest age first, and then the oldest'),
   /** One sentence, for its card and for search engines. */

@@ -420,18 +420,18 @@ Each game is made for one age group and has one look. There is no switch between
 | Ages | Pictures | Words and voice |
 | --- | --- | --- |
 | 5 to 7 | Big, round shapes in bright colours, very few things, large places to tap | Almost no text. Very short, warm sentences, said slowly |
-| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`) | One short, friendly line at a time, said a little slower than the voice's own pace |
+| 7 to 10 | True proportions and real details, in a full kitchen or street (`src/games/drawings-7-to-10.ts`, with a file beside it for the jeepney) | One short, friendly line at a time, said a little slower than the voice's own pace |
 | 10 to 12 | Closer to real life, with diagrams that explain. Nothing babyish | Plain and matter-of-fact words, with more of the why, said at the voice's own pace |
 
 - **On the page:** one screen without scrolling, like an app on an iPad: the kitchen fills one side, and the title, a big Play and three buttons stand beside it, or below it when the screen is upright. The buttons open white sheets over the page: what to know before, the real task, and who made the game. The site's header and footer stay away, and **All games** leads back. Without a script and on paper, the same page is one column with every step as a card.
 - **While playing** (`src/styles/games.css`): one step at a time over the whole window. There is no Back or Next: when a step is done and its words are said, the next one comes. Without the voice, it waits long enough to read them. Every step can be done with single taps, so nobody is stuck. On wide screens the words stand beside the picture. Only the end has buttons, on a green ledge.
-- **Background:** never a plain colour. Each game has its own, about what the game is about: soap suds and dishes on turquoise here. The page of all games has toys on sunny yellow. Its drawings are pale or flat, so the picture in front stays the richest thing, and all words stand on a white card.
+- **Background:** never a plain colour. Each game has its own, about what the game is about: soap suds and dishes on turquoise for the dishes, and a sunset town with drifting clouds for the jeepney. The page of all games has toys on sunny yellow. Its drawings are pale or flat, so the picture in front stays the richest thing, and all words stand on a white card.
 - **Movement** follows the child: bubbles and drops fly off where they rub, and a few stars mark a finished step. Bubbles drift slowly behind it all. People who ask for less motion get none of it.
 - **The end is an invitation:** the last screen gives a small mission for today on pencil yellow, and its button opens the real task. No points, badges or streaks.
 - **A different answer** gets its own kind words, and never red, a cross or a buzzer.
 - **Sound:** voice, sounds and music each have a switch. Nothing plays before the first tap, and the music goes quiet under the voice. Every spoken word is also on the screen.
 - **Mulat** doesn't appear in games, because he never speaks to children.
-- **Drawings** are gradients and shapes in SVG, without filters, which are slow on cheap phones. Each is on a page once, and `<use>` shows it wherever it is needed.
+- **Drawings** are gradients and shapes in SVG, without filters, which are slow on cheap phones. `src/games/pictures.ts` makes each one a file of its own, which a phone fetches when its step is near. Only the tools that rub are in the page itself.
 
 ## Do's and Don'ts
 

@@ -27,7 +27,7 @@ This is a list to choose from, not a promise to build.
 | [Brush, Brush, Bungisngis!](#brush-brush-bungisngis) | Brushing your teeth | K to 1 (5 to 7) | Brush, spit | `g1-gmrc-t1-07` | Idea | Jan 2027 |
 | [Puff and Phew, Palaka!](#puff-and-phew-palaka) | Calming down with slow breaths | K to 1 (5 to 7) | Notice, breathe slowly | `g5-gmrc-t2-09` | Idea | Jan 2027 |
 | [Banda Kaldero](#banda-kaldero) | Keeping a steady beat | 2 to 4 (7 to 10) | Tap a beat, repeat, make a pattern | `g1-math-t3-01` | Idea | Jan 2027 |
-| [Bayad Po, Para Po!](#bayad-po-para-po) | Riding a jeepney with an adult | 2 to 4 (7 to 10) | Choose a seat, pass the fare, watch for the stop | `k-t2-01` | Idea | Jan 2027 |
+| [Bayad Po, Para Po!](#bayad-po-para-po) | Riding a jeepney | 2 to 4 (7 to 10) | Choose a seat, pass the fare, watch for the stop | `k-t2-01` | [Live](https://mulat.ph/games/riding-a-jeepney/) | Jan 2027 |
 | [Two Ways Out](#two-ways-out) | Planning a fire escape at home | 5 to 6 (10 to 12) | Draw a map, trace two routes, test them | `g5-gmrc-t3-03` | Idea | Jan 2027 |
 
 The competency is the closest match in `src/curriculum/competencies/`. Its grade is where DepEd teaches it, which can differ from the game's age group.
