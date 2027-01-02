@@ -344,9 +344,9 @@ const commands = {
     const ids = { ...inMain, ...readIds(JSON.stringify(Object.fromEntries(onBranch.filter(planned)))) };
     // The branch may still name a lesson that main has renamed or removed since. Ids that main has under another name are safe.
     const inPages = plannedLessons.map(lessonFile).filter((path) => existsSync(path)).flatMap((path) => Object.keys(names).map((kind) => videoOf(read(path), kind)));
-    const safe = new Set([...Object.values(inMain).flatMap((videos) => Object.values(videos)), ...inPages]);
+    const safe = new Set([...Object.values(inMain).flatMap((videos) => Object.values(videos).flat()), ...inPages]);
     const gone = onBranch.filter((entry) => !planned(entry))
-      .map(([id, videos]) => [id, Object.values(videos).filter((video) => !safe.has(video))])
+      .map(([id, videos]) => [id, Object.values(videos).flat().filter((video) => !safe.has(video))])
       .filter(([, lost]) => lost.length).map(([id, lost]) => `${id} (${lost.join(', ')})`);
     const wantedFor = (id) => (dates.has(id) ? ['youtube', 'short'] : ['youtube']);
     if (gone.length) {
@@ -356,7 +356,7 @@ const commands = {
       console.log(found);
     }
     const uploads = access ? await channelUploads(access) : [];
-    const known = access ? await findVideos(lessons.flatMap(({ id }) => Object.values(ids[id] ?? {})), access) : new Map();
+    const known = access ? await findVideos(lessons.flatMap(({ id }) => Object.values(ids[id] ?? {}).flat()), access) : new Map();
     const problems = [], uploaded = [];
     let full = false;
     for (const { id } of lessons) {
@@ -366,8 +366,8 @@ const commands = {
       const wanted = wantedFor(id);
       // YouTube says what is done, so running this again never makes a second copy.
       const there = new Map(wanted.flatMap((kind) => {
-        const newer = kind === 'youtube' ? known.get(ids[id]?.newer) : undefined;
-        const video = newestVideo(uploads, details[kind].snippet.title, newer ?? known.get(ids[id]?.[kind]));
+        const newer = kind === 'youtube' ? ids[id]?.newer ?? [] : [];
+        const video = newestVideo(uploads, details[kind].snippet.title, [...newer, ids[id]?.[kind]].map((one) => known.get(one)).find(Boolean));
         return video ? [[kind, video]] : [];
       }));
       const missing = wanted.filter((kind) => !there.has(kind));
@@ -406,30 +406,37 @@ const commands = {
         else throw error;
       } finally {
         rmSync(work, { recursive: true, force: true });
-        // A private video doesn't play on the lesson's page. Until it does, only the one that we wrote down for this lesson may
-        // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
-        // While none plays, the one that we wrote down stays there, because it may go public first. The newer one is written down beside it.
+        // A private video doesn't play on the lesson's page. Until it does, only the ones that we wrote down for this lesson, and newer ones,
+        // may take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
-        const newest = there.get('youtube'), written = known.get(ids[id]?.youtube), newer = known.get(ids[id]?.newer);
-        // With a third upload, the one written down as newer may play already, or be missing from YouTube's list and hide one that does.
-        // Only one that the list has above the older one written down may take the page then, because any other may be an old one.
-        const listed = (one) => uploads.some((upload) => upload.id === one?.id);
-        const third = !listed(newest) && listed(written) ? newestVideo(uploads, details.youtube.snippet.title, written) : undefined;
-        const video = [newest, newer, third, written].find(plays);
-        // Nothing shows that `newest` is newer than such a third one, so it may not replace it later.
-        const tookThird = video && ![newest, newer, written].some((one) => one?.id === video.id);
-        if (video) {
-          if (video.id !== newest.id && !tookThird) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
-          there.set('youtube', video);
-          writeFileSync(lesson.path, addVideo(lesson.text, video.id));
-        } else if (newest) {
-          there.set('youtube', written ?? newer ?? newest);
-          console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${newest.id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
+        const place = (one) => uploads.findIndex((upload) => upload.id === one.id);
+        // YouTube's list is newest first. If it leaves one of the two out, nothing shows which is newer.
+        const above = (one, other) => place(one) >= 0 && place(one) < place(other);
+        const newest = there.get('youtube');
+        if (newest) {
+          const written = known.get(ids[id]?.youtube), noted = (ids[id]?.newer ?? []).flatMap((one) => known.get(one) ?? []);
+          const ours = written ? [written, ...noted] : noted;
+          const found = uploads.filter((one) => one.title === details.youtube.snippet.title && !ours.some((other) => other.id === one.id) && ours.some((other) => above(one, other)));
+          const first = found.filter((one) => noted.every((other) => above(one, other)));
+          const newer = [...first, ...noted, ...found.filter((one) => !first.includes(one))];
+          const old = ours.length ? written : newest;
+          const video = newer.filter(plays).reduce((best, one) => (best && !above(one, best) ? best : one), undefined) ?? [old].find(plays);
+          const others = video ? newer.filter((one) => one !== video && !above(video, one)) : newer;
+          const kept = video && video !== old ? [video, ...others] : others;
+          // The one under `youtube` must be older than all those beside it, because each of them may replace it later. So while nothing shows
+          // whether another is newer than the one on the page, the old id stays there, also if that video is deleted.
+          const base = [video, old, ...kept].find((one) => one && (one === old || kept.every((other) => other === one || above(other, one))));
+          if (video) {
+            const links = others.map((one) => `https://youtu.be/${one.id}`).join(' and ');
+            if (others.length === 1 && base === video) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer ${links} is still private. Once that one is public, put it on the page by hand.`);
+            else if (others.length) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, but ${links} may be newer. Look in YouTube Studio which one is the newest. Once that one is public, put it on the page by hand.`);
+            writeFileSync(lesson.path, addVideo(lesson.text, video.id));
+          } else console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${(newer[0] ?? old).id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
+          there.set('youtube', base ?? { id: ids[id].youtube });
+          const beside = kept.filter((one) => one !== base).map((one) => one.id);
+          ids[id] = { ...ids[id], newer: beside.length ? beside : undefined };
         }
-        // The one already written down as newer stays, because it may play before a third one, which YouTube's list shows again.
-        const kept = there.get('youtube')?.id;
-        if (newest && newest.id !== kept && !tookThird) there.set('newer', newer && newer.id !== kept ? newer : newest);
-        if (there.size) ids[id] = { ...ids[id], newer: undefined, ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
+        if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
         // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.
         if (access) writeFileSync(idsFile, `${JSON.stringify(Object.fromEntries(lessons.flatMap((plan) => (ids[plan.id] ? [[plan.id, ids[plan.id]]] : []))), null, 2)}\n`);
       }

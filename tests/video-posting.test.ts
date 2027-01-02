@@ -15,6 +15,9 @@ it('has ids that can be used in scripts/video-ids.json', () => {
   readIds(readFileSync('scripts/video-ids.json', 'utf8'));
   expect(() => readIds('{"talas-snack": {"youtube": "https://youtu.be/x"}}')).toThrow('wrong line');
   expect(() => readIds('{"talas-snack": {"video": "the-video-1"}}')).toThrow('wrong line');
+  expect(() => readIds('{"talas-snack": {"newer": ["the-video-1", "x"]}}')).toThrow('wrong line');
+  // Earlier runs wrote only one newer video, without a list.
+  expect(readIds('{"talas-snack": {"newer": "the-video-3"}}')).toEqual({ 'talas-snack': { newer: ['the-video-3'] } });
 });
 it('refuses a wrong date, a wrong day, a date twice and an unknown lesson', () => {
   const read = (dates: object) => () => readDates(JSON.stringify(dates));
@@ -131,7 +134,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     // A newer video that is still private doesn't keep the one that plays off the page.
     const upload = (videoId: string, privacyStatus: string) => ({ snippet: { title: describeVideo('talas-snack', 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId } }, status: { privacyStatus } });
     expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the newer https:\/\/youtu\.be\/the-video-3 is still private/m) });
-    const both = { 'talas-snack': { youtube: 'the-video-1', newer: 'the-video-3' } };
+    const both = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-3'] } };
     expect(page()).toBe('the-video-1');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
     // While both are private, the one written down stays, because it may go public first. The newer one is written down too.
@@ -148,17 +151,37 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     // A third upload that is private doesn't hide the newer one that plays.
     expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'public' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'public')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-3');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: 'the-video-4' } });
-    // While all three are private, the newer one stays written down, also once the older one is deleted.
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: ['the-video-4'] } });
+    // While all three are private, all stay written down, also once the older one is deleted.
     expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBeUndefined();
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
+    const three = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-4', 'the-video-3'] } };
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
     expect(post(both, undefined, { 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'private')])).toMatchObject({ status: 0, stderr: '' });
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: 'the-video-4' } });
-    // And one that plays takes the page while YouTube's list leaves out the newer one, which is still private and may not take it back.
-    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'unlisted'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
-    expect(page()).toBe('the-video-4');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-4' } });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: ['the-video-4'] } });
+    // Then the third one is found by its id, also if the older one is deleted. Nothing shows that it is newer than the other, so a warning names that one.
+    for (const older of [{ 'the-video-1': 'private' }, {}] as Record<string, string>[]) {
+      expect(post(three, undefined, { ...older, 'the-video-3': 'private', 'the-video-4': 'public' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page gets https:\/\/youtu\.be\/the-video-4, but https:\/\/youtu\.be\/the-video-3 may be newer/m) });
+      expect(page()).toBe('the-video-4');
+      expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
+    }
+    // If the older one plays first, the warning names both newer ones.
+    expect(post(three, undefined, { 'the-video-1': 'public', 'the-video-3': 'private', 'the-video-4': 'private' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringContaining('https://youtu.be/the-video-4 and https://youtu.be/the-video-3 may be newer') });
+    expect(page()).toBe('the-video-1');
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
+    // One that plays takes the page while YouTube's list leaves out the other newer one. That one may be its replacement, so a warning names it.
+    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-2', 'unlisted'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page gets https:\/\/youtu\.be\/the-video-2, but https:\/\/youtu\.be\/the-video-3 may be newer/m) });
+    expect(page()).toBe('the-video-2');
+    const unsure = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-2', 'the-video-3'] } };
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(unsure);
+    // It doesn't take the page by itself once it plays, unless the list shows that it is newer.
+    const playing = { 'the-video-1': 'private', 'the-video-2': 'unlisted', 'the-video-3': 'public' };
+    expect(post(unsure, undefined, playing)).toMatchObject({ status: 0, stderr: '', stdout: expect.stringContaining('https://youtu.be/the-video-3 may be newer') });
+    expect(page()).toBe('the-video-2');
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(unsure);
+    expect(post(unsure, undefined, playing, undefined, [upload('the-video-3', 'public'), upload('the-video-2', 'unlisted')])).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
+    expect(page()).toBe('the-video-3');
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
     // Without the older one, nothing shows that an upload in the list isn't a replaced one.
     expect(post(both, undefined, { 'the-video-3': 'private' }, undefined, [upload('the-video-0', 'unlisted')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBeUndefined();
