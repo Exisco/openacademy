@@ -128,10 +128,10 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     for (const privacy of ['private', 'unlisted']) {
       const { status, stdout } = post(written, undefined, privacy, undefined, [], { 'talas-snack': '2099-01-02' }, 'the-short-1');
       expect(status).toBe(0);
-      expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringContaining(`the-short-1, is ${privacy} and won't go public by itself`)]);
+      expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringMatching(new RegExp(`the-short-1, is ${privacy} and won't go public by itself.*Now, delete a scheduled Reel of an older Short.*On its day, make this Short public.*post its Reel by hand only if the Page has none of this Short, not even a scheduled one`))]);
     }
     // After its date, a video that is still private needs a person.
-    expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.*taken back because of a mistake, leave it so.* make it public/m) });
+    expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.*has a mistake, keep it private without a date, and follow "To replace a video".*right and scheduled, leave it so.* make it public/m) });
     // The id may still wait on the branch, and has to stay in the file there.
     expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-1');
