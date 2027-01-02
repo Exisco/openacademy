@@ -299,9 +299,12 @@ export async function channelUploads(token: string, get: Fetch = fetch): Promise
   return items.map(({ snippet, status }) => ({ title: snippet.title, id: snippet.resourceId.videoId, privacy: status.privacyStatus }));
 }
 
-/** Those videos by title. The newest wins if two have the same title. */
-export const channelVideos = async (token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> =>
-  new Map((await channelUploads(token, get)).reverse().map(({ title, id, privacy }) => [title, { id, privacy }]));
+/**
+ * The newest video with this title. `written` is the one that an earlier run wrote down. `uploads` is newest first, so a replacement comes before it.
+ * If YouTube's list leaves `written` out, nothing shows which is newer, and `written` stays.
+ */
+export const newestVideo = (uploads: (OnChannel & { title: string })[], title: string, written?: OnChannel): OnChannel | undefined =>
+  written && !uploads.some(({ id }) => id === written.id) ? written : uploads.find((one) => one.id === written?.id || one.title === title);
 
 /**
  * The public video of each lesson, for its grade's playlist. `lessons` gives the title of each lesson's video, and the video that its page names.

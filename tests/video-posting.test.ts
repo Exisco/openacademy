@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { madeName, postTimes, readDates, readIds, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { channelId, channelVideos, describeVideo, findVideos, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { addVideo, channelId, channelUploads, describeVideo, findVideos, LimitReached, newestVideo, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -61,9 +61,14 @@ it('makes a lesson again by hand only when GitHub keeps no finished files for it
 it('finds what the channel has,the newest of two with the same title', async () => {
   const item = (title: string, videoId: string, privacyStatus: string) => ({ snippet: { title, resourceId: { videoId } }, status: { privacyStatus } });
   let asked = '';
-  const found = await channelVideos('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);
+  const found = await channelUploads('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);
   expect(asked).toContain(`playlistId=UU${channelId.slice(2)}`);
-  expect(found.get('A')).toEqual({ id: 'new', privacy: 'private' });
+  expect(newestVideo(found, 'A')).toMatchObject({ id: 'new', privacy: 'private' });
+  // Also when an earlier run wrote down the one that it replaces, but not when the list leaves the written one out.
+  expect(newestVideo(found, 'A', { id: 'old', privacy: 'unlisted' })).toMatchObject({ id: 'new', privacy: 'private' });
+  expect(newestVideo(found, 'A', { id: 'left-out', privacy: 'unlisted' })).toEqual({ id: 'left-out', privacy: 'unlisted' });
+  expect(newestVideo(found, 'Renamed', { id: 'b', privacy: 'public' })).toMatchObject({ id: 'b' });
+  expect(newestVideo(found, 'C')).toBeUndefined();
 });
 it('asks for more than 50 videos by id, and leaves out those that are gone', async () => {
   const ids = Array.from({ length: 51 }, (_, i) => `video-${i}`), sizes: number[] = [];
@@ -85,8 +90,9 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
     put('scripts/video-dates.json', '{}');
     // `privacy` is what YouTube says of the video by id. Its list of the channel's videos is empty.
-    const post = (main: object, branch: object | undefined, privacy?: string) => {
-      put(lesson, readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, ''));
+    const post = (main: object, branch: object | undefined, privacy?: string, named?: string) => {
+      const text = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
+      put(lesson, named ? addVideo(text, named) : text);
       put(ids, JSON.stringify(main));
       put('bin/gh', `#!/bin/sh\ncase "$*" in\n*artifacts*) echo '{"artifacts":[]}';;\n*) ${branch ? `echo '${JSON.stringify(branch)}'` : 'echo "gh: Not Found (HTTP 404)" >&2; exit 1'};;\nesac\n`);
       // Stands in for scripts/facebook.mjs, which the script runs on its own.
@@ -111,7 +117,13 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-1');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // Main may have renamed a lesson that the branch still names.
+    expect(post({}, { ...written, 'no-such-lesson': { youtube: 'the-video-2' } }, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     expect(post(written, undefined)).toMatchObject({ status: 1, stderr: expect.stringContaining('no finished files') });
+    // Once the last page names its video, no id stays behind.
+    expect(post(written, undefined, 'unlisted', 'the-video-1')).toMatchObject({ status: 0, stdout: expect.stringContaining('No video is waiting.') });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({});
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

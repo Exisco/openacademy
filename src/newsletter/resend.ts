@@ -157,13 +157,14 @@ export function resend(key: string) {
   /** How many seconds until a second try, for Resend to recover. What the daily run does before the emails go out is tried twice, because a mistake there changes who gets them. */
   const pauseBetween = 5;
   const twice = <T>(get: () => Promise<T>) => get().catch(() => wait(pauseBetween).then(get));
-  /** Does this for each parent, and then once more for those where it failed. Trouble with one doesn't stop the others. Returns how many failed both times, and logs each reason once. */
-  const eachTwice = async (ids: string[], work: (id: string) => Promise<void>) => {
+  /** Does this for each parent until `isDone`, and then once more for those where it failed. Trouble with one doesn't stop the others. Returns how many failed both times, and logs each reason once. */
+  const eachTwice = async (ids: string[], work: (id: string) => Promise<void>, isDone = () => false) => {
     const reasons = new Set<string>();
     for (let turn = 1; turn <= 2; turn++) {
       if (turn === 2 && ids.length) await wait(pauseBetween);
       const failed: string[] = [];
       for (const id of ids) {
+        if (isDone()) return 0;
         await wait(0.25);
         try {
           await work(id);
@@ -191,18 +192,18 @@ export function resend(key: string) {
     /** https://resend.com/docs/api-reference/contacts/list-contacts */
     parents: (segment: string) => all<Contact>(`contacts?segment_id=${segment}`),
     /**
-     * Which of these topics a parent on this list gets. Resend seems to refuse a broadcast that nobody would get.
+     * Calls `found` once for each of these topics that a parent on this list gets, as soon as it sees one. Resend seems to refuse a broadcast that nobody would get.
      * Looks at the contacts themselves, in case Resend lists everyone, and stops once each topic has somebody.
      */
-    async chosenBy(segment: string, topics: string[]) {
-      const chosen = new Set<string>();
-      for (const { id, unsubscribed } of await this.parents(segment)) {
-        if (topics.every((topic) => chosen.has(topic))) break;
-        if (unsubscribed) continue;
-        if ((await listsOf(id)).includes(segment)) for (const topic of await topicsOf(id)) if (topics.includes(topic)) chosen.add(topic);
-        await wait(0.25);
-      }
-      return chosen;
+    async eachChosen(segment: string, topics: string[], found: (topic: string) => Promise<void>) {
+      const left = new Set(topics);
+      const ids = (await twice(() => this.parents(segment))).filter(({ unsubscribed }) => !unsubscribed).map(({ id }) => id);
+      const failed = await eachTwice(ids, async (id) => {
+        if (!(await listsOf(id)).includes(segment)) return;
+        for (const topic of await topicsOf(id)) if (left.delete(topic)) await found(topic);
+      }, () => !left.size);
+      // Someone we couldn't ask about may get these, so they count as chosen too.
+      if (failed) for (const topic of left) await found(topic);
     },
     /** Makes what is missing, and leaves the rest alone. What a pause needs comes last, so that a grade gets its topic even if there is no room for another segment. */
     async setUp() {

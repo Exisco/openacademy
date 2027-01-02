@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { siteAddress } from '../src/config/address.ts';
 import { getPlannedLesson, plannedLessons } from '../src/curriculum/catalogue.ts';
 import { parseParts } from '../src/lessons/format.ts';
-import { accessToken, addToPlaylist, addVideo, channelUploads, channelVideos, checkChannel, describeVideo, findVideo, findVideos, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
+import { accessToken, addToPlaylist, addVideo, channelUploads, checkChannel, describeVideo, findVideo, findVideos, finishSignIn, hasVideo, kindOf, lessonFile, LimitReached, newestVideo, philippineTime, publicVideos, publishLater, publishTime, readClient, reschedule, scope, setPrivacy, setThumbnail, signInUrl, Stop, Unclear, uploadScope, uploadVideo, videoId, videoOf } from '../src/lessons/video-upload.ts';
 import { checkVoice, fullScene, problemsOf, videoQueue } from '../src/lessons/video-full.ts';
 import { idsFile, madeName, readDates, readIds, stepFor, waitingVideos } from '../src/lessons/video-posting.ts';
 import { shortScene, soundTimes } from '../src/lessons/video-short.ts';
@@ -156,7 +156,8 @@ function findMade(name) {
 /** The ids that the last run wrote down and that no pull request has brought into main yet. */
 function idsOnBranch() {
   const asked = spawnSync('gh', ['api', `repos/${process.env.GITHUB_REPOSITORY}/contents/${idsFile}?ref=videos/links`, '-H', 'Accept: application/vnd.github.raw'], { encoding: 'utf8' });
-  if (asked.status === 0) return readIds(asked.stdout);
+  // The branch may still name a lesson that main has renamed or removed since.
+  if (asked.status === 0) return readIds(JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(asked.stdout)).filter(([id]) => plannedLessons.some((plan) => plan.id === id)))));
   if (asked.stderr?.includes('HTTP 404')) return {};
   // Without them, a second copy of a video could go up.
   throw new Stop(`GitHub refused: ${asked.stderr || asked.error}`);
@@ -333,10 +334,13 @@ const commands = {
       if (page.status !== 0) throw new Stop(`Facebook's sign-in doesn't work: ${page.stderr}`);
       console.log(page.stdout.trim());
     }
-    if (!lessons.length) return console.log('No video is waiting.');
+    if (!lessons.length) {
+      if (access) writeFileSync(idsFile, '{}\n');
+      return console.log('No video is waiting.');
+    }
     // YouTube's list of a channel's videos leaves some out at times, so those we wrote down are asked for by id.
     const ids = { ...readIds(read(idsFile)), ...(access ? idsOnBranch() : {}) };
-    const listed = access ? await channelVideos(access) : new Map();
+    const uploads = access ? await channelUploads(access) : [];
     const known = access ? await findVideos(lessons.flatMap(({ id }) => Object.values(ids[id] ?? {})), access) : new Map();
     const problems = [], uploaded = [];
     let full = false;
@@ -347,7 +351,7 @@ const commands = {
       const wanted = dates.has(id) ? ['youtube', 'short'] : ['youtube'];
       // YouTube says what is done, so running this again never makes a second copy.
       const there = new Map(wanted.flatMap((kind) => {
-        const video = known.get(ids[id]?.[kind]) ?? listed.get(details[kind].snippet.title);
+        const video = newestVideo(uploads, details[kind].snippet.title, known.get(ids[id]?.[kind]));
         return video ? [[kind, video]] : [];
       }));
       const missing = wanted.filter((kind) => !there.has(kind));

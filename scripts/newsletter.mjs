@@ -85,40 +85,50 @@ async function send(service) {
   if (!lessonEmailsOpen) return notOpen();
   const now = Date.now();
   if (!isTimeToSend(now)) return console.log('The next emails go out on Saturday.');
-  const { segment, topics, topicOf } = await service.places();
+  const { segment, topicOf } = await service.places();
+  if ((await service.parents(segment)).every(({ unsubscribed }) => unsubscribed)) return console.log('Nobody has subscribed yet.');
   const week = lastWeek(now);
   const lastTry = isLastTry(now);
   const done = new Set((await service.all('broadcasts')).filter(({ status }) => status !== 'draft').map(({ name }) => name));
   const { emails, late } = await makeEmails(week, postalAddress);
-  for (const id of late) {
-    if (done.has(broadcastName(id, week.name))) continue;
-    // Sent on Saturday, the email would never name the lesson that is late. Sunday's run is the last one for this week, so it leaves that lesson out.
-    console.error(`${id}: a new lesson isn't on the live site yet. ${lastTry ? 'It is left out.' : 'Not sent: Sunday\'s run tries again.'}`);
+  // One grade's trouble shouldn't keep the others waiting. Tomorrow's run tries it again.
+  const report = (grade, error) => {
+    console.error(`${grade.name}: ${error.message}${error.reason ? `: ${error.reason}` : ''}`);
     process.exitCode = 1;
-  }
-  const waiting = emails.filter(({ grade }) => !done.has(broadcastName(grade.id, week.name))).map(({ grade }) => grade.name);
-  const chosen = await service.chosenBy(segment, topics.filter((topic) => waiting.includes(topic.name)).map((topic) => topic.id));
-  for (const { grade, count, email } of emails) {
-    const name = broadcastName(grade.id, week.name);
-    if (done.has(name)) {
+  };
+  /** The grades with something new that isn't sent yet, by topic. One whose new lessons are all late has no email. */
+  const waiting = new Map();
+  for (const grade of grades) {
+    const made = emails.find((each) => each.grade === grade);
+    if (!made && !late.has(grade.id)) continue;
+    if (done.has(broadcastName(grade.id, week.name))) {
       console.log(`${grade.name}: already sent.`);
       continue;
     }
-    if (late.has(grade.id) && !lastTry) continue;
     try {
-      const topic = topicOf(grade.name);
-      if (!chosen.has(topic)) {
-        console.log(`${grade.name}: not sent, because no parent has chosen it.`);
-        continue;
-      }
-      await service.ask('POST', 'broadcasts', { name, segment_id: segment, topic_id: topic, from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
-      console.log(`${grade.name}: sent, with ${count} new lessons.`);
+      waiting.set(topicOf(grade.name), { grade, ...made });
     } catch (error) {
-      // One grade's trouble shouldn't keep the others waiting. Tomorrow's run tries it again.
-      console.error(`${grade.name}: ${error.message}${error.reason ? `: ${error.reason}` : ''}`);
-      process.exitCode = 1;
+      report(grade, error);
     }
   }
+  await service.eachChosen(segment, [...waiting.keys()], async (topic) => {
+    const { grade, count, email } = waiting.get(topic);
+    waiting.delete(topic);
+    if (late.has(grade.id)) {
+      // Sent on Saturday, the email would never name the lesson that is late. Sunday's run is the last one for this week, so it leaves that lesson out.
+      console.error(`${grade.id}: a new lesson isn't on the live site yet. ${lastTry ? 'It is left out.' : 'Not sent: Sunday\'s run tries again.'}`);
+      process.exitCode = 1;
+      if (!lastTry) return;
+    }
+    if (!email) return;
+    try {
+      await service.ask('POST', 'broadcasts', { name: broadcastName(grade.id, week.name), segment_id: segment, topic_id: topic, from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
+      console.log(`${grade.name}: sent, with ${count} new lessons.`);
+    } catch (error) {
+      report(grade, error);
+    }
+  });
+  for (const { grade } of waiting.values()) console.log(`${grade.name}: not sent, because no parent has chosen it.`);
 }
 
 async function preview(folder = 'dist-emails') {
