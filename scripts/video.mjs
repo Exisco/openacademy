@@ -340,13 +340,19 @@ const commands = {
     // YouTube's list of a channel's videos leaves some out at times, so those we wrote down are asked for by id.
     const onBranch = Object.entries(access ? idsOnBranch() : {});
     const planned = ([id]) => plannedLessons.some((plan) => plan.id === id);
-    const ids = { ...readIds(read(idsFile)), ...readIds(JSON.stringify(Object.fromEntries(onBranch.filter(planned)))) };
-    // The branch may still name a lesson that main has renamed or removed since.
-    const gone = onBranch.filter((entry) => !planned(entry)).map(([id, videos]) => `${id} (${Object.values(videos).join(', ')})`);
+    const inMain = readIds(read(idsFile));
+    const ids = { ...inMain, ...readIds(JSON.stringify(Object.fromEntries(onBranch.filter(planned)))) };
+    // The branch may still name a lesson that main has renamed or removed since. Ids that main has under another name are safe.
+    const inPages = plannedLessons.map(lessonFile).filter((path) => existsSync(path)).flatMap((path) => Object.keys(names).map((kind) => videoOf(read(path), kind)));
+    const safe = new Set([...Object.values(inMain).flatMap((videos) => Object.values(videos)), ...inPages]);
+    const gone = onBranch.filter((entry) => !planned(entry))
+      .map(([id, videos]) => [id, Object.values(videos).filter((video) => !safe.has(video))])
+      .filter(([, lost]) => lost.length).map(([id, lost]) => `${id} (${lost.join(', ')})`);
+    const wantedFor = (id) => (dates.has(id) ? ['youtube', 'short'] : ['youtube']);
     if (gone.length) {
       const found = `The branch videos/links has videos of lessons that main doesn't know: ${gone.join(', ')}.`;
       // One without an id may be the renamed lesson. Nothing is written before this, so the branch keeps the ids.
-      if (lessons.some(({ id }) => !ids[id])) throw new Stop(`${found} Nothing was uploaded, because a second copy could go up. In a pull request, merge origin/videos/links, and in ${idsFile} give each of these lessons its new id, or take it out if the lesson is gone. Once that is merged, delete the branch videos/links and run this again.`);
+      if (lessons.some(({ id }) => wantedFor(id).some((kind) => !ids[id]?.[kind]))) throw new Stop(`${found} Nothing was uploaded, because a second copy could go up. In a pull request, merge origin/videos/links, and in ${idsFile} give each of these lessons its new id, or take it out if the lesson is gone. Once that is merged, delete the branch videos/links and run this again.`);
       console.log(found);
     }
     const uploads = access ? await channelUploads(access) : [];
@@ -357,7 +363,7 @@ const commands = {
       const step = stepFor(dates.get(id));
       const lesson = readLesson(id);
       const details = { youtube: lesson.details('youtube'), short: lesson.details('short') };
-      const wanted = dates.has(id) ? ['youtube', 'short'] : ['youtube'];
+      const wanted = wantedFor(id);
       // YouTube says what is done, so running this again never makes a second copy.
       const there = new Map(wanted.flatMap((kind) => {
         const video = newestVideo(uploads, details[kind].snippet.title, known.get(ids[id]?.[kind]));
@@ -399,11 +405,13 @@ const commands = {
         else throw error;
       } finally {
         rmSync(work, { recursive: true, force: true });
-        // A private video doesn't play on the lesson's page, so the newest one that does goes there.
+        // A private video doesn't play on the lesson's page. Until it does, only the one that we wrote down for this lesson may
+        // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
-        const written = known.get(ids[id]?.youtube);
-        const video = [there.get('youtube'), newestVideo(uploads.filter(plays), details.youtube.snippet.title, plays(written) ? written : undefined)].find(plays);
+        const newest = there.get('youtube');
+        const video = [newest, known.get(ids[id]?.youtube)].find(plays);
         if (video) {
+          if (video.id !== newest.id) console.log(`${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
           there.set('youtube', video);
           writeFileSync(lesson.path, addVideo(lesson.text, video.id));
         }
