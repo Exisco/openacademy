@@ -200,11 +200,20 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, unclear: 2 });
     expect(Object.keys(people)).toHaveLength(3);
   });
-  it('knows whether there are parents, even if Resend lists everyone', async () => {
-    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Other'] } }, true);
-    expect(await resend('key').hasParents('segments-Parents')).toBe(false);
-    people['ben@example.com'] = { unsubscribed: false, topics: ['topics-Grade 1'], segments: ['segments-Parents'] };
-    expect(await resend('key').hasParents('segments-Parents')).toBe(true);
+  it('knows which grades parents have chosen, even if Resend lists everyone', async () => {
+    const { people } = fakeResend({
+      'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1'], segments: ['segments-Other'] },
+      'cai@example.com': { unsubscribed: true, topics: ['topics-Grade 3'], segments: ['segments-Parents'] },
+    }, true);
+    skipWaits();
+    const wanted = ['topics-Grade 1', 'topics-Grade 2', 'topics-Grade 3'];
+    expect(await resend('key').chosenBy('segments-Parents', wanted)).toEqual(new Set());
+    people['ben@example.com'] = { unsubscribed: false, topics: ['topics-Grade 1', 'topics-Other'], segments: ['segments-Parents'] };
+    expect(await resend('key').chosenBy('segments-Parents', wanted)).toEqual(new Set(['topics-Grade 1']));
+  });
+  it('keeps why Resend refused something, without any address', async () => {
+    vi.stubGlobal('fetch', async () => new Response('{"message":"No contacts for ana@example.com here"}', { status: 422 }));
+    await expect(resend('key').ask('POST', 'broadcasts', {})).rejects.toMatchObject({ message: 'Resend answered 422 to POST broadcasts', reason: '{"message":"No contacts for (address) here"}' });
   });
   it('forgets a parent who stopped all emails, also on another list or in an old segment', async () => {
     const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: ['segments-Parents', 'segments-Other'] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Grade 1'], segments: ['segments-Old parents'] } });
