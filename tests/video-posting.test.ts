@@ -89,8 +89,8 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
   try {
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
     put('scripts/video-dates.json', '{}');
-    // `privacy` is what YouTube says of the video by id. Its list of the channel's videos is empty.
-    const post = (main: object, branch: object | undefined, privacy?: string, named?: string) => {
+    // `privacy` is what YouTube says of the video by id. `uploads` is its list of the channel's videos.
+    const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = []) => {
       const text = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
       put(lesson, named ? addVideo(text, named) : text);
       put(ids, JSON.stringify(main));
@@ -104,7 +104,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
           if (url.includes('/videos?')) return json({ items: ${privacy ? `[{ id: 'the-video-1', status: { privacyStatus: '${privacy}' } }]` : '[]'} });
           if (method) throw new Error('Nothing may go up.');
-          return json({ items: [] });
+          return json({ items: ${JSON.stringify(uploads)} });
         };`);
       return spawnSync(process.execPath, ['--import', at('youtube.mjs'), resolve('scripts/video.mjs'), 'post'], { cwd: folder, encoding: 'utf8', env: { ...process.env, PATH: `${at('bin')}:${process.env.PATH}`, YOUTUBE_SIGN_IN: '{"client":{"id":"x","secret":"x"},"token":"x"}' } });
     };
@@ -119,6 +119,14 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     // Main may have renamed a lesson that the branch still names.
     expect(post({}, { ...written, 'no-such-lesson': { youtube: 'the-video-2' } }, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // A lesson without an id may be the renamed one, so nothing goes up and the branch stays as it is.
+    expect(post({}, { 'no-such-lesson': { youtube: 'the-video-2' } })).toMatchObject({ status: 1, stderr: expect.stringContaining('no-such-lesson (the-video-2)') });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({});
+    // A newer video that is still private doesn't keep the one that plays off the page.
+    const upload = (videoId: string, privacyStatus: string) => ({ snippet: { title: describeVideo('talas-snack', 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId } }, status: { privacyStatus } });
+    expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBe('the-video-1');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     expect(post(written, undefined)).toMatchObject({ status: 1, stderr: expect.stringContaining('no finished files') });
     // Once the last page names its video, no id stays behind.
