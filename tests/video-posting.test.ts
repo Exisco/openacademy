@@ -88,8 +88,9 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
   const put = (path: string, text: string) => { mkdirSync(dirname(at(path)), { recursive: true }); writeFileSync(at(path), text); };
   try {
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
-    // `privacy` is what YouTube says of the video by id. `uploads` is its list of the channel's videos.
-    const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = [], dates = {}) => {
+    // `privacy` is what YouTube says of the-video-1, or of each video, by id. `uploads` is its list of the channel's videos.
+    const post = (main: object, branch: object | undefined, privacy?: string | Record<string, string>, named?: string, uploads: object[] = [], dates = {}) => {
+      const byId = typeof privacy === 'string' ? { 'the-video-1': privacy } : privacy ?? {};
       put('scripts/video-dates.json', JSON.stringify(dates));
       const text = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
       put(lesson, named ? addVideo(text, named) : text);
@@ -102,7 +103,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
         globalThis.fetch = async (url, { method } = {}) => {
           if (url.includes('/token')) return json({ access_token: 'x' });
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-          if (url.includes('/videos?')) return json({ items: ${privacy ? `[{ id: 'the-video-1', status: { privacyStatus: '${privacy}' } }]` : '[]'} });
+          if (url.includes('/videos?')) return json({ items: Object.entries(${JSON.stringify(byId)}).filter(([id]) => url.includes(id)).map(([id, privacyStatus]) => ({ id, status: { privacyStatus } })) });
           if (method) throw new Error('Nothing may go up.');
           return json({ items: ${JSON.stringify(uploads)} });
         };`);
@@ -130,14 +131,24 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     // A newer video that is still private doesn't keep the one that plays off the page.
     const upload = (videoId: string, privacyStatus: string) => ({ snippet: { title: describeVideo('talas-snack', 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId } }, status: { privacyStatus } });
     expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the newer https:\/\/youtu\.be\/the-video-3 is still private/m) });
+    const both = { 'talas-snack': { youtube: 'the-video-1', newer: 'the-video-3' } };
     expect(page()).toBe('the-video-1');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
-    // While both are private, the one written down stays, because it may go public first.
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
+    // While both are private, the one written down stays, because it may go public first. The newer one is written down too.
     expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBeUndefined();
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
-    // Once the newer one plays, it takes the page and is written down.
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
+    // Then the newer one takes the page once it plays, whichever of them YouTube's list leaves out.
     const replaced = { 'talas-snack': { youtube: 'the-video-3' } };
+    for (const uploads of [[upload('the-video-3', 'public')], [upload('the-video-1', 'private')], []]) {
+      expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'public' }, undefined, uploads)).toMatchObject({ status: 0, stderr: '' });
+      expect(page()).toBe('the-video-3');
+      expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
+    }
+    // It is also known once the older one is deleted.
+    expect(post(both, undefined, { 'the-video-3': 'private' })).toMatchObject({ status: 0, stderr: '' });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
+    // Once the newer one plays, it takes the page and is written down.
     expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'public'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-3');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);

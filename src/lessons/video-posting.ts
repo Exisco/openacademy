@@ -27,15 +27,18 @@ export function readDates(json: string): Map<string, string> {
 }
 
 export const idsFile = 'scripts/video-ids.json';
-export type Ids = Record<string, { youtube?: string; short?: string }>;
+export type Ids = Record<string, { youtube?: string; newer?: string; short?: string }>;
 
-/** Reads scripts/video-ids.json: the videos on YouTube of lessons whose page doesn't name one yet. `npm run video -- post` writes it. */
+/**
+ * Reads scripts/video-ids.json: the videos on YouTube of lessons whose page doesn't name one yet. `npm run video -- post` writes it.
+ * `newer` is a private video that replaces the one under `youtube` once it plays.
+ */
 export function readIds(json: string): Ids {
   const ids: Ids = JSON.parse(json);
   for (const [lesson, videos] of Object.entries(ids)) {
     getPlannedLesson(lesson);
     for (const [kind, id] of Object.entries(videos))
-      if (!['youtube', 'short'].includes(kind) || !/^[\w-]{11}$/.test(id)) throw new Stop(`${idsFile} has a wrong line for ${lesson}: "${kind}": "${id}".`);
+      if (!['youtube', 'newer', 'short'].includes(kind) || !/^[\w-]{11}$/.test(id)) throw new Stop(`${idsFile} has a wrong line for ${lesson}: "${kind}": "${id}".`);
   }
   return ids;
 }
