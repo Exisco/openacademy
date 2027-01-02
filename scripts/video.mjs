@@ -407,7 +407,7 @@ const commands = {
         rmSync(work, { recursive: true, force: true });
         // A private video doesn't play on the lesson's page. Until it does, only the one that we wrote down for this lesson may
         // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
-        // While none plays, the newest is written down in place of an earlier one: a second upload with the lesson's title is there to replace the first.
+        // While none plays, the one that we wrote down stays there, because it may go public first.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
         const newest = there.get('youtube'), written = known.get(ids[id]?.youtube);
         const video = [newest, written].find(plays);
@@ -416,6 +416,7 @@ const commands = {
           there.set('youtube', video);
           writeFileSync(lesson.path, addVideo(lesson.text, video.id));
         } else if (newest) {
+          if (written) there.set('youtube', written);
           console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${newest.id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
         }
         if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };

@@ -132,12 +132,16 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the newer https:\/\/youtu\.be\/the-video-3 is still private/m) });
     expect(page()).toBe('the-video-1');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
-    // While both are private, the newer one is written down, so that no later run loses it.
-    const replaced = { 'talas-snack': { youtube: 'the-video-3' } };
+    // While both are private, the one written down stays, because it may go public first.
     expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBeUndefined();
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // Once the newer one plays, it takes the page and is written down.
+    const replaced = { 'talas-snack': { youtube: 'the-video-3' } };
+    expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'public'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBe('the-video-3');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // From then on the replaced one stays off the page, also once it plays.
+    // An older one that isn't written down stays off the page, also once it plays.
     expect(post(written, replaced, 'unlisted', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'unlisted')])).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBeUndefined();
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
