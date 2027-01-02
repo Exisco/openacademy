@@ -410,18 +410,25 @@ const commands = {
         // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
         // While none plays, the one that we wrote down stays there, because it may go public first. The newer one is written down beside it.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
-        const newest = there.get('youtube'), written = known.get(ids[id]?.youtube);
+        const newest = there.get('youtube'), written = known.get(ids[id]?.youtube), newer = known.get(ids[id]?.newer);
         // With a third upload, the one written down as newer may play already, or be missing from YouTube's list and hide one that does.
-        const video = [newest, known.get(ids[id]?.newer), newestVideo(uploads, details.youtube.snippet.title, written), written].find(plays);
+        // Only one that the list has above the older one written down may take the page then, because any other may be an old one.
+        const listed = (one) => uploads.some((upload) => upload.id === one?.id);
+        const third = !listed(newest) && listed(written) ? newestVideo(uploads, details.youtube.snippet.title, written) : undefined;
+        const video = [newest, newer, third, written].find(plays);
+        // Nothing shows that `newest` is newer than such a third one, so it may not replace it later.
+        const tookThird = video && ![newest, newer, written].some((one) => one?.id === video.id);
         if (video) {
-          if (video.id !== newest.id) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
+          if (video.id !== newest.id && !tookThird) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
           there.set('youtube', video);
           writeFileSync(lesson.path, addVideo(lesson.text, video.id));
         } else if (newest) {
-          if (written) there.set('youtube', written);
+          there.set('youtube', written ?? newer ?? newest);
           console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${newest.id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
         }
-        if (newest && newest.id !== there.get('youtube').id) there.set('newer', newest);
+        // The one already written down as newer stays, because it may play before a third one, which YouTube's list shows again.
+        const kept = there.get('youtube')?.id;
+        if (newest && newest.id !== kept && !tookThird) there.set('newer', newer && newer.id !== kept ? newer : newest);
         if (there.size) ids[id] = { ...ids[id], newer: undefined, ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
         // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.
         if (access) writeFileSync(idsFile, `${JSON.stringify(Object.fromEntries(lessons.flatMap((plan) => (ids[plan.id] ? [[plan.id, ids[plan.id]]] : []))), null, 2)}\n`);
