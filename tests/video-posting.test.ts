@@ -145,6 +145,12 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
       expect(page()).toBe('the-video-3');
       expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
     }
+    // A third upload that is private doesn't hide the newer one that plays.
+    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'public' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'public')])).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBe('the-video-3');
+    // And one that plays takes the page while YouTube's list leaves out the newer one, which is still private.
+    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'unlisted'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBe('the-video-4');
     // It is also known once the older one is deleted.
     expect(post(both, undefined, { 'the-video-3': 'private' })).toMatchObject({ status: 0, stderr: '' });
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);

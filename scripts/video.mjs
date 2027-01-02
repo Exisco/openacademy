@@ -411,7 +411,8 @@ const commands = {
         // While none plays, the one that we wrote down stays there, because it may go public first. The newer one is written down beside it.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
         const newest = there.get('youtube'), written = known.get(ids[id]?.youtube);
-        const video = [newest, written].find(plays);
+        // With a third upload, the one written down as newer may play already, or be missing from YouTube's list and hide one that does.
+        const video = [newest, known.get(ids[id]?.newer), newestVideo(uploads, details.youtube.snippet.title, written), written].find(plays);
         if (video) {
           if (video.id !== newest.id) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
           there.set('youtube', video);
