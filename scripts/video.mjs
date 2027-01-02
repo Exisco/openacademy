@@ -407,6 +407,7 @@ const commands = {
         rmSync(work, { recursive: true, force: true });
         // A private video doesn't play on the lesson's page. Until it does, only the one that we wrote down for this lesson may
         // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
+        // While none plays, the newest is written down in place of an earlier one: a second upload with the lesson's title is there to replace the first.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
         const newest = there.get('youtube'), written = known.get(ids[id]?.youtube);
         const video = [newest, written].find(plays);
