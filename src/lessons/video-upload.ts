@@ -242,7 +242,7 @@ export async function findVideos(ids: string[], token: string, get: Fetch = fetc
   for (let i = 0; i < ids.length; i += 50) {
     const answer = await get(`${videosAddress}?part=status&id=${ids.slice(i, i + 50).join(',')}`, { headers: jsonHeaders(token) });
     if (!answer.ok) throw await refusal(answer);
-    for (const { id, status } of (await answer.json()).items ?? []) found.set(id, { id, privacy: status.privacyStatus });
+    for (const { id, status } of (await answer.json()).items ?? []) found.set(id, { id, privacy: status.privacyStatus, publishAt: status.publishAt });
   }
   return found;
 }
@@ -290,7 +290,8 @@ async function listAll(address: string, token: string, get: Fetch) {
   return items;
 }
 
-export interface OnChannel { id: string; privacy: string }
+/** Only `findVideos` gives `publishAt`, for a scheduled video. */
+export interface OnChannel { id: string; privacy: string; publishAt?: string }
 
 /** Every video on our channel, newest first, private ones too. */
 export async function channelUploads(token: string, get: Fetch = fetch): Promise<(OnChannel & { title: string })[]> {

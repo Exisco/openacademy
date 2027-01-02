@@ -93,7 +93,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
   const put = (path: string, text: string) => { mkdirSync(dirname(at(path)), { recursive: true }); writeFileSync(at(path), text); };
   try {
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
-    // `privacy` is what YouTube says of the video by id. `uploads` is its list of the channel's videos.
+    // `privacy` is what YouTube says of each video by id: "scheduled" is private with a time. `uploads` is its list of the channel's videos.
     const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = [], dates = {}, short?: string) => {
       put('scripts/video-dates.json', JSON.stringify(dates));
       const bare = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
@@ -108,7 +108,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
         globalThis.fetch = async (url, { method } = {}) => {
           if (url.includes('/token')) return json({ access_token: 'x' });
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-          if (url.includes('/videos?')) return json({ items: ${privacy ? `new URL(url).searchParams.get('id').split(',').map((id) => ({ id, status: { privacyStatus: '${privacy}' } }))` : '[]'} });
+          if (url.includes('/videos?')) return json({ items: ${privacy ? `new URL(url).searchParams.get('id').split(',').map((id) => ({ id, status: ${JSON.stringify(privacy === 'scheduled' ? { privacyStatus: 'private', publishAt: '2099-01-02T09:00:00Z' } : { privacyStatus: privacy })} }))` : '[]'} });
           if (method) throw new Error('Nothing may go up.');
           return json({ items: ${JSON.stringify(uploads)} });
         };`);
@@ -121,8 +121,17 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(page()).toBeUndefined();
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     // A Short that only the lesson's own page names doesn't go up again. With a date, a private video just waits.
-    expect(post(written, undefined, 'private', undefined, [], { 'talas-snack': '2027-01-18' }, 'the-short-1')).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-1', short: 'the-short-1' } });
+    const both = { 'talas-snack': { youtube: 'the-video-1', short: 'the-short-1' } };
+    expect(post(written, undefined, 'scheduled', undefined, [], { 'talas-snack': '2099-01-02' }, 'the-short-1')).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
+    // Without a time, that Short never goes public by itself.
+    for (const privacy of ['private', 'unlisted']) {
+      const { status, stdout } = post(written, undefined, privacy, undefined, [], { 'talas-snack': '2099-01-02' }, 'the-short-1');
+      expect(status).toBe(0);
+      expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringContaining(`the-short-1, is ${privacy} and won't go public by itself`)]);
+    }
+    // After its date, a video that is still private needs a person.
+    expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.* make it public/m) });
     // The id may still wait on the branch, and has to stay in the file there.
     expect(post({}, written, 'unlisted')).toMatchObject({ status: 0, stderr: '' });
     expect(page()).toBe('the-video-1');

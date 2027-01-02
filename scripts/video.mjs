@@ -413,7 +413,11 @@ const commands = {
         const link = (one) => `https://youtu.be/${one.id}`;
         if (rivals.length) console.log(`::warning::${id}: its page gets no video, because ${rivals.map(link).join(' and ')} may be newer than ${link(video)}. If this stays so tomorrow, look in YouTube Studio which one is right, and put its "youtube" line in the lesson's file once it is public or unlisted.`);
         else if (['public', 'unlisted'].includes(video?.privacy)) writeFileSync(lesson.path, addVideo(lesson.text, video.id));
-        else if (video && !dates.has(id)) console.log(`::warning::${id}: its page has no video yet, because ${link(video)} is still private. Unless it is scheduled, make it unlisted in YouTube Studio.`);
+        // YouTube gets a day to make a video with a date public.
+        else if (video && (!dates.has(id) || stepFor(dates.get(id), new Date(Date.now() - 24 * 60 * 60_000)).when === 'passed')) console.log(`::warning::${id}: its page has no video yet, because ${link(video)} is still private. Unless it is scheduled, make it ${dates.has(id) ? 'public' : 'unlisted'} in YouTube Studio.`);
+        // A person uploaded the Short that the page names, so no run schedules it or posts its Reel.
+        const short = there.get('short');
+        if (short && short.id === videoOf(lesson.text, 'short') && short.privacy !== 'public' && !short.publishAt) console.log(`::warning::${id}: its Short, ${link(short)}, is ${short.privacy} and won't go public by itself. Make it public in YouTube Studio on its day, and post its Reel on Facebook by hand.`);
         if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
         // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.
         if (access) writeFileSync(idsFile, `${JSON.stringify(Object.fromEntries(lessons.flatMap((plan) => (ids[plan.id] ? [[plan.id, ids[plan.id]]] : []))), null, 2)}\n`);
