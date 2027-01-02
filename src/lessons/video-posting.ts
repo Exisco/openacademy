@@ -26,6 +26,20 @@ export function readDates(json: string): Map<string, string> {
   return dates;
 }
 
+export const idsFile = 'scripts/video-ids.json';
+export type Ids = Record<string, { youtube?: string; short?: string }>;
+
+/** Reads scripts/video-ids.json: the videos on YouTube of lessons whose page doesn't name one yet. `npm run video -- post` writes it. */
+export function readIds(json: string): Ids {
+  const ids: Ids = JSON.parse(json);
+  for (const [lesson, videos] of Object.entries(ids)) {
+    getPlannedLesson(lesson);
+    for (const [kind, id] of Object.entries(videos))
+      if (!['youtube', 'short'].includes(kind) || !/^[\w-]{11}$/.test(id)) throw new Stop(`${idsFile} has a wrong line for ${lesson}: "${kind}": "${id}".`);
+  }
+  return ids;
+}
+
 export type Step = { when: 'now' } | { when: 'at'; youtube: string; short: string } | { when: 'later' } | { when: 'passed' };
 
 /** What to do with a lesson's files now. Facebook takes a Reel 29 days ahead at most, so an earlier upload would leave the Reel out. */

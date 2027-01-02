@@ -1,4 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { dateIn, isPauseEnd, longestPause } from '../src/newsletter/pause';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { openWish, sealWish } from '../src/api/new-lessons';
@@ -200,11 +203,52 @@ describe('the list in Resend', () => {
     expect(await resend('key').forgetUnsubscribed()).toEqual({ deleted: 0, unclear: 2 });
     expect(Object.keys(people)).toHaveLength(3);
   });
-  it('knows whether there are parents, even if Resend lists everyone', async () => {
-    const { people } = fakeResend({ 'ana@example.com': { unsubscribed: false, topics: [], segments: ['segments-Other'] } }, true);
-    expect(await resend('key').hasParents('segments-Parents')).toBe(false);
-    people['ben@example.com'] = { unsubscribed: false, topics: ['topics-Grade 1'], segments: ['segments-Parents'] };
-    expect(await resend('key').hasParents('segments-Parents')).toBe(true);
+  /** Which of the first three grades have a parent, in the order in which they were found. */
+  const chosen = async () => {
+    const found: string[] = [];
+    await resend('key').eachChosen('segments-Parents', ['topics-Grade 1', 'topics-Grade 2', 'topics-Grade 3'], async (topic) => void found.push(topic));
+    return found;
+  };
+  it('knows which grades parents have chosen, even if Resend lists everyone', async () => {
+    const { people } = fakeResend({
+      'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 1'], segments: ['segments-Other'] },
+      'cai@example.com': { unsubscribed: true, topics: ['topics-Grade 3'], segments: ['segments-Parents'] },
+    }, true);
+    skipWaits();
+    expect(await chosen()).toEqual([]);
+    people['ben@example.com'] = { unsubscribed: false, topics: ['topics-Grade 1', 'topics-Other'], segments: ['segments-Parents'] };
+    expect(await chosen()).toEqual(['topics-Grade 1']);
+  });
+  it.each([
+    ['was deleted meanwhile', 404, Infinity, ['topics-Grade 1']],
+    ['could not be read once', 500, 1, ['topics-Grade 1', 'topics-Grade 2']],
+    // Ana may have chosen the other grades, so they count too.
+    ['cannot be read', 500, Infinity, ['topics-Grade 1', 'topics-Grade 2', 'topics-Grade 3']],
+  ])('finds the grades of the other parents when one %s', async (_, status, times, found) => {
+    const segments = ['segments-Parents'];
+    fakeResend({ 'ana@example.com': { unsubscribed: false, topics: ['topics-Grade 2'], segments }, 'ben@example.com': { unsubscribed: false, topics: ['topics-Grade 1'], segments } });
+    skipWaits();
+    const answer = fetch;
+    let failures = 0;
+    vi.stubGlobal('fetch', async (url: string, options: RequestInit) => (url.includes('/ana') && ++failures <= times ? new Response(null, { status }) : answer(url, options)));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const all = await chosen();
+    log.mockRestore();
+    expect(all).toEqual(found);
+  });
+  it('tells of a chosen grade before it looks at the next parent, and stops once it has them all', async () => {
+    const parent = (grade: string) => ({ unsubscribed: false, topics: [`topics-${grade}`], segments: ['segments-Parents'] });
+    const { calls } = fakeResend({ 'ana@example.com': parent('Grade 1'), 'ben@example.com': parent('Grade 2'), 'eva@example.com': parent('Grade 1') });
+    skipWaits();
+    const asked: number[] = [];
+    await resend('key').eachChosen('segments-Parents', ['topics-Grade 1', 'topics-Grade 2'], async () => void asked.push(calls.length));
+    // Two pages of the list, and two requests about each parent.
+    expect(asked).toEqual([4, 6]);
+    expect(calls).toHaveLength(6);
+  });
+  it('keeps why Resend refused something, without any address', async () => {
+    vi.stubGlobal('fetch', async () => new Response('{"message":"No contacts for ana@example.com here"}', { status: 422 }));
+    await expect(resend('key').ask('POST', 'broadcasts', {})).rejects.toMatchObject({ message: 'Resend answered 422 to POST broadcasts', reason: '{"message":"No contacts for (address) here"}' });
   });
   it('forgets a parent who stopped all emails, also on another list or in an old segment', async () => {
     const { people } = fakeResend({ 'ana@example.com': { unsubscribed: true, topics: [], segments: ['segments-Parents', 'segments-Other'] }, 'ben@example.com': { unsubscribed: true, topics: ['topics-Grade 1'], segments: ['segments-Old parents'] } });
@@ -816,6 +860,46 @@ it('takes a day from tomorrow to half a year ahead, by the date in the Philippin
 });
 
 it('keeps one name for each grade and week', () => expect(broadcastName('kinder', '2027-01-09')).toBe('kinder 2027-01-09'));
+
+it('fails over a late lesson only if a parent has chosen its grade, and still sends the others', { timeout: 30_000 }, () => {
+  const folder = mkdtempSync(join(tmpdir(), 'newsletter-'));
+  try {
+    // The week began without lessons. Since then it got one that is on the live site, and one that isn't.
+    writeFileSync(join(folder, 'git'), `#!/bin/sh
+case "$*" in
+rev-list*) echo "$4";;
+ls-tree*2027-01-02T*) ;;
+*) printf 'src/content/lessons/grade-1/mathematics/which-has-more.md\\nsrc/content/lessons/grade-4/english/late.md\\n';;
+esac
+`, { mode: 0o755 });
+    const daily = (chosen: string[] | undefined, isLive = true) => {
+      writeFileSync(join(folder, 'resend.mjs'), `Date.now = () => ${saturday + hour};
+        const list = (data) => Response.json({ data, has_more: false });
+        const ana = ${chosen ? "{ id: 'ana', unsubscribed: false, properties: { pause_link: { value: 'ana.x' } } }" : 'undefined'};
+        globalThis.fetch = async (url, { method } = {}) => {
+          const { pathname, searchParams } = new URL(url);
+          if (pathname === '/search.json') return ${isLive} ? Response.json([{ path: 'lessons/which-has-more/', title: 'Which has more?', language: 'en', about: '', subject: 'Mathematics', grade: 1 }]) : new Response(null, { status: 500 });
+          if (method === 'POST' && pathname === '/broadcasts') return Response.json({ id: 'x' });
+          if (method !== 'GET') throw new Error('Nothing else may change.');
+          if (pathname === '/segments') return list([{ id: 'parents', name: 'Parents' }, { id: 'paused', name: 'Paused parents' }]);
+          if (pathname === '/topics') return list(${JSON.stringify(grades.map(({ name }) => ({ id: name, name })))});
+          if (pathname === '/broadcasts') return list([]);
+          if (pathname === '/contacts') return list(ana && searchParams.get('segment_id') !== 'paused' ? [ana] : []);
+          if (pathname === '/contacts/ana') return Response.json(ana);
+          if (pathname === '/contacts/ana/segments') return list([{ id: 'parents' }]);
+          return list(${JSON.stringify((chosen ?? []).map((id) => ({ id, subscription: 'opt_in' })))});
+        };`);
+      return spawnSync(process.execPath, ['--import', join(folder, 'resend.mjs'), 'scripts/newsletter.mjs', 'daily'], { encoding: 'utf8', env: { ...process.env, PATH: `${folder}:${process.env.PATH}`, RESEND_API_KEY: 'key' } });
+    };
+    const first = daily(['Grade 1']);
+    expect(first).toMatchObject({ status: 0, stdout: expect.stringContaining('Grade 1: sent, with 1 new lessons.') });
+    expect(first.stdout).toContain('Grade 4: not sent, because no parent has chosen it.');
+    expect(daily(['Grade 4', 'Grade 1'])).toMatchObject({ status: 1, stdout: expect.stringContaining('Grade 1: sent'), stderr: expect.stringContaining("grade-4: a new lesson isn't on the live site yet. Not sent") });
+    expect(daily(undefined, false)).toMatchObject({ status: 0, stdout: expect.stringContaining('Nobody has subscribed yet.') });
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
 
 it('finds lessons where the script looks for them', () => {
   expect(readFileSync('scripts/newsletter.mjs', 'utf8')).toContain("'src/content/lessons', 'src/content/kindergarten'");

@@ -235,6 +235,18 @@ export async function findVideo(id: string, token: string, get: Fetch = fetch) {
   return { title: video.snippet?.title as string | undefined, status: video.status };
 }
 
+/** Those of these videos that YouTube still has, by id. */
+export async function findVideos(ids: string[], token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> {
+  const found = new Map<string, OnChannel>();
+  // YouTube answers for 50 at a time.
+  for (let i = 0; i < ids.length; i += 50) {
+    const answer = await get(`${videosAddress}?part=status&id=${ids.slice(i, i + 50).join(',')}`, { headers: jsonHeaders(token) });
+    if (!answer.ok) throw await refusal(answer);
+    for (const { id, status } of (await answer.json()).items ?? []) found.set(id, { id, privacy: status.privacyStatus, publishAt: status.publishAt });
+  }
+  return found;
+}
+
 /** Changes who can see a video, and when. `status` is what YouTube has now: it resets some settings that a change leaves out. */
 async function changeStatus(id: string, status: Record<string, unknown>, change: { privacyStatus: string; publishAt?: string }, token: string, get: Fetch) {
   const { embeddable, license, publicStatsViewable } = status;
@@ -278,7 +290,8 @@ async function listAll(address: string, token: string, get: Fetch) {
   return items;
 }
 
-export interface OnChannel { id: string; privacy: string }
+/** Only `findVideos` gives `publishAt`, for a scheduled video. */
+export interface OnChannel { id: string; privacy: string; publishAt?: string }
 
 /** Every video on our channel, newest first, private ones too. */
 export async function channelUploads(token: string, get: Fetch = fetch): Promise<(OnChannel & { title: string })[]> {
@@ -287,9 +300,17 @@ export async function channelUploads(token: string, get: Fetch = fetch): Promise
   return items.map(({ snippet, status }) => ({ title: snippet.title, id: snippet.resourceId.videoId, privacy: status.privacyStatus }));
 }
 
-/** Those videos by title. The newest wins if two have the same title. */
-export const channelVideos = async (token: string, get: Fetch = fetch): Promise<Map<string, OnChannel>> =>
-  new Map((await channelUploads(token, get)).reverse().map(({ title, id, privacy }) => [title, { id, privacy }]));
+/**
+ * A lesson's video: the one that an earlier run wrote down, or else the newest with the lesson's title. `uploads` is newest first.
+ * `rivals` have the same title and may be newer than the one written down, because YouTube's list shows them before it or leaves it out.
+ * Only a person knows whether one of those replaces it.
+ */
+export function lessonVideo(uploads: (OnChannel & { title: string })[], title: string, written?: OnChannel): { video?: OnChannel; rivals: OnChannel[] } {
+  const same = uploads.filter((one) => one.title === title);
+  if (!written) return { video: same[0], rivals: [] };
+  const place = uploads.findIndex(({ id }) => id === written.id);
+  return { video: written, rivals: same.filter((one) => one.id !== written.id && (place < 0 || uploads.indexOf(one) < place)) };
+}
 
 /**
  * The public video of each lesson, for its grade's playlist. `lessons` gives the title of each lesson's video, and the video that its page names.

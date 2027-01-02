@@ -11,7 +11,7 @@ const published = [
   /^public\/(voice|videos)\//,
   /^scripts\/(full|short|thumbnail)\/(?!kit\.js$|look\.css$)/,
   /^scripts\/posts\/(?!kit\.mjs$|README\.md$)/,
-  /^scripts\/video-dates\.json$/,
+  /^scripts\/video-(dates|ids)\.json$/,
 ];
 export const isLessonWork = (path: string) => published.some((p) => p.test(path));
 export const codeIn = (paths: string[]) => paths.filter((path) => !isLessonWork(path));
