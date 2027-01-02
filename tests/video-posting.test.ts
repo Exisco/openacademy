@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { madeName, postTimes, readDates, readIds, stepFor, waitingVideos } from '../src/lessons/video-posting';
-import { addVideo, channelId, channelUploads, describeVideo, findVideos, LimitReached, newestVideo, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
+import { addVideo, channelId, channelUploads, describeVideo, findVideos, lessonVideo, LimitReached, publicVideos, signInUrl, uploadScope, uploadVideo, videoOf } from '../src/lessons/video-upload';
 
 const json = (body: object, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -15,9 +15,6 @@ it('has ids that can be used in scripts/video-ids.json', () => {
   readIds(readFileSync('scripts/video-ids.json', 'utf8'));
   expect(() => readIds('{"talas-snack": {"youtube": "https://youtu.be/x"}}')).toThrow('wrong line');
   expect(() => readIds('{"talas-snack": {"video": "the-video-1"}}')).toThrow('wrong line');
-  expect(() => readIds('{"talas-snack": {"newer": ["the-video-1", "x"]}}')).toThrow('wrong line');
-  // Earlier runs wrote only one newer video, without a list.
-  expect(readIds('{"talas-snack": {"newer": "the-video-3"}}')).toEqual({ 'talas-snack': { newer: ['the-video-3'] } });
 });
 it('refuses a wrong date, a wrong day, a date twice and an unknown lesson', () => {
   const read = (dates: object) => () => readDates(JSON.stringify(dates));
@@ -61,17 +58,22 @@ it('makes a lesson again by hand only when GitHub keeps no finished files for it
     rmSync(folder, { recursive: true, force: true });
   }
 });
-it('finds what the channel has,the newest of two with the same title', async () => {
+it('finds what the channel has, and which videos may replace the one written down', async () => {
   const item = (title: string, videoId: string, privacyStatus: string) => ({ snippet: { title, resourceId: { videoId } }, status: { privacyStatus } });
   let asked = '';
   const found = await channelUploads('token', (async (url: string) => { asked = url; return json({ items: [item('A', 'new', 'private'), item('B', 'b', 'public'), item('A', 'old', 'unlisted')] }); }) as unknown as typeof fetch);
   expect(asked).toContain(`playlistId=UU${channelId.slice(2)}`);
-  expect(newestVideo(found, 'A')).toMatchObject({ id: 'new', privacy: 'private' });
-  // Also when an earlier run wrote down the one that it replaces, but not when the list leaves the written one out.
-  expect(newestVideo(found, 'A', { id: 'old', privacy: 'unlisted' })).toMatchObject({ id: 'new', privacy: 'private' });
-  expect(newestVideo(found, 'A', { id: 'left-out', privacy: 'unlisted' })).toEqual({ id: 'left-out', privacy: 'unlisted' });
-  expect(newestVideo(found, 'Renamed', { id: 'b', privacy: 'public' })).toMatchObject({ id: 'b' });
-  expect(newestVideo(found, 'C')).toBeUndefined();
+  const ids = (title: string, written?: string) => {
+    const { video, rivals } = lessonVideo(found, title, written ? { id: written, privacy: 'unlisted' } : undefined);
+    return [video?.id, ...rivals.map(({ id }) => id)];
+  };
+  expect(ids('A')).toEqual(['new']);
+  expect(ids('A', 'new')).toEqual(['new']);
+  expect(ids('A', 'old')).toEqual(['old', 'new']);
+  // If the list leaves the written one out, nothing shows which is newer.
+  expect(ids('A', 'left-out')).toEqual(['left-out', 'new', 'old']);
+  expect(ids('Renamed', 'b')).toEqual(['b']);
+  expect(ids('C')).toEqual([undefined]);
 });
 it('asks for more than 50 videos by id, and leaves out those that are gone', async () => {
   const ids = Array.from({ length: 51 }, (_, i) => `video-${i}`), sizes: number[] = [];
@@ -91,9 +93,8 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
   const put = (path: string, text: string) => { mkdirSync(dirname(at(path)), { recursive: true }); writeFileSync(at(path), text); };
   try {
     for (const path of ['src/config/site.ts', 'scripts/full/kit.js', 'scripts/short/kit.js', 'scripts/thumbnail/look.css', 'scripts/full/talas-snack.js', 'scripts/short/talas-snack.js', 'scripts/thumbnail/talas-snack.html']) cpSync(path, at(path));
-    // `privacy` is what YouTube says of the-video-1, or of each video, by id. `uploads` is its list of the channel's videos.
-    const post = (main: object, branch: object | undefined, privacy?: string | Record<string, string>, named?: string, uploads: object[] = [], dates = {}) => {
-      const byId = typeof privacy === 'string' ? { 'the-video-1': privacy } : privacy ?? {};
+    // `privacy` is what YouTube says of the video by id. `uploads` is its list of the channel's videos.
+    const post = (main: object, branch: object | undefined, privacy?: string, named?: string, uploads: object[] = [], dates = {}) => {
       put('scripts/video-dates.json', JSON.stringify(dates));
       const text = readFileSync(lesson, 'utf8').replace(/^(youtube|short): .*\n/gm, '');
       put(lesson, named ? addVideo(text, named) : text);
@@ -106,7 +107,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
         globalThis.fetch = async (url, { method } = {}) => {
           if (url.includes('/token')) return json({ access_token: 'x' });
           if (url.includes('/channels?')) return json({ items: [{ id: '${channelId}', snippet: { title: 'Mulat' } }] });
-          if (url.includes('/videos?')) return json({ items: Object.entries(${JSON.stringify(byId)}).filter(([id]) => url.includes(id)).map(([id, privacyStatus]) => ({ id, status: { privacyStatus } })) });
+          if (url.includes('/videos?')) return json({ items: ${privacy ? `[{ id: 'the-video-1', status: { privacyStatus: '${privacy}' } }]` : '[]'} });
           if (method) throw new Error('Nothing may go up.');
           return json({ items: ${JSON.stringify(uploads)} });
         };`);
@@ -131,75 +132,18 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(post(written, { 'no-such-lesson': { youtube: 'the-video-1' } }, 'private')).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining("main doesn't know") });
     // A Short that only the old name has would go up twice.
     expect(post(written, { 'no-such-lesson': { short: 'the-short-1' } }, 'private', undefined, [], { 'talas-snack': '2027-01-18' })).toMatchObject({ status: 1, stderr: expect.stringContaining('no-such-lesson (the-short-1)') });
-    // A newer video that is still private doesn't keep the one that plays off the page.
+    // With a newer video of the same title, a person decides. The one written down stays so.
     const upload = (videoId: string, privacyStatus: string) => ({ snippet: { title: describeVideo('talas-snack', 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId } }, status: { privacyStatus } });
-    expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the newer https:\/\/youtu\.be\/the-video-3 is still private/m) });
-    const both = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-3'] } };
-    expect(page()).toBe('the-video-1');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
-    // While both are private, the one written down stays, because it may go public first. The newer one is written down too.
-    expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBeUndefined();
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(both);
-    // Then the newer one takes the page once it plays, whichever of them YouTube's list leaves out.
-    const replaced = { 'talas-snack': { youtube: 'the-video-3' } };
-    for (const uploads of [[upload('the-video-3', 'public')], [upload('the-video-1', 'private')], []]) {
-      expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'public' }, undefined, uploads)).toMatchObject({ status: 0, stderr: '' });
-      expect(page()).toBe('the-video-3');
-      expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
+    for (const newer of ['private', 'public']) {
+      expect(post(written, undefined, 'public', undefined, [upload('the-video-3', newer), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-3 may be newer than https:\/\/youtu\.be\/the-video-1/m) });
+      expect(page()).toBeUndefined();
+      expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     }
-    // A third upload that is private doesn't hide the newer one that plays.
-    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'public' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'public')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBe('the-video-3');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: ['the-video-4'] } });
-    // While all three are private, all stay written down, also once the older one is deleted.
-    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBeUndefined();
-    const three = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-4', 'the-video-3'] } };
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
-    expect(post(both, undefined, { 'the-video-3': 'private' }, undefined, [upload('the-video-4', 'private'), upload('the-video-3', 'private')])).toMatchObject({ status: 0, stderr: '' });
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual({ 'talas-snack': { youtube: 'the-video-3', newer: ['the-video-4'] } });
-    // Then the third one is found by its id, also if the older one is deleted. Nothing shows that it is newer than the other, so a warning names that one.
-    for (const older of [{ 'the-video-1': 'private' }, {}] as Record<string, string>[]) {
-      expect(post(three, undefined, { ...older, 'the-video-3': 'private', 'the-video-4': 'public' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page gets https:\/\/youtu\.be\/the-video-4, but https:\/\/youtu\.be\/the-video-3 may be newer/m) });
-      expect(page()).toBe('the-video-4');
-      expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
-    }
-    // If the older one plays first, the warning names both newer ones.
-    expect(post(three, undefined, { 'the-video-1': 'public', 'the-video-3': 'private', 'the-video-4': 'private' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringContaining('https://youtu.be/the-video-4 and https://youtu.be/the-video-3 may be newer') });
+    // An older one changes nothing, and neither does one that another lesson has.
+    expect(post(written, undefined, 'public', undefined, [upload('the-video-1', 'public'), upload('the-video-0', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
     expect(page()).toBe('the-video-1');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(three);
-    // One that plays takes the page while YouTube's list leaves out the other newer one. That one may be its replacement, so a warning names it.
-    expect(post(both, undefined, { 'the-video-1': 'private', 'the-video-3': 'private' }, undefined, [upload('the-video-2', 'unlisted'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page gets https:\/\/youtu\.be\/the-video-2, but https:\/\/youtu\.be\/the-video-3 may be newer/m) });
-    expect(page()).toBe('the-video-2');
-    const unsure = { 'talas-snack': { youtube: 'the-video-1', newer: ['the-video-2', 'the-video-3'] } };
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(unsure);
-    // It doesn't take the page by itself once it plays, unless the list shows that it is newer.
-    const playing = { 'the-video-1': 'private', 'the-video-2': 'unlisted', 'the-video-3': 'public' };
-    expect(post(unsure, undefined, playing)).toMatchObject({ status: 0, stderr: '', stdout: expect.stringContaining('https://youtu.be/the-video-3 may be newer') });
-    expect(page()).toBe('the-video-2');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(unsure);
-    expect(post(unsure, undefined, playing, undefined, [upload('the-video-3', 'public'), upload('the-video-2', 'unlisted')])).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
-    expect(page()).toBe('the-video-3');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // Without the older one, nothing shows that an upload in the list isn't a replaced one.
-    expect(post(both, undefined, { 'the-video-3': 'private' }, undefined, [upload('the-video-0', 'unlisted')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBeUndefined();
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // It is also known once the older one is deleted.
-    expect(post(both, undefined, { 'the-video-3': 'private' })).toMatchObject({ status: 0, stderr: '' });
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // Once the newer one plays, it takes the page and is written down.
-    expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'public'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBe('the-video-3');
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // An older one that isn't written down stays off the page, also once it plays.
-    expect(post(written, replaced, 'unlisted', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'unlisted')])).toMatchObject({ status: 0, stderr: '' });
-    expect(page()).toBeUndefined();
-    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(replaced);
-    // One that we didn't write down may be a replaced one, or another lesson's.
-    expect(post({}, undefined, undefined, undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page has no video yet, because https:\/\/youtu\.be\/the-video-3 is still private/m) });
-    expect(page()).toBeUndefined();
+    expect(post({ ...written, 'which-has-more': { youtube: 'the-video-3' } }, undefined, 'public', undefined, [upload('the-video-3', 'public'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.not.stringContaining('::warning::') });
+    expect(page()).toBe('the-video-1');
     expect(post(written, undefined)).toMatchObject({ status: 1, stderr: expect.stringContaining('no finished files') });
     // Once the last page names its video, no id stays behind.
     expect(post(written, undefined, 'unlisted', 'the-video-1')).toMatchObject({ status: 0, stdout: expect.stringContaining('No video is waiting.') });

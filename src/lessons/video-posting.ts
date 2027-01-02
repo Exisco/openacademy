@@ -27,21 +27,15 @@ export function readDates(json: string): Map<string, string> {
 }
 
 export const idsFile = 'scripts/video-ids.json';
-export type Ids = Record<string, { youtube?: string; newer?: string[]; short?: string }>;
+export type Ids = Record<string, { youtube?: string; short?: string }>;
 
-/**
- * Reads scripts/video-ids.json: the videos on YouTube of lessons whose page doesn't name one yet. `npm run video -- post` writes it.
- * `newer` has every video that replaces the one under `youtube` once it plays. If two of them play and YouTube's list doesn't show which is newer, the first one counts.
- */
+/** Reads scripts/video-ids.json: the videos on YouTube of lessons whose page doesn't name one yet. `npm run video -- post` writes it. */
 export function readIds(json: string): Ids {
   const ids: Ids = JSON.parse(json);
   for (const [lesson, videos] of Object.entries(ids)) {
     getPlannedLesson(lesson);
-    for (const [kind, found] of Object.entries(videos))
-      for (const id of [found].flat())
-        if (!['youtube', 'newer', 'short'].includes(kind) || !/^[\w-]{11}$/.test(id)) throw new Stop(`${idsFile} has a wrong line for ${lesson}: "${kind}": "${id}".`);
-    // Earlier runs wrote a single id here, not a list.
-    if (videos.newer) videos.newer = [videos.newer].flat();
+    for (const [kind, id] of Object.entries(videos))
+      if (!['youtube', 'short'].includes(kind) || !/^[\w-]{11}$/.test(id)) throw new Stop(`${idsFile} has a wrong line for ${lesson}: "${kind}": "${id}".`);
   }
   return ids;
 }

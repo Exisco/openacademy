@@ -300,11 +300,16 @@ export async function channelUploads(token: string, get: Fetch = fetch): Promise
 }
 
 /**
- * The newest video with this title. `written` is the one that an earlier run wrote down. `uploads` is newest first, so a replacement comes before it.
- * If YouTube's list leaves `written` out, nothing shows which is newer, and `written` stays.
+ * A lesson's video: the one that an earlier run wrote down, or else the newest with the lesson's title. `uploads` is newest first.
+ * `rivals` have the same title and may be newer than the one written down, because YouTube's list shows them before it or leaves it out.
+ * Only a person knows whether one of those replaces it.
  */
-export const newestVideo = (uploads: (OnChannel & { title: string })[], title: string, written?: OnChannel): OnChannel | undefined =>
-  written && !uploads.some(({ id }) => id === written.id) ? written : uploads.find((one) => one.id === written?.id || one.title === title);
+export function lessonVideo(uploads: (OnChannel & { title: string })[], title: string, written?: OnChannel): { video?: OnChannel; rivals: OnChannel[] } {
+  const same = uploads.filter((one) => one.title === title);
+  if (!written) return { video: same[0], rivals: [] };
+  const place = uploads.findIndex(({ id }) => id === written.id);
+  return { video: written, rivals: same.filter((one) => one.id !== written.id && (place < 0 || uploads.indexOf(one) < place)) };
+}
 
 /**
  * The public video of each lesson, for its grade's playlist. `lessons` gives the title of each lesson's video, and the video that its page names.
