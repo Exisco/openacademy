@@ -408,12 +408,16 @@ const commands = {
         // A private video doesn't play on the lesson's page. Until it does, only the one that we wrote down for this lesson may
         // take its place: another with the same title may be an old one that was taken off the page, or another lesson's.
         const plays = (one) => ['public', 'unlisted'].includes(one?.privacy);
-        const newest = there.get('youtube');
-        const video = [newest, known.get(ids[id]?.youtube)].find(plays);
+        const newest = there.get('youtube'), written = known.get(ids[id]?.youtube);
+        const video = [newest, written].find(plays);
         if (video) {
-          if (video.id !== newest.id) console.log(`${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
+          if (video.id !== newest.id) console.log(`::warning::${id}: its page gets https://youtu.be/${video.id}, because the newer https://youtu.be/${newest.id} is still private. Once that one is public, put it on the page by hand.`);
           there.set('youtube', video);
           writeFileSync(lesson.path, addVideo(lesson.text, video.id));
+        } else if (newest) {
+          // The one that we wrote down may play first, and only its id lets a later run put it on the page.
+          if (written) there.set('youtube', written);
+          console.log(`${dates.has(id) ? '' : '::warning::'}${id}: its page has no video yet, because https://youtu.be/${newest.id} is still private.${dates.has(id) ? '' : " If it isn't scheduled, make it unlisted in YouTube Studio."}`);
         }
         if (there.size) ids[id] = { ...ids[id], ...Object.fromEntries([...there].map(([kind, { id: found }]) => [kind, found])) };
         // After each lesson, so that an error in a later one loses nothing. A lesson whose page names its video needs no line here.

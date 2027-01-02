@@ -129,11 +129,15 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     expect(post(written, { 'no-such-lesson': { short: 'the-short-1' } }, 'private', undefined, [], { 'talas-snack': '2027-01-18' })).toMatchObject({ status: 1, stderr: expect.stringContaining('no-such-lesson (the-short-1)') });
     // A newer video that is still private doesn't keep the one that plays off the page.
     const upload = (videoId: string, privacyStatus: string) => ({ snippet: { title: describeVideo('talas-snack', 'x', 'https://example.org', 'Mulat').snippet.title, resourceId: { videoId } }, status: { privacyStatus } });
-    expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringContaining('the newer https://youtu.be/the-video-3 is still private') });
+    expect(post(written, undefined, 'public', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the newer https:\/\/youtu\.be\/the-video-3 is still private/m) });
     expect(page()).toBe('the-video-1');
     expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
+    // While both are private, the written id stays, because that video may play first.
+    expect(post(written, undefined, 'private', undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'private')])).toMatchObject({ status: 0, stderr: '' });
+    expect(page()).toBeUndefined();
+    expect(JSON.parse(readFileSync(at(ids), 'utf8'))).toEqual(written);
     // One that we didn't write down may be a replaced one, or another lesson's.
-    expect(post({}, undefined, undefined, undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '' });
+    expect(post({}, undefined, undefined, undefined, [upload('the-video-3', 'private'), upload('the-video-1', 'public')])).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: its page has no video yet, because https:\/\/youtu\.be\/the-video-3 is still private/m) });
     expect(page()).toBeUndefined();
     expect(post(written, undefined)).toMatchObject({ status: 1, stderr: expect.stringContaining('no finished files') });
     // Once the last page names its video, no id stays behind.
