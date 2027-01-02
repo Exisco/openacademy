@@ -128,7 +128,7 @@ it('knows a video that YouTube leaves out of its list, by the id that an earlier
     for (const privacy of ['private', 'unlisted']) {
       const { status, stdout } = post(written, undefined, privacy, undefined, [], { 'talas-snack': '2099-01-02' }, 'the-short-1');
       expect(status).toBe(0);
-      expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringMatching(new RegExp(`the-short-1, is ${privacy} and won't go public by itself.*has a mistake, keep it private without a date.*If it is right, follow "The Short of a replaced video"`))]);
+      expect(stdout.match(/^::warning::.*$/gm)).toEqual([expect.stringMatching(new RegExp(`the-short-1, is ${privacy} and won't go public by itself\\. Follow "A Short uploaded by hand".*has a mistake, set it to private without a date`))]);
     }
     // After its date, a video that is still private needs a person.
     expect(post(both, undefined, 'private', undefined, [], { 'talas-snack': '2026-12-28' })).toMatchObject({ status: 0, stderr: '', stdout: expect.stringMatching(/^::warning::talas-snack: .*the-video-1 is still private.*has a mistake, keep it private without a date, and follow "To replace a video".*right and scheduled, leave it so.* make it public/m) });
