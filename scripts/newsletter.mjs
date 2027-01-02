@@ -85,8 +85,7 @@ async function send(service) {
   if (!lessonEmailsOpen) return notOpen();
   const now = Date.now();
   if (!isTimeToSend(now)) return console.log('The next emails go out on Saturday.');
-  const { segment, topicOf } = await service.places();
-  if (!(await service.hasParents(segment))) return console.log('Nobody has subscribed yet.');
+  const { segment, topics, topicOf } = await service.places();
   const week = lastWeek(now);
   const lastTry = isLastTry(now);
   const done = new Set((await service.all('broadcasts')).filter(({ status }) => status !== 'draft').map(({ name }) => name));
@@ -97,6 +96,8 @@ async function send(service) {
     console.error(`${id}: a new lesson isn't on the live site yet. ${lastTry ? 'It is left out.' : 'Not sent: Sunday\'s run tries again.'}`);
     process.exitCode = 1;
   }
+  const waiting = emails.filter(({ grade }) => !done.has(broadcastName(grade.id, week.name))).map(({ grade }) => grade.name);
+  const chosen = await service.chosenBy(segment, topics.filter((topic) => waiting.includes(topic.name)).map((topic) => topic.id));
   for (const { grade, count, email } of emails) {
     const name = broadcastName(grade.id, week.name);
     if (done.has(name)) {
@@ -105,11 +106,16 @@ async function send(service) {
     }
     if (late.has(grade.id) && !lastTry) continue;
     try {
-      await service.ask('POST', 'broadcasts', { name, segment_id: segment, topic_id: topicOf(grade.name), from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
+      const topic = topicOf(grade.name);
+      if (!chosen.has(topic)) {
+        console.log(`${grade.name}: not sent, because no parent has chosen it.`);
+        continue;
+      }
+      await service.ask('POST', 'broadcasts', { name, segment_id: segment, topic_id: topic, from: broadcastSender, reply_to: dataContact.email, send: true, ...email });
       console.log(`${grade.name}: sent, with ${count} new lessons.`);
     } catch (error) {
       // One grade's trouble shouldn't keep the others waiting. Tomorrow's run tries it again.
-      console.error(`${grade.name}: ${error.message}`);
+      console.error(`${grade.name}: ${error.message}${error.reason ? `: ${error.reason}` : ''}`);
       process.exitCode = 1;
     }
   }

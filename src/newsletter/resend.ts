@@ -24,12 +24,14 @@ interface Named { id: string; name: string }
 interface Topic extends Named { description?: string | null }
 interface Page<T> { data: T[]; has_more: boolean }
 
-/** Its explanation can repeat an address, so an error keeps only the number. */
+/** The message keeps only the number. Resend's explanation is apart, with every address taken out, for a log that needs it. */
 export class Refused extends Error {
   status: number;
-  constructor(what: string, status: number) {
+  reason: string;
+  constructor(what: string, status: number, reason = '') {
     super(`Resend answered ${status} to ${what}`);
     this.status = status;
+    this.reason = reason.replace(/\S*@\S*/g, '(address)').slice(0, 300);
   }
 }
 
@@ -50,7 +52,7 @@ export function resend(key: string) {
         await wait(pause);
         continue;
       }
-      if (!answer.ok) throw new Refused(`${method} ${path.split(/[/?]/)[0]}`, answer.status);
+      if (!answer.ok) throw new Refused(`${method} ${path.split(/[/?]/)[0]}`, answer.status, await answer.text().catch(() => ''));
       return answer.json() as Promise<T>;
     }
   }
@@ -70,6 +72,7 @@ export function resend(key: string) {
   /** Lets a parent pause from their emails. The code is random, so nobody can make one for somebody else. */
   const giveLink = (id: string) => ask('PATCH', `contacts/${id}`, { properties: { pause_link: `${id}.${crypto.randomUUID().replaceAll('-', '')}` } });
   const hasLink = ({ id, properties }: Contact) => String(properties?.pause_link?.value).startsWith(`${id}.`);
+  const topicsOf = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
   const listsOf = async (id: string) => (await all<{ id: string }>(`contacts/${id}/segments`)).map((list) => list.id);
   /** If a pause goes on after `today`. Dates written like 2027-01-09 sort as text, and no date counts as over. */
   const isPausedOn = (today: string, { properties }: Contact) => String(properties?.paused_until?.value ?? '') > today;
@@ -187,13 +190,19 @@ export function resend(key: string) {
     },
     /** https://resend.com/docs/api-reference/contacts/list-contacts */
     parents: (segment: string) => all<Contact>(`contacts?segment_id=${segment}`),
-    /** Looks at the contacts themselves, in case Resend lists everyone. Mostly the first one is enough. */
-    async hasParents(segment: string) {
-      for (const { id } of await this.parents(segment)) {
-        if ((await listsOf(id)).includes(segment)) return true;
+    /**
+     * Which of these topics a parent on this list gets. Resend seems to refuse a broadcast that nobody would get.
+     * Looks at the contacts themselves, in case Resend lists everyone, and stops once each topic has somebody.
+     */
+    async chosenBy(segment: string, topics: string[]) {
+      const chosen = new Set<string>();
+      for (const { id, unsubscribed } of await this.parents(segment)) {
+        if (topics.every((topic) => chosen.has(topic))) break;
+        if (unsubscribed) continue;
+        if ((await listsOf(id)).includes(segment)) for (const topic of await topicsOf(id)) if (topics.includes(topic)) chosen.add(topic);
         await wait(0.25);
       }
-      return false;
+      return chosen;
     },
     /** Makes what is missing, and leaves the rest alone. What a pause needs comes last, so that a grade gets its topic even if there is no room for another segment. */
     async setUp() {
@@ -324,7 +333,6 @@ export function resend(key: string) {
       const areParents = (lists: string[]) => lists.includes(segment) || Boolean(paused && lists.includes(paused));
       // The owner can have given a grade's topic another name, but it keeps the description that `setUp` wrote.
       const ours = new Set(topics.filter(({ name, description }) => grades.some((grade) => grade.name === name) || topicText.test(description ?? '')).map(({ id }) => id));
-      const topicsOf = async (id: string) => (await all<Choice>(`contacts/${id}/topics`)).filter(({ subscription }) => subscription === 'opt_in').map((topic) => topic.id);
       const count = { deleted: 0, unclear: 0 };
       // Everyone, because a parent isn't in "Parents" if the owner has made it again since. Then a grade shows that they are a parent.
       for (const { id, unsubscribed } of await all<Contact>('contacts')) {
